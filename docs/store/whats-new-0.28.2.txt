@@ -1,0 +1,15 @@
+Version 0.28.2
+
+• Turning off a mod that replaced one of the game's own files now puts the game's file back. Before, a game you had switched off or returned to unmodded could fail to start until you turned the mod on again. The game's copy was always kept, never lost.
+
+• After Steam verifies a game or a patch restores one of its files, the launcher treats that file as the game's own, not as a mod.
+
+• A mod you drop in now brings the files it needs with it: Fallout 4 and Starfield archives, and Cyberpunk mods that are a single .xl file.
+
+• After a game update, the launcher names the mods whose own logs say they stopped working, and offers to set them aside. Nothing moves until you choose.
+
+• When a mod loader doesn't run on a launch, the launcher now says what has changed since the last launch where it did.
+
+• The check for whether a mod loader ran no longer mistakes a Windows system file for the loader.
+
+• If Steam was force-closed, the launcher now waits for it to sign in again properly before starting a game.
