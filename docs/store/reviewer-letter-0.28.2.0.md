@@ -108,5 +108,5 @@ Thank you again.
 ## What is deliberately not in the letter
 
 - Internal PR numbers and the regression caught before release (#422). It never shipped.
-- The packaged-build smoke. The launch claims rest on the debug-build runs of 2026-11-24 and 2026-11-25; the
-  packaged-build pass in `docs/store-listing-0.28.2.md` must happen before this letter is pasted.
+- The packaged-build smoke detail. It passed on 2026-11-29 (`docs/store-listing-0.28.2.md`); the letter only
+  claims what both the debug and packaged runs showed.

@@ -37,6 +37,21 @@ Installed side-by-side under a throwaway identity, as for 0.28.1.0, so the Store
 
 Rebuild only if the bundle changes, and re-read its identity and hash.
 
+**Run 2026-11-29 on the 0.28.2.0 bundle, all passing, driven through UI Automation.** Installed side-by-side by
+loose registration under `626LabsLLC.626ModLauncher.Smoke0282` (manifest Name and DisplayName edited, block map
+dropped; `ModManager.App.dll` hash matched the bundle's), the Store 0.28.1.0 install untouched.
+
+| Check | Result |
+|---|---|
+| 1. regulation.bin | No 626 replace record exists on Neb, so the turn-off swap could not run on the real game (covered by #418's tests and its debug-build smoke). The packaged build shows the game's own file as `GameFileChip`, switch disabled: "part of the game, so 626 won't turn it off". |
+| 2. Play vanilla, Steam closed | Steam started from a clean quit; `start_protected_game` at +6.4 s with every loader, frame-gen, Seamless, ReShade and `mods\*.dll` already out; `regulation.bin` the game's (`B8CDAB84...`); `EasyAntiCheat_EOS` running for the whole 30 s. |
+| Bring my mods back | "Your mods are back. Nothing launched." No process started. Game folder diff against the pre-smoke snapshot: **empty** (384 files). |
+| 3. AC8 from a force-closed Steam | `taskkill /F`, then Play modded. Old pid and account left in the registry; new client 0.15 s, its pid 1.47 s, account reset 1.60 s, signed in 2.70 s, `AceCombat8` started 3.56 s. No ownership message, no EAC; status "started, and its loader loaded"; `UE4SS.log` written during the run. |
+| 4. BROKE ON UPDATE | Not shown, correctly: it reads live mods only and all six TechieW mods are held. Its reading of the real logs was verified on the debug build (#421). |
+
+Elden Ring was closed from its title screen by force after `CloseMainWindow` went unanswered for 15 s; AC8 from
+its own graphics-driver warning.
+
 ## What's new in this version
 
 Paste [`store/whats-new-0.28.2.txt`](store/whats-new-0.28.2.txt), opening with the `Version 0.28.2` header.
