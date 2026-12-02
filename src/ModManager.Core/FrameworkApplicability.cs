@@ -22,4 +22,28 @@ public static class FrameworkApplicability
         var leaf = norm.Length == 0 ? "" : norm[(norm.LastIndexOf('/') + 1)..];
         return string.Equals(leaf, "LogicMods", StringComparison.OrdinalIgnoreCase);
     }
+
+    /// <summary>The framework a FromSoft row loads through: Mod Engine 2 for a folder mod, the DLL loader (Elden Mod
+    /// Loader) for a loose direct-inject one. There is no cross-fallback, because a direct-inject mod does not load
+    /// through Mod Engine 2. The game's own file (<see cref="Mod.IsBase"/>, Elden Ring's regulation.bin) is read by
+    /// the game itself and needs neither.</summary>
+    public static string? FromSoftRowNeeds(Mod mod)
+        => mod.IsBase ? null : mod.IsFolder ? "Mod Engine 2" : "Elden Mod Loader";
+
+    /// <summary>
+    /// The missing frameworks the game-state strip names. A framework with a per-row rule (both FromSoft loaders,
+    /// UE4SS) is named only when some row needs it: the strip's sentence is "mods that need it will not load", which
+    /// is false when no mod does. Before this, Elden Ring on a direct-inject setup read "Missing: Mod Engine 2"
+    /// while its own status line said Mod Engine 2 isn't needed (0.28.2 packaged smoke). A framework with no
+    /// per-row rule (SMAPI, BepInEx, ...) is needed by every mod of its game, so it stays.
+    /// </summary>
+    /// <param name="neededByRows">The framework names the rows flagged, as their own chips name them.</param>
+    public static IReadOnlyList<FrameworkDep> ForStrip(string? engine, IEnumerable<FrameworkDep> missing, IEnumerable<string> neededByRows)
+    {
+        var needed = new HashSet<string>(neededByRows, StringComparer.Ordinal);
+        return missing.Where(d => !HasRowRule(engine, d.Name) || needed.Contains(d.Name)).ToList();
+    }
+
+    private static bool HasRowRule(string? engine, string framework)
+        => engine == "fromsoft" || framework == "UE4SS";
 }

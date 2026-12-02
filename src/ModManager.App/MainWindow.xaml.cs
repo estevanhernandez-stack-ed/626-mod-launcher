@@ -1985,7 +1985,7 @@ public sealed partial class MainWindow : Window
     // opens, so two surfaces cannot drift into saying different things about one missing framework.
     private async Task OfferMissingFrameworkAsync()
     {
-        var dep = ViewModel.MissingFrameworks.FirstOrDefault();
+        var dep = ViewModel.StripMissingFrameworks.FirstOrDefault();
         if (dep is null) return;
         await ShowFrameworkOfferAsync(
             ModManager.Core.FrameworkOfferRules.For(dep.Name, dep.GetUrl, soft: false),
