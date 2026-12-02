@@ -35,6 +35,18 @@ public static partial class Metadata
         return s.Length > 0 ? s : original;
     }
 
+    /// <summary>The game's own file on a direct-inject game (Elden Ring's regulation.bin) is named by its file, never by
+    /// the mod signature that matched it ("Modded regulation.bin") and never by a mod title in metadata: it is not a
+    /// mod. Null for every other row.</summary>
+    private static string? GameFileTitle(Mod m)
+        => m.IsBase && m.Location == "direct-inject" && m.Files.Count == 1 ? Path.GetFileName(m.Files[0]) : null;
+
+    /// <summary>A direct-inject row's name is already a display name, written in the catalog ("ERSS2 Frame Gen") or
+    /// prettified at detection, so it is shown as written. Prettifying it again title-cased file extensions
+    /// ("Regulation.Bin") and split model numbers ("ERSS 2").</summary>
+    private static string DefaultTitle(Mod m, string source)
+        => m.Location == "direct-inject" ? source : Prettify(source);
+
     /// <summary>
     /// Attach display/credit/link fields to each mod. metaMap is keyed by base (preferred)
     /// or full mod name. Variant suffix is appended to the display title. Mutates and returns.
@@ -50,7 +62,7 @@ public static partial class Metadata
             else if (metaMap.TryGetValue(m.Name, out var byName)) e = byName;
 
             var baseSource = string.IsNullOrEmpty(m.Base) ? m.Name : m.Base;
-            var baseTitle = !string.IsNullOrEmpty(e?.Title) ? e!.Title! : Prettify(baseSource);
+            var baseTitle = GameFileTitle(m) ?? (!string.IsNullOrEmpty(e?.Title) ? e!.Title! : DefaultTitle(m, baseSource));
             m.BaseTitle = baseTitle;
             m.DisplayName = !string.IsNullOrEmpty(m.Variant) ? $"{baseTitle} ({m.Variant})" : baseTitle;
             // Curated description wins, but never wipe an existing one — LooseRootListing rows carry

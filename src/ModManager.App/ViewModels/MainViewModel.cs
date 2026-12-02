@@ -177,8 +177,13 @@ public sealed partial class MainViewModel : ObservableObject
     /// Refreshed at every <see cref="ReloadModsAsync"/>. Empty = nothing missing (banner hidden).</summary>
     public ObservableCollection<FrameworkDep> MissingFrameworks { get; } = new();
 
-    /// <summary>Bound to the banner's Visibility — true when at least one framework is missing.</summary>
-    public bool HasMissingFrameworks => MissingFrameworks.Count > 0;
+    /// <summary>The missing frameworks the game-state strip names: only those a row actually needs, where the
+    /// framework has a per-row rule (<see cref="FrameworkApplicability.ForStrip"/>). The row chips keep reading
+    /// <see cref="MissingFrameworks"/>, which is every framework not on disk.</summary>
+    public IReadOnlyList<FrameworkDep> StripMissingFrameworks { get; private set; } = Array.Empty<FrameworkDep>();
+
+    /// <summary>True when the strip has a missing framework to name.</summary>
+    public bool HasMissingFrameworks => StripMissingFrameworks.Count > 0;
 
     /// <summary>What the probe found for each of the active game's frameworks, missing ones included.
     /// Kept beside <see cref="MissingFrameworks"/> rather than replacing it: the row chips key off the
@@ -194,9 +199,9 @@ public sealed partial class MainViewModel : ObservableObject
     {
         get
         {
-            if (MissingFrameworks.Count == 0) return "";
+            if (StripMissingFrameworks.Count == 0) return "";
             var byName = _presences.Where(p => !p.IsPresent).ToDictionary(p => p.Dep.Name, StringComparer.Ordinal);
-            var parts = MissingFrameworks.Select(d =>
+            var parts = StripMissingFrameworks.Select(d =>
                 byName.TryGetValue(d.Name, out var presence) ? presence.Describe() : d.Name);
             return "Missing: " + string.Join(", ", parts);
         }
@@ -901,6 +906,7 @@ public sealed partial class MainViewModel : ObservableObject
             GameRootText = "";
             StatusText = "No game registered. Add one with + Game.";
             MissingFrameworks.Clear();
+            StripMissingFrameworks = Array.Empty<FrameworkDep>();
             _presences = Array.Empty<FrameworkPresence>();
             OnPropertyChanged(nameof(HasMissingFrameworks));
             OnPropertyChanged(nameof(MissingFrameworksSummary));
@@ -997,6 +1003,8 @@ public sealed partial class MainViewModel : ObservableObject
             // written key in lockstep.
             var metaByKey = Scanner.LoadMetadata(_ctx);
             var rows = new List<ModRowViewModel>();
+            // The frameworks the rows' own chips name, so the strip says only what a mod actually needs.
+            var neededByRows = new HashSet<string>(StringComparer.Ordinal);
             // B4: the other folders this game's mods also write to (from the manifest), read once per
             // reload. Each row says which of them turn on and off with it, from the same Core selection
             // the toggle makes, and a turned-off row names the folders held for it.
@@ -1062,9 +1070,8 @@ public sealed partial class MainViewModel : ObservableObject
                 FrameworkDep? primaryMissing;
                 if (_ctx.Game.Engine == "fromsoft")
                 {
-                    primaryMissing = rep.IsFolder
-                        ? MissingFrameworks.FirstOrDefault(d => d.Name == "Mod Engine 2")
-                        : MissingFrameworks.FirstOrDefault(d => d.Name == "Elden Mod Loader");
+                    var needs = FrameworkApplicability.FromSoftRowNeeds(rep);
+                    primaryMissing = needs is null ? null : MissingFrameworks.FirstOrDefault(d => d.Name == needs);
                 }
                 else
                 {
@@ -1079,6 +1086,7 @@ public sealed partial class MainViewModel : ObservableObject
                             primaryMissing = null;
                     }
                 }
+                if (primaryMissing is not null) neededByRows.Add(primaryMissing.Name);
                 // A direct-inject mod that brings its own proxy (Seamless ships ersc.dll, ReShade
                 // ships its own) doesn't truly need Elden Mod Loader — soften the hint from red
                 // "NEEDS" to amber "MAY NEED" so we don't drive an unnecessary loader install.
@@ -1193,8 +1201,9 @@ public sealed partial class MainViewModel : ObservableObject
                     ? $"Detected {list.Count} mod{(list.Count == 1 ? "" : "s")} — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed."
                     : "No mods yet — drop a mod archive to install, or set up Mod Engine 2 for folder-based mods.";
             else UpdateStatus();
-            // MissingFrameworks was refreshed above the row loop (the per-row chip reads from it);
-            // these notifies keep the banner bindings in lockstep with the new collection contents.
+            // MissingFrameworks was refreshed above the row loop (the per-row chip reads from it); the strip
+            // names only what a row flagged. These notifies keep the bindings in lockstep.
+            StripMissingFrameworks = FrameworkApplicability.ForStrip(_ctx.Game.Engine, MissingFrameworks, neededByRows);
             OnPropertyChanged(nameof(HasMissingFrameworks));
             OnPropertyChanged(nameof(MissingFrameworksSummary));
 
@@ -1333,8 +1342,10 @@ public sealed partial class MainViewModel : ObservableObject
     /// — get it at &lt;url&gt;." appended so the user sees the gap the moment they drop.</summary>
     private string MissingFrameworkDropSuffix()
     {
-        if (MissingFrameworks.Count == 0) return "";
-        var dep = MissingFrameworks[0];
+        // The strip's list, not every framework off disk: a loose DLL dropped on Elden Ring does not need Mod
+        // Engine 2, and "this mod needs" it would be false. Both callers reload first, so it is current.
+        if (StripMissingFrameworks.Count == 0) return "";
+        var dep = StripMissingFrameworks[0];
         // Trim the URL to a host-ish form so the status line stays readable. The persistent chip
         // carries the full clickable link; this is the just-dropped callout.
         var host = "";
