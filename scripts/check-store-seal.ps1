@@ -74,7 +74,8 @@ function Test-SymbolPresent([string]$dllPath, [string]$term, [string[]]$benignCo
 
 $checks = @(
     @{ Dll = "ModManager.App.dll"
-       Terms = @("PluginFeedSource", "PluginHost", "WirePluginFeed", "LoadVerified", "AssemblyLoadContext")
+       # MODMANAGER_TEST_LOADER_VERDICT: the What broke smoke switch, read only under #if DEBUG.
+       Terms = @("PluginFeedSource", "PluginHost", "WirePluginFeed", "LoadVerified", "AssemblyLoadContext", "MODMANAGER_TEST_LOADER_VERDICT")
        Benign = @{ "PluginHost" = @("IPluginHostServices") } },
     @{ Dll = "ModManager.Core.dll"; Terms = @(".626off", "AntiCheatState") }
 )
