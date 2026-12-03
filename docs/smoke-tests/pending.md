@@ -2926,7 +2926,7 @@ app instance when done: the switch lasts as long as the process.
 
 ```powershell
 $env:MODMANAGER_TEST_LOADER_VERDICT = "didnotrun"
-Start-Process src\ModManager.Appind\Debug
+Start-Process src\ModManager.App\bin\x64\Debug\net10.0-windows10.0.19041.0\ModManager.App.exe
 et10.0-windows10.0.19041.0\ModManager.App.exe
 ```
 
