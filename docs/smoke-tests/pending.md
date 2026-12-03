@@ -2902,9 +2902,21 @@ where a loader did NOT run, the status line adds "Since mods last loaded cleanly
 
 1. Play modded on AC8 (graphics prompt: No). About a minute in, `E:\SteamLibrary\_626mods\ace-combat-8-wings-of-theve\known-good.json`
    exists, lists the enabled mods, and carries the exe date. Quit.
-2. Turn one mod on or off. Rename `Game\Binaries\Win64\dwmapi.dll` to `dwmapi.dll.off` by hand (simulates the loader not
-   running), Play modded, quit. The status line names the mod you changed after "Since mods last loaded cleanly on ...".
-3. Rename `dwmapi.dll.off` back and undo the mod change. The next clean launch re-stamps.
+2. Turn one mod on or off, then get a launch where the loader did NOT run (see "Getting a did-not-run launch" below).
+   The status line names the mod you changed after "Since mods last loaded cleanly on ...".
+3. Undo the mod change. The next clean launch re-stamps.
+
+### Getting a did-not-run launch
+
+**Renaming the proxy DLL does not work.** Tried 2026-12-03 on AC8: with `dwmapi.dll` renamed, UE4SS reads as not installed
+(`FrameworkDeps` needs both components), and the verifier only asks about installed frameworks, so it says nothing and
+nothing is armed. `LaunchVerification` answers DidNotRun only when the loader's files are PRESENT, its module is not mapped
+in the game process, and its log is stale (or there is no log and the module list was read). A proxy that is on disk
+always maps on a game without anti-cheat, so AC8 offline cannot produce one without placing foreign files.
+
+The real-world case is anti-cheat refusing the proxy: Elden Ring in modded mode launched through the Steam target, where
+EAC starts and blocks `dinput8.dll`. That is a ban-risk game with mod files present under EAC, so it runs only on Este's
+explicit go-ahead, offline, and never as a routine step.
 
 ## What broke, second slice: the LAST GOOD chip
 
@@ -2912,11 +2924,11 @@ Shipped: after a modded launch where a loader did NOT run, and only for that gam
 GOOD (`StateChip.last-good`) when going back to the last known good setup would toggle something. Its button, "Go back to
 the <date> setup", turns off what was turned on since and turns on what was turned off, through the loadout path's
 reversible toggles (ban-risk ask first when it turns anything on). A removed mod is named as not coming back; a game update
-is named as possibly not enough. Not shown while stepped aside. Any UE4SS game works; ACE COMBAT 8 is the live one.
+is named as possibly not enough. Not shown while stepped aside. Session-only: closing 626 drops the offer.
 
 1. With a fresh `known-good.json` from a clean modded launch (first slice, step 1), turn one mod on and another off.
-2. Rename `Game\Binaries\Win64\dwmapi.dll` to `dwmapi.dll.off` by hand, Play modded, quit. The strip shows LAST GOOD naming
-   both changes, and the button reads "Go back to the <date> setup".
+2. Get a did-not-run launch (first slice, "Getting a did-not-run launch"; renaming the proxy does NOT work). The strip
+   shows LAST GOOD naming both changes, and the button reads "Go back to the <date> setup".
 3. Click it. The mod you turned on is off (in holding, not deleted), the one you turned off is on, the chip clears, the
    status line says how many changes and to launch to check.
-4. Rename `dwmapi.dll.off` back. The next clean modded launch re-stamps, and the chip does not return.
+4. The next clean modded launch re-stamps, and the chip does not return.
