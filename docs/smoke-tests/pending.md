@@ -2951,3 +2951,18 @@ is named as possibly not enough. Not shown while stepped aside. Session-only: cl
 3. Click it. The mod you turned on is off (in holding, not deleted), the one you turned off is on, the chip clears, the
    status line says how many changes and to launch to check.
 4. The next clean modded launch re-stamps, and the chip does not return.
+
+## regulation.bin edited in place: the EDITED chip puts the game's original back
+
+Needs Elden Ring on Steam and a modded `regulation.bin` dropped through 626 by a build with this change. A drop from an
+older build recorded no Steam build, so it stays locked on purpose. Back up `Game\regulation.bin` first: this edits it.
+
+1. Drop a modded `regulation.bin` through 626. The row turns on (626's file, toggle works).
+2. Change one byte of `Game\regulation.bin` in place (Smithbox, or a hex editor), then refocus 626. The row locks as part
+   of the game, and the strip shows EDITED saying it may be an edited copy, with "Put the game's original back".
+3. Click it. `Game\regulation.bin` is the game's original again (compare it with a verified copy, or its hash against the
+   stash in `Game\_626\replaced\<batch>\`). The edited copy is in `direct-disabled\modded-regulation-bin\`, the held row's
+   tooltip says it is your copy, the chip clears, and the status line says how to bring it back.
+4. Turn the held row on. The edited copy is live again, the original is back in its batch, and EDITED returns.
+5. Patch case, without patching: edit the `buildid` in `steamapps\appmanifest_1245620.acf` to another number and
+   refocus. EDITED goes away and the row stays locked. Put the buildid back.

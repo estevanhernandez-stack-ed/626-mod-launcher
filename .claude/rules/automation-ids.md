@@ -312,3 +312,6 @@ every strip chip) and its action through the singleton `StateChipAction`. Not wa
 
 Added with What broke's second slice: the strip chip `StateChip.last-good` (bound off the Core chip id) and its action
 "Go back to the <date> setup" through the singleton `StateChipAction`. Not walked on a live tree yet.
+
+Added with the edited-game-file offer: the strip chip `StateChip.edited-game-file` (bound off the Core chip id) and its action
+"Put the game's original back" through the singleton `StateChipAction`. Not walked on a live tree yet.

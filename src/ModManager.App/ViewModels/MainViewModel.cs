@@ -420,6 +420,8 @@ public sealed partial class MainViewModel : ObservableObject
     /// <summary>What broke, second slice: the LAST GOOD chip's offer (<see cref="KnownGood.Offer"/>). Only computed for the
     /// game whose last modded launch this session had a loader that did not run (<see cref="_loaderDidNotRunGameId"/>).</summary>
     [ObservableProperty] public partial KnownGoodOffer? LastGoodOffer { get; set; }
+    /// <summary>The EDITED chip: a game file 626 replaced, changed in place since under the same Steam build.</summary>
+    [ObservableProperty] public partial EditedGameFileOffer? EditedGameFileOffer { get; set; }
     private string? _loaderDidNotRunGameId;
 
     // The executable write time "Mark as checked" records.
@@ -570,6 +572,7 @@ public sealed partial class MainViewModel : ObservableObject
         StaleLoader = StaleLoaderMessage,
         BrokenOnUpdate = BrokenOnUpdateMessage,
         LastGood = LastGoodOffer,
+        EditedGameFile = EditedGameFileOffer,
         LoadOrderPrefixed = LoadOrderPrefixMessage,
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
@@ -643,6 +646,7 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnStaleLoaderMessageChanged(string? value) => RebuildStateChips();
     partial void OnBrokenOnUpdateMessageChanged(string? value) => RebuildStateChips();
     partial void OnLastGoodOfferChanged(KnownGoodOffer? value) => RebuildStateChips();
+    partial void OnEditedGameFileOfferChanged(EditedGameFileOffer? value) => RebuildStateChips();
     partial void OnLoadOrderPrefixMessageChanged(string? value) => RebuildStateChips();
 
     /// <summary>Set or clear (Auto = null) a mod's MP-compat override, persist it, refresh the badge + summary.</summary>
@@ -929,6 +933,7 @@ public sealed partial class MainViewModel : ObservableObject
             BrokenOnUpdateMessage = null;
             _brokenMods = Array.Empty<BrokenMod>();
             LastGoodOffer = null;
+            EditedGameFileOffer = null;
             LoadOrderPrefixMessage = null;
             OnPropertyChanged(nameof(HasTools));
             OnPropertyChanged(nameof(HasMissingTools));
@@ -1191,6 +1196,12 @@ public sealed partial class MainViewModel : ObservableObject
 
             // What broke, second slice: recomputed on every reload, so a toggle that makes going back a no-op clears it.
             LastGoodOffer = await Task.Run(() => LastGoodOfferFor(loaderCtx, exeUtc));
+
+            // A game file 626 replaced and the user since edited in place (regulation.bin): the way back to the game's
+            // original, offered only under the build 626 placed it under. Read-only; hashes the file, so off the UI thread.
+            EditedGameFileOffer = directInject
+                ? await Task.Run(() => EditedGameFile.Offer(loaderCtx.Game, liveBuild))
+                : null;
 
             // Patch Day. While mods are stepped aside a live scan sees no loaders (their proxies sit in holding
             // folders), so the verdict reads the stash's named proxies by their held files' dates instead (D7).
@@ -2161,6 +2172,27 @@ public sealed partial class MainViewModel : ObservableObject
             ? $"Back to your {when} setup: {done} change{(done == 1 ? "" : "s")}. Launch to check it loads; any mod can be turned back on from its row."
             : $"Made {done} of {plan.Count} changes back to your {when} setup; "
               + string.Join(", ", failed.Select(f => f.Mod.Name)) + $" couldn't be changed ({failed[0].Error}).";
+    }
+
+    /// <summary>The EDITED chip's action: the edited copy moves to holding (kept, never deleted) and the game's stashed
+    /// original swaps back in, the same turn-off a row does. Turning the row on brings the edited copy back. A turn-off
+    /// toward the game's own file, so no ban-risk ask. Only ever on the user's click.</summary>
+    [RelayCommand]
+    private async Task PutGameOriginalBackAsync()
+    {
+        if (_ctx?.Game is null) return;
+        var game = _ctx.Game;
+        try
+        {
+            var offer = await Task.Run(() => EditedGameFile.PutOriginalBack(game));
+            var name = Path.GetFileName(offer.Entry);
+            StatusText = $"Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.";
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
+        {
+            StatusText = ex.Message;
+        }
+        await ReloadModsAsync();
     }
 
     [RelayCommand]

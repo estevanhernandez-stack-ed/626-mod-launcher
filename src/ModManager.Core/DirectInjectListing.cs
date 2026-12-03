@@ -27,7 +27,15 @@ public static class DirectInjectListing
             // A held row is judged by its HELD copy: a 626 mod held while the game's original is live at the same path is
             // still the mod, and a game file an older build moved aside is still the game's.
             .Concat(DirectInject.ListDisabled(Holding(game))
-                .Select(d => Row(d, enabled: false, placed, copyRoot: Path.Combine(Holding(game), EnginePresets.Slugify(d.Name)))))
+                .Select(d =>
+                {
+                    var row = Row(d, enabled: false, placed, copyRoot: Path.Combine(Holding(game), EnginePresets.Slugify(d.Name)));
+                    // Its turn-off put the game's original back and that original is still live: the held copy is the
+                    // one that sat over it, never the original.
+                    row.HeldOverOriginal = row.IsBase && folder is not null
+                        && DirectInject.RestoredEntries(Holding(game), d.Name, folder).Count > 0;
+                    return row;
+                }))
             .ToList();
     }
 

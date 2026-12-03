@@ -183,6 +183,11 @@ public static class DirectInject
     /// turn-off can swap it back. Vanilla leaves such a file to the turn-off rather than moving it bare.</summary>
     public static bool HasStashedOriginal(string playFolder, string entry) => OriginalBatch(playFolder, entry) is not null;
 
+    /// <summary>Where the game's original of <paramref name="entry"/> is kept in the play folder's own replaced store: the
+    /// copy a turn-off swaps back in. Null when there is none. Read-only.</summary>
+    public static string? StashedOriginal(string playFolder, string entry)
+        => OriginalBatch(playFolder, entry) is { } batch ? Path.Combine(batch, entry) : null;
+
     private static string? TryHash(string file)
     {
         try { return RestorePoints.FileTally.Sha256(file); }
@@ -627,6 +632,11 @@ public static class DirectInject
         Directory.CreateDirectory(playFolder);
         string? batch = null;
         string Batch() => batch ??= ReplacedStore.NewBatch(replacedRoot);
+        // The Steam build the game is on, read once and only when something is replaced: it is what later tells an edit
+        // made in place from a patch's new copy of the same file (EditedGameFile).
+        var buildRead = false;
+        string? build = null;
+        string? Build() { if (!buildRead) { buildRead = true; build = SteamInstall.BuildIdFor(playFolder); } return build; }
 
         foreach (var item in plan.ToAdd)
         {
@@ -646,6 +656,7 @@ public static class DirectInject
                 manifest.Add(new ReplacedStore.ReplacedEntry(col.ExistingPath, col.RelPath, DateTime.UtcNow)
                 {
                     PlacedSha256 = TryHash(col.ExistingPath),
+                    PlacedBuildId = Build(),
                 });
                 result.Updated.Add(col.RelPath);
             }

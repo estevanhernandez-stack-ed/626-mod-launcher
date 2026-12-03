@@ -95,7 +95,9 @@ The string-contains assertion is what protects you — without it, the round-tri
 - Replaced-store manifest `__626replaced.json` `placedSha256` (`src/ModManager.Core/ReplacedStore.cs` —
   `ReplacedEntry.PlacedSha256`, the hash of the file 626 put in place, so provenance can tell 626's file from the game's
   own after a verify or patch; `null` on records from older builds; covered by
-  `ProvenanceByContentTests.The_manifest_records_the_placed_hash_in_camelCase`)
+  `ProvenanceByContentTests.The_manifest_records_the_placed_hash_in_camelCase`), and `placedBuildId`, the Steam build the
+  game was on when 626 placed the file, so an edit made in place can be told from a patch's new copy (`null` off Steam and
+  on older records; covered by `EditedGameFileTests.The_install_records_the_build_it_placed_the_file_under_in_camelCase`)
 
 - Direct-inject holding record `__626mod.json` `restored` list (`src/ModManager.Core/DirectInject.cs` — `DisabledMeta.Restored`,
   `[{ entry, batch }]`: the game originals a turn-off swapped back in from `<play>/_626/replaced/<batch>/`, `null` on a
