@@ -34,6 +34,9 @@ public sealed record KnownGoodDiff(
     }
 }
 
+/// <summary>The offer to go back to the last known good setup: the chip's sentence and its button.</summary>
+public sealed record KnownGoodOffer(string Detail, string ActionLabel);
+
 /// <summary>
 /// "What broke", first slice (research backlog 2026-10-16, bet 3). <see cref="LaunchVerification"/> already knows
 /// whether a launch's loaders ran. When every one did, on a modded launch, the setup is stamped as last known good. When
@@ -41,8 +44,8 @@ public sealed record KnownGoodDiff(
 /// these mods were turned on, these turned off or removed. That answers "what did I change?", the question a broken
 /// launch leaves.
 ///
-/// <para>Read-only. It records and compares; it never toggles. Going back to the known good setup is the next slice,
-/// and will go through the same reversible toggles as a row. Stored per game at <c>&lt;dataDir&gt;/known-good.json</c>,
+/// <para>The first slice is read-only: it records and compares. The second (<see cref="BackPlan"/>, <see cref="Offer"/>)
+/// goes back to the known good setup, only on the user's click, as a list of the same reversible toggles a loadout uses. Stored per game at <c>&lt;dataDir&gt;/known-good.json</c>,
 /// camelCase, atomic; a missing or torn file reads as "no known good yet", never as an error.</para>
 /// </summary>
 public static class KnownGood
@@ -89,6 +92,43 @@ public static class KnownGood
     {
         if (then is null || outcomes is null || !outcomes.Any(o => o.Verdict == LoadVerdict.DidNotRun)) return line;
         return Since(then, now, gameExeUtcNow).Describe() is { } changed ? $"{line} {changed}".Trim() : line;
+    }
+
+    /// <summary>The toggles that take the current mods back to <paramref name="then"/>: off for each mod on now that was not
+    /// on then, on for each that was on then and is present but off now. Disables first, since turning something off can
+    /// only make room. The rules a loadout follows (<see cref="Scanner.ProfilePlan"/>): a loader keeps its own warning, the
+    /// game's own files are never in it, a folder another tool owns is not 626's to change. A removed mod is not there to
+    /// turn on, so it is not in the plan; <see cref="Offer"/> says so.</summary>
+    public static IReadOnlyList<(Mod Mod, bool Enable)> BackPlan(KnownGoodSetup then, IEnumerable<Mod> now)
+    {
+        var wasOn = then.Enabled.ToHashSet();
+        var plan = new List<(Mod Mod, bool Enable)>();
+        foreach (var m in now)
+        {
+            if (m.ReadOnly || m.IsBase || m.IsLoader || m.Location == ProxyLoaderRows.LocationTag) continue;
+            var want = wasOn.Contains(new KnownGoodMod(m.Location ?? "", m.Name));
+            if (m.Enabled != want) plan.Add((m, want));
+        }
+        return plan.OrderBy(p => p.Enable).ThenBy(p => p.Mod.Name, StringComparer.OrdinalIgnoreCase).ToList();
+    }
+
+    /// <summary>The LAST GOOD chip's offer, or null when there is no known good setup or going back would toggle nothing.
+    /// The caller decides WHEN to ask (after a modded launch where a loader did not run); this decides what it says.</summary>
+    public static KnownGoodOffer? Offer(KnownGoodSetup? then, IEnumerable<Mod> now, DateTime? gameExeUtcNow)
+    {
+        if (then is null) return null;
+        var mods = now.ToList();
+        if (BackPlan(then, mods).Count == 0) return null;
+        var diff = Since(then, mods, gameExeUtcNow);
+        var detail = "A mod loader didn't run on your last launch. " + (diff.Describe() ?? "");
+        if (diff.Removed.Count > 0)
+            detail += diff.Removed.Count == 1
+                ? $" {diff.Removed[0]} was removed, so going back can't bring it back."
+                : $" {List(diff.Removed)} were removed, so going back can't bring them back.";
+        if (diff.GameUpdated)
+            detail += " The game updated since, so going back may not be enough on its own.";
+        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture);
+        return new KnownGoodOffer(detail.Trim(), $"Go back to the {when} setup");
     }
 
     public static KnownGoodSetup? Load(string dataDir)

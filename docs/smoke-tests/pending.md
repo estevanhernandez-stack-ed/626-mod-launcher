@@ -2905,3 +2905,18 @@ where a loader did NOT run, the status line adds "Since mods last loaded cleanly
 2. Turn one mod on or off. Rename `Game\Binaries\Win64\dwmapi.dll` to `dwmapi.dll.off` by hand (simulates the loader not
    running), Play modded, quit. The status line names the mod you changed after "Since mods last loaded cleanly on ...".
 3. Rename `dwmapi.dll.off` back and undo the mod change. The next clean launch re-stamps.
+
+## What broke, second slice: the LAST GOOD chip
+
+Shipped: after a modded launch where a loader did NOT run, and only for that game in that session, the strip shows LAST
+GOOD (`StateChip.last-good`) when going back to the last known good setup would toggle something. Its button, "Go back to
+the <date> setup", turns off what was turned on since and turns on what was turned off, through the loadout path's
+reversible toggles (ban-risk ask first when it turns anything on). A removed mod is named as not coming back; a game update
+is named as possibly not enough. Not shown while stepped aside. Any UE4SS game works; ACE COMBAT 8 is the live one.
+
+1. With a fresh `known-good.json` from a clean modded launch (first slice, step 1), turn one mod on and another off.
+2. Rename `Game\Binaries\Win64\dwmapi.dll` to `dwmapi.dll.off` by hand, Play modded, quit. The strip shows LAST GOOD naming
+   both changes, and the button reads "Go back to the <date> setup".
+3. Click it. The mod you turned on is off (in holding, not deleted), the one you turned off is on, the chip clears, the
+   status line says how many changes and to launch to check.
+4. Rename `dwmapi.dll.off` back. The next clean modded launch re-stamps, and the chip does not return.

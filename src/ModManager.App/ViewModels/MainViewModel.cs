@@ -417,6 +417,11 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial string? BrokenOnUpdateMessage { get; set; }
     private IReadOnlyList<BrokenMod> _brokenMods = Array.Empty<BrokenMod>();
 
+    /// <summary>What broke, second slice: the LAST GOOD chip's offer (<see cref="KnownGood.Offer"/>). Only computed for the
+    /// game whose last modded launch this session had a loader that did not run (<see cref="_loaderDidNotRunGameId"/>).</summary>
+    [ObservableProperty] public partial KnownGoodOffer? LastGoodOffer { get; set; }
+    private string? _loaderDidNotRunGameId;
+
     // The executable write time "Mark as checked" records.
     private DateTime? _staleLoaderExeUtc;
 
@@ -564,6 +569,7 @@ public sealed partial class MainViewModel : ObservableObject
         SteamMessage = SteamBuildMessage,
         StaleLoader = StaleLoaderMessage,
         BrokenOnUpdate = BrokenOnUpdateMessage,
+        LastGood = LastGoodOffer,
         LoadOrderPrefixed = LoadOrderPrefixMessage,
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
@@ -636,6 +642,7 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnCoopLauncherMissingChanged(bool value) => RebuildStateChips();
     partial void OnStaleLoaderMessageChanged(string? value) => RebuildStateChips();
     partial void OnBrokenOnUpdateMessageChanged(string? value) => RebuildStateChips();
+    partial void OnLastGoodOfferChanged(KnownGoodOffer? value) => RebuildStateChips();
     partial void OnLoadOrderPrefixMessageChanged(string? value) => RebuildStateChips();
 
     /// <summary>Set or clear (Auto = null) a mod's MP-compat override, persist it, refresh the badge + summary.</summary>
@@ -921,6 +928,7 @@ public sealed partial class MainViewModel : ObservableObject
             StaleLoaderMessage = null;
             BrokenOnUpdateMessage = null;
             _brokenMods = Array.Empty<BrokenMod>();
+            LastGoodOffer = null;
             LoadOrderPrefixMessage = null;
             OnPropertyChanged(nameof(HasTools));
             OnPropertyChanged(nameof(HasMissingTools));
@@ -1180,6 +1188,9 @@ public sealed partial class MainViewModel : ObservableObject
                 ? await Task.Run(() => BrokenModLogs.Find(DirectInjectListing.PlayFolder(loaderCtx.GameRoot), exeUtc))
                 : Array.Empty<BrokenMod>();
             BrokenOnUpdateMessage = BrokenModLogs.Summary(_brokenMods, exeUtc);
+
+            // What broke, second slice: recomputed on every reload, so a toggle that makes going back a no-op clears it.
+            LastGoodOffer = await Task.Run(() => LastGoodOfferFor(loaderCtx, exeUtc));
 
             // Patch Day. While mods are stepped aside a live scan sees no loaders (their proxies sit in holding
             // folders), so the verdict reads the stash's named proxies by their held files' dates instead (D7).
@@ -2120,6 +2131,38 @@ public sealed partial class MainViewModel : ObservableObject
             : $"Set {done} aside; {string.Join(", ", refused.Select(r => r.Name))} couldn't be moved ({refused[0].Error}).";
     }
 
+    /// <summary>The LAST GOOD offer for <paramref name="ctx"/>, or null unless its last modded launch this session had a
+    /// loader that did not run. Best effort: a torn known-good file or a listing error reads as no offer.</summary>
+    private KnownGoodOffer? LastGoodOfferFor(GameContext ctx, DateTime? exeUtc)
+    {
+        if (!string.Equals(_loaderDidNotRunGameId, ctx.Game.Id, StringComparison.Ordinal)) return null;
+        try { return KnownGood.Offer(KnownGood.Load(ctx.DataDir), ModListing.Resolve(ctx.Game), exeUtc); }
+        catch { return null; }
+    }
+
+    /// <summary>The LAST GOOD chip's action: back to the last setup where every loader ran, through the same reversible
+    /// toggles a loadout uses (turned off = moved to holding, nothing deleted), behind the ban-risk ask when it turns
+    /// anything on. Only ever on the user's click.</summary>
+    [RelayCommand]
+    private async Task GoBackToKnownGoodAsync()
+    {
+        if (_ctx?.Game is null) return;
+        var ctx = _ctx;
+        var then = KnownGood.Load(ctx.DataDir);
+        if (then is null) return;
+        var plan = await Task.Run(() => KnownGood.BackPlan(then, ModListing.Resolve(ctx.Game)));
+        if (plan.Count == 0) { LastGoodOffer = null; return; }
+        if (plan.Any(p => p.Enable) && !await GateBanRiskEnableAsync()) return;
+        var failed = await Scanner.ApplyProfilePlanAsync(plan, ctx);
+        await ReloadModsAsync();
+        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture);
+        var done = plan.Count - failed.Count;
+        StatusText = failed.Count == 0
+            ? $"Back to your {when} setup: {done} change{(done == 1 ? "" : "s")}. Launch to check it loads; any mod can be turned back on from its row."
+            : $"Made {done} of {plan.Count} changes back to your {when} setup; "
+              + string.Join(", ", failed.Select(f => f.Mod.Name)) + $" couldn't be changed ({failed[0].Error}).";
+    }
+
     [RelayCommand]
     private void MarkLoadersChecked()
     {
@@ -2525,21 +2568,36 @@ public sealed partial class MainViewModel : ObservableObject
         _ = Task.Run(async () =>
         {
             var (line, outcomes) = await new Services.LaunchVerifier().WatchWithOutcomesAsync(ctx, launchedUtc);
+            KnownGoodOffer? offer = null;
             // "What broke", first slice: a modded launch where every loader ran is stamped as the last known good setup;
             // one where a loader did not run gets what changed since then on its status line. Read-only, best effort.
             try
             {
                 var exeUtc = StaleLoaders.GameExecutable(ctx)?.Utc;
                 if (KnownGood.ShouldStamp(outcomes, mode))
+                {
                     KnownGood.Save(ctx.DataDir, KnownGood.Snapshot(ModListing.Resolve(ctx.Game), exeUtc, DateTime.UtcNow));
+                    if (string.Equals(_loaderDidNotRunGameId, ctx.Game.Id, StringComparison.Ordinal)) _loaderDidNotRunGameId = null;
+                }
                 else
+                {
                     line = KnownGood.Explain(line, outcomes, KnownGood.Load(ctx.DataDir), ModListing.Resolve(ctx.Game), exeUtc);
+                    // Second slice: a modded launch where a loader did not run arms the LAST GOOD offer for this game.
+                    if (mode == LaunchMode.Modded && outcomes is not null && outcomes.Any(o => o.Verdict == LoadVerdict.DidNotRun))
+                        _loaderDidNotRunGameId = ctx.Game.Id;
+                }
+                offer = LastGoodOfferFor(ctx, exeUtc);
             }
             catch { /* the plain verifier line still shows */ }
-            if (string.IsNullOrEmpty(line)) return;
+            void Finish()
+            {
+                // Only the game this launch was for: the user may have switched while it was watched.
+                if (ReferenceEquals(_ctx, ctx)) LastGoodOffer = offer;
+                if (!string.IsNullOrEmpty(line)) StatusText = line;
+            }
             // Back to the UI thread the same way every other background finisher here does.
-            if (_dispatcherQueue is { } dq) dq.TryEnqueue(() => StatusText = line);
-            else StatusText = line;
+            if (_dispatcherQueue is { } dq) dq.TryEnqueue(Finish);
+            else Finish();
         });
     }
 
