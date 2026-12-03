@@ -51,7 +51,12 @@ public sealed class LaunchVerifier
             var evidence = BuildEvidence(ctx, modules);
             if (evidence.Count == 0) return none;
 
-            var outcomes = LaunchVerification.ForAll(launchedUtc, evidence);
+            IReadOnlyList<LoaderOutcome> outcomes = LaunchVerification.ForAll(launchedUtc, evidence);
+#if DEBUG
+            // Smoke-test switch, debug builds only (Store and Release never compile this read; check-store-seal.ps1 fails
+            // if the variable name reaches the Store build). See docs/smoke-tests/pending.md, "Getting a did-not-run launch".
+            outcomes = LaunchVerification.Forced(outcomes, Environment.GetEnvironmentVariable("MODMANAGER_TEST_LOADER_VERDICT"));
+#endif
             return (LaunchVerification.Summarize(ctx.Game.GameName ?? "The game", outcomes), outcomes);
         }
         catch (OperationCanceledException) { return none; }

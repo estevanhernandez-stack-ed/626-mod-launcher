@@ -2918,6 +2918,25 @@ The real-world case is anti-cheat refusing the proxy: Elden Ring in modded mode 
 EAC starts and blocks `dinput8.dll`. That is a ban-risk game with mod files present under EAC, so it runs only on Este's
 explicit go-ahead, offline, and never as a routine step.
 
+**The test switch (debug builds only).** Start a Debug build with `MODMANAGER_TEST_LOADER_VERDICT=didnotrun` in its
+environment and every loader the verifier checks reads as not run, with "(forced by a debug test switch)" in the status
+line. The loader still really runs; only the verdict is rewritten, so nothing about the game is touched. Store and Release
+builds never compile the read, and `check-store-seal.ps1` fails if the variable name reaches the Store build. Close that
+app instance when done: the switch lasts as long as the process.
+
+```powershell
+$env:MODMANAGER_TEST_LOADER_VERDICT = "didnotrun"
+Start-Process src\ModManager.Appind\Debug
+et10.0-windows10.0.19041.0\ModManager.App.exe
+```
+
+**Run 2026-12-03 on AC8 with the switch, both slices passing.** Line Trace off and Split Screen on, Play modded: status read
+"UE4SS did not load (forced by a debug test switch). Since mods last loaded cleanly on Nov 29: you turned on SplitScreenMod;
+turned off LineTraceMod." The strip showed `StateChip.last-good` with the same sentence and "Go back to the Nov 29 setup".
+Clicked: "Back to your Nov 29 setup: 2 changes. ...", the chip cleared, `list_mods` showed Line Trace on and Split Screen off
+(the pre-smoke state), and `known-good.json` kept its Nov 29 stamp. The names are on-disk names (`SplitScreenMod`), not
+display titles; slice 1 always read them that way.
+
 ## What broke, second slice: the LAST GOOD chip
 
 Shipped: after a modded launch where a loader did NOT run, and only for that game in that session, the strip shows LAST

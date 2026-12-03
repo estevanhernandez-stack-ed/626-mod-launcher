@@ -102,6 +102,14 @@ public static class LaunchVerification
     public static IReadOnlyList<LoaderOutcome> ForAll(DateTime launchedUtc, IEnumerable<LoaderEvidence>? evidence)
         => (evidence ?? Array.Empty<LoaderEvidence>()).Select(e => For(launchedUtc, e)).ToList();
 
+    /// <summary>The smoke-test rewrite: <c>didnotrun</c> turns every checked loader into DidNotRun, so What broke's status
+    /// line and LAST GOOD chip can be seen without anti-cheat refusing a proxy. Any other value returns the outcomes as
+    /// they are. The App applies this only in a DEBUG build; nothing here reads the environment.</summary>
+    public static IReadOnlyList<LoaderOutcome> Forced(IReadOnlyList<LoaderOutcome> outcomes, string? value)
+        => string.Equals(value?.Trim(), "didnotrun", StringComparison.OrdinalIgnoreCase)
+            ? outcomes.Select(o => new LoaderOutcome(o.Name, LoadVerdict.DidNotRun, $"{o.Name} did not load (forced by a debug test switch).")).ToList()
+            : outcomes;
+
     /// <summary>One line for the status bar. Leads with the bad news, because that is the only part
     /// worth interrupting someone for; says nothing at all when everything ran, because a launcher
     /// congratulating itself after every launch is noise.</summary>
