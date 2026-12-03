@@ -41,14 +41,16 @@ public class EditedGameFileTests : IDisposable
 
     private GameEntry Game() => new() { Id = "er-edit", GameName = "ER", Engine = "fromsoft", GameRoot = GameRoot, DataDir = DataDir, SteamAppId = AppId };
 
-    private void InstallModded()
+    private void InstallModded() => Install(Modded);
+
+    private void Install(byte[] bytes)
     {
         var staging = Path.Combine(_root, "drop");
         Directory.CreateDirectory(staging);
-        File.WriteAllBytes(Path.Combine(staging, Reg), Modded);
+        File.WriteAllBytes(Path.Combine(staging, Reg), bytes);
         var plan = DirectInject.Plan(Play, new[] { Path.Combine(staging, Reg) });
         DirectInject.Execute(Play, DirectInject.ReplacedRoot(Play), plan, new HashSet<string>(new[] { Reg }));
-        Assert.Equal(Modded, File.ReadAllBytes(RegPath));
+        Assert.Equal(bytes, File.ReadAllBytes(RegPath));
     }
 
     private string Batch() => Directory.GetDirectories(DirectInject.ReplacedRoot(Play)).Single();
@@ -144,6 +146,64 @@ public class EditedGameFileTests : IDisposable
     {
         File.WriteAllBytes(RegPath, Edited);             // edited by hand, 626 never touched it: no stash, no record
         Assert.Null(EditedGameFile.Offer(Game()));
+    }
+
+    // ---------- two builds, two batches (reversibility audit) ----------
+    // A patch that ships only regulation.bin leaves the executable's date alone, so the date rule that picks the original
+    // can't see it. The build recorded on each stash is what picks the original for the build installed now.
+
+    private static readonly byte[] VanillaB = { 7, 7, 7, 1 };
+    private static readonly byte[] ModdedB = { 9, 9, 9, 8 };
+
+    /// <summary>Mod under build 100, a regulation-only patch to 101 (Steam overwrites the live file, the exe is untouched),
+    /// then the mod's update installed under 101: batch 1 holds vanilla 100, batch 2 vanilla 101.</summary>
+    private void ModThenRegulationOnlyPatchThenUpdate()
+    {
+        InstallModded();
+        SetBuild("101");
+        File.WriteAllBytes(RegPath, VanillaB);
+        Install(ModdedB);
+        Assert.Equal(2, Directory.GetDirectories(DirectInject.ReplacedRoot(Play)).Length);
+    }
+
+    [Fact]
+    public void After_a_regulation_only_patch_the_patched_original_is_not_an_edit()
+    {
+        ModThenRegulationOnlyPatchThenUpdate();
+        File.WriteAllBytes(RegPath, VanillaB);           // Steam's verify puts 101's file back
+        Assert.Null(EditedGameFile.Offer(Game()));
+    }
+
+    [Fact]
+    public void After_a_regulation_only_patch_putting_an_edit_back_restores_the_current_builds_original()
+    {
+        ModThenRegulationOnlyPatchThenUpdate();
+        File.WriteAllBytes(RegPath, Edited);
+
+        Assert.NotNull(EditedGameFile.Offer(Game()));
+        EditedGameFile.PutOriginalBack(Game());
+
+        Assert.Equal(VanillaB, File.ReadAllBytes(RegPath));   // 101's file, never 100's
+    }
+
+    [Fact]
+    public void After_a_regulation_only_patch_turning_the_mod_off_restores_the_current_builds_original()
+    {
+        ModThenRegulationOnlyPatchThenUpdate();
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);
+        Assert.Equal(VanillaB, File.ReadAllBytes(RegPath));
+    }
+
+    [Fact]
+    public void After_a_patch_that_left_regulation_alone_the_original_is_still_the_first_one_not_the_mods_old_copy()
+    {
+        InstallModded();
+        SetBuild("101");                                 // the patch did not touch regulation.bin: the mod stays live
+        Install(ModdedB);                                // batch 2 stashes the OLD MOD copy, under build 101
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);
+
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
     }
 
     // ---------- the action ----------

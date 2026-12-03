@@ -36,29 +36,35 @@ public static class EditedGameFile
             var build = string.IsNullOrWhiteSpace(liveBuild) ? SteamInstall.BuildIdFor(game.GameRoot, game.SteamAppId) : liveBuild.Trim();
             if (build is null) return null;
 
-            var held = DirectInject.ListDisabled(DirectInjectListing.Holding(game)).Select(h => h.Name).ToHashSet(StringComparer.Ordinal);
+            var holding = DirectInjectListing.Holding(game);
             List<(ReplacedStore.ReplacedEntry Entry, string BatchDir)>? records = null;
             foreach (var mod in DirectInjectListing.Enabled(folder))
             {
-                // A held copy under the same name would make the turn-off refuse; no offer it can't keep.
-                if (held.Contains(mod.Name)) continue;
+                // Anything held in the folder this mod would turn off into makes the turn-off refuse (names merge by
+                // slug): no offer it can't keep.
+                if (HoldingFolder.HoldsFiles(Path.Combine(holding, EnginePresets.Slugify(mod.Name)), "__626mod.json")) continue;
                 foreach (var entry in mod.Entries.Where(BaseGameFiles.IsDirectInjectGameFileName))
                 {
                     var live = Path.Combine(folder, entry);
                     if (!File.Exists(live) || DirectInject.StashedOriginal(folder, entry) is not { } original) continue;
 
                     records ??= ReplacedStore.ReadAllWithBatch(DirectInject.ReplacedRoot(folder)).ToList();
-                    var mine = records.Where(r => Norm(r.Entry.RelPath) == Norm(entry)).Select(r => r.Entry).ToList();
-                    // The last time 626 placed this file, and the build it was placed under. No build recorded: locked.
-                    var last = mine.OrderBy(r => r.TakenUtc).LastOrDefault();
-                    if (last?.PlacedBuildId is not { Length: > 0 } placedUnder
-                        || !string.Equals(placedUnder, build, StringComparison.OrdinalIgnoreCase)) continue;
+                    var mine = records.Where(r => Norm(r.Entry.RelPath) == Norm(entry)).ToList();
+                    // The original that would swap in was stashed under THIS build, and no placement since was under
+                    // another one. Checked on the very batch the swap takes it from: a later record's build says nothing
+                    // about an older stash (a regulation-only patch leaves the executable's date alone). No build: locked.
+                    var batchDir = Path.GetDirectoryName(original);
+                    var source = mine.FirstOrDefault(r => SamePath(r.BatchDir, batchDir)).Entry;
+                    if (source?.PlacedBuildId is not { Length: > 0 } stashedUnder
+                        || !string.Equals(stashedUnder, build, StringComparison.OrdinalIgnoreCase)
+                        || mine.Any(r => r.Entry.TakenUtc >= source.TakenUtc
+                                         && !string.Equals(r.Entry.PlacedBuildId, build, StringComparison.OrdinalIgnoreCase))) continue;
 
                     var sha = FileTally.Sha256(live);
-                    // The original itself (Steam's verify), or a file 626 placed: not an edit, and the toggle already
-                    // handles a 626 file.
-                    if (string.Equals(sha, FileTally.Sha256(original), StringComparison.OrdinalIgnoreCase)) continue;
-                    if (mine.Any(r => string.Equals(r.PlacedSha256, sha, StringComparison.OrdinalIgnoreCase))) continue;
+                    // Any copy 626 stashed (the game's file of some build), or a file 626 placed: not an edit, and the
+                    // toggle already handles a 626 file.
+                    if (mine.Any(r => string.Equals(TryHash(Path.Combine(r.BatchDir, r.Entry.RelPath)), sha, StringComparison.OrdinalIgnoreCase))) continue;
+                    if (mine.Any(r => string.Equals(r.Entry.PlacedSha256, sha, StringComparison.OrdinalIgnoreCase))) continue;
 
                     var name = Path.GetFileName(entry);
                     return new EditedGameFileOffer(entry, mod.Name,
@@ -84,6 +90,19 @@ public static class EditedGameFile
         var mod = DirectInjectListing.Enabled(folder).First(m => m.Name == offer.ModName);
         DirectInject.Disable(folder, DirectInjectListing.Holding(game), mod);
         return offer;
+    }
+
+    private static bool SamePath(string? a, string? b)
+    {
+        if (a is null || b is null) return false;
+        try { return string.Equals(Path.TrimEndingDirectorySeparator(Path.GetFullPath(a)), Path.TrimEndingDirectorySeparator(Path.GetFullPath(b)), StringComparison.OrdinalIgnoreCase); }
+        catch { return false; }
+    }
+
+    private static string? TryHash(string path)
+    {
+        try { return File.Exists(path) ? FileTally.Sha256(path) : null; }
+        catch { return null; }
     }
 
     private static string Norm(string? p) => (p ?? "").Replace('\\', '/').Trim('/').ToLowerInvariant();

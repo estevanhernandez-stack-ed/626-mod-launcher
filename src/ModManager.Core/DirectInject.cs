@@ -173,6 +173,18 @@ public static class DirectInject
             .OrderBy(x => x.Hit!.TakenUtc).ThenBy(x => Path.GetFileName(x.Dir), StringComparer.Ordinal)
             .ToList();
         if (candidates.Count == 0) return null;
+        // A patch that ships only a new copy of the file leaves the executable's date alone, so the date rule below can't
+        // see it. Where builds were recorded, the original for the build installed NOW is the earliest copy stashed under
+        // that build which is not a file 626 placed (an older copy of the mod, stashed by an update, is the mod's).
+        if (candidates.Any(x => x.Hit!.PlacedBuildId is { Length: > 0 }) && SteamInstall.BuildIdFor(playFolder) is { } liveBuild)
+        {
+            var placed = candidates.Select(x => x.Hit!.PlacedSha256).Where(h => h is { Length: > 0 })
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var sameBuild = candidates.FirstOrDefault(x =>
+                string.Equals(x.Hit!.PlacedBuildId, liveBuild, StringComparison.OrdinalIgnoreCase)
+                && TryHash(Path.Combine(x.Dir, x.Hit.RelPath)) is { } sha && !placed.Contains(sha));
+            if (sameBuild.Dir is not null) return sameBuild.Dir;
+        }
         var parent = Path.GetDirectoryName(playFolder);
         var exe = StaleLoaders.GameExecutable(parent is null ? new[] { playFolder } : new[] { playFolder, parent });
         var afterPatch = exe is { } e ? candidates.FirstOrDefault(x => x.Hit!.TakenUtc >= e.Utc) : default;
