@@ -178,7 +178,9 @@ public static class DirectInject
         // that build which is not a file 626 placed (an older copy of the mod, stashed by an update, is the mod's).
         if (candidates.Any(x => x.Hit!.PlacedBuildId is { Length: > 0 }) && SteamInstall.BuildIdFor(playFolder) is { } liveBuild)
         {
-            var placed = candidates.Select(x => x.Hit!.PlacedSha256).Where(h => h is { Length: > 0 })
+            // Every placed hash recorded for the entry, including batches whose stash is swapped out or gone.
+            var placed = batches.SelectMany(b => ReplacedStore.ReadBatch(b)).Where(e => NormEntry(e.RelPath) == rel)
+                .Select(e => e.PlacedSha256).Where(h => h is { Length: > 0 })
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             var sameBuild = candidates.FirstOrDefault(x =>
                 string.Equals(x.Hit!.PlacedBuildId, liveBuild, StringComparison.OrdinalIgnoreCase)
