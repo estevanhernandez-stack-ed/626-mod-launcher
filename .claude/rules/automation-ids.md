@@ -309,3 +309,6 @@ with no idea what the control was supposed to be called.
 
 Added with Patch Day's broken-mod detection: the strip chip `StateChip.broke-on-update` (bound off the Core chip id, like
 every strip chip) and its action through the singleton `StateChipAction`. Not walked on a live tree yet.
+
+Added with What broke's second slice: the strip chip `StateChip.last-good` (bound off the Core chip id) and its action
+"Go back to the <date> setup" through the singleton `StateChipAction`. Not walked on a live tree yet.

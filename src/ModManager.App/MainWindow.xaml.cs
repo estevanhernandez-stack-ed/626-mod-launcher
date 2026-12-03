@@ -1882,6 +1882,8 @@ public sealed partial class MainWindow : Window
             case "stale-loader": ViewModel.MarkLoadersCheckedCommand.Execute(null); break;
             // Sets the mods whose logs failed after the update aside; the reversible toggle, on the user's click only.
             case "broke-on-update": ViewModel.SetAsideBrokenModsCommand.Execute(null); break;
+            // Back to the last setup where every loader ran; the loadout path's reversible toggles, on the user's click only.
+            case "last-good": ViewModel.GoBackToKnownGoodCommand.Execute(null); break;
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
             case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
             case "framework-missing": _ = OfferMissingFrameworkAsync(); break;
