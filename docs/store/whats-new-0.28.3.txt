@@ -1,0 +1,5 @@
+Version 0.28.3
+
+• Elden Ring's own regulation.bin now shows in your mod list by its file name, beside the chip that says it's part of the game, instead of reading like a mod you installed.
+
+• The warning strip no longer says a mod loader is missing when none of your mods load through it. On a loose-file Elden Ring setup it used to report Mod Engine 2 missing while the status line said it wasn't needed.
