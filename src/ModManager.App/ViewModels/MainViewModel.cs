@@ -2193,10 +2193,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             status = ex.Message;
         }
-        // After the reload, which writes its own "Detected N mods" line: set first, the message never showed (real-game
-        // smoke, 2026-12-03).
-        await ReloadModsAsync();
-        StatusText = status;
+        await RefreshThenSayAsync(status);
     }
 
     [RelayCommand]
@@ -2210,6 +2207,16 @@ public sealed partial class MainViewModel : ObservableObject
 
     /// <summary>Public reload hook for dialogs that change mod state (e.g. loading a profile).</summary>
     public Task RefreshAsync() => ReloadModsAsync();
+
+    /// <summary>Reload, THEN show <paramref name="status"/>. The reload writes its own "Detected N mods" / "N of M
+    /// enabled" line, so a message set before it is gone before anyone reads it: the EDITED chip's put-back line never
+    /// showed on the real-game smoke (2026-12-03), and five other commands had the same order. Use this for any
+    /// command whose result is a status line and a reload.</summary>
+    public async Task RefreshThenSayAsync(string status)
+    {
+        await ReloadModsAsync();
+        StatusText = status;
+    }
 
     /// <summary>Apply a saved profile through the ban-risk gate. Loading a profile is a bulk enable
     /// (it can flip mods ON), so it goes through <see cref="GateBanRiskEnableAsync"/> ONCE before
@@ -2256,10 +2263,9 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var r = VortexTakeover.TakeOver(_ctx.DataDir, _ctx.GameRoot, folderAbs);
-            StatusText = r.Success
+            await RefreshThenSayAsync(r.Success
                 ? $"Took over {System.IO.Path.GetFileName(folderAbs.TrimEnd('\\', '/'))} — you manage it here now."
-                : $"Couldn't take over the folder: {r.Error}";
-            await ReloadModsAsync();
+                : $"Couldn't take over the folder: {r.Error}");
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -2275,8 +2281,7 @@ public sealed partial class MainViewModel : ObservableObject
             var targets = OwnedLocations.Concat(ReDeployedLocations).Distinct().ToList();
             var results = VortexTakeover.TakeOverGame(_ctx.DataDir, _ctx.GameRoot, targets);
             var ok = results.Count(x => x.Success);
-            StatusText = $"Took over {ok} folder{(ok == 1 ? "" : "s")} for {_ctx.Game.GameName} — you manage them here now.";
-            await ReloadModsAsync();
+            await RefreshThenSayAsync($"Took over {ok} folder{(ok == 1 ? "" : "s")} for {_ctx.Game.GameName} — you manage them here now.");
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -3271,10 +3276,9 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var n = (await Scanner.Md5IdentifyArchivesAsync(_ctx, source, archives)).Matched;
-            StatusText = n > 0
+            await RefreshThenSayAsync(n > 0
                 ? $"Backfilled {n} mod{(n == 1 ? "" : "s")} from {archives.Count} Nexus archive(s)."
-                : $"Scanned {archives.Count} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).";
-            await ReloadModsAsync();
+                : $"Scanned {archives.Count} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).");
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -4181,10 +4185,9 @@ public sealed partial class MainViewModel : ObservableObject
         }
 
         var adoptedCount = writes.Select(w => w.ModKey).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-        StatusText = adoptedCount == 1
+        await RefreshThenSayAsync(adoptedCount == 1
             ? "Adopted 1 mod. Your files were not moved."
-            : $"Adopted {adoptedCount} mods. Your files were not moved.";
-        await ReloadModsAsync();
+            : $"Adopted {adoptedCount} mods. Your files were not moved.");
 
         return writes.Select(w => w.ModKey).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
     }

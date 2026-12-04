@@ -1047,8 +1047,7 @@ public sealed partial class MainWindow : Window
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
 
-        ViewModel.StatusText = ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path);
-        await ViewModel.RefreshAsync();
+        await ViewModel.RefreshThenSayAsync(ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path));
     }
 
     private async void OnAddMods(object sender, RoutedEventArgs e)
