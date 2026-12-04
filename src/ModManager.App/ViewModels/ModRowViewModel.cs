@@ -65,7 +65,9 @@ public sealed partial class ModRowViewModel : ObservableObject
     public string GameFileChipAutomationName => $"Game file: {DisplayName}";
     public string GameFileTooltip => Enabled
         ? "Part of the game, so 626 won't turn it off."
-        : "Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.";
+        : Mod.HeldOverOriginal
+            ? "Your copy, kept while the game's original is in place. Turn it on to bring it back."
+            : "Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.";
 
     // Load-order mode: show the position number (editable), hide the normal row controls/art.
     [ObservableProperty]

@@ -35,10 +35,14 @@ public static class ReplacedStore
     /// <para><see cref="PlacedSha256"/> is the hash of the file 626 put in its place, recorded at install. It is what lets
     /// provenance ask whether the file there NOW is 626's: after Steam's verify or a patch puts the game's own file back,
     /// the path is still recorded but the file is not the one 626 placed (<see cref="BaseGameFiles.Placed"/>). Null on a
-    /// record from an older build.</para></summary>
+    /// record from an older build.</para>
+    /// <para><see cref="PlacedBuildId"/> is the Steam build the game was on when 626 placed the file. A patch that ships
+    /// only a new copy of a game file is byte-for-byte indistinguishable from an edit made in place; the build is what
+    /// tells them apart (<see cref="EditedGameFile"/>). Null off Steam and on a record from an older build.</para></summary>
     public sealed record ReplacedEntry(string OriginalPath, string RelPath, DateTime TakenUtc)
     {
         public string? PlacedSha256 { get; init; }
+        public string? PlacedBuildId { get; init; }
     }
 
     /// <summary>Write the batch manifest (provenance for a future revert) atomically.</summary>

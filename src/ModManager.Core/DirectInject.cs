@@ -173,6 +173,20 @@ public static class DirectInject
             .OrderBy(x => x.Hit!.TakenUtc).ThenBy(x => Path.GetFileName(x.Dir), StringComparer.Ordinal)
             .ToList();
         if (candidates.Count == 0) return null;
+        // A patch that ships only a new copy of the file leaves the executable's date alone, so the date rule below can't
+        // see it. Where builds were recorded, the original for the build installed NOW is the earliest copy stashed under
+        // that build which is not a file 626 placed (an older copy of the mod, stashed by an update, is the mod's).
+        if (candidates.Any(x => x.Hit!.PlacedBuildId is { Length: > 0 }) && SteamInstall.BuildIdFor(playFolder) is { } liveBuild)
+        {
+            // Every placed hash recorded for the entry, including batches whose stash is swapped out or gone.
+            var placed = batches.SelectMany(b => ReplacedStore.ReadBatch(b)).Where(e => NormEntry(e.RelPath) == rel)
+                .Select(e => e.PlacedSha256).Where(h => h is { Length: > 0 })
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var sameBuild = candidates.FirstOrDefault(x =>
+                string.Equals(x.Hit!.PlacedBuildId, liveBuild, StringComparison.OrdinalIgnoreCase)
+                && TryHash(Path.Combine(x.Dir, x.Hit.RelPath)) is { } sha && !placed.Contains(sha));
+            if (sameBuild.Dir is not null) return sameBuild.Dir;
+        }
         var parent = Path.GetDirectoryName(playFolder);
         var exe = StaleLoaders.GameExecutable(parent is null ? new[] { playFolder } : new[] { playFolder, parent });
         var afterPatch = exe is { } e ? candidates.FirstOrDefault(x => x.Hit!.TakenUtc >= e.Utc) : default;
@@ -182,6 +196,11 @@ public static class DirectInject
     /// <summary>True when the replaced store beside the game holds the game's original for <paramref name="entry"/>, so a
     /// turn-off can swap it back. Vanilla leaves such a file to the turn-off rather than moving it bare.</summary>
     public static bool HasStashedOriginal(string playFolder, string entry) => OriginalBatch(playFolder, entry) is not null;
+
+    /// <summary>Where the game's original of <paramref name="entry"/> is kept in the play folder's own replaced store: the
+    /// copy a turn-off swaps back in. Null when there is none. Read-only.</summary>
+    public static string? StashedOriginal(string playFolder, string entry)
+        => OriginalBatch(playFolder, entry) is { } batch ? Path.Combine(batch, entry) : null;
 
     private static string? TryHash(string file)
     {
@@ -627,6 +646,11 @@ public static class DirectInject
         Directory.CreateDirectory(playFolder);
         string? batch = null;
         string Batch() => batch ??= ReplacedStore.NewBatch(replacedRoot);
+        // The Steam build the game is on, read once and only when something is replaced: it is what later tells an edit
+        // made in place from a patch's new copy of the same file (EditedGameFile).
+        var buildRead = false;
+        string? build = null;
+        string? Build() { if (!buildRead) { buildRead = true; build = SteamInstall.BuildIdFor(playFolder); } return build; }
 
         foreach (var item in plan.ToAdd)
         {
@@ -646,6 +670,7 @@ public static class DirectInject
                 manifest.Add(new ReplacedStore.ReplacedEntry(col.ExistingPath, col.RelPath, DateTime.UtcNow)
                 {
                     PlacedSha256 = TryHash(col.ExistingPath),
+                    PlacedBuildId = Build(),
                 });
                 result.Updated.Add(col.RelPath);
             }

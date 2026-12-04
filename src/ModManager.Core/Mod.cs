@@ -40,6 +40,10 @@ public sealed class Mod
     /// operations skip it, an explicit toggle or uninstall refuses), and turning it back on is always allowed.
     /// Transient, like <see cref="IsLoader"/>.</summary>
     public bool IsBase { get; set; }
+    /// <summary>A held direct-inject copy that was turned off while the game's original was swapped back in under it
+    /// (<see cref="EditedGameFile"/>): the user's edited copy, not a game file an older build moved aside. It keeps its
+    /// <see cref="IsBase"/> mark, so every guard still treats it as it did. Transient.</summary>
+    public bool HeldOverOriginal { get; set; }
 
     // enrichment (from Metadata.MergeMetadata)
     public string DisplayName { get; set; } = "";

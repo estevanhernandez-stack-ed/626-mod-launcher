@@ -1884,6 +1884,8 @@ public sealed partial class MainWindow : Window
             case "broke-on-update": ViewModel.SetAsideBrokenModsCommand.Execute(null); break;
             // Back to the last setup where every loader ran; the loadout path's reversible toggles, on the user's click only.
             case "last-good": ViewModel.GoBackToKnownGoodCommand.Execute(null); break;
+            // Swaps the game's kept original back in over a file edited in place; the edited copy is held, not deleted.
+            case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break;
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
             case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
             case "framework-missing": _ = OfferMissingFrameworkAsync(); break;
