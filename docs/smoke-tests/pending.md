@@ -2966,3 +2966,12 @@ older build recorded no Steam build, so it stays locked on purpose. Back up `Gam
 4. Turn the held row on. The edited copy is live again, the original is back in its batch, and EDITED returns.
 5. Patch case, without patching: edit the `buildid` in `steamapps\appmanifest_1245620.acf` to another number and
    refocus. EDITED goes away and the row stays locked. Put the buildid back.
+
+- [x] **PASSED 2026-12-03 on the real Elden Ring (build 25827938), all five steps, driven through the app by UIA.** A
+  one-byte stand-in dropped through + Add mods recorded `placedBuildId`; a second byte edited in place locked the row and
+  raised EDITED with the agreed copy; the action put the stock file back by hash, held the edited copy byte-exact with a
+  `restored` record, and the held row's tooltip read "Your copy…"; turning it on reversed all of it; the buildid edit hid
+  EDITED and locked the row. **One miss, fixed on `fix/edited-chip-status-after-reload`:** the success line never showed,
+  because the reload's "Detected N mods" overwrote it. Not re-walked live after that fix. **Side effect to know before
+  re-running step 5:** the buildid edit also arms Patch Day, which writes a `patchDay` record to `games.json` and takes a
+  restore point. Back up `games.json` first and put it back after.

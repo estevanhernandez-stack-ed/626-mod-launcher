@@ -2182,17 +2182,21 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (_ctx?.Game is null) return;
         var game = _ctx.Game;
+        string status;
         try
         {
             var offer = await Task.Run(() => EditedGameFile.PutOriginalBack(game));
             var name = Path.GetFileName(offer.Entry);
-            StatusText = $"Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.";
+            status = $"Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.";
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
         {
-            StatusText = ex.Message;
+            status = ex.Message;
         }
+        // After the reload, which writes its own "Detected N mods" line: set first, the message never showed (real-game
+        // smoke, 2026-12-03).
         await ReloadModsAsync();
+        StatusText = status;
     }
 
     [RelayCommand]
