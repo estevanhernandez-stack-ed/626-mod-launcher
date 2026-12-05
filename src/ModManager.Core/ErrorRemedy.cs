@@ -25,6 +25,8 @@ public static class ErrorRemedy
         HeldFolderLeftException => e.Message,
         // A whole sentence already: which file, and that it is the game's. Nothing to retry.
         BaseGameFileException => e.Message,
+        // Says the game updated, that nothing moved, and to get the current file from Steam. A Refresh can't help.
+        OlderBuildOriginalException => e.Message,
         // Win32 error codes discriminate first — exception MESSAGES are localized to the OS
         // language, so English fragments only serve as a fallback for non-Win32 IOExceptions.
         IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") =>

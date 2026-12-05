@@ -206,6 +206,36 @@ public class EditedGameFileTests : IDisposable
         Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
     }
 
+    [Fact]
+    public void After_a_regulation_only_patch_a_mod_file_copied_back_by_hand_refuses_to_turn_off_rather_than_swap_in_the_old_original()
+    {
+        // The only original 626 kept is build 100's. The patch overwrote the mod's file; the user copied it back by hand,
+        // so it hashes as 626's own and the row turns off. Swapping 100's original over a 101 game won't start (#418), and
+        // moving the mod aside with nothing in its place leaves no file at all: refuse, and move nothing.
+        InstallModded();
+        SetBuild("101");
+        File.WriteAllBytes(RegPath, VanillaB);           // the regulation-only patch
+        File.WriteAllBytes(RegPath, Modded);             // the mod's file, put back by hand
+
+        var ex = Assert.Throws<OlderBuildOriginalException>(() => ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false));
+
+        Assert.Contains("Nothing was moved", ex.Message);
+        Assert.Equal(ex.Message, ErrorRemedy.Describe(ex));   // shown as written, no "try again after a Refresh"
+        Assert.Equal(Modded, File.ReadAllBytes(RegPath));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
+        Assert.False(Directory.Exists(Path.Combine(DirectInjectListing.Holding(Game()), EnginePresets.Slugify(RowName))));
+    }
+
+    [Fact]
+    public void Back_on_the_build_626_placed_it_under_the_same_turn_off_goes_through()
+    {
+        InstallModded();
+        SetBuild("101");
+        SetBuild("100");                                 // a rollback, or the manifest read back as before
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+    }
+
     // ---------- the action ----------
 
     [Fact]

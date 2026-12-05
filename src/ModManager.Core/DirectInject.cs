@@ -159,38 +159,51 @@ public static class DirectInject
     /// executable's last write is the previous version's file, and 1.0's regulation.bin against a 1.1 executable won't
     /// start. So the earliest batch stashed after that write wins, and the earliest overall only when there is none.
     /// Null when nothing was replaced there, or the copy is gone.</summary>
-    private static string? OriginalBatch(string playFolder, string entry)
+    private static string? OriginalBatch(string playFolder, string entry) => PickOriginal(playFolder, entry).Batch;
+
+    /// <summary><see cref="OriginalBatch"/>, plus whether every copy it could choose is from an OLDER Steam build than the
+    /// one installed: builds were recorded, none of the stashes is under the installed build, and the newest placement was
+    /// under another one. The game patched after 626 last touched the file, so the copy the date rule would hand back is
+    /// the previous version's (a regulation-only patch never moves the executable's date). A turn-off refuses then rather
+    /// than swap it in (#418) or leave no file at all.</summary>
+    private static (string? Batch, bool OlderBuildOnly) PickOriginal(string playFolder, string entry)
     {
         var root = ReplacedRoot(playFolder);
-        if (!Directory.Exists(root)) return null;
+        if (!Directory.Exists(root)) return (null, false);
         var rel = NormEntry(entry);
         string[] batches;
         try { batches = Directory.GetDirectories(root); }
-        catch { return null; }
+        catch { return (null, false); }
         var candidates = batches
             .Select(b => (Dir: b, Hit: ReplacedStore.ReadBatch(b).FirstOrDefault(e => NormEntry(e.RelPath) == rel)))
             .Where(x => x.Hit is not null && File.Exists(Path.Combine(x.Dir, x.Hit.RelPath)))
             .OrderBy(x => x.Hit!.TakenUtc).ThenBy(x => Path.GetFileName(x.Dir), StringComparer.Ordinal)
             .ToList();
-        if (candidates.Count == 0) return null;
+        if (candidates.Count == 0) return (null, false);
+        var olderBuildOnly = false;
         // A patch that ships only a new copy of the file leaves the executable's date alone, so the date rule below can't
         // see it. Where builds were recorded, the original for the build installed NOW is the earliest copy stashed under
         // that build which is not a file 626 placed (an older copy of the mod, stashed by an update, is the mod's).
         if (candidates.Any(x => x.Hit!.PlacedBuildId is { Length: > 0 }) && SteamInstall.BuildIdFor(playFolder) is { } liveBuild)
         {
-            // Every placed hash recorded for the entry, including batches whose stash is swapped out or gone.
-            var placed = batches.SelectMany(b => ReplacedStore.ReadBatch(b)).Where(e => NormEntry(e.RelPath) == rel)
-                .Select(e => e.PlacedSha256).Where(h => h is { Length: > 0 })
+            // Every record for the entry, including batches whose stash is swapped out or gone.
+            var records = batches.SelectMany(b => ReplacedStore.ReadBatch(b)).Where(e => NormEntry(e.RelPath) == rel).ToList();
+            var placed = records.Select(e => e.PlacedSha256).Where(h => h is { Length: > 0 })
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
             var sameBuild = candidates.FirstOrDefault(x =>
                 string.Equals(x.Hit!.PlacedBuildId, liveBuild, StringComparison.OrdinalIgnoreCase)
                 && TryHash(Path.Combine(x.Dir, x.Hit.RelPath)) is { } sha && !placed.Contains(sha));
-            if (sameBuild.Dir is not null) return sameBuild.Dir;
+            if (sameBuild.Dir is not null) return (sameBuild.Dir, false);
+            // The newest placement under the installed build means the file was 626's when the game was already on it
+            // (a patch that left the file alone): the date rule below still finds the right original. Under another build,
+            // the game patched since, and every stash is the previous version's.
+            olderBuildOnly = records.OrderBy(r => r.TakenUtc).LastOrDefault()?.PlacedBuildId is { Length: > 0 } newest
+                && !string.Equals(newest, liveBuild, StringComparison.OrdinalIgnoreCase);
         }
         var parent = Path.GetDirectoryName(playFolder);
         var exe = StaleLoaders.GameExecutable(parent is null ? new[] { playFolder } : new[] { playFolder, parent });
         var afterPatch = exe is { } e ? candidates.FirstOrDefault(x => x.Hit!.TakenUtc >= e.Utc) : default;
-        return (afterPatch.Dir ?? candidates[0].Dir);
+        return (afterPatch.Dir ?? candidates[0].Dir, olderBuildOnly);
     }
 
     /// <summary>True when the replaced store beside the game holds the game's original for <paramref name="entry"/>, so a
@@ -379,7 +392,13 @@ public static class DirectInject
         // swapping that back left the mod live while the list said it was off (Neb, 2026-11-18, all six TechieW DLLs).
         foreach (var e in present.Where(e => BaseGameFiles.IsDirectInjectGameFileName(e) && File.Exists(Path.Combine(playFolder, e))))
         {
-            if (OriginalBatch(playFolder, e) is not { } batch) continue;
+            var (picked, olderBuildOnly) = PickOriginal(playFolder, e);
+            if (picked is not { } batch) continue;
+            if (olderBuildOnly)
+                throw new OlderBuildOriginalException(
+                    $"Couldn't turn \"{mod.Name}\" off: the game updated since 626 put {Path.GetFileName(e)} there, and the "
+                    + "original 626 kept is from the older version, which won't start with this one. Nothing was moved. "
+                    + "To get the game's current file, verify the game's files in Steam.");
             var original = Path.Combine(batch, e);
             try
             {
