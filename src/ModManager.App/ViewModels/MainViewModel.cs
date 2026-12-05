@@ -1188,7 +1188,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Patch Day: DLL mods whose own logs say they failed after the update (read-only, off the UI thread; a
             // log can be megabytes, so only its tail is read). Direct-inject only: that is the lane with mods\<Mod>\.
             // No executable found means no date to tie a failure to (the report's date is then default, year 1).
-            DateTime? exeUtc = stale.GameExePath is null ? null : stale.GameExeUtc;
+            DateTime? exeUtc = stale.ExeUtcIfFound;
             _brokenMods = directInject
                 ? await Task.Run(() => BrokenModLogs.Find(DirectInjectListing.PlayFolder(loaderCtx.GameRoot), exeUtc))
                 : Array.Empty<BrokenMod>();
