@@ -22,6 +22,9 @@ public sealed record StaleLoaderReport(string? GameExePath, DateTime GameExeUtc,
     /// undoes it.</summary>
     public bool CheckedAgainst(DateTime? checkedExeUtc) => checkedExeUtc is { } seen && GameExeUtc <= seen;
 
+    /// <summary>The executable's date, or null when none was found (<see cref="GameExeUtc"/> is then default, year 1).</summary>
+    public DateTime? ExeUtcIfFound => GameExePath is null ? null : GameExeUtc;
+
     /// <summary>One sentence per loader, a person or an agent can act on. It states both dates rather than
     /// a verdict, because a fresh install of the game after the loader's download looks exactly like a
     /// patch. Local dates, because people compare them with what Explorer shows; the invariant culture is
