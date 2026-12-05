@@ -2544,7 +2544,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// LaunchTargets at all, including a <c>LaunchUrl</c>-only entry. Shared by the primary Launch
     /// button and the vanilla/modded launch methods, so a target-less game is never silently left
     /// un-launched by any of the three (F1): each falls back here exactly the way Launch() always did.</summary>
-    private void LaunchWithNoTarget()
+    private void LaunchWithNoTarget(bool sayLaunched = true)
     {
         if (_ctx is null) return;
         // Vanilla with no target means the picker found no way to start the game except a mod launcher. The
@@ -2558,7 +2558,11 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             if (!_svc.Launch(_ctx.Game)) StatusText = "No launch target configured for this game.";
-            else StampLaunch();
+            else
+            {
+                if (sayLaunched) StatusText = LaunchStatus.Launched(_ctx.Game.GameName, null, CurrentLaunchMode);
+                StampLaunch();
+            }
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
     }
@@ -2567,7 +2571,9 @@ public sealed partial class MainViewModel : ObservableObject
     /// Auto-backs up the save, then — for a Steam-DRM exe launcher with Steam closed — starts Steam
     /// and waits before launching, so the launch doesn't silently no-op (the DRM bootstrap needs the
     /// Steam client up). A steam:// target self-starts Steam, so it's not gated.</summary>
-    public async Task LaunchTargetExplicit(LaunchTarget target, bool offerSaves = true)
+    /// <param name="sayLaunched">False for a caller that already wrote its own launching line (the vanilla step-aside,
+    /// restore-and-play); otherwise a launch says what it started, rather than leave the last line up while the game runs.</param>
+    public async Task LaunchTargetExplicit(LaunchTarget target, bool offerSaves = true, bool sayLaunched = true)
     {
         if (_ctx is null) return;
         // The save-type offer: an empty save for this launch beside another mode's characters. Closed, or a copy
@@ -2586,6 +2592,7 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             _svc.Launch(target, _ctx.Game.GameRoot);
+            if (sayLaunched) StatusText = LaunchStatus.Launched(_ctx.Game.GameName, target.Label, CurrentLaunchMode);
             StampLaunch();
             WatchLaunch();
         }
@@ -2667,8 +2674,8 @@ public sealed partial class MainViewModel : ObservableObject
             await ReloadModsAsync();
             StatusText = "Vanilla mode — mods stepped aside. Launching…" + CopiedDoneNote();
             var target = EffectiveLaunchTarget;
-            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false);
-            else LaunchWithNoTarget();
+            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
+            else LaunchWithNoTarget(sayLaunched: false);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -2718,8 +2725,8 @@ public sealed partial class MainViewModel : ObservableObject
             await ReloadModsAsync();
             StatusText = "Modded mode — mods restored. Launching…" + CopiedDoneNote();
             var target = EffectiveLaunchTarget;
-            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false);
-            else LaunchWithNoTarget();
+            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
+            else LaunchWithNoTarget(sayLaunched: false);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
