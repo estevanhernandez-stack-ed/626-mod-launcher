@@ -1,0 +1,11 @@
+Version 0.29.0
+
+• When a mod loader didn't run on your last launch, a LAST GOOD chip says what changed since the last launch where every loader ran, and one click goes back to that setup. Each step is an ordinary toggle you can undo.
+
+• If a param editor such as Smithbox edits Elden Ring's regulation.bin in place while one of your mods is there, an EDITED chip offers to put the game's original back. Your edited copy is kept: turn it on again to bring it back.
+
+• Earlier versions could turn a regulation.bin mod off without putting the game's own copy back, and the game couldn't start. A MISSING chip finds that and puts the original back.
+
+• After a game update, turning a regulation.bin mod off no longer puts back the copy from the older version, which wouldn't start. 626 tells you and points you at Steam's verify instead.
+
+• Play now says what it launched, and the status line no longer gets wiped by the refresh right after you do something.
