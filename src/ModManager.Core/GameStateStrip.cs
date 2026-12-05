@@ -68,6 +68,8 @@ public sealed record GameStateChip(
         "last-good" => GameStateTone.Caution,
         // An offer, not a fault: the user may well have edited the file on purpose.
         "edited-game-file" => GameStateTone.Notice,
+        // The game can't start, but nothing outside this machine is at stake: amber, red stays the account's.
+        "missing-game-file" => GameStateTone.Caution,
         "framework-missing" => GameStateTone.Notice,
         _ => Severity == GameStateSeverity.Info ? GameStateTone.Quiet : GameStateTone.Accent,
     };
@@ -99,6 +101,10 @@ public sealed record GameStateConditions
     /// <summary>Set when a game file 626 replaced was since changed in place under the same Steam build, and the game's
     /// original is still kept (<see cref="EditedGameFile.Offer"/>).</summary>
     public EditedGameFileOffer? EditedGameFile { get; init; }
+
+    /// <summary>A game file a held mod owns is missing from the game folder (an old turn-off left it empty), so the game
+    /// can't start (<see cref="MissingGameFile.Offer"/>).</summary>
+    public MissingGameFileOffer? MissingGameFile { get; init; }
     public bool CoopLauncherMissing { get; init; }
     /// <summary>Non-empty when files in this game's mod folders carry a load-order prefix 626 wrote
     /// (<see cref="LoadOrderUndoPlan.Describe"/>), e.g. "3 plugins carry a load-order prefix from 626.".</summary>
@@ -176,6 +182,12 @@ public static class GameStateStrip
         // snooze as a third action key the App routes to PatchDay.Snooze. A hidden verdict emits nothing.
         if (patchDay is { Hidden: false })
             chips.Add(PatchDayChip(patchDay, c.GameName));
+
+        // 1c. The game itself can't start: a file it ships is missing, left empty by an old turn-off. Shown in vanilla mode
+        // too (the game needs it either way) and not dismissible: putting the chip away would not put the file back.
+        if (c.MissingGameFile is { } missing)
+            chips.Add(new GameStateChip("missing-game-file", GameStateSeverity.Danger, "MISSING",
+                missing.Detail, missing.ActionLabel, Dismissible: false));
 
         // 2. Nothing loads at all until this is set.
         // Not while stepped aside: in vanilla mode no mod is meant to load, and Seamless Co-op reads as not

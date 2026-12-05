@@ -1885,6 +1885,7 @@ public sealed partial class MainWindow : Window
             case "last-good": ViewModel.GoBackToKnownGoodCommand.Execute(null); break;
             // Swaps the game's kept original back in over a file edited in place; the edited copy is held, not deleted.
             case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break;
+            case "missing-game-file": ViewModel.PutMissingGameFileBackCommand.Execute(null); break;
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
             case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
             case "framework-missing": _ = OfferMissingFrameworkAsync(); break;

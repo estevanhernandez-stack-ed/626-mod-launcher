@@ -206,6 +206,62 @@ public static class DirectInject
         return (afterPatch.Dir ?? candidates[0].Dir, olderBuildOnly);
     }
 
+    /// <summary>Where the game's original of <paramref name="entry"/> is kept, and whether every copy kept is from an
+    /// older Steam build than the one installed (then it must not go back in: the #418 shape). Batch null when none is
+    /// kept. Read-only.</summary>
+    public static (string? Original, bool OlderBuildOnly) KeptOriginal(string playFolder, string entry)
+    {
+        var (batch, older) = PickOriginal(playFolder, entry);
+        return (batch is null ? null : Path.Combine(batch, entry), older);
+    }
+
+    /// <summary>
+    /// Put the game's original of <paramref name="entry"/> back into an EMPTY slot under a mod a build before #418 turned
+    /// off: that turn-off moved the mod to holding and left the original in its batch, so the game had no file. The
+    /// holding record gains the <c>restored</c> line a current turn-off writes, BEFORE the original moves, so turning the
+    /// mod on files the original back into its batch. A crash between the two leaves a line that names a file not in
+    /// place, which every reader checks by content and skips. Refuses, moving nothing, when the slot is occupied, the
+    /// record isn't this mod's, no original is kept, or the only one is an older build's.
+    /// </summary>
+    public static void PutBackMissingOriginal(string playFolder, string holdingRoot, string modName, string entry)
+    {
+        var dir = Path.Combine(holdingRoot, EnginePresets.Slugify(modName));
+        var meta = ReadMeta(dir);
+        if (meta is null || (meta.Name is { Length: > 0 } && !SameMod(meta.Name, modName))
+            || !meta.Entries.Any(e => NormEntry(e) == NormEntry(entry)))
+            throw new InvalidOperationException($"626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.");
+        var slot = Path.Combine(playFolder, entry);
+        if (Exists(slot))
+            throw new InvalidOperationException($"{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.");
+        var (batch, older) = PickOriginal(playFolder, entry);
+        if (batch is null || older)
+            throw new InvalidOperationException(
+                $"626 doesn't have an original of {Path.GetFileName(entry)} for the game version installed now. Nothing was moved. "
+                + "Verify the game's files in Steam to get it back.");
+        var original = Path.Combine(batch, entry);
+        var line = new RestoredOriginal
+        {
+            Entry = entry, Batch = Path.GetFileName(batch),
+            Bytes = new FileInfo(original).Length, Sha256 = RestorePoints.FileTally.Sha256(original),
+        };
+
+        // A record whose held copy is gone (removed by hand) gets no line: a line there is one every reader ignores, and a
+        // turn-on that bypassed ModToggle would file the original away and empty the slot again. The file still goes back.
+        if (!StillHolds(dir, meta)) { MoveAny(original, slot); return; }
+
+        var metaPath = Path.Combine(dir, MetaFile);
+        var before = meta.Restored;
+        meta.Restored = (before ?? new List<RestoredOriginal>()).Where(r => NormEntry(r.Entry) != NormEntry(entry)).Append(line).ToList();
+        AtomicJson.WriteJsonAtomic(metaPath, meta);
+        try { MoveAny(original, slot); }
+        catch
+        {
+            meta.Restored = before;
+            try { AtomicJson.WriteJsonAtomic(metaPath, meta); } catch { /* the line names a file not in place: skipped by content */ }
+            throw;
+        }
+    }
+
     /// <summary>True when the replaced store beside the game holds the game's original for <paramref name="entry"/>, so a
     /// turn-off can swap it back. Vanilla leaves such a file to the turn-off rather than moving it bare.</summary>
     public static bool HasStashedOriginal(string playFolder, string entry) => OriginalBatch(playFolder, entry) is not null;
