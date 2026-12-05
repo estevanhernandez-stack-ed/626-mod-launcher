@@ -315,3 +315,7 @@ Added with What broke's second slice: the strip chip `StateChip.last-good` (boun
 
 Added with the edited-game-file offer: the strip chip `StateChip.edited-game-file` (bound off the Core chip id) and its action
 "Put the game's original back" through the singleton `StateChipAction`. Not walked on a live tree yet.
+
+Added with the missing-game-file repair: the strip chip `StateChip.missing-game-file` (bound off the Core chip id) and, when
+626 has an original to put back, its action "Put the game's original back" through the singleton `StateChipAction`. Not
+walked on a live tree yet.

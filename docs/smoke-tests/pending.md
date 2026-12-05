@@ -2975,3 +2975,20 @@ older build recorded no Steam build, so it stays locked on purpose. Back up `Gam
   because the reload's "Detected N mods" overwrote it. Not re-walked live after that fix. **Side effect to know before
   re-running step 5:** the buildid edit also arms Patch Day, which writes a `patchDay` record to `games.json` and takes a
   restore point. Back up `games.json` first and put it back after.
+
+## A game file left missing by an old turn-off: the MISSING chip puts the original back
+
+Shipped: builds before #418 (2026-11-18) turned a regulation.bin mod off by moving it to holding and leaving the slot
+empty, so the game can't start. When a held mod owns a game file that is missing and 626 still has an original for the
+installed build, the strip shows MISSING (amber, not dismissible, shown in vanilla mode too) with "Put the game's original
+back". With only an older build's original, or none, it says to verify the game's files in Steam and has no button.
+Back up `Game\regulation.bin` and `_626\replaced\` first.
+
+1. Recreate the old state on a test copy: with a 626-placed regulation.bin turned off by the current build, move
+   `Game\regulation.bin` into the batch folder that holds the original's record, and delete the `restored` block from
+   `direct-disabled\<mod>\__626mod.json`. Refocus 626: MISSING appears, naming the file and the mod.
+2. Click **Put the game's original back**. `Game\regulation.bin` matches the stash's hash, the batch slot is empty, the
+   record has a `restored` line again, the mod stays off, the chip clears.
+3. Turn the mod on: the mod's file is live, the original is back in its batch. Turn it off: the original swaps in.
+4. Repeat step 1, then change the `buildid` in `steamapps\appmanifest_1245620.acf`: MISSING says to verify in Steam and
+   has no button. Put the buildid back (note: this arms Patch Day; restore `games.json` from a backup afterwards).

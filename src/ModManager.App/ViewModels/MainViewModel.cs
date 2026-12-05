@@ -422,6 +422,8 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial KnownGoodOffer? LastGoodOffer { get; set; }
     /// <summary>The EDITED chip: a game file 626 replaced, changed in place since under the same Steam build.</summary>
     [ObservableProperty] public partial EditedGameFileOffer? EditedGameFileOffer { get; set; }
+    /// <summary>The MISSING chip: a game file a held mod owns is gone from the game folder (an old turn-off left it empty).</summary>
+    [ObservableProperty] public partial MissingGameFileOffer? MissingGameFileOffer { get; set; }
     private string? _loaderDidNotRunGameId;
 
     // The executable write time "Mark as checked" records.
@@ -573,6 +575,7 @@ public sealed partial class MainViewModel : ObservableObject
         BrokenOnUpdate = BrokenOnUpdateMessage,
         LastGood = LastGoodOffer,
         EditedGameFile = EditedGameFileOffer,
+        MissingGameFile = MissingGameFileOffer,
         LoadOrderPrefixed = LoadOrderPrefixMessage,
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
@@ -647,6 +650,7 @@ public sealed partial class MainViewModel : ObservableObject
     partial void OnBrokenOnUpdateMessageChanged(string? value) => RebuildStateChips();
     partial void OnLastGoodOfferChanged(KnownGoodOffer? value) => RebuildStateChips();
     partial void OnEditedGameFileOfferChanged(EditedGameFileOffer? value) => RebuildStateChips();
+    partial void OnMissingGameFileOfferChanged(MissingGameFileOffer? value) => RebuildStateChips();
     partial void OnLoadOrderPrefixMessageChanged(string? value) => RebuildStateChips();
 
     /// <summary>Set or clear (Auto = null) a mod's MP-compat override, persist it, refresh the badge + summary.</summary>
@@ -934,6 +938,7 @@ public sealed partial class MainViewModel : ObservableObject
             _brokenMods = Array.Empty<BrokenMod>();
             LastGoodOffer = null;
             EditedGameFileOffer = null;
+            MissingGameFileOffer = null;
             LoadOrderPrefixMessage = null;
             OnPropertyChanged(nameof(HasTools));
             OnPropertyChanged(nameof(HasMissingTools));
@@ -1201,6 +1206,10 @@ public sealed partial class MainViewModel : ObservableObject
             // original, offered only under the build 626 placed it under. Read-only; hashes the file, so off the UI thread.
             EditedGameFileOffer = directInject
                 ? await Task.Run(() => EditedGameFile.Offer(loaderCtx.Game, liveBuild))
+                : null;
+            // A game file an old turn-off left missing (regulation.bin before #418): the game can't start until it's back.
+            MissingGameFileOffer = directInject
+                ? await Task.Run(() => MissingGameFile.Offer(loaderCtx.Game))
                 : null;
 
             // Patch Day. While mods are stepped aside a live scan sees no loaders (their proxies sit in holding
@@ -2188,6 +2197,27 @@ public sealed partial class MainViewModel : ObservableObject
             var offer = await Task.Run(() => EditedGameFile.PutOriginalBack(game));
             var name = Path.GetFileName(offer.Entry);
             status = $"Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.";
+        }
+        catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
+        {
+            status = ex.Message;
+        }
+        await RefreshThenSayAsync(status);
+    }
+
+    /// <summary>The MISSING chip's action: the game's original goes back into the empty slot, and the held mod's record
+    /// learns it, so turning the mod on later files the original away again. Toward the game's own file, so no ban-risk
+    /// ask. Only ever on the user's click.</summary>
+    [RelayCommand]
+    private async Task PutMissingGameFileBackAsync()
+    {
+        if (_ctx?.Game is null) return;
+        var game = _ctx.Game;
+        string status;
+        try
+        {
+            var offer = await Task.Run(() => MissingGameFile.PutOriginalBack(game));
+            status = $"Put the game's {Path.GetFileName(offer.Entry)} back. \"{offer.ModName}\" is still off.";
         }
         catch (Exception ex) when (ex is InvalidOperationException or IOException or UnauthorizedAccessException)
         {

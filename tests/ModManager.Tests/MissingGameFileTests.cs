@@ -1,0 +1,234 @@
+using System.Text.Json.Nodes;
+using ModManager.Core;
+
+namespace ModManager.Tests;
+
+/// <summary>
+/// A game file left missing by a turn-off from before #418. Builds before 2026-11-18 turned a regulation.bin mod off by
+/// moving it to holding and leaving the slot empty: the game's original stayed in <c>_626\replaced\</c>, the holding record
+/// has no <c>restored</c> list, and the game can't start. The MISSING chip offers to put the original back. The record is
+/// written first, so turning the mod on later files the original back into its batch, exactly as a current turn-off would.
+/// </summary>
+public class MissingGameFileTests : IDisposable
+{
+    private const string Reg = "regulation.bin";
+    private const string RowName = "Modded regulation.bin";
+    private const string AppId = "1245620";
+    private static readonly byte[] Vanilla = { 1, 1, 2, 3, 5, 8 };
+    private static readonly byte[] Modded = { 9, 9, 9, 9 };
+
+    private readonly string _root = TestSupport.TempDir("mmb-missing-");
+    private string SteamApps => Path.Combine(_root, "lib", "steamapps");
+    private string GameRoot => Path.Combine(SteamApps, "common", "ELDEN RING");
+    private string Play => Path.Combine(GameRoot, "Game");
+    private string DataDir => Path.Combine(_root, "data");
+    private string RegPath => Path.Combine(Play, Reg);
+
+    public MissingGameFileTests()
+    {
+        Directory.CreateDirectory(Play);
+        File.WriteAllBytes(RegPath, Vanilla);
+        File.WriteAllText(Path.Combine(Play, "eldenring.exe"), "game");
+        SetBuild("100");
+    }
+
+    public void Dispose() { try { Directory.Delete(_root, recursive: true); } catch { } }
+
+    private void SetBuild(string build) => File.WriteAllText(Path.Combine(SteamApps, $"appmanifest_{AppId}.acf"),
+        $"\"AppState\"\n{{\n\t\"appid\"\t\t\"{AppId}\"\n\t\"installdir\"\t\t\"ELDEN RING\"\n\t\"buildid\"\t\t\"{build}\"\n}}\n");
+
+    private GameEntry Game() => new() { Id = "er-missing", GameName = "ER", Engine = "fromsoft", GameRoot = GameRoot, DataDir = DataDir, SteamAppId = AppId };
+    private string HeldDir => Path.Combine(DirectInjectListing.Holding(Game()), EnginePresets.Slugify(RowName));
+    private string Batch() => Directory.GetDirectories(DirectInject.ReplacedRoot(Play)).Single();
+
+    private void Install()
+    {
+        var staging = Path.Combine(_root, "drop");
+        Directory.CreateDirectory(staging);
+        File.WriteAllBytes(Path.Combine(staging, Reg), Modded);
+        var plan = DirectInject.Plan(Play, new[] { Path.Combine(staging, Reg) });
+        DirectInject.Execute(Play, DirectInject.ReplacedRoot(Play), plan, new HashSet<string>(new[] { Reg }));
+    }
+
+    /// <summary>What a pre-#418 turn-off left: the mod held, its record without <c>restored</c>, the original still in
+    /// its batch, and nothing in the slot.</summary>
+    private void OldTurnOff()
+    {
+        Install();
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);           // today's turn-off swaps it in...
+        File.Move(RegPath, Path.Combine(Batch(), Reg));                              // ...an old one never did
+        var meta = Path.Combine(HeldDir, "__626mod.json");
+        var node = JsonNode.Parse(File.ReadAllText(meta))!.AsObject();
+        node.Remove("restored");
+        File.WriteAllText(meta, node.ToJsonString());
+        Assert.False(File.Exists(RegPath));
+    }
+
+    [Fact]
+    public void An_old_turn_off_that_left_the_slot_empty_is_offered_the_original_back()
+    {
+        OldTurnOff();
+        var offer = MissingGameFile.Offer(Game());
+
+        Assert.NotNull(offer);
+        Assert.Equal(Reg, offer!.Entry);
+        Assert.Equal(RowName, offer.ModName);
+        Assert.Equal("Put the game's original back", offer.ActionLabel);
+        Assert.Contains("missing", offer.Detail);
+    }
+
+    [Fact]
+    public void Putting_it_back_restores_the_original_and_turning_the_mod_on_later_files_it_back_into_its_batch()
+    {
+        OldTurnOff();
+        MissingGameFile.PutOriginalBack(Game());
+
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+        Assert.False(File.Exists(Path.Combine(Batch(), Reg)));
+        Assert.Equal(Modded, File.ReadAllBytes(Path.Combine(HeldDir, Reg)));         // the mod stays off, untouched
+        Assert.Null(MissingGameFile.Offer(Game()));
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true);            // no refusal over the original
+
+        Assert.Equal(Modded, File.ReadAllBytes(RegPath));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);           // and round again, the current way
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+    }
+
+    [Fact]
+    public void A_current_turn_off_leaves_nothing_missing()
+    {
+        Install();
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);
+        Assert.Null(MissingGameFile.Offer(Game()));
+    }
+
+    [Fact]
+    public void With_the_file_in_place_there_is_nothing_to_offer()
+    {
+        OldTurnOff();
+        File.WriteAllBytes(RegPath, Vanilla);                                        // Steam's verify put one back
+        Assert.Null(MissingGameFile.Offer(Game()));
+    }
+
+    [Fact]
+    public void When_the_only_original_is_from_an_older_build_it_says_so_and_offers_steam_not_a_swap()
+    {
+        OldTurnOff();
+        SetBuild("101");                                                             // patched since
+
+        var offer = MissingGameFile.Offer(Game());
+
+        Assert.NotNull(offer);
+        Assert.Null(offer!.ActionLabel);
+        Assert.Contains("Verify the game's files in Steam", offer.Detail);
+        Assert.Throws<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game()));
+        Assert.False(File.Exists(RegPath));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
+    }
+
+    [Fact]
+    public void With_no_original_kept_at_all_it_points_at_steam()
+    {
+        OldTurnOff();
+        File.Delete(Path.Combine(Batch(), Reg));
+        var offer = MissingGameFile.Offer(Game());
+        Assert.NotNull(offer);
+        Assert.Null(offer!.ActionLabel);
+        Assert.Contains("Verify the game's files in Steam", offer.Detail);
+    }
+
+    private string MetaPath => Path.Combine(HeldDir, "__626mod.json");
+    private JsonNode? RestoredNode() => JsonNode.Parse(File.ReadAllText(MetaPath))!["restored"];
+
+    [Fact]
+    public void A_crash_after_the_record_but_before_the_move_leaves_a_line_every_reader_skips()
+    {
+        OldTurnOff();
+        var node = JsonNode.Parse(File.ReadAllText(MetaPath))!.AsObject();       // the line written, the move never made
+        node["restored"] = new JsonArray(new JsonObject
+        {
+            ["entry"] = Reg, ["batch"] = Path.GetFileName(Batch()), ["bytes"] = Vanilla.Length, ["sha256"] = "00",
+        });
+        File.WriteAllText(MetaPath, node.ToJsonString());
+
+        Assert.NotNull(MissingGameFile.Offer(Game())?.ActionLabel);                // offered again on the next reload
+        MissingGameFile.PutOriginalBack(Game());                                   // and the retry replaces the line
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+        Assert.Single(RestoredNode()!.AsArray());
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true);
+        Assert.Equal(Modded, File.ReadAllBytes(RegPath));
+    }
+
+    [Fact]
+    public void A_move_that_fails_rolls_the_record_back_and_leaves_the_slot_empty()
+    {
+        OldTurnOff();
+        var original = Path.Combine(Batch(), Reg);
+        using (new FileStream(original, FileMode.Open, FileAccess.Read, FileShare.None))
+            Assert.ThrowsAny<IOException>(() => MissingGameFile.PutOriginalBack(Game()));
+
+        Assert.Null(RestoredNode());
+        Assert.False(File.Exists(RegPath));
+        Assert.Equal(Vanilla, File.ReadAllBytes(original));
+    }
+
+    [Fact]
+    public void A_slot_filled_between_the_offer_and_the_click_is_left_alone()
+    {
+        OldTurnOff();
+        var offer = MissingGameFile.Offer(Game())!;
+        File.WriteAllBytes(RegPath, new byte[] { 7 });                              // Steam's verify, mid-click
+
+        Assert.Throws<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
+            Play, DirectInjectListing.Holding(Game()), offer.ModName, offer.Entry));
+        Assert.Equal(new byte[] { 7 }, File.ReadAllBytes(RegPath));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
+        Assert.Null(RestoredNode());
+    }
+
+    [Fact]
+    public void A_record_that_names_another_mod_is_refused_and_nothing_is_written()
+    {
+        OldTurnOff();
+        var node = JsonNode.Parse(File.ReadAllText(MetaPath))!.AsObject();
+        node["name"] = "Some other mod";
+        File.WriteAllText(MetaPath, node.ToJsonString());
+
+        Assert.Throws<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
+            Play, DirectInjectListing.Holding(Game()), RowName, Reg));
+        Assert.False(File.Exists(RegPath));
+        Assert.Null(RestoredNode());
+    }
+
+    [Fact]
+    public void A_stale_record_gets_the_file_back_but_no_line()
+    {
+        OldTurnOff();
+        File.Move(Path.Combine(HeldDir, Reg), Path.Combine(_root, "held-copy-gone"));   // the held copy removed by hand
+
+        DirectInject.PutBackMissingOriginal(Play, DirectInjectListing.Holding(Game()), RowName, Reg);
+
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+        Assert.Null(RestoredNode());
+    }
+
+    [Fact]
+    public void The_strip_shows_it_as_a_missing_chip_that_cannot_be_put_away()
+    {
+        var offer = new MissingGameFileOffer(Reg, RowName, "Detail sentence.", "Put the game's original back");
+        var chip = Assert.Single(GameStateStrip.For(new GameStateConditions { MissingGameFile = offer }));
+
+        Assert.Equal("missing-game-file", chip.Id);
+        Assert.Equal("MISSING", chip.Label);
+        Assert.Equal(GameStateSeverity.Danger, chip.Severity);
+        Assert.Equal(GameStateTone.Caution, chip.Tone);
+        Assert.False(chip.Dismissible);
+        Assert.Equal("Put the game's original back", chip.ActionLabel);
+        // Vanilla mode needs the file too.
+        Assert.Single(GameStateStrip.For(new GameStateConditions { MissingGameFile = offer, SteppedAside = true }));
+    }
+}
