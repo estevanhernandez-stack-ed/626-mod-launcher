@@ -2893,6 +2893,15 @@ with Nov 8 failure logs against the Nov 4 exe, which is exactly the case.
 2. Click **Set these aside**. All six turn off (moved to holding), the chip clears, the status line says so.
 3. Do not launch the game with them on: they pop the error on every modded launch until their authors update them.
 
+- [x] **PASSED 2026-12-05 on Neb, driven by UIA, game never launched.** With the six held: no chip. Enable all turned on
+  exactly the six; BROKE ON UPDATE appeared with "6 mods failed to start after the game's Nov 4 update: Adjust The Fov,
+  Increase Animation Distance, Remove Chromatic Aberration, Remove Vignette, Skip The Intro, Ultrawide Fix. They usually
+  need a new release from their authors." Set these aside moved all six back to `direct-disabled\` (`Game\mods` empty
+  again), the status read "Set 6 mods aside until they are updated. Turn them back on any time.", and the chip cleared.
+  `StateChip.broke-on-update` and its `StateChipAction` walked live. No ban-risk prompt on Enable all, correctly: this
+  install acknowledged Elden Ring's warning with "don't warn me again" (`ban-risk-acks.json`, Aug 17). Enable all's own
+  "Before enable all" profile snapshot was moved out after the run.
+
 ## What broke, first slice: "since mods last loaded cleanly"
 
 Shipped: after a modded launch where every loader verifiably ran (launch verification: module in the process, or its log

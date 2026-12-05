@@ -308,13 +308,14 @@ with no idea what the control was supposed to be called.
 
 
 Added with Patch Day's broken-mod detection: the strip chip `StateChip.broke-on-update` (bound off the Core chip id, like
-every strip chip) and its action through the singleton `StateChipAction`. Not walked on a live tree yet.
+every strip chip) and its action through the singleton `StateChipAction`. Walked live 2026-12-05 (chip, then "Set these
+aside" through `StateChipAction`).
 
 Added with What broke's second slice: the strip chip `StateChip.last-good` (bound off the Core chip id) and its action
 "Go back to the <date> setup" through the singleton `StateChipAction`. Not walked on a live tree yet.
 
 Added with the edited-game-file offer: the strip chip `StateChip.edited-game-file` (bound off the Core chip id) and its action
-"Put the game's original back" through the singleton `StateChipAction`. Not walked on a live tree yet.
+"Put the game's original back" through the singleton `StateChipAction`. Walked live 2026-12-03 on the real Elden Ring.
 
 Added with the missing-game-file repair: the strip chip `StateChip.missing-game-file` (bound off the Core chip id) and, when
 626 has an original to put back, its action "Put the game's original back" through the singleton `StateChipAction`. Not
