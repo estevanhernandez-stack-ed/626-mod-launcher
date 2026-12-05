@@ -3001,3 +3001,11 @@ Back up `Game\regulation.bin` and `_626\replaced\` first.
 3. Turn the mod on: the mod's file is live, the original is back in its batch. Turn it off: the original swaps in.
 4. Repeat step 1, then change the `buildid` in `steamapps\appmanifest_1245620.acf`: MISSING says to verify in Steam and
    has no button. Put the buildid back (note: this arms Patch Day; restore `games.json` from a backup afterwards).
+
+**Passed 2026-12-05 on the real Elden Ring (build 25827938), all four steps.** A smoke regulation.bin (the stock file with
+its last byte flipped) was installed through 626 and turned off by the current build, then the old state was recreated by
+hand. MISSING showed second, after BAN RISK, with no dismiss. The click put the stock file back by hash, emptied the batch
+slot and rewrote the `restored` line, and the mod stayed off. The status line, "Put the game's regulation.bin back.
+\"Modded regulation.bin\" is still off.", survived the reload. Turning the mod on and off again swapped as a native
+current turn-off does. With the buildid bumped, the chip showed the neutral older-build sentence with no button, beside
+PATCH DAY. The rig was restored from backup; the Patch Day restore point and the smoke mod went to scratchpad leftovers.

@@ -318,5 +318,6 @@ Added with the edited-game-file offer: the strip chip `StateChip.edited-game-fil
 "Put the game's original back" through the singleton `StateChipAction`. Walked live 2026-12-03 on the real Elden Ring.
 
 Added with the missing-game-file repair: the strip chip `StateChip.missing-game-file` (bound off the Core chip id) and, when
-626 has an original to put back, its action "Put the game's original back" through the singleton `StateChipAction`. Not
-walked on a live tree yet.
+626 has an original to put back, its action "Put the game's original back" through the singleton `StateChipAction`.
+Walked live 2026-12-05 on the real Elden Ring: the chip, `StateChipDetail` and the action, which is absent in the
+older-build case.
