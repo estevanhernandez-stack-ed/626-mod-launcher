@@ -3009,3 +3009,17 @@ slot and rewrote the `restored` line, and the mod stayed off. The status line, "
 \"Modded regulation.bin\" is still off.", survived the reload. Turning the mod on and off again swapped as a native
 current turn-off does. With the buildid bumped, the chip showed the neutral older-build sentence with no button, beside
 PATCH DAY. The rig was restored from backup; the Patch Day restore point and the smoke mod went to scratchpad leftovers.
+
+## After a game update, turning a regulation.bin mod off is refused (#435)
+
+Shipped: when the only original 626 kept for a placed game file is from an older Steam build than the one installed,
+turning the mod off refuses, moving nothing, and the status line says to verify the game's files in Steam.
+
+**Passed 2026-12-05 on the real Elden Ring, through the app.** A smoke regulation.bin installed through 626 (stash
+recorded under build 25827938), then `buildid` bumped to 25827939 in `appmanifest_1245620.acf`. Toggling the row off
+left the switch on and the status line read: "Couldn't turn "Modded regulation.bin" off: the game updated since 626 put
+regulation.bin there, and the original 626 kept is from the older version, which won't start with this one. Nothing was
+moved. To get the game's current file, verify the game's files in Steam." On disk the modded file stayed live, the stock
+original stayed in its batch, and no hold was created. With the buildid put back, the same turn-off swapped the original
+in. Rig restored from backup; the Patch Day restore point and the smoke mod went to scratchpad leftovers. The row's
+switch is a toggle: drive it with `TogglePattern.Toggle()`, not Invoke.
