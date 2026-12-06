@@ -3041,10 +3041,29 @@ LocalCache.
    the old server runs and goes on the next Set up.
 3. **Velopack.** On the GitHub build, Set up writes `--data-root "%APPDATA%\ModManagerBuilder"` and `list_games` returns
    the real registry.
-4. **A write through the gates.** Through the launcher, `set_mod_enabled` on a ban-risk game without acknowledgment is
-   refused, nothing moves (diff `list_mods` before and after), and the refusal is in `agent-log.jsonl`.
+4. **A write through the gates.** Through the launcher, `set_mod_enabled` on a **High** ban-risk game without
+   acknowledgment is refused, nothing moves (diff `list_mods` before and after), and the refusal is in `agent-log.jsonl`.
+   Medium and Low games are never gated, by design, so an unacknowledged Medium game turning a mod on is correct.
+   Send calls one at a time: the server runs pipelined requests concurrently, so a `list_mods` sent right behind a write
+   reads the state from before it.
 
 **Partly run 2026-12-06 on the Store build run unpackaged (not case 1):** Set up copied the server to
 `mcp\v0.1.0.0-20261206182329` and wrote an ASCII launcher using `%~dp0`, `%APPDATA%` and `%LOCALAPPDATA%`; through
 `cmd /c` and the launcher the server answered 22 tools, catalog 8, and listed the real registry; Remove deleted the
 launcher and the copy and put the Set up button back.
+
+**Case 2 passed 2026-12-06.** A server held open from `v0.1.0.0-20261206183103`; a Store rebuild at `0.1.0.1`, launched,
+wrote `v0.1.0.1-20261206183741` and repointed the launcher while the held copy stayed whole; the new launcher answered
+`coreVersion 0.1.0.1+f354d8a`; with the held server ended, the next start pruned the old folder.
+
+**Case 3 passed 2026-12-06.** The GitHub flavor published with the Velopack script's flags carries an 82 MB
+`mcp\ModManager.Mcp.exe`; started from that output, the startup refresh wrote `v0.1.0.2-20261206183943` with
+`--data-root "%APPDATA%\ModManagerBuilder"`, and `list_games` returned all 18 registered games.
+
+**Case 4: the write passed, the live refusal is still open (2026-12-06).** On ACE COMBAT 8 (feed risk Medium, not gated)
+the packaged server turned SplitScreenMod on and back off: `mods.txt` and `mods.json` returned to `0` / `false`, and
+both calls are in `agent-log.jsonl`. Every registered High game with mods is acknowledged, so the refusal itself was
+not run live; it is covered by `AgentWriteTests` and this branch does not touch the gate. Run it on a High game with no
+acknowledgment (a clean account) alongside case 1.
+
+**Case 1 not run yet:** it needs the real data folders renamed aside or a clean Windows account.
