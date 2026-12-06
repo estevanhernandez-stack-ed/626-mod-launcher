@@ -194,11 +194,11 @@
                 <StackPanel x:Name="AgentToolReadyPanel" Spacing="8" Visibility="Collapsed">
                     <TextBlock Text="For Claude Code, run this once in a terminal:" FontSize="{StaticResource BodyFontSize}" />
                     <TextBox AutomationProperties.AutomationId="SettingsAgentToolCommand" AutomationProperties.Name="Claude Code command"
-                             x:Name="AgentToolCommandBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" />
+                             x:Name="AgentToolCommandBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFontFamily}" />
                     <Button AutomationProperties.AutomationId="SettingsAgentToolCopyCommand" Content="Copy command" Click="OnAgentToolCopyCommand" />
                     <TextBlock Text="For Claude Desktop, add this to its config file:" FontSize="{StaticResource BodyFontSize}" />
                     <TextBox AutomationProperties.AutomationId="SettingsAgentToolJson" AutomationProperties.Name="Claude Desktop config"
-                             x:Name="AgentToolJsonBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" />
+                             x:Name="AgentToolJsonBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="{StaticResource MonoFontFamily}" />
                     <Button AutomationProperties.AutomationId="SettingsAgentToolCopyJson" Content="Copy JSON" Click="OnAgentToolCopyJson" />
                     <Button AutomationProperties.AutomationId="SettingsAgentToolRemove" Content="Remove the agent tool" Click="OnAgentToolRemove" />
                 </StackPanel>
