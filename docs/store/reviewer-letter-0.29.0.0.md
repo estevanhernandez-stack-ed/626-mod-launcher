@@ -102,8 +102,9 @@ code-loading mechanism is present and that the Nexus integration is
 compiled in rather than downloaded. Both are verified for this build.
 
 The changes are covered by the automated test suite (4326 tests).
-Changes 2 and 3 were checked on a real Elden Ring installation, and
-the packaged build was run against it before submission.
+Changes 1 to 4 were checked on real game installations (ELDEN RING
+and ACE COMBAT 8), and the packaged build was run against ELDEN RING
+before submission.
 
 Thank you again.
 ```
@@ -115,5 +116,7 @@ Thank you again.
 - PR numbers, the agent tool (MCP) changes (`get_what_changed`), which do not ship in the Store package, and
   the debug-only test switch, which is compiled out of it.
 - The packaged-build smoke detail. It lives in `docs/store-listing-0.29.0.md`.
+- That change 1's live check forced the loader verdict with the debug-only switch (anti-cheat would refuse a real
+  proxy, and forcing one is not a step this app takes). The chip, its sentence and the go-back toggles were real.
 - "Elden Ring's regulation.bin" by name in changes 2 to 4: the mechanism is general to a game file the app
   replaced. The what's-new names it, because users recognise it.

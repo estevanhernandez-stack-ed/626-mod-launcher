@@ -40,10 +40,10 @@ own x64 package with the manifest Name and DisplayName edited; process path insi
 | No new chip misfires on a healthy setup | Strip: only `StateChip.ban-risk` and `StateChip.stale-loader`. No MISSING, EDITED or LAST GOOD. |
 | Game file still a game file | `regulation.bin` row with GAME FILE, switch disabled. Status: "Detected 11 mods — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed." |
 
-What ran live on debug builds before this: EDITED (2026-12-03, all five steps) and MISSING (2026-12-05, all four,
-including the older-build sentence). **Not run live:** LAST GOOD, which needs a modded launch where a loader did not
-run (the `MODMANAGER_TEST_LOADER_VERDICT` debug switch exists for exactly this), and the turn-off refusal after a
-game update. Both are covered by unit tests; the reviewer letter claims live checks only for EDITED and MISSING.
+Every change ran live on debug builds before this: LAST GOOD (2026-12-03 on ACE COMBAT 8, the loader verdict forced
+by the `MODMANAGER_TEST_LOADER_VERDICT` debug switch), EDITED (2026-12-03, all five steps), MISSING (2026-12-05, all
+four, including the older-build sentence) and the turn-off refusal after a game update (2026-12-05: the switch stayed
+on, the status line carried the full message, nothing moved). The last three on the real Elden Ring.
 
 ## What's new in this version
 
