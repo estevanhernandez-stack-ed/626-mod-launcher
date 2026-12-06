@@ -634,6 +634,55 @@ public sealed partial class SettingsDialog : ContentDialog
         return $"{v:0.#} {units[i]}";
     }
 
+    // ============ Agent tool ============
+    // Set up copies the packaged server out where Claude can run it; the launcher file existing IS the
+    // set-up state (Core AgentToolInstall). Remove has no confirm: this is a ContentDialog already, and it
+    // only deletes 626's own binaries.
+
+    private void ShowAgentToolState()
+    {
+        var setUp = AgentToolService.IsSetUp;
+        AgentToolSetUpButton.Visibility = setUp ? Visibility.Collapsed : Visibility.Visible;
+        AgentToolSetUpButton.IsEnabled = AgentToolService.IsBundled;
+        AgentToolReadyPanel.Visibility = setUp ? Visibility.Visible : Visibility.Collapsed;
+        if (setUp)
+        {
+            AgentToolCommandBox.Text = ModManager.Core.AgentTool.AgentToolInstall.ClaudeCodeCommand(AgentToolService.LauncherPath);
+            AgentToolJsonBox.Text = ModManager.Core.AgentTool.AgentToolInstall.ClaudeDesktopJson(AgentToolService.LauncherPath);
+        }
+        else if (!AgentToolService.IsBundled)
+        {
+            AgentToolStatusText.Text = "This build of 626 doesn't include the agent tool.";
+        }
+    }
+
+    private async void OnAgentToolSetUp(object sender, RoutedEventArgs e)
+    {
+        AgentToolSetUpButton.IsEnabled = false;
+        AgentToolStatusText.Text = "Setting up the agent tool…";
+        var r = await Task.Run(AgentToolService.SetUp);
+        AgentToolStatusText.Text = r.Message;
+        ShowAgentToolState();
+    }
+
+    private async void OnAgentToolRemove(object sender, RoutedEventArgs e)
+    {
+        var r = await Task.Run(AgentToolService.Remove);
+        AgentToolStatusText.Text = r.Message;
+        ShowAgentToolState();
+    }
+
+    private void OnAgentToolCopyCommand(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolCommandBox.Text, "Command copied.");
+    private void OnAgentToolCopyJson(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolJsonBox.Text, "JSON copied.");
+
+    private void CopyAgentToolText(string text, string done)
+    {
+        var pkg = new Windows.ApplicationModel.DataTransfer.DataPackage();
+        pkg.SetText(text);
+        Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(pkg);
+        AgentToolStatusText.Text = done;
+    }
+
     public SettingsDialog(IntPtr hwnd, AvatarService avatars, ThemeService themes, AppSettingsService appSettings, MainViewModel vm)
     {
         InitializeComponent();
@@ -644,6 +693,8 @@ public sealed partial class SettingsDialog : ContentDialog
         _appSettings = appSettings;
         _vm = vm;
         _rp = App.AppHost.Services.GetRequiredService<RestorePointService>();
+
+        ShowAgentToolState();
 
         DeriveThemeCheck.Checked   += (_, _) => ThemeNameBox.Visibility = Visibility.Visible;
         DeriveThemeCheck.Unchecked += (_, _) => ThemeNameBox.Visibility = Visibility.Collapsed;

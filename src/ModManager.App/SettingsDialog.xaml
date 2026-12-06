@@ -183,6 +183,33 @@
 
             <Border BorderBrush="{StaticResource ThemeBorder}" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
 
+            <!-- ============ Agent tool ============ -->
+            <StackPanel AutomationProperties.AutomationId="SettingsGroup.agent-tool"
+                        AutomationProperties.Name="Agent tool" Spacing="{StaticResource SpaceM}">
+                <TextBlock Text="Agent tool" FontWeight="SemiBold" FontSize="{StaticResource RowTitleFontSize}" />
+                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}"
+                           Text="Lets Claude, or another app that speaks MCP, read your games and mods and make changes through the same checks 626 uses. It runs on this PC only, and only when that app starts it." />
+                <Button AutomationProperties.AutomationId="SettingsAgentToolSetUp" x:Name="AgentToolSetUpButton"
+                        Content="Set up the agent tool" Click="OnAgentToolSetUp" />
+                <StackPanel x:Name="AgentToolReadyPanel" Spacing="8" Visibility="Collapsed">
+                    <TextBlock Text="For Claude Code, run this once in a terminal:" FontSize="{StaticResource BodyFontSize}" />
+                    <TextBox AutomationProperties.AutomationId="SettingsAgentToolCommand" AutomationProperties.Name="Claude Code command"
+                             x:Name="AgentToolCommandBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" />
+                    <Button AutomationProperties.AutomationId="SettingsAgentToolCopyCommand" Content="Copy command" Click="OnAgentToolCopyCommand" />
+                    <TextBlock Text="For Claude Desktop, add this to its config file:" FontSize="{StaticResource BodyFontSize}" />
+                    <TextBox AutomationProperties.AutomationId="SettingsAgentToolJson" AutomationProperties.Name="Claude Desktop config"
+                             x:Name="AgentToolJsonBox" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" FontFamily="Consolas" />
+                    <Button AutomationProperties.AutomationId="SettingsAgentToolCopyJson" Content="Copy JSON" Click="OnAgentToolCopyJson" />
+                    <Button AutomationProperties.AutomationId="SettingsAgentToolRemove" Content="Remove the agent tool" Click="OnAgentToolRemove" />
+                </StackPanel>
+                <TextBlock x:Name="AgentToolStatusText" AutomationProperties.AutomationId="SettingsAgentToolStatus"
+                           AutomationProperties.LiveSetting="Polite"
+                           Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}"
+                           TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+            </StackPanel>
+
+            <Border BorderBrush="{StaticResource ThemeBorder}" BorderThickness="0,1,0,0" Margin="0,8,0,0" />
+
             <!-- ============ Restore points ============ -->
             <StackPanel AutomationProperties.AutomationId="SettingsGroup.restore"
                         AutomationProperties.Name="Restore points" Spacing="{StaticResource SpaceM}">

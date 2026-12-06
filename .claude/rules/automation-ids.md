@@ -321,3 +321,8 @@ Added with the missing-game-file repair: the strip chip `StateChip.missing-game-
 626 has an original to put back, its action "Put the game's original back" through the singleton `StateChipAction`.
 Walked live 2026-12-05 on the real Elden Ring: the chip, `StateChipDetail` and the action, which is absent in the
 older-build case.
+
+Added with the agent tool in the installers (`SettingsDialog.xaml`): the group `SettingsGroup.agent-tool` (with a Name, so the
+panel surfaces), `SettingsAgentToolSetUp`, `SettingsAgentToolCommand`, `SettingsAgentToolCopyCommand`, `SettingsAgentToolJson`,
+`SettingsAgentToolCopyJson`, `SettingsAgentToolRemove` and the status `TextBlock` `SettingsAgentToolStatus`. Walked live
+2026-12-06 on the Store build run unpackaged: Set up, the command box's value, every ready-panel control, then Remove.
