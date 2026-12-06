@@ -18,7 +18,16 @@ internal static class AgentToolService
     public static string LauncherPath => AgentToolInstall.LauncherPath(Home);
     public static bool IsSetUp => File.Exists(LauncherPath);
 
+    // One at a time: the startup refresh copies ~80 MB, and a Remove clicked meanwhile must not be undone
+    // by the refresh writing the launcher back after it.
+    private static readonly object Gate = new();
+
     public static Outcome SetUp()
+    {
+        lock (Gate) return SetUpLocked();
+    }
+
+    private static Outcome SetUpLocked()
     {
         try
         {
@@ -28,15 +37,7 @@ internal static class AgentToolService
                 FileVersionInfo.GetVersionInfo(PackagedServer).FileVersion, File.GetLastWriteTimeUtc(PackagedServer));
             var versions = AgentToolInstall.VersionsDir(Home);
             var target = Path.Combine(versions, stamp);
-            var targetExe = Path.Combine(target, AgentToolInstall.ServerExe);
-            if (!File.Exists(targetExe))
-            {
-                // Copy beside, then rename into place: a half-copied exe is never what the launcher names.
-                var partial = target + ".partial-" + Guid.NewGuid().ToString("N");
-                Directory.CreateDirectory(partial);
-                File.Copy(PackagedServer, Path.Combine(partial, AgentToolInstall.ServerExe));
-                Directory.Move(partial, target);
-            }
+            AgentToolInstall.PlaceVersion(PackagedServer, versions, stamp);
 
             var userProfile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             var appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
@@ -85,11 +86,21 @@ internal static class AgentToolService
     public static void RefreshIfSetUp()
     {
         if (!IsSetUp || !IsBundled) return;
-        var r = SetUp();
+        Outcome r;
+        lock (Gate)
+        {
+            if (!IsSetUp) return; // removed while this waited
+            r = SetUpLocked();
+        }
         if (!r.Ok) AppDiagnostics.Log("agent-tool", "refresh: " + r.Message);
     }
 
     public static Outcome Remove()
+    {
+        lock (Gate) return RemoveLocked();
+    }
+
+    private static Outcome RemoveLocked()
     {
         try
         {

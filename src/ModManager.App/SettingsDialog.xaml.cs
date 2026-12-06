@@ -667,7 +667,10 @@ public sealed partial class SettingsDialog : ContentDialog
 
     private async void OnAgentToolRemove(object sender, RoutedEventArgs e)
     {
+        if (sender is Control c) c.IsEnabled = false;
+        AgentToolStatusText.Text = "Removing the agent tool…";
         var r = await Task.Run(AgentToolService.Remove);
+        if (sender is Control c2) c2.IsEnabled = true;
         AgentToolStatusText.Text = r.Message;
         ShowAgentToolState();
     }

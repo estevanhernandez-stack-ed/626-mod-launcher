@@ -52,7 +52,7 @@ The slightly longer version:
 - **Agent tool.** 626 can hand Claude, or any app that speaks MCP, a passenger seat. In **Settings → Agent tool**, click **Set up the agent tool**, then run the command it shows once in a terminal:
 
   ```text
-  claude mcp add --scope user 626-mod-launcher -- cmd /c "C:\Users\<you>\.626modlauncher\bin\626-mcp.cmd"
+  claude mcp add --scope user 626-mod-launcher -- cmd /d /c "C:\Users\<you>\.626modlauncher\bin\626-mcp.cmd"
   ```
 
   From then on Claude can list your games and mods, read what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment, removing a mod still needs an explicit confirm, and every call lands in an audit log. It runs on your PC only, and only when Claude starts it. **Remove the agent tool** in the same place takes it back out.

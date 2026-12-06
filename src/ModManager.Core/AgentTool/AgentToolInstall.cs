@@ -62,10 +62,11 @@ public static class AgentToolInstall
         return text.All(c => c < 0x80) ? Encoding.ASCII.GetBytes(text) : null;
     }
 
-    /// <summary>Through <c>cmd /c</c>: Node-based clients refuse to spawn a .cmd without a shell
-    /// (the CVE-2024-27980 fix).</summary>
+    /// <summary>Through <c>cmd /d /c</c>: Node-based clients refuse to spawn a .cmd without a shell
+    /// (the CVE-2024-27980 fix), and <c>/d</c> skips the user's cmd AutoRun, whose output would land on
+    /// stdout ahead of the server and corrupt the JSON-RPC channel.</summary>
     public static string ClaudeCodeCommand(string launcherPath)
-        => $"claude mcp add --scope user {ServerName} -- cmd /c \"{launcherPath}\"";
+        => $"claude mcp add --scope user {ServerName} -- cmd /d /c \"{launcherPath}\"";
 
     public static string ClaudeDesktopJson(string launcherPath)
         => JsonSerializer.Serialize(
@@ -76,7 +77,7 @@ public static class AgentToolInstall
                     [ServerName] = new Dictionary<string, object>
                     {
                         ["command"] = "cmd",
-                        ["args"] = new[] { "/c", launcherPath },
+                        ["args"] = new[] { "/d", "/c", launcherPath },
                     },
                 },
             },
@@ -92,6 +93,67 @@ public static class AgentToolInstall
     /// still runs it, that delete fails and nothing else in the folder is touched, so a pinned copy is
     /// never left half-removed. These are 626's own binaries outside any game folder; the move-not-delete
     /// law covers user and game files, not these.</summary>
+    /// <summary>How long a <c>.partial-</c> folder may sit before it counts as a dead copy rather than one
+    /// another setup is still writing.</summary>
+    public static readonly TimeSpan PartialMaxAge = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// Put the server under <paramref name="stamp"/>: copy beside, then rename into place, so the name the
+    /// launcher points at never holds a half-copied exe. A failed copy takes its partial folder with it.
+    /// A stamp folder that exists without its exe (a prune whose exe went but whose folder was held open)
+    /// is filled by moving just the exe in, which works even when the folder itself can't be renamed.
+    /// Losing a race to another setup that landed the same stamp is success. Dead partial folders from a
+    /// crash are swept; a fresh one may be another setup mid-copy and is left alone.
+    /// </summary>
+    public static void PlaceVersion(string sourceExe, string versionsDir, string stamp, Action<string, string>? copy = null)
+    {
+        copy ??= (s, d) => File.Copy(s, d);
+        var target = Path.Combine(versionsDir, stamp);
+        var targetExe = Path.Combine(target, ServerExe);
+        Directory.CreateDirectory(versionsDir);
+        SweepDeadPartials(versionsDir);
+        if (File.Exists(targetExe)) return;
+
+        var partial = target + ".partial-" + Guid.NewGuid().ToString("N");
+        try
+        {
+            Directory.CreateDirectory(partial);
+            var partialExe = Path.Combine(partial, ServerExe);
+            copy(sourceExe, partialExe);
+            if (File.Exists(targetExe)) return; // another setup landed it while this one copied
+            if (Directory.Exists(target))
+            {
+                File.Move(partialExe, targetExe); // fill a folder left without its exe
+                return;
+            }
+            try
+            {
+                Directory.Move(partial, target);
+            }
+            catch (IOException) when (File.Exists(targetExe))
+            {
+                // lost the race between the check and the rename: the other copy is whole
+            }
+        }
+        finally
+        {
+            if (Directory.Exists(partial)) TryDeleteDir(partial);
+        }
+    }
+
+    private static void SweepDeadPartials(string versionsDir)
+    {
+        var cutoff = DateTime.UtcNow - PartialMaxAge;
+        foreach (var d in Directory.GetDirectories(versionsDir, "*.partial-*"))
+            if (Directory.GetLastWriteTimeUtc(d) < cutoff) TryDeleteDir(d);
+    }
+
+    private static void TryDeleteDir(string dir)
+    {
+        try { Directory.Delete(dir, recursive: true); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+    }
+
     public static bool TryRemoveVersionDir(string dir)
     {
         try

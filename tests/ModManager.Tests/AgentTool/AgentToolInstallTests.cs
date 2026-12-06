@@ -92,13 +92,13 @@ public class AgentToolInstallTests : IDisposable
     public void Setup_text_quotes_the_launcher_and_round_trips_as_json()
     {
         var launcher = @"C:\Users\José Q\.626modlauncher\bin\626-mcp.cmd";
-        Assert.Equal(@"claude mcp add --scope user 626-mod-launcher -- cmd /c ""C:\Users\José Q\.626modlauncher\bin\626-mcp.cmd""",
+        Assert.Equal(@"claude mcp add --scope user 626-mod-launcher -- cmd /d /c ""C:\Users\José Q\.626modlauncher\bin\626-mcp.cmd""",
             AgentToolInstall.ClaudeCodeCommand(launcher));
 
         using var doc = JsonDocument.Parse(AgentToolInstall.ClaudeDesktopJson(launcher));
         var server = doc.RootElement.GetProperty("mcpServers").GetProperty("626-mod-launcher");
         Assert.Equal("cmd", server.GetProperty("command").GetString());
-        Assert.Equal(new[] { "/c", launcher }, server.GetProperty("args").EnumerateArray().Select(a => a.GetString()).ToArray());
+        Assert.Equal(new[] { "/d", "/c", launcher }, server.GetProperty("args").EnumerateArray().Select(a => a.GetString()).ToArray());
     }
 
     [Fact]
