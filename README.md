@@ -49,6 +49,14 @@ The slightly longer version:
 - **Honest vanilla vs modded launch.** The launch button knows the difference. **Play vanilla** steps every active loader aside for a genuinely clean run; **Play modded** restores your exact set. The label tells you which mode you're in and how it launches — no more "Play vanilla" that quietly runs with your mods loaded.
 - **Game definitions stay current.** The launcher ships with a built-in set of game definitions, and keeps them fresh from a signed remote feed (the [626-game-manifest](https://github.com/estevanhernandez-stack-ed/626-game-manifest) repo). At startup it fetches the feed, verifies its signature against a key pinned in the binary, and merges it over the built-in set — gated by an **auto-update definitions** setting, debounced to roughly once a day. Any problem (offline, bad signature, schema it doesn't understand) falls back to the built-in set, so a remote feed can never break a working install. A growing curated set — not thousands of games — but a new game on an engine the launcher already knows arrives without waiting for an app update.
 
+- **Agent tool.** 626 can hand Claude, or any app that speaks MCP, a passenger seat. In **Settings → Agent tool**, click **Set up the agent tool**, then run the command it shows once in a terminal:
+
+  ```text
+  claude mcp add --scope user 626-mod-launcher -- cmd /c "C:\Users\<you>\.626modlauncher\bin\626-mcp.cmd"
+  ```
+
+  From then on Claude can list your games and mods, read what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment, removing a mod still needs an explicit confirm, and every call lands in an audit log. It runs on your PC only, and only when Claude starts it. **Remove the agent tool** in the same place takes it back out.
+
 ## What it doesn't do
 
 - **Pirate, crack, or modify game code.** It moves mod files around. Your game is your game.
@@ -99,7 +107,6 @@ Tag-triggered GitHub Releases ship the Setup.exe + auto-update payload. See [doc
 
 **Where it's headed:**
 
-- **Agent access — write tools.** The read surface shipped in v0.4.0 (list games + mods over a local MCP server). Next: guarded writes — local-only, per-session token, audit log of every write, consent on first connect. Sketch at [docs/superpowers/specs/2026-05-26-agent-access-design-sketch.md](docs/superpowers/specs/2026-05-26-agent-access-design-sketch.md).
 - **Microsoft Store.** MSIX channel parallel to GitHub Releases. Signed by Microsoft, bypasses SmartScreen, auto-updates through Store. Mod manager apps are a 10.2.2 gray area — the GitHub channel is the load-bearing one regardless.
 - **Nexus OAuth sign-in — landed in v0.11.0, going live soon.** OAuth replaced the personal-API-key flow entirely; the app holds the token and plugin code never sees it. It lights up the moment Nexus issues the client_id, which arrives through the signed feed — no app update needed.
 - **Save-mod browser.** Today you drop a world zip and it installs; next is browsing + installing from Nexus's save-mod listings directly.

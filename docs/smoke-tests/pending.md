@@ -3023,3 +3023,28 @@ moved. To get the game's current file, verify the game's files in Steam." On dis
 original stayed in its batch, and no hold was created. With the buildid put back, the same turn-off swapped the original
 in. Rig restored from backup; the Patch Day restore point and the smoke mod went to scratchpad leftovers. The row's
 switch is a toggle: drive it with `TogglePattern.Toggle()`, not Invoke.
+
+## The agent tool in the installers
+
+Shipped: Settings → Agent tool copies the packaged server (`mcp\ModManager.Mcp.exe`) into a stamped folder under
+`%USERPROFILE%\.626modlauncher\mcp\`, writes `bin\626-mcp.cmd`, and shows the `claude mcp add` line and the Claude
+Desktop JSON. The launcher passes the app's physical data folders, which on a Store-only install live in the package's
+LocalCache.
+
+1. **Fresh-identity packaged install (proves the data folder).** Loose-register the Store build's msix under a throwaway
+   identity with the real `%APPDATA%\ModManagerBuilder` and `%LOCALAPPDATA%\ModManagerBuilder` renamed aside (ask first:
+   that is the real registry) or on a clean Windows account. Add a test game, click Set up. The launcher's `--data-root`
+   names `%LOCALAPPDATA%\Packages\<throwaway family>\LocalCache\Roaming\ModManagerBuilder`; through
+   `cmd /c "<launcher>"`, `list_games` returns the test game and `get_server_info` reports that LocalCache `dataRoot`.
+2. **Update under lock.** With a server started through the launcher still running, run a build with a higher version so
+   the startup refresh fires. A new stamp folder appears and the launcher points at it; the old folder stays whole while
+   the old server runs and goes on the next Set up.
+3. **Velopack.** On the GitHub build, Set up writes `--data-root "%APPDATA%\ModManagerBuilder"` and `list_games` returns
+   the real registry.
+4. **A write through the gates.** Through the launcher, `set_mod_enabled` on a ban-risk game without acknowledgment is
+   refused, nothing moves (diff `list_mods` before and after), and the refusal is in `agent-log.jsonl`.
+
+**Partly run 2026-12-06 on the Store build run unpackaged (not case 1):** Set up copied the server to
+`mcp\v0.1.0.0-20261206182329` and wrote an ASCII launcher using `%~dp0`, `%APPDATA%` and `%LOCALAPPDATA%`; through
+`cmd /c` and the launcher the server answered 22 tools, catalog 8, and listed the real registry; Remove deleted the
+launcher and the copy and put the Set up button back.
