@@ -11,6 +11,14 @@ using Microsoft.Extensions.Logging;
 // this the MCP reads the embedded snapshot while the app reads embedded + feed, and the two report
 // different mod folders for the same game (A18). Best-effort: no cache or a failed gate simply leaves
 // the embedded snapshot in place.
+// The launcher passes the app's physical data folders (a Store-only install keeps them in the package's
+// LocalCache, which this outside process would otherwise never see). Parse BEFORE the feed is applied and
+// before any tool reads McpConfig. Notes go to stderr: stdout is the JSON-RPC channel.
+var parsedArgs = ModManager.Mcp.McpArgs.Parse(args, ModManager.Mcp.McpConfig.DataRoot, ModManager.Mcp.McpConfig.LocalRoot);
+ModManager.Mcp.McpConfig.DataRoot = parsedArgs.DataRoot;
+ModManager.Mcp.McpConfig.LocalRoot = parsedArgs.LocalRoot;
+foreach (var note in parsedArgs.Notes) Console.Error.WriteLine("626.mcp: " + note);
+
 var feedApplied = ModManager.Mcp.McpManifest.Apply();
 
 var builder = Host.CreateApplicationBuilder(args);

@@ -107,6 +107,43 @@
     <Content Include="Assets\LockScreenLogo.png" />
   </ItemGroup>
 
+  <!--
+    The agent tool (ModManager.Mcp) rides in the App's payload as mcp\ModManager.Mcp.exe so Settings can
+    copy it where an outside MCP client can run it (Core AgentToolInstall). Self-contained single-file,
+    UNTRIMMED: trimming disables reflection JSON and the server dies on its first reply (measured
+    2026-12-06). Built only for a Store build (the MSIX is made by `dotnet build -c Store`) and for any
+    publish (Velopack). A plain Debug/Release build skips it, so dev builds stay fast; Settings then says
+    this build doesn't include the agent tool.
+
+    No ProjectReference: the App never links the server. The nested Restore carries a fresh session id so
+    the Publish evaluation that follows reads the restored assets, not a stale evaluation (Sanduhr's
+    2026-11-19 lesson). RemoveProperties keeps the App's Platform and output dirs from leaking into the
+    server build; it must not list what Properties sets (removal wins over Properties).
+  -->
+  <PropertyGroup>
+    <ShipAgentTool Condition="'$(Configuration)' == 'Store' Or '$(_IsPublishing)' == 'true'">true</ShipAgentTool>
+    <AgentToolRid Condition="'$(Platform)' == 'ARM64'">win-arm64</AgentToolRid>
+    <AgentToolRid Condition="'$(AgentToolRid)' == ''">win-x64</AgentToolRid>
+    <AgentToolStage>$(MSBuildProjectDirectory)\obj\agent-tool\$(Configuration)\$(AgentToolRid)\</AgentToolStage>
+  </PropertyGroup>
+  <Target Name="PublishAgentTool" BeforeTargets="AssignTargetPaths" Condition="'$(ShipAgentTool)' == 'true'">
+    <PropertyGroup>
+      <_AgentToolProps>Configuration=$(Configuration);RuntimeIdentifier=$(AgentToolRid);SelfContained=true;PublishSingleFile=true;PublishTrimmed=false;DebugType=none;Version=$(Version)</_AgentToolProps>
+    </PropertyGroup>
+    <MSBuild Projects="..\ModManager.Mcp\ModManager.Mcp.csproj" Targets="Restore"
+             RemoveProperties="Platform;OutDir;OutputPath;_IsPublishing"
+             Properties="$(_AgentToolProps);MSBuildRestoreSessionId=$([System.Guid]::NewGuid())" />
+    <MSBuild Projects="..\ModManager.Mcp\ModManager.Mcp.csproj" Targets="Publish"
+             RemoveProperties="Platform;OutDir;OutputPath;_IsPublishing"
+             Properties="$(_AgentToolProps);PublishDir=$(AgentToolStage)" />
+    <Error Condition="!Exists('$(AgentToolStage)ModManager.Mcp.exe')"
+           Text="The agent tool did not publish to $(AgentToolStage)ModManager.Mcp.exe." />
+    <ItemGroup>
+      <Content Include="$(AgentToolStage)ModManager.Mcp.exe" Link="mcp\ModManager.Mcp.exe"
+               CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.1.3" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />

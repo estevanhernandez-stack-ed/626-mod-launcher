@@ -115,6 +115,30 @@ if (-not $AllowNoNexus) {
     }
 }
 
+# ---------------------------------------------------------------------------------------------
+# The agent tool ships in the Store package (mcp\ModManager.Mcp.exe, a single-file bundle that carries
+# its own copy of ModManager.Core). It must be the SEALED Core: no EAC-disable mechanism. Only Core's
+# markers are searched - the bundled .NET runtime legitimately contains AssemblyLoadContext, so the
+# App-side loader terms would be false positives here. The bundle stores assemblies uncompressed (never
+# set EnableCompressionInSingleFile), which is what makes a byte search meaningful; the presence check
+# below proves it found real content rather than passing on an unreadable blob.
+$mcpExe = Join-Path $outDir "mcp\ModManager.Mcp.exe"
+if (-not (Test-Path $mcpExe)) {
+    Write-Host "STORE SEAL FAILED - the agent tool is missing from the Store build (mcp\ModManager.Mcp.exe)." -ForegroundColor Red
+    exit 1
+}
+foreach ($t in @(".626off", "AntiCheatState")) {
+    if (Test-SymbolPresent $mcpExe $t @()) { $leaks += "mcp\ModManager.Mcp.exe: '$t'" }
+}
+$latin1 = [System.Text.Encoding]::GetEncoding(28591)
+$mcpHay = $latin1.GetString([System.IO.File]::ReadAllBytes($mcpExe))
+foreach ($needed in @("ModManager.Core", "get_what_changed")) {
+    if ((Count-Symbol $mcpHay $needed $latin1) -le 0) {
+        Write-Host "STORE SEAL FAILED - the agent tool bundle doesn't contain '$needed'; the scan would be vacuous." -ForegroundColor Red
+        exit 1
+    }
+}
+
 if ($leaks.Count -gt 0) {
     Write-Host "STORE SEAL FAILED - forbidden symbols leaked into the Store build:" -ForegroundColor Red
     $leaks | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
@@ -122,6 +146,6 @@ if ($leaks.Count -gt 0) {
 }
 
 $nexusNote = if ($AllowNoNexus) { "Nexus not required (-AllowNoNexus)" } else { "Nexus compiled in" }
-Write-Host "STORE seal OK - plugin loader + EAC-disable mechanism absent; $nexusNote." -ForegroundColor Green
+Write-Host "STORE seal OK - plugin loader + EAC-disable mechanism absent (app and agent tool); $nexusNote." -ForegroundColor Green
 Write-Host "  scanned: $outDir" -ForegroundColor DarkGray
 exit 0

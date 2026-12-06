@@ -11,6 +11,8 @@ namespace ModManager.Tests.Manifest;
 /// correction the manifest carries was invisible to an agent, and an agent that sees a DIFFERENT
 /// answer states it with the same confidence as a right one.
 /// </summary>
+// Shares McpManifest.CacheDir with McpArgsTests (which clears the override): run them apart.
+[Xunit.Collection("McpDataRoot")]
 public class McpFeedParityTests
 {
     [Fact]

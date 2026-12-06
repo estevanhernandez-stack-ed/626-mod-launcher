@@ -177,6 +177,10 @@ public partial class App : Application
         // has been live since v0.6.0. Fire-and-forget; failures are swallowed.
         _ = AppHost.Services.GetRequiredService<RemoteManifestSource>().RefreshAsync();
 
+        // Keep a set-up agent tool on this version's server (copy + repoint; old copies go once no
+        // Claude session holds them). Fire-and-forget; a failure keeps the previous launcher working.
+        _ = Task.Run(ModManager.App.Services.AgentToolService.RefreshIfSetUp);
+
         // Background: fetch + verify a freshly-delivered OAuth client_id (same signed manifest rail,
         // Task 10). On success, hot-apply it to the live NexusOAuthService.Config so THIS session can
         // pick it up without a restart — deliberately independent of connect/plugin consent, since the

@@ -22,7 +22,8 @@ public static class ServerInfoTool
         // 5: apply_theme; get_agent_log reads the launcher's own log when given no gameId (E1, sixth slice).
         // 6: install_save_mod, reset_save_mod, remove_save_mod (E1, seventh slice).
         // 7: get_what_changed (What broke, third slice).
-        catalogVersion = 7,
+        // 8: get_server_info reports dataRoot and localRoot; the server ships in the installers.
+        catalogVersion = 8,
         // .mcp.json runs the server with --no-build, so it serves whatever was last compiled. That
         // sat on a nine-day-old binary through an entire session with nothing to surface it: no
         // payload carried a version, so the only way to notice was comparing file timestamps, which
@@ -31,6 +32,10 @@ public static class ServerInfoTool
         coreVersion = VersionOf(typeof(Core.GameEntry)),
         coreBuiltUtc = BuiltUtc(typeof(Core.GameEntry)),
         serverBuiltUtc = BuiltUtc(typeof(ServerInfoTool)),
+        // The folders every other tool reads and writes. On a Store-only install the launcher passes the
+        // package's LocalCache here; seeing it named is how an agent (or a smoke) knows which data it has.
+        dataRoot = McpConfig.DataRoot,
+        localRoot = McpConfig.LocalRoot,
         freshnessNote = "coreBuiltUtc predating your last edit to Core means this server is answering "
                         + "from stale binaries — rebuild before believing a payload that disagrees with the repo.",
     };
@@ -44,15 +49,22 @@ public static class ServerInfoTool
     /// constant: a constant would be baked at build time and is therefore right, but a file that was
     /// never rebuilt has an old timestamp for exactly the reason we care about, and it needs no build
     /// plumbing to stay honest.</summary>
+    [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("SingleFile", "IL3000",
+        Justification = "Location is empty in a single-file app; ChooseBuiltFile falls back to the process path.")]
     private static string? BuiltUtc(Type t)
     {
         try
         {
-            var path = t.Assembly.Location;
-            return string.IsNullOrEmpty(path)
-                ? null
-                : File.GetLastWriteTimeUtc(path).ToString("O");
+            var path = ChooseBuiltFile(t.Assembly.Location, Environment.ProcessPath);
+            return path is null ? null : File.GetLastWriteTimeUtc(path).ToString("O");
         }
         catch { return null; }
     }
+
+    /// <summary>The file whose age says how old this build is: the assembly file, or in a single-file app
+    /// (where <see cref="Assembly.Location"/> is empty) the exe that carries it.</summary>
+    public static string? ChooseBuiltFile(string? assemblyLocation, string? processPath)
+        => !string.IsNullOrEmpty(assemblyLocation) ? assemblyLocation
+         : !string.IsNullOrEmpty(processPath) ? processPath
+         : null;
 }

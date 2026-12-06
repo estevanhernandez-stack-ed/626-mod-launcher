@@ -24,9 +24,15 @@ public static class McpManifest
 {
     /// <summary>Where the launcher writes the cache — must match
     /// <c>ModManager.App.Services.RemoteManifestSource.CacheDir</c>. Two spellings of one path is how
-    /// the MCP would go on reading a cache nobody writes.</summary>
-    public static string CacheDir { get; set; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ModManagerBuilder");
+    /// the MCP would go on reading a cache nobody writes. Follows <see cref="McpConfig.LocalRoot"/> (which
+    /// the launcher sets to the package's LocalCache on a Store-only install) unless a caller overrides it.</summary>
+    public static string CacheDir
+    {
+        get => _cacheDir ?? McpConfig.LocalRoot;
+        set => _cacheDir = value;
+    }
+
+    private static string? _cacheDir;
 
     /// <summary>The version the feed's <c>minBinaryVersion</c> gate is checked against.
     ///
