@@ -1,23 +1,22 @@
 # Notes for certification — reviewer letter — v0.30.0.0 (the agent tool)
 
-> **Drafted 2026-12-06 against master `212e3e1`, before the package exists.** Before pasting:
-> 1. Build the versioned bundle.
-> 2. Read identity, version and capability out of the inner `AppxManifest.xml`.
-> 3. Run the seal with `-SkipBuild` against that build.
-> 4. Fill the block below from the bundle, never from the manifest on disk.
-> 5. Confirm the letter's two numbers (the test count and the agent tool's size) against that build.
+> **Verified against the real package, not against master.** Built 2026-12-06 from `chore/store-0.30.0` (master
+> `4b00c7a` plus the version bump) with `-p:Version=0.30.0.0`. Identity, version and capability were read out of
+> the inner `AppxManifest.xml`. The seal ran with `-SkipBuild` against this build, so the hash is the scanned bundle.
+> The packaged `mcp\ModManager.Mcp.exe` is 78.1 MB, file version 0.30.0.0.
 >
 > ```text
 > File      : src/ModManager.App/AppPackages/ModManager.App_0.30.0.0_Store_Test/
 >             ModManager.App_0.30.0.0_x64_Store.msixbundle
-> Size      : (from the built bundle)
-> SHA-256   : (from the built bundle)
+> Size      : 117.7 MB (123,395,264 bytes)
+> SHA-256   : 391E2BE223AAF827470D04867089106AAA79EFC6D21EC29921724BAA618515DD
 > Identity  : 626LabsLLC.626ModLauncher
 > Publisher : CN=177BCE59-0966-4975-9962-10E36652141F
 > Version   : 0.30.0.0            (application x64)
 > Capability: runFullTrust  — the only one declared; no manifest extensions
-> Seal      : must read "(app and agent tool)" — the seal scans mcp\ModManager.Mcp.exe too
-> Tests     : 4364 passing at 212e3e1 (re-read at the release commit)
+> Seal      : OK — plugin loader + EAC-disable absent (app and agent tool); Nexus compiled in
+> Tests     : 4364 passing (Core, master 4b00c7a)
+> Submodule : external/626-mod-plugins pinned at nexus-v0.14.0 (87a1bdc)
 > Endpoints : none added since 0.29.0.0 (the agent tool has no network code: no HttpClient,
 >             WebRequest, socket or listener anywhere in src/ModManager.Mcp)
 > ```
