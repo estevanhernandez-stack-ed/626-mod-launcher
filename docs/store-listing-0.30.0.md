@@ -7,20 +7,28 @@
 > - No new capability, manifest extension, endpoint or data, and nothing new about anti-cheat.
 > - **New:** a second executable in the package, and user-clicked writes to `%USERPROFILE%\.626modlauncher\`.
 >
-> **Package to upload:** not built yet. Drafted 2026-12-06 against master `212e3e1`.
-
-## Before building
-
-1. **Bump `Package.appxmanifest`'s `Identity Version` to `0.30.0.0`** (`-p:Version` doesn't set it), then build and
-   seal per `docs/release-msstore.md`. The seal line must end "(app and agent tool)".
-2. Fill the package block in `store/reviewer-letter-0.30.0.0.md` from the built bundle.
-3. **Bundle size:** expect about 118 MB, against 87.9 MB for 0.29.0.0. A Store build from master on 2026-12-06 came to
-   117.7 MB: the 82 MB self-contained agent tool compresses to roughly 30 MB. Expected, not a regression.
+> **Package to upload:** built 2026-12-06 from `chore/store-0.30.0` (master `4b00c7a` plus the version bump), with
+> `-p:Version=0.30.0.0`. Identity, version and capability were read out of the bundle; the seal is OK.
+>
+> ```text
+> File      : src/ModManager.App/AppPackages/ModManager.App_0.30.0.0_Store_Test/
+>             ModManager.App_0.30.0.0_x64_Store.msixbundle
+> Size      : 117.7 MB (123,395,264 bytes)
+> SHA-256   : 391E2BE223AAF827470D04867089106AAA79EFC6D21EC29921724BAA618515DD
+> Version   : 0.30.0.0            (application x64)
+> Seal      : OK — plugin loader + EAC-disable absent (app and agent tool); Nexus compiled in
+> Tests     : 4364 passing (Core)
+> Submodule : external/626-mod-plugins pinned at nexus-v0.14.0 (87a1bdc)
+> ```
+>
+> **Size:** 117.7 MB, against 87.9 MB for 0.29.0.0. The agent tool (78.1 MB uncompressed, file version 0.30.0.0)
+> compresses to about 30 MB. Expected, not a regression. Re-read the identity and hash after any rebuild.
 
 ## Before upload: the packaged-build smoke
 
-**Case 1 passed 2026-12-06** on a throwaway identity from master `5564db4` (see `docs/smoke-tests/pending.md`). Re-run
-it on the release bundle only if the agent tool's code changed since. The original plan, for reference: Run `C:\Users\estev\LabShare\626-agent-tool-clean-account-test.md` on a clean Windows
+**Case 1 passed 2026-12-06** on a throwaway identity from master `5564db4` (see `docs/smoke-tests/pending.md`). Between
+`5564db4` and the release commit `4b00c7a` only docs changed, so it stands for this bundle. The original plan, for
+reference: Run `C:\Users\estev\LabShare\626-agent-tool-clean-account-test.md` on a clean Windows
 account: install, add Elden Ring, Set up, then probe. Check:
 - the launcher's `--data-root` is the package LocalCache folder;
 - `get_server_info` reports it;
