@@ -11,13 +11,13 @@ A reversible, atomic mod toggler for PC games — Bethesda, Unreal pak, FromSoft
 
 Two ways to get it:
 
-**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N53V6RRJK95)** — the easy path. Signed by Microsoft, so no SmartScreen warning; installs and auto-updates through the Store. This is the **sealed-core build**: full mod management — intake, reversible toggles, load order, saves, config editor, profiles, themes — but *without* the optional Nexus integration and the anti-cheat toggle, which live on the GitHub build below.
+**[Get it from the Microsoft Store](https://apps.microsoft.com/detail/9N53V6RRJK95)** — the easy path. Signed by Microsoft, so no SmartScreen warning; installs and auto-updates through the Store. This is the **sealed-core build**: full mod management — intake, reversible toggles, load order, saves, config editor, profiles, themes, and the Nexus integration — but *without* the plugin loader and the anti-cheat toggle, which live on the GitHub build below. Quit 626 before you update it from the Store: Windows can't replace the app while it's running, and the update fails.
 
 [![Get it from Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9N53V6RRJK95)
 
 **[Setup.exe on GitHub Releases](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest)** — the full build, everything including the Nexus integration. Windows will warn you the first time (SmartScreen — no code-signing cert on this channel); click **More info → Run anyway**. Installs to your user profile, lands in the Start Menu, and auto-updates from GitHub. Uninstall via the normal Add/Remove Programs.
 
-Either way, the launcher keeps its own state in `%APPDATA%\ModManagerBuilder\` and `%LOCALAPPDATA%\ModManagerBuilder\`, and each game's mod state (turned-off mods, profiles, save snapshots) in a `_626mods` folder beside that game's library. Besides that it touches only the game folders you point it at. No registry surgery, no `Program Files` install.
+Either way, the launcher keeps its own state in `%APPDATA%\ModManagerBuilder\` and `%LOCALAPPDATA%\ModManagerBuilder\`, and each game's mod state (turned-off mods, profiles, save snapshots) in a `_626mods` folder beside that game's library. If you set up the agent tool, that goes in `%USERPROFILE%\.626modlauncher\`. Besides that it touches only the game folders you point it at. No registry surgery, no `Program Files` install.
 
 ## What's new
 
@@ -55,7 +55,7 @@ The slightly longer version:
   claude mcp add --scope user 626-mod-launcher -- cmd /d /c "C:\Users\<you>\.626modlauncher\bin\626-mcp.cmd"
   ```
 
-  From then on Claude can list your games and mods, read what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment, removing a mod still needs an explicit confirm, and every call lands in an audit log. It runs on your PC only, and only when Claude starts it. **Remove the agent tool** in the same place takes it back out.
+  From then on Claude can list your games and mods, read what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment, removing a mod still needs an explicit confirm, and every call lands in an audit log. It runs on your PC only, and only when Claude starts it. **Remove the agent tool** in the same place takes it back out. Do that before you uninstall 626: the agent tool lives in `%USERPROFILE%\.626modlauncher\`, outside the app, so uninstalling leaves it behind and Claude keeps starting it.
 
 ## What it doesn't do
 
