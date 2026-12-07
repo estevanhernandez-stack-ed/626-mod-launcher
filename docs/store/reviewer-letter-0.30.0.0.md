@@ -120,7 +120,10 @@ compiled in. All are verified for this build.
 The change is covered by the automated test suite (4364 tests).
 Set up, update and remove were run on the packaged app's own files,
 including an update while an assistant session held the previous
-copy open.
+copy open. The packaged app was also installed fresh, with no earlier
+data, and the agent tool answered from that install's own data
+folder and refused to turn on a mod for a game whose ban risk had not
+been acknowledged.
 
 Thank you again.
 ```
@@ -132,8 +135,8 @@ Thank you again.
 - PR numbers (#441, #442, #443), the review fix pass, and the deferred-minor history.
 - `cmd /d /c` and the AutoRun detail: an implementation choice, not something a reviewer weighs.
 - The refusal on account folders named with `&` or `^`. It's an edge, and it refuses rather than doing anything.
-- That case 1 (the first install under a fresh identity, through the real Store data folder) is still open as of
-  this draft. **If it hasn't passed by submission, change the VERIFICATION paragraph**: it may claim only what ran.
-  As of 2026-12-06 that is the Store build run unpackaged (Set up, Remove), case 2 (an update under a held copy) and
-  case 3 (the GitHub build).
+- The case 1 detail. It passed 2026-12-06 on a loose-registered throwaway identity built from master `5564db4`;
+  the full run is in `docs/smoke-tests/pending.md`. The refusal ran on a stand-in game, because the real Elden
+  Ring's acknowledgment lives in the shared `_626mods` folder. **Re-run it on the release bundle if anything under
+  `src/ModManager.Mcp` or `AgentTool` changes before submission.**
 - Sanduhr by name. The precedent is ours to know. The reviewer sees this app's own behavior described in full.

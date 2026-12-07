@@ -3066,4 +3066,34 @@ both calls are in `agent-log.jsonl`. Every registered High game with mods is ack
 not run live; it is covered by `AgentWriteTests` and this branch does not touch the gate. Run it on a High game with no
 acknowledgment (a clean account) alongside case 1.
 
-**Case 1 not run yet:** it needs the real data folders renamed aside or a clean Windows account.
+**Case 1 passed 2026-12-06, and with it the live refusal.** The real `%APPDATA%` and `%LOCALAPPDATA%` `ModManagerBuilder`
+folders were moved aside, and a Store build from master `5564db4` was loose-registered as `626LabsLLC.626ModLauncher.Case1`
+(versioned 0.29.99.0, beside the Store install).
+- **First run:** the library lists every installed Steam game as "Not managed by 626". Nothing is written to the real
+  folders; every write goes into the package's `LocalCache`.
+- **Adding ELDEN RING** from the library raised the "Mods already installed" loader prompt, which was cancelled.
+- **Set up** wrote `mcp\v0.1.0.0-20261207015031`. The launcher's `--data-root` and `--local-root` are
+  `%LOCALAPPDATA%\Packages\626LabsLLC.626ModLauncher.Case1_wz1chhb2h2v4a\LocalCache\{Roaming,Local}\ModManagerBuilder`.
+- **Through `cmd /d /c` and the launcher:** `get_server_info` reports those roots, `list_games` returns ELDEN RING alone,
+  and nothing reached stdout ahead of the JSON-RPC.
+- **Remove**, clicked in the packaged app, deleted the launcher and the copy and put Set up back.
+
+**The refusal needs a game whose OWN data folder has no acknowledgment.** `ban-risk-acks.json` lives in the per-game
+data folder (`<library>\_626mods\<id>`), which every Windows account and every package identity shares, not in the
+data root. The real ELDEN RING carries an acknowledgment from 2026-08-17, so `set_mod_enabled` turned "Skip The Intro"
+on, correctly. It was turned straight back off, and the six mods that were off are off again. A clean Windows account
+would have hit the same thing.
+
+The refusal ran on a stand-in instead: `elden-ring-2`, a scratchpad folder holding a dummy `eldenring.exe`,
+`dinput8.dll` and `mods\FakeTestMod.dll`, with `manifestId: elden-ring`. Turning the mod off moved its file to the
+holding folder. Turning it on came back `ban_risk_not_acknowledged`; the file stayed held, and the refusal is in that
+game's `agent-log.jsonl`.
+
+**`register_game` alone gives a second copy no ban risk.** It sets no `manifestId`, and the app keeps one only when the
+game is picked from its list, since a typed name is a guess. An agent-registered second copy therefore reads as None,
+the same as a hand-typed add in the app. That's consistent with the app, not a regression, so the stand-in's link was
+set in the throwaway registry by hand.
+
+The real folders stay aside in `C:\Users\estev\626-data-aside-20261206\` until the owner decides between a fresh start
+and putting them back. The throwaway package was removed (its `LocalCache` went with it), and
+`.626modlauncher` was removed by the app's own Remove.
