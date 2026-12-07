@@ -68,6 +68,18 @@ public static class AgentToolInstall
     public static string ClaudeCodeCommand(string launcherPath)
         => $"claude mcp add --scope user {ServerName} -- cmd /d /c \"{launcherPath}\"";
 
+    /// <summary>Whether an MCP client can start this launcher through <c>cmd /d /c</c>. With no space in the
+    /// path cmd strips the quotes the client added and parses <c>&amp;</c>, <c>^</c> and brackets; with a space
+    /// it keeps them, and only <c>&amp;</c> and <c>^</c> still break it. Measured through Node's spawn, which
+    /// both Claude clients use; no quoting form survives its argument escaping, so a path that fails here
+    /// can't be fixed by escaping.</summary>
+    public static bool CmdCanStart(string launcherPath)
+    {
+        if (launcherPath.IndexOfAny(['&', '^']) >= 0) return false;
+        var hasSpace = launcherPath.Any(char.IsWhiteSpace);
+        return hasSpace || launcherPath.IndexOfAny(['(', ')']) < 0;
+    }
+
     public static string ClaudeDesktopJson(string launcherPath)
         => JsonSerializer.Serialize(
             new Dictionary<string, object>
