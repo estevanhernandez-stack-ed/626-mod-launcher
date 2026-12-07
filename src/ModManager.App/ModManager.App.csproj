@@ -122,7 +122,9 @@
   -->
   <PropertyGroup>
     <ShipAgentTool Condition="'$(Configuration)' == 'Store' Or '$(_IsPublishing)' == 'true'">true</ShipAgentTool>
-    <AgentToolRid Condition="'$(Platform)' == 'ARM64'">win-arm64</AgentToolRid>
+    <!-- A publish names its target (-r win-arm64); that wins over Platform, which the Velopack script passes as x64. -->
+    <AgentToolRid Condition="'$(RuntimeIdentifier)' == 'win-arm64' Or '$(RuntimeIdentifier)' == 'win-x64'">$(RuntimeIdentifier)</AgentToolRid>
+    <AgentToolRid Condition="'$(AgentToolRid)' == '' And '$(Platform)' == 'ARM64'">win-arm64</AgentToolRid>
     <AgentToolRid Condition="'$(AgentToolRid)' == ''">win-x64</AgentToolRid>
     <AgentToolStage>$(MSBuildProjectDirectory)\obj\agent-tool\$(Configuration)\$(AgentToolRid)\</AgentToolStage>
   </PropertyGroup>
