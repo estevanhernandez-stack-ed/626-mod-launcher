@@ -20,7 +20,9 @@ public static class GameWriteTools
                  + "mods already live and how to launch it with mods (Mod Engine 2, Seamless Co-op), creates the "
                  + "declared mod folder when the game definition names one, and makes it the active game. An install "
                  + "that is already registered is never added twice; it is switched to and alreadyRegistered says so. "
-                 + "With a Steam or EA id it adds through the same curated lookups as the app's store add. Leave engine empty "
+                 + "With a Steam or EA id it adds through the same curated lookups as the app's store add. A copy with no store id "
+                 + "(GOG, a second install) takes manifestId, the game-definition id it is (elden-ring), so it keeps that game's "
+                 + "engine, mod folder and ban risk, as the app's game picker does. Leave engine empty "
                  + "to detect it; when it can't be told, this refuses rather than guess. Recorded in the game's agent-log.jsonl "
                  + "(a refusal, which names no game yet, in the launcher's).")]
     public static object RegisterGame(
@@ -29,13 +31,15 @@ public static class GameWriteTools
         [Description("Engine key: ue-pak, bethesda, fromsoft, bepinex, smapi, minecraft, source, melonloader or custom. "
                      + "Empty to detect it from the folder, as the app's add dialog does.")] string? engine = null,
         [Description("The Steam app id, when it is a Steam game.")] string? steamAppId = null,
-        [Description("The EA app content id, when it is an EA app game.")] string? eaContentId = null)
+        [Description("The EA app content id, when it is an EA app game.")] string? eaContentId = null,
+        [Description("The game-definition id this install is (elden-ring), for a copy with no store id. Refused when 626 "
+                     + "doesn't know it or a store id names another game.")] string? manifestId = null)
     {
         const string tool = "register_game";
         var args = new Dictionary<string, string>
         {
             ["name"] = name, ["gameRoot"] = gameRoot, ["engine"] = engine ?? "",
-            ["steamAppId"] = steamAppId ?? "", ["eaContentId"] = eaContentId ?? "",
+            ["steamAppId"] = steamAppId ?? "", ["eaContentId"] = eaContentId ?? "", ["manifestId"] = manifestId ?? "",
         };
 
         // Refusals here name no game yet, so they go to the launcher-level log beside games.json.
@@ -54,6 +58,20 @@ public static class GameWriteTools
             return RefuseHere(AgentRefusal.None,
                 $"'{explicitEngine}' is not an engine 626 knows. Known: {string.Join(", ", EnginePresets.Presets.Keys)}.");
 
+        // The entry a store-less copy is, as the app's picker records it. A second copy is registered as "<id>-2", and with
+        // no store id this is the only thing that keeps the entry's facts, ban risk included (BanRiskCatalog.Effective).
+        ModManager.Core.Manifest.GameManifestEntry? picked = null;
+        if (!string.IsNullOrWhiteSpace(manifestId))
+        {
+            picked = ManifestIdLookup.EntryById(manifestId.Trim());
+            if (picked is null)
+                return RefuseHere(AgentRefusal.None,
+                    $"'{manifestId}' is not a game 626 knows. Leave manifestId out to add {name} without one.");
+            if (ManifestIdLookup.ContradictsAdd(picked, steamAppId?.Trim(), eaContentId?.Trim()))
+                return RefuseHere(AgentRefusal.None,
+                    $"The store id given names a different game from '{picked.Id}'. Pass the store id or manifestId, not both.");
+        }
+
         // The same planners as the app's store adds, so the curated manifest facts (id, engine, mod
         // folder, ban risk) come with the game exactly as they would through the app.
         GameInput? input;
@@ -67,6 +85,9 @@ public static class GameWriteTools
             if (input is null)
                 return RefuseHere(AgentRefusal.None,
                     $"'{eaContentId}' is not an EA app game 626 knows. The app adds EA games only from its curated list.");
+            if (picked is not null && !string.Equals(input.Id, picked.Id, StringComparison.OrdinalIgnoreCase))
+                return RefuseHere(AgentRefusal.None,
+                    $"'{eaContentId}' is not the EA id 626 knows for '{picked.Id}'. Pass the store id or manifestId, not both.");
             engineSource = "curated";
         }
         else if (!string.IsNullOrWhiteSpace(steamAppId))
@@ -77,16 +98,31 @@ public static class GameWriteTools
                 return RefuseHere(AgentRefusal.None,
                     $"626 couldn't tell {name}'s engine from its Steam id or its folder. Pass engine.");
             input = plan.Input;
+            // The Steam add names its entry by the app id. A manifestId only confirms it; one the Steam id doesn't
+            // resolve to would be dropped, so it is refused instead.
+            if (picked is not null && !string.Equals(input.Id, picked.Id, StringComparison.OrdinalIgnoreCase))
+                return RefuseHere(AgentRefusal.None,
+                    $"Steam id '{steamAppId}' is not the one 626 knows for '{picked.Id}'. Pass the store id or manifestId, not both.");
             engineSource = KnownEngines.ByAppId(steamAppId.Trim()) is not null ? "curated" : explicitEngine is not null ? "given" : "detected";
         }
         else
         {
-            var resolvedEngine = explicitEngine ?? EngineScan.Detect(root);
+            var curatedEngine = string.IsNullOrWhiteSpace(picked?.Engine) ? null : picked!.Engine;
+            var resolvedEngine = explicitEngine ?? curatedEngine ?? EngineScan.Detect(root);
             if (resolvedEngine is null)
                 return RefuseHere(AgentRefusal.None,
                     $"626 couldn't tell {name}'s engine from its folder, and registering it as 'custom' would guess. Pass engine.");
-            input = new GameInput { Name = name.Trim(), GameRoot = root, Engine = resolvedEngine };
-            engineSource = explicitEngine is not null ? "given" : "detected";
+            input = new GameInput
+            {
+                Id = picked?.Id,
+                Name = name.Trim(),
+                GameRoot = root,
+                Engine = resolvedEngine,
+                // The entry's mod folder overrides its engine's default, as on the picker; under another engine it doesn't apply.
+                ModPath = picked is not null && string.Equals(resolvedEngine, curatedEngine, StringComparison.OrdinalIgnoreCase)
+                    ? picked.ModPath : null,
+            };
+            engineSource = explicitEngine is not null ? "given" : curatedEngine is not null ? "curated" : "detected";
         }
 
         GameEntry entry;

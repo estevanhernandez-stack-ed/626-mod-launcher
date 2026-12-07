@@ -29,7 +29,7 @@ public class ServerInfoToolTests
             var json = JsonSerializer.SerializeToElement(ServerInfoTool.GetServerInfo());
             Assert.Equal(@"C:\probe\Roaming\ModManagerBuilder", json.GetProperty("dataRoot").GetString());
             Assert.Equal(@"C:\probe\Local\ModManagerBuilder", json.GetProperty("localRoot").GetString());
-            Assert.Equal(8, json.GetProperty("catalogVersion").GetInt32());
+            Assert.Equal(9, json.GetProperty("catalogVersion").GetInt32());
         }
         finally { (McpConfig.DataRoot, McpConfig.LocalRoot) = (data, local); }
     }
