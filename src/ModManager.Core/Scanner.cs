@@ -620,11 +620,22 @@ public static class Scanner
 
     private static void MoveAny(string src, string dest) => SafeMove.Move(src, dest);
 
+    /// <summary>Copies a folder tree by each entry's REAL name. A name ending in a dot or space (an archive can
+    /// carry one) goes through <see cref="FolderNames.ExactPath"/>, because a plain join would have Windows open
+    /// <c>notes</c> for <c>notes.</c> and the copy would fail, or land under the wrong name.</summary>
     private static void CopyDir(string src, string dest)
     {
         Directory.CreateDirectory(dest);
-        foreach (var f in Directory.GetFiles(src)) File.Copy(f, Path.Combine(dest, Path.GetFileName(f)));
-        foreach (var d in Directory.GetDirectories(src)) CopyDir(d, Path.Combine(dest, Path.GetFileName(d)));
+        foreach (var f in Directory.GetFiles(src))
+        {
+            var name = Path.GetFileName(f);
+            File.Copy(FolderNames.ExactPath(src, name), FolderNames.ExactPath(dest, name));
+        }
+        foreach (var d in Directory.GetDirectories(src))
+        {
+            var name = Path.GetFileName(d);
+            CopyDir(FolderNames.ExactPath(src, name), FolderNames.ExactPath(dest, name));
+        }
     }
 
     private static void DeleteDir(string dir)
@@ -1299,21 +1310,22 @@ public static class Scanner
         var madeTreeDirs = new List<string>();
         try
         {
-            foreach (var entry in Directory.GetFileSystemEntries(src))
+            foreach (var listed in Directory.GetFileSystemEntries(src))
             {
-                var entryName = Path.GetFileName(entry);
+                var entryName = Path.GetFileName(listed);
                 if (entryName == "meta.json") continue;
+                var entry = FolderNames.ExactPath(src, entryName);   // the real name, never its lookalike
                 var isDir = Directory.Exists(entry);
 
                 // Live destination always; mirrors per the original hadOnServer rule:
                 //   directory entry -> mirror only if hadOnServer[entry] == true
                 //   file entry      -> mirror UNLESS hadOnServer[entry] == false
-                var dests = new List<string> { Path.Combine(loc.Abs, entryName) };
+                var dests = new List<string> { FolderNames.ExactPath(loc.Abs, entryName) };
                 bool toMirrors = isDir
                     ? (hadOnServer.TryGetValue(entryName, out var vd) && vd)
                     : !(hadOnServer.TryGetValue(entryName, out var vf) && vf == false);
                 if (toMirrors)
-                    foreach (var mp in loc.Mirrors) dests.Add(Path.Combine(mp, entryName));
+                    foreach (var mp in loc.Mirrors) dests.Add(FolderNames.ExactPath(mp, entryName));
 
                 foreach (var dst in dests)
                 {
@@ -1373,10 +1385,11 @@ public static class Scanner
         }
 
         // All live/mirror copies succeeded — now tear down the holding folder.
-        foreach (var entry in Directory.GetFileSystemEntries(src))
+        foreach (var listed in Directory.GetFileSystemEntries(src))
         {
-            if (Path.GetFileName(entry) == "meta.json") continue;
-            try { if (Directory.Exists(entry)) DeleteDir(entry); else File.Delete(entry); } catch { /* best effort */ }
+            var entryName = Path.GetFileName(listed);
+            if (entryName == "meta.json") continue;
+            try { DeleteEntryExactly(src, entryName); } catch { /* best effort */ }
         }
         try { File.Delete(Path.Combine(src, "meta.json")); } catch { /* best effort */ }
         try { Directory.Delete(src); } catch { /* may be non-empty on partial */ }

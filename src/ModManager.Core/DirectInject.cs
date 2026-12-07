@@ -158,7 +158,13 @@ public static class DirectInject
     /// holds what was there before 626 touched the path. Except across a game patch: a copy stashed before the game
     /// executable's last write is the previous version's file, and 1.0's regulation.bin against a 1.1 executable won't
     /// start. So the earliest batch stashed after that write wins, and the earliest overall only when there is none.
-    /// Null when nothing was replaced there, or the copy is gone.</summary>
+    /// Null when nothing was replaced there, or the copy is gone.
+    /// <para>Reads only the store beside the game (<see cref="ReplacedRoot"/>), not <c>Scanner.ExecuteIntake</c>'s under
+    /// the data folder. Every FromSoft drop goes through this class's own <c>Execute</c> into that store: the drop lane
+    /// follows the engine, and Mod Engine 2 drops are refused (pinned by
+    /// <c>DropRouterTests.A_fromsoft_drop_never_reaches_the_mod_folder_lane_so_its_originals_stay_beside_the_game</c>).
+    /// Route a FromSoft drop through the mod-folder lane and this must read the data-folder store too, matched on
+    /// <c>OriginalPath</c>, or a turn-off finds no original and leaves the game without its file.</para></summary>
     private static string? OriginalBatch(string playFolder, string entry) => PickOriginal(playFolder, entry).Batch;
 
     /// <summary><see cref="OriginalBatch"/>, plus whether every copy it could choose is from an OLDER Steam build than the
@@ -260,6 +266,85 @@ public static class DirectInject
             try { AtomicJson.WriteJsonAtomic(metaPath, meta); } catch { /* the line names a file not in place: skipped by content */ }
             throw;
         }
+    }
+
+    /// <summary>
+    /// Clear the slot for a held mod coming back over a live game file that is byte-identical to an original 626 already
+    /// keeps (the old turn-off left the slot empty, then Steam's verify put the same file back). The live copy moves into a
+    /// new batch beside the game, recorded as a replace of the copy about to be placed, exactly as an install's replace
+    /// would be, so nothing is deleted and a later turn-off swaps an original back in. The record is written before the
+    /// file moves. Returns the batch, or null, moving nothing, when the live file matches no kept original by content or
+    /// is not a single file. Undo with <see cref="UnfileOriginal"/>.
+    /// </summary>
+    public static string? FileAwayIdenticalOriginal(string playFolder, string entry, string heldCopy)
+    {
+        var live = Path.Combine(playFolder, entry);
+        if (!File.Exists(live) || !File.Exists(heldCopy)) return null;
+        if (!MatchesAKeptOriginal(playFolder, entry, live)) return null;
+
+        var root = ReplacedRoot(playFolder);
+        var batch = ReplacedStore.NewBatch(root);
+        try
+        {
+            ReplacedStore.WriteManifest(batch, new[]
+            {
+                new ReplacedStore.ReplacedEntry(live, entry, DateTime.UtcNow)
+                {
+                    PlacedSha256 = TryHash(heldCopy), PlacedBuildId = SteamInstall.BuildIdFor(playFolder),
+                },
+            });
+            // Checked again at the last moment: only a copy identical to one already kept may leave the game folder.
+            if (!MatchesAKeptOriginal(playFolder, entry, live, except: batch))
+                throw new IOException($"{entry} changed while 626 was checking it.");
+            MoveAny(live, Path.Combine(batch, entry));
+            return batch;
+        }
+        catch
+        {
+            DropEmptyBatch(batch);
+            throw;
+        }
+    }
+
+    /// <summary>Undo <see cref="FileAwayIdenticalOriginal"/>: the copy goes back into an empty slot and the batch it made
+    /// goes away. A slot something else now occupies is left alone, and so is the batch, where Restore finds it.</summary>
+    public static void UnfileOriginal(string playFolder, string batch, string entry)
+    {
+        var slot = Path.Combine(playFolder, entry);
+        if (Exists(slot)) return;
+        MoveAny(Path.Combine(batch, entry), slot);
+        DropEmptyBatch(batch);
+    }
+
+    private static bool MatchesAKeptOriginal(string playFolder, string entry, string live, string? except = null)
+    {
+        var root = ReplacedRoot(playFolder);
+        if (!Directory.Exists(root) || TryHash(live) is not { } liveSha) return false;
+        var rel = NormEntry(entry);
+        foreach (var b in Directory.GetDirectories(root))
+        {
+            if (except is not null && string.Equals(b, except, StringComparison.OrdinalIgnoreCase)) continue;
+            foreach (var e in ReplacedStore.ReadBatch(b).Where(e => NormEntry(e.RelPath) == rel))
+                if (File.Exists(Path.Combine(b, e.RelPath))
+                    && string.Equals(TryHash(Path.Combine(b, e.RelPath)), liveSha, StringComparison.OrdinalIgnoreCase))
+                    return true;
+        }
+        return false;
+    }
+
+    // A batch this class just made and that holds nothing but its own record. Anything else in it stays.
+    private static void DropEmptyBatch(string batch)
+    {
+        try
+        {
+            var record = Path.Combine(batch, ReplacedStore.ManifestFile);
+            if (Directory.EnumerateFileSystemEntries(batch).All(p => string.Equals(p, record, StringComparison.OrdinalIgnoreCase)))
+            {
+                if (File.Exists(record)) File.Delete(record);
+                Directory.Delete(batch);
+            }
+        }
+        catch { /* a record naming a file not in place is skipped by every reader */ }
     }
 
     /// <summary>True when the replaced store beside the game holds the game's original for <paramref name="entry"/>, so a

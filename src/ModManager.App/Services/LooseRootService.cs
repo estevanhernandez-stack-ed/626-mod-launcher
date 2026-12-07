@@ -12,6 +12,13 @@ namespace ModManager.App.Services;
 /// delete. Structural twin of <see cref="DirectInjectService.SetEnabled"/>; the listing itself stays
 /// in Core (<see cref="LooseRootListing"/>, dispatched by <c>ModListing.Resolve</c>). Stateless, so
 /// static — no DI registration needed.
+///
+/// <para>One difference from the direct-inject lane: this lane writes no replaced store beside the game. A loose-root
+/// intake backs replaced files up under <c>&lt;dataDir&gt;/replaced</c> (<c>Scanner.ExecuteIntake</c>), while the
+/// original-swap inside <see cref="DirectInject.Disable"/> reads only <c>&lt;game root&gt;/_626/replaced</c>. That is
+/// safe only because the swap fires for a file the game itself ships (<c>BaseGameFiles.IsDirectInjectGameFileName</c>,
+/// Elden Ring's regulation.bin today) and no loose-root game ships one. Add such a name for a loose-root game and the
+/// swap would find no original, and a turn-off would leave the game without the file.</para>
 /// </summary>
 public static class LooseRootService
 {

@@ -447,13 +447,13 @@ public class SafeClearReviewRegressionTests : IDisposable
 
         var restore = await orch.RestoreAsync(Ts, default);
 
-        // Restore goes to the data folder's hold, the only copy, and nothing else. The scanner's own turn-on
-        // can't yet move a file reachable only by its exact name (a plain disable/enable round trip fails the
-        // same way, outside Safe Clear), so the mod is reported rather than claimed, and its hold is intact.
+        // Restore goes to the data folder's hold, the only copy, and nothing else. The scanner's turn-on copies
+        // each held entry by its exact name, so the odd file comes back with the rest and the mod is on again.
         Assert.True(restore.Ok);
-        Assert.Contains(restore.Warnings, w => w.Contains("\"Cool\" is not back on"));
-        var held = Path.Combine(p.ContextFor(g).DisabledRoot, "Cool", "Cool");
-        Assert.Equal("DATA", File.ReadAllText(Path.Combine(held, "data.bin")));
-        Assert.Equal("DOT", File.ReadAllText(@"\\?\" + Path.Combine(held, "readme.")));
+        Assert.DoesNotContain(restore.Warnings, w => w.Contains("\"Cool\" is not back on"));
+        Assert.Contains(ModListing.Resolve(g), m => m.Name == "Cool" && m.Enabled);
+        Assert.Equal("DATA", File.ReadAllText(Path.Combine(mods, "Cool", "data.bin")));
+        Assert.Equal("DOT", File.ReadAllText(@"\\?\" + Path.Combine(mods, "Cool", "readme.")));
+        Assert.False(Directory.Exists(Path.Combine(p.ContextFor(g).DisabledRoot, "Cool")));
     }
 }

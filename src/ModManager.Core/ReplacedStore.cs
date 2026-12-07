@@ -49,7 +49,7 @@ public static class ReplacedStore
     public static void WriteManifest(string batchDir, IReadOnlyList<ReplacedEntry> entries)
         => AtomicJson.WriteJsonAtomic(Path.Combine(batchDir, ManifestFile), entries);
 
-    private const string ManifestFile = "__626replaced.json";
+    internal const string ManifestFile = "__626replaced.json";
     private static readonly JsonSerializerOptions ReadOptions = new() { PropertyNameCaseInsensitive = true };
 
     /// <summary>The files one batch's manifest records, or none for a missing or torn manifest. Read-only.</summary>

@@ -172,8 +172,15 @@ public static class ModToggle
         var holding = DirectInjectListing.Holding(game);
         if (enabled)
         {
-            RefuseOverLiveGameFile(game, folder, holding, modName);
-            DirectInject.Enable(folder, holding, modName);
+            var filed = ClearLiveGameFileOrRefuse(game, folder, holding, modName);
+            try { DirectInject.Enable(folder, holding, modName); }
+            catch
+            {
+                // The verified copies go back, so a failed turn-on leaves the game able to start.
+                foreach (var (batch, entry) in filed)
+                    try { DirectInject.UnfileOriginal(folder, batch, entry); } catch { /* it stays in its batch, where Restore finds it */ }
+                throw;
+            }
             return;
         }
 
@@ -186,24 +193,39 @@ public static class ModToggle
         DirectInject.Disable(folder, holding, mod);
     }
 
-    // A held copy can't come back over a live file the game ships (a fresh regulation.bin from Steam's verify, with an
-    // older build's copy still held). DirectInject.Enable's own collision advice is to turn the live copy off or remove
-    // it, and for the game's file both are impossible, so say what is true instead. The held copy stays where it is.
-    private static void RefuseOverLiveGameFile(GameEntry game, string folder, string holding, string modName)
+    // A held copy coming back over a live file the game ships (a fresh regulation.bin from Steam's verify). When that file
+    // is byte-identical to an original 626 already keeps, it is filed into a batch beside the game, as an install's replace
+    // would be, and the mod comes back: nothing is lost and a later turn-off swaps an original in. Otherwise (a patched file,
+    // or no kept original) DirectInject.Enable's own advice, turn the live copy off or remove it, is impossible for the
+    // game's file, so say what is true instead and move nothing. Returns what was filed, for the caller to undo.
+    private static List<(string Batch, string Entry)> ClearLiveGameFileOrRefuse(GameEntry game, string folder, string holding, string modName)
     {
+        var filed = new List<(string Batch, string Entry)>();
         var held = DirectInject.ListDisabled(holding).FirstOrDefault(m => m.Name == modName);
-        if (held is null) return;
+        if (held is null) return filed;
         var placed = DirectInjectListing.PlacedBy626(game, folder);
         // A game file this mod's own turn-off swapped back in is expected there: turning on returns it to its batch.
         var swappedIn = DirectInject.RestoredEntries(holding, modName, folder);
-        var live = held.Entries.FirstOrDefault(e => !swappedIn.Contains(e.Replace('\\', '/').Trim('/').ToLowerInvariant())
-                                                    && BaseGameFiles.IsDirectInjectGameFile(e, placed)
-                                                    && (File.Exists(Path.Combine(folder, e)) || Directory.Exists(Path.Combine(folder, e))));
-        if (live is null) return;
-        throw new HeldCopyCollisionException(
-            $"Couldn't turn \"{held.Name}\" back on: {live} in the game folder is the game's own file, so 626 won't move it or "
-            + $"swap the held copy in over it. The held copy stays in {Path.Combine(holding, EnginePresets.Slugify(held.Name))}; "
-            + "remove it by hand if you don't want it. Nothing was moved.");
+        var live = held.Entries.Where(e => !swappedIn.Contains(e.Replace('\\', '/').Trim('/').ToLowerInvariant())
+                                           && BaseGameFiles.IsDirectInjectGameFile(e, placed)
+                                           && (File.Exists(Path.Combine(folder, e)) || Directory.Exists(Path.Combine(folder, e))))
+            .ToList();
+        var heldDir = Path.Combine(holding, EnginePresets.Slugify(held.Name));
+        foreach (var e in live)
+        {
+            string? batch = null;
+            try { batch = DirectInject.FileAwayIdenticalOriginal(folder, e, Path.Combine(heldDir, e)); }
+            catch { /* could not be filed: refused below, like a file that matches nothing */ }
+            if (batch is not null) { filed.Add((batch, e)); continue; }
+
+            foreach (var (b, f) in filed)
+                try { DirectInject.UnfileOriginal(folder, b, f); } catch { /* it stays in its batch, where Restore finds it */ }
+            throw new HeldCopyCollisionException(
+                $"Couldn't turn \"{held.Name}\" back on: {e} in the game folder is the game's own file, so 626 won't move it or "
+                + $"swap the held copy in over it. The held copy stays in {heldDir}; "
+                + "remove it by hand if you don't want it. Nothing was moved.");
+        }
+        return filed;
     }
 
     /// <summary>A bulk direct-inject change that isn't from a tracked refusal: the name and why.</summary>
