@@ -231,4 +231,59 @@ public class MissingGameFileTests : IDisposable
         // Vanilla mode needs the file too.
         Assert.Single(GameStateStrip.For(new GameStateConditions { MissingGameFile = offer, SteppedAside = true }));
     }
+
+    // ---------- the old turn-off, then Steam's verify put the original back ----------
+
+    private string[] Batches() => Directory.GetDirectories(DirectInject.ReplacedRoot(Play)).OrderBy(d => d, StringComparer.Ordinal).ToArray();
+
+    [Fact]
+    public void A_verified_original_identical_to_a_kept_one_is_filed_away_and_the_mod_comes_back()
+    {
+        OldTurnOff();
+        File.WriteAllBytes(RegPath, Vanilla);                                        // Steam's verify put one back
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true);
+
+        Assert.Equal(Modded, File.ReadAllBytes(RegPath));                            // the mod is back
+        Assert.False(File.Exists(Path.Combine(HeldDir, Reg)));
+        // Nothing deleted: the verified copy sits in a batch of its own, beside the original 626 already kept.
+        var batches = Batches();
+        Assert.Equal(2, batches.Length);
+        Assert.All(batches, b => Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(b, Reg))));
+        Assert.True(ModToggle.IsApplied(Game(), RowName, enabled: true));
+
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: false);           // and round again, the current way
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));
+        Assert.Equal(Modded, File.ReadAllBytes(Path.Combine(HeldDir, Reg)));
+        ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true);
+        Assert.Equal(Modded, File.ReadAllBytes(RegPath));
+    }
+
+    [Fact]
+    public void A_live_game_file_that_matches_no_kept_original_still_refuses_and_moves_nothing()
+    {
+        OldTurnOff();
+        byte[] patched = { 4, 4, 4 };
+        File.WriteAllBytes(RegPath, patched);                                        // the game's file, but not one 626 kept
+
+        Assert.Throws<HeldCopyCollisionException>(() => ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true));
+
+        Assert.Equal(patched, File.ReadAllBytes(RegPath));
+        Assert.Equal(Modded, File.ReadAllBytes(Path.Combine(HeldDir, Reg)));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Assert.Single(Batches()), Reg)));
+    }
+
+    [WindowsFact]
+    public void A_turn_on_that_fails_after_the_verified_copy_was_filed_puts_it_back()
+    {
+        OldTurnOff();
+        File.WriteAllBytes(RegPath, Vanilla);
+
+        using (new FileStream(Path.Combine(HeldDir, Reg), FileMode.Open, FileAccess.Read, FileShare.None))   // the held copy can't move
+            Assert.ThrowsAny<Exception>(() => ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true));
+
+        Assert.Equal(Vanilla, File.ReadAllBytes(RegPath));                           // the game can still start
+        Assert.Equal(Modded, File.ReadAllBytes(Path.Combine(HeldDir, Reg)));
+        Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Assert.Single(Batches()), Reg)));   // the batch it made is gone
+    }
 }
