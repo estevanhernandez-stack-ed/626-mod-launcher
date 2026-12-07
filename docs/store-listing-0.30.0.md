@@ -19,7 +19,8 @@
 
 ## Before upload: the packaged-build smoke
 
-**Case 1 is the gate.** Run `C:\Users\estev\LabShare\626-agent-tool-clean-account-test.md` on a clean Windows
+**Case 1 passed 2026-12-06** on a throwaway identity from master `5564db4` (see `docs/smoke-tests/pending.md`). Re-run
+it on the release bundle only if the agent tool's code changed since. The original plan, for reference: Run `C:\Users\estev\LabShare\626-agent-tool-clean-account-test.md` on a clean Windows
 account: install, add Elden Ring, Set up, then probe. Check:
 - the launcher's `--data-root` is the package LocalCache folder;
 - `get_server_info` reports it;
