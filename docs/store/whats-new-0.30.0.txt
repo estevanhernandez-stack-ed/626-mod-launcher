@@ -1,0 +1,9 @@
+Version 0.30.0
+
+• New: the agent tool. Settings → Agent tool → Set up gives Claude, or any app that speaks MCP, a passenger seat. Claude can list your games and mods, tell you what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment in 626, removing a mod still needs an explicit confirm, and every call is written to a log.
+
+• It runs on your PC only, and only when the app you connected starts it. It makes no network connections and sends nothing to 626 Labs.
+
+• Set up copies the tool to .626modlauncher in your user folder and shows the one command to add it to Claude. Remove the agent tool in the same place takes it back out. Do that before you uninstall 626, because the copy lives outside the app.
+
+• Quit 626 before you update it from the Store. Windows can't replace the app while it's running.
