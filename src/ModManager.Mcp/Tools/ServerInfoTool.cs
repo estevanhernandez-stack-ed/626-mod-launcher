@@ -23,7 +23,8 @@ public static class ServerInfoTool
         // 6: install_save_mod, reset_save_mod, remove_save_mod (E1, seventh slice).
         // 7: get_what_changed (What broke, third slice).
         // 8: get_server_info reports dataRoot and localRoot; the server ships in the installers.
-        catalogVersion = 8,
+        // 9: register_game takes manifestId, so a copy with no store id keeps its entry and ban risk.
+        catalogVersion = 9,
         // .mcp.json runs the server with --no-build, so it serves whatever was last compiled. That
         // sat on a nine-day-old binary through an entire session with nothing to surface it: no
         // payload carried a version, so the only way to notice was comparing file timestamps, which

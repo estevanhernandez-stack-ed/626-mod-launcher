@@ -3092,7 +3092,8 @@ game's `agent-log.jsonl`.
 **`register_game` alone gives a second copy no ban risk.** It sets no `manifestId`, and the app keeps one only when the
 game is picked from its list, since a typed name is a guess. An agent-registered second copy therefore reads as None,
 the same as a hand-typed add in the app. That's consistent with the app, not a regression, so the stand-in's link was
-set in the throwaway registry by hand.
+set in the throwaway registry by hand. *Since then:* `register_game` takes `manifestId` (catalog version 9), so an agent
+can name the entry a store-less copy is, as the picker does, and the copy keeps its ban risk.
 
 The real folders were put back afterwards (959 and 57 files, 18 games, as before the move). The throwaway package was
 removed (its `LocalCache` went with it), and

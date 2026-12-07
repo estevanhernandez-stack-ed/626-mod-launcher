@@ -128,6 +128,28 @@ public class GameWriteToolsTests : IDisposable
     }
 
     [Fact]
+    public void A_manifest_id_626_does_not_know_is_refused_and_nothing_is_written()
+    {
+        var r = Json(GameWriteTools.RegisterGame("X", BepInExGame(), manifestId: "not-a-real-game"));
+
+        Assert.Equal("refused", r.GetProperty("refusal").GetString());
+        Assert.False(File.Exists(Path.Combine(McpConfig.DataRoot, "games.json")));
+    }
+
+    // A pick the same add's store id contradicts would be dropped silently by the entry builder; an agent is told instead.
+    [Fact]
+    public void A_manifest_id_that_contradicts_the_steam_id_is_refused()
+    {
+        var root = Path.Combine(_root, "ER");
+        Directory.CreateDirectory(root);
+
+        var r = Json(GameWriteTools.RegisterGame("ELDEN RING", root, steamAppId: "1091500", manifestId: "elden-ring"));
+
+        Assert.Equal("refused", r.GetProperty("refusal").GetString());
+        Assert.False(File.Exists(Path.Combine(McpConfig.DataRoot, "games.json")));
+    }
+
+    [Fact]
     public void An_engine_626_does_not_know_is_refused()
         => Assert.Equal("refused", Json(GameWriteTools.RegisterGame("X", BepInExGame(), engine: "frostbyte-typo")).GetProperty("refusal").GetString());
 
