@@ -158,7 +158,13 @@ public static class DirectInject
     /// holds what was there before 626 touched the path. Except across a game patch: a copy stashed before the game
     /// executable's last write is the previous version's file, and 1.0's regulation.bin against a 1.1 executable won't
     /// start. So the earliest batch stashed after that write wins, and the earliest overall only when there is none.
-    /// Null when nothing was replaced there, or the copy is gone.</summary>
+    /// Null when nothing was replaced there, or the copy is gone.
+    /// <para>Reads only the store beside the game (<see cref="ReplacedRoot"/>), not <c>Scanner.ExecuteIntake</c>'s under
+    /// the data folder. Every FromSoft drop goes through this class's own <c>Execute</c> into that store: the drop lane
+    /// follows the engine, and Mod Engine 2 drops are refused (pinned by
+    /// <c>DropRouterTests.A_fromsoft_drop_never_reaches_the_mod_folder_lane_so_its_originals_stay_beside_the_game</c>).
+    /// Route a FromSoft drop through the mod-folder lane and this must read the data-folder store too, matched on
+    /// <c>OriginalPath</c>, or a turn-off finds no original and leaves the game without its file.</para></summary>
     private static string? OriginalBatch(string playFolder, string entry) => PickOriginal(playFolder, entry).Batch;
 
     /// <summary><see cref="OriginalBatch"/>, plus whether every copy it could choose is from an OLDER Steam build than the

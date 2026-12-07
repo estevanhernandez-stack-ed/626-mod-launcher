@@ -55,6 +55,26 @@ public class DropRouterTests : IDisposable
         Assert.Equal(DropRouter.ModEngine2DropNotice, item.Problem);
     }
 
+    // DirectInject.OriginalBatch reads only the replaced store beside the game (<play>\_626\replaced). Scanner.ExecuteIntake
+    // keeps its own under the data folder, so a FromSoft drop that reached the mod-folder lane would stash the game's
+    // regulation.bin where no turn-off looks, and the next turn-off would leave the game with no file. It cannot: the lane
+    // follows the engine, and a FromSoft replace is planned against the play folder.
+    [Fact]
+    public void A_fromsoft_drop_never_reaches_the_mod_folder_lane_so_its_originals_stay_beside_the_game()
+    {
+        var g = Game(engine: "fromsoft");
+        var play = Path.Combine(g.GameRoot, "Game");
+        Directory.CreateDirectory(play);
+        File.WriteAllText(Path.Combine(play, "regulation.bin"), "VANILLA");
+        var drop = Zip("Reg.zip", ("regulation.bin", "MODDED"));
+
+        var plan = DropRouter.Plan(Scanner.GameContext(g), new[] { drop });
+
+        Assert.Equal(DropLane.DirectInject, plan.Lane);
+        var col = Assert.Single(plan.Intake.Collisions);
+        Assert.Equal(Path.GetFullPath(Path.Combine(play, "regulation.bin")), Path.GetFullPath(col.ExistingPath));
+    }
+
     // The app's order: a Lua mod is claimed before the tool check. A Lua mod zip that also carries an
     // exe would otherwise be extracted as a tool.
     [Fact]
