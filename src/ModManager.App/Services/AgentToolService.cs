@@ -32,6 +32,10 @@ internal static class AgentToolService
         try
         {
             if (!IsBundled) return new(false, "This build of 626 doesn't include the agent tool.");
+            if (!AgentToolInstall.CmdCanStart(LauncherPath))
+                return new(false, "626 can't set up the agent tool for this Windows account. The account's folder name "
+                                  + "has an & or ^ (or brackets with no space), and Claude can't start a program from a "
+                                  + "folder named that way.");
 
             var stamp = AgentToolInstall.StampName(
                 FileVersionInfo.GetVersionInfo(PackagedServer).FileVersion, File.GetLastWriteTimeUtc(PackagedServer));
