@@ -81,7 +81,7 @@ folder variants.
 | `PluginsTxt` | Parse, edit and serialize the `*` format. Keeps every untouched line byte for byte, including other tools' comments and lines. Operations: `Activate(name, below: anchor?)`, `Deactivate(name)`, `Reorder(orderedActive)`, `ActiveInOrder`, `AnchorFor(name)`. |
 | `PluginHeader` | Reads a plugin's TES4 record: master flag (`0x1`), light flag (`0x200`) and the `MAST` list. A truncated or malformed file reads as **unknown**, never throws. |
 | `BethesdaPluginsPath` | Maps game × store to the `Plugins.txt` folder in the table above. Takes the LocalAppData root as a parameter so tests never touch the real one. |
-| `PluginOrderRules` | Splits plugins into the masters group (`.esm`, `.esl`, master flag or light flag) and the plugins group. Validates a move (refuses a plugin above its own master, and anything crossing groups). Finds missing masters: an active plugin whose `MAST` entry is neither a base file nor an active plugin. |
+| `PluginOrderRules` | Splits plugins into the masters group (`.esm`, `.esl` or the master flag) and the plugins group. A light `.esp` without the master flag loads as a regular plugin, as in esplugin. Validates a move (refuses a plugin above its own master, and anything crossing groups). Finds missing masters: an active plugin whose `MAST` entry is neither a base file nor an active plugin. |
 
 `LoadOrderSupport.For` gains a `PluginsTxt` mechanism for the three in-scope games, so `Scanner.ApplyLoadOrder` routes
 there instead of to the prefix rename.
@@ -238,6 +238,6 @@ The cases most likely to bite that the tests above don't pin:
 1. The game rewriting the file between 626's read and write. Covered in design by re-read-then-edit; worth a reviewer's
    eye on the window.
 2. The same plugin under two capitalizations (`MyMod.esp`, `mymod.esp`).
-3. `.esl` files and light-flagged `.esp` files grouped as masters.
+3. `.esl` files grouped as masters, and light-flagged `.esp` files not (they load as regular plugins unless they carry the master flag).
 4. A row with several plugins where the second write fails: the first must roll back too.
 5. An older `meta.json` without `anchor` turning on at the end, not throwing.
