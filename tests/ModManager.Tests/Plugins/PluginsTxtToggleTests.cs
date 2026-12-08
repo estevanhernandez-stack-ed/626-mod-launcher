@@ -80,8 +80,9 @@ public class PluginsTxtToggleTests : IDisposable
         var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", "A.esp", "MyMod.esp");
         await Scanner.DisableModAsync("MyMod", c);
         var metaPath = Path.Combine(c.DisabledRoot, "MyMod", "meta.json");
-        var stripped = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(metaPath), "\"anchors\"\\s*:\\s*\\[[^\\]]*\\],?", "");
-        File.WriteAllText(metaPath, stripped);  // an older build's record
+        var node = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(metaPath))!.AsObject();
+        Assert.True(node.Remove("anchors"));
+        File.WriteAllText(metaPath, node.ToJsonString());  // an older build's record
         await Scanner.EnableModAsync("MyMod", c);
         Assert.Equal(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", Txt());
     }
@@ -148,5 +149,34 @@ public class PluginsTxtToggleTests : IDisposable
         c = Scanner.GameContext(c.Game);
         await Scanner.DisableModAsync("MyMod", c);
         Assert.Contains("*MyMod.esp", Txt());
+    }
+
+    [Fact]
+    public async Task A_move_that_fails_after_Plugins_txt_was_written_puts_every_file_and_the_list_back()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", "A.esp", "MyMod.esp");
+        File.WriteAllText(Path.Combine(Data, "MyMod.bsa"), "archive");
+        var txt = File.ReadAllBytes(PluginsPath);
+        var esp = File.ReadAllBytes(Path.Combine(Data, "MyMod.esp"));
+        // One of the row's files is held open, so its move fails after Plugins.txt was already rewritten.
+        using (new FileStream(Path.Combine(Data, "MyMod.bsa"), FileMode.Open, FileAccess.Read, FileShare.None))
+            await Assert.ThrowsAnyAsync<Exception>(() => Scanner.DisableModAsync("MyMod", c));
+        Assert.Equal(txt, File.ReadAllBytes(PluginsPath));
+        Assert.Equal(esp, File.ReadAllBytes(Path.Combine(Data, "MyMod.esp")));
+        Assert.True(File.Exists(Path.Combine(Data, "MyMod.bsa")));
+    }
+
+    [Fact]
+    public async Task A_holding_folder_that_cannot_be_made_leaves_Plugins_txt_as_it_was()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*MyMod.esp\n", "MyMod.esp");
+        Directory.CreateDirectory(c.DisabledRoot);
+        File.WriteAllText(Path.Combine(c.DisabledRoot, "MyMod"), "a file where the holding folder belongs");
+        var txt = File.ReadAllBytes(PluginsPath);
+        await Assert.ThrowsAnyAsync<Exception>(() => Scanner.DisableModAsync("MyMod", c));
+        Assert.Equal(txt, File.ReadAllBytes(PluginsPath));
+        Assert.True(File.Exists(Path.Combine(Data, "MyMod.esp")));
     }
 }

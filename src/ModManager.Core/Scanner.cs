@@ -590,8 +590,6 @@ public static class Scanner
         public string? DisabledAt { get; set; }
         public bool IsFolder { get; set; }
         /// <summary>Skyrim SE / Fallout 4 / Starfield: the Plugins.txt line each plugin sat below when turned off.</summary>
-        // Written first so a record stripped of it by hand (a test standing in for an older build) stays valid JSON.
-        [JsonPropertyOrder(-1)]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public List<PluginAnchor>? Anchors { get; set; }
     }
@@ -953,7 +951,14 @@ public static class Scanner
         }
 
         var destExisted = Directory.Exists(dest);
-        Directory.CreateDirectory(dest);
+        try { Directory.CreateDirectory(dest); }
+        catch
+        {
+            // Plugins.txt is already rewritten and no file has moved: put it back so a failure changes nothing.
+            if (pluginSync is not null)
+                try { pluginSync.RestoreBytes(pluginsBefore!); } catch { /* the original error is the one to surface */ }
+            throw;
+        }
 
         // Phase 1: move every primary file into the holding folder, then each extra-tree entry into
         // disabled-trees, in ONE ordered list. Any failure rolls back everything already moved, in
