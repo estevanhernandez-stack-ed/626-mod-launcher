@@ -1996,6 +1996,15 @@ public sealed partial class MainWindow : Window
             dep.GetUrl);
     }
 
+    // Onboarding (teach in place): the hint slot, the guide index and the empty-list guide link.
+    private void OnHintDismissed(object? sender, string id) => ViewModel.DismissHint(id);
+
+    private void OnHelpGuide(object sender, RoutedEventArgs e)
+        => _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ModManager.Core.GuideLinks.Index));
+
+    private void OnModListEmptyGuide(object sender, RoutedEventArgs e)
+        => _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ModManager.Core.GuideLinks.For("your-first-mod.md")));
+
     private async void OnCheckSetup(object sender, RoutedEventArgs e)
     {
         var game = ViewModel.ActiveContextPublic?.Game;

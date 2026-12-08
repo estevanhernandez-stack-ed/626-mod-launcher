@@ -262,6 +262,19 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     // The full, unfiltered MANAGED row set — the recent strip and OpenGameById read it.
     private readonly List<GameLibraryRowViewModel> _allRows = new();
+    private readonly HintsService _hints;
+
+    /// <summary>The Library's one onboarding hint slot (null hides it). Re-picked on every load and
+    /// whenever a hint is dismissed or Settings brings them back.</summary>
+    [ObservableProperty] public partial FirstRunHint? LibraryHint { get; set; }
+
+    private void RefreshHint() => LibraryHint = HintPicker.ForLibrary(new HintContext
+    {
+        ManagedGames = _allRows.Count,
+        FoundGames = _entries.Count(e => e.Unmanaged is not null),
+    }, _hints.Seen);
+
+    public void DismissHint(string id) => _hints.Dismiss(id);
 
     // Every game on the page, managed or not, in LibraryList's one order — what search/filter project
     // from — and the unmanaged rows' view-models, keyed by store + store id.
@@ -383,9 +396,11 @@ public sealed partial class LibraryViewModel : ObservableObject
     public event Action? UpdatesRequested;
 
     public LibraryViewModel(LauncherService svc, IStoreLibrary store, PatchDayDetector patchDay,
-        DirectInjectService direct, SteamService steam)
+        DirectInjectService direct, SteamService steam, HintsService hints)
     {
         _svc = svc;
+        _hints = hints;
+        _hints.Changed += (_, _) => RefreshHint();
         _store = store;
         _patchDay = patchDay;
         _direct = direct;
@@ -447,6 +462,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         foreach (var ig in unmanaged)
             _unmanaged[(ig.StoreKind, ig.AppId)] = new UnmanagedGameRowViewModel(ig, UnmanagedCover(ig));
         _entries = LibraryList.Compose(rows, unmanaged);
+        RefreshHint();
 
         ApplyFilter();
         // ApplyFilter ran above, so every count these read is final. Order matters only in that sense —

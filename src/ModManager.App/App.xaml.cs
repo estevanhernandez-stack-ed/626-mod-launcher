@@ -63,6 +63,7 @@ public partial class App : Application
                 services.AddSingleton<SaveEditorService>();
                 services.AddSingleton<AvatarService>();
                 services.AddSingleton<AppSettingsService>();
+                services.AddSingleton<HintsService>();
                 services.AddSingleton<UpdateChecker>();
                 services.AddSingleton<NexusUpdatePoll>();
                 services.AddSingleton<RemoteManifestSource>();

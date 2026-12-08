@@ -758,6 +758,9 @@ public sealed partial class SettingsDialog : ContentDialog
 
 
 
+    private void OnShowTipsAgain(object sender, RoutedEventArgs e)
+        => App.AppHost.Services.GetRequiredService<Services.HintsService>().Reset();
+
     private void OnBackdropChanged(object sender, SelectionChangedEventArgs e)
     {
         if (_suppressBackdropChange) return;

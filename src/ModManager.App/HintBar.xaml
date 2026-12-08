@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One onboarding hint slot (docs/superpowers/specs/2026-12-07-onboarding-design.md). Used once in the
+     Library and once in the main window; automation ids are set in code-behind from SlotName because a
+     control used twice cannot carry static ids. -->
+<UserControl
+    x:Class="ModManager.App.HintBar"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid x:Name="Root" Visibility="Collapsed" Background="{StaticResource ThemePanel}"
+          BorderBrush="{StaticResource ThemeBorder}" BorderThickness="0,0,0,1" Padding="12,8" ColumnSpacing="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="HintText" Grid.Column="0" TextWrapping="Wrap" VerticalAlignment="Center"
+                   Foreground="{StaticResource ThemeInk}" />
+        <HyperlinkButton x:Name="GuideLink" Grid.Column="1" Content="Learn more" Click="OnGuide" />
+        <Button x:Name="DismissButton" Grid.Column="2" Content="Got it" Click="OnDismiss" />
+    </Grid>
+</UserControl>

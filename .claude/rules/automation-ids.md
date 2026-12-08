@@ -326,3 +326,11 @@ Added with the agent tool in the installers (`SettingsDialog.xaml`): the group `
 panel surfaces), `SettingsAgentToolSetUp`, `SettingsAgentToolCommand`, `SettingsAgentToolCopyCommand`, `SettingsAgentToolJson`,
 `SettingsAgentToolCopyJson`, `SettingsAgentToolRemove` and the status `TextBlock` `SettingsAgentToolStatus`. Walked live
 2026-12-06 on the Store build run unpackaged: Set up, the command box's value, every ready-panel control, then Remove.
+
+Added with onboarding (teach in place): `LibraryHint`, `LibraryHintDismiss`, `LibraryHintGuide`, `MainHint`,
+`MainHintDismiss`, `MainHintGuide` (set in `HintBar` code-behind from its `SlotName`; the hint's fact id rides in
+`AutomationProperties.ItemType` as `Hint.<id>`, since the sentence's one `AutomationId` is the slot singleton),
+`MenuHelpGuide`, `ModListEmptyGuide`, `SettingsShowTipsAgain`. Walked live 2026-12-07: `MainHint` with `ItemType`
+`Hint.ban-risk` and `Hint.loader`, `MainHintDismiss`, `MainHintGuide`, `SettingsShowTipsAgain`, `MenuHelpGuide`, and
+`LibraryHint` absent with games managed. `ItemType` does surface on a `TextBlock`, so the fact id needs no fallback.
+Not walked yet: `LibraryHint` present, `ModListEmptyGuide` (see the onboarding entry in `docs/smoke-tests/pending.md`).

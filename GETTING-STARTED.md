@@ -1,49 +1,74 @@
-# Getting started — 626 Mod Launcher
+# Getting started with 626 Mod Launcher
 
-A mod manager for your own installed games. It enables, disables, and organizes mods
-reversibly — disabling *moves* a mod to a holding folder, it never deletes anything.
+626 manages mods for the PC games you already own. It turns mods on and off without deleting anything:
+turning one off sets it aside (usually by moving its files to a holding folder), and turning it back on puts it back.
 
-> **Easiest install: the [Microsoft Store](https://apps.microsoft.com/detail/9N53V6RRJK95)** — signed, no SmartScreen warning, auto-updates. That's the sealed-core build (full mod management, minus the Nexus integration + anti-cheat toggle). This guide covers the **portable** build; the full GitHub `Setup.exe` and the portable zip add the Nexus integration.
+## Install
 
-This is a portable build: no installer, nothing to set up. Unzip and run.
+Get it from the **[Microsoft Store](https://apps.microsoft.com/detail/9N53V6RRJK95)**. It's signed, it installs with
+no warnings, and it updates itself.
 
-## Run it
+The GitHub build does everything the Store build does, plus two extras: an anti-cheat on/off switch for games that
+allow offline play, and add-ons downloaded from 626's own feed. See [Other ways to install](#other-ways-to-install).
 
-1. **Unzip** `626-Mod-Launcher-portable-win-x64.zip` anywhere — your Desktop, a folder, a USB stick.
-   Keep the files together; the `.exe` needs the folder around it.
-2. **Run** `ModManager.App.exe`.
-3. **First launch, Windows will warn you** — "Windows protected your PC." That's SmartScreen
-   flagging an unsigned app, not a virus. Click **More info → Run anyway**. (Code-signing is
-   on the roadmap; until then every unsigned app gets this.)
+## Your first ten minutes
 
-That's it. No .NET, no runtime, no Visual C++ — everything it needs ships in the folder.
+1. **Add a game.** The Library already lists the games 626 found on your PC. Press **Start managing** on one, or
+   **+ Game** for one it didn't find. [Adding a game](docs/guide/adding-a-game.md)
+2. **Get a mod.** Download one from Nexus Mods or CurseForge. On Nexus you need a free account; press **Manual
+   download** and save the file anywhere, such as your Downloads folder. You'll get a `.zip`, `.7z` or `.rar` file.
+   [Your first mod](docs/guide/your-first-mod.md)
+3. **Drop it on the window.** 626 works out where it goes and turns it on (on the riskiest games for online play, it
+   asks you first).
+4. **Play.** Press the launch button at the top of the game; its label starts with **Play**. To try the game without
+   mods, press the arrow on its right half and choose **Play vanilla (no mods)**.
+   [Turning a mod off](docs/guide/turning-mods-off.md)
 
-## First time in
+Two things are worth knowing before you play online:
 
-1. Click **+ Game**. Either pick a game from the quick-pick (it pre-fills the engine and mod
-   folder, plus the Steam App ID when the game has one) or enter them yourself, then point it
-   at the game's install folder.
-2. Your mods show up as a list — real names, descriptions, and author credit where we can find it.
-3. **Toggle a mod off** and its files move to a holding folder. **Toggle it back on** and they
-   return. Nothing is ever deleted.
-4. Use **All / MP / SP** to swap loadouts, **Profiles** to save named sets, **Saves** to
-   snapshot your save files before a risky run, and **Launch** to start the game.
+- A red **BAN RISK** chip means modding the game for online play can get your account banned. 626 never turns
+  mods on for you, and on the riskiest games it asks first.
+  [What the BAN RISK chip means](docs/guide/ban-risk.md)
+- A row tagged **LOADER** is what makes the game load mods at all. Turning it off turns every mod off.
+  [What a loader is](docs/guide/loaders.md)
+
+626 shows a one-time tip at each of these moments. **Got it** hides a tip for good. The gear icon (Settings) at the top right, then **Show
+tips again**, brings them all back. **Help and guide** in the game's **⋯** menu (Game options, at the top) opens this
+page.
+
+## When something goes wrong
+
+Turn off the mod you added last. If that doesn't do it, **Play vanilla (no mods)**, restore points and a reset that
+keeps your mods are all a step away. [Getting your files back](docs/guide/getting-your-files-back.md)
 
 ## Where your stuff lives
 
-- Registered games + paths: `%APPDATA%\ModManagerBuilder\`
-- Per-game mod state (disabled mods, profiles, snapshots): a `_626mods` folder beside the game's library,
-  for example `C:\Program Files (x86)\Steam\_626mods\<game>`, unless you picked a data folder for that game.
-- Disabling never touches the internet and never deletes — it moves files you can always get back.
+- **626's own records** (your games, settings, restore points): `%APPDATA%\ModManagerBuilder\` for the GitHub build.
+  The Store build keeps the same folder inside its app package, under
+  `%LOCALAPPDATA%\Packages\626LabsLLC.626ModLauncher_…\LocalCache\Roaming\ModManagerBuilder\`.
+- **Each game's mod state** (mods you turned off, profiles, snapshots): a `_626mods` folder next to the game's
+  library, for example `C:\Program Files (x86)\Steam\_626mods\<game>`, unless you picked a different data folder for
+  that game.
+- Turning mods on and off never deletes anything and never goes online.
 
 ## If something looks off
 
 | What you see | What's going on |
 |---|---|
-| "Windows protected your PC" | Unsigned build — **More info → Run anyway**. Expected. |
-| App won't start at all | Make sure you unzipped the *whole* folder and run the `.exe` from inside it (don't run it from inside the zip). |
-| No mods listed | The game or mod folder isn't set right — re-check the path in **+ Game**, or re-scan. |
-| A mod "disappeared" after disabling | It moved, it didn't delete. Toggle it back on to restore it. |
-| Steam launch does nothing | Re-enter the Steam App ID, or point **Browse** at the game folder directly. |
+| No mods listed | The game's mod folder may be wrong. In the game's **⋯** menu, **Check setup…** shows what 626 expected and what it found. |
+| A mod "disappeared" after you turned it off | It moved, it wasn't deleted. Turn it back on to put it back. |
+| A mod's switch is greyed out | Another mod manager, such as Vortex, manages that folder, so 626 leaves it alone. |
+| The launch button does nothing | In the game's **⋯** menu, open **Check setup…**, then **Edit setup…**, and check the Steam App ID and the game folder. |
 
-Found a bug or a game that doesn't fit? Tell Este — that's how this gets better.
+## Other ways to install
+
+- **GitHub installer:** download `626ModLauncher-win-Setup.exe` from the [latest release](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest)
+  and run it. It updates itself from GitHub.
+- **Portable:** download `626ModLauncher-win-Portable.zip` from the same page, unzip the whole folder anywhere, and run
+  `ModManager.App.exe` from inside it. Nothing to install, and no .NET needed.
+
+Both GitHub builds are unsigned for now, so the first launch shows "Windows protected your PC". That's SmartScreen
+flagging an unsigned app, not a virus: click **More info**, then **Run anyway**.
+
+Found a bug, or a game that doesn't fit? [Open an issue on GitHub](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/issues).
+That's how this gets better.

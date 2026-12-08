@@ -46,6 +46,8 @@ public sealed partial class LibraryView : UserControl
     // The cross-game Updates directory. The VM raises UpdatesRequested; the shell swaps the view in.
     private void OnOpenUpdates(object sender, RoutedEventArgs e) => ViewModel.RequestUpdatesView();
 
+    private void OnHintDismissed(object? sender, string id) => ViewModel.DismissHint(id);
+
     // Start managing an installed game — the VM raises AddGameRequested; the shell runs the Add flow.
     private void OnStartManaging(object sender, RoutedEventArgs e)
     {

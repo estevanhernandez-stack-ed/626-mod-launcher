@@ -107,6 +107,9 @@
                           Content="Keep running in the notification area when I close the window"
                           Click="OnCloseToTrayToggled"
                           ToolTipService.ToolTip="Closing the window hides it instead. Click the tray icon to bring it back; right-click it to quit." />
+                <!-- Onboarding: every one-time tip comes back. -->
+                <Button AutomationProperties.AutomationId="SettingsShowTipsAgain" Content="Show tips again" Click="OnShowTipsAgain"
+                        Margin="0,8,0,0" ToolTipService.ToolTip="Bring back the one-time tips you dismissed." />
             </StackPanel>
 
             <!-- Divider -->
