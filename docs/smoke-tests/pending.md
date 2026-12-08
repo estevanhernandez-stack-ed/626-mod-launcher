@@ -3126,3 +3126,23 @@ and brought it back; dismissing it on Elden Ring revealed `Hint.loader` ("Elden 
    game options menu and opens GETTING-STARTED.md.
 8. **Not walked yet. Needs a registered game with no mods.** Under "No mods here yet..." sits "Where do mods come from?",
    opening `your-first-mod.md`. A search that matches nothing does NOT show it.
+
+## Bethesda load order (Plugins.txt) — Game Pass Skyrim SE on Neb
+
+Before: copy `%LOCALAPPDATA%\Skyrim Special Edition MS\Plugins.txt` aside. Restore it at the end and compare its hash.
+
+1. Install a small real plugin mod through 626 and turn it on. `Plugins.txt` gains a `*` line for it. Launch to the
+   main menu and quit. The `*` line is still there (the game kept it loaded). Today's build fails exactly this.
+2. Turn it off: its line is gone. Turn it on: the line is back in the same place.
+3. With two plugin mods on, open Reorder. "Masters" and "Plugins" headers show where they apply. Swap the two, apply,
+   launch, quit. The order survived the game's rewrite. While dragging, scroll position and selection stay sensible
+   (the list is rebuilt after each drag so the headers re-render).
+4. Drag a regular plugin above a master and apply. Refused with the sentence, nothing written, mode stays open.
+5. Install a plugin whose master isn't installed. The MISSING MASTER chip shows before launch. Launch and quit: the
+   game has removed the plugin's `*`, as predicted.
+6. Create a restore point, change the order, restore. `Plugins.txt` matches the captured one byte for byte.
+7. Play vanilla, then bring mods back. Every plugin is back on, each in its place.
+8. With the game running, try to turn a plugin off. Refused with "Close Skyrim Special Edition first...".
+
+Expected outcome: every step as written. Walk the new ids with a UIA walk (`StateChip.missing-master`,
+`LoadOrderGroup.masters`, `LoadOrderGroup.plugins`).
