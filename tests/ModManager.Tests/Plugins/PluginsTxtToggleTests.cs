@@ -130,14 +130,103 @@ public class PluginsTxtToggleTests : IDisposable
     }
 
     [Fact]
-    public async Task No_Plugins_txt_yet_refuses_with_the_launch_first_sentence_and_moves_nothing()
+    public async Task Turning_off_with_no_Plugins_txt_still_moves_the_files_and_creates_no_list()
     {
         using var env = PluginsTxtEnvironment.Use(LocalAppData);
         var c = Skyrim(PluginsTxtTests.RealHeader, "MyMod.esp");
         File.Delete(PluginsPath);
-        var e = await Assert.ThrowsAsync<PluginsTxtException>(() => Scanner.DisableModAsync("MyMod", c));
-        Assert.Equal(PluginsTxtFile.NoFileMessage, e.Message);
-        Assert.True(File.Exists(Path.Combine(Data, "MyMod.esp")));
+        await Scanner.DisableModAsync("MyMod", c);
+        Assert.False(File.Exists(Path.Combine(Data, "MyMod.esp")));
+        Assert.True(File.Exists(Path.Combine(c.DisabledRoot, "MyMod", "MyMod.esp")));
+        Assert.False(File.Exists(PluginsPath));
+    }
+
+    [Fact]
+    public async Task Turning_off_a_non_ASCII_plugin_succeeds_and_leaves_Plugins_txt_alone()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*Caf\u00e9.esp\n", "Caf\u00e9.esp");
+        var txt = File.ReadAllBytes(PluginsPath);
+        await Scanner.DisableModAsync("Caf\u00e9", c);
+        Assert.False(File.Exists(Path.Combine(Data, "Caf\u00e9.esp")));
+        Assert.True(File.Exists(Path.Combine(c.DisabledRoot, "Caf\u00e9", "Caf\u00e9.esp")));
+        Assert.Equal(txt, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public async Task Turning_on_a_non_ASCII_plugin_is_a_skipped_outcome_with_the_sentence_not_a_throw()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader, "Caf\u00e9.esp");
+        await Scanner.DisableModAsync("Caf\u00e9", c);
+        var o = await Scanner.EnableModWithOutcomeAsync("Caf\u00e9", c);
+        Assert.Equal(new Scanner.EnableOutcome("Caf\u00e9", false, true, PluginsTxt.UnsafeNameMessage("Caf\u00e9.esp")), o);
+        Assert.True(File.Exists(Path.Combine(c.DisabledRoot, "Caf\u00e9", "Caf\u00e9.esp")));
+        Assert.False(File.Exists(Path.Combine(Data, "Caf\u00e9.esp")));
+    }
+
+    [Fact]
+    public async Task Turning_on_with_no_Plugins_txt_is_a_skipped_outcome_and_moves_nothing()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader, "MyMod.esp");
+        await Scanner.DisableModAsync("MyMod", c);
+        File.Delete(PluginsPath);
+        var o = await Scanner.EnableModWithOutcomeAsync("MyMod", c);
+        Assert.True(o.Skipped);
+        Assert.False(o.Enabled);
+        Assert.Equal(PluginsTxtFile.NoFileMessage, o.Reason);
+        Assert.True(File.Exists(Path.Combine(c.DisabledRoot, "MyMod", "MyMod.esp")));
+    }
+
+    [Fact]
+    public async Task Enable_all_with_one_non_ASCII_row_still_turns_the_others_on()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*Caf\u00e9.esp\n*Z.esp\n", "A.esp", "Caf\u00e9.esp", "Z.esp");
+        await Scanner.SetAllModsAsync(false, c);
+        await Scanner.SetAllModsAsync(true, c);
+        Assert.True(File.Exists(Path.Combine(Data, "A.esp")));
+        Assert.True(File.Exists(Path.Combine(Data, "Z.esp")));
+        Assert.False(File.Exists(Path.Combine(Data, "Caf\u00e9.esp")));
+        Assert.Contains("*A.esp", Txt());
+        Assert.Contains("*Z.esp", Txt());
+    }
+
+    private const string Trio = PluginsTxtTests.RealHeader + "*W.esp\n*A.esp\n*B.esp\n";
+
+    [Fact]
+    public async Task Stepping_aside_two_adjacent_plugins_and_restoring_gives_the_original_bytes_back()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(Trio, "W.esp", "A.esp", "B.esp");
+        var original = File.ReadAllBytes(PluginsPath);
+        var ops = new VanillaLaunchOps
+        {
+            ActiveModRows = () => new[] { new StashedModRow { Name = "A", Location = "mods" }, new StashedModRow { Name = "B", Location = "mods" } },
+            ActiveFrameworks = () => Array.Empty<string>(),
+            ActiveDirectInjectProxies = () => Array.Empty<string>(),
+            DisableModRow = async (n, _) => { await Scanner.DisableModAsync(n, c); return true; },
+            EnableModRow = (n, _) => Scanner.EnableModAsync(n, c),
+            DisableFramework = _ => { },
+            EnableFramework = _ => { },
+            DisableDirectInjectProxy = _ => { },
+            EnableDirectInjectProxy = _ => { },
+        };
+        Assert.True((await VanillaLaunch.StepAsideAsync(c.DataDir, ops)).Success);
+        Assert.True((await VanillaLaunch.RestoreAsync(c.DataDir, ops)).Success);
+        Assert.Equal(original, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public async Task Disable_all_then_Enable_all_gives_the_original_bytes_back()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(Trio, "W.esp", "A.esp", "B.esp");
+        var original = File.ReadAllBytes(PluginsPath);
+        await Scanner.SetAllModsAsync(false, c);
+        await Scanner.SetAllModsAsync(true, c);
+        Assert.Equal(original, File.ReadAllBytes(PluginsPath));
     }
 
     [Fact]

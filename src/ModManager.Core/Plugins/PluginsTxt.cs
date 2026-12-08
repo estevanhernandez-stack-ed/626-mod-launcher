@@ -114,8 +114,12 @@ public sealed class PluginsTxt
             previous = name;
         }
         var wanted = new HashSet<string>(orderedActive, StringComparer.OrdinalIgnoreCase);
-        var slots = _lines.Select((l, i) => (l, i)).Where(x => x.l.Active && wanted.Contains(x.l.Name)).Select(x => x.i).ToList();
-        for (var k = 0; k < slots.Count; k++) _lines[slots[k]].Text = "*" + orderedActive[k];
+        // One slot per name: two active lines that differ only in case are the same plugin to the game, and the
+        // second one stays where it is rather than claiming a slot the order has no name for.
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var slots = _lines.Select((l, i) => (l, i)).Where(x => x.l.Active && wanted.Contains(x.l.Name) && seen.Add(x.l.Name)).Select(x => x.i).ToList();
+        var names = orderedActive.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        for (var k = 0; k < slots.Count; k++) _lines[slots[k]].Text = "*" + names[k];
     }
 
     public static bool IsSafeName(string name)

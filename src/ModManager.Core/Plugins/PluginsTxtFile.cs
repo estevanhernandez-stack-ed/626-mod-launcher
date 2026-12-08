@@ -8,7 +8,8 @@ public sealed class PluginsTxtException(string message) : InvalidOperationExcept
 public static class PluginsTxtFile
 {
     public const string NoFileMessage = "Launch the game once first, so it creates its plugin list.";
-    internal const int KeepSnapshots = 10;
+    /// <summary>A batch (Enable all, a restore point) writes once per row, and a snapshot is a few KB.</summary>
+    internal const int KeepSnapshots = 50;
 
     [ThreadStatic] internal static Action<string>? BeforeWriteForTests;
 

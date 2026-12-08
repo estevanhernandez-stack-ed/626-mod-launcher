@@ -171,7 +171,7 @@ public class VanillaLaunchTests : IDisposable
         var result = await VanillaLaunch.RestoreAsync(data, ops);
 
         Assert.True(result.Success);
-        Assert.Equal(new[] { "FasterShips10", "RareDrops" }, enabledRows);
+        Assert.Equal(new[] { "RareDrops", "FasterShips10" }, enabledRows);   // last off, first on
         Assert.Equal(new[] { "ue4ss" }, enabledFw);
         Assert.Equal(new[] { "dwmapi.dll" }, enabledProxies);
         Assert.Null(VanillaStashStore.Load(data));
@@ -250,7 +250,7 @@ public class VanillaLaunchTests : IDisposable
 
         Assert.False(result.Success);
         Assert.Contains("B", result.Error);
-        Assert.Equal(new[] { "A", "C" }, back);
+        Assert.Equal(new[] { "C", "A" }, back);   // last off, first on
         Assert.Equal(new[] { "B" }, VanillaStashStore.Load(data)!.ModRows.Select(r => r.Name));
     }
 

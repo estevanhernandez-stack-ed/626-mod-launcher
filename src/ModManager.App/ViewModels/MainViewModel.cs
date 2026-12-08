@@ -2289,10 +2289,12 @@ public sealed partial class MainViewModel : ObservableObject
         IsBusy = true;
         try
         {
-            var outcome = await Scanner.EnableModWithOutcomeAsync(row, _ctx);
+            // The app's one write path: the row's own listing entry when it has one, else the name alone.
+            var mod = _allRows.FirstOrDefault(r => r.Mod.Name == row)?.Mod ?? new Mod { Name = row };
+            var outcome = await ModToggle.SetEnabledWithOutcomeAsync(_ctx, mod, true);
             await ReloadModsAsync();
             StatusText = PluginsTxtWriteCheck.Redirected(_ctx) ? PluginsTxtWriteCheck.RedirectedMessage
-                : outcome.Enabled ? $"Turned on {master}." : $"626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.";
+                : outcome.Applied ? $"Turned on {master}." : $"626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.";
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }

@@ -697,7 +697,7 @@ public static class Scanner
     }
 
     public static Task DisableModAsync(string name, GameContext c) { DisableMod(name, c); return Task.CompletedTask; }
-    public static Task EnableModAsync(string name, GameContext c) { EnableMod(name, c); return Task.CompletedTask; }
+    public static Task EnableModAsync(string name, GameContext c) { EnableMod(name, c, plainThrow: true); return Task.CompletedTask; }
     public static Task<EnableOutcome> EnableModWithOutcomeAsync(string name, GameContext c)
         => Task.FromResult(EnableMod(name, c));
 
@@ -968,7 +968,7 @@ public static class Scanner
         byte[]? pluginsBefore = null;
         if (pluginSync is not null)
         {
-            pluginSync.GuardWritable(c.Game, pluginFiles);
+            pluginSync.GuardTurnOff(c.Game);
             (anchors, pluginsBefore) = pluginSync.Deactivate(pluginFiles);
         }
 
@@ -978,7 +978,7 @@ public static class Scanner
         {
             // Plugins.txt is already rewritten and no file has moved: put it back so a failure changes nothing.
             if (pluginSync is not null)
-                try { pluginSync.RestoreBytes(pluginsBefore!); } catch { /* the original error is the one to surface */ }
+                try { pluginSync.RestoreBytes(pluginsBefore); } catch { /* the original error is the one to surface */ }
             throw;
         }
 
@@ -1029,7 +1029,7 @@ public static class Scanner
 
             // Every file went back: put Plugins.txt back too. Anything still held stays off, so its lines stay out.
             if (pluginSync is not null && stranded.Count == 0 && stuckExtra is null)
-                try { pluginSync.RestoreBytes(pluginsBefore!); } catch { /* the message below still stands */ }
+                try { pluginSync.RestoreBytes(pluginsBefore); } catch { /* the message below still stands */ }
 
             // With every extra back, the folders this attempt made under disabled-trees go, and only once
             // no file is left under them: never a recursive delete over something that could be the
@@ -1261,7 +1261,11 @@ public static class Scanner
     /// longer declares. A failure is <c>Enabled == false</c> (skipped) or a thrown exception.</para></summary>
     public sealed record EnableOutcome(string Name, bool Enabled, bool Skipped, string? Reason);
 
-    private static EnableOutcome EnableMod(string name, GameContext c, BulkScope? scope = null)
+    /// <param name="plainThrow">The Plugins.txt turn-on refusals (an unlistable name, no list yet, the game
+    /// running) come back as a skipped <see cref="EnableOutcome"/> carrying the sentence, so a bulk loop goes on
+    /// to the next row. <c>true</c> (the plain <see cref="EnableModAsync"/>, which has no outcome to return)
+    /// throws <see cref="Plugins.PluginsTxtException"/> instead.</param>
+    private static EnableOutcome EnableMod(string name, GameContext c, BulkScope? scope = null, bool plainThrow = false)
     {
         // Loader-driven mods (e.g. UE4SS Conductor) are never moved to the disabled holding folder;
         // their enable state lives in the manifest. Key on m.Loader for symmetry with DisableEntry.
@@ -1317,7 +1321,11 @@ public static class Scanner
         var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
         IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(heldNames);
         if (pluginFiles.Count == 0) pluginSync = null;
-        pluginSync?.GuardWritable(c.Game, pluginFiles);
+        if (pluginSync is not null)
+        {
+            try { pluginSync.GuardWritable(c.Game, pluginFiles); }
+            catch (Plugins.PluginsTxtException e) when (!plainThrow) { return new EnableOutcome(name, false, true, e.Message); }
+        }
 
         // B4 stage two: what turning off put in disabled-trees/<Mod> comes back in the same operation. Only
         // what is HELD is restored; an entry Task 3's rollback already put back is live and not listed here.
@@ -1503,7 +1511,10 @@ public static class Scanner
         var listed = BuildModList(c);
         // One scope for the whole operation, seeded with the listing the loop walks: no second read.
         var scope = new BulkScope(c, listed);
-        foreach (var m in listed)
+        // Turn-off walks the listing forward and records each plugin's anchor against the file as it is at that
+        // moment; turning back on in the SAME order would seat neighbours in each other's place (W, A, B comes
+        // back as W, B, A). Last off, first on: the file is rebuilt in the order it was taken apart.
+        foreach (var m in enabled ? listed.Reverse() : listed)
         {
             if (m.ReadOnly) continue; // never mutate a folder another tool owns
             if (m.Enabled == enabled) continue;
@@ -1631,10 +1642,7 @@ public static class Scanner
         var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
         var pos = txt.ActiveInOrder.Select((n, i) => (n, i))
             .GroupBy(x => x.n, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().i, StringComparer.OrdinalIgnoreCase);
-        return BuildModList(c)
-            .Where(m => m.Enabled && !m.IsBase && !m.ReadOnly && sync.Governs(LocByName(m.Location, c)))
-            .Select(m => (m.Name, Files: Plugins.PluginsTxtSync.PluginsOf(m.Files)))
-            .Where(r => r.Files.Count > 0)
+        return PluginRows(c, sync)
             .Select(r =>
             {
                 var facts = r.Files.Select(f => new Plugins.PluginFacts(f, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, f), light))).ToList();
@@ -1646,6 +1654,19 @@ public static class Scanner
             .OrderBy(x => x.Row.Group).ThenBy(x => x.First).ThenBy(x => x.Row.Key, StringComparer.OrdinalIgnoreCase)
             .Select(x => x.Row).ToList();
     }
+
+    /// <summary>The rows the load-order list is made of: enabled, not the game's own, not another tool's, in
+    /// the folder Plugins.txt governs, with at least one top-level plugin file.</summary>
+    private static IEnumerable<(string Name, IReadOnlyList<string> Files)> PluginRows(GameContext c, Plugins.PluginsTxtSync sync)
+        => BuildModList(c)
+            .Where(m => m.Enabled && !m.IsBase && !m.ReadOnly && sync.Governs(LocByName(m.Location, c)))
+            .Select(m => (m.Name, Files: Plugins.PluginsTxtSync.PluginsOf(m.Files)))
+            .Where(r => r.Files.Count > 0);
+
+    /// <summary>Every plugin file of the rows <see cref="GetPluginLoadOrder"/> lists, in row order. A restore
+    /// point uses it to activate what was turned on after the capture.</summary>
+    internal static IReadOnlyList<string> EnabledPluginFiles(GameContext c, Plugins.PluginsTxtSync sync)
+        => PluginRows(c, sync).SelectMany(r => r.Files).ToList();
 
     private static LoadOrderApplyResult ApplyPluginsTxtOrder(GameContext c, LoadOrderSupport support, IReadOnlyList<string> orderedKeys)
     {

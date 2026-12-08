@@ -42,23 +42,38 @@ public sealed class PluginsTxtSync
     public static string RunningMessage(string? gameName)
         => $"Close {(string.IsNullOrWhiteSpace(gameName) ? "the game" : gameName)} first. It rewrites its plugin list when it exits, and that would undo this change.";
 
+    /// <summary>Turn-on and reorder guard: those write plugin NAMES into Plugins.txt, so a name the file can't
+    /// hold, a missing file and a running game all refuse.</summary>
     public void GuardWritable(GameEntry game, IEnumerable<string> plugins)
     {
         foreach (var p in plugins)
             if (!PluginsTxt.IsSafeName(p)) throw new PluginsTxtException(PluginsTxt.UnsafeNameMessage(p));
         if (!File.Exists(Path)) throw new PluginsTxtException(PluginsTxtFile.NoFileMessage);
+        GuardNotRunning(game);
+    }
+
+    /// <summary>Turn-off guard: removing a line never writes a name, so only a running game refuses. A name
+    /// the file can't hold and a missing file just mean there is no line of 626's to remove.</summary>
+    public void GuardTurnOff(GameEntry game) => GuardNotRunning(game);
+
+    private static void GuardNotRunning(GameEntry game)
+    {
         if (PluginsTxtEnvironment.RunningProbe.AnyRunning(game)) throw new PluginsTxtException(RunningMessage(game.GameName));
     }
 
-    /// <summary>Removes each plugin's line in ONE write, after recording what sat above it.</summary>
-    public (List<PluginAnchor> Anchors, byte[] Before) Deactivate(IReadOnlyList<string> plugins)
+    /// <summary>Removes each plugin's line in ONE write, after recording what sat above it. A name that fails
+    /// <see cref="PluginsTxt.IsSafeName"/> can't have a line 626 wrote and is left alone; with no Plugins.txt
+    /// there is nothing to do: no anchors, no write. <c>Before</c> is null then.</summary>
+    public (List<PluginAnchor> Anchors, byte[]? Before) Deactivate(IReadOnlyList<string> plugins)
     {
-        var before = PluginsTxtFile.ReadBytes(Path);
         var anchors = new List<PluginAnchor>();
+        if (!File.Exists(Path)) return (anchors, null);
+        var safe = plugins.Where(PluginsTxt.IsSafeName).ToList();
+        var before = PluginsTxtFile.ReadBytes(Path);
         PluginsTxtFile.Edit(Path, SnapshotDir, t =>
         {
-            foreach (var p in plugins.Where(t.IsListed)) anchors.Add(new PluginAnchor(p, t.AnchorFor(p)));
-            foreach (var p in plugins) t.Deactivate(p);
+            foreach (var p in safe.Where(t.IsListed)) anchors.Add(new PluginAnchor(p, t.AnchorFor(p)));
+            foreach (var p in safe) t.Deactivate(p);
         });
         return (anchors, before);
     }
@@ -77,5 +92,5 @@ public sealed class PluginsTxtSync
         });
     }
 
-    public void RestoreBytes(byte[] before) => PluginsTxtFile.WriteBytes(Path, SnapshotDir, before);
+    public void RestoreBytes(byte[]? before) { if (before is not null) PluginsTxtFile.WriteBytes(Path, SnapshotDir, before); }
 }

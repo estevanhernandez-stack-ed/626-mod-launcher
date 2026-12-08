@@ -132,6 +132,16 @@ public class PluginsTxtTests
     }
 
     [Fact]
+    public void Reorder_does_not_throw_when_two_active_lines_differ_only_in_case()
+    {
+        var t = PluginsTxt.Parse(B("*A.esp\n*a.esp\n*B.esp\n"));
+        t.Reorder(new[] { "B.esp", "A.esp" });
+        var active = t.ActiveInOrder;
+        Assert.True(active.ToList().FindIndex(n => n == "B.esp") < active.ToList().FindIndex(n => n == "A.esp"));
+        Assert.Contains("a.esp", active);
+    }
+
+    [Fact]
     public void Reorder_activates_a_listed_plugin_that_was_inactive_or_absent()
     {
         var t = PluginsTxt.Parse(B("# h\n*A.esp\nB.esp\n"));

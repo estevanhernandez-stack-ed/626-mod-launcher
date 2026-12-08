@@ -57,13 +57,18 @@ public class PluginsTxtFileTests : IDisposable
     }
 
     [Fact]
-    public void Only_the_ten_newest_snapshots_are_kept_and_the_live_file_is_never_touched_by_pruning()
+    public void A_batch_of_writes_keeps_fifty_snapshots()
+        => Assert.Equal(50, PluginsTxtFile.KeepSnapshots);
+
+    [Fact]
+    public void Only_the_newest_snapshots_are_kept_and_the_live_file_is_never_touched_by_pruning()
     {
         Seed("# h\n");
-        for (var i = 0; i < 12; i++)
+        var writes = PluginsTxtFile.KeepSnapshots + 2;
+        for (var i = 0; i < writes; i++)
             PluginsTxtFile.Edit(FilePath, Snaps, t => t.Activate($"P{i}.esp", null));
-        Assert.Equal(10, Directory.GetFiles(Snaps, "*.txt").Length);
-        Assert.Contains("*P11.esp", File.ReadAllText(FilePath, Encoding.Latin1));
+        Assert.Equal(PluginsTxtFile.KeepSnapshots, Directory.GetFiles(Snaps, "*.txt").Length);
+        Assert.Contains($"*P{writes - 1}.esp", File.ReadAllText(FilePath, Encoding.Latin1));
     }
 
     [Fact]
@@ -72,12 +77,12 @@ public class PluginsTxtFileTests : IDisposable
         Seed("# h\n");
         Directory.CreateDirectory(Snaps);
         // Future stamps, so the snapshot this edit takes ranks below all of them.
-        for (var i = 1; i <= 9; i++) File.WriteAllText(Path.Combine(Snaps, $"99991231T2359590{i}0Z.txt"), "x");
-        File.WriteAllText(Path.Combine(Snaps, "99991231T235958000Z.txt"), "older");
-        File.WriteAllText(Path.Combine(Snaps, "99991231T235958000Z-001.txt"), "newer");
+        for (var i = 1; i < PluginsTxtFile.KeepSnapshots; i++) File.WriteAllText(Path.Combine(Snaps, $"99991231T2359{i:D2}000Z.txt"), "x");
+        File.WriteAllText(Path.Combine(Snaps, "99991231T120000000Z.txt"), "older");
+        File.WriteAllText(Path.Combine(Snaps, "99991231T120000000Z-001.txt"), "newer");
         PluginsTxtFile.Edit(FilePath, Snaps, t => t.Activate("A.esp", null));
-        Assert.False(File.Exists(Path.Combine(Snaps, "99991231T235958000Z.txt")));
-        Assert.True(File.Exists(Path.Combine(Snaps, "99991231T235958000Z-001.txt")));
+        Assert.False(File.Exists(Path.Combine(Snaps, "99991231T120000000Z.txt")));
+        Assert.True(File.Exists(Path.Combine(Snaps, "99991231T120000000Z-001.txt")));
     }
 
     [Fact]

@@ -10,7 +10,8 @@ public static class BethesdaPluginsPath
 {
     public static BethesdaGame? GameOf(GameEntry game, string gameRoot)
     {
-        var byId = ManifestIdLookup.EntryFor(game)?.Id switch
+        var entryId = ManifestIdLookup.EntryFor(game)?.Id;
+        var byId = entryId switch
         {
             "skyrim-se" => BethesdaGame.SkyrimSE,
             "fallout-4" => BethesdaGame.Fallout4,
@@ -18,6 +19,9 @@ public static class BethesdaPluginsPath
             _ => (BethesdaGame?)null,
         };
         if (byId is not null) return byId;
+        // A game with an identity of its own that isn't one of the three (Enderal SE ships SkyrimSE.exe) is not
+        // Skyrim: the executable probe is only for a game with no manifest identity at all.
+        if (entryId is not null || !string.IsNullOrWhiteSpace(game.ManifestId)) return null;
         foreach (var g in Enum.GetValues<BethesdaGame>())
             if (File.Exists(Path.Combine(gameRoot, ExeName(g)))) return g;
         return null;

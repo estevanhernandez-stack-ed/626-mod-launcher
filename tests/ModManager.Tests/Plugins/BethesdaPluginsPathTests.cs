@@ -47,6 +47,20 @@ public class BethesdaPluginsPathTests : IDisposable
         => Assert.Null(BethesdaPluginsPath.GameOf(new GameEntry { Engine = "bethesda", GameName = "Custom" }, Root("Oblivion.exe")));
 
     [Fact]
+    public void A_game_with_another_manifest_id_is_out_of_scope_even_with_a_Skyrim_executable()
+    {
+        // Enderal SE ships SkyrimSE.exe. It is not Skyrim, and 626 must not write its Plugins.txt as Skyrim's.
+        var game = new GameEntry { Engine = "bethesda", GameName = "Enderal SE", ManifestId = "enderal-se" };
+        var root = Root("SkyrimSE.exe");
+        Assert.Null(BethesdaPluginsPath.GameOf(game, root));
+        Assert.Null(PluginsTxtSync.For(Scanner.GameContext(new GameEntry
+        {
+            Engine = "bethesda", GameName = "Enderal SE", ManifestId = "enderal-se", GameRoot = root,
+            DataDir = Path.Combine(_root, "d"), ModLocations = new[] { new ModLocation("mods", "Data", "Data") },
+        })));
+    }
+
+    [Fact]
     public void A_manifest_id_wins_without_an_executable()
         => Assert.Equal(BethesdaGame.Fallout4,
             BethesdaPluginsPath.GameOf(new GameEntry { Engine = "bethesda", ManifestId = "fallout-4" }, Root()));
