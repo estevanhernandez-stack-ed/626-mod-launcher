@@ -1886,6 +1886,8 @@ public sealed partial class MainWindow : Window
             // Swaps the game's kept original back in over a file edited in place; the edited copy is held, not deleted.
             case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break;
             case "missing-game-file": ViewModel.PutMissingGameFileBackCommand.Execute(null); break;
+            // Turns on the 626 row that holds the master this plugin needs; the reversible toggle, on the user's click only.
+            case "missing-master": ViewModel.TurnOnMissingMasterCommand.Execute(null); break;
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
             case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
             case "framework-missing": _ = OfferMissingFrameworkAsync(); break;

@@ -503,7 +503,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{x:Bind SectionHeader}"
+                        <TextBlock Grid.Column="0" Text="{x:Bind SectionHeader}" AutomationProperties.AutomationId="{x:Bind SectionAutomationId}"
                                    FontWeight="SemiBold" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" CharacterSpacing="80"
                                    Foreground="{StaticResource ThemeAccent}" />
                         <Button AutomationProperties.Name="{x:Bind ChipGlossaryAutomationName}" Grid.Column="1" Click="OnShowChipGlossary" Padding="6,0" MinWidth="24" MinHeight="24"

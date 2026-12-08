@@ -236,6 +236,13 @@ public sealed partial class ModRowViewModel : ObservableObject
     // Section divider rendered ABOVE this row — set by the parent on the first row of each list
     // section (e.g. "UE4SS SCRIPTS"), null otherwise. Lets the flat list show sections without grouping.
     public string? SectionHeader { get; set; }
+
+    /// <summary>Load-order mode on a Plugins.txt game: which group this row sits in.</summary>
+    public ModManager.Core.Plugins.PluginGroup? PluginGroup { get; set; }
+
+    /// <summary>The section header's automation id: LoadOrderGroup.masters / LoadOrderGroup.plugins in
+    /// Plugins.txt load-order mode, empty everywhere else.</summary>
+    public string SectionAutomationId { get; set; } = "";
     public Visibility SectionHeaderVisibility => string.IsNullOrEmpty(SectionHeader) ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>True for the topmost row that carries a SectionHeader. Drives the one-time chip-legend

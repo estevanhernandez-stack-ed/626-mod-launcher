@@ -424,6 +424,9 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial EditedGameFileOffer? EditedGameFileOffer { get; set; }
     /// <summary>The MISSING chip: a game file a held mod owns is gone from the game folder (an old turn-off left it empty).</summary>
     [ObservableProperty] public partial MissingGameFileOffer? MissingGameFileOffer { get; set; }
+
+    // Plugins.txt games: active plugins whose master isn't turned on. Set once per reload; feeds the strip chip and its action.
+    private IReadOnlyList<ModManager.Core.Plugins.MissingMaster>? _missingMasters;
     private string? _loaderDidNotRunGameId;
 
     // The executable write time "Mark as checked" records.
@@ -602,6 +605,7 @@ public sealed partial class MainViewModel : ObservableObject
         LastGood = LastGoodOffer,
         EditedGameFile = EditedGameFileOffer,
         MissingGameFile = MissingGameFileOffer,
+        MissingMasters = _missingMasters,
         LoadOrderPrefixed = LoadOrderPrefixMessage,
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
@@ -1240,6 +1244,15 @@ public sealed partial class MainViewModel : ObservableObject
             MissingGameFileOffer = directInject
                 ? await Task.Run(() => MissingGameFile.Offer(loaderCtx.Game))
                 : null;
+            // Skyrim SE / Fallout 4 / Starfield: an active plugin whose master isn't on. One scan per reload,
+            // never per chip render. A chip must never break a reload, so any failure reads as none.
+            try
+            {
+                _missingMasters = ModManager.Core.Plugins.PluginsTxtSync.InScope(loaderCtx)
+                    ? await Scanner.FindMissingMastersAsync(loaderCtx)
+                    : null;
+            }
+            catch (Exception e) { AppDiagnostics.Log("missing-masters", e); _missingMasters = null; }
 
             // Patch Day. While mods are stepped aside a live scan sees no loaders (their proxies sit in holding
             // folders), so the verdict reads the stash's named proxies by their held files' dates instead (D7).
@@ -1671,6 +1684,8 @@ public sealed partial class MainViewModel : ObservableObject
             else if (row.Enabled && outcome.Applied && outcome.Reason is not null
                 && Scanner.ExtraTreeLeftover(_ctx, row.Mod.Name) is { } leftover)
                 AnswerStatus(ModTreesText.LeftoverStatus(row.Mod.Name, leftover));
+            // Store build: a Plugins.txt edit that landed in the package's private copy never reaches the game.
+            if (PluginsTxtWriteCheck.Redirected(_ctx)) StatusText = PluginsTxtWriteCheck.RedirectedMessage;
         }
         catch (Exception e)
         {
@@ -2263,6 +2278,23 @@ public sealed partial class MainViewModel : ObservableObject
         await RefreshThenSayAsync(status);
     }
 
+    /// <summary>The MISSING MASTER chip's action: turns on the 626 row that holds the master. The ordinary reversible
+    /// toggle, only ever on the user's click.</summary>
+    [RelayCommand]
+    private async Task TurnOnMissingMasterAsync()
+    {
+        if (_ctx is null || _missingMasters is not { Count: > 0 } mm || mm[0].OffRow is not { } row) return;
+        var master = mm[0].Master;
+        try
+        {
+            var outcome = await Scanner.EnableModWithOutcomeAsync(row, _ctx);
+            await ReloadModsAsync();
+            StatusText = PluginsTxtWriteCheck.Redirected(_ctx) ? PluginsTxtWriteCheck.RedirectedMessage
+                : outcome.Enabled ? $"Turned on {master}." : $"626 couldn't turn on {master}: {outcome.Reason}.";
+        }
+        catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
+    }
+
     [RelayCommand]
     private void MarkLoadersChecked()
     {
@@ -2375,6 +2407,16 @@ public sealed partial class MainViewModel : ObservableObject
             // The config's array order IS the load order — keep enabled mods in their current order.
             ordered = _allRows.Where(m => m.Enabled).ToList();
         }
+        else if (support.Mechanism == LoadOrderMechanism.PluginsTxt)
+        {
+            IReadOnlyList<Scanner.PluginOrderRow> pluginRows;
+            try { pluginRows = await Scanner.GetPluginLoadOrderAsync(_ctx); }
+            catch (ModManager.Core.Plugins.PluginsTxtException e) { StatusText = e.Message; return; }
+            catch (Exception e) { StatusText = ErrorRemedy.Describe(e); return; }
+            var byKey = _allRows.Where(m => m.Enabled).GroupBy(m => m.Mod.Name).ToDictionary(g => g.Key, g => g.First());
+            ordered = pluginRows.Where(r => byKey.ContainsKey(r.Key))
+                .Select(r => { var row = byKey[r.Key]; row.PluginGroup = r.Group; return row; }).ToList();
+        }
         else
         {
             IReadOnlyList<string> orderKeys;
@@ -2389,6 +2431,7 @@ public sealed partial class MainViewModel : ObservableObject
             ordered = orderKeys.Where(byKey.ContainsKey).Select(k => byKey[k]).ToList();
         }
         foreach (var r in ordered) { r.InLoadOrder = true; r.IsFirstSectionHeader = false; }
+        RegroupHeaders(ordered);
         Mods = new ObservableCollection<ModRowViewModel>(ordered);
         // Direct Mods assign bypasses FilterRows — drop any zero-match overlay so it can't sit
         // on top of the load-order list (B4.5 review catch).
@@ -2397,6 +2440,17 @@ public sealed partial class MainViewModel : ObservableObject
         Renumber();
         IsLoadOrderMode = true;
         StatusText = "Drag to reorder, or type a position. Top loads first. Apply when done.";
+    }
+
+    /// <summary>Plugins.txt mode: "Masters" over the first master row and "Plugins" over the first plugin row.
+    /// Re-run after every drag. The headers name groups; they don't move rows. A row dragged into the wrong
+    /// group is refused at Apply with the reason.</summary>
+    private static void RegroupHeaders(IReadOnlyList<ModRowViewModel> rows)
+    {
+        if (!rows.Any(r => r.PluginGroup is not null)) return;
+        foreach (var r in rows) { r.SectionHeader = null; r.SectionAutomationId = ""; }
+        if (rows.FirstOrDefault(r => r.PluginGroup == ModManager.Core.Plugins.PluginGroup.Masters) is { } m) { m.SectionHeader = "Masters"; m.SectionAutomationId = "LoadOrderGroup.masters"; }
+        if (rows.FirstOrDefault(r => r.PluginGroup == ModManager.Core.Plugins.PluginGroup.Plugins) is { } p) { p.SectionHeader = "Plugins"; p.SectionAutomationId = "LoadOrderGroup.plugins"; }
     }
 
     public async Task ApplyLoadOrderAsync()
@@ -2411,7 +2465,10 @@ public sealed partial class MainViewModel : ObservableObject
             else
             {
                 // Says "applied" only when something was; otherwise what 626 left and why.
-                status = (await Scanner.ApplyLoadOrderAsync(_ctx, order)).Describe();
+                var result = await Scanner.ApplyLoadOrderAsync(_ctx, order);
+                if (result.Refusal is not null) { StatusText = result.Refusal; return; }
+                status = result.Describe();
+                if (PluginsTxtWriteCheck.Redirected(_ctx)) status = PluginsTxtWriteCheck.RedirectedMessage;
             }
             IsLoadOrderMode = false;
             await ReloadModsAsync();
@@ -2442,6 +2499,13 @@ public sealed partial class MainViewModel : ObservableObject
     public void Renumber()
     {
         for (var i = 0; i < Mods.Count; i++) Mods[i].OrderPosition = i + 1;
+        // Plugins.txt mode: headers follow the group boundary after every drag. The row template binds them
+        // OneTime, so a fresh collection is what makes them re-render.
+        if (IsLoadOrderMode && Mods.Any(m => m.PluginGroup is not null))
+        {
+            RegroupHeaders(Mods.ToList());
+            Mods = new ObservableCollection<ModRowViewModel>(Mods.ToList());
+        }
     }
 
     /// <summary>The active game's launch targets (modded / alt-launcher / vanilla) for the dropdown.</summary>
