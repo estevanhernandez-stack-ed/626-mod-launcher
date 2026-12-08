@@ -37,7 +37,7 @@ public static class HintPicker
     {
         if (ctx.FoundGames <= 0 || ctx.ManagedGames > 0 || seen.Contains(HintIds.LibraryFoundGames)) return null;
         return new FirstRunHint(HintIds.LibraryFoundGames,
-            "626 found these games on your PC. Add one to start managing its mods.", "adding-a-game.md");
+            "626 found these games on your PC. Press Start managing on one to manage its mods.", "adding-a-game.md");
     }
 
     /// <summary>The main-window slot. The first unseen hint that applies, in the order that matters

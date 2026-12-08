@@ -15,7 +15,7 @@ public class FirstRunHintsTests
     {
         var h = HintPicker.ForLibrary(new HintContext { ManagedGames = 0, FoundGames = 3 }, None);
         Assert.Equal(HintIds.LibraryFoundGames, h?.Id);
-        Assert.Equal("626 found these games on your PC. Add one to start managing its mods.", h!.Text);
+        Assert.Equal("626 found these games on your PC. Press Start managing on one to manage its mods.", h!.Text);
         Assert.Equal("adding-a-game.md", h.GuidePage);
     }
 
