@@ -110,7 +110,51 @@ public class PluginsTxtReorderTests : IDisposable
         var c = Skyrim("# h\n*A.esp\n*B.esp\n");
         PluginFixture.Write(Path.Combine(Data, "A.esp"));
         PluginFixture.Write(Path.Combine(Data, "B.esp"));
+        var before = File.ReadAllBytes(PluginsPath);
         var result = await Scanner.ApplyLoadOrderAsync(c, new[] { "B", "A" });
         Assert.Equal(PluginsTxtSync.RunningMessage("Skyrim Test"), result.Refusal);
+        Assert.Equal(before, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public async Task A_missing_Plugins_txt_refuses_with_its_sentence_and_creates_nothing()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n*B.esp\n");
+        PluginFixture.Write(Path.Combine(Data, "A.esp"));
+        PluginFixture.Write(Path.Combine(Data, "B.esp"));
+        File.Delete(PluginsPath);
+        var result = await Scanner.ApplyLoadOrderAsync(c, new[] { "B", "A" });
+        Assert.Equal(PluginsTxtFile.NoFileMessage, result.Refusal);
+        Assert.False(File.Exists(PluginsPath));
+    }
+
+    [Fact]
+    public async Task Disabled_and_base_rows_never_appear_and_apply_skips_them()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n*B.esp\n");
+        PluginFixture.Write(Path.Combine(Data, "A.esp"));
+        PluginFixture.Write(Path.Combine(Data, "B.esp"));
+        await Scanner.DisableModAsync("B", c);
+        var order = await Scanner.GetLoadOrderAsync(c);
+        Assert.Equal(new[] { "A" }, order);
+        Assert.DoesNotContain("Skyrim", order);
+        await Scanner.ApplyLoadOrderAsync(c, new[] { "B", "Skyrim", "A" });
+        var txt = Txt();
+        Assert.DoesNotContain("*B.esp", txt);
+        Assert.DoesNotContain("Skyrim.esm", txt);
+    }
+
+    [Fact]
+    public async Task A_repeated_key_places_the_plugin_once()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n*B.esp\n");
+        PluginFixture.Write(Path.Combine(Data, "A.esp"));
+        PluginFixture.Write(Path.Combine(Data, "B.esp"));
+        var result = await Scanner.ApplyLoadOrderAsync(c, new[] { "B", "A", "B" });
+        Assert.Null(result.Refusal);
+        Assert.Equal("# h\n*B.esp\n*A.esp\n", Txt());
     }
 }

@@ -1629,8 +1629,10 @@ public static class Scanner
     {
         LoadOrderApplyResult Refused(string why) => new(support, 0, Array.Empty<(string, string)>(), Saved: false, Refusal: why);
         var sync = Plugins.PluginsTxtSync.For(c)!;
-        var rows = GetPluginLoadOrder(c).ToDictionary(r => r.Key);
-        var ordered = orderedKeys.Where(rows.ContainsKey).Select(k => rows[k]).ToList();
+        Dictionary<string, PluginOrderRow> rows;
+        try { rows = GetPluginLoadOrder(c).GroupBy(r => r.Key).ToDictionary(g => g.Key, g => g.First()); }
+        catch (Plugins.PluginsTxtException e) { return Refused(e.Message); }
+        var ordered = orderedKeys.Distinct().Where(rows.ContainsKey).Select(k => rows[k]).ToList();
 
         // Rows first: a regular-plugin row above a master row is the move the two groups refuse.
         var lastMaster = ordered.FindLastIndex(r => r.Group == Plugins.PluginGroup.Masters);

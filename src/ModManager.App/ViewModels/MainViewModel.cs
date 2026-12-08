@@ -2377,7 +2377,13 @@ public sealed partial class MainViewModel : ObservableObject
         }
         else
         {
-            var orderKeys = await Scanner.GetLoadOrderAsync(_ctx);
+            IReadOnlyList<string> orderKeys;
+            try { orderKeys = await Scanner.GetLoadOrderAsync(_ctx); }
+            catch (ModManager.Core.Plugins.PluginsTxtException e)
+            {
+                StatusText = e.Message;
+                return;
+            }
             var byKey = _allRows.Where(m => m.Enabled)
                 .GroupBy(m => m.Mod.Name).ToDictionary(g => g.Key, g => g.First());
             ordered = orderKeys.Where(byKey.ContainsKey).Select(k => byKey[k]).ToList();
