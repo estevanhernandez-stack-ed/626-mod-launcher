@@ -1598,9 +1598,63 @@ public static class Scanner
         AtomicJson.WriteJsonAtomic(c.LoadOrderPath, keys);
     }
 
+    public sealed record PluginOrderRow(string Key, Plugins.PluginGroup Group, IReadOnlyList<Plugins.PluginFacts> Plugins);
+
+    public static Task<IReadOnlyList<PluginOrderRow>> GetPluginLoadOrderAsync(GameContext c) => Task.FromResult(GetPluginLoadOrder(c));
+
+    private static IReadOnlyList<PluginOrderRow> GetPluginLoadOrder(GameContext c)
+    {
+        var sync = Plugins.PluginsTxtSync.For(c) ?? throw new InvalidOperationException(LoadOrderSupport.BethesdaReason);
+        var txt = Plugins.PluginsTxtFile.Read(sync.Path);
+        var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
+        var pos = txt.ActiveInOrder.Select((n, i) => (n, i))
+            .GroupBy(x => x.n, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().i, StringComparer.OrdinalIgnoreCase);
+        return BuildModList(c)
+            .Where(m => m.Enabled && !m.IsBase && !m.ReadOnly && sync.Governs(LocByName(m.Location, c)))
+            .Select(m => (m.Name, Files: Plugins.PluginsTxtSync.PluginsOf(m.Files)))
+            .Where(r => r.Files.Count > 0)
+            .Select(r =>
+            {
+                var facts = r.Files.Select(f => new Plugins.PluginFacts(f, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, f), light))).ToList();
+                var group = facts.Any(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Masters)
+                    ? Plugins.PluginGroup.Masters : Plugins.PluginGroup.Plugins;
+                var first = r.Files.Select(f => pos.TryGetValue(f, out var i) ? i : int.MaxValue).Min();
+                return (Row: new PluginOrderRow(r.Name, group, facts), First: first);
+            })
+            .OrderBy(x => x.Row.Group).ThenBy(x => x.First).ThenBy(x => x.Row.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(x => x.Row).ToList();
+    }
+
+    private static LoadOrderApplyResult ApplyPluginsTxtOrder(GameContext c, LoadOrderSupport support, IReadOnlyList<string> orderedKeys)
+    {
+        LoadOrderApplyResult Refused(string why) => new(support, 0, Array.Empty<(string, string)>(), Saved: false, Refusal: why);
+        var sync = Plugins.PluginsTxtSync.For(c)!;
+        var rows = GetPluginLoadOrder(c).ToDictionary(r => r.Key);
+        var ordered = orderedKeys.Where(rows.ContainsKey).Select(k => rows[k]).ToList();
+
+        // Rows first: a regular-plugin row above a master row is the move the two groups refuse.
+        var lastMaster = ordered.FindLastIndex(r => r.Group == Plugins.PluginGroup.Masters);
+        var firstPlugin = ordered.FindIndex(r => r.Group == Plugins.PluginGroup.Plugins);
+        if (firstPlugin >= 0 && firstPlugin < lastMaster)
+            return Refused(Plugins.PluginOrderRules.GroupRefusal(ordered[firstPlugin].Key, ordered[lastMaster].Key));
+
+        // Then files: a row holding a master and a plugin puts each in its own group, row order kept.
+        var flat = ordered.SelectMany(r => r.Plugins).Where(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Masters)
+            .Concat(ordered.SelectMany(r => r.Plugins).Where(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Plugins))
+            .ToList();
+        if (Plugins.PluginOrderRules.Validate(flat) is { } why) return Refused(why);
+
+        try { sync.GuardWritable(c.Game, flat.Select(f => f.Name)); }
+        catch (Plugins.PluginsTxtException e) { return Refused(e.Message); }
+        Plugins.PluginsTxtFile.Edit(sync.Path, sync.SnapshotDir, t => t.Reorder(flat.Select(f => f.Name).ToList()));
+        return new LoadOrderApplyResult(support, ordered.Count, Array.Empty<(string, string)>(), Saved: true);
+    }
+
     /// <summary>The saved order reconciled with the currently-enabled mods (new append, missing drop).</summary>
     private static IReadOnlyList<string> GetLoadOrder(GameContext c)
     {
+        if (LoadOrderSupport.For(c).Mechanism == LoadOrderMechanism.PluginsTxt)
+            return GetPluginLoadOrder(c).Select(r => r.Key).ToList();
         // The game's own files have no place in it: ApplyLoadOrder never renames them, so offering them as
         // movable would be a promise it can't keep.
         var enabled = BuildModList(c).Where(m => m.Enabled && !m.IsBase).Select(m => m.Name);
@@ -1618,6 +1672,7 @@ public static class Scanner
         // renamed is a plugin the game can no longer find, so refusal here renames nothing and saves nothing.
         var support = LoadOrderSupport.For(c);
         if (!support.Supported) return new LoadOrderApplyResult(support, 0, Array.Empty<(string, string)>(), Saved: false);
+        if (support.Mechanism == LoadOrderMechanism.PluginsTxt) return ApplyPluginsTxtOrder(c, support, orderedKeys);
         var leftAlone = new List<(string Mod, string Why)>();
         var placed = 0;
 
