@@ -79,7 +79,7 @@ folder variants.
 | Unit | Job |
 |---|---|
 | `PluginsTxt` | Parse, edit and serialize the `*` format. Keeps every untouched line byte for byte, including other tools' comments and lines. Operations: `Activate(name, below: anchor?)`, `Deactivate(name)`, `Reorder(orderedActive)`, `ActiveInOrder`, `AnchorFor(name)`. |
-| `PluginHeader` | Reads a plugin's TES4 record: master flag (`0x1`), light flag (`0x200`) and the `MAST` list. A truncated or malformed file reads as **unknown**, never throws. |
+| `PluginHeader` | Reads a plugin's TES4 record: master flag (`0x1`), light flag (`0x200`; Starfield uses `0x100`, and its `0x200` is the update flag) and the `MAST` list. A truncated or malformed file reads as **unknown**, never throws. |
 | `BethesdaPluginsPath` | Maps game × store to the `Plugins.txt` folder in the table above. Takes the LocalAppData root as a parameter so tests never touch the real one. |
 | `PluginOrderRules` | Splits plugins into the masters group (`.esm`, `.esl` or the master flag) and the plugins group. A light `.esp` without the master flag loads as a regular plugin, as in esplugin. Validates a move (refuses a plugin above its own master, and anything crossing groups). Finds missing masters: an active plugin whose `MAST` entry is neither a base file nor an active plugin. |
 
@@ -229,7 +229,7 @@ Plugins are built in the test, never checked in as binaries. The layout, as used
 - `CNAM`: `"626 probe\0"`.
 - Per master: `MAST "<name>\0"` then `DATA` (uint64 0).
 
-The flags field carries `0x1` for a master and `0x200` for light.
+The flags field carries `0x1` for a master and `0x200` for light (Starfield: `0x100` for light, with `0x200` its update flag).
 
 ## Review focus
 

@@ -2384,7 +2384,7 @@ namespace ModManager.App.Services;
 public static class PluginsTxtWriteCheck
 {
     public const string RedirectedMessage =
-        "626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it. Nothing in your game was changed.";
+        "626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it.";
 
     public static bool Redirected(GameContext c)
     {
