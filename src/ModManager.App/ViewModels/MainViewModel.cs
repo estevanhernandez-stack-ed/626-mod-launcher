@@ -972,6 +972,7 @@ public sealed partial class MainViewModel : ObservableObject
             LastGoodOffer = null;
             EditedGameFileOffer = null;
             MissingGameFileOffer = null;
+            _missingMasters = null;
             LoadOrderPrefixMessage = null;
             OnPropertyChanged(nameof(HasTools));
             OnPropertyChanged(nameof(HasMissingTools));
@@ -2283,16 +2284,18 @@ public sealed partial class MainViewModel : ObservableObject
     [RelayCommand]
     private async Task TurnOnMissingMasterAsync()
     {
-        if (_ctx is null || _missingMasters is not { Count: > 0 } mm || mm[0].OffRow is not { } row) return;
+        if (IsBusy || _ctx is null || _missingMasters is not { Count: > 0 } mm || mm[0].OffRow is not { } row) return;
         var master = mm[0].Master;
+        IsBusy = true;
         try
         {
             var outcome = await Scanner.EnableModWithOutcomeAsync(row, _ctx);
             await ReloadModsAsync();
             StatusText = PluginsTxtWriteCheck.Redirected(_ctx) ? PluginsTxtWriteCheck.RedirectedMessage
-                : outcome.Enabled ? $"Turned on {master}." : $"626 couldn't turn on {master}: {outcome.Reason}.";
+                : outcome.Enabled ? $"Turned on {master}." : $"626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.";
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
+        finally { IsBusy = false; }
     }
 
     [RelayCommand]
