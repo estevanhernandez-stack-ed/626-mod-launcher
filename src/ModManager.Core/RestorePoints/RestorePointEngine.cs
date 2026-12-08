@@ -1048,11 +1048,20 @@ public static partial class RestorePointEngine
         PluginsTxtRecord? pluginsTxt = null;
         if (Plugins.PluginsTxtSync.For(c) is { } sync && File.Exists(sync.Path))
         {
-            var dest = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
-            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
-            var bytes = File.ReadAllBytes(sync.Path);
-            File.WriteAllBytes(dest, bytes);
-            pluginsTxt = new PluginsTxtRecord(sync.Path, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
+            // A locked or unreadable Plugins.txt must not fail the whole restore point: the record stays null
+            // and restore simply has no Plugins.txt to put back. (CaptureGame has no notes channel to add to.)
+            try
+            {
+                var dest = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
+                Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+                var bytes = File.ReadAllBytes(sync.Path);
+                File.WriteAllBytes(dest, bytes);
+                pluginsTxt = new PluginsTxtRecord(sync.Path, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                pluginsTxt = null;
+            }
         }
 
         return new GameArchive(
@@ -1081,12 +1090,16 @@ public static partial class RestorePointEngine
         if (ga.PluginsTxt is null) return null;
         var kept = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
         if (!File.Exists(kept)) return "Plugins.txt: the restore point's copy is missing.";
-        var bytes = File.ReadAllBytes(kept);
-        if (!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), ga.PluginsTxt.Sha256, StringComparison.OrdinalIgnoreCase))
-            return "Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.";
-        var target = Plugins.PluginsTxtSync.For(liveCtx)?.Path ?? ga.PluginsTxt.Path;
+        // The captured path is manifest data: it is information only, never a write target. The live path
+        // comes from the scope gate, or nothing is written.
+        if (Plugins.PluginsTxtSync.For(liveCtx) is not { } sync)
+            return "Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.";
+        var target = sync.Path;
         try
         {
+            var bytes = File.ReadAllBytes(kept);
+            if (!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), ga.PluginsTxt.Sha256, StringComparison.OrdinalIgnoreCase))
+                return "Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.";
             Plugins.PluginsTxtFile.WriteBytes(target, Path.Combine(liveCtx.DataDir, "plugins-txt"), bytes);
             return null;
         }

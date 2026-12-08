@@ -57,7 +57,7 @@ public class PluginsTxtRestorePointTests : IDisposable
     }
 
     [Fact]
-    public void The_record_round_trips_as_camelCase_and_is_omitted_when_null()
+    public void The_record_round_trips_as_camelCase()
     {
         var opts = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
         var with = new PluginsTxtRecord(@"C:\LA\Skyrim Special Edition\Plugins.txt", "ABC123");
@@ -79,5 +79,110 @@ public class PluginsTxtRestorePointTests : IDisposable
         var live = File.ReadAllBytes(PluginsPath);
         Assert.NotNull(RestorePointEngine.RestorePluginsTxt(ga, dir, c));
         Assert.Equal(live, File.ReadAllBytes(PluginsPath));
+    }
+
+    private (GameContext c, GameArchive ga, string dir, byte[] original) Captured(string name = "rp")
+    {
+        var c = Skyrim("# h\r\n*A.esp\r\n*B.esp\r\n");
+        var original = File.ReadAllBytes(PluginsPath);
+        var dir = Path.Combine(_root, name, "games", c.Game.Id!);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        Assert.NotNull(ga.PluginsTxt);
+        return (c, ga, dir, original);
+    }
+
+    [Fact]
+    public void An_unreadable_captured_copy_is_a_note_not_a_throw_and_the_live_file_stays()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, _) = Captured();
+        File.WriteAllText(PluginsPath, "# live\n");
+        var live = File.ReadAllBytes(PluginsPath);
+        string? note;
+        using (new FileStream(Path.Combine(dir, "plugins-txt", "Plugins.txt"), FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            note = RestorePointEngine.RestorePluginsTxt(ga, dir, c);
+        Assert.NotNull(note);
+        Assert.StartsWith("Plugins.txt: ", note);
+        Assert.Equal(live, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void A_game_that_left_scope_is_not_written_to_the_captured_path()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, _) = Captured();
+        File.WriteAllText(PluginsPath, "# live\n");
+        var live = File.ReadAllBytes(PluginsPath);
+        File.Delete(Path.Combine(GameRoot, "SkyrimSE.exe"));
+        c = Scanner.GameContext(c.Game);
+        Assert.Equal("Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.",
+            RestorePointEngine.RestorePluginsTxt(ga, dir, c));
+        Assert.Equal(live, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void A_missing_captured_copy_is_a_note_and_the_live_file_stays()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, _) = Captured();
+        File.WriteAllText(PluginsPath, "# live\n");
+        var live = File.ReadAllBytes(PluginsPath);
+        File.Delete(Path.Combine(dir, "plugins-txt", "Plugins.txt"));
+        Assert.Equal("Plugins.txt: the restore point's copy is missing.", RestorePointEngine.RestorePluginsTxt(ga, dir, c));
+        Assert.Equal(live, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void Capture_survives_a_locked_Plugins_txt_with_no_record()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n");
+        var dir = Path.Combine(_root, "rp4", "games", c.Game.Id!);
+        GameArchive ga;
+        using (new FileStream(PluginsPath, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        Assert.Null(ga.PluginsTxt);
+    }
+
+    [Fact]
+    public void ReplayGame_puts_Plugins_txt_back()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, original) = Captured();
+        File.WriteAllText(PluginsPath, "# changed\n");
+        RestorePointEngine.ReplayGame(ga, dir, c);
+        Assert.Equal(original, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void ReplayGame_reports_a_Plugins_txt_failure_as_a_remainder_issue()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, _) = Captured();
+        File.Delete(Path.Combine(dir, "plugins-txt", "Plugins.txt"));
+        var r = RestorePointEngine.ReplayGame(ga, dir, c);
+        Assert.Contains(r.RemainderIssues, i => i.Name == "Plugins.txt");
+    }
+
+    [Fact]
+    public void The_overlay_restore_puts_Plugins_txt_back()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, original) = Captured();
+        File.WriteAllText(PluginsPath, "# changed\n");
+        var plan = RestorePointEngine.PlanOverlay(ga, dir, c);
+        var notes = RestorePointEngine.ApplyOverlay(plan, dir, c, ga);
+        Assert.Empty(notes);
+        Assert.Equal(original, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void The_overlay_restore_notes_a_Plugins_txt_failure()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var (c, ga, dir, _) = Captured();
+        File.Delete(Path.Combine(dir, "plugins-txt", "Plugins.txt"));
+        var notes = RestorePointEngine.ApplyOverlay(RestorePointEngine.PlanOverlay(ga, dir, c), dir, c, ga);
+        Assert.Contains(notes, n => n.StartsWith("Plugins.txt: "));
     }
 }
