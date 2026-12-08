@@ -70,6 +70,8 @@ public sealed record GameStateChip(
         "edited-game-file" => GameStateTone.Notice,
         // The game can't start, but nothing outside this machine is at stake: amber, red stays the account's.
         "missing-game-file" => GameStateTone.Caution,
+        // The game will quietly switch the plugin off: amber, like the other "this won't load" chips.
+        "missing-master" => GameStateTone.Caution,
         "framework-missing" => GameStateTone.Notice,
         _ => Severity == GameStateSeverity.Info ? GameStateTone.Quiet : GameStateTone.Accent,
     };
@@ -105,6 +107,8 @@ public sealed record GameStateConditions
     /// <summary>A game file a held mod owns is missing from the game folder (an old turn-off left it empty), so the game
     /// can't start (<see cref="MissingGameFile.Offer"/>).</summary>
     public MissingGameFileOffer? MissingGameFile { get; init; }
+    /// <summary>Active plugins that name a master which isn't turned on (<see cref="Scanner.FindMissingMastersAsync"/>).</summary>
+    public IReadOnlyList<Plugins.MissingMaster>? MissingMasters { get; init; }
     public bool CoopLauncherMissing { get; init; }
     /// <summary>Non-empty when files in this game's mod folders carry a load-order prefix 626 wrote
     /// (<see cref="LoadOrderUndoPlan.Describe"/>), e.g. "3 plugins carry a load-order prefix from 626.".</summary>
@@ -188,6 +192,18 @@ public static class GameStateStrip
         if (c.MissingGameFile is { } missing)
             chips.Add(new GameStateChip("missing-game-file", GameStateSeverity.Danger, "MISSING",
                 missing.Detail, missing.ActionLabel, Dismissible: false));
+
+        // 1d. An active plugin names a master that isn't on. The game doesn't crash: it switches the plugin
+        // off at startup without a word (measured on Skyrim SE, 2026-12-08), so this is the only place it shows.
+        if (c.MissingMasters is { Count: > 0 } missingMasters)
+        {
+            var first = missingMasters[0];
+            var more = missingMasters.Count - 1;
+            var detail = $"{first.Plugin} needs {first.Master}, which isn't turned on. The game will switch {first.Plugin} off when it starts."
+                + (more == 0 ? "" : more == 1 ? " 1 more plugin has the same problem." : $" {more} more plugins have the same problem.");
+            chips.Add(new GameStateChip("missing-master", GameStateSeverity.Warning, "MISSING MASTER", detail,
+                first.OffRow is null ? null : $"Turn on {first.Master}", Dismissible: false));
+        }
 
         // 2. Nothing loads at all until this is set.
         // Not while stepped aside: in vanilla mode no mod is meant to load, and Seamless Co-op reads as not

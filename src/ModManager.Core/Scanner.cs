@@ -388,6 +388,28 @@ public static class Scanner
     private static string ToolName(OwnerTool? owner, string? declared)
         => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? "another tool" : declared };
 
+    public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
+
+    private static IReadOnlyList<Plugins.MissingMaster> FindMissingMasters(GameContext c)
+    {
+        var sync = Plugins.PluginsTxtSync.For(c);
+        if (sync is null || !File.Exists(sync.Path)) return Array.Empty<Plugins.MissingMaster>();
+        var txt = Plugins.PluginsTxtFile.Read(sync.Path);
+        var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
+        var inData = Directory.Exists(sync.DataAbs)
+            ? new HashSet<string>(Directory.GetFiles(sync.DataAbs).Select(Path.GetFileName).OfType<string>(), StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var cc = BaseGameFiles.ReadCreationClub(c.GameRoot);
+        var active = txt.ActiveInOrder.Where(inData.Contains)
+            .Select(p => new Plugins.PluginFacts(p, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, p), light))).ToList();
+        var offRows = BuildModList(c).Where(m => !m.Enabled)
+            .SelectMany(m => m.Files.Select(f => (File: f, Row: m.Name)))
+            .GroupBy(x => x.File, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Row, StringComparer.OrdinalIgnoreCase);
+        return Plugins.PluginOrderRules.FindMissing(active,
+            isImplicit: m => BaseGameFiles.IsBethesdaBaseMaster(m) || (cc.Contains(m) && inData.Contains(m)),
+            offRowFor: m => offRows.GetValueOrDefault(m));
+    }
+
     private static IReadOnlyList<Mod> BuildModList(GameContext c)
     {
         ScanCostProbe.CountModList();
