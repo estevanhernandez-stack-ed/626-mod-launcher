@@ -25,6 +25,10 @@ public sealed record HintContext
     public int ManagedGames { get; init; }
     public int FoundGames { get; init; }
     public bool HasBanRiskChip { get; init; }
+    /// <summary>True only where the enable gate actually asks first (<see cref="GameBanRisk.High"/>; see
+    /// <see cref="BanRiskRules.ShouldGateEnable"/>). The chip shows from Medium up, so the hint may
+    /// promise an ask only when this is set.</summary>
+    public bool BanRiskAsksFirst { get; init; }
     public string? LoaderName { get; init; }
     public bool JustEnabled { get; init; }
 }
@@ -45,15 +49,19 @@ public static class HintPicker
     /// then the reassurance that nothing was deleted.</summary>
     public static FirstRunHint? ForMain(HintContext ctx, IReadOnlySet<string> seen)
     {
+        // The risk, never the mechanism: the manifest knows a game is risky to mod online, not whether it runs
+        // anti-cheat (Palworld does not). And the ask is promised only where the gate asks (High).
         if (ctx.HasBanRiskChip && !seen.Contains(HintIds.BanRisk))
-            return new FirstRunHint(HintIds.BanRisk,
-                "This game has anti-cheat. 626 asks before turning mods on here, and never decides for you.", "ban-risk.md");
+            return new FirstRunHint(HintIds.BanRisk, ctx.BanRiskAsksFirst
+                ? "Modding this game for online play can get your account banned. 626 asks before turning mods on here."
+                : "Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.",
+                "ban-risk.md");
         if (!string.IsNullOrWhiteSpace(ctx.LoaderName) && !seen.Contains(HintIds.Loader))
             return new FirstRunHint(HintIds.Loader,
                 $"{ctx.LoaderName} is the mod loader. Turning it off turns every mod for this game off at once.", "loaders.md");
         if (ctx.JustEnabled && !seen.Contains(HintIds.FirstEnable))
             return new FirstRunHint(HintIds.FirstEnable,
-                "Turned on. Turning it off moves its files to a holding folder; nothing is deleted.", "turning-mods-off.md");
+                "Turned on. Turning it off sets it aside; nothing is deleted.", "turning-mods-off.md");
         return null;
     }
 }

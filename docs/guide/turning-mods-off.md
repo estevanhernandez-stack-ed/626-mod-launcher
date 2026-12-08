@@ -1,12 +1,14 @@
 # Turning a mod off
 
-**Short answer:** turning a mod off moves its files into a holding folder. Nothing is deleted, and turning it
-back on puts every file back where it was.
+**Short answer:** turning a mod off sets it aside. Nothing is deleted, and turning it back on puts it back exactly
+as it was.
 
 ## What happens
 
 1. Flip the switch at the start of the mod's row.
-2. 626 moves that mod's files out of the game and into a holding folder for this game.
+2. 626 moves that mod's files out of the game and into a holding folder for this game. On games that use a mod
+   loader with its own list of mods (Mod Engine 2, for example), 626 switches the mod off in that list instead, and
+   the files stay put.
 3. The game starts without the mod. Flip the switch again to bring it back.
 
 The holding folder lives with the rest of 626's records for that game (see
@@ -14,7 +16,7 @@ The holding folder lives with the rest of 626's records for that game (see
 
 ## Turning many off at once
 
-- **Play vanilla (no mods)**, under the arrow on the right half of **Play**, starts the game with every mod set aside. **Play modded (restore mods)**
+- **Play vanilla (no mods)**, under the arrow on the right half of the launch button, starts the game with every mod set aside. **Play modded (restore mods)**
   puts them back and starts it, and **Bring my mods back (don't launch)** puts them back without starting anything.
 - **Profiles** (the button above the mod list) save a named set of mods you can switch back to later.
 - Turning the **loader** off turns every mod for that game off at once, because nothing loads without it. See

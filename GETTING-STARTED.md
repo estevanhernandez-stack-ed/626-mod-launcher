@@ -1,7 +1,7 @@
 # Getting started with 626 Mod Launcher
 
 626 manages mods for the PC games you already own. It turns mods on and off without deleting anything:
-turning one off moves its files to a holding folder, and turning it back on puts them back.
+turning one off sets it aside (usually by moving its files to a holding folder), and turning it back on puts it back.
 
 ## Install
 
@@ -18,15 +18,16 @@ allow offline play, and add-ons downloaded from 626's own feed. See [Other ways 
 2. **Get a mod.** Download one from Nexus Mods or CurseForge. On Nexus you need a free account; press **Manual
    download** and save the file anywhere, such as your Downloads folder. You'll get a `.zip`, `.7z` or `.rar` file.
    [Your first mod](docs/guide/your-first-mod.md)
-3. **Drop it on the window.** 626 works out where it goes and turns it on (on a game with anti-cheat, it asks you
-   first).
-4. **Play.** Press the **Play** button at the top of the game. To try the game without mods, press the arrow on the right half of **Play**
-   and choose **Play vanilla (no mods)**.
+3. **Drop it on the window.** 626 works out where it goes and turns it on (on the riskiest games for online play, it
+   asks you first).
+4. **Play.** Press the launch button at the top of the game; its label starts with **Play**. To try the game without
+   mods, press the arrow on its right half and choose **Play vanilla (no mods)**.
    [Turning a mod off](docs/guide/turning-mods-off.md)
 
 Two things are worth knowing before you play online:
 
-- A red **BAN RISK** chip means the game has anti-cheat. 626 asks before turning mods on there.
+- A red **BAN RISK** chip means modding the game for online play can get your account banned. 626 never turns
+  mods on for you, and on the riskiest games it asks first.
   [What the BAN RISK chip means](docs/guide/ban-risk.md)
 - A row tagged **LOADER** is what makes the game load mods at all. Turning it off turns every mod off.
   [What a loader is](docs/guide/loaders.md)
@@ -57,7 +58,7 @@ keeps your mods are all a step away. [Getting your files back](docs/guide/gettin
 | No mods listed | The game's mod folder may be wrong. In the game's **⋯** menu, **Check setup…** shows what 626 expected and what it found. |
 | A mod "disappeared" after you turned it off | It moved, it wasn't deleted. Turn it back on to put it back. |
 | A mod's switch is greyed out | Another mod manager, such as Vortex, manages that folder, so 626 leaves it alone. |
-| **Play** does nothing | In the game's **⋯** menu, open **Check setup…**, then **Edit setup…**, and check the Steam App ID and the game folder. |
+| The launch button does nothing | In the game's **⋯** menu, open **Check setup…**, then **Edit setup…**, and check the Steam App ID and the game folder. |
 
 ## Other ways to install
 

@@ -5,12 +5,12 @@
 
 ## Start small: turn the mod off
 
-If the game broke right after you added or turned on a mod, turn that mod off. Its files move to a holding folder
-and anything it replaced is put back. See [Turning a mod off](turning-mods-off.md).
+If the game broke right after you added or turned on a mod, turn that mod off. It's set aside and anything it
+replaced is put back. See [Turning a mod off](turning-mods-off.md).
 
 ## Play without any mods
 
-Press the arrow on the right half of **Play** and choose **Play vanilla (no mods)** (vanilla means the game as it
+Press the arrow on the right half of the launch button (its label starts with **Play**) and choose **Play vanilla (no mods)** (vanilla means the game as it
 shipped, with no mods). 626 sets every mod aside and starts the game. If it runs
 fine that way, one of your mods is the problem. When you're done, **Play modded (restore mods)** puts them all back,
 or **Bring my mods back (don't launch)** does it without starting the game.

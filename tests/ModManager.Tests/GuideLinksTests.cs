@@ -38,6 +38,23 @@ public class GuideLinksTests
         foreach (var h in hints) Assert.Contains(h!.GuidePage!, GuideLinks.Pages);
     }
 
+    // Installed copies link to blob/master, so a page renamed or deleted later turns every shipped "Learn more"
+    // into a 404 while GuideLinks.Pages (the current build's list) stays green. Append-only: a page that ever
+    // shipped stays, and a rename leaves a short stub at the old name pointing at the new one.
+    private static readonly string[] EverPublished =
+    {
+        "adding-a-game.md", "your-first-mod.md", "turning-mods-off.md",
+        "getting-your-files-back.md", "ban-risk.md", "loaders.md",
+    };
+
+    [Fact]
+    public void Every_guide_page_that_ever_shipped_still_exists()
+    {
+        var missing = EverPublished.Where(p => !File.Exists(Path.Combine(RepoRoot(), "docs", "guide", p))).ToList();
+        Assert.Empty(missing);
+        Assert.Empty(GuideLinks.Pages.Except(EverPublished)); // a new page joins EverPublished in the same PR
+    }
+
     [Fact]
     public void The_index_links_every_guide_page()
     {

@@ -10,7 +10,11 @@ they aren't managed by 626 yet. Nothing has been changed in them: 626 has only l
 
 1. Find the game in the Library. The search box narrows the list.
 2. Press **Start managing** on its row.
-3. 626 fills in the game's folder, where its mods go and where its saves live, and opens the game's mod list.
+3. 626 fills in the game's folder, where its mods go and where its saves live. The game moves into your managed
+   games in the Library; select it there to open its mod list.
+
+If 626 can't tell how the game loads mods, it opens the **Add a game** window with what it found filled in instead.
+Check the details and press **Add**.
 
 If the game already has mods in it, 626 asks how to treat them before it changes anything. None of the choices
 deletes anything.

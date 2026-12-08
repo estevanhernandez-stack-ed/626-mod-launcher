@@ -10,7 +10,7 @@ them. Different games use different loaders: Elden Mod Loader, UE4SS, BepInEx an
 
 ## The LOADER tag
 
-- The loader's row is marked **LOADER**, and 626 lists it in its own section.
+- The loader's row is marked **LOADER**.
 - Its switch is the one that controls everything: off, and no mod for that game loads, even the ones still
   switched on. Turning it back on brings them all back as they were.
 - You only need one loader per game. Most mod pages say which one they use.
@@ -26,7 +26,6 @@ way as any mod, and the tag goes away. An amber **MAY NEED** tag means it might 
 | What you see | What's going on |
 |---|---|
 | Mods are on but nothing changes in the game | Check the loader is on, and that the mods are for the version of the game you have. A game update often breaks a loader until it's updated too. |
-| Two loaders listed | Some games use more than one: one for mods that change how the game behaves, one for mods that change files like
-textures. Read each mod's page. |
+| Two loaders listed | Some games use more than one: one for mods that change how the game behaves, one for mods that change files like textures. Read each mod's page. |
 
 More: [Your first mod](your-first-mod.md) · [Back to the guide](../../GETTING-STARTED.md)

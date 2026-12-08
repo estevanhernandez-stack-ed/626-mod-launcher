@@ -56,16 +56,26 @@ public class FirstRunHintsTests
     public void First_enable_hint_says_nothing_is_deleted()
     {
         var h = HintPicker.ForMain(MainCtx(justEnabled: true), None);
-        Assert.Equal("Turned on. Turning it off moves its files to a holding folder; nothing is deleted.", h!.Text);
+        // True on every lane: a folder mod moves to holding, a Mod Engine 2 mod is switched off in its config.
+        Assert.Equal("Turned on. Turning it off sets it aside; nothing is deleted.", h!.Text);
         Assert.Equal("turning-mods-off.md", h.GuidePage);
     }
 
     [Fact]
-    public void Ban_risk_hint_says_626_asks_first()
+    public void Ban_risk_hint_promises_the_ask_only_where_626_asks()
     {
-        var h = HintPicker.ForMain(MainCtx(banRisk: true), None);
-        Assert.Equal("This game has anti-cheat. 626 asks before turning mods on here, and never decides for you.", h!.Text);
-        Assert.Equal("ban-risk.md", h.GuidePage);
+        // High risk: the enable gate asks before the first turn-on, so the hint may say so.
+        var high = HintPicker.ForMain(MainCtx(banRisk: true) with { BanRiskAsksFirst = true }, None);
+        Assert.Equal("Modding this game for online play can get your account banned. 626 asks before turning mods on here.", high!.Text);
+        Assert.Equal("ban-risk.md", high.GuidePage);
+
+        // Medium risk shows the same chip but nothing asks (GameBanRisk.ShouldGateEnable is High-only), so a
+        // promised ask would be a lie in the one sentence that can cost someone an account. Never "anti-cheat"
+        // either: the manifest knows the risk, not the mechanism (Palworld has none).
+        var medium = HintPicker.ForMain(MainCtx(banRisk: true), None);
+        Assert.Equal("Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.", medium!.Text);
+        Assert.DoesNotContain("asks", medium.Text);
+        Assert.DoesNotContain("anti-cheat", medium.Text + high.Text);
     }
 
     [Fact]

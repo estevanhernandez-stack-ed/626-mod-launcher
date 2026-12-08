@@ -49,6 +49,14 @@ One-time lines, each with **Got it** (dismisses it for good) and, where useful, 
 | `loader` | Main window: the current game lists a loader row | `<loader name>` is the mod loader. Turning it off turns every mod for this game off at once. | `loaders.md` |
 | `first-enable` | Main window: a mod was just turned on successfully | Turned on. Turning it off moves its files to a holding folder; nothing is deleted. | `turning-mods-off.md` |
 
+**Copy amended during the build (2026-12-07):** the Library line now says "Press Start managing on one to manage its
+mods." (the button's real label). The ban-risk line never says "anti-cheat" (the manifest knows the risk, not the
+mechanism; Palworld has none), and it promises an ask only on High-risk games, where the enable gate actually asks:
+High reads "Modding this game for online play can get your account banned. 626 asks before turning mods on here.",
+Medium reads "... Play offline, or use Play vanilla before you go online." First enable reads "Turned on. Turning it
+off sets it aside; nothing is deleted.", since a Mod Engine 2 mod is switched off in its config, not moved.
+`HintContext` gained `BanRiskAsksFirst`.
+
 These four are the moments where a first-timer either gets scared (deleted? banned?) or breaks something
 without knowing (turning the loader off). Everything else explains itself or has the `?` glossary.
 

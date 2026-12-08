@@ -522,6 +522,7 @@ public sealed partial class MainViewModel : ObservableObject
             ManagedGames = 1,
             // A dismissed BAN RISK chip is still a ban-risk game: dismissing the chip is not learning what it means.
             HasBanRiskChip = StateChips.Any(c => c.Id == HintIds.BanRisk) || _dismissedChips.Contains(HintIds.BanRisk),
+            BanRiskAsksFirst = BanRiskCatalog.Effective(_ctx.Game) == GameBanRisk.High,
             LoaderName = _allRows.FirstOrDefault(r => r.Mod.IsLoader)?.DisplayName,
             JustEnabled = _justEnabledGameId is not null,
         }, _hints.Seen);

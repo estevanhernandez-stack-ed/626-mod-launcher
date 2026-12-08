@@ -28,8 +28,8 @@ inside. You don't need to open it.
 1. Open the game in 626.
 2. Drag the downloaded file onto 626's window and let go. Or press **+ Add mods** and pick the file.
 3. 626 opens the archive, checks what's inside and where it belongs, and only then copies it into the game.
-4. The mod appears in the list, turned on. Start the game to try it. On a game with anti-cheat, 626 asks you first
-   (see [What the BAN RISK chip means](ban-risk.md)).
+4. The mod appears in the list, turned on. Start the game to try it. If the game shows a red **BAN RISK** chip, read
+   [What the BAN RISK chip means](ban-risk.md) before you play online.
 
 626 checks before it writes anything. If an archive looks broken or would put files somewhere unsafe, 626 says
 so and leaves your game folder untouched.
