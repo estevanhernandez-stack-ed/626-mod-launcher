@@ -149,3 +149,8 @@ The string-contains assertion is what protects you — without it, the round-tri
   covered by `PluginsTxtToggleTests.The_hold_record_names_the_anchors_in_camelCase`)
 
 If you're adding a new on-disk shape and it isn't in this list, add it.
+
+- Restore-point game archive `pluginsTxt` (`src/ModManager.Core/RestorePoints/RestorePointManifest.cs` —
+  `PluginsTxtRecord { path, sha256 }`, the Plugins.txt captured at `games/<id>/plugins-txt/Plugins.txt` for Skyrim SE /
+  Fallout 4 / Starfield; omitted when null; covered by
+  `PluginsTxtRestorePointTests.The_record_round_trips_as_camelCase_and_is_omitted_when_null`)

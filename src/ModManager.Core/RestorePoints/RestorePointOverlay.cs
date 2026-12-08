@@ -129,7 +129,7 @@ public static partial class RestorePointEngine
     /// whole-old or whole-new; throws if one fails. Returns notes for the player: a keyed file that couldn't
     /// be merged and was replaced whole.
     /// </summary>
-    public static IReadOnlyList<string> ApplyOverlay(OverlayPlan plan, string gameArchiveDir, GameContext liveCtx)
+    public static IReadOnlyList<string> ApplyOverlay(OverlayPlan plan, string gameArchiveDir, GameContext liveCtx, GameArchive? ga = null)
     {
         var notes = new List<string>();
         var archivedData = Path.Combine(gameArchiveDir, "data");
@@ -162,6 +162,8 @@ public static partial class RestorePointEngine
             }
         }
         foreach (var (src, dest) in plan.FrameworkWrites) CopyFileAtomic(src, dest, verifyHash: true);
+        // Plugins.txt last: the plugins it names are what the overlay left in Data.
+        if (ga is not null && RestorePluginsTxt(ga, gameArchiveDir, liveCtx) is { } ptxt) notes.Add(ptxt);
         return notes;
     }
 

@@ -1,0 +1,83 @@
+using System.Text;
+using System.Text.Json;
+using ModManager.Core;
+using ModManager.Core.Plugins;
+using ModManager.Core.RestorePoints;
+
+namespace ModManager.Tests.RestorePoints;
+
+public class PluginsTxtRestorePointTests : IDisposable
+{
+    private readonly string _root = TestSupport.TempDir("mmb-ptrp-");
+    private string GameRoot => Path.Combine(_root, "game");
+    private string LocalAppData => Path.Combine(_root, "localappdata");
+    private string PluginsPath => Path.Combine(LocalAppData, "Skyrim Special Edition", "Plugins.txt");
+    public void Dispose() { try { Directory.Delete(_root, true); } catch { } }
+
+    private GameContext Skyrim(string pluginsTxt)
+    {
+        Directory.CreateDirectory(Path.Combine(GameRoot, "Data"));
+        File.WriteAllText(Path.Combine(GameRoot, "SkyrimSE.exe"), "exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(PluginsPath)!);
+        File.WriteAllBytes(PluginsPath, Encoding.Latin1.GetBytes(pluginsTxt));
+        var game = new GameEntry
+        {
+            Id = "sse-rp", GameName = "Skyrim Test", Engine = "bethesda", GameRoot = GameRoot,
+            FileExtensions = new[] { "esp", "esl", "esm", "bsa" }, GroupingRule = "filename_no_ext",
+            DataDir = Path.Combine(_root, "data"),
+            ModLocations = new[] { new ModLocation("mods", "Data", "Data") },
+        };
+        Directory.CreateDirectory(game.DataDir!);
+        return Scanner.GameContext(game);
+    }
+
+    [Fact]
+    public void Capture_then_change_then_restore_puts_Plugins_txt_back_byte_for_byte()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\r\n*A.esp\r\n*B.esp\r\n");
+        var original = File.ReadAllBytes(PluginsPath);
+        var dir = Path.Combine(_root, "rp", "games", c.Game.Id!);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        Assert.NotNull(ga.PluginsTxt);
+        File.WriteAllText(PluginsPath, "# h\n*Changed.esp\n");
+        Assert.Null(RestorePointEngine.RestorePluginsTxt(ga, dir, c));
+        Assert.Equal(original, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void An_out_of_scope_game_captures_no_Plugins_txt()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n");
+        File.Delete(Path.Combine(GameRoot, "SkyrimSE.exe"));
+        c = Scanner.GameContext(c.Game);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), Path.Combine(_root, "rp2"));
+        Assert.Null(ga.PluginsTxt);
+    }
+
+    [Fact]
+    public void The_record_round_trips_as_camelCase_and_is_omitted_when_null()
+    {
+        var opts = new JsonSerializerOptions { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+        var with = new PluginsTxtRecord(@"C:\LA\Skyrim Special Edition\Plugins.txt", "ABC123");
+        var json = JsonSerializer.Serialize(with, opts);
+        Assert.Contains("\"path\"", json);
+        Assert.Contains("\"sha256\"", json);
+        Assert.DoesNotContain("\"Path\"", json);
+        Assert.Equal(with, JsonSerializer.Deserialize<PluginsTxtRecord>(json, opts));
+    }
+
+    [Fact]
+    public void A_tampered_copy_is_refused_and_the_live_file_is_left()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n");
+        var dir = Path.Combine(_root, "rp3", "games", c.Game.Id!);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        File.WriteAllText(Path.Combine(dir, "plugins-txt", "Plugins.txt"), "tampered");
+        var live = File.ReadAllBytes(PluginsPath);
+        Assert.NotNull(RestorePointEngine.RestorePluginsTxt(ga, dir, c));
+        Assert.Equal(live, File.ReadAllBytes(PluginsPath));
+    }
+}

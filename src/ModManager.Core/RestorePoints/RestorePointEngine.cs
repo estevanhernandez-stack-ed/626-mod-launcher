@@ -830,6 +830,10 @@ public static partial class RestorePointEngine
         //    record: nothing to do, as before). Last, so the files and loaders those mods need are back.
         var (notBackOn, recovered) = TurnBackOn(ga, gameArchiveDir, ctx, banGated ? Array.Empty<ClearSkip>() : remainderIssues);
 
+        // 5b. Plugins.txt, last of the game's state: the plugins it names are back in Data by now.
+        if (RestorePluginsTxt(ga, gameArchiveDir, ctx) is { } ptxt)
+            remainderIssues = remainderIssues.Append(new ClearSkip("Plugins.txt", ptxt)).ToList();
+
         // 6. Remove the launcher-authored off-boarding sheet if present.
         // Law B: gate the manifest-supplied path against the game root before deleting.
         if (ga.OffboardingSheetGameFolderPath is not null
@@ -1041,6 +1045,16 @@ public static partial class RestorePointEngine
         var saveLocation = string.IsNullOrEmpty(c.SaveDir) ? null : c.SaveDir;
         var saveBackupCount = CountSaveBackups(c.SavesDir);
 
+        PluginsTxtRecord? pluginsTxt = null;
+        if (Plugins.PluginsTxtSync.For(c) is { } sync && File.Exists(sync.Path))
+        {
+            var dest = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
+            Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+            var bytes = File.ReadAllBytes(sync.Path);
+            File.WriteAllBytes(dest, bytes);
+            pluginsTxt = new PluginsTxtRecord(sync.Path, Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)));
+        }
+
         return new GameArchive(
             Id: input.Game.Id,
             GameName: input.Game.GameName,
@@ -1056,7 +1070,30 @@ public static partial class RestorePointEngine
             OffboardingSheetGameFolderPath: null,
             SaveLocation: saveLocation,
             SaveBackupCount: saveBackupCount,
-            DataDir: c.DataDir);
+            DataDir: c.DataDir,
+            PluginsTxt: pluginsTxt);
+    }
+
+    /// <summary>Writes the captured Plugins.txt back, snapshotting the live one first. Runs LAST, after the
+    /// mods are back on, so the file names the plugins actually in Data. Null on success or nothing to do.</summary>
+    public static string? RestorePluginsTxt(GameArchive ga, string gameArchiveDir, GameContext liveCtx)
+    {
+        if (ga.PluginsTxt is null) return null;
+        var kept = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
+        if (!File.Exists(kept)) return "Plugins.txt: the restore point's copy is missing.";
+        var bytes = File.ReadAllBytes(kept);
+        if (!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), ga.PluginsTxt.Sha256, StringComparison.OrdinalIgnoreCase))
+            return "Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.";
+        var target = Plugins.PluginsTxtSync.For(liveCtx)?.Path ?? ga.PluginsTxt.Path;
+        try
+        {
+            Plugins.PluginsTxtFile.WriteBytes(target, Path.Combine(liveCtx.DataDir, "plugins-txt"), bytes);
+            return null;
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return $"Plugins.txt: {e.Message}";
+        }
     }
 
     // How many launcher-made save backups live under the per-game saves dir (each backup is a
