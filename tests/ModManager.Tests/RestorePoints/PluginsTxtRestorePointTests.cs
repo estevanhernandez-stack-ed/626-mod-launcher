@@ -3,6 +3,7 @@ using System.Text.Json;
 using ModManager.Core;
 using ModManager.Core.Plugins;
 using ModManager.Core.RestorePoints;
+using ModManager.Tests.Plugins;
 
 namespace ModManager.Tests.RestorePoints;
 
@@ -43,6 +44,42 @@ public class PluginsTxtRestorePointTests : IDisposable
         File.WriteAllText(PluginsPath, "# h\n*Changed.esp\n");
         Assert.Null(RestorePointEngine.RestorePluginsTxt(ga, dir, c));
         Assert.Equal(original, File.ReadAllBytes(PluginsPath));
+    }
+
+    [Fact]
+    public void A_plugin_turned_on_after_the_capture_stays_active_after_the_restore()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n*B.esp\n");
+        PluginFixture.Write(Path.Combine(GameRoot, "Data", "A.esp"));
+        PluginFixture.Write(Path.Combine(GameRoot, "Data", "B.esp"));
+        var dir = Path.Combine(_root, "rp-late", "games", c.Game.Id!);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        Assert.NotNull(ga.PluginsTxt);
+        // After the capture: C is installed and turned on, and the user moved A below B.
+        PluginFixture.Write(Path.Combine(GameRoot, "Data", "C.esp"));
+        File.WriteAllText(PluginsPath, "# h\n*B.esp\n*A.esp\n*C.esp\n");
+        Assert.Null(RestorePointEngine.RestorePluginsTxt(ga, dir, c));
+        Assert.Equal("# h\n*A.esp\n*B.esp\n*C.esp\n", File.ReadAllText(PluginsPath, Encoding.Latin1));
+    }
+
+    [Fact]
+    public void A_failure_adding_the_late_plugins_is_a_note_not_a_throw_and_the_captured_list_stays()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim("# h\n*A.esp\n");
+        PluginFixture.Write(Path.Combine(GameRoot, "Data", "A.esp"));
+        var dir = Path.Combine(_root, "rp-late2", "games", c.Game.Id!);
+        var ga = RestorePointEngine.CaptureGame(new GameCaptureInput(c.Game, c, "modsActive"), dir);
+        PluginFixture.Write(Path.Combine(GameRoot, "Data", "C.esp"));
+        File.WriteAllText(PluginsPath, "# h\n*C.esp\n");
+        var writes = 0;
+        PluginsTxtFile.BeforeWriteForTests = _ => { if (++writes == 2) throw new IOException("disk full"); };
+        string? note;
+        try { note = RestorePointEngine.RestorePluginsTxt(ga, dir, c); }
+        finally { PluginsTxtFile.BeforeWriteForTests = null; }
+        Assert.StartsWith("Plugins.txt: ", note);
+        Assert.Equal("# h\n*A.esp\n", File.ReadAllText(PluginsPath, Encoding.Latin1));
     }
 
     [Fact]

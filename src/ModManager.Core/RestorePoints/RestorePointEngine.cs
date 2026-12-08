@@ -1101,12 +1101,26 @@ public static partial class RestorePointEngine
             if (!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), ga.PluginsTxt.Sha256, StringComparison.OrdinalIgnoreCase))
                 return "Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.";
             Plugins.PluginsTxtFile.WriteBytes(target, Path.Combine(liveCtx.DataDir, "plugins-txt"), bytes);
-            return null;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return $"Plugins.txt: {e.Message}";
         }
+
+        // The captured bytes name only what was on at the capture. A mod installed and turned on since stays on
+        // in 626, so its line is put back at the end; the captured order still wins for everything it names.
+        try
+        {
+            var late = Scanner.EnabledPluginFiles(liveCtx, sync).Where(Plugins.PluginsTxt.IsSafeName).ToList();
+            if (late.Count > 0)
+                Plugins.PluginsTxtFile.Edit(target, Path.Combine(liveCtx.DataDir, "plugins-txt"),
+                    t => { foreach (var p in late) if (!t.IsActive(p)) t.Activate(p, null); });
+        }
+        catch (Exception e)
+        {
+            return $"Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({e.Message})";
+        }
+        return null;
     }
 
     // How many launcher-made save backups live under the per-game saves dir (each backup is a
