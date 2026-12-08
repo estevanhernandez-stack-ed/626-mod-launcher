@@ -3098,3 +3098,31 @@ can name the entry a store-less copy is, as the picker does, and the copy keeps 
 The real folders were put back afterwards (959 and 57 files, 18 games, as before the move). The throwaway package was
 removed (its `LocalCache` went with it), and
 `.626modlauncher` was removed by the app's own Remove.
+
+## Onboarding hints (teach in place)
+
+Shipped: one dismissible hint slot in the Library (`LibraryHint`) and one in the main window under the strip (`MainHint`).
+Each has "Learn more" (`<Slot>HintGuide`, opens the guide page on github.com) and "Got it" (`<Slot>HintDismiss`). The
+hint showing is in the sentence's `AutomationProperties.ItemType` as `Hint.<id>`. Dismissals persist as `"hintsSeen"` in
+`%APPDATA%\ModManagerBuilder\app-settings.json`. Settings > "Show tips again" (`SettingsShowTipsAgain`) brings them all
+back. Also: "Help and guide" in the game options menu (`MenuHelpGuide`) and "Where do mods come from?" under an empty
+mod list (`ModListEmptyGuide`). Back up `app-settings.json` before you start and put it back after.
+
+Walked live 2026-12-07 on Neb (real library, no mod toggled): steps 3, 4, 5 and 7 below. Elden Ring and Palworld both
+showed `Hint.ban-risk`; "Got it" wrote `["ban-risk"]` and cleared the slot on Palworld; "Show tips again" wrote `[]`
+and brought it back; dismissing it on Elden Ring revealed `Hint.loader` ("Elden Mod Loader is the mod loader. ...").
+
+1. **Not walked yet. Needs a data root with found games and none managed** (a clean Windows account, or the Store build
+   in a fresh package, which starts with every Steam game "Not managed by 626"). The Library shows `Hint.library-found-games`
+   above the list. "Got it" hides it and records it; add a game without dismissing and it goes away by itself.
+2. "Learn more" on any hint opens the matching `docs/guide/` page in the browser, not a 404.
+3. Open a ban-risk game: `MainHint` is `Hint.ban-risk`, and only one hint shows.
+4. "Got it": the slot clears or moves to the next hint, never two at once; `hintsSeen` gains `ban-risk`.
+5. On a game with a loader row, after ban risk is dismissed (or on a game without anti-cheat), `MainHint` is `Hint.loader`
+   and names the loader row as the list shows it.
+6. **Not walked yet. Needs a mod you can safely toggle.** Dismiss the hints above, then turn a mod on: `MainHint` is
+   `Hint.first-enable` ("Turned on. ... nothing is deleted."). Open another game and it is gone.
+7. Settings > "Show tips again", Close: every dismissed hint is back and `hintsSeen` is `[]`. `MenuHelpGuide` is in the
+   game options menu and opens GETTING-STARTED.md.
+8. **Not walked yet. Needs a registered game with no mods.** Under "No mods here yet..." sits "Where do mods come from?",
+   opening `your-first-mod.md`. A search that matches nothing does NOT show it.

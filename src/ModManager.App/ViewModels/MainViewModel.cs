@@ -503,6 +503,31 @@ public sealed partial class MainViewModel : ObservableObject
     /// about THIS game's state, and carrying it to the next game would hide a fact the user has not
     /// seen yet.</summary>
     private readonly HashSet<string> _dismissedChips = new(StringComparer.Ordinal);
+
+    // The main window's one onboarding hint slot (docs/superpowers/specs/2026-12-07-onboarding-design.md).
+    private readonly HintsService _hints;
+    // The game a mod was just turned on in. Keyed by game, not cleared on every _ctx assignment: _ctx is
+    // reassigned on every reload, including the one that follows the toggle, so clearing it there would
+    // wipe the flag before the hint was ever picked. A different game means the moment has passed.
+    private string? _justEnabledGameId;
+
+    [ObservableProperty] public partial FirstRunHint? MainHint { get; set; }
+
+    public void RefreshHint()
+    {
+        if (_ctx is null) { MainHint = null; return; }
+        if (!string.Equals(_justEnabledGameId, _ctx.Game.Id, StringComparison.Ordinal)) _justEnabledGameId = null;
+        MainHint = HintPicker.ForMain(new HintContext
+        {
+            ManagedGames = 1,
+            // A dismissed BAN RISK chip is still a ban-risk game: dismissing the chip is not learning what it means.
+            HasBanRiskChip = StateChips.Any(c => c.Id == HintIds.BanRisk) || _dismissedChips.Contains(HintIds.BanRisk),
+            LoaderName = _allRows.FirstOrDefault(r => r.Mod.IsLoader)?.DisplayName,
+            JustEnabled = _justEnabledGameId is not null,
+        }, _hints.Seen);
+    }
+
+    public void DismissHint(string id) => _hints.Dismiss(id);
     private string? _chipsGameId;
 
     /// <summary>The chip whose sentence is showing. Defaults to the most severe one, so the highest-
@@ -638,6 +663,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (lead is not null) foreach (var c in StateChips) c.IsExpanded = ReferenceEquals(c, lead);
 
         OnPropertyChanged(nameof(StateStripVisibility));
+        RefreshHint();
     }
 
     // The strip is derived state, so it rebuilds wherever its inputs move. These five are
@@ -682,9 +708,11 @@ public sealed partial class MainViewModel : ObservableObject
     public Visibility LoadOrderVisibility => IsLoadOrderMode ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NormalBarVisibility => IsLoadOrderMode ? Visibility.Collapsed : Visibility.Visible;
 
-    public MainViewModel(LauncherService svc, ModEngineService me2, DirectInjectService direct, ThemeService themes, LudusaviService ludu, NexusService nexus, NexusOAuthService oauth, AvatarService avatars, SteamService steam, AppSettingsService appSettings, NexusUpdatePoll nexusPoll, ModSourceRegistry sources, Services.DiscoveryScanService discovery, Services.ModNameIndexSource nameIndex, Services.PatchDayDetector patchDay)
+    public MainViewModel(LauncherService svc, ModEngineService me2, DirectInjectService direct, ThemeService themes, LudusaviService ludu, NexusService nexus, NexusOAuthService oauth, AvatarService avatars, SteamService steam, AppSettingsService appSettings, NexusUpdatePoll nexusPoll, ModSourceRegistry sources, Services.DiscoveryScanService discovery, Services.ModNameIndexSource nameIndex, Services.PatchDayDetector patchDay, HintsService hints)
     {
         _svc = svc;
+        _hints = hints;
+        _hints.Changed += (_, _) => RefreshHint();
         _me2 = me2;
         _direct = direct;
         _themes = themes;
@@ -1462,6 +1490,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         _allRows = ordered;
         Mods = new ObservableCollection<ModRowViewModel>(FilterRows(ordered));
+        RefreshHint();
     }
 
     // Find-by-name over the loaded rows (vibe-glow F-015). The predicate is Core (ModSearch).
@@ -1489,7 +1518,13 @@ public sealed partial class MainViewModel : ObservableObject
             noModLane: _ctx is not null && ModListing.HasNoModLane(_ctx));
         FilterEmptyText = msg ?? "";
         FilterEmptyVisibility = msg is null ? Visibility.Collapsed : Visibility.Visible;
+        // "Where do mods come from?" sits only under the true empty case (a game with no mods), never
+        // under a filter miss, and never on a game that has no mod folder to put one in.
+        ModListEmptyGuideVisibility = HasGame && totalRows == 0 && !(_ctx is not null && ModListing.HasNoModLane(_ctx))
+            ? Visibility.Visible : Visibility.Collapsed;
     }
+
+    [ObservableProperty] public partial Visibility ModListEmptyGuideVisibility { get; set; } = Visibility.Collapsed;
 
     private List<ModRowViewModel> FilterRows(IEnumerable<ModRowViewModel> rows)
     {
@@ -1616,6 +1651,7 @@ public sealed partial class MainViewModel : ObservableObject
             // idle library is the only library that reaches here - any other state leaves it ReadOnly
             // and the toggle is never offered. The gates above stay here: how to ask is the view's call.
             var outcome = await ModToggle.SetEnabledWithOutcomeAsync(_ctx, row.Mod, row.Enabled);
+            if (row.Enabled && outcome.Applied) _justEnabledGameId = _ctx.Game.Id;
             // Warn when toggling an owned UE4SS mod — manifest flip succeeded, but the managing
             // tool may overwrite it on its next deploy (mirrors the config edit-with-warning rule).
             var wasOwnedLoader = row.Mod.ReadOnly && row.Mod.Loader is "ue4ss" or "bepinex";

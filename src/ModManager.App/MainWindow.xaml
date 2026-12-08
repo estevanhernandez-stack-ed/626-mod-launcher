@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="using:ModManager.App.ViewModels"
+    xmlns:local="using:ModManager.App"
     xmlns:tools="using:ModManager.App.Tools"
     xmlns:shapes="using:Microsoft.UI.Xaml.Shapes"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -122,6 +123,12 @@
                                             ToolTipService.ToolTip="See what this game's setup says, next to what the launcher actually found.">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE713;" />
+                                </MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuHelpGuide" Text="Help and guide" Click="OnHelpGuide"
+                                            ToolTipService.ToolTip="Open the getting-started guide in your browser.">
+                                <MenuFlyoutItem.Icon>
+                                    <FontIcon Glyph="&#xE897;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutItem AutomationProperties.AutomationId="MenuRemoveGame" Text="Remove this game…" Click="OnRemoveGame">
@@ -371,6 +378,7 @@
         <Grid Grid.Row="3">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
@@ -393,6 +401,11 @@
                  ONE dismiss grammar, stated once: a chip carries Dismiss only when dismissing hides
                  nothing that is still true. Ban risk never can. "Mark as rechecked" is still here
                  because it is an ACTION - it re-records the build baseline - not a dismissal. -->
+            <!-- The main window's one onboarding hint slot, directly under the strip: ban risk, then the
+                 loader, then the first turn-on, one at a time, each dismissed for good. -->
+            <local:HintBar Grid.Row="1" SlotName="Main" Hint="{x:Bind ViewModel.MainHint, Mode=OneWay}"
+                           Dismissed="OnHintDismissed" />
+
             <Border x:Name="GameStateStripHost" Grid.Row="0"
                     Visibility="{x:Bind ViewModel.StateStripVisibility, Mode=OneWay}"
                     Background="{StaticResource ThemeBarBg}" BorderBrush="{StaticResource ThemeBorder}"
@@ -473,7 +486,7 @@
             </Border>
 
             <!-- Mod list -->
-            <ListView AutomationProperties.AutomationId="ModListView" AutomationProperties.Name="Mods" x:Name="ModListView" Grid.Row="1" Padding="8,4" KeyDown="OnModListKeyDown"
+            <ListView AutomationProperties.AutomationId="ModListView" AutomationProperties.Name="Mods" x:Name="ModListView" Grid.Row="2" Padding="8,4" KeyDown="OnModListKeyDown"
                   ItemsSource="{x:Bind ViewModel.Mods, Mode=OneWay}" SelectionMode="None"
                   CanReorderItems="{x:Bind ViewModel.IsLoadOrderMode, Mode=OneWay}"
                   CanDragItems="{x:Bind ViewModel.IsLoadOrderMode, Mode=OneWay}"
@@ -773,11 +786,16 @@
              could empty the list with no search text and hit nothing either. Both holes rendered a
              blank rectangle with no words — the first at the moment the app most needs to say
              "drop a zip here", the second in a way that reads as "the mods are gone". -->
-        <TextBlock AutomationProperties.AutomationId="ModListEmptyText" Grid.Row="3"
-                   HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource ThemeInkDim}"
-                   TextWrapping="Wrap" TextAlignment="Center" MaxWidth="480"
-                   Text="{x:Bind ViewModel.FilterEmptyText, Mode=OneWay}"
-                   Visibility="{x:Bind ViewModel.FilterEmptyVisibility, Mode=OneWay}" />
+        <StackPanel Grid.Row="3" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="4">
+            <TextBlock AutomationProperties.AutomationId="ModListEmptyText"
+                       HorizontalAlignment="Center" Foreground="{StaticResource ThemeInkDim}"
+                       TextWrapping="Wrap" TextAlignment="Center" MaxWidth="480"
+                       Text="{x:Bind ViewModel.FilterEmptyText, Mode=OneWay}"
+                       Visibility="{x:Bind ViewModel.FilterEmptyVisibility, Mode=OneWay}" />
+            <HyperlinkButton AutomationProperties.AutomationId="ModListEmptyGuide" Content="Where do mods come from?"
+                             HorizontalAlignment="Center" Click="OnModListEmptyGuide"
+                             Visibility="{x:Bind ViewModel.ModListEmptyGuideVisibility, Mode=OneWay}" />
+        </StackPanel>
 
         <!-- Status bar -->
         <Grid Grid.Row="4" Height="32" Padding="12,0" Background="{StaticResource ThemeFooterBg}"

@@ -228,6 +228,11 @@
                      order. Managing is something a row has, not a lane it moves between. Gated on the FULL
                      set, not the filtered one: a search that matches nothing must keep its search box, or
                      there is no way back out of it. -->
+                <!-- The Library's one onboarding hint slot: says what the found-games list is, until a
+                     game is managed or the hint is dismissed. -->
+                <local:HintBar SlotName="Library" Hint="{x:Bind ViewModel.LibraryHint, Mode=OneWay}"
+                               Dismissed="OnHintDismissed" />
+
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.AllGamesVisibility, Mode=OneWay}">
                     <Grid ColumnSpacing="8">
                         <Grid.ColumnDefinitions>
