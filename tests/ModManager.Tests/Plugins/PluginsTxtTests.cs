@@ -90,6 +90,14 @@ public class PluginsTxtTests
     }
 
     [Fact]
+    public void Activate_below_an_unterminated_last_line_terminates_it_first()
+    {
+        var t = PluginsTxt.Parse(B("# x\n*A.esp"));
+        t.Activate("B.esp", below: "A.esp");
+        Assert.Equal("# x\n*A.esp\n*B.esp\n", S(t.Serialize()));
+    }
+
+    [Fact]
     public void Activate_matches_an_existing_line_regardless_of_case()
     {
         var t = PluginsTxt.Parse(B("# h\nmymod.esp\n"));

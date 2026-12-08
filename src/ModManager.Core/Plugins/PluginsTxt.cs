@@ -86,7 +86,11 @@ public sealed class PluginsTxt
             if (existing < anchor) anchor--;
         }
         var line = new Line { Text = "*" + name, End = _newline };
-        if (anchor >= 0) _lines.Insert(anchor + 1, line);
+        if (anchor >= 0)
+        {
+            if (_lines[anchor].End.Length == 0) _lines[anchor].End = _newline;
+            _lines.Insert(anchor + 1, line);
+        }
         else Append(line);
     }
 
