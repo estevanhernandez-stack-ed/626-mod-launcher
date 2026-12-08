@@ -139,4 +139,8 @@ The string-contains assertion is what protects you — without it, the round-tri
   never touches dictionary keys; both omitted when unset; covered by
   `Ac8LaunchTests.Launch_target_env_and_skipsAntiCheat_round_trip_as_camelCase_with_env_names_kept_verbatim`)
 
+- `hintsSeen` in app-settings.json (`src/ModManager.Core/HintsSeenFile.cs` — the onboarding hints a person
+  dismissed, a string array merged in by `AppSettingsFile.WriteKey`; unknown ids kept; covered by
+  `HintsSeenFileTests.Dismiss_round_trips_as_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
