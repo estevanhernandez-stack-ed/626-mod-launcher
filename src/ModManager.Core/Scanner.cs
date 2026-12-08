@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using ModManager.Core.Manifest;
 using ModManager.Core.Plugins;
@@ -588,6 +589,11 @@ public static class Scanner
         public Dictionary<string, bool> HadOnServer { get; set; } = new();
         public string? DisabledAt { get; set; }
         public bool IsFolder { get; set; }
+        /// <summary>Skyrim SE / Fallout 4 / Starfield: the Plugins.txt line each plugin sat below when turned off.</summary>
+        // Written first so a record stripped of it by hand (a test standing in for an older build) stays valid JSON.
+        [JsonPropertyOrder(-1)]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<PluginAnchor>? Anchors { get; set; }
     }
 
     private static IReadOnlyList<DisabledEntry> ListDisabled(GameContext c)
@@ -933,6 +939,19 @@ public static class Scanner
                     + "remove the held copy first.");
         }
 
+        // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): guard, record each plugin's anchor and remove its
+        // line BEFORE any file moves. A refusal here leaves the game exactly as it was.
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
+        IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(files);
+        if (pluginFiles.Count == 0) pluginSync = null;
+        List<PluginAnchor>? anchors = null;
+        byte[]? pluginsBefore = null;
+        if (pluginSync is not null)
+        {
+            pluginSync.GuardWritable(c.Game, pluginFiles);
+            (anchors, pluginsBefore) = pluginSync.Deactivate(pluginFiles);
+        }
+
         var destExisted = Directory.Exists(dest);
         Directory.CreateDirectory(dest);
 
@@ -981,6 +1000,10 @@ public static class Scanner
             var stranded = stillHeld.Where(s => !s.Extra).Select(s => s.Label).Reverse().ToList();
             var strandedExtras = stillHeld.Where(s => s.Extra).Select(s => s.Label).Reverse().ToList();
 
+            // Every file went back: put Plugins.txt back too. Anything still held stays off, so its lines stay out.
+            if (pluginSync is not null && stranded.Count == 0 && stuckExtra is null)
+                try { pluginSync.RestoreBytes(pluginsBefore!); } catch { /* the message below still stands */ }
+
             // With every extra back, the folders this attempt made under disabled-trees go, and only once
             // no file is left under them: never a recursive delete over something that could be the
             // user's. A held extra keeps its folders.
@@ -998,6 +1021,7 @@ public static class Scanner
                     {
                         Location = m.Location, IsFolder = m.IsFolder, DisabledAt = DateTime.UtcNow.ToString("o"),
                         HadOnServer = stranded.ToDictionary(f => f, _ => false),
+                        Anchors = anchors,
                     });
                 }
                 catch { /* the message below still names them */ }
@@ -1025,7 +1049,7 @@ public static class Scanner
         var disabledAt = DateTime.UtcNow.ToString("o");
         var hadOnServer = files.ToDictionary(f => f, _ => true);
         void WriteMeta() => AtomicJson.WriteJsonAtomic(metaPath,
-            new DisabledMeta { Location = m.Location, HadOnServer = hadOnServer, DisabledAt = disabledAt, IsFolder = m.IsFolder });
+            new DisabledMeta { Location = m.Location, HadOnServer = hadOnServer, DisabledAt = disabledAt, IsFolder = m.IsFolder, Anchors = anchors });
 
         WriteMeta();   // provisional record exists before any mirror is touched
 
@@ -1261,6 +1285,13 @@ public static class Scanner
         if (ToolOwnership.Resolve(Path.GetFullPath(loc.Abs), c.TakenOver).State == OwnershipState.Owned)
             return new EnableOutcome(name, false, true, "target folder now owned by another tool");
 
+        var heldNames = Directory.GetFileSystemEntries(src).Select(Path.GetFileName).OfType<string>()
+            .Where(n => n != "meta.json").ToList();
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
+        IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(heldNames);
+        if (pluginFiles.Count == 0) pluginSync = null;
+        pluginSync?.GuardWritable(c.Game, pluginFiles);
+
         // B4 stage two: what turning off put in disabled-trees/<Mod> comes back in the same operation. Only
         // what is HELD is restored; an entry Task 3's rollback already put back is live and not listed here.
         // Every destination is checked before anything is written, so a collision changes nothing anywhere.
@@ -1350,6 +1381,9 @@ public static class Scanner
                 MoveAny(x.AbsPath, dst);
                 restored.Add((x.AbsPath, dst, x.Tree + "/" + x.EntryName));
             }
+
+            // Last step inside the try: a Plugins.txt failure rolls every copied file back like any other.
+            pluginSync?.Activate(pluginFiles, meta.Anchors);
         }
         catch (Exception e)
         {

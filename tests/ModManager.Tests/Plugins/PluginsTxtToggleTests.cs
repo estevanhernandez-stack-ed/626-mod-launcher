@@ -1,0 +1,152 @@
+using System.Text;
+using ModManager.Core;
+using ModManager.Core.Plugins;
+
+namespace ModManager.Tests.Plugins;
+
+/// <summary>Real files in temp folders: a Skyrim SE install (known by SkyrimSE.exe), its Plugins.txt under a
+/// fake LocalAppData, and the real Scanner toggle path every caller goes through.</summary>
+public class PluginsTxtToggleTests : IDisposable
+{
+    private readonly string _root = TestSupport.TempDir("mmb-ptt-");
+    private string GameRoot => Path.Combine(_root, "game");
+    private string Data => Path.Combine(GameRoot, "Data");
+    private string LocalAppData => Path.Combine(_root, "localappdata");
+    private string PluginsPath => Path.Combine(LocalAppData, "Skyrim Special Edition MS", "Plugins.txt");
+    public void Dispose() { try { Directory.Delete(_root, true); } catch { } }
+
+    private GameContext Skyrim(string pluginsTxt = PluginsTxtTests.RealHeader, params string[] mods)
+    {
+        Directory.CreateDirectory(Data);
+        File.WriteAllText(Path.Combine(GameRoot, "SkyrimSE.exe"), "exe");
+        File.WriteAllText(Path.Combine(GameRoot, "MicrosoftGame.config"), "<Game/>");
+        File.WriteAllText(Path.Combine(Data, "Skyrim.esm"), "base");
+        foreach (var m in mods) PluginFixture.Write(Path.Combine(Data, m));
+        Directory.CreateDirectory(Path.GetDirectoryName(PluginsPath)!);
+        File.WriteAllBytes(PluginsPath, Encoding.Latin1.GetBytes(pluginsTxt));
+        var game = new GameEntry
+        {
+            Id = "sse-test", GameName = "Skyrim Test", Engine = "bethesda", GameRoot = GameRoot,
+            FileExtensions = new[] { "esp", "esl", "esm", "bsa" }, GroupingRule = "filename_no_ext",
+            DataDir = Path.Combine(_root, "data"),
+            ModLocations = new[] { new ModLocation("mods", "Data", "Data") },
+        };
+        Directory.CreateDirectory(game.DataDir!);
+        return Scanner.GameContext(game);
+    }
+
+    private string Txt() => File.ReadAllText(PluginsPath, Encoding.Latin1);
+
+    [Fact]
+    public async Task Turning_a_plugin_on_writes_its_star_line_and_off_removes_it()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader, "MyMod.esp");
+        await Scanner.DisableModAsync("MyMod", c);
+        Assert.DoesNotContain("MyMod.esp", Txt());
+        await Scanner.EnableModAsync("MyMod", c);
+        Assert.EndsWith("*MyMod.esp\n", Txt());
+    }
+
+    [Fact]
+    public async Task Off_then_on_returns_the_plugin_to_the_same_place()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n*C.esp\n", "A.esp", "MyMod.esp", "C.esp");
+        var before = Txt();
+        await Scanner.DisableModAsync("MyMod", c);
+        Assert.Equal(PluginsTxtTests.RealHeader + "*A.esp\n*C.esp\n", Txt());
+        await Scanner.EnableModAsync("MyMod", c);
+        Assert.Equal(before, Txt());
+    }
+
+    [Fact]
+    public async Task The_hold_record_names_the_anchors_in_camelCase()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", "A.esp", "MyMod.esp");
+        await Scanner.DisableModAsync("MyMod", c);
+        var meta = File.ReadAllText(Path.Combine(c.DisabledRoot, "MyMod", "meta.json"));
+        Assert.Contains("\"anchors\"", meta);
+        Assert.Contains("\"plugin\": \"MyMod.esp\"", meta);
+        Assert.Contains("\"anchor\": \"A.esp\"", meta);
+        Assert.DoesNotContain("\"Anchors\"", meta);
+    }
+
+    [Fact]
+    public async Task A_hold_record_without_anchors_turns_on_at_the_end()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", "A.esp", "MyMod.esp");
+        await Scanner.DisableModAsync("MyMod", c);
+        var metaPath = Path.Combine(c.DisabledRoot, "MyMod", "meta.json");
+        var stripped = System.Text.RegularExpressions.Regex.Replace(File.ReadAllText(metaPath), "\"anchors\"\\s*:\\s*\\[[^\\]]*\\],?", "");
+        File.WriteAllText(metaPath, stripped);  // an older build's record
+        await Scanner.EnableModAsync("MyMod", c);
+        Assert.Equal(PluginsTxtTests.RealHeader + "*A.esp\n*MyMod.esp\n", Txt());
+    }
+
+    [Fact]
+    public async Task A_failed_write_during_turn_on_moves_nothing_and_leaves_Plugins_txt_as_it_was()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader, "MyMod.esp", "MyMod.esm");
+        await Scanner.DisableModAsync("MyMod", c);
+        var txt = File.ReadAllBytes(PluginsPath);
+        PluginsTxtFile.BeforeWriteForTests = _ => throw new IOException("disk full");
+        try { await Assert.ThrowsAnyAsync<Exception>(() => Scanner.EnableModAsync("MyMod", c)); }
+        finally { PluginsTxtFile.BeforeWriteForTests = null; }
+        Assert.Equal(txt, File.ReadAllBytes(PluginsPath));
+        Assert.False(File.Exists(Path.Combine(Data, "MyMod.esp")));
+        Assert.False(File.Exists(Path.Combine(Data, "MyMod.esm")));
+        Assert.True(File.Exists(Path.Combine(c.DisabledRoot, "MyMod", "MyMod.esp")));
+    }
+
+    [Fact]
+    public async Task A_failed_write_during_turn_off_puts_every_file_back_and_leaves_Plugins_txt_as_it_was()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*MyMod.esm\n*MyMod.esp\n", "MyMod.esp", "MyMod.esm");
+        var txt = File.ReadAllBytes(PluginsPath);
+        var esp = File.ReadAllBytes(Path.Combine(Data, "MyMod.esp"));
+        PluginsTxtFile.BeforeWriteForTests = _ => throw new IOException("disk full");
+        try { await Assert.ThrowsAnyAsync<Exception>(() => Scanner.DisableModAsync("MyMod", c)); }
+        finally { PluginsTxtFile.BeforeWriteForTests = null; }
+        Assert.Equal(txt, File.ReadAllBytes(PluginsPath));
+        Assert.Equal(esp, File.ReadAllBytes(Path.Combine(Data, "MyMod.esp")));
+        Assert.True(File.Exists(Path.Combine(Data, "MyMod.esm")));
+    }
+
+    [Fact]
+    public async Task A_running_game_is_refused_before_anything_moves()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData, new PluginsTxtTestEnvironment.FixedProbe(true));
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*MyMod.esp\n", "MyMod.esp");
+        var e = await Assert.ThrowsAsync<PluginsTxtException>(() => Scanner.DisableModAsync("MyMod", c));
+        Assert.Equal("Close Skyrim Test first. It rewrites its plugin list when it exits, and that would undo this change.", e.Message);
+        Assert.True(File.Exists(Path.Combine(Data, "MyMod.esp")));
+        Assert.Contains("*MyMod.esp", Txt());
+    }
+
+    [Fact]
+    public async Task No_Plugins_txt_yet_refuses_with_the_launch_first_sentence_and_moves_nothing()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader, "MyMod.esp");
+        File.Delete(PluginsPath);
+        var e = await Assert.ThrowsAsync<PluginsTxtException>(() => Scanner.DisableModAsync("MyMod", c));
+        Assert.Equal(PluginsTxtFile.NoFileMessage, e.Message);
+        Assert.True(File.Exists(Path.Combine(Data, "MyMod.esp")));
+    }
+
+    [Fact]
+    public async Task A_bethesda_game_outside_scope_toggles_exactly_as_before_and_never_reads_Plugins_txt()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData);
+        var c = Skyrim(PluginsTxtTests.RealHeader + "*MyMod.esp\n", "MyMod.esp");
+        File.Delete(Path.Combine(GameRoot, "SkyrimSE.exe"));
+        c = Scanner.GameContext(c.Game);
+        await Scanner.DisableModAsync("MyMod", c);
+        Assert.Contains("*MyMod.esp", Txt());
+    }
+}

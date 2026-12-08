@@ -1,4 +1,5 @@
 using ModManager.Core;
+using ModManager.Core.Plugins;
 
 namespace ModManager.Tests;
 
@@ -16,7 +17,8 @@ namespace ModManager.Tests;
 public class BethesdaArchiveCompanionTests : IDisposable
 {
     private readonly string _root = TestSupport.TempDir("mmb-ba2-");
-    public void Dispose() { try { Directory.Delete(_root, recursive: true); } catch { } }
+    private IDisposable? _env;
+    public void Dispose() { _env?.Dispose(); try { Directory.Delete(_root, recursive: true); } catch { } }
 
     private static string Bytes(string file) => "bytes-of-" + file;
 
@@ -34,7 +36,16 @@ public class BethesdaArchiveCompanionTests : IDisposable
             ModLocations = new[] { new ModLocation("mods", "Data", "Data") },
         };
         Directory.CreateDirectory(game.DataDir!);
-        return (data, Scanner.GameContext(game));
+        var c = Scanner.GameContext(game);
+        // Fallout 4 and Starfield now write Plugins.txt on a toggle, which refuses until the game has made one.
+        // A header-only file under a temp LocalAppData stands in for "launched once"; Skyrim here is not in scope.
+        _env ??= PluginsTxtEnvironment.Use(Path.Combine(_root, "localappdata"));
+        if (PluginsTxtSync.For(c) is { } sync)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(sync.Path)!);
+            File.WriteAllText(sync.Path, "# This file is used by Starfield to keep track of your downloaded content.\n");
+        }
+        return (data, c);
     }
 
     private static readonly string[] Fo4Exts = { "esp", "esl", "esm", "bsa" };

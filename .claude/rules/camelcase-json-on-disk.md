@@ -143,4 +143,9 @@ The string-contains assertion is what protects you — without it, the round-tri
   dismissed, a string array merged in by `AppSettingsFile.WriteKey`; unknown ids kept; covered by
   `HintsSeenFileTests.Dismiss_round_trips_as_camelCase`)
 
+- Holding record `meta.json` `anchors` (`src/ModManager.Core/Scanner.cs` — `DisabledMeta.Anchors`,
+  `[{ plugin, anchor }]`: on Skyrim SE / Fallout 4 / Starfield, the Plugins.txt line each plugin sat below when it
+  was turned off, so turning it on puts it back there; omitted when null, and an older record turns on at the end;
+  covered by `PluginsTxtToggleTests.The_hold_record_names_the_anchors_in_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
