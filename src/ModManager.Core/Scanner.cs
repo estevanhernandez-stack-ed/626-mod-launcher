@@ -697,7 +697,7 @@ public static class Scanner
     }
 
     public static Task DisableModAsync(string name, GameContext c) { DisableMod(name, c); return Task.CompletedTask; }
-    public static Task EnableModAsync(string name, GameContext c) { EnableMod(name, c, plainThrow: true); return Task.CompletedTask; }
+    public static Task EnableModAsync(string name, GameContext c) { EnableMod(name, c); return Task.CompletedTask; }
     public static Task<EnableOutcome> EnableModWithOutcomeAsync(string name, GameContext c)
         => Task.FromResult(EnableMod(name, c));
 
@@ -1261,11 +1261,7 @@ public static class Scanner
     /// longer declares. A failure is <c>Enabled == false</c> (skipped) or a thrown exception.</para></summary>
     public sealed record EnableOutcome(string Name, bool Enabled, bool Skipped, string? Reason);
 
-    /// <param name="plainThrow">The Plugins.txt turn-on refusals (an unlistable name, no list yet, the game
-    /// running) come back as a skipped <see cref="EnableOutcome"/> carrying the sentence, so a bulk loop goes on
-    /// to the next row. <c>true</c> (the plain <see cref="EnableModAsync"/>, which has no outcome to return)
-    /// throws <see cref="Plugins.PluginsTxtException"/> instead.</param>
-    private static EnableOutcome EnableMod(string name, GameContext c, BulkScope? scope = null, bool plainThrow = false)
+    private static EnableOutcome EnableMod(string name, GameContext c, BulkScope? scope = null)
     {
         // Loader-driven mods (e.g. UE4SS Conductor) are never moved to the disabled holding folder;
         // their enable state lives in the manifest. Key on m.Loader for symmetry with DisableEntry.
@@ -1321,11 +1317,8 @@ public static class Scanner
         var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
         IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(heldNames);
         if (pluginFiles.Count == 0) pluginSync = null;
-        if (pluginSync is not null)
-        {
-            try { pluginSync.GuardWritable(c.Game, pluginFiles); }
-            catch (Plugins.PluginsTxtException e) when (!plainThrow) { return new EnableOutcome(name, false, true, e.Message); }
-        }
+        // A refusal (an unlistable name, no list yet, the game running) throws with its sentence, before anything moves.
+        pluginSync?.GuardWritable(c.Game, pluginFiles);
 
         // B4 stage two: what turning off put in disabled-trees/<Mod> comes back in the same operation. Only
         // what is HELD is restored; an entry Task 3's rollback already put back is live and not listed here.

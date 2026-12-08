@@ -23,6 +23,8 @@ public static class ErrorRemedy
         // Already says the mod went, which folder is left, and what to do; the in-use wording below would
         // hide the folder.
         HeldFolderLeftException => e.Message,
+        // A Plugins.txt refusal (game running, no list yet, an unlistable name) is a whole sentence with its own fix.
+        Plugins.PluginsTxtException => e.Message,
         // A whole sentence already: which file, and that it is the game's. Nothing to retry.
         BaseGameFileException => e.Message,
         // Says the game updated, that nothing moved, and to get the current file from Steam. A Refresh can't help.

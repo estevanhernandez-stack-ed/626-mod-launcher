@@ -13,7 +13,7 @@ public static class BethesdaPluginsPath
         var entryId = ManifestIdLookup.EntryFor(game)?.Id;
         var byId = entryId switch
         {
-            "skyrim-se" => BethesdaGame.SkyrimSE,
+            "skyrim-se" or "the-elder-scrolls-v-skyrim-special-edition" => BethesdaGame.SkyrimSE,   // snapshot id, and the feed id that wins the merge
             "fallout-4" => BethesdaGame.Fallout4,
             "starfield" => BethesdaGame.Starfield,
             _ => (BethesdaGame?)null,
