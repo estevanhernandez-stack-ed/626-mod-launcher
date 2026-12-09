@@ -2504,13 +2504,10 @@ public sealed partial class MainViewModel : ObservableObject
     public void Renumber()
     {
         for (var i = 0; i < Mods.Count; i++) Mods[i].OrderPosition = i + 1;
-        // Plugins.txt mode: headers follow the group boundary after every drag. The row template binds them
-        // OneTime, so a fresh collection is what makes them re-render.
-        if (IsLoadOrderMode && Mods.Any(m => m.PluginGroup is not null))
-        {
-            RegroupHeaders(Mods.ToList());
-            Mods = new ObservableCollection<ModRowViewModel>(Mods.ToList());
-        }
+        // Plugins.txt mode: headers follow the group boundary after every drag. They bind OneWay and notify,
+        // so the list is mutated in place. Swapping in a fresh collection here left the old containers'
+        // bindings subscribed to the rows, and the next jump crashed the app writing into them.
+        if (IsLoadOrderMode) RegroupHeaders(Mods.ToList());
     }
 
     /// <summary>The active game's launch targets (modded / alt-launcher / vanilla) for the dropdown.</summary>

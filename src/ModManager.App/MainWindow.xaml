@@ -503,7 +503,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="{x:Bind SectionHeader}" AutomationProperties.AutomationId="{x:Bind SectionAutomationId}"
+                        <TextBlock Grid.Column="0" Text="{x:Bind SectionHeader, Mode=OneWay}" AutomationProperties.AutomationId="{x:Bind SectionAutomationId, Mode=OneWay}"
                                    FontWeight="SemiBold" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" CharacterSpacing="80"
                                    Foreground="{StaticResource ThemeAccent}" />
                         <Button AutomationProperties.Name="{x:Bind ChipGlossaryAutomationName}" Grid.Column="1" Click="OnShowChipGlossary" Padding="6,0" MinWidth="24" MinHeight="24"
@@ -562,7 +562,7 @@
                             <Border CornerRadius="0" Visibility="{x:Bind ThumbnailVisibility, Mode=OneWay}">
                                 <Image Source="{x:Bind Thumbnail}" Stretch="UniformToFill" />
                             </Border>
-                            <NumberBox Value="{x:Bind OrderValue, Mode=OneWay}" ValueChanged="OnJump"
+                            <NumberBox Value="{x:Bind OrderValue, Mode=OneWay}" GotFocus="OnJumpFocus" PreviewKeyDown="OnJumpKey" LostFocus="OnJumpLostFocus"
                                        SpinButtonPlacementMode="Hidden" VerticalAlignment="Center" Width="48"
                                        Visibility="{x:Bind OrderVisibility, Mode=OneWay}" />
                         </Grid>
