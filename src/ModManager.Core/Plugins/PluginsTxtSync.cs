@@ -92,5 +92,18 @@ public sealed class PluginsTxtSync
         });
     }
 
+    /// <summary>Intake: gives each plugin Plugins.txt doesn't list a <c>*</c> line at the end, in ONE write. A line
+    /// that is already there belongs to the person or the game (an update must not switch back on a plugin the game
+    /// switched off), so it stays exactly as it is.</summary>
+    public void ActivateUnlisted(IReadOnlyList<string> plugins)
+    {
+        var safe = plugins.Where(PluginsTxt.IsSafeName).ToList();
+        if (safe.Count == 0) return;
+        PluginsTxtFile.Edit(Path, SnapshotDir, t =>
+        {
+            foreach (var p in safe.Where(p => !t.IsListed(p))) t.Activate(p, null);
+        });
+    }
+
     public void RestoreBytes(byte[]? before) { if (before is not null) PluginsTxtFile.WriteBytes(Path, SnapshotDir, before); }
 }

@@ -2353,6 +2353,24 @@ public static class Scanner
             return looseResult;
         }
 
+        // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): a plugin with no line never loads, so an install that
+        // places one has to write its line, and it takes turn-on's guards BEFORE any file lands. A refusal skips
+        // the whole install: half a mod (its archives without its plugin) is worse than none.
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(primary) ? ps : null;
+        var incomingPlugins = pluginSync is null ? (IReadOnlyList<string>)Array.Empty<string>()
+            : PluginsTxtSync.PluginsOf(plan.ToAdd.Select(i => i.RelPath)
+                .Concat(plan.Collisions.Where(x => replaceRelPaths.Contains(x.RelPath)).Select(x => x.RelPath)));
+        if (pluginSync is not null && incomingPlugins.Count > 0)
+        {
+            try { pluginSync.GuardWritable(c.Game, incomingPlugins); }
+            catch (PluginsTxtException e)
+            {
+                foreach (var item in plan.ToAdd) result.Skipped.Add(new SkippedItem(item.Name, e.Message));
+                foreach (var col in plan.Collisions) result.Skipped.Add(new SkippedItem(col.Name, e.Message));
+                return result;
+            }
+        }
+
         Directory.CreateDirectory(primary.Abs);
         string? batch = null;
         string Batch() => batch ??= ReplacedStore.NewBatch(Path.Combine(c.DataDir, "replaced"));
@@ -2399,6 +2417,21 @@ public static class Scanner
             }
         }
         if (batch != null && manifest.Count > 0) ReplacedStore.WriteManifest(batch, manifest);
+
+        // Only plugins that actually landed get a line: a line for a file that isn't there is a missing master
+        // waiting to happen.
+        if (pluginSync is not null && incomingPlugins.Count > 0)
+        {
+            var landed = result.Added.Concat(result.Updated).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var toList = incomingPlugins.Where(landed.Contains).ToList();
+            if (toList.Count > 0)
+                try { pluginSync.ActivateUnlisted(toList); }
+                catch (Exception e)
+                {
+                    foreach (var p in toList)
+                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {e.Message}"));
+                }
+        }
 
         // Capture readmes from every source zip the plan touched (added or collided) — keyed by the
         // mod keys those zips contribute, independent of which files were actually replaced.
