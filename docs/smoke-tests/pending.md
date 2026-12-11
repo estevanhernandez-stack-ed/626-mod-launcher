@@ -3140,5 +3140,59 @@ the install's `MicrosoftGame.config`; the Poster from Microsoft's public product
 3. A Steam game. Expected: unchanged, keyed by its app id.
 
 **Partial run 2026-12-10 by the agent:** the Core path (config read, catalog request, Poster pick) fetched Skyrim SE's
-720x1080 Poster live from `9P03JGQ4S1GC`. The library rows were not walked: no registered game on Neb is Game Pass
-without a Steam id.
+720x1080 Poster live from `9P03JGQ4S1GC`. Then, with Skyrim's `steamAppId` cleared in a backed-up `games.json`, the
+Release build cached `covers\ms-9P03JGQ4S1GC.jpg` (171,610 bytes) and Este saw the poster on the Skyrim row. `games.json`
+restored from the backup. Steps 2 (offline) and 3 not run.
+
+## Bethesda load order (Plugins.txt) — Game Pass Skyrim SE on Neb
+
+Before: copy `%LOCALAPPDATA%\Skyrim Special Edition MS\Plugins.txt` aside. Restore it at the end and compare its hash.
+
+1. Install a small real plugin mod through 626 and turn it on. `Plugins.txt` gains a `*` line for it. Launch to the
+   main menu and quit. The `*` line is still there (the game kept it loaded). Today's build fails exactly this.
+2. Turn it off: its line is gone. Turn it on: the line is back in the same place.
+3. With two plugin mods on, open Reorder. "Masters" and "Plugins" headers show where they apply. Swap the two, apply,
+   launch, quit. The order survived the game's rewrite. While dragging, scroll position and selection stay sensible
+   (rows renumber in place after each move and the headers follow; the list is never rebuilt).
+4. Drag a regular plugin above a master and apply. Refused with the sentence, nothing written, mode stays open.
+5. Install a plugin whose master isn't installed. The MISSING MASTER chip shows before launch. Launch and quit: the
+   game has removed the plugin's `*`, as predicted.
+6. Create a restore point, change the order, restore. `Plugins.txt` matches the captured one byte for byte, with one
+   known exception: a plugin the game switched off since the capture comes back with its `*`, because a restore keeps
+   every plugin whose mod is on turned on (see step 5's chip gap below).
+7. Play vanilla, then bring mods back. Every plugin is back on, each in its place.
+8. With the game running, try to turn a plugin off. Refused with "Close Skyrim Special Edition first...".
+
+Expected outcome: every step as written. Walk the new ids with a UIA walk (`StateChip.missing-master`,
+`LoadOrderGroup.masters`, `LoadOrderGroup.plugins`).
+
+**Run 2026-12-08 to 2026-12-10 by the agent on Neb (Game Pass Skyrim SE, test plugins `626Test_A/B/Lib/Patch/C` built
+for the run).** Plugins.txt was backed up first (SHA-256 `f1a2f9ac...8da25`).
+
+- **1: PASS after a fix.** The first run found the bug the step names: the plugin landed in `Data` with no line.
+  Fixed in 77da0c17 (intake writes the `*` line). Re-run through the same `Scanner.PlanIntake` / `ExecuteIntake` the
+  app and agent tool call: `*626Test_C.esp` appended; launched to the menu and closed; the game kept it.
+- **2: PASS.** Off removed the line; on put it back in the same place.
+- **3: PASS on order, after a fix.** Typing a position into a Reorder box crashed the app (coreclr access violation:
+  `NumberBox.ValueChanged` fires for binding writes, which carry another row's number under container recycling).
+  Fixed in 35d6a967: a jump happens on Enter or leaving the box, for that box's row only. Three jumps in a row
+  landed exactly and the Masters / Plugins headers followed each move.
+- **4: PASS.** "626Test_A is a regular plugin, so it loads after every master. 626 won't place it above 626Test_Lib."
+  Plugins.txt hash unchanged, Reorder stayed open.
+- **5: PARTIAL.** The game switched the patch off at launch, as predicted. Two gaps: the chip appears only after the
+  game is reopened in 626 (the strip isn't recomputed after an outside write), and it disappears once the game has
+  switched the patch off (missing masters are only checked for active plugins). Filed on the dashboard.
+- **6: PASS with the caveat in the step.** Driven through `RestorePointOrchestrator` (game-only capture, then
+  restore) by a throwaway harness, not the Safe Clear screen, which would reset every game on the machine. Capture
+  read the Game Pass Plugins.txt byte for byte; restore put the order back exactly; the game-deactivated patch came
+  back `*`.
+- **7: PASS on the anchors, the rest not driven.** B off, A off, A on, B on gave `*Lib, *B, *A`. Play vanilla and
+  Disable all were not driven: on this install they would also move `MarketplaceTextures.bsa`, `ShaderCache` and
+  `Video` (Game Pass files 626 lists as mods), and Play vanilla would start the Steam target for a Game Pass game.
+  Both filed. The batch order is covered by unit tests.
+- **8: PASS.** Refused with the sentence while the game ran; nothing moved.
+- **Ids:** `LoadOrderGroup.masters`, `LoadOrderGroup.plugins` and `StateChip.missing-master` (with `StateChipDetail`)
+  walked live.
+- **Store gate: PASS (2026-12-10).** The Store configuration build, registered from its layout under a test identity
+  beside the installed Store 0.30.0, turned 626Test_A off and on: the real Plugins.txt changed and came back byte for
+  byte, and no copy appeared under the package's `LocalCache`. No `unvirtualizedResources` needed.

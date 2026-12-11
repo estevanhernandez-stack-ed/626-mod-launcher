@@ -1326,10 +1326,39 @@ public sealed partial class MainWindow : Window
 
     private void OnReorderCompleted(ListViewBase sender, DragItemsCompletedEventArgs args) => ViewModel.Renumber();
 
-    private void OnJump(NumberBox sender, NumberBoxValueChangedEventArgs args)
+    // Type-to-jump acts on the person's commit, never on NumberBox.ValueChanged. That event also fires for every
+    // binding write, and while the ListView recycles containers those writes carry another row's number, so
+    // acting on it moved rows back and forth forever (and moving inside it crashed coreclr). One commit per
+    // focus, for the row the box held when it got focus. The row rides on the box itself: the next box's focus
+    // can land before the last one's leave.
+    private void OnJumpFocus(object sender, RoutedEventArgs e)
     {
-        if (sender.DataContext is not ModRowViewModel row || double.IsNaN(args.NewValue)) return;
-        ViewModel.MoveTo(row, (int)Math.Round(args.NewValue));
+        if (sender is NumberBox box) box.Tag = box.DataContext as ModRowViewModel;
+    }
+
+    private void OnJumpKey(object sender, Microsoft.UI.Xaml.Input.KeyRoutedEventArgs e)
+    {
+        // Enter is the person, so it acts on the row in the box now. The box keeps focus and moves with its row,
+        // so it is re-armed for the next number. NumberBox.Text has not taken the typed number yet when Enter
+        // arrives; the inner TextBox has it.
+        if (e.Key != Windows.System.VirtualKey.Enter || sender is not NumberBox box || box.DataContext is not ModRowViewModel row) return;
+        box.Tag = row;
+        Jump(row, (e.OriginalSource as TextBox)?.Text ?? box.Text);
+    }
+
+    private void OnJumpLostFocus(object sender, RoutedEventArgs e)
+    {
+        // Leaving the box commits too, but only for the row it held on focus: a recycled box answers for nobody.
+        if (sender is not NumberBox box || box.Tag is not ModRowViewModel row || !ReferenceEquals(box.DataContext, row)) return;
+        box.Tag = null;
+        Jump(row, box.Text);
+    }
+
+    private void Jump(ModRowViewModel row, string? typed)
+    {
+        if (!int.TryParse(typed?.Trim(), out var target) || target == row.OrderPosition) return;
+        // After the key or focus event returns: the move re-parents the box.
+        DispatcherQueue.TryEnqueue(() => ViewModel.MoveTo(row, target));
     }
 
     private async void OnProfiles(object sender, RoutedEventArgs e)
@@ -1886,6 +1915,8 @@ public sealed partial class MainWindow : Window
             // Swaps the game's kept original back in over a file edited in place; the edited copy is held, not deleted.
             case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break;
             case "missing-game-file": ViewModel.PutMissingGameFileBackCommand.Execute(null); break;
+            // Turns on the 626 row that holds the master this plugin needs; the reversible toggle, on the user's click only.
+            case "missing-master": ViewModel.TurnOnMissingMasterCommand.Execute(null); break;
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
             case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
             case "framework-missing": _ = OfferMissingFrameworkAsync(); break;

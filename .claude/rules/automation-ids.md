@@ -334,3 +334,11 @@ Added with onboarding (teach in place): `LibraryHint`, `LibraryHintDismiss`, `Li
 `Hint.ban-risk` and `Hint.loader`, `MainHintDismiss`, `MainHintGuide`, `SettingsShowTipsAgain`, `MenuHelpGuide`, and
 `LibraryHint` absent with games managed. `ItemType` does surface on a `TextBlock`, so the fact id needs no fallback.
 Not walked yet: `LibraryHint` present, `ModListEmptyGuide` (see the onboarding entry in `docs/smoke-tests/pending.md`).
+
+Added with Bethesda load order (Plugins.txt): the strip chip `StateChip.missing-master` (bound off the Core chip id) and its
+action "Turn on <master>" through the singleton `StateChipAction`, shown only when 626 holds the master turned off; and, in
+load-order mode on Skyrim SE / Fallout 4 / Starfield, the section headers `LoadOrderGroup.masters` and `LoadOrderGroup.plugins`
+on the header `TextBlock` (bound from `ModRowViewModel.SectionAutomationId`, empty outside that mode). Walked live
+2026-12-08 on Game Pass Skyrim SE: both headers, and `StateChip.missing-master` with `StateChipDetail`. The "Turn on
+<master>" action was not walked (the run's master was never installed). The Reorder position boxes surface as `InputBox`
+with no row id; a harness reaches them by order, not by name.

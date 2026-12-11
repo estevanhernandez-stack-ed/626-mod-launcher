@@ -639,7 +639,7 @@ public sealed class RestorePointOrchestrator
         BeforeOverlayForTests?.Invoke();
 
         IReadOnlyList<string> applied;
-        try { applied = RestorePointEngine.ApplyOverlay(plan, gameArchiveDir, ctx); }
+        try { applied = RestorePointEngine.ApplyOverlay(plan, gameArchiveDir, ctx, ga); }
         catch (Exception e) when (e is not OperationCanceledException)
         {
             // The record STAYS: some files may be from the snapshot, some from before.

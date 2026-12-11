@@ -448,4 +448,33 @@ public class GameStateStripTests
 
         Assert.Equal(new[] { "framework-missing", "backup-waiting" }, Ids(both));
     }
+
+    [Fact]
+    public void A_missing_master_shows_an_amber_chip_that_says_what_the_game_will_do()
+    {
+        var chip = Assert.Single(GameStateStrip.For(new GameStateConditions
+        {
+            MissingMasters = new[] { new ModManager.Core.Plugins.MissingMaster("Patch.esp", "SkyUI_SE.esp", "SkyUI_SE") },
+        }), ch => ch.Id == "missing-master");
+        Assert.Equal("MISSING MASTER", chip.Label);
+        Assert.Equal("Patch.esp needs SkyUI_SE.esp, which isn't turned on. The game will switch Patch.esp off when it starts.", chip.Detail);
+        Assert.Equal("Turn on SkyUI_SE.esp", chip.ActionLabel);
+        Assert.Equal(GameStateTone.Caution, chip.Tone);
+        Assert.False(chip.Dismissible);
+    }
+
+    [Fact]
+    public void A_missing_master_626_does_not_hold_has_no_action_and_counts_the_rest()
+    {
+        var chip = Assert.Single(GameStateStrip.For(new GameStateConditions
+        {
+            MissingMasters = new[]
+            {
+                new ModManager.Core.Plugins.MissingMaster("Patch.esp", "SkyUI_SE.esp", null),
+                new ModManager.Core.Plugins.MissingMaster("Other.esp", "Lib.esm", null),
+            },
+        }), ch => ch.Id == "missing-master");
+        Assert.Null(chip.ActionLabel);
+        Assert.EndsWith(" 1 more plugin has the same problem.", chip.Detail);
+    }
 }

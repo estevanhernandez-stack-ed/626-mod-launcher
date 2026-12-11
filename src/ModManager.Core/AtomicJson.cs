@@ -49,4 +49,22 @@ public static class AtomicJson
             throw;
         }
     }
+
+    /// <summary>Atomically write raw bytes (Plugins.txt, which is byte-exact Latin-1): temp file, then rename.</summary>
+    public static void WriteBytesAtomic(string file, byte[] bytes)
+    {
+        var dir = Path.GetDirectoryName(file);
+        if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+        var tmp = file + ".tmp-" + Environment.ProcessId;
+        try
+        {
+            File.WriteAllBytes(tmp, bytes);
+            File.Move(tmp, file, overwrite: true);
+        }
+        catch
+        {
+            try { File.Delete(tmp); } catch { /* nothing to clean up */ }
+            throw;
+        }
+    }
 }
