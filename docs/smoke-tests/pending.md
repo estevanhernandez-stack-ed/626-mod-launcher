@@ -3127,6 +3127,23 @@ and brought it back; dismissing it on Elden Ring revealed `Hint.loader` ("Elden 
 8. **Not walked yet. Needs a registered game with no mods.** Under "No mods here yet..." sits "Where do mods come from?",
    opening `your-first-mod.md`. A search that matches nothing does NOT show it.
 
+## Game Pass covers (feat/gamepass-covers)
+
+A Game Pass / Microsoft Store game with no Steam id shows the Store's Poster as its library cover. The Store id comes from
+the install's `MicrosoftGame.config`; the Poster from Microsoft's public product catalog; it caches as
+`%LOCALAPPDATA%\ModManagerBuilder\covers\ms-<StoreId>.jpg`.
+
+1. Register a Game Pass game that has no Steam id (or clear `steamAppId` on a Game Pass entry in a backed-up
+   `games.json`). Open the library. Expected: the placeholder, then the Poster once the fetch lands; the `ms-` file in
+   `covers\`.
+2. Offline, a Game Pass game with no cached cover. Expected: the placeholder, no error.
+3. A Steam game. Expected: unchanged, keyed by its app id.
+
+**Partial run 2026-12-10 by the agent:** the Core path (config read, catalog request, Poster pick) fetched Skyrim SE's
+720x1080 Poster live from `9P03JGQ4S1GC`. Then, with Skyrim's `steamAppId` cleared in a backed-up `games.json`, the
+Release build cached `covers\ms-9P03JGQ4S1GC.jpg` (171,610 bytes) and Este saw the poster on the Skyrim row. `games.json`
+restored from the backup. Steps 2 (offline) and 3 not run.
+
 ## Bethesda load order (Plugins.txt) — Game Pass Skyrim SE on Neb
 
 Before: copy `%LOCALAPPDATA%\Skyrim Special Edition MS\Plugins.txt` aside. Restore it at the end and compare its hash.

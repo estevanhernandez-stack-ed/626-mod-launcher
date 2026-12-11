@@ -453,7 +453,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         }
 
         _appIdByRow.Clear();
-        foreach (var g in games) _appIdByRow[g.Id] = g.SteamAppId;
+        foreach (var g in games) _appIdByRow[g.Id] = ModManager.Core.Stores.MicrosoftStoreArt.CoverKeyFor(g);
 
         // The installs 626 can see and does not manage: exactly what discovery would have offered, so a
         // game registered under another id never shows twice (Core decides, keyed by store).
@@ -577,7 +577,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         catch { return Array.Empty<string>(); }
     }
 
-    private string? CoverFor(GameEntry g) => _covers.LocalPortrait(g.SteamAppId);
+    // Steam id when the game has one, else the Store id from a Game Pass install's MicrosoftGame.config.
+    private string? CoverFor(GameEntry g) => _covers.LocalPortrait(ModManager.Core.Stores.MicrosoftStoreArt.CoverKeyFor(g));
 
     // --- Search + filter ---------------------------------------------------------------------------
 

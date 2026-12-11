@@ -2,13 +2,15 @@ using System.IO;
 using System.Net.Http;
 using System.Text.Json;
 using ModManager.Core;
+using ModManager.Core.Stores;
 
 namespace ModManager.App.Services;
 
-/// <summary>Resolves a game's portrait cover, preferring on-disk sources and fetching Steam's public
-/// CDN art once when nothing is cached locally. App-side (HTTP + file IO); the URL is a pure Core
-/// helper (<see cref="SteamCdn"/>). Fetched covers cache under
-/// %LOCALAPPDATA%\ModManagerBuilder\covers\{appId}.jpg so a game is fetched at most once. Offline /
+/// <summary>Resolves a game's portrait cover, preferring on-disk sources and fetching public art once when
+/// nothing is cached locally: Steam's CDN for a Steam app id, Microsoft's product catalog Poster for a Game Pass
+/// Store id. App-side (HTTP + file IO); URLs and parsing are pure Core helpers (<see cref="SteamCdn"/>,
+/// <see cref="MicrosoftStoreArt"/>). Fetched covers cache under
+/// %LOCALAPPDATA%\ModManagerBuilder\covers\{coverKey}.jpg so a game is fetched at most once. Offline /
 /// 404 / no app id → null → the row shows its themed placeholder. Never throws.</summary>
 public sealed class CoverCache
 {
@@ -24,31 +26,41 @@ public sealed class CoverCache
             "ModManagerBuilder", "covers");
     }
 
-    /// <summary>Immediate local cover — our fetched cache first, else Steam's local portrait art — or
-    /// null. Synchronous (file-exists + directory read); safe to call while building rows.</summary>
-    public string? LocalPortrait(string? steamAppId)
+    /// <summary>Immediate local cover for a cover key (a Steam app id, or <c>ms-&lt;StoreId&gt;</c> for a Game Pass
+    /// install; see <see cref="MicrosoftStoreArt.CoverKeyFor"/>) — our fetched cache first, else Steam's local
+    /// portrait art for a Steam key — or null. Synchronous (file-exists + directory read); safe to call while building rows.</summary>
+    public string? LocalPortrait(string? coverKey)
     {
-        if (string.IsNullOrEmpty(steamAppId)) return null;
-        var cached = Path.Combine(_dir, steamAppId + ".jpg");
+        if (string.IsNullOrEmpty(coverKey)) return null;
+        var ms = MicrosoftStoreArt.StoreIdOfKey(coverKey);
+        if (ms is null && coverKey.StartsWith(MicrosoftStoreArt.KeyPrefix, StringComparison.Ordinal)) return null;
+        var cached = Path.Combine(_dir, (ms is null ? coverKey : MicrosoftStoreArt.KeyPrefix + ms) + ".jpg");
         if (File.Exists(cached)) return cached;
-        return _store.ResolveCoverArtPath(steamAppId, CoverShape.Portrait);
+        return ms is null ? _store.ResolveCoverArtPath(coverKey, CoverShape.Portrait) : null;
     }
 
-    /// <summary>Local cover if present; else fetch Steam's public portrait once, cache it, and return the
-    /// cached path. Two remote tiers: the legacy CDN path (most older games), then the store-API hashed
+    /// <summary>Local cover if present; else fetch the portrait once, cache it, and return the cached path. A Store
+    /// key reads the Poster from Microsoft's public product catalog. A Steam key has Two remote tiers: the legacy CDN path (most older games), then the store-API hashed
     /// path (new games like Death Stranding 2, whose art lives under store_item_assets). Null on
     /// offline / not-found / no app id. Never throws — degrades to the row's placeholder.</summary>
-    public async Task<string?> FetchPortraitAsync(string? steamAppId)
+    public async Task<string?> FetchPortraitAsync(string? coverKey)
     {
-        if (string.IsNullOrEmpty(steamAppId)) return null;
-        var local = LocalPortrait(steamAppId);
+        if (string.IsNullOrEmpty(coverKey)) return null;
+        var local = LocalPortrait(coverKey);
         if (local is not null) return local;
 
-        // 1. legacy CDN path; 2. store-API hashed path when the legacy path has no art for this game.
-        var bytes = await TryGetAsync(SteamCdn.PortraitCoverUrl(steamAppId));
-        if (bytes is null)
+        byte[]? bytes;
+        if (MicrosoftStoreArt.StoreIdOfKey(coverKey) is { } storeId)
         {
-            var apiUrl = await StoreApiPortraitUrlAsync(steamAppId);
+            // Game Pass / Microsoft Store: the catalog's Poster for the install's Store id.
+            bytes = MicrosoftStoreArt.PosterUrlFrom(await TryGetTextAsync(MicrosoftStoreArt.CatalogUrl(storeId))) is { } poster
+                ? await TryGetAsync(poster) : null;
+        }
+        else if (coverKey.StartsWith(MicrosoftStoreArt.KeyPrefix, StringComparison.Ordinal)) return null;
+        // 1. legacy CDN path; 2. store-API hashed path when the legacy path has no art for this game.
+        else if ((bytes = await TryGetAsync(SteamCdn.PortraitCoverUrl(coverKey))) is null)
+        {
+            var apiUrl = await StoreApiPortraitUrlAsync(coverKey);
             if (apiUrl is not null) bytes = await TryGetAsync(apiUrl);
         }
         if (bytes is null) return null;
@@ -56,12 +68,18 @@ public sealed class CoverCache
         try
         {
             Directory.CreateDirectory(_dir);
-            var dest = Path.Combine(_dir, steamAppId + ".jpg");
+            var dest = Path.Combine(_dir, coverKey + ".jpg");
             var tmp = dest + ".tmp";
             await File.WriteAllBytesAsync(tmp, bytes);
             File.Move(tmp, dest, overwrite: true); // atomic swap-in
             return dest;
         }
+        catch { return null; }
+    }
+
+    private static async Task<string?> TryGetTextAsync(string url)
+    {
+        try { return await Http.GetStringAsync(url); }
         catch { return null; }
     }
 
