@@ -64,6 +64,25 @@ public class LibraryCheckApplyTests : IDisposable
     }
 
     [Fact]
+    public void Launch_stale_apply_touches_only_what_rescan_sets_and_keeps_a_rename_made_since()
+    {
+        var e = Entry();
+        Seed(e);
+        var p = e.CloneShallow();
+        p.LaunchTargets = new List<LaunchTarget> { new("Play (Mod Engine 2)", "exe", @"C:\Games\ER\ModEngine\me2.exe") };
+        var finding = new LibraryFinding(e.Id, LibraryFindingKinds.LaunchStale, "p", "f", LibraryFindingTier.Offered, p, "fp");
+        // the person renames the game between Find and Apply; the stale proposal still carries the old name
+        RegistryStore.Update(_root, r => r.Games[0].GameName = "Renamed");
+
+        var rec = LibraryCheckApply.Apply(_root, finding, T0);
+
+        var s = Stored();
+        Assert.Equal("Renamed", s.GameName);
+        Assert.Single(s.LaunchTargets);
+        Assert.Equal(new[] { "launchTargets" }, rec!.Changes.Select(c => c.Field).ToArray());
+    }
+
+    [Fact]
     public void Apply_returns_null_when_the_game_is_gone()
     {
         var e = Entry();

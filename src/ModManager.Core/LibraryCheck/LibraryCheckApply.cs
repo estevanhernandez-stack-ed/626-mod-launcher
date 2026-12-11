@@ -124,12 +124,13 @@ public static class LibraryCheckApply
     }
 
     /// <summary>The fields each registry-only kind is allowed to touch. Anything else the proposal differs on
-    /// came from an edit made after Find looked, and is left as it is. A kind not listed (launch-stale, which
-    /// is a whole re-detection) takes every field the proposal differs on.</summary>
+    /// came from an edit made after Find looked, and is left as it is. A kind not listed takes every field the proposal differs on; every registry-only kind is listed.</summary>
     private static readonly Dictionary<string, HashSet<string>> FixFields = new()
     {
         [LibraryFindingKinds.StoreMismatch] = new() { "steamAppId", "storeSource", "launchUrl", "launchTargets", "modEngineConfig" },
         [LibraryFindingKinds.ManifestRelink] = new() { "manifestId" },
+        // Exactly the three fields GameRegistration.Apply (Re-scan) sets.
+        [LibraryFindingKinds.LaunchStale] = new() { "modLocations", "launchTargets", "modEngineConfig" },
     };
 
     /// <summary>Log a move the App performed through the registration repair. No registry write here.</summary>
