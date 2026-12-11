@@ -87,6 +87,13 @@ public sealed partial class MainWindow : Window
         };
         _libraryVm.AddGameRequested += OnLibraryAddGameRequested;
         _libraryVm.UpdatesRequested += ShowUpdates;
+        // The library check moved or removed a game: the same reload the Game setup repair does after SaveAsync
+        // (the game switcher and mod view first, then the home's rows).
+        _libraryVm.LibraryCheckReloadRequested += async () =>
+        {
+            await ViewModel.LoadAsync();
+            RefreshLibraryIfVisible();
+        };
         _libraryView = new LibraryView(_libraryVm);
         LibraryHost.Children.Add(_libraryView);
         // The collision prompt is a view concern (dialog + XamlRoot) — the VM builds the plan and

@@ -120,7 +120,7 @@ public static class LibraryChecker
         var proposed = game.CloneShallow();
         proposed.GameRoot = hit.InstallDir;
         var plan = RegistrationChange.Plan(game, proposed);
-        var problem = $"{game.GameName}'s folder is gone from {game.GameRoot}, but it is installed at {hit.InstallDir}.";
+        var problem = $"{LibraryCopy.Possessive(game.GameName)} folder is gone from {game.GameRoot}, but it is installed at {hit.InstallDir}.";
         var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
 
         if (!plan.CanSave)
@@ -137,7 +137,7 @@ public static class LibraryChecker
 
     private static LibraryFinding Missing(GameEntry game)
         => new(game.Id, LibraryFindingKinds.Missing,
-            $"626 can't find {game.GameName}'s folder at {game.GameRoot}.",
+            $"626 can't find {LibraryCopy.Possessive(game.GameName)} folder at {game.GameRoot}.",
             null, LibraryFindingTier.Offered, null,
             string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 

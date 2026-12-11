@@ -342,3 +342,13 @@ on the header `TextBlock` (bound from `ModRowViewModel.SectionAutomationId`, emp
 2026-12-08 on Game Pass Skyrim SE: both headers, and `StateChip.missing-master` with `StateChipDetail`. The "Turn on
 <master>" action was not walked (the run's master was never installed). The Reorder position boxes surface as `InputBox`
 with no row id; a harness reaches them by order, not by name.
+
+Added with the library check. Library home: `LibraryCheckNotice` (`TextBlock`, "626 found N things to fix in your library."), `LibraryCheckReview`
+(button), `LibraryCheckFixed` (`TextBlock`, the quiet-fix line), `LibraryCheckUndo` (button), `LibraryCheckUndoMessage` (`TextBlock`, shown
+only when an undo declines), `LibraryCheckRun` (header button "Check my library", beside `LibraryUpdatesEntry`) and `LibraryCheckClean`
+(`TextBlock`, "Your library matches the disk."). `LibraryCheckDialog.xaml`: in-content `LibraryCheckApplyAll` and `LibraryCheckClose`, and per
+finding, bound from the App-side `LibraryCheckFindingRow` off `<gameId>.<kind>`: the label `TextBlock` `LibraryCheckFinding.<gameId>.<kind>`
+(Problem then Fix, the id on the label, not a panel), buttons `LibraryCheckApply.<gameId>.<kind>`, `LibraryCheckSkip.<gameId>.<kind>`,
+`LibraryCheckRemove.<gameId>.<kind>` (a `missing` row only, in place of Apply), then `LibraryCheckRemoveNote.<gameId>.<kind>` (`TextBlock`) with
+`LibraryCheckRemoveConfirm.<gameId>.<kind>` after Remove from 626 is pressed, and the inline error `TextBlock` `LibraryCheckError.<gameId>.<kind>`.
+Per-row button names are `Apply <game>`, `Skip <game>`, `Remove <game>` and `Confirm remove <game>`. Not walked on a live tree yet.

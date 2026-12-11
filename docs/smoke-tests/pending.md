@@ -3196,3 +3196,16 @@ for the run).** Plugins.txt was backed up first (SHA-256 `f1a2f9ac...8da25`).
 - **Store gate: PASS (2026-12-10).** The Store configuration build, registered from its layout under a test identity
   beside the installed Store 0.30.0, turned 626Test_A off and on: the real Plugins.txt changed and came back byte for
   byte, and no copy appeared under the package's `LocalCache`. No `unvirtualizedResources` needed.
+
+## Library check (auto-repair)
+
+Run on a machine with a Game Pass game, a Steam game and a spare library folder. Back up `games.json` first.
+
+1. **Quiet fix with Undo.** Give a Game Pass game a Steam id in `games.json` (a Steam launch URL too), then press Check my library. Expected: `LibraryCheckFixed` reads "626 corrected 1 game: <name> launches through the Xbox app." with `LibraryCheckUndo`. Undo puts the Steam id back and the line goes away; a hand edit made after the fix makes Undo answer in `LibraryCheckUndoMessage` and change nothing.
+2. **Launch-stale offer.** Install a loader into a managed game's folder after it was added. Expected: `LibraryCheckNotice` ("626 found 1 thing to fix in your library."), Review opens the dialog with a `LibraryCheckFinding.<game>.launch-stale` row, Apply adds the launch option, the row leaves.
+3. **Moved.** Move a Steam game to another Steam library through Steam. Expected: a `moved` row whose fix reads "Point it at <new folder>. Its launcher data (N files) moves with it." Apply moves the data, the library and game view reload to the new folder, and Undo is not offered for it.
+4. **Deleted folder.** Delete a managed game's folder. Expected: a `missing` row with Remove from 626 and no Apply. Remove asks in the row first, then the game leaves the library and the mod files elsewhere stay put.
+5. **Skip holds across a restart.** Skip a finding, restart 626, press Check my library. Expected: it is not offered again until the disk facts behind it change.
+6. **Apply all and errors.** With two applyable findings, Apply all applies both. With the game running, Apply answers on the row ("<game> is running. Close it, then try again.") and changes nothing.
+7. **Clean library.** With nothing wrong, Check my library shows `LibraryCheckClean` ("Your library matches the disk.") and the button re-enables.
+8. **UIA walk of every new id.** `LibraryCheckNotice`, `LibraryCheckReview`, `LibraryCheckFixed`, `LibraryCheckUndo`, `LibraryCheckUndoMessage`, `LibraryCheckRun`, `LibraryCheckClean`, then in the dialog `LibraryCheckApplyAll`, `LibraryCheckClose` and each `LibraryCheckFinding|Apply|Skip|Remove|RemoveNote|RemoveConfirm|Error.<gameId>.<kind>`. Row ids sit on labels and buttons, never a panel.
