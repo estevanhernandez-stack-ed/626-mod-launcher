@@ -11,14 +11,17 @@ namespace ModManager.Core.LibraryCheck;
 public static class LibraryChecker
 {
     public static IReadOnlyList<LibraryFinding> Find(
-        GameRegistry registry, IReadOnlyList<GameManifestEntry> manifest, IReadOnlyList<InstalledGame> installed)
+        GameRegistry registry, IReadOnlyList<GameManifestEntry> manifest, IReadOnlyList<InstalledGame> installed,
+        bool manifestComplete = true)
     {
         var findings = new List<LibraryFinding>();
         foreach (var game in registry.Games)
         {
-            var mismatch = StoreMismatch(game);
+            var mismatch = StoreMismatch(game, installed);
             if (mismatch is not null) findings.Add(mismatch);
-            if (ManifestRelink(game, manifest) is { } relink) findings.Add(relink);
+            // A dead manifestId usually means the remote feed did not load (embedded ids never disappear), so a
+            // relink against the embedded snapshot alone would quietly point the game at a stale entry.
+            if (manifestComplete && ManifestRelink(game, manifest) is { } relink) findings.Add(relink);
             if (string.IsNullOrWhiteSpace(game.GameRoot)) continue;
             if (Directory.Exists(game.GameRoot))
             {
@@ -29,11 +32,18 @@ public static class LibraryChecker
         return findings;
     }
 
-    private static LibraryFinding? StoreMismatch(GameEntry game)
+    private static LibraryFinding? StoreMismatch(GameEntry game, IReadOnlyList<InstalledGame> installed)
     {
         if (string.IsNullOrWhiteSpace(game.GameRoot) || !Directory.Exists(game.GameRoot)) return null;
         var ms = MicrosoftStoreInstall.Read(game.GameRoot);
         if (ms is null) return null;
+        // Steam itself listing this app at this folder outranks the config file: some Steam builds of GDK games
+        // ship a MicrosoftGame.config, and a quiet fix must have exactly one possible answer.
+        var root = DataDirMove.Norm(game.GameRoot);
+        if (installed.Any(i => string.Equals(i.StoreKind, "steam", StringComparison.OrdinalIgnoreCase)
+                && string.Equals(i.AppId, game.SteamAppId, StringComparison.Ordinal)
+                && string.Equals(DataDirMove.Norm(i.InstallDir), root, StringComparison.OrdinalIgnoreCase)))
+            return null;
 
         var steamUrl = game.LaunchUrl is { } u && u.StartsWith("steam://", StringComparison.OrdinalIgnoreCase);
         var steamTarget = game.LaunchTargets.Any(t =>
@@ -85,6 +95,9 @@ public static class LibraryChecker
     private static LibraryFinding? LaunchStale(GameEntry game)
     {
         var proposed = GameRegistration.Redetected(game);
+        // A mod folder the person set in Game setup is theirs: re-detection never proposes replacing it.
+        if (game.UserSet?.Contains(GameEntry.UserSetModLocations, StringComparer.OrdinalIgnoreCase) == true)
+            proposed.ModLocations = game.ModLocations;
         if (SameTargets(game.LaunchTargets, proposed.LaunchTargets) && SameLocations(game.ModLocations, proposed.ModLocations))
             return null;
         return new LibraryFinding(

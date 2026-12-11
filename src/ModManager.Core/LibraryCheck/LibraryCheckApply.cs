@@ -109,7 +109,7 @@ public static class LibraryCheckApply
         });
         if (!found || changes is null || changes.Count == 0) return null;
 
-        var rec = new AppliedFix(Guid.NewGuid().ToString("D"), finding.GameId, finding.Kind, nowUtc, changes);
+        var rec = new AppliedFix(Guid.NewGuid().ToString("D"), finding.GameId, finding.Kind, nowUtc, changes, finding.Fingerprint);
         LibraryCheckLog.Mutate(dataRoot, log => { log.Applied.Add(rec); return 0; });
         return rec;
     }
@@ -169,7 +169,15 @@ public static class LibraryCheckApply
             return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.Ok, $"Put {entry.GameName} back the way it was."));
         });
         if (outcome.Status == LibraryCheckUndoStatus.Ok)
-            LibraryCheckLog.Mutate(dataRoot, log => { log.Applied.RemoveAll(a => a.Id == appliedId); return 0; });
+            LibraryCheckLog.Mutate(dataRoot, log =>
+            {
+                log.Applied.RemoveAll(a => a.Id == appliedId);
+                // An undone fix stays undone: without this skip the next pass would apply it again, unasked.
+                if (rec.Fingerprint is { } fp
+                    && !log.Skipped.Any(s => s.GameId == rec.GameId && s.Kind == rec.Kind && s.Fingerprint == fp))
+                    log.Skipped.Add(new SkippedFinding(rec.GameId, rec.Kind, fp, DateTime.UtcNow));
+                return 0;
+            });
         return outcome;
     }
 
