@@ -662,10 +662,16 @@ public sealed partial class LibraryViewModel : ObservableObject
         }
     }
 
-    // A local cover for an unmanaged install: Steam's own cache for a Steam game, nothing for EA (the EA
-    // app keeps no art we can read, and its content id would be meaningless to the Steam lookup).
+    // A local cover for an unmanaged install: Steam's own cache for a Steam game; for an EA game, the Steam
+    // poster of the same game when the manifest names its Steam id (EaCover), else nothing.
     private string? UnmanagedCover(InstalledGame game)
-        => game.StoreKind == "steam" ? _covers.LocalPortrait(game.AppId) : null;
+        => game.StoreKind switch
+        {
+            "steam" => _covers.LocalPortrait(game.AppId),
+            ModManager.Core.Stores.EaInstallScan.StoreKind
+                => _covers.LocalPortrait(ModManager.Core.Stores.EaCover.SteamAppIdFor(game.AppId)),
+            _ => null,
+        };
 
     // --- Builder delegates (App-side lookups over the existing services) -----------------------------
 
