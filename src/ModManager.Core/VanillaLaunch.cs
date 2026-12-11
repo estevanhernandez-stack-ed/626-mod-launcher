@@ -121,7 +121,7 @@ public static class VanillaLaunch
             var stuck = new List<string>();
             foreach (var p in movedProxies) try { ops.EnableDirectInjectProxy(p); } catch { stuck.Add(p); }
             foreach (var id in movedFws) try { ops.EnableFramework(id); } catch { stuck.Add(id); }
-            foreach (var r in movedRows) try { await ops.EnableModRow(r.Name, r.Location); } catch { stuck.Add(r.Name); }
+            foreach (var r in Enumerable.Reverse(movedRows)) try { await ops.EnableModRow(r.Name, r.Location); } catch { stuck.Add(r.Name); }
             return new VanillaLaunchResult(false, stuck.Count == 0 ? ex.Message
                 : $"{ex.Message} These didn't go back and are still set aside: {string.Join(", ", stuck)}.");
         }
@@ -149,7 +149,9 @@ public static class VanillaLaunch
         // Rows one at a time: one refusal (a held copy colliding with a fresh install) must not strand every row
         // after it. The stash keeps only the rows that didn't come back, so a retry finishes exactly those.
         var failed = new List<(StashedModRow Row, string Error)>();
-        foreach (var r in stash.ModRows)
+        // Last off, first on: each turn-off records its plugin's anchor against the file as it was then, so
+        // the file is rebuilt in the reverse of the order it was taken apart (W, A, B, not W, B, A).
+        foreach (var r in Enumerable.Reverse(stash.ModRows))
         {
             try { await ops.EnableModRow(r.Name, r.Location); }
             catch (Exception ex) { failed.Add((r, ex.Message)); }
@@ -160,7 +162,8 @@ public static class VanillaLaunch
             {
                 Version = stash.Version,
                 SteppedAsideUtc = stash.SteppedAsideUtc,
-                ModRows = failed.Select(f => f.Row).ToList(),
+                // Kept in the original turn-off order, so a retry reverses them the same way.
+                ModRows = stash.ModRows.Where(r => failed.Any(f => ReferenceEquals(f.Row, r))).ToList(),
             });
             return new VanillaLaunchResult(false,
                 string.Join(" ", failed.Select(f => $"{f.Row.Name}: {f.Error.Trim().TrimEnd('.')}.")));

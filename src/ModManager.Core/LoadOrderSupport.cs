@@ -7,6 +7,8 @@ public enum LoadOrderMechanism
     PrefixRename,
     /// <summary>The mod loader's own config lists the mods in order (Mod Engine 2).</summary>
     Config,
+    /// <summary>The game's own Plugins.txt (Skyrim SE, Fallout 4, Starfield).</summary>
+    PluginsTxt,
     /// <summary>626 has no safe way to apply an order here. <see cref="LoadOrderSupport.Reason"/> says why.</summary>
     NotSupported,
 }
@@ -27,7 +29,7 @@ public enum LoadOrderMechanism
 public sealed record LoadOrderSupport(LoadOrderMechanism Mechanism, string? Reason)
 {
     public const string BethesdaReason =
-        "On Bethesda games the load order lives in Plugins.txt. 626 doesn't edit it yet, so it won't rename your plugins.";
+        "626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.";
 
     public const string IndependentReason = "Load order doesn't apply to these mods — they load independently.";
 
@@ -54,7 +56,10 @@ public sealed record LoadOrderSupport(LoadOrderMechanism Mechanism, string? Reas
     {
         if (configBacked) return new(LoadOrderMechanism.Config, null);
         if (loadsIndependently) return new(LoadOrderMechanism.NotSupported, IndependentReason);
-        if (IsPluginGame(c.Game.Engine, c.DeclaredExts)) return new(LoadOrderMechanism.NotSupported, BethesdaReason);
+        if (IsPluginGame(c.Game.Engine, c.DeclaredExts))
+            return Plugins.PluginsTxtSync.InScope(c)
+                ? new(LoadOrderMechanism.PluginsTxt, null)
+                : new(LoadOrderMechanism.NotSupported, BethesdaReason);
         return new(LoadOrderMechanism.PrefixRename, null);
     }
 }
@@ -146,11 +151,13 @@ public sealed record LoadOrderUndoResult(
 /// <param name="Placed">Mods now in the requested order (renamed, already named for it, or reordered in a UE4SS manifest).</param>
 /// <param name="LeftAlone">Mods 626 kept their names for, and why.</param>
 /// <param name="Saved">Whether the order was recorded. Never when nothing was placed.</param>
+/// <param name="Refusal">The sentence to show when a Plugins.txt reorder was refused; nothing was written.</param>
 public sealed record LoadOrderApplyResult(
     LoadOrderSupport Support,
     int Placed,
     IReadOnlyList<(string Mod, string Why)> LeftAlone,
-    bool Saved)
+    bool Saved,
+    string? Refusal = null)
 {
     public LoadOrderMechanism Mechanism => Support.Mechanism;
     public string? Reason => Support.Reason;
@@ -159,6 +166,7 @@ public sealed record LoadOrderApplyResult(
     /// <summary>The status line. Says "applied" only when something was.</summary>
     public string Describe()
     {
+        if (Refusal is not null) return Refusal;
         if (!Supported) return Reason ?? LoadOrderSupport.IndependentReason;
         var list = string.Join(", ", LeftAlone.Select(x => $"{x.Mod} ({x.Why.TrimEnd('.')})"));
         if (!Saved) return $"626 didn't apply the load order: {list}.";

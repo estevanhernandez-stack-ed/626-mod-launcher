@@ -130,7 +130,7 @@ internal static class AgentToolService
         }
     }
 
-    private static string? PackageFamilyName()
+    internal static string? PackageFamilyName()
     {
         try { return Windows.ApplicationModel.Package.Current.Id.FamilyName; }
         catch { return null; } // unpackaged (Velopack, dev): no redirection to account for

@@ -31,6 +31,20 @@ public class RestorePointManifestTests : IDisposable
         });
 
     [Fact]
+    public void PluginsTxt_key_is_omitted_when_null_and_written_when_set()
+    {
+        Directory.CreateDirectory(_tmp);
+        var without = Sample(complete: true);
+        RestorePointManifestStore.WriteSealed(_tmp, without);
+        var path = Path.Combine(_tmp, RestorePointManifestStore.FileName);
+        Assert.DoesNotContain("\"pluginsTxt\"", File.ReadAllText(path));
+
+        var with = without with { Games = new[] { without.Games[0] with { PluginsTxt = new PluginsTxtRecord(@"C:\LA\Plugins.txt", "ABC") } } };
+        RestorePointManifestStore.WriteSealed(_tmp, with);
+        Assert.Contains("\"pluginsTxt\"", File.ReadAllText(path));
+    }
+
+    [Fact]
     public void Manifest_round_trips_as_camelCase()
     {
         Directory.CreateDirectory(_tmp);

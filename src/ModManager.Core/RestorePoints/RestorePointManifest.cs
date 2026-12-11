@@ -85,7 +85,14 @@ public sealed record GameArchive(
     IReadOnlyList<MovedFile>? VanillaRemainder = null,
     // What vanilla knowingly left in place, and why (another tool's folder, the base game's own content, a
     // file that could not be moved). Empty with a non-null VanillaRemainder means the mod folders are clean.
-    IReadOnlyList<InPlaceNote>? LeftInPlace = null);
+    IReadOnlyList<InPlaceNote>? LeftInPlace = null,
+    // Skyrim SE / Fallout 4 / Starfield: Plugins.txt lives in AppData, outside every mod location, so it is
+    // captured explicitly. Null = not one of those games, no file yet, or an older manifest.
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PluginsTxtRecord? PluginsTxt = null);
+
+/// <summary>The game's Plugins.txt as it was at capture: where it lives and the SHA-256 of the copy kept at
+/// games/&lt;id&gt;/plugins-txt/Plugins.txt. Skyrim SE, Fallout 4 and Starfield only.</summary>
+public sealed record PluginsTxtRecord(string Path, string Sha256);
 
 /// <summary>Something vanilla left in place: a folder or file (relative to the game root) and why.</summary>
 public sealed record InPlaceNote(string Path, string Reason);

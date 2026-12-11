@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using ModManager.Core.Manifest;
 using ModManager.Core.Plugins;
@@ -387,6 +388,28 @@ public static class Scanner
     private static string ToolName(OwnerTool? owner, string? declared)
         => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? "another tool" : declared };
 
+    public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
+
+    private static IReadOnlyList<Plugins.MissingMaster> FindMissingMasters(GameContext c)
+    {
+        var sync = Plugins.PluginsTxtSync.For(c);
+        if (sync is null || !File.Exists(sync.Path)) return Array.Empty<Plugins.MissingMaster>();
+        var txt = Plugins.PluginsTxtFile.Read(sync.Path);
+        var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
+        var inData = Directory.Exists(sync.DataAbs)
+            ? new HashSet<string>(Directory.GetFiles(sync.DataAbs).Select(Path.GetFileName).OfType<string>(), StringComparer.OrdinalIgnoreCase)
+            : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var cc = BaseGameFiles.ReadCreationClub(c.GameRoot);
+        var active = txt.ActiveInOrder.Where(inData.Contains)
+            .Select(p => new Plugins.PluginFacts(p, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, p), light))).ToList();
+        var offRows = BuildModList(c).Where(m => !m.Enabled)
+            .SelectMany(m => m.Files.Select(f => (File: f, Row: m.Name)))
+            .GroupBy(x => x.File, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Row, StringComparer.OrdinalIgnoreCase);
+        return Plugins.PluginOrderRules.FindMissing(active,
+            isImplicit: m => BaseGameFiles.IsBethesdaBaseMaster(m) || (cc.Contains(m) && inData.Contains(m)),
+            offRowFor: m => offRows.GetValueOrDefault(m));
+    }
+
     private static IReadOnlyList<Mod> BuildModList(GameContext c)
     {
         ScanCostProbe.CountModList();
@@ -588,6 +611,9 @@ public static class Scanner
         public Dictionary<string, bool> HadOnServer { get; set; } = new();
         public string? DisabledAt { get; set; }
         public bool IsFolder { get; set; }
+        /// <summary>Skyrim SE / Fallout 4 / Starfield: the Plugins.txt line each plugin sat below when turned off.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public List<PluginAnchor>? Anchors { get; set; }
     }
 
     private static IReadOnlyList<DisabledEntry> ListDisabled(GameContext c)
@@ -933,8 +959,28 @@ public static class Scanner
                     + "remove the held copy first.");
         }
 
+        // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): guard, record each plugin's anchor and remove its
+        // line BEFORE any file moves. A refusal here leaves the game exactly as it was.
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
+        IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(files);
+        if (pluginFiles.Count == 0) pluginSync = null;
+        List<PluginAnchor>? anchors = null;
+        byte[]? pluginsBefore = null;
+        if (pluginSync is not null)
+        {
+            pluginSync.GuardTurnOff(c.Game);
+            (anchors, pluginsBefore) = pluginSync.Deactivate(pluginFiles);
+        }
+
         var destExisted = Directory.Exists(dest);
-        Directory.CreateDirectory(dest);
+        try { Directory.CreateDirectory(dest); }
+        catch
+        {
+            // Plugins.txt is already rewritten and no file has moved: put it back so a failure changes nothing.
+            if (pluginSync is not null)
+                try { pluginSync.RestoreBytes(pluginsBefore); } catch { /* the original error is the one to surface */ }
+            throw;
+        }
 
         // Phase 1: move every primary file into the holding folder, then each extra-tree entry into
         // disabled-trees, in ONE ordered list. Any failure rolls back everything already moved, in
@@ -981,6 +1027,10 @@ public static class Scanner
             var stranded = stillHeld.Where(s => !s.Extra).Select(s => s.Label).Reverse().ToList();
             var strandedExtras = stillHeld.Where(s => s.Extra).Select(s => s.Label).Reverse().ToList();
 
+            // Every file went back: put Plugins.txt back too. Anything still held stays off, so its lines stay out.
+            if (pluginSync is not null && stranded.Count == 0 && stuckExtra is null)
+                try { pluginSync.RestoreBytes(pluginsBefore); } catch { /* the message below still stands */ }
+
             // With every extra back, the folders this attempt made under disabled-trees go, and only once
             // no file is left under them: never a recursive delete over something that could be the
             // user's. A held extra keeps its folders.
@@ -998,6 +1048,7 @@ public static class Scanner
                     {
                         Location = m.Location, IsFolder = m.IsFolder, DisabledAt = DateTime.UtcNow.ToString("o"),
                         HadOnServer = stranded.ToDictionary(f => f, _ => false),
+                        Anchors = anchors,
                     });
                 }
                 catch { /* the message below still names them */ }
@@ -1025,7 +1076,7 @@ public static class Scanner
         var disabledAt = DateTime.UtcNow.ToString("o");
         var hadOnServer = files.ToDictionary(f => f, _ => true);
         void WriteMeta() => AtomicJson.WriteJsonAtomic(metaPath,
-            new DisabledMeta { Location = m.Location, HadOnServer = hadOnServer, DisabledAt = disabledAt, IsFolder = m.IsFolder });
+            new DisabledMeta { Location = m.Location, HadOnServer = hadOnServer, DisabledAt = disabledAt, IsFolder = m.IsFolder, Anchors = anchors });
 
         WriteMeta();   // provisional record exists before any mirror is touched
 
@@ -1261,6 +1312,14 @@ public static class Scanner
         if (ToolOwnership.Resolve(Path.GetFullPath(loc.Abs), c.TakenOver).State == OwnershipState.Owned)
             return new EnableOutcome(name, false, true, "target folder now owned by another tool");
 
+        var heldNames = Directory.GetFileSystemEntries(src).Select(Path.GetFileName).OfType<string>()
+            .Where(n => n != "meta.json").ToList();
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(loc) ? ps : null;
+        IReadOnlyList<string> pluginFiles = pluginSync is null ? Array.Empty<string>() : PluginsTxtSync.PluginsOf(heldNames);
+        if (pluginFiles.Count == 0) pluginSync = null;
+        // A refusal (an unlistable name, no list yet, the game running) throws with its sentence, before anything moves.
+        pluginSync?.GuardWritable(c.Game, pluginFiles);
+
         // B4 stage two: what turning off put in disabled-trees/<Mod> comes back in the same operation. Only
         // what is HELD is restored; an entry Task 3's rollback already put back is live and not listed here.
         // Every destination is checked before anything is written, so a collision changes nothing anywhere.
@@ -1350,6 +1409,9 @@ public static class Scanner
                 MoveAny(x.AbsPath, dst);
                 restored.Add((x.AbsPath, dst, x.Tree + "/" + x.EntryName));
             }
+
+            // Last step inside the try: a Plugins.txt failure rolls every copied file back like any other.
+            pluginSync?.Activate(pluginFiles, meta.Anchors);
         }
         catch (Exception e)
         {
@@ -1442,7 +1504,10 @@ public static class Scanner
         var listed = BuildModList(c);
         // One scope for the whole operation, seeded with the listing the loop walks: no second read.
         var scope = new BulkScope(c, listed);
-        foreach (var m in listed)
+        // Turn-off walks the listing forward and records each plugin's anchor against the file as it is at that
+        // moment; turning back on in the SAME order would seat neighbours in each other's place (W, A, B comes
+        // back as W, B, A). Last off, first on: the file is rebuilt in the order it was taken apart.
+        foreach (var m in enabled ? listed.Reverse() : listed)
         {
             if (m.ReadOnly) continue; // never mutate a folder another tool owns
             if (m.Enabled == enabled) continue;
@@ -1559,9 +1624,75 @@ public static class Scanner
         AtomicJson.WriteJsonAtomic(c.LoadOrderPath, keys);
     }
 
+    public sealed record PluginOrderRow(string Key, Plugins.PluginGroup Group, IReadOnlyList<Plugins.PluginFacts> Plugins);
+
+    public static Task<IReadOnlyList<PluginOrderRow>> GetPluginLoadOrderAsync(GameContext c) => Task.FromResult(GetPluginLoadOrder(c));
+
+    private static IReadOnlyList<PluginOrderRow> GetPluginLoadOrder(GameContext c)
+    {
+        var sync = Plugins.PluginsTxtSync.For(c) ?? throw new InvalidOperationException(LoadOrderSupport.BethesdaReason);
+        var txt = Plugins.PluginsTxtFile.Read(sync.Path);
+        var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
+        var pos = txt.ActiveInOrder.Select((n, i) => (n, i))
+            .GroupBy(x => x.n, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().i, StringComparer.OrdinalIgnoreCase);
+        return PluginRows(c, sync)
+            .Select(r =>
+            {
+                var facts = r.Files.Select(f => new Plugins.PluginFacts(f, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, f), light))).ToList();
+                var group = facts.Any(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Masters)
+                    ? Plugins.PluginGroup.Masters : Plugins.PluginGroup.Plugins;
+                var first = r.Files.Select(f => pos.TryGetValue(f, out var i) ? i : int.MaxValue).Min();
+                return (Row: new PluginOrderRow(r.Name, group, facts), First: first);
+            })
+            .OrderBy(x => x.Row.Group).ThenBy(x => x.First).ThenBy(x => x.Row.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(x => x.Row).ToList();
+    }
+
+    /// <summary>The rows the load-order list is made of: enabled, not the game's own, not another tool's, in
+    /// the folder Plugins.txt governs, with at least one top-level plugin file.</summary>
+    private static IEnumerable<(string Name, IReadOnlyList<string> Files)> PluginRows(GameContext c, Plugins.PluginsTxtSync sync)
+        => BuildModList(c)
+            .Where(m => m.Enabled && !m.IsBase && !m.ReadOnly && sync.Governs(LocByName(m.Location, c)))
+            .Select(m => (m.Name, Files: Plugins.PluginsTxtSync.PluginsOf(m.Files)))
+            .Where(r => r.Files.Count > 0);
+
+    /// <summary>Every plugin file of the rows <see cref="GetPluginLoadOrder"/> lists, in row order. A restore
+    /// point uses it to activate what was turned on after the capture.</summary>
+    internal static IReadOnlyList<string> EnabledPluginFiles(GameContext c, Plugins.PluginsTxtSync sync)
+        => PluginRows(c, sync).SelectMany(r => r.Files).ToList();
+
+    private static LoadOrderApplyResult ApplyPluginsTxtOrder(GameContext c, LoadOrderSupport support, IReadOnlyList<string> orderedKeys)
+    {
+        LoadOrderApplyResult Refused(string why) => new(support, 0, Array.Empty<(string, string)>(), Saved: false, Refusal: why);
+        var sync = Plugins.PluginsTxtSync.For(c)!;
+        Dictionary<string, PluginOrderRow> rows;
+        try { rows = GetPluginLoadOrder(c).GroupBy(r => r.Key).ToDictionary(g => g.Key, g => g.First()); }
+        catch (Plugins.PluginsTxtException e) { return Refused(e.Message); }
+        var ordered = orderedKeys.Distinct().Where(rows.ContainsKey).Select(k => rows[k]).ToList();
+
+        // Rows first: a regular-plugin row above a master row is the move the two groups refuse.
+        var lastMaster = ordered.FindLastIndex(r => r.Group == Plugins.PluginGroup.Masters);
+        var firstPlugin = ordered.FindIndex(r => r.Group == Plugins.PluginGroup.Plugins);
+        if (firstPlugin >= 0 && firstPlugin < lastMaster)
+            return Refused(Plugins.PluginOrderRules.GroupRefusal(ordered[firstPlugin].Key, ordered[lastMaster].Key));
+
+        // Then files: a row holding a master and a plugin puts each in its own group, row order kept.
+        var flat = ordered.SelectMany(r => r.Plugins).Where(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Masters)
+            .Concat(ordered.SelectMany(r => r.Plugins).Where(f => Plugins.PluginOrderRules.GroupOf(f.Name, f.Header) == Plugins.PluginGroup.Plugins))
+            .ToList();
+        if (Plugins.PluginOrderRules.Validate(flat) is { } why) return Refused(why);
+
+        try { sync.GuardWritable(c.Game, flat.Select(f => f.Name)); }
+        catch (Plugins.PluginsTxtException e) { return Refused(e.Message); }
+        Plugins.PluginsTxtFile.Edit(sync.Path, sync.SnapshotDir, t => t.Reorder(flat.Select(f => f.Name).ToList()));
+        return new LoadOrderApplyResult(support, ordered.Count, Array.Empty<(string, string)>(), Saved: true);
+    }
+
     /// <summary>The saved order reconciled with the currently-enabled mods (new append, missing drop).</summary>
     private static IReadOnlyList<string> GetLoadOrder(GameContext c)
     {
+        if (LoadOrderSupport.For(c).Mechanism == LoadOrderMechanism.PluginsTxt)
+            return GetPluginLoadOrder(c).Select(r => r.Key).ToList();
         // The game's own files have no place in it: ApplyLoadOrder never renames them, so offering them as
         // movable would be a promise it can't keep.
         var enabled = BuildModList(c).Where(m => m.Enabled && !m.IsBase).Select(m => m.Name);
@@ -1579,6 +1710,7 @@ public static class Scanner
         // renamed is a plugin the game can no longer find, so refusal here renames nothing and saves nothing.
         var support = LoadOrderSupport.For(c);
         if (!support.Supported) return new LoadOrderApplyResult(support, 0, Array.Empty<(string, string)>(), Saved: false);
+        if (support.Mechanism == LoadOrderMechanism.PluginsTxt) return ApplyPluginsTxtOrder(c, support, orderedKeys);
         var leftAlone = new List<(string Mod, string Why)>();
         var placed = 0;
 
@@ -2221,6 +2353,24 @@ public static class Scanner
             return looseResult;
         }
 
+        // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): a plugin with no line never loads, so an install that
+        // places one has to write its line, and it takes turn-on's guards BEFORE any file lands. A refusal skips
+        // the whole install: half a mod (its archives without its plugin) is worse than none.
+        var pluginSync = PluginsTxtSync.For(c) is { } ps && ps.Governs(primary) ? ps : null;
+        var incomingPlugins = pluginSync is null ? (IReadOnlyList<string>)Array.Empty<string>()
+            : PluginsTxtSync.PluginsOf(plan.ToAdd.Select(i => i.RelPath)
+                .Concat(plan.Collisions.Where(x => replaceRelPaths.Contains(x.RelPath)).Select(x => x.RelPath)));
+        if (pluginSync is not null && incomingPlugins.Count > 0)
+        {
+            try { pluginSync.GuardWritable(c.Game, incomingPlugins); }
+            catch (PluginsTxtException e)
+            {
+                foreach (var item in plan.ToAdd) result.Skipped.Add(new SkippedItem(item.Name, e.Message));
+                foreach (var col in plan.Collisions) result.Skipped.Add(new SkippedItem(col.Name, e.Message));
+                return result;
+            }
+        }
+
         Directory.CreateDirectory(primary.Abs);
         string? batch = null;
         string Batch() => batch ??= ReplacedStore.NewBatch(Path.Combine(c.DataDir, "replaced"));
@@ -2267,6 +2417,21 @@ public static class Scanner
             }
         }
         if (batch != null && manifest.Count > 0) ReplacedStore.WriteManifest(batch, manifest);
+
+        // Only plugins that actually landed get a line: a line for a file that isn't there is a missing master
+        // waiting to happen.
+        if (pluginSync is not null && incomingPlugins.Count > 0)
+        {
+            var landed = result.Added.Concat(result.Updated).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var toList = incomingPlugins.Where(landed.Contains).ToList();
+            if (toList.Count > 0)
+                try { pluginSync.ActivateUnlisted(toList); }
+                catch (Exception e)
+                {
+                    foreach (var p in toList)
+                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {e.Message}"));
+                }
+        }
 
         // Capture readmes from every source zip the plan touched (added or collided) — keyed by the
         // mod keys those zips contribute, independent of which files were actually replaced.
