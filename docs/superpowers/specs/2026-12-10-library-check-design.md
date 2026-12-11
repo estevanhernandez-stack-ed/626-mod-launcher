@@ -28,9 +28,9 @@ and its tier. Detection is pure; the App passes the store snapshot (`IStoreLibra
 | Kind key | When | Fix | Tier |
 |---|---|---|---|
 | `store-mismatch` | The game folder is a Microsoft Store install (`MicrosoftStoreInstall.Read` non-null) and the entry carries a Steam id or a `steam://` launch | Clear the Steam id, `storeSource: "xbox"`, launch and targets from the folder (the rule PR #453 applies at add) | Quiet |
-| `launch-stale` | Re-detection gives launch targets or mod locations that differ from the stored ones (a loader installed or removed since the add) | Apply the re-detection, exactly as Re-scan does | Offered |
+| `launch-stale` | Re-detection gives launch targets or mod locations that differ from the stored ones (a loader installed since the add; a removed loader is left alone, as Re-scan leaves it) | Apply the re-detection, exactly as Re-scan does | Offered |
 | `moved` | The game folder is gone and a store lists the same game (Steam app id, EA content id) installed somewhere else | Point the entry at the new folder (see the data-folder rule below) | Offered |
-| `missing` | The game folder is gone and no store lists it | No fix; say so, and offer Remove from 626 through the existing remove path | Offered |
+| `missing` | The game folder is gone from a drive that is connected, and no store lists it (a game on an unplugged drive or offline share gets no finding) | No fix; say so, and offer Remove from 626 through the existing remove path | Offered |
 | `manifest-relink` | The entry's `manifestId` names no entry in the effective manifest, and exactly one manifest entry claims the game's store id | Set `manifestId` to that entry | Quiet |
 
 Two rules keep the quiet tier honest. A quiet fix is only ever a field derived from something on disk or in the signed feed,
