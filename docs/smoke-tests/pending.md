@@ -3218,3 +3218,14 @@ Run on a machine with a Game Pass game, a Steam game and a spare library folder.
 - **Found and fixed:** the dialog content was 520 wide, past a ContentDialog's ~500, clipping long paths and the Close button. Now 460, as `DiscoveryReviewDialog`; re-shot, both wrap and fit.
 - Still open: steps 1, 2, 3, 5, 6 (need a staged Game Pass id, a new loader, a moved library, a restart after Skip, a running game). `LibraryCheckFixed` / `LibraryCheckUndo` / `LibraryCheckClean` not walked: no quiet fix and no clean state on this library.
 - **Step 1, quiet fix with Undo, PASS (same night).** Staged Game Pass Skyrim with Steam id 489830 through `RegistryStore.Update`, pressed Check my library: `LibraryCheckFixed` read "626 corrected 1 game: The Elder Scrolls V: Skyrim Special Edition launches through the Xbox app.", the registry lost the Steam id, one `games.json.bak-library-check-<UTC>` was written. `LibraryCheckUndo` put 489830 back, the line left, and the log turned the fix into a skip; a second Check my library did NOT re-apply it. `games.json` restored byte-identical afterwards; the smoke's log and backup moved aside. The hand-edit-then-Undo refusal is still unwalked.
+
+## EA app covers (Steam poster by content id)
+
+An EA app game takes the same game's Steam poster: the manifest entry that names its EA content id also names its
+Steam app id, and the Steam library capsule is the real 2:3 box art. No crop of the EA app's landscape key art.
+
+- [x] Walked 2026-12-10 on Neb: Madden NFL 27 (content id 16425895 → Steam 3940610) and EA SPORTS College Football 27
+  (16425899 → 4032350) fetched `covers\3940610.jpg` and `covers\4032350.jpg` on launch and render as their box posters
+  in Jump back in.
+- [ ] An EA game whose manifest entry has no Steam id keeps its placeholder.
+- [ ] An unmanaged EA install in the discovery lane shows the poster once it has been fetched.

@@ -22,11 +22,21 @@ public static class MicrosoftStoreArt
     private static readonly Regex StoreIdShape = new("^[0-9A-Z]{12}$", RegexOptions.CultureInvariant);
 
     /// <summary>The cover key for a game: its Steam app id when it has one, else <c>ms-&lt;StoreId&gt;</c> from its
-    /// install, else null (the row keeps its placeholder).</summary>
+    /// install, else the Steam app id the manifest gives an EA app game (<see cref="EaCover"/>), else null (the row
+    /// keeps its placeholder).</summary>
     public static string? CoverKeyFor(GameEntry game)
     {
         if (!string.IsNullOrEmpty(game.SteamAppId)) return game.SteamAppId;
-        return StoreIdFor(game.GameRoot) is { } id ? KeyPrefix + id : null;
+        if (StoreIdFor(game.GameRoot) is { } id) return KeyPrefix + id;
+        return EaCover.SteamAppIdFor(game.EaContentId);
+    }
+
+    /// <summary><see cref="CoverKeyFor(GameEntry)"/> against a given manifest instead of the effective one.</summary>
+    public static string? CoverKeyFor(GameEntry game, IReadOnlyList<ModManager.Core.Manifest.GameManifestEntry> manifest)
+    {
+        if (!string.IsNullOrEmpty(game.SteamAppId)) return game.SteamAppId;
+        if (StoreIdFor(game.GameRoot) is { } id) return KeyPrefix + id;
+        return EaCover.SteamAppIdFor(game.EaContentId, manifest);
     }
 
     /// <summary>The Store id a cover key names, or null for a Steam key or anything malformed.</summary>
