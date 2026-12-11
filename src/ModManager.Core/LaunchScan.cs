@@ -66,8 +66,15 @@ public static class LaunchScan
                 });
         }
 
+        // A Game Pass / Microsoft Store folder starts through the Xbox app, whatever Steam id the entry carries: the
+        // folder is the copy being played, and a Steam link would start a different one (or none).
+        if (Stores.MicrosoftStoreInstall.Read(gameRoot) is { } ms)
+        {
+            if (ms.LaunchUri is { } xbox)
+                targets.Add(new LaunchTarget(Stores.MicrosoftStoreInstall.LaunchLabel, "url", xbox) { IsDefault = targets.Count == 0 });
+        }
         // Vanilla Steam launch is always offered as the fallback / "play unmodded" choice.
-        if (!string.IsNullOrEmpty(steamAppId))
+        else if (!string.IsNullOrEmpty(steamAppId))
             targets.Add(new LaunchTarget("Play vanilla (Steam)", "steam", $"steam://rungameid/{steamAppId}")
             {
                 IsDefault = targets.Count == 0,

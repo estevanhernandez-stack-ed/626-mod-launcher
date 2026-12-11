@@ -39,7 +39,9 @@ public static class GameRegistration
         // each other cannot both pass the check and register it twice.
         var (entry, existed) = RegistryStore.Update(dataRoot, reg =>
         {
-            var existing = Registry.FindRegistered(reg, input.GameRoot, input.SteamAppId);
+            // A Game Pass folder is a different copy from a Steam install of the same game: it matches by folder only.
+            var existing = Registry.FindRegistered(reg, input.GameRoot,
+                Stores.MicrosoftStoreInstall.Read(input.GameRoot) is null ? input.SteamAppId : null);
             if (existing is not null)
             {
                 reg.ActiveGameId = existing.Id;

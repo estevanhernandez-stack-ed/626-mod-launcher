@@ -90,7 +90,15 @@ public static partial class EnginePresets
             ModLocations = string.IsNullOrEmpty(input.ModPath) && string.IsNullOrEmpty(preset.ModPath)
                 ? Array.Empty<ModLocation>() : new[] { modLocation },
         };
-        if (!string.IsNullOrEmpty(input.SteamAppId))
+        // A Game Pass / Microsoft Store folder launches through the Xbox app. A Steam id the curated picker carried in
+        // names the same game on another store: kept, it made Steam this copy's only way to play (Neb, 2026-12-10).
+        var msStore = Stores.MicrosoftStoreInstall.Read(input.GameRoot);
+        if (msStore is not null)
+        {
+            entry.StoreSource = Stores.MicrosoftStoreInstall.StoreSource;
+            if (msStore.LaunchUri is { } xbox) entry.LaunchUrl = xbox;
+        }
+        else if (!string.IsNullOrEmpty(input.SteamAppId))
         {
             entry.SteamAppId = input.SteamAppId;
             entry.LaunchUrl = "steam://rungameid/" + input.SteamAppId;
@@ -105,7 +113,8 @@ public static partial class EnginePresets
             entry.ManifestId = named.Id;
         else
             named = null;
-        if (!string.IsNullOrEmpty(input.LaunchUrl)) entry.LaunchUrl = input.LaunchUrl;
+        if (!string.IsNullOrEmpty(input.LaunchUrl) && (msStore is null || !input.LaunchUrl.StartsWith("steam://", StringComparison.OrdinalIgnoreCase)))
+            entry.LaunchUrl = input.LaunchUrl;
         if (!string.IsNullOrEmpty(input.DataDir)) entry.DataDir = input.DataDir;
         if (!string.IsNullOrEmpty(input.LaunchExe)) entry.LaunchExe = input.LaunchExe;
         if (!string.IsNullOrEmpty(input.RequiredLauncher)) entry.RequiredLauncher = input.RequiredLauncher;
