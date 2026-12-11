@@ -338,5 +338,7 @@ Not walked yet: `LibraryHint` present, `ModListEmptyGuide` (see the onboarding e
 Added with Bethesda load order (Plugins.txt): the strip chip `StateChip.missing-master` (bound off the Core chip id) and its
 action "Turn on <master>" through the singleton `StateChipAction`, shown only when 626 holds the master turned off; and, in
 load-order mode on Skyrim SE / Fallout 4 / Starfield, the section headers `LoadOrderGroup.masters` and `LoadOrderGroup.plugins`
-on the header `TextBlock` (bound from `ModRowViewModel.SectionAutomationId`, empty outside that mode). Not walked on a live
-tree yet.
+on the header `TextBlock` (bound from `ModRowViewModel.SectionAutomationId`, empty outside that mode). Walked live
+2026-12-08 on Game Pass Skyrim SE: both headers, and `StateChip.missing-master` with `StateChipDetail`. The "Turn on
+<master>" action was not walked (the run's master was never installed). The Reorder position boxes surface as `InputBox`
+with no row id; a harness reaches them by order, not by name.
