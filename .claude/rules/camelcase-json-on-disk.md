@@ -154,4 +154,9 @@ The string-contains assertion is what protects you — without it, the round-tri
   `PluginsTxtRestorePointTests.The_record_round_trips_as_camelCase` and
   `RestorePointManifestTests.PluginsTxt_key_is_omitted_when_null_and_written_when_set`)
 
+- `LibraryCheckLog` library-check.json (`src/ModManager.Core/LibraryCheck/LibraryCheckLog.cs` — what the library check
+  fixed, skipped and when it last ran: `{ applied: [{ id, gameId, kind, utc, changes: [{ field, before, after }] }],
+  skipped: [{ gameId, kind, fingerprint, utc }], lastRunUtc }`, written via `AtomicJson`, a torn file reads as empty;
+  covered by `LibraryCheckApplyTests.The_log_round_trips_as_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
