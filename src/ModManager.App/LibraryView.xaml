@@ -224,6 +224,47 @@
                     </ScrollViewer>
                 </StackPanel>
 
+                <!-- Library check: what 626 found wrong with the library against the disk. The notice row appears
+                     only when something is waiting on a yes; the corrected line only when a quiet fix was made. -->
+                <StackPanel Spacing="8">
+                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.CheckNoticeVisibility, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{x:Bind ViewModel.CheckNoticeText, Mode=OneWay}" TextWrapping="Wrap"
+                                   VerticalAlignment="Center" Foreground="{StaticResource ThemeInk}"
+                                   AutomationProperties.AutomationId="LibraryCheckNotice"
+                                   AutomationProperties.Name="{x:Bind ViewModel.CheckNoticeText, Mode=OneWay}" />
+                        <Button Grid.Column="1" Content="Review" Click="OnReviewLibraryCheck"
+                                AutomationProperties.AutomationId="LibraryCheckReview"
+                                AutomationProperties.Name="Review library check findings" />
+                    </Grid>
+                    <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.CheckFixedVisibility, Mode=OneWay}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{x:Bind ViewModel.CheckFixedText, Mode=OneWay}" TextWrapping="Wrap"
+                                   VerticalAlignment="Center" Foreground="{StaticResource ThemeInkSoft}"
+                                   AutomationProperties.AutomationId="LibraryCheckFixed"
+                                   AutomationProperties.Name="{x:Bind ViewModel.CheckFixedText, Mode=OneWay}" />
+                        <Button Grid.Column="1" Content="Undo" Click="OnUndoLibraryCheck"
+                                AutomationProperties.AutomationId="LibraryCheckUndo"
+                                AutomationProperties.Name="Undo library check fixes" />
+                    </Grid>
+                    <TextBlock Text="{x:Bind ViewModel.CheckUndoMessage, Mode=OneWay}" TextWrapping="Wrap"
+                               Foreground="{StaticResource ThemeInkSoft}"
+                               Visibility="{x:Bind ViewModel.CheckUndoMessageVisibility, Mode=OneWay}"
+                               AutomationProperties.AutomationId="LibraryCheckUndoMessage"
+                               AutomationProperties.Name="{x:Bind ViewModel.CheckUndoMessage, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.CheckMessage, Mode=OneWay}" TextWrapping="Wrap"
+                               Foreground="{StaticResource ThemeInkSoft}"
+                               Visibility="{x:Bind ViewModel.CheckMessageVisibility, Mode=OneWay}"
+                               AutomationProperties.AutomationId="LibraryCheckClean"
+                               AutomationProperties.Name="{x:Bind ViewModel.CheckMessage, Mode=OneWay}" />
+                </StackPanel>
+
                 <!-- Search + the one list of games (B6): every game 626 can see, managed or not, in one
                      order. Managing is something a row has, not a lane it moves between. Gated on the FULL
                      set, not the filtered one: a search that matches nothing must keep its search box, or
@@ -239,6 +280,7 @@
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
                         <TextBlock Grid.Column="0" Text="ALL GAMES" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
                                    VerticalAlignment="Center" Foreground="{StaticResource ThemeInkSoft}" />
@@ -252,7 +294,13 @@
                                 Content="{x:Bind ViewModel.UpdatesEntryText, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.UpdatesEntryVisibility, Mode=OneWay}"
                                 ToolTipService.ToolTip="{x:Bind ViewModel.UpdatesEntryTooltip, Mode=OneWay}" />
-                        <TextBox Grid.Column="2" Width="220" PlaceholderText="Search games…"
+                        <Button Grid.Column="2" Click="OnRunLibraryCheck" VerticalAlignment="Center"
+                                Content="Check my library"
+                                IsEnabled="{x:Bind ViewModel.CheckRunEnabled, Mode=OneWay}"
+                                AutomationProperties.AutomationId="LibraryCheckRun"
+                                AutomationProperties.Name="Check my library"
+                                ToolTipService.ToolTip="Compare your library against what is on disk and fix what drifted." />
+                        <TextBox Grid.Column="3" Width="220" PlaceholderText="Search games…"
                                  AutomationProperties.AutomationId="LibrarySearchBox"
                                  AutomationProperties.Name="Search games"
                                  Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />

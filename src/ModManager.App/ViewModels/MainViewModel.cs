@@ -5184,14 +5184,15 @@ public sealed partial class MainViewModel : ObservableObject
     /// locator lookup. This constructor already takes 14 concrete services and is the reason nothing
     /// here can be tested; a fifteenth would make that worse, and a locator call would hide the
     /// dependency entirely. MainWindow has already resolved it — let it hand it over.</para></summary>
-    public async Task SaveRegistrationAsync(
+    /// <returns>True when the edit saved.</returns>
+    public async Task<bool> SaveRegistrationAsync(
         Services.RegistrationRepairService repair, GameEntry stored, GameEntry proposed, bool moveDataDir)
     {
         // A move runs for minutes behind an apparently-idle window with no Stop, so re-clicking is
         // exactly what someone will do — and a second run's first act is to delete the first run's
         // staging folder (the path is deterministic), which fails run #1 with a verify error. Nothing
         // is lost, but it is a baffling failure on the one operation that cannot be stopped.
-        if (RefuseIfBusy()) return;
+        if (RefuseIfBusy()) return false;
         IsBusy = true;
         try
         {
@@ -5209,8 +5210,9 @@ public sealed partial class MainViewModel : ObservableObject
             // one, which is why their message survives already.
             if (outcome.Saved) await LoadAsync();
             AnswerStatus(outcome.Message);
+            return outcome.Saved;
         }
-        catch (Exception e) { AnswerStatus(ErrorRemedy.Describe(e)); }
+        catch (Exception e) { AnswerStatus(ErrorRemedy.Describe(e)); return false; }
         finally { IsBusy = false; }
     }
 

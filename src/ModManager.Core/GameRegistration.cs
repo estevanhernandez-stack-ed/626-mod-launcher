@@ -60,6 +60,14 @@ public static class GameRegistration
         return entry;
     }
 
+    /// <summary>The entry as Re-scan would leave it: a copy with detection applied, nothing persisted.</summary>
+    public static GameEntry Redetected(GameEntry before)
+    {
+        var copy = before.CloneShallow();
+        Apply(Detect(before), copy);
+        return copy;
+    }
+
     /// <summary>Re-run mod-location and launcher detection for an existing game (after Mod Engine 2
     /// or Seamless Co-op is installed, or for a game added before detection existed). Persists and
     /// returns it, or null when there is no such game.</summary>

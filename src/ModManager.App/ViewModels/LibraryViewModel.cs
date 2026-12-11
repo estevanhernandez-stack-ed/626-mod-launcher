@@ -8,6 +8,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 using ModManager.App.Services;
 using ModManager.Core;
 using ModManager.Core.Library;
+using ModManager.Core.LibraryCheck;
 using ModManager.Core.Loaders;
 using ModManager.Core.Recency;
 
@@ -263,6 +264,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     // The full, unfiltered MANAGED row set — the recent strip and OpenGameById read it.
     private readonly List<GameLibraryRowViewModel> _allRows = new();
     private readonly HintsService _hints;
+    private readonly LibraryCheckService _check;
 
     /// <summary>The Library's one onboarding hint slot (null hides it). Re-picked on every load and
     /// whenever a hint is dismissed or Settings brings them back.</summary>
@@ -365,6 +367,150 @@ public sealed partial class LibraryViewModel : ObservableObject
     /// view swap, exactly as it does for <see cref="GameOpened"/>.</summary>
     public void RequestUpdatesView() => UpdatesRequested?.Invoke();
 
+    // ---------- Library check ----------
+
+    private bool _checkRunning;
+    private string _checkMessage = "";
+    private string _checkUndoMessage = "";
+
+    /// <summary>Raised after a fix that moved or removed a game succeeded. The shell reloads the game view and
+    /// the home, the same reload the Game setup repair does. RegistrationRepairService never raises RegistryChanged.</summary>
+    public event Action? LibraryCheckReloadRequested;
+    /// <summary>Repaint the home only: the change already reloaded the rest of the app.</summary>
+    public event Action? LibraryRefreshRequested;
+
+    public IReadOnlyList<ModManager.Core.LibraryCheck.LibraryFinding> CheckOffered => _check.LatestResult.Offered;
+
+    public string CheckNoticeText => CheckOffered.Count == 1
+        ? "626 found 1 thing to fix in your library."
+        : $"626 found {CheckOffered.Count} things to fix in your library.";
+    public Visibility CheckNoticeVisibility => CheckOffered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public string CheckFixedText
+    {
+        get
+        {
+            var fixes = _check.LatestResult.QuietApplied;
+            if (fixes.Count == 0) return "";
+            if (fixes.Count == 1) return $"626 corrected 1 game: {QuietSentence(fixes[0])}";
+            return $"626 corrected {fixes.Count} games: {string.Join(", ", fixes.Select(f => f.GameName))}.";
+        }
+    }
+
+    private static string QuietSentence(LibraryCheckNotice n) => n.Fix.Kind switch
+    {
+        ModManager.Core.LibraryCheck.LibraryFindingKinds.StoreMismatch => $"{n.GameName} launches through the Xbox app.",
+        ModManager.Core.LibraryCheck.LibraryFindingKinds.ManifestRelink => $"{n.GameName} is linked to its current game definition.",
+        _ => n.Sentence,
+    };
+
+    public Visibility CheckFixedVisibility => _check.LatestResult.QuietApplied.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>The answer to a forced run that found nothing ("Your library matches the disk.").</summary>
+    public string CheckMessage => _checkMessage;
+    public Visibility CheckMessageVisibility => _checkMessage.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    /// <summary>The sentence an undo gave back when it declined.</summary>
+    public string CheckUndoMessage => _checkUndoMessage;
+    public Visibility CheckUndoMessageVisibility => _checkUndoMessage.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+
+    public bool CheckRunEnabled => !_checkRunning;
+
+    public string GameNameFor(string gameId)
+        => _svc.LoadRegistry().Games.FirstOrDefault(g => g.Id == gameId)?.GameName ?? gameId;
+
+    private void OnCheckChanged()
+    {
+        RefreshCheck();
+        // A fix changed the registry under the rows (store badge, launch targets): repaint them.
+        Load();
+    }
+
+    private void RefreshCheck()
+    {
+        OnPropertyChanged(nameof(CheckOffered));
+        OnPropertyChanged(nameof(CheckNoticeText));
+        OnPropertyChanged(nameof(CheckNoticeVisibility));
+        OnPropertyChanged(nameof(CheckFixedText));
+        OnPropertyChanged(nameof(CheckFixedVisibility));
+        OnPropertyChanged(nameof(CheckMessage));
+        OnPropertyChanged(nameof(CheckMessageVisibility));
+        OnPropertyChanged(nameof(CheckUndoMessage));
+        OnPropertyChanged(nameof(CheckUndoMessageVisibility));
+        OnPropertyChanged(nameof(CheckRunEnabled));
+    }
+
+    /// <summary>"Check my library": a forced pass, then the answer on screen.</summary>
+    public async Task RunCheckAsync()
+    {
+        if (_checkRunning) return;
+        _checkRunning = true;
+        _checkMessage = "";
+        _checkUndoMessage = "";
+        RefreshCheck();
+        try
+        {
+            var result = await _check.RunAsync(forced: true);
+            if (result.Ran && result.Offered.Count == 0 && result.QuietApplied.Count == 0)
+                _checkMessage = "Your library matches the disk.";
+        }
+        catch (Exception e)
+        {
+            AppDiagnostics.Log("library-check", e);
+            _checkMessage = ErrorRemedy.Describe(e, "Couldn't check the library");
+        }
+        finally
+        {
+            _checkRunning = false;
+            RefreshCheck();
+        }
+    }
+
+    /// <summary>Undo every quiet fix of the pass. Shows the first refusal sentence, if any.</summary>
+    public void UndoQuietFixes()
+    {
+        _checkUndoMessage = "";
+        var refusals = new List<string>();
+        foreach (var n in _check.LatestResult.QuietApplied.ToList())
+        {
+            var outcome = _check.Undo(n.Fix.Id);
+            if (outcome.Status != LibraryCheckUndoStatus.Ok) refusals.Add(outcome.Message);
+        }
+        _checkUndoMessage = string.Join(" ", refusals);
+        RefreshCheck();
+        Load();
+    }
+
+    /// <summary>Apply one finding. Null on success, else the sentence to show on the row.</summary>
+    public async Task<string?> ApplyFindingAsync(ModManager.Core.LibraryCheck.LibraryFinding finding)
+    {
+        var error = await _check.ApplyAsync(finding);
+        // A move already reloaded through Game setup's save; only the home's rows need repainting.
+        if (error is null && finding.Kind == ModManager.Core.LibraryCheck.LibraryFindingKinds.Moved)
+            LibraryRefreshRequested?.Invoke();
+        return error;
+    }
+
+    public void SkipFinding(ModManager.Core.LibraryCheck.LibraryFinding finding) => _check.Skip(finding);
+
+    /// <summary>Remove a missing game from 626: the same registry removal as the Remove game menu. Mod files
+    /// are never touched. Null on success.</summary>
+    public async Task<string?> RemoveFindingAsync(ModManager.Core.LibraryCheck.LibraryFinding finding)
+    {
+        try
+        {
+            await Task.Run(() => _svc.RemoveGame(finding.GameId));
+        }
+        catch (Exception e)
+        {
+            AppDiagnostics.Log("library-check", e);
+            return ErrorRemedy.Describe(e, "Couldn't remove that game, so nothing was changed");
+        }
+        _check.Skip(finding);   // drops it from the offered list; the game is gone either way
+        LibraryCheckReloadRequested?.Invoke();
+        return null;
+    }
+
     /// <summary>Open a game by id — the Updates directory's Open game button. Routes through the same
     /// <see cref="OpenGame"/> path a library row uses (set active, then raise GameOpened); an id that
     /// isn't in the library is simply ignored.</summary>
@@ -396,9 +542,10 @@ public sealed partial class LibraryViewModel : ObservableObject
     public event Action? UpdatesRequested;
 
     public LibraryViewModel(LauncherService svc, IStoreLibrary store, PatchDayDetector patchDay,
-        DirectInjectService direct, SteamService steam, HintsService hints)
+        DirectInjectService direct, SteamService steam, HintsService hints, LibraryCheckService check)
     {
         _svc = svc;
+        _check = check;
         _hints = hints;
         _hints.Changed += (_, _) => RefreshHint();
         _store = store;
@@ -407,6 +554,11 @@ public sealed partial class LibraryViewModel : ObservableObject
         _steam = steam;
         _covers = new CoverCache(store);
         _dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
+        // The check raises Changed on a worker thread; everything below touches bound state.
+        _check.Changed += (_, _) =>
+        {
+            if (_dispatcher is null) RefreshCheck(); else _dispatcher.TryEnqueue(OnCheckChanged);
+        };
     }
 
     /// <summary>Read the registry, build every row via the Core builder wired to the real lookups,

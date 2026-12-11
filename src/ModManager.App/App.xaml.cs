@@ -76,6 +76,7 @@ public partial class App : Application
                 services.AddSingleton<Services.ModNameIndexSource>();
                 // Registration repair: previews what an edit would do and applies it, move-before-write.
                 services.AddSingleton<Services.RegistrationRepairService>();
+                services.AddSingleton<Services.LibraryCheckService>();
                 services.AddSingleton<Services.ProfileArchiveBuilder>();
                 services.AddSingleton<Services.HeldBackupsService>();
                 // The contribution sink loaded plugins register their mod sources into. Empty when no
@@ -187,6 +188,38 @@ public partial class App : Application
         // pick it up without a restart — deliberately independent of connect/plugin consent, since the
         // client_id must exist BEFORE the user connects. Fire-and-forget; failures are swallowed.
         _ = RefreshNexusOAuthConfigAsync();
+
+        // Library check: daily, quiet, after the first load has settled so it never races it. Findings the
+        // check applies reach the library through LibraryCheckService.Changed. Fire-and-forget; a failure is
+        // logged and never blocks anything.
+        _ = RunLibraryCheckAsync(shell);
+    }
+
+    private static async Task RunLibraryCheckAsync(MainWindow shell)
+    {
+        try
+        {
+            var check = AppHost.Services.GetRequiredService<LibraryCheckService>();
+            check.OperationInProgress = () => shell.ViewModel.IsBusy;
+            // A moved game goes through Game setup's own save (refuses while busy, holds busy through the move,
+            // reloads after), on the UI thread where that view model lives.
+            var repair = AppHost.Services.GetRequiredService<RegistrationRepairService>();
+            check.MoveExecutor = (stored, proposed) =>
+            {
+                var done = new TaskCompletionSource<bool>();
+                if (!shell.DispatcherQueue.TryEnqueue(async () =>
+                    {
+                        try { done.SetResult(await shell.ViewModel.SaveRegistrationAsync(repair, stored, proposed, moveDataDir: true)); }
+                        catch (Exception e) { done.SetException(e); }
+                    }))
+                    done.SetResult(false);
+                return done.Task;
+            };
+            shell.DispatcherQueue.TryEnqueue(check.LoadRecent);
+            await Task.Delay(TimeSpan.FromSeconds(8)).ConfigureAwait(false);
+            await check.RunAsync(forced: false).ConfigureAwait(false);
+        }
+        catch (Exception e) { AppDiagnostics.Log("library-check", e); }
     }
 
     // Task 10 background refresh glue: NexusOAuthConfigSource.RefreshAsync doesn't know about
