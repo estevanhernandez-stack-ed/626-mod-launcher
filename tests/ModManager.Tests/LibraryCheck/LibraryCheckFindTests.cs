@@ -36,7 +36,7 @@ public class LibraryCheckFindTests : IDisposable
     private static GameRegistry Reg(params GameEntry[] games) => new() { Games = games.ToList() };
 
     private static IReadOnlyList<LibraryFinding> Find(GameRegistry r, params GameManifestEntry[] m)
-        => Core.LibraryCheck.LibraryCheck.Find(r, m, Array.Empty<InstalledGame>());
+        => LibraryChecker.Find(r, m, Array.Empty<InstalledGame>());
 
     // --- store-mismatch -------------------------------------------------------------------------------
 

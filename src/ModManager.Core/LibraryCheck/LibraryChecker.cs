@@ -8,7 +8,7 @@ namespace ModManager.Core.LibraryCheck;
 /// reading the folders the entries name; it never writes and never mutates an entry (proposed fixes are copies).
 /// Findings come back in registry order.
 /// </summary>
-public static class LibraryCheck
+public static class LibraryChecker
 {
     public static IReadOnlyList<LibraryFinding> Find(
         GameRegistry registry, IReadOnlyList<GameManifestEntry> manifest, IReadOnlyList<InstalledGame> installed)
