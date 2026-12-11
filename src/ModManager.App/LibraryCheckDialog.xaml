@@ -20,7 +20,8 @@
     </ContentDialog.Title>
 
     <!-- The dialog's own buttons are unused: this repo gives them no ids, so Apply all and Close live in the content. -->
-    <StackPanel Spacing="{StaticResource SpaceM}" Width="520">
+    <!-- 460, as DiscoveryReviewDialog: a ContentDialog gives its content about 500, and 520 clipped the paths and Close. -->
+    <StackPanel Spacing="{StaticResource SpaceM}" Width="460">
         <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <ItemsControl x:Name="RowList">
                 <ItemsControl.ItemTemplate>

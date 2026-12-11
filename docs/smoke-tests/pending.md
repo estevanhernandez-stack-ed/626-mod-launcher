@@ -3209,3 +3209,11 @@ Run on a machine with a Game Pass game, a Steam game and a spare library folder.
 6. **Apply all and errors.** With two applyable findings, Apply all applies both. With the game running, Apply answers on the row ("<game> is running. Close it, then try again.") and changes nothing.
 7. **Clean library.** With nothing wrong, Check my library shows `LibraryCheckClean` ("Your library matches the disk.") and the button re-enables.
 8. **UIA walk of every new id.** `LibraryCheckNotice`, `LibraryCheckReview`, `LibraryCheckFixed`, `LibraryCheckUndo`, `LibraryCheckUndoMessage`, `LibraryCheckRun`, `LibraryCheckClean`, then in the dialog `LibraryCheckApplyAll`, `LibraryCheckClose` and each `LibraryCheckFinding|Apply|Skip|Remove|RemoveNote|RemoveConfirm|Error.<gameId>.<kind>`. Row ids sit on labels and buttons, never a panel.
+
+**Results, 2026-12-10, Neb, PR #454 head built with `-p:Version=0.30.0`, real library (19 games), `games.json` backed up first and byte-identical after:**
+
+- First launch: the startup run fired at ~8 s, offered 2 `missing` (Spider-Man 2, Monster Hunter Wilds; G: is connected, the folders really are gone), applied nothing quietly, wrote no backup. `library-check.json` written camelCase with `lastRunUtc`. PASS.
+- Second launch inside 24 h: no notice (debounce). Check my library ran anyway and raised the notice. PASS (step 7's clean line not exercisable here; the library isn't clean).
+- Review dialog: walked live, every id above on Text/Button elements: `LibraryCheckFinding.<id>.missing`, `LibraryCheckRemove.*`, `LibraryCheckSkip.*`, `LibraryCheckApplyAll` (disabled with nothing applyable), `LibraryCheckClose`, and after Remove from 626 `LibraryCheckRemoveNote.*` and `LibraryCheckRemoveConfirm.*`. Closed without confirming; nothing removed. PASS.
+- **Found and fixed:** the dialog content was 520 wide, past a ContentDialog's ~500, clipping long paths and the Close button. Now 460, as `DiscoveryReviewDialog`; re-shot, both wrap and fit.
+- Still open: steps 1, 2, 3, 5, 6 (need a staged Game Pass id, a new loader, a moved library, a restart after Skip, a running game). `LibraryCheckFixed` / `LibraryCheckUndo` / `LibraryCheckClean` not walked: no quiet fix and no clean state on this library.
