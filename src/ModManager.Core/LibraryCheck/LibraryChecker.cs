@@ -16,8 +16,15 @@ public static class LibraryChecker
         var findings = new List<LibraryFinding>();
         foreach (var game in registry.Games)
         {
-            if (StoreMismatch(game) is { } mismatch) findings.Add(mismatch);
+            var mismatch = StoreMismatch(game);
+            if (mismatch is not null) findings.Add(mismatch);
             if (ManifestRelink(game, manifest) is { } relink) findings.Add(relink);
+            if (string.IsNullOrWhiteSpace(game.GameRoot)) continue;
+            if (Directory.Exists(game.GameRoot))
+            {
+                if (mismatch is null && LaunchStale(game) is { } stale) findings.Add(stale);
+            }
+            else findings.Add(Moved(game, installed) ?? Missing(game));
         }
         return findings;
     }
@@ -74,6 +81,65 @@ public static class LibraryChecker
             LibraryFindingTier.Quiet, proposed,
             string.Join("|", LibraryFindingKinds.ManifestRelink, game.ManifestId, target.Id));
     }
+
+    private static LibraryFinding? LaunchStale(GameEntry game)
+    {
+        var proposed = GameRegistration.Redetected(game);
+        if (SameTargets(game.LaunchTargets, proposed.LaunchTargets) && SameLocations(game.ModLocations, proposed.ModLocations))
+            return null;
+        return new LibraryFinding(
+            game.Id, LibraryFindingKinds.LaunchStale,
+            $"626 found a different way to launch {game.GameName} than the one it has saved.",
+            "Use what's on disk now, the same as Re-scan.",
+            LibraryFindingTier.Offered, proposed,
+            string.Join("|", LibraryFindingKinds.LaunchStale,
+                string.Join(";", proposed.LaunchTargets.Select(t => $"{t.Label}>{t.Kind}>{t.Target}>{t.Args}")),
+                string.Join(";", proposed.ModLocations.Select(l => l.Path))));
+    }
+
+    private static bool SameTargets(IReadOnlyList<LaunchTarget> a, IReadOnlyList<LaunchTarget> b)
+        => a.Count == b.Count && a.Zip(b).All(p =>
+            p.First.Label == p.Second.Label && p.First.Kind == p.Second.Kind
+            && string.Equals(p.First.Target, p.Second.Target, StringComparison.OrdinalIgnoreCase)
+            && (p.First.Args ?? "") == (p.Second.Args ?? ""));
+
+    private static bool SameLocations(IReadOnlyList<ModLocation> a, IReadOnlyList<ModLocation> b)
+        => a.Count == b.Count && a.Zip(b).All(p =>
+            string.Equals(p.First.Path, p.Second.Path, StringComparison.OrdinalIgnoreCase));
+
+    private static LibraryFinding? Moved(GameEntry game, IReadOnlyList<InstalledGame> installed)
+    {
+        var oldRoot = DataDirMove.Norm(game.GameRoot);
+        var hit = installed.FirstOrDefault(i =>
+            ((i.StoreKind == "steam" && Claims(i.AppId, game.SteamAppId))
+             || (i.StoreKind == EaInstallScan.StoreKind && Claims(i.AppId, game.EaContentId)))
+            && !string.IsNullOrWhiteSpace(i.InstallDir) && Directory.Exists(i.InstallDir)
+            && !string.Equals(DataDirMove.Norm(i.InstallDir), oldRoot, StringComparison.OrdinalIgnoreCase));
+        if (hit is null) return null;
+
+        var proposed = game.CloneShallow();
+        proposed.GameRoot = hit.InstallDir;
+        var plan = RegistrationChange.Plan(game, proposed);
+        var problem = $"{game.GameName}'s folder is gone from {game.GameRoot}, but it is installed at {hit.InstallDir}.";
+        var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
+
+        if (!plan.CanSave)
+            return new LibraryFinding(game.Id, LibraryFindingKinds.Moved,
+                $"{problem} 626 can't point it there yet: {string.Join(" ", plan.Blockers)}",
+                null, LibraryFindingTier.Offered, null, fingerprint);
+
+        var fix = $"Point it at {hit.InstallDir}.";
+        if (plan.DataDir is { } move)
+            fix += $" Its launcher data ({move.FileCount} {(move.FileCount == 1 ? "file" : "files")}) moves with it.";
+        return new LibraryFinding(game.Id, LibraryFindingKinds.Moved, problem, fix,
+            LibraryFindingTier.Offered, proposed, fingerprint);
+    }
+
+    private static LibraryFinding Missing(GameEntry game)
+        => new(game.Id, LibraryFindingKinds.Missing,
+            $"626 can't find {game.GameName}'s folder at {game.GameRoot}.",
+            null, LibraryFindingTier.Offered, null,
+            string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 
     private static bool Claims(string? manifestValue, string? gameValue)
         => !string.IsNullOrEmpty(manifestValue) && string.Equals(manifestValue, gameValue, StringComparison.Ordinal);

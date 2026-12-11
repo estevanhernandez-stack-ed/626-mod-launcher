@@ -36,7 +36,10 @@ public class LibraryCheckFindTests : IDisposable
     private static GameRegistry Reg(params GameEntry[] games) => new() { Games = games.ToList() };
 
     private static IReadOnlyList<LibraryFinding> Find(GameRegistry r, params GameManifestEntry[] m)
-        => LibraryChecker.Find(r, m, Array.Empty<InstalledGame>());
+        // These fixtures hand-build entries with no saved launch targets, so launch-stale would fire on them;
+        // that kind has its own tests (LibraryCheckDiskKindsTests). This file is about the store and manifest kinds.
+        => LibraryChecker.Find(r, m, Array.Empty<InstalledGame>())
+            .Where(f => f.Kind is LibraryFindingKinds.StoreMismatch or LibraryFindingKinds.ManifestRelink).ToList();
 
     // --- store-mismatch -------------------------------------------------------------------------------
 
