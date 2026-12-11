@@ -21,6 +21,10 @@ public static class EffectiveManifest
     /// <summary>The embedded manifest overlaid with the current remote (if any).</summary>
     public static GameManifest Current => Merge(EmbeddedGameManifest.Current, _remote);
 
+    /// <summary>True once a verified remote feed is in effect. Without it the manifest is the embedded snapshot
+    /// alone, so a game's manifestId missing from it says nothing about whether that entry still exists.</summary>
+    public static bool HasRemote => _remote is not null;
+
     /// <summary>Set (or clear, with null) the verified remote manifest. Bumps <see cref="Generation"/>.</summary>
     public static void SetRemote(GameManifest? remote)
     {

@@ -126,4 +126,36 @@ public class LibraryCheckReviewFixTests : IDisposable
 
         Assert.Equal(new[] { "q2", "q1" }, LibraryCheckLog.RecentQuiet(log, T0).Select(a => a.Id).ToArray());
     }
+    // --- An unplugged drive is not a deleted game ------------------------------------------------------------
+
+    private static string AbsentDriveRoot()
+    {
+        for (var c = 'Z'; c >= 'H'; c--)
+        {
+            var root = $"{c}:\\";
+            if (!Directory.Exists(root)) return root;
+        }
+        throw new InvalidOperationException("no free drive letter to stand in for an unplugged drive");
+    }
+
+    [Fact]
+    public void A_game_on_a_drive_that_is_not_connected_is_not_reported_missing()
+    {
+        var e = new GameEntry { Id = "mh", GameName = "Monster Hunter Wilds", Engine = "custom",
+            GameRoot = Path.Combine(AbsentDriveRoot(), "SteamLibrary", "steamapps", "common", "MonsterHunterWilds") };
+
+        Assert.Empty(LibraryChecker.Find(Reg(e), Array.Empty<GameManifestEntry>(), Array.Empty<InstalledGame>()));
+    }
+
+    [Fact]
+    public void A_game_on_an_offline_drive_that_a_store_lists_elsewhere_is_still_moved()
+    {
+        var newDir = Dir("lib", "MonsterHunterWilds");
+        var e = new GameEntry { Id = "mh", GameName = "Monster Hunter Wilds", Engine = "custom", SteamAppId = "2246340",
+            GameRoot = Path.Combine(AbsentDriveRoot(), "SteamLibrary", "steamapps", "common", "MonsterHunterWilds") };
+
+        var f = Assert.Single(LibraryChecker.Find(Reg(e), Array.Empty<GameManifestEntry>(),
+            new[] { new InstalledGame("steam", "2246340", "Monster Hunter Wilds", newDir) }));
+        Assert.Equal(LibraryFindingKinds.Moved, f.Kind);
+    }
 }

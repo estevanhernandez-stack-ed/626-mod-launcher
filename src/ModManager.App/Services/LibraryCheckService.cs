@@ -27,13 +27,12 @@ public sealed class LibraryCheckService
 {
     private readonly LauncherService _svc;
     private readonly IStoreLibrary _store;
-    private readonly RegistrationRepairService _repair;
     private readonly GameProcessProbe _probe = new();
     private readonly SemaphoreSlim _gate = new(1, 1);
 
-    public LibraryCheckService(LauncherService svc, IStoreLibrary store, RegistrationRepairService repair)
+    public LibraryCheckService(LauncherService svc, IStoreLibrary store)
     {
-        _svc = svc; _store = store; _repair = repair;
+        _svc = svc; _store = store;
     }
 
     /// <summary>The newest pass's result, for the UI to bind to. Starts as "not run".</summary>
@@ -46,13 +45,38 @@ public sealed class LibraryCheckService
     /// <summary>Raised (on a worker thread) after a run, apply, skip or undo changed what the library shows.</summary>
     public event EventHandler? Changed;
 
+    /// <summary>Runs a move for a <c>moved</c> finding through Game setup's own path
+    /// (<c>MainViewModel.SaveRegistrationAsync</c>): it refuses while 626 is busy, holds busy for the whole move so
+    /// nothing else touches the data folder mid-move, and reloads after. True when the move saved. Set by the App at
+    /// startup; null means moves are unavailable.</summary>
+    public Func<GameEntry, GameEntry, Task<bool>>? MoveExecutor { get; set; }
+
+    /// <summary>Load the last week's quiet fixes from the check log, so the one-line notice and its Undo survive a
+    /// restart. Call once at startup.</summary>
+    public void LoadRecent()
+    {
+        LatestResult = LatestResult with { QuietApplied = RecentQuiet() };
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
+
+    private IReadOnlyList<LibraryCheckNotice> RecentQuiet()
+    {
+        var names = _svc.LoadRegistry().Games.ToDictionary(g => g.Id, g => g.GameName, StringComparer.Ordinal);
+        return LibraryCheckLog.RecentQuiet(LibraryCheckLog.Read(LauncherService.DataRoot), DateTime.UtcNow)
+            .Where(a => names.ContainsKey(a.GameId))
+            .Select(a => new LibraryCheckNotice(a, names[a.GameId], ""))
+            .ToList();
+    }
+
     public async Task<LibraryCheckResult> RunAsync(bool forced, CancellationToken ct = default)
     {
         await _gate.WaitAsync(ct).ConfigureAwait(false);
         try
         {
             var result = await Task.Run(() => RunCore(forced, ct), ct).ConfigureAwait(false);
-            if (result.Ran) { LatestResult = result; Changed?.Invoke(this, EventArgs.Empty); }
+            // The home's quiet line reads the log (the last week), not just this pass, so a pass that fixed
+            // nothing new does not take away the Undo for the one before it.
+            if (result.Ran) { LatestResult = result with { QuietApplied = RecentQuiet() }; Changed?.Invoke(this, EventArgs.Empty); }
             return result;
         }
         finally { _gate.Release(); }
@@ -71,7 +95,7 @@ public sealed class LibraryCheckService
 
         var log = LibraryCheckLog.Read(root);
         var busy = OperationInProgress?.Invoke() == true;
-        var found = LibraryChecker.Find(registry, EffectiveManifest.Current.Games, installed)
+        var found = LibraryChecker.Find(registry, EffectiveManifest.Current.Games, installed, EffectiveManifest.HasRemote)
             .Where(f => !LibraryCheckApply.IsSkipped(log, f))
             .Where(f => !IsRunning(registry, f.GameId))
             .Where(f => !(busy && f.Kind is LibraryFindingKinds.LaunchStale or LibraryFindingKinds.Moved))
@@ -113,9 +137,18 @@ public sealed class LibraryCheckService
         {
             if (finding.Kind == LibraryFindingKinds.Moved)
             {
-                var outcome = await _repair.SaveAsync(stored, finding.Proposed, moveDataDir: true, progress: null).ConfigureAwait(false);
-                if (!outcome.Saved) return outcome.Message;
-                await Task.Run(() => LibraryCheckApply.RecordMoved(LauncherService.DataRoot, stored, finding.Proposed, DateTime.UtcNow)).ConfigureAwait(false);
+                // Rebuilt from the entry as it is NOW, changing only the folder: the finding's copy is as old as the
+                // pass, and saving it whole would revert anything edited since (a quiet relink from the same pass
+                // included). The disk is re-read too: the old folder may be back, the new one gone.
+                if (MoveExecutor is null) return "626 can't move games from here yet. Use Game setup.";
+                if (OperationInProgress?.Invoke() == true) return "Something else is still running. Give it a moment, then try again.";
+                var newRoot = finding.Proposed.GameRoot;
+                if (Directory.Exists(stored.GameRoot)) return $"{stored.GameName}'s folder is back where it was, so there is nothing to move.";
+                if (string.IsNullOrEmpty(newRoot) || !Directory.Exists(newRoot)) return $"626 can't find {stored.GameName} at {newRoot} any more.";
+                var proposed = stored.CloneShallow();
+                proposed.GameRoot = newRoot;
+                if (!await MoveExecutor(stored, proposed)) return "The move didn't happen. The status line says why.";
+                await Task.Run(() => LibraryCheckApply.RecordMoved(LauncherService.DataRoot, stored, proposed, DateTime.UtcNow)).ConfigureAwait(false);
             }
             else
             {
@@ -147,8 +180,7 @@ public sealed class LibraryCheckService
         var outcome = LibraryCheckApply.Undo(LauncherService.DataRoot, appliedId);
         if (outcome.Status == LibraryCheckUndoStatus.Ok)
         {
-            var r = LatestResult;
-            LatestResult = r with { QuietApplied = r.QuietApplied.Where(n => n.Fix.Id != appliedId).ToList() };
+            LatestResult = LatestResult with { QuietApplied = RecentQuiet() };
             Changed?.Invoke(this, EventArgs.Empty);
         }
         return outcome;

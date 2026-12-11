@@ -89,6 +89,7 @@ public sealed partial class MainWindow : Window
         _libraryVm.UpdatesRequested += ShowUpdates;
         // The library check moved or removed a game: the same reload the Game setup repair does after SaveAsync
         // (the game switcher and mod view first, then the home's rows).
+        _libraryVm.LibraryRefreshRequested += RefreshLibraryIfVisible;
         _libraryVm.LibraryCheckReloadRequested += async () =>
         {
             await ViewModel.LoadAsync();

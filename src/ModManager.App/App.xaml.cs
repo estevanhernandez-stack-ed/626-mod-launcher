@@ -201,6 +201,21 @@ public partial class App : Application
         {
             var check = AppHost.Services.GetRequiredService<LibraryCheckService>();
             check.OperationInProgress = () => shell.ViewModel.IsBusy;
+            // A moved game goes through Game setup's own save (refuses while busy, holds busy through the move,
+            // reloads after), on the UI thread where that view model lives.
+            var repair = AppHost.Services.GetRequiredService<RegistrationRepairService>();
+            check.MoveExecutor = (stored, proposed) =>
+            {
+                var done = new TaskCompletionSource<bool>();
+                if (!shell.DispatcherQueue.TryEnqueue(async () =>
+                    {
+                        try { done.SetResult(await shell.ViewModel.SaveRegistrationAsync(repair, stored, proposed, moveDataDir: true)); }
+                        catch (Exception e) { done.SetException(e); }
+                    }))
+                    done.SetResult(false);
+                return done.Task;
+            };
+            shell.DispatcherQueue.TryEnqueue(check.LoadRecent);
             await Task.Delay(TimeSpan.FromSeconds(8)).ConfigureAwait(false);
             await check.RunAsync(forced: false).ConfigureAwait(false);
         }

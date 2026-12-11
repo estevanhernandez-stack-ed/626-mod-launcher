@@ -27,9 +27,25 @@ public static class LibraryChecker
             {
                 if (mismatch is null && LaunchStale(game) is { } stale) findings.Add(stale);
             }
-            else findings.Add(Moved(game, installed) ?? Missing(game));
+            else if (Moved(game, installed) is { } moved) findings.Add(moved);
+            // An unplugged drive, a sleeping USB disk or an offline share looks exactly like a deleted game. Only a
+            // folder gone from a volume that IS there is missing; otherwise say nothing until the drive is back.
+            else if (VolumeConnected(game.GameRoot)) findings.Add(Missing(game));
         }
         return findings;
+    }
+
+    private static bool VolumeConnected(string gameRoot)
+    {
+        try
+        {
+            var root = Path.GetPathRoot(Path.GetFullPath(gameRoot));
+            return !string.IsNullOrEmpty(root) && Directory.Exists(root);
+        }
+        catch (Exception e) when (e is ArgumentException or NotSupportedException or IOException or System.Security.SecurityException)
+        {
+            return false;
+        }
     }
 
     private static LibraryFinding? StoreMismatch(GameEntry game, IReadOnlyList<InstalledGame> installed)

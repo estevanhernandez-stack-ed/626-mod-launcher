@@ -376,6 +376,8 @@ public sealed partial class LibraryViewModel : ObservableObject
     /// <summary>Raised after a fix that moved or removed a game succeeded. The shell reloads the game view and
     /// the home, the same reload the Game setup repair does. RegistrationRepairService never raises RegistryChanged.</summary>
     public event Action? LibraryCheckReloadRequested;
+    /// <summary>Repaint the home only: the change already reloaded the rest of the app.</summary>
+    public event Action? LibraryRefreshRequested;
 
     public IReadOnlyList<ModManager.Core.LibraryCheck.LibraryFinding> CheckOffered => _check.LatestResult.Offered;
 
@@ -483,8 +485,9 @@ public sealed partial class LibraryViewModel : ObservableObject
     public async Task<string?> ApplyFindingAsync(ModManager.Core.LibraryCheck.LibraryFinding finding)
     {
         var error = await _check.ApplyAsync(finding);
+        // A move already reloaded through Game setup's save; only the home's rows need repainting.
         if (error is null && finding.Kind == ModManager.Core.LibraryCheck.LibraryFindingKinds.Moved)
-            LibraryCheckReloadRequested?.Invoke();
+            LibraryRefreshRequested?.Invoke();
         return error;
     }
 
