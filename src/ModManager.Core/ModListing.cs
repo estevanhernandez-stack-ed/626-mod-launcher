@@ -103,6 +103,9 @@ public static class ModListing
                 // permission: "nothing declared that it needs this" and "nothing needs this" are
                 // different claims, and only the second one makes a toggle safe.
                 ReadOnly = state != LibraryState.Idle,
+                // A Bethesda game's own Data folder (Video, ShaderCache): the one game-file mark, so every guard
+                // that reads Mod.IsBase keeps it in place.
+                IsBase = BaseGameFiles.IsBethesdaBaseFolder(ctx.Game.Engine, lib.Key),
                 Description = DescribeLibrary(state, dependents, enabled),
             });
         }
