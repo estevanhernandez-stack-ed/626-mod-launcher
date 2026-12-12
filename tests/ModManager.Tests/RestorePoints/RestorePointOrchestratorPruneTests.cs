@@ -74,7 +74,7 @@ public class RestorePointOrchestratorPruneTests : IDisposable
         File.WriteAllText(Path.Combine(fwDir, "install.json"), System.Text.Json.JsonSerializer.Serialize(
             new FrameworkInstallManifest("ue4ss", "UE4SS", "team", win64, new[] { "dwmapi.dll", "ue4ss/UE4SS.dll" }, Installed, null),
             new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
-        Put(Path.Combine(data, "metadata.json"), "{\"v\":1}");
+        Put(Path.Combine(data, "metadata.json"), "{\"v\":{\"nexusModId\":1}}");
         return Wire(g, win64, data);
     }
 

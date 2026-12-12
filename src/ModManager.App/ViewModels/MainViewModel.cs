@@ -938,7 +938,17 @@ public sealed partial class MainViewModel : ObservableObject
     {
         _reloadsInFlight++;
         try { await ReloadModsCoreAsync(); }
-        finally { _reloadsInFlight--; }
+        finally { _reloadsInFlight--; ReportDamagedFiles(); }
+    }
+
+    // #458: a state file that wouldn't parse was set aside (kept as <file>.corrupt-<UTC>), or one that couldn't be
+    // read is held so nothing saves over it. Say so once, and leave the full path in the error log.
+    private void ReportDamagedFiles()
+    {
+        var notices = ModManager.Core.Persistence.DamagedFiles.TakeNotices();
+        foreach (var n in notices)
+            AppDiagnostics.Log("damaged-file", $"{ModManager.Core.Persistence.DamagedFiles.Sentence(n)} ({n.AsidePath ?? n.Path})");
+        if (notices.Count > 0) AnswerStatus(ModManager.Core.Persistence.DamagedFiles.Sentence(notices[^1]));
     }
 
     private async Task ReloadModsCoreAsync()

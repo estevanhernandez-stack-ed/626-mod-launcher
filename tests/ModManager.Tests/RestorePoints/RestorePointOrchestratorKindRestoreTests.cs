@@ -91,7 +91,7 @@ public class RestorePointOrchestratorKindRestoreTests : IDisposable
         };
         Directory.CreateDirectory(Path.Combine(root, "Pal", "Content", "Paks", "~mods"));
         RegisterFramework(g, "ue4ss", win64, Ue4ssFiles, Installed);
-        Put(Path.Combine(data, "metadata.json"), "{\"v\":1}");
+        Put(Path.Combine(data, "metadata.json"), "{\"v\":{\"nexusModId\":1}}");
         return Wire(g, root, win64, luaMods, data);
     }
 
@@ -119,7 +119,7 @@ public class RestorePointOrchestratorKindRestoreTests : IDisposable
         Put(Path.Combine(fx.Win64, "dwmapi.dll"), "PROXY-V2");
         Put(Path.Combine(fx.Win64, "xinput1_3.dll"), "PROXY2-V2");
         Put(Path.Combine(fx.Win64, "ue4ss", "UE4SS-settings.ini"), "cfg=2");
-        Put(Path.Combine(fx.Data, "metadata.json"), "{\"v\":2}");
+        Put(Path.Combine(fx.Data, "metadata.json"), "{\"v\":{\"nexusModId\":2}}");
     }
 
     private string Points => Path.Combine(DataRoot, "restore-points");
@@ -352,7 +352,7 @@ public class RestorePointOrchestratorKindRestoreTests : IDisposable
     // ---- a framework that is stepped aside, moved, or no longer lists the file is not written ----
 
     // metadata.json is merged, so it is compared by value, not bytes.
-    private static int MetaV(Fx fx) => Read(Path.Combine(fx.Data, "metadata.json"))["v"]!.GetValue<int>();
+    private static int MetaV(Fx fx) => Read(Path.Combine(fx.Data, "metadata.json"))["v"]!["nexusModId"]!.GetValue<int>();
 
     private static string Holding(Fx fx) => Path.Combine(fx.Data, "frameworks", "ue4ss", FrameworkRegistry.DisabledProxyDir);
 
@@ -510,8 +510,10 @@ public class RestorePointOrchestratorKindRestoreTests : IDisposable
     }
 
     [Fact]
-    public async Task A_launcher_data_file_that_is_not_a_keyed_map_is_replaced_whole_and_the_note_names_it()
+    public async Task A_damaged_metadata_file_is_set_aside_with_its_bytes_and_the_restore_puts_the_points_copy_back()
     {
+        // #458: metadata.json that isn't a keyed map is damaged by the real shape, so the restore's own listing
+        // sets it aside (kept, never deleted) before the overlay runs, and the point's copy lands in place.
         var fx = Ue4ss();
         var ts = await Capture(fx);
         Put(Path.Combine(fx.Data, "metadata.json"), "[1,2,3]");
@@ -519,8 +521,9 @@ public class RestorePointOrchestratorKindRestoreTests : IDisposable
         var r = await fx.Orch.RestoreAsync(ts, default, Snap1);
 
         Assert.True(r.Ok, r.RefusedReason);
-        Assert.Equal("{\"v\":1}", File.ReadAllText(Path.Combine(fx.Data, "metadata.json")));
-        Assert.Contains(r.Warnings, w => w.Contains("metadata.json") && w.Contains("replaced"));
+        Assert.Equal("{\"v\":{\"nexusModId\":1}}", File.ReadAllText(Path.Combine(fx.Data, "metadata.json")));
+        var aside = Assert.Single(Directory.GetFiles(fx.Data, "metadata.json.corrupt-*"));
+        Assert.Equal("[1,2,3]", File.ReadAllText(aside));
     }
 
     // ---- refusals touch nothing ----
