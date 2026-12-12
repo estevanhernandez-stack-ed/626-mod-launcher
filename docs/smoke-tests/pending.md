@@ -3229,3 +3229,14 @@ Steam app id, and the Steam library capsule is the real 2:3 box art. No crop of 
   in Jump back in.
 - [ ] An EA game whose manifest entry has no Steam id keeps its placeholder.
 - [ ] An unmanaged EA install in the discovery lane shows the poster once it has been fetched.
+
+## Damaged state files are set aside, never saved over (#458)
+
+Core tests cover every store (`DamagedFilesTests`). The live steps still to walk, on a throwaway game, never a real library:
+
+- [ ] Replace the game's `metadata.json` with `{"broken` and open the game in 626. Expected: the status line reads
+  "626 found a damaged metadata.json and set it aside as metadata.json.corrupt-<UTC>. It starts fresh; the old copy is
+  kept.", the `.corrupt-` file holds `{"broken`, and `app-errors.log` has a `damaged-file` line with the full path.
+- [ ] Hold `metadata.json` open with no sharing (PowerShell `[IO.File]::Open(..., 'Open', 'Read', 'None')`) and refresh.
+  Expected: "626 couldn't read metadata.json, so it won't save over it until it can." Matching a mod to Nexus fails
+  with that sentence and leaves the file unchanged. Close the handle, refresh, and saves work again.

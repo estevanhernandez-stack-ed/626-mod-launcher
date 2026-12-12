@@ -50,16 +50,12 @@ public sealed class LibraryCheckLog
 
     public static LibraryCheckLog Read(string dataRoot)
     {
-        try
-        {
-            var path = PathFor(dataRoot);
-            if (!File.Exists(path)) return new LibraryCheckLog();
-            var log = JsonSerializer.Deserialize<LibraryCheckLog>(File.ReadAllText(path), Opts) ?? new LibraryCheckLog();
-            log.Applied ??= new();
-            log.Skipped ??= new();
-            return log;
-        }
-        catch { return new LibraryCheckLog(); }
+        // A damaged log is set aside and a locked one held, never read as empty and written over (#458).
+        var log = Persistence.DamagedFiles.Read(PathFor(dataRoot),
+            t => JsonSerializer.Deserialize<LibraryCheckLog>(t, Opts), () => new LibraryCheckLog());
+        log.Applied ??= new();
+        log.Skipped ??= new();
+        return log;
     }
 
     /// <summary>Read, change and write the log as one step within this process.</summary>
@@ -69,6 +65,7 @@ public sealed class LibraryCheckLog
         {
             var log = Read(dataRoot);
             var r = change(log);
+            Persistence.DamagedFiles.EnsureWritable(PathFor(dataRoot));
             AtomicJson.WriteJsonAtomic(PathFor(dataRoot), log);
             return r;
         }

@@ -57,7 +57,7 @@ public class RestorePointOrchestratorRestoreJournalTests : IDisposable
         Put(Path.Combine(root, "doorstop_config.ini"), "enabled=true");
         var data = Path.Combine(DataRoot, "_626mods", "valheim");
         Directory.CreateDirectory(data);
-        Put(Path.Combine(data, "metadata.json"), "{\"v\":1}");
+        Put(Path.Combine(data, "metadata.json"), "{\"v\":{\"nexusModId\":1}}");
         var g = new GameEntry
         {
             Id = "valheim", GameName = "Valheim", Engine = "bepinex", GameRoot = root, DataDir = data,
@@ -85,12 +85,12 @@ public class RestorePointOrchestratorRestoreJournalTests : IDisposable
     private static void CarryOn(Fx fx)
     {
         Put(Path.Combine(fx.Root, "winhttp.dll"), "WINHTTP-V2");
-        Put(Path.Combine(fx.Data, "metadata.json"), "{\"v\":2}");
+        Put(Path.Combine(fx.Data, "metadata.json"), "{\"v\":{\"nexusModId\":2}}");
     }
 
     // The overlay re-serializes merged JSON, so compare the value, not the bytes.
     private static int Meta(Fx fx)
-        => System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(fx.Data, "metadata.json")))!["v"]!.GetValue<int>();
+        => System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(fx.Data, "metadata.json")))!["v"]!["nexusModId"]!.GetValue<int>();
 
     private static string Journal(string dataRoot) => RestoreJournal.PathFor(dataRoot);
 

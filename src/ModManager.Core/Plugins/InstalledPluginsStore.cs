@@ -19,15 +19,14 @@ public static class InstalledPluginsStore
 
     public static IReadOnlyDictionary<string, string> Read(string path)
     {
-        try
-        {
-            if (!File.Exists(path)) return new Dictionary<string, string>();
-            var file = JsonSerializer.Deserialize<File_>(File.ReadAllText(path), Json);
-            return file?.Versions ?? new Dictionary<string, string>();
-        }
-        catch { return new Dictionary<string, string>(); }
+        // A damaged record is set aside and a locked one held, never read as empty and written over (#458).
+        return Persistence.DamagedFiles.Read<IReadOnlyDictionary<string, string>>(path,
+            t => JsonSerializer.Deserialize<File_>(t, Json)?.Versions, () => new Dictionary<string, string>());
     }
 
     public static void Write(string path, IReadOnlyDictionary<string, string> versions)
-        => AtomicJson.WriteJsonAtomic(path, new File_ { Versions = new Dictionary<string, string>(versions) });
+    {
+        Persistence.DamagedFiles.EnsureWritable(path);
+        AtomicJson.WriteJsonAtomic(path, new File_ { Versions = new Dictionary<string, string>(versions) });
+    }
 }

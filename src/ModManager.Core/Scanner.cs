@@ -1536,26 +1536,25 @@ public static class Scanner
 
     // ---------- classification + metadata storage ----------
 
+    // A damaged file is set aside and a locked one is held, never read as empty and saved over (#458).
     public static Dictionary<string, string> LoadClassification(GameContext c)
-    {
-        try { return JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(c.ClassificationPath), Json) ?? new(); }
-        catch { return new Dictionary<string, string>(); }
-    }
+        => Persistence.DamagedFiles.Read(c.ClassificationPath,
+            t => JsonSerializer.Deserialize<Dictionary<string, string>>(t, Json), () => new Dictionary<string, string>());
 
     public static void SaveClassification(GameContext c, IReadOnlyDictionary<string, string> map)
     {
+        Persistence.DamagedFiles.EnsureWritable(c.ClassificationPath);
         Directory.CreateDirectory(c.DataDir);
         AtomicJson.WriteJsonAtomic(c.ClassificationPath, map);
     }
 
     public static Dictionary<string, ModMeta> LoadMetadata(GameContext c)
-    {
-        try { return JsonSerializer.Deserialize<Dictionary<string, ModMeta>>(File.ReadAllText(c.MetadataPath), Json) ?? new(); }
-        catch { return new Dictionary<string, ModMeta>(); }
-    }
+        => Persistence.DamagedFiles.Read(c.MetadataPath,
+            t => JsonSerializer.Deserialize<Dictionary<string, ModMeta>>(t, Json), () => new Dictionary<string, ModMeta>());
 
     public static void SaveMetadata(GameContext c, IReadOnlyDictionary<string, ModMeta> meta)
     {
+        Persistence.DamagedFiles.EnsureWritable(c.MetadataPath);
         Directory.CreateDirectory(c.DataDir);
         AtomicJson.WriteJsonAtomic(c.MetadataPath, meta);
     }
