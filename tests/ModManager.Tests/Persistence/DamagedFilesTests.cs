@@ -133,6 +133,35 @@ public class DamagedFilesTests
     }
 
     [Fact]
+    public async Task A_read_that_hit_a_lock_still_cannot_save_after_another_reload_reads_the_file_fine()
+    {
+        // Audit finding: holds were per path, so reload Y's good read released the hold while reload X still had
+        // the empty map it got from the locked file, and X's save then wrote it over the real file.
+        var c = Game();
+        Scanner.SaveMetadata(c, new Dictionary<string, ModMeta> { ["modA"] = new ModMeta { Title = "A" } });
+        var gotLock = new TaskCompletionSource();
+        var otherReadDone = new TaskCompletionSource();
+
+        var x = Task.Run(async () =>
+        {
+            Dictionary<string, ModMeta> stale;
+            using (new FileStream(c.MetadataPath, FileMode.Open, FileAccess.Read, FileShare.None))
+                stale = Scanner.LoadMetadata(c);
+            gotLock.SetResult();
+            await otherReadDone.Task;
+            Scanner.SaveMetadata(c, stale);
+        });
+
+        await gotLock.Task;
+        await Task.Run(() => Assert.Equal("A", Scanner.LoadMetadata(c)["modA"].Title));
+        otherReadDone.SetResult();
+
+        await Assert.ThrowsAsync<IOException>(() => x);
+        Assert.Equal("A", Scanner.LoadMetadata(c)["modA"].Title);
+        await Task.Run(() => Scanner.SaveMetadata(c, Scanner.LoadMetadata(c))); // a fresh flow saves fine
+    }
+
+    [Fact]
     public void A_missing_file_and_a_literal_null_read_as_empty_without_a_notice()
     {
         var c = Game();

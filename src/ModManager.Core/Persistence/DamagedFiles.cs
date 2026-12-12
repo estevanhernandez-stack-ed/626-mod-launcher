@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+
 namespace ModManager.Core.Persistence;
 
 /// <summary>A per-game state file 626 set aside (<see cref="AsidePath"/> set) or could not read at all (null).</summary>
@@ -17,6 +19,11 @@ public static class DamagedFiles
     private static readonly HashSet<string> Reported = new(StringComparer.OrdinalIgnoreCase);
     private static readonly List<DamagedFileNotice> Pending = new();
 
+    // The paths THIS flow read as empty because they were locked. The global hold is released by any good read, but
+    // a reload that already got an empty map from a locked file must still never save it, even after another reload
+    // reads the file fine. Copy-on-write, so a sibling flow that inherited the set can't clear this flow's mark.
+    private static readonly AsyncLocal<ImmutableHashSet<string>?> FlowHeld = new();
+
     /// <summary>Read and parse <paramref name="path"/>. Missing, or a literal <c>null</c>, reads as empty.</summary>
     public static T Read<T>(string path, Func<string, T?> parse, Func<T> empty) where T : class
     {
@@ -27,9 +34,11 @@ public static class DamagedFiles
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             Hold(path, aside: null);
+            MarkFlow(path);
             return empty();
         }
         Release(path);
+        UnmarkFlow(path);
 
         try { return parse(text) ?? empty(); }
         catch (Exception e) when (e is not OutOfMemoryException)
@@ -39,6 +48,7 @@ public static class DamagedFiles
             catch (Exception m) when (m is IOException or UnauthorizedAccessException)
             {
                 Hold(path, aside: null); // couldn't move it out of the way, so keep it from being saved over
+                MarkFlow(path);
                 return empty();
             }
             lock (Gate) Pending.Add(new DamagedFileNotice(path, aside));
@@ -49,7 +59,7 @@ public static class DamagedFiles
     /// <summary>Throws when <paramref name="path"/> is held, so a save never writes over a file 626 couldn't read.</summary>
     public static void EnsureWritable(string path)
     {
-        if (IsHeld(path))
+        if (IsHeld(path) || FlowHeld.Value?.Contains(Full(path)) == true)
             throw new IOException($"626 couldn't read {System.IO.Path.GetFileName(path)}, so it won't save over it until it can.");
     }
 
@@ -89,6 +99,14 @@ public static class DamagedFiles
     }
 
     private static void Release(string path) { lock (Gate) Held.Remove(Full(path)); }
+
+    private static void MarkFlow(string path) =>
+        FlowHeld.Value = (FlowHeld.Value ?? ImmutableHashSet.Create<string>(StringComparer.OrdinalIgnoreCase)).Add(Full(path));
+
+    private static void UnmarkFlow(string path)
+    {
+        if (FlowHeld.Value is { } set && set.Contains(Full(path))) FlowHeld.Value = set.Remove(Full(path));
+    }
 
     private static string Full(string path)
     {
