@@ -56,3 +56,6 @@ docs/reviews/random_gemini_notes
 # Smoke-harness output — screenshots + results.json are per-run evidence, not source.
 # Broad on purpose: today alone produced artifacts/smoke, artifacts/banrisk and artifacts/mhw.
 artifacts/
+
+# vibe-iterate: config is committed, the radar cache is regenerated on every refresh
+.vibe-iterate/radar.cache.json
