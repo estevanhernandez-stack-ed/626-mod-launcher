@@ -80,4 +80,48 @@ public class CoreTextExceptionTests
         public string? Get(string key, System.Globalization.CultureInfo culture)
             => culture.Equals(System.Globalization.CultureInfo.InvariantCulture) ? "{0} {1}" : "ok {0}";
     }
+
+    [Fact]
+    public void Inner_stack_traces_survive_in_a_chain_with_a_Core_link()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var thrown = Wrap();
+
+        var line = CoreTextLog.Describe(thrown);
+
+        Assert.Contains(nameof(ThrowCore), line);   // the inner trace
+        Assert.Contains(nameof(Wrap), line);        // the outer trace
+        Assert.Contains("   --- End of inner exception stack trace ---", line);
+        Assert.DoesNotContain("[", line.Replace("[CoreText_ProbeError]", ""));
+    }
+
+    [Fact]
+    public void The_layout_matches_ToString_marker_for_marker()
+    {
+        Exception thrown;
+        try { WrapPlain(); throw new System.Diagnostics.UnreachableException(); }
+        catch (Exception e) { thrown = e; }
+
+        Assert.Equal(thrown.ToString(), CoreTextLog.ComposeChain(thrown));
+    }
+
+    private static Exception Wrap()
+    {
+        try { ThrowCore(); }
+        catch (Exception inner)
+        {
+            try { throw new InvalidOperationException("wrapped", inner); }
+            catch (Exception e) { return e; }
+        }
+        throw new System.Diagnostics.UnreachableException();
+    }
+
+    private static void ThrowCore() => throw new CoreUserException("CoreText_ProbeError", ["Alpha"]);
+
+    private static void WrapPlain()
+    {
+        try { throw new IOException("disk"); }
+        catch (Exception inner) { throw new InvalidOperationException("wrapped", inner); }
+    }
 }

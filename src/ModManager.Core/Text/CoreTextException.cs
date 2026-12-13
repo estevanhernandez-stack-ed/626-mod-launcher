@@ -42,12 +42,18 @@ public static class CoreTextLog
         for (var e = ex; e is not null; e = e.InnerException) hasCore |= e is CoreTextException;
         if (!hasCore) return ex.ToString();
 
-        var links = new List<string>();
-        for (var e = ex; e is not null; e = e.InnerException)
-            links.Add(e is CoreTextException c
-                ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
-                : $"{e.GetType().FullName}: {e.Message}");
-        var line = string.Join(Environment.NewLine + " ---> ", links);
+        return ComposeChain(ex);
+    }
+
+    /// <summary>The layout <see cref="Exception.ToString"/> uses, with Core links' messages swapped for their English:
+    /// header, then <c> ---> </c> and the inner link, an end-of-inner marker, and this link's own stack trace.</summary>
+    internal static string ComposeChain(Exception ex)
+    {
+        var line = ex is CoreTextException c
+            ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
+            : $"{ex.GetType().FullName}: {ex.Message}";
+        if (ex.InnerException is { } inner)
+            line += Environment.NewLine + " ---> " + ComposeChain(inner) + Environment.NewLine + "   --- End of inner exception stack trace ---";
         if (ex.StackTrace is { } stack) line += Environment.NewLine + stack;
         return line;
     }
