@@ -134,4 +134,15 @@
   <data name="ModUninstall_HeldUnreadable_other" xml:space="preserve"><value>626 couldn't read {1} to see what it's holding for them; anything there will be deleted too.</value></data>
   <data name="ModUninstall_Left_one" xml:space="preserve"><value>{1} was uninstalled, but 626 couldn't delete everything it was holding for it in {2}. Close anything using those files and delete the folder, or try again.</value></data>
   <data name="ModUninstall_Left_other" xml:space="preserve"><value>{1} were uninstalled, but 626 couldn't delete everything it was holding for them in {2}. Close anything using those files and delete the folders, or try again.</value></data>
+  <data name="FrameworkInstaller_NoGameExecutable" xml:space="preserve"><value>The resolved install folder has no game executable to load {0} — nothing was changed. (Expected the game's .exe under the project's Binaries/Win64.)</value></data>
+  <data name="FrameworkInstaller_ArchiveMissing" xml:space="preserve"><value>Archive missing.</value></data>
+  <data name="FrameworkInstaller_NoProjectSubfolder" xml:space="preserve"><value>Couldn't resolve a project subfolder for {0} from the game's mod locations — nothing was changed. (Re-scan the game's mod folders and try again.)</value></data>
+  <data name="FrameworkInstaller_EntryOutsideRoot" xml:space="preserve"><value>Archive entry '{0}' resolves outside the install root — refusing install.</value></data>
+  <data name="FrameworkInstaller_ForbiddenPath" xml:space="preserve"><value>Archive contains a forbidden path '{0}' — refusing install. Frameworks must never overwrite the game's protected files.</value></data>
+  <data name="Ue4ssLua_ArchiveMissing" xml:space="preserve"><value>Archive missing.</value></data>
+  <data name="Ue4ssLua_NotALuaMod" xml:space="preserve"><value>That archive doesn't look like a UE4SS Lua mod (no Scripts/*.lua or enabled.txt+dlls). Nothing was changed.</value></data>
+  <data name="Ue4ssLua_ModExists" xml:space="preserve"><value>A mod folder named "{0}" already exists in ue4ss\Mods — refusing to overwrite. Remove or rename it first. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>Archive entry '{0}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>Archive entry '{0}' resolves outside the mod folder — refusing install. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>The archive's Lua mod folder is empty after validation — nothing to install.</value></data>
 </root>

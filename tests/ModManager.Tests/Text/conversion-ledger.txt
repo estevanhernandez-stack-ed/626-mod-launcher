@@ -44,3 +44,16 @@ ModUninstall_LooseFiles	\"{mod.Name}\" is loose files in the game folder, which 
 ModUninstall_ManagedByAnotherTool	\"{mod.Name}\" is managed by another tool. Uninstall it there.
 ModUninstall_NotAnInstalledMod	\"{mod.Name}\" is a loader or shared library 626 lists alongside your mods, not an installed mod. Turn it off instead.
 ModUninstall_HoldingIsALink	626 won't delete what it holds for \"{modName}\": the holding folder {root} is a link, so it may lead somewhere else. Nothing was changed.
+# FrameworkInstaller.cs
+FrameworkInstaller_NoGameExecutable	The resolved install folder has no game executable to load {framework.DisplayName} — nothing was changed. (Expected the game's .exe under the project's Binaries/Win64.)
+FrameworkInstaller_ArchiveMissing	Archive missing.
+FrameworkInstaller_NoProjectSubfolder	Couldn't resolve a project subfolder for {framework.DisplayName} from the game's mod locations — nothing was changed. (Re-scan the game's mod folders and try again.)
+FrameworkInstaller_EntryOutsideRoot	Archive entry '{entry.FullName}' resolves outside the install root — refusing install.
+FrameworkInstaller_ForbiddenPath	Archive contains a forbidden path '{entry.FullName}' — refusing install. Frameworks must never overwrite the game's protected files.
+# Ue4ssLuaInstaller.cs
+Ue4ssLua_ArchiveMissing	Archive missing.
+Ue4ssLua_NotALuaMod	That archive doesn't look like a UE4SS Lua mod (no Scripts/*.lua or enabled.txt+dlls). Nothing was changed.
+Ue4ssLua_ModExists	A mod folder named \"{modName}\" already exists in ue4ss\\Mods — refusing to overwrite. Remove or rename it first. Nothing was changed.
+Ue4ssLua_EntryUnsafe	Archive entry '{name}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.
+Ue4ssLua_EntryOutsideMod	Archive entry '{name}' resolves outside the mod folder — refusing install. Nothing was changed.
+Ue4ssLua_EmptyAfterValidation	The archive's Lua mod folder is empty after validation — nothing to install.
