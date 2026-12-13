@@ -7,7 +7,8 @@ namespace ModManager.Tests.Text;
 /// Every sentence the state strip surface can say, captured from the code as it was before L2 moved its English into
 /// CoreStrings.resx. The conversion is behavior-preserving, so this file must stay green and unedited through it: a
 /// difference is a conversion bug. Regenerate only on a deliberate copy change, with MMB_UPDATE_GOLDEN=1.
-/// Stamps are 12:00 UTC so ToLocalTime() lands on the same day in any zone from UTC-11 to UTC+11.
+/// Stamps are 12:00 UTC so ToLocalTime() lands on the same day in any zone from UTC-11 to UTC+11. A machine set to
+/// UTC+12 to +14 (New Zealand in summer) prints the next day and fails here with no bug behind it.
 /// </summary>
 public class StateStripEnglishSnapshotTests
 {

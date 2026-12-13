@@ -4,7 +4,8 @@ using System.Runtime.CompilerServices;
 namespace ModManager.Tests.Text;
 
 /// <summary>Every test reads Core's sentences in the neutral (English) table, whatever language the machine runs.
-/// Only the UI culture is pinned: number and date formatting stay as they were for every existing test.</summary>
+/// The formatting culture is pinned to invariant too, so number and date formatting match what every existing test
+/// saw under InvariantGlobalization, which this project turns off to build named cultures.</summary>
 internal static class CultureTestEnvironment
 {
     [ModuleInitializer]

@@ -66,7 +66,10 @@ L3. **The mechanism and its fences, on one surface.** `M`
     Turn `InvariantGlobalization` off for `ModManager.App` first. `Directory.Build.props` has set it on for every
     project since the scaffold, and under it `new CultureInfo("de-DE")` throws, so Core's text could never leave
     English and setting the culture at startup would crash. Windows supplies ICU; check the Store and Velopack builds
-    still start. The agent tool pins invariant and can keep it on.
+    still start. The agent tool pins invariant and can keep it on. ICU also turns culture-sensitive comparisons
+    linguistic where they are ordinal today (`PopularGames` CurrentCultureIgnoreCase, `StartsWith`/`EndsWith` with a
+    string and no comparer in `ModSiteUrl`, `PathGate`, `SaveModInstaller`, `Scanner`, `ToolDetector`, `Ue4ssManifest`):
+    make them `Ordinal` in the same PR.
 L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI

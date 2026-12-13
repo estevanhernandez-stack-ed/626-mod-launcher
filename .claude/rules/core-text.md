@@ -20,7 +20,8 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
 - `CoreProseFenceTests` holds the per-file count at its baseline, exactly. Converting a surface lowers its line in
   `tests/ModManager.Tests/Text/core-prose-baseline.txt` in the same commit (`MMB_UPDATE_BASELINE=1`, then read the
   diff: only your files should move). The fence counts by shape, so it also counts strings nobody sees; those get the
-  marker, never a scanner tweak. CI never sets `MMB_UPDATE_BASELINE`.
+  marker, never a scanner tweak. CI never sets `MMB_UPDATE_BASELINE`. It cannot see one-word labels ("Remove",
+  "MISSING") or multi-line verbatim strings: convert those by hand when you take a surface.
 - Every converted surface proves it reads the table under `PseudoTable` (wraps each value in `[…]`), branch by
   branch. `StateStripReadsTheTableTests` is the reference.
 - The agent tool pins the invariant culture (`McpCulture.Pin`, its first statement) and stays English from the same
