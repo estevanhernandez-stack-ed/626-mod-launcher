@@ -37,11 +37,13 @@ L1. **Prove the shape before touching a string.** Done 2026-12-13
     and the WinAppSDK getter hides it; clearing it through the WinAppSDK API crashes the packaged app; and the publish
     trims WinUI's own languages. Write-up: `docs/superpowers/research/2026-12-13-l1-localization-spike.md`.
 L2. **Core stops writing sentences.** `L`
-    Core returns a kind and its data. One App-side catalog turns each kind into a resource key. The biggest item, and
-    the one RoRoRo underestimated: half its prose lived outside XAML, and seven Core composers slipped past a fence
-    that banned members by name. The fence bans prose by shape instead. Logs and exception text stay English. Do it
-    per surface (state strip, library check, Patch Day, intake refusals, Safe Clear), one PR each, and each is a
-    behavior-preserving refactor with the English output pinned first.
+    Spec: `docs/superpowers/specs/2026-12-13-l2-core-text-design.md`. Core asks a `.resx` table (`CoreText`) for
+    every sentence by key instead of writing English literals; the process's UI culture picks the language, so the
+    agent tool pins invariant and stays English from the same file, and user-facing exception messages localize
+    with the key kept for an English log. Chosen over RoRoRo's kind-plus-data after the survey: every Core string
+    the agent reads is also UI, and ~107 thrown messages are UI copy. ~380 strings in 88 files, eight PRs by
+    surface, a fence that bans prose by shape (RoRoRo's name-based fence let seven composers slip), and the English
+    byte-identical throughout.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`
