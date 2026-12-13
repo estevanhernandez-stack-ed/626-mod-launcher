@@ -111,4 +111,13 @@
   <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>"{0}" changed after it was copied, so it was not deleted. Nothing was moved.</value></data>
   <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>Moving "{0}" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at "{1}".</value></data>
   <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>Verification failed copying "{0}" -&gt; "{1}" (size mismatch); source left intact.</value></data>
+  <data name="GameFile_PutOriginalBack" xml:space="preserve"><value>Put the game's original back</value></data>
+  <data name="MissingGameFile_Missing" xml:space="preserve"><value>{0} is missing from the game folder, so the game can't start.</value></data>
+  <data name="MissingGameFile_PutBack" xml:space="preserve"><value>An earlier version of 626 turned "{0}" off without putting the game's own copy back. 626 still has it. Putting it back leaves "{1}" off; turning it on later works as usual.</value></data>
+  <data name="MissingGameFile_OlderCopy" xml:space="preserve"><value>"{0}" is turned off, and the copy 626 kept is from an older version of the game, which won't start with this one. Verify the game's files in Steam to get the current one.</value></data>
+  <data name="MissingGameFile_NoCopy" xml:space="preserve"><value>"{0}" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's files in Steam to get it back.</value></data>
+  <data name="MissingGameFile_BackAlready" xml:space="preserve"><value>The game's file is back already, so 626 left it as it is. Nothing was moved.</value></data>
+  <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.</value></data>
+  <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {1} on again to bring it back.</value></data>
+  <data name="EditedGameFile_Changed" xml:space="preserve"><value>The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.</value></data>
 </root>

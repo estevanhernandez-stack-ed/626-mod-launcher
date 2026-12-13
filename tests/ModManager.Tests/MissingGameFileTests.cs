@@ -1,3 +1,5 @@
+using ModManager.Tests.Text;
+using ModManager.Core.Text;
 using System.Text.Json.Nodes;
 using ModManager.Core;
 
@@ -124,7 +126,7 @@ public class MissingGameFileTests : IDisposable
         Assert.NotNull(offer);
         Assert.Null(offer!.ActionLabel);
         Assert.Contains("Verify the game's files in Steam", offer.Detail);
-        Assert.Throws<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game()));
+        Assert.ThrowsAny<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game()));
         Assert.False(File.Exists(RegPath));
         Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
     }
@@ -138,6 +140,88 @@ public class MissingGameFileTests : IDisposable
         Assert.NotNull(offer);
         Assert.Null(offer!.ActionLabel);
         Assert.Contains("Verify the game's files in Steam", offer.Detail);
+    }
+
+    // ---------- the English a person reads, pinned in full (L2 PR 2a, Task 4) ----------
+
+    private const string MissingLead = "regulation.bin is missing from the game folder, so the game can't start.";
+    private const string AlreadyBack = "The game's file is back already, so 626 left it as it is. Nothing was moved.";
+    private const string NoneToPutBack = "626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.";
+
+    [Fact]
+    public void The_detail_for_a_usable_original_reads_in_full()
+    {
+        OldTurnOff();
+        var offer = MissingGameFile.Offer(Game())!;
+        Assert.Equal(MissingLead + " An earlier version of 626 turned \"Modded regulation.bin\" off without putting the game's own copy back. "
+            + "626 still has it. Putting it back leaves \"Modded regulation.bin\" off; turning it on later works as usual.", offer.Detail);
+        Assert.Equal("Put the game's original back", offer.ActionLabel);
+        Assert.Equal("Put the game's original back", MissingGameFile.ActionText);
+    }
+
+    [Fact]
+    public void The_detail_for_an_older_build_copy_reads_in_full()
+    {
+        OldTurnOff();
+        SetBuild("101");
+        Assert.Equal(MissingLead + " \"Modded regulation.bin\" is turned off, and the copy 626 kept is from an older version of the game, which "
+            + "won't start with this one. Verify the game's files in Steam to get the current one.", MissingGameFile.Offer(Game())!.Detail);
+    }
+
+    [Fact]
+    public void The_detail_for_no_kept_copy_reads_in_full()
+    {
+        OldTurnOff();
+        File.Delete(Path.Combine(Batch(), Reg));
+        Assert.Equal(MissingLead + " \"Modded regulation.bin\" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's "
+            + "files in Steam to get it back.", MissingGameFile.Offer(Game())!.Detail);
+    }
+
+    [Fact]
+    public void The_two_refusals_to_put_it_back_read_in_full()
+    {
+        OldTurnOff();
+        SetBuild("101");
+        Assert.Equal(NoneToPutBack, Assert.ThrowsAny<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game())).Message);
+
+        SetBuild("100");
+        File.WriteAllBytes(RegPath, Vanilla);                                        // Steam's verify put one back
+        Assert.Equal(AlreadyBack, Assert.ThrowsAny<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game())).Message);
+    }
+
+    [Fact]
+    public void Every_sentence_reads_the_table()
+    {
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        OldTurnOff();
+        var usable = MissingGameFile.Offer(Game())!;
+        Assert.StartsWith("[regulation.bin is missing from the game folder, so the game can't start.] [An earlier version of 626", usable.Detail);
+        Assert.EndsWith("turning it on later works as usual.]", usable.Detail);
+        Assert.Equal("[Put the game's original back]", usable.ActionLabel);
+        Assert.Equal("[Put the game's original back]", MissingGameFile.ActionText);
+
+        File.Delete(Path.Combine(Batch(), Reg));
+        Assert.Contains("] [\"Modded regulation.bin\" is turned off, and 626 didn't keep", MissingGameFile.Offer(Game())!.Detail);
+        Assert.Equal("[626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game())).Message);
+    }
+
+    [Fact]
+    public void The_older_copy_sentence_and_the_already_back_refusal_read_the_table()
+    {
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        OldTurnOff();
+        SetBuild("101");
+        Assert.Contains("] [\"Modded regulation.bin\" is turned off, and the copy 626 kept is from an older version", MissingGameFile.Offer(Game())!.Detail);
+
+        SetBuild("100");
+        File.WriteAllBytes(RegPath, Vanilla);
+        Assert.Equal("[The game's file is back already, so 626 left it as it is. Nothing was moved.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => MissingGameFile.PutOriginalBack(Game())).Message);
     }
 
     private string MetaPath => Path.Combine(HeldDir, "__626mod.json");

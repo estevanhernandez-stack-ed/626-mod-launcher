@@ -24,3 +24,15 @@ SafeMove_ChangedAfterCopy	\"{src}\" changed after it was copied, so it was not d
 SafeMove_ChangedAfterCopy	\"{srcFile}\" changed after it was copied, so it was not deleted. Nothing was moved.
 SafeMove_PutBackFailed	Moving \"{src}\" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at \"{dest}\".
 SafeMove_SizeMismatch	Verification failed copying \"{src}\" -> \"{dest}\" (size mismatch); source left intact.
+# MissingGameFile.cs
+GameFile_PutOriginalBack	Put the game's original back
+MissingGameFile_Missing	{name} is missing from the game folder, so the game can't start.
+MissingGameFile_PutBack	An earlier version of 626 turned \"{held.Name}\" off without putting the game's own copy back. 626 still has it. Putting it back leaves \"{held.Name}\" off; turning it on later works as usual.
+MissingGameFile_OlderCopy	\"{held.Name}\" is turned off, and the copy 626 kept is from an older version of the game, which won't start with this one. Verify the game's files in Steam to get the current one.
+MissingGameFile_NoCopy	\"{held.Name}\" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's files in Steam to get it back.
+MissingGameFile_BackAlready	The game's file is back already, so 626 left it as it is. Nothing was moved.
+MissingGameFile_NoOriginalToPutBack	626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
+# EditedGameFile.cs
+GameFile_PutOriginalBack	Put the game's original back
+EditedGameFile_Detail	{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {name} on again to bring it back.
+EditedGameFile_Changed	The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.

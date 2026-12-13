@@ -1,3 +1,5 @@
+using ModManager.Tests.Text;
+using ModManager.Core.Text;
 using ModManager.Core;
 using ModManager.Core.RestorePoints;
 
@@ -262,13 +264,45 @@ public class EditedGameFileTests : IDisposable
     }
 
     [Fact]
+    public void The_detail_and_the_refusal_read_in_full()
+    {
+        InstallModded();
+        File.WriteAllBytes(RegPath, Edited);
+        Assert.Equal("regulation.bin isn't the game's original or the copy 626 put there, so it may be an edited copy (a param "
+            + "editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back "
+            + "keeps your copy: turn regulation.bin on again to bring it back.", EditedGameFile.Offer(Game())!.Detail);
+
+        SetBuild("101");
+        Assert.Equal("The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.",
+            Assert.ThrowsAny<InvalidOperationException>(() => EditedGameFile.PutOriginalBack(Game())).Message);
+    }
+
+    [Fact]
+    public void The_detail_the_action_and_the_refusal_read_the_table()
+    {
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        InstallModded();
+        File.WriteAllBytes(RegPath, Edited);
+        var offer = EditedGameFile.Offer(Game())!;
+        Assert.StartsWith("[regulation.bin isn't the game's original", offer.Detail);
+        Assert.EndsWith("turn regulation.bin on again to bring it back.]", offer.Detail);
+        Assert.Equal("[Put the game's original back]", offer.ActionLabel);
+
+        SetBuild("101");
+        Assert.Equal("[The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => EditedGameFile.PutOriginalBack(Game())).Message);
+    }
+
+    [Fact]
     public void When_the_offer_no_longer_holds_nothing_moves()
     {
         InstallModded();
         File.WriteAllBytes(RegPath, Edited);
         SetBuild("101");
 
-        Assert.Throws<InvalidOperationException>(() => EditedGameFile.PutOriginalBack(Game()));
+        Assert.ThrowsAny<InvalidOperationException>(() => EditedGameFile.PutOriginalBack(Game()));
 
         Assert.Equal(Edited, File.ReadAllBytes(RegPath));
         Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));

@@ -1,4 +1,5 @@
 using ModManager.Core.RestorePoints;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -68,10 +69,8 @@ public static class EditedGameFile
 
                     var name = Path.GetFileName(entry);
                     return new EditedGameFileOffer(entry, mod.Name,
-                        $"{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param "
-                        + $"editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back "
-                        + $"keeps your copy: turn {name} on again to bring it back.",
-                        "Put the game's original back");
+                        CoreText.Format("EditedGameFile_Detail", name, name),
+                        CoreText.Get("GameFile_PutOriginalBack"));
                 }
             }
             return null;
@@ -85,7 +84,7 @@ public static class EditedGameFile
     public static EditedGameFileOffer PutOriginalBack(GameEntry game)
     {
         var offer = Offer(game)
-            ?? throw new InvalidOperationException("The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.");
+            ?? throw new CoreInvalidOperationException("EditedGameFile_Changed", []);
         var folder = DirectInjectListing.PlayFolder(game.GameRoot)!;
         var mod = DirectInjectListing.Enabled(folder).First(m => m.Name == offer.ModName);
         DirectInject.Disable(folder, DirectInjectListing.Holding(game), mod);
