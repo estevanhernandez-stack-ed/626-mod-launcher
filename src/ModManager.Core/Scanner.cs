@@ -736,13 +736,13 @@ public static class Scanner
         {
             // Manifest flip only — never a content move. Allowed regardless of ReadOnly.
             try { Ue4ssManifest.SetEnabled(LocByName(m.Location, c).Abs, name, enabled); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't {(enabled ? "enable" : "disable")} \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw enabled ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e) : new CoreInvalidOperationException("Scanner_DisableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return Task.FromResult<EnableOutcome?>(null);
         }
         if (m?.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(m.Location, c).Abs, name, enabled); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't {(enabled ? "enable" : "disable")} \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw enabled ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e) : new CoreInvalidOperationException("Scanner_DisableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return Task.FromResult<EnableOutcome?>(null);
         }
         // Non-loader mod: fall back to the normal gated path (ReadOnly guard applies).
@@ -886,13 +886,13 @@ public static class Scanner
         if (m.Loader == "ue4ss")
         {
             try { Ue4ssManifest.SetEnabled(LocByName(m.Location, c).Abs, m.Name, enabled: false); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't disable \"{m.Name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, CoreTextArg.MessageOf(e)], e); }
             return;
         }
         if (m.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(m.Location, c).Abs, m.Name, enable: false); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't disable \"{m.Name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, CoreTextArg.MessageOf(e)], e); }
             return;
         }
         var loc = LocByName(m.Location, c);
@@ -1053,16 +1053,21 @@ public static class Scanner
             // Only a folder this call created, and only once no file is left in it. Never a recursive
             // delete over something that could be the user's.
             else if (!destExisted) HoldingFolder.RemoveIfNoFiles(dest);
+            // One whole sentence per branch, so the key the exception carries holds all of it. Each list of names stays
+            // joined in code. Two lists can differ in number inside one sentence, so a sentence that holds both picks its
+            // family by the extras' form and lets the stranded count choose within it.
             static string Quoted(List<string> items) => string.Join(", ", items.Select(f => $"\"{f}\""));
-            static string IsAre(List<string> items) => items.Count == 1 ? "is" : "are";
-            throw new InvalidOperationException(
-                $"Couldn't disable \"{m.Name}\" ({e.Message})"
-                + (stuckExtra is null
-                    ? (stranded.Count == 0 ? ""
-                        : $" {Quoted(stranded)} could not be moved back and {IsAre(stranded)} held in {dest}.")
-                    : $" \"{stuckExtra}\" could not be moved back, so \"{m.Name}\" stays off and can be turned on from the app."
-                      + (stranded.Count == 0 ? "" : $" {Quoted(stranded)} {IsAre(stranded)} held in {dest}.")
-                      + $" {Quoted(strandedExtras)} {IsAre(strandedExtras)} held in {treesDir}."), e);
+            var extrasName = Quoted(strandedExtras);
+            var msg = CoreTextArg.MessageOf(e);
+            throw stuckExtra is null
+                ? (stranded.Count == 0
+                    ? new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, msg], e)
+                    : CoreInvalidOperationException.Plural("Scanner_DisableFailedStranded", stranded.Count, [m.Name, msg, Quoted(stranded), dest], e))
+                : stranded.Count == 0
+                    ? CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckExtra", strandedExtras.Count, [m.Name, msg, stuckExtra, extrasName, treesDir], e)
+                    : strandedExtras.Count == 1
+                        ? CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckBothOneExtra", stranded.Count, [m.Name, msg, stuckExtra, Quoted(stranded), dest, extrasName, treesDir], e)
+                        : CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckBothManyExtras", stranded.Count, [m.Name, msg, stuckExtra, Quoted(stranded), dest, extrasName, treesDir], e);
         }
 
         // Phase 2: primary files are safely held. Snapshot-first — write meta.json BEFORE clearing any
@@ -1272,13 +1277,13 @@ public static class Scanner
         if (live?.Loader == "ue4ss")
         {
             try { Ue4ssManifest.SetEnabled(LocByName(live.Location, c).Abs, name, enabled: true); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return new EnableOutcome(name, true, false, null);
         }
         if (live?.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(live.Location, c).Abs, name, enable: true); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return new EnableOutcome(name, true, false, null);
         }
 
@@ -1384,7 +1389,7 @@ public static class Scanner
                 foreach (var dst in dests)
                 {
                     if (Directory.Exists(dst) || File.Exists(dst))
-                        throw new IOException($"\"{entryName}\" already exists at \"{dst}\" — conflict.");
+                        throw new CoreIOException("Scanner_EnableEntryExists", [entryName, dst]);
                     created.Add(dst);                                 // track BEFORE the write
                     if (isDir) CopyDir(entry, dst); else File.Copy(entry, dst);
                 }
@@ -1434,11 +1439,11 @@ public static class Scanner
                 try { if (Directory.Exists(p)) Directory.Delete(p, recursive: true); else if (File.Exists(p)) File.Delete(p); }
                 catch { /* best effort */ }
             }
-            throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})"
-                + (stuck.Count == 0 ? ""
-                    : $" {string.Join(", ", stuck.Select(s => $"\"{s}\""))} could not be moved back and "
-                      + $"{(stuck.Count == 1 ? "is" : "are")} still in the game, so \"{name}\" stays off; turning it on "
-                      + "again restores the rest."), e);
+            var msg = CoreTextArg.MessageOf(e);
+            throw stuck.Count == 0
+                ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, msg], e)
+                : CoreInvalidOperationException.Plural("Scanner_EnableFailedStuck", stuck.Count,
+                    [name, msg, string.Join(", ", stuck.Select(s => $"\"{s}\""))], e);
         }
 
         // All live/mirror copies succeeded — now tear down the holding folder.

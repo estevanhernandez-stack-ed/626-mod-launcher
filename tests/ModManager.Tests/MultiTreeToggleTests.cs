@@ -146,7 +146,7 @@ public class MultiTreeToggleTests : IDisposable
 
         using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+            var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
             // It failed on the CET entry, after the main file and two extras had already moved.
             Assert.Contains("cyber_engine_tweaks", e.Message);
             Assert.DoesNotContain("could not be moved back", e.Message);
@@ -185,7 +185,7 @@ public class MultiTreeToggleTests : IDisposable
         var locked = Path.Combine(GameRoot, "bin", "x64", "plugins", "cyber_engine_tweaks", "mods", "CoolMod", "init.lua");
 
         using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
-            await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+            await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
 
         Assert.Equal(before, GameTree());
         Assert.False(Directory.Exists(HeldTrees));
@@ -208,7 +208,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
-                e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+                e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeRollbackMoveForTests = null; }
 
@@ -377,7 +377,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(Path.Combine(LiveCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
-                await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+                await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeRollbackMoveForTests = null; }
         Assert.True(File.Exists(Path.Combine(heldScripts, "main.reds")));
@@ -406,7 +406,7 @@ public class MultiTreeToggleTests : IDisposable
 
         using (new FileStream(Path.Combine(heldCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+            var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
             Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
             Assert.DoesNotContain("could not be moved back", e.Message);
         }
@@ -438,7 +438,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(Path.Combine(heldCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
-                e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+                e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeEnableRollbackMoveForTests = null; }
 

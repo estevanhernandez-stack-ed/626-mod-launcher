@@ -190,4 +190,17 @@
   <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>Couldn't turn "{0}" back on ({1}) — is the game running? It is still turned off.</value></data>
   <data name="DirectInject_EnableFailedStranded_one" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and is in the game folder.</value></data>
   <data name="DirectInject_EnableFailedStranded_other" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and are in the game folder.</value></data>
+  <data name="Scanner_DisableFailed" xml:space="preserve"><value>Couldn't disable "{0}" ({1})</value></data>
+  <data name="Scanner_EnableFailed" xml:space="preserve"><value>Couldn't enable "{0}" ({1})</value></data>
+  <data name="Scanner_EnableEntryExists" xml:space="preserve"><value>"{0}" already exists at "{1}" — conflict.</value></data>
+  <data name="Scanner_DisableFailedStranded_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) {3} could not be moved back and is held in {4}.</value></data>
+  <data name="Scanner_DisableFailedStranded_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) {3} could not be moved back and are held in {4}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}. {6} is held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}. {6} is held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}. {6} are held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}. {6} are held in {7}.</value></data>
+  <data name="Scanner_EnableFailedStuck_one" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and is still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
+  <data name="Scanner_EnableFailedStuck_other" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and are still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
 </root>

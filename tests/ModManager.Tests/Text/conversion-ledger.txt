@@ -91,6 +91,9 @@ Scanner_HoldingFolderShadowed	Couldn't turn \"{m.Name}\" off: its holding folder
 Scanner_LegacyCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {legacyHeld}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
 Scanner_EarlierCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {dest}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
 Scanner_EarlierTreeCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of its files in other folders is already held in {treesDir}, or that folder could not be read. Nothing was moved. Move or remove the held copy first.
+Scanner_DisableFailed	Couldn't disable \"{m.Name}\" ({e.Message})
+Scanner_EnableFailed	Couldn't enable \"{name}\" ({e.Message})
+Scanner_EnableEntryExists	\"{entryName}\" already exists at \"{dst}\" — conflict.
 # DirectInject.cs
 DirectInject_NotHoldingEntry	626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.
 DirectInject_AlreadyBack	{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.
