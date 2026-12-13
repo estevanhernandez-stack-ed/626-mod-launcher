@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -83,7 +84,7 @@ public static class SaveModFlow
             return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, writeRefusal);
         if (string.IsNullOrEmpty(verdict.WorldGuid))
             return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, null,
-                "Save mod detected but no world GUID - only Worlds/<GUID> packages auto-install for now.");
+                CoreText.Get("SaveModFlow_NoWorldGuid"));
 
         // Before the ban-risk question: nobody is asked to accept a risk for an install that would be refused. A drop
         // the router only classifies (no save folder given) skips this; the install below runs it again anyway.
@@ -140,10 +141,8 @@ public static class SaveModFlow
     /// when 626 installed it (it is in the Saves list), else move the folder away, since 626 has no record of it.</summary>
     public static string AlreadyInstalledReason(string dataDir, string worldGuid, string worldDir)
         => Installed626(dataDir, worldGuid)
-            ? $"World {worldGuid} is already installed. Nothing was changed. Reset it to start it over from its kept zip, "
-              + "or remove it first to install this one."
-            : $"A world with id {worldGuid} is already in the save folder ({worldDir}), and 626 didn't install it, so it "
-              + "won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.";
+            ? CoreText.Format("SaveModFlow_AlreadyInstalled", worldGuid)
+            : CoreText.Format("SaveModFlow_AlreadyPresentNotOurs", worldGuid, worldDir);
 
     private static bool IsArchive(string p)
     {

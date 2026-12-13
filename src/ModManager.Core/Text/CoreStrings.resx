@@ -145,4 +145,17 @@
   <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>Archive entry '{0}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.</value></data>
   <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>Archive entry '{0}' resolves outside the mod folder — refusing install. Nothing was changed.</value></data>
   <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>The archive's Lua mod folder is empty after validation — nothing to install.</value></data>
+  <data name="SaveModFlow_NoWorldGuid" xml:space="preserve"><value>Save mod detected but no world GUID - only Worlds/&lt;GUID&gt; packages auto-install for now.</value></data>
+  <data name="SaveModFlow_AlreadyInstalled" xml:space="preserve"><value>World {0} is already installed. Nothing was changed. Reset it to start it over from its kept zip, or remove it first to install this one.</value></data>
+  <data name="SaveModFlow_AlreadyPresentNotOurs" xml:space="preserve"><value>A world with id {0} is already in the save folder ({1}), and 626 didn't install it, so it won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldId" xml:space="preserve"><value>Unsafe world id "{0}" — refusing to touch the save tree.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldIdOutside" xml:space="preserve"><value>Unsafe world id "{0}" — resolves outside the Worlds folder.</value></data>
+  <data name="SaveModInstaller_OffLimits" xml:space="preserve"><value>Refusing to write under the game-managed save folder "{0}" — that path is off-limits.</value></data>
+  <data name="SaveModInstaller_NoSaveProfile" xml:space="preserve"><value>No save profile found — open the game once.</value></data>
+  <data name="SaveModInstaller_MultipleProfiles" xml:space="preserve"><value>Multiple save profiles found — not yet supported.</value></data>
+  <data name="SaveModInstaller_StoreUnreadable" xml:space="preserve"><value>626 couldn't read {0} to check whether this world has already been played there, so it won't install it. Nothing was changed.</value></data>
+  <data name="SaveModInstaller_NoRocksDbVersion" xml:space="preserve"><value>Could not find a RocksDB save version — open the game once.</value></data>
+  <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>World {0} is already in the save folder ({1}). Nothing was changed.</value></data>
+  <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 snapshots this world first, into {0}. Saves doesn't list those: to undo, unzip the newest one into {1}.</value></data>
+  <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>World {0} is already in the game's own saves ({1}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.</value></data>
 </root>

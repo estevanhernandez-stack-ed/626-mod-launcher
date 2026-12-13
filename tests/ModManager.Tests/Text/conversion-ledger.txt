@@ -57,3 +57,18 @@ Ue4ssLua_ModExists	A mod folder named \"{modName}\" already exists in ue4ss\\Mod
 Ue4ssLua_EntryUnsafe	Archive entry '{name}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.
 Ue4ssLua_EntryOutsideMod	Archive entry '{name}' resolves outside the mod folder — refusing install. Nothing was changed.
 Ue4ssLua_EmptyAfterValidation	The archive's Lua mod folder is empty after validation — nothing to install.
+# SaveModFlow.cs
+SaveModFlow_NoWorldGuid	Save mod detected but no world GUID - only Worlds/<GUID> packages auto-install for now.
+SaveModFlow_AlreadyInstalled	World {worldGuid} is already installed. Nothing was changed. Reset it to start it over from its kept zip, or remove it first to install this one.
+SaveModFlow_AlreadyPresentNotOurs	A world with id {worldGuid} is already in the save folder ({worldDir}), and 626 didn't install it, so it won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.
+# SaveModInstaller.cs
+SaveModInstaller_UnsafeWorldId	Unsafe world id \"{worldGuid}\" — refusing to touch the save tree.
+SaveModInstaller_UnsafeWorldIdOutside	Unsafe world id \"{worldGuid}\" — resolves outside the Worlds folder.
+SaveModInstaller_OffLimits	Refusing to write under the game-managed save folder \"{seg}\" — that path is off-limits.
+SaveModInstaller_NoSaveProfile	No save profile found — open the game once.
+SaveModInstaller_MultipleProfiles	Multiple save profiles found — not yet supported.
+SaveModInstaller_StoreUnreadable	626 couldn't read {store} to check whether this world has already been played there, so it won't install it. Nothing was changed.
+SaveModInstaller_NoRocksDbVersion	Could not find a RocksDB save version — open the game once.
+SaveModInstaller_WorldAlreadyPresent	World {worldGuid} is already in the save folder ({worldDir}). Nothing was changed.
+SaveModInstaller_UndoNote	626 snapshots this world first, into {snapshotDir}. Saves doesn't list those: to undo, unzip the newest one into {worldDir}.
+SaveModInstaller_WorldInGame	World {worldGuid} is already in the game's own saves ({foundAt}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.

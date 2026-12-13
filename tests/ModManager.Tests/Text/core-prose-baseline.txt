@@ -86,8 +86,6 @@ src/ModManager.Core/SaveEditor/FromSoft/EldenRingSave.cs	26
 src/ModManager.Core/SaveFolderSummary.cs	2
 src/ModManager.Core/SaveLocations.cs	3
 src/ModManager.Core/SaveManager.cs	20
-src/ModManager.Core/SaveModFlow.cs	5
-src/ModManager.Core/SaveModInstaller.cs	16
 src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
 src/ModManager.Core/Scanner.cs	62
