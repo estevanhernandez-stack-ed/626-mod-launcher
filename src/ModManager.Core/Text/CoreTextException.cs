@@ -22,15 +22,33 @@ public class CoreTextException : Exception
 public sealed class CoreUserException(string textKey, object?[] textArgs, Exception? inner = null)
     : CoreTextException(textKey, textArgs, inner);
 
-/// <summary>How an exception is written to a log: English for a <see cref="CoreTextException"/>, unchanged otherwise.</summary>
+/// <summary>How an exception is written to a log: English wherever a <see cref="CoreTextException"/> sits in the chain,
+/// <see cref="Exception.ToString"/> unchanged when none does. Never throws: the crash logger calls it.</summary>
 public static class CoreTextLog
 {
     public static string Describe(Exception ex)
     {
-        if (ex is not CoreTextException c) return ex.ToString();
-        var line = $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]";
-        if (c.InnerException is { } inner) line += $"{Environment.NewLine} ---> {Describe(inner)}";
-        if (c.StackTrace is { } stack) line += Environment.NewLine + stack;
+        try { return Compose(ex); }
+        catch
+        {
+            try { return ex.ToString(); }
+            catch { return ex.GetType().FullName ?? "Exception"; }
+        }
+    }
+
+    private static string Compose(Exception ex)
+    {
+        var hasCore = false;
+        for (var e = ex; e is not null; e = e.InnerException) hasCore |= e is CoreTextException;
+        if (!hasCore) return ex.ToString();
+
+        var links = new List<string>();
+        for (var e = ex; e is not null; e = e.InnerException)
+            links.Add(e is CoreTextException c
+                ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
+                : $"{e.GetType().FullName}: {e.Message}");
+        var line = string.Join(Environment.NewLine + " ---> ", links);
+        if (ex.StackTrace is { } stack) line += Environment.NewLine + stack;
         return line;
     }
 }

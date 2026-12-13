@@ -40,4 +40,44 @@ public class CoreTextExceptionTests
         var e = new InvalidOperationException("plain");
         Assert.Equal(e.ToString(), CoreTextLog.Describe(e));
     }
+
+    [Fact]
+    public void A_wrapper_around_a_Core_exception_still_logs_the_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Exception thrown;
+        try
+        {
+            try { throw new CoreUserException("CoreText_ProbeError", ["Alpha"]); }
+            catch (Exception inner) { throw new InvalidOperationException("wrapped", inner); }
+        }
+        catch (Exception e) { thrown = e; }
+
+        var line = CoreTextLog.Describe(thrown);
+
+        Assert.StartsWith("System.InvalidOperationException: wrapped", line);
+        Assert.Contains("---> ModManager.Core.Text.CoreUserException: Couldn't probe Alpha. [CoreText_ProbeError]", line);
+        Assert.DoesNotContain("[", line.Replace("[CoreText_ProbeError]", ""));
+    }
+
+    [Fact]
+    public void Describe_never_throws_when_the_English_cannot_be_composed()
+    {
+        using var table = CoreText.UseTable(new BrokenEnglishTable());
+        using var _ = new UiCultureScope("de-DE");
+        var e = new CoreUserException("CoreText_ProbeError", ["Alpha"]); // composes fine in German
+
+        var line = CoreTextLog.Describe(e); // English template wants {1}: FormatException inside
+
+        Assert.Equal(e.ToString(), line);
+    }
+
+    /// <summary>Fine in any culture but the invariant one, where the template asks for an argument nobody passed.</summary>
+    private sealed class BrokenEnglishTable : ITextTable
+    {
+        public bool HasCulture(System.Globalization.CultureInfo culture) => false;
+        public string? Get(string key, System.Globalization.CultureInfo culture)
+            => culture.Equals(System.Globalization.CultureInfo.InvariantCulture) ? "{0} {1}" : "ok {0}";
+    }
 }
