@@ -1,0 +1,187 @@
+# L2: Core's sentences go through a resource table
+
+> Roadmap item L2 (`docs/roadmap.md`, "Now: localize the app's UI"). Written 2026-12-13 from a source survey of
+> `src/ModManager.Core` (every prose literal read, every consumer grepped in the App and the agent tool), not from the
+> roadmap's estimate. Builds on the L1 spike (`docs/superpowers/research/2026-12-13-l1-localization-spike.md`) and
+> RoRoRo's Core string boundary (`ROROROblox/docs/superpowers/specs/2026-09-05-core-string-boundary-design.md`).
+> Status: draft for Este's review.
+
+## The problem
+
+Core writes about 380 distinct English sentences a person reads, in 88 files. Core is the layer the App and the agent
+tool share, so none of it can be translated where it is written today, and the App cannot translate what it receives:
+by then it is a finished English sentence.
+
+## What the survey found, and why it changes the roadmap's shape
+
+The roadmap said "Core returns a kind and its data; one App-side catalog turns each kind into a resource key", which
+is RoRoRo's move. Three facts from the survey argue against copying it whole:
+
+1. **Every Core string the agent tool reads is also UI copy.** `ErrorRemedy.Describe` (81 App call sites, 4 in the
+   agent tool), `KnownGoodChange.Describe`, `BrokenModLogs.Summary`, `GameShape.Notes`, `DropRouter`'s problems,
+   `ModUninstall.Refusal` and `.Preview`, `SaveModFlow`'s verdicts. The agent tool references Core only, never the
+   App, and stays English (ruling D). Kind-plus-data with an App catalog therefore needs a **second English renderer
+   inside the agent tool** for every shared surface: two copies of the same sentences that drift apart.
+2. **About 107 thrown exception messages are UI copy.** `throw new X("Couldn't turn ... off ...")` in DirectInject,
+   SaveManager, FrameworkInstaller, Ue4ssLuaInstaller, ModUninstall, Scanner and others reach the person verbatim:
+   `ErrorRemedy` passes `e.Message` through, and the App shows `ex.Message` directly in about 31 places. RoRoRo's
+   "exception messages stay English" policy would leave English in the middle of a German UI. Kind-plus-data would
+   mean a typed exception hierarchy across 31 files.
+3. **Core can reach a resource table without losing purity.** RoRoRo's spec assumed Core "can never reach a resource
+   system". That holds for WinUI's `.resw`, not for .NET's own `.resx` + `ResourceManager`, which is plain BCL, runs
+   headless, and passes `CorePurityTests` untouched.
+
+## The rule
+
+**Core never puts an English literal in a sentence a person reads. It asks `CoreText` for it, by key, with the data
+as arguments.** The English lives once, in `src/ModManager.Core/Text/CoreStrings.resx`; translations land later as
+satellite files (`CoreStrings.de.resx`, …) in L6. Which language comes back is the process's `CurrentUICulture`:
+
+- **The App** sets it from the language setting in `Program.Main` (L3), so Core's sentences arrive in the user's
+  language, exceptions included, with no App-side catalog to keep in step.
+- **The agent tool** pins `CultureInfo.InvariantCulture` at startup, so it gets the neutral `.resx`: English, the same
+  English the UI shows, from the same file. Ruling D holds with one line of code and no second renderer.
+- **Tests** pin the invariant culture in a module initializer, so every existing English pin keeps passing on any
+  machine, whatever its language.
+
+Kinds that already exist stay and keep their job (routing, ids, harness keys): `GameStateChip.Id`, `PatchDayAction`,
+`UninstallBlock`, `LibraryCheckUndoStatus`, `LoadOrderMechanism`, `PatchDayShape`. L2 adds no new kind enums for the
+sake of text.
+
+## The pieces
+
+### `CoreText`
+
+`src/ModManager.Core/Text/CoreText.cs`, static, over the generated `CoreStrings` `ResourceManager`:
+
+- `string Get(string key)` and `string Format(string key, params object?[] args)`, formatting with
+  `CultureInfo.CurrentCulture` (ruling C: dates and numbers follow the UI language, which L3 sets both cultures to).
+- `string Plural(string key, long n, params object?[] args)` picks `key_one`, `key_few`, `key_many` or `key_other` by
+  the CLDR rule of the current UI culture, `n` passed as `{0}`. The rules port from RoRoRo's `Plurals.cs`
+  (`ROROROblox.App/Localization/Plurals.cs`) into Core, where both Core and the App can reach them. English needs only
+  `_one` and `_other`; the L3 fence requires every category a culture uses.
+- A missing key throws in DEBUG and returns the key in RELEASE: a visible bug, never a crash in front of a user.
+
+Keys are `<Surface>_<Thing>` in PascalCase (`StateStrip_BanRiskDetail`, `Uninstall_RefusedRunning`), so a translator
+reading the file sees what surface a line belongs to.
+
+### `CoreTextException`
+
+Exceptions whose message a person reads carry the key and arguments alongside the localized `Message`:
+
+```csharp
+public class CoreTextException : Exception
+{
+    public string TextKey { get; }
+    public object?[] TextArgs { get; }
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, TextArgs);
+}
+```
+
+The user-facing exception types (`HeldCopyCollisionException`, `HeldFolderLeftException`, `PluginsTxtException`,
+`BaseGameFileException`, `OlderBuildOriginalException`, `WorldAlreadyPresentException`, …) derive from it; bare
+`InvalidOperationException("Couldn't …")` throws become a small `CoreUserException : CoreTextException`. The App's
+error log (`app-errors.log`) writes `EnglishMessage` when an exception is a `CoreTextException`, so diagnostics stay
+English and greppable whatever language the user runs. Programmer-error exceptions (`ArgumentException`, guard
+clauses) keep plain English literals and never reach a person by design.
+
+### Never persist a composed sentence
+
+A sentence resolved in German and written to `games.json`, a restore-point manifest or the library-check log would
+show German after the user switches back. Persisted records store kinds and data; text is composed when shown. Each
+surface PR checks its records for stored prose and moves any it finds to data. One deliberate exception: the
+off-boarding sheet (`OffBoardingSheet.Render`) is a document written into the game folder for a person to read later,
+outside 626. It is written in the UI language at the time it is written, like any document saved in a language.
+
+## What stays English, on purpose
+
+- Log lines and programmer-error exception text.
+- The LLM prompt templates (`GameDefinitionPrompt`, `ThemePrompt`): they are instructions to a model, copied to the
+  clipboard, and their wording is tuned in English.
+- Agent-only text (`AgentWriteRules`, `DataRootProbe`, `AgentToolInstall`'s `.cmd` shim): ruling D.
+- Product and proper nouns inside sentences (Nexus, Steam, UE4SS, ModEngine2, Seamless Co-op) stay English in every
+  translation; the L3 fence enforces it.
+- Grammar helpers that do not translate (`LibraryCopy`'s English possessive, `SaveCharacter.Headline`'s separators)
+  are replaced by whole-sentence keys rather than ported.
+
+## The fence, first
+
+`CoreProseFenceTests` lands in the first PR, before any surface moves. RoRoRo's fence banned a member **name**
+(`string Message`) and seven composers slipped past it, so this one bans prose by **shape**:
+
+- It scans every `.cs` under `src/ModManager.Core` for string literals and interpolated strings that look like prose:
+  a letter first, at least three words, outside comments.
+- It ignores literals inside log calls, `nameof`, attribute arguments, and programmer-error throws
+  (`ArgumentException` and its subclasses, `ArgumentNullException.ThrowIfNull`).
+- Exempt files are listed by path with the reason beside each (the prompt templates, agent-only files).
+- The rest is a ratchet: the test holds a per-file count baseline and asserts the found counts are **equal** to it
+  (RoRoRo's `AccessibleNamingFenceTests` idiom). A new sentence in Core fails the suite the day it is written; each
+  surface PR lowers its file's count in the same commit. The exit is a baseline of zero outside the exempt list, and
+  the fence stays forever.
+- **Vacuity floor:** the test asserts it scanned at least 100 Core files and found at least one literal in a planted
+  fixture string, so a broken scanner cannot pass by finding nothing.
+
+A second, smaller test asserts every `CoreText.Get/Format/Plural` key used in Core exists in `CoreStrings.resx`
+(source scan against the file), so a typo is a red test, not a key shown on screen.
+
+## Order of work
+
+Each PR is a behavior-preserving refactor: the English the person sees is byte-identical. Surfaces with weak pins get
+their English pinned in a test **before** their strings move (Restore, Registration and Launch are mostly unpinned).
+
+1. **Foundation + state strip.** `CoreText`, `CoreStrings.resx`, the plurals port, `CoreTextException`, the test
+   module initializer, the agent tool's invariant-culture line, the two fences with today's baseline, and
+   `GameStateStrip` + `PatchDay` + `KnownGood` + `BrokenModLogs` converted (~35 strings, 9 of 13 already pinned, two
+   shared with the agent: the best proof the agent's English does not move).
+2. **Intake and refusals** (~45): `ErrorRemedy`, `DropRouter`, `DirectInject`, `FrameworkInstaller`,
+   `Ue4ssLuaInstaller`, `SaveModFlow`, `SaveModInstaller`, `ModUninstall`, `ModToggle`, `Scanner`'s messages,
+   `SafeMove`, `HoldingName`, `AntiCheat`, `MissingGameFile`, `EditedGameFile`. Most of the exception work.
+3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
+4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
+   `CoreText.Plural` gets its real workout.
+5. **Saves and save editor** (~35).
+6. **Frameworks, UE4SS, load order** (~35).
+7. **Registration, setup, launch, profiles, transport** (~65).
+8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~50).
+
+Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
+
+## Testing
+
+- Every surface's existing English pins stay green unchanged: that is the byte-identical proof.
+- New pins for unpinned surfaces land in the PR before their strings move.
+- `CoreText` unit tests: format, plural selection for en / de / ru / zh-Hans categories (rules only, no translations),
+  missing-key behavior.
+- One culture test per PR from 1 on. `CoreText` reads through an internal `ITextTable`, defaulting to the
+  `ResourceManager`, which tests can swap (via `InternalsVisibleTo`) for a pseudo table that wraps every English value
+  in brackets for any non-invariant culture. A satellite `.resx` can't do this job from the test project, because
+  satellites belong to the assembly that owns the resources. Under the pseudo table, the converted surface comes back
+  wrapped, proving it reads the table and not a literal. The same pseudo table, run in the app later, gives L7 its
+  first layout signal.
+- The agent tool: a test that its startup pins the invariant culture, and that a shared surface (`ErrorRemedy`) returns
+  plain English under the pseudo table while the calling thread's UI culture is set to `de-DE`.
+
+## Not in L2
+
+- Any translation. L2 ships zero non-English words; translations are L6.
+- The App's own strings, XAML and `x:Uid` (L3, L4, L5).
+- The language setting and the culture bootstrap in `Program.Main` (L3, from the L1 spike). Until L3, the App runs on
+  the default UI culture and gets the neutral English, exactly as today.
+
+## The alternative, recorded
+
+**RoRoRo's kind-plus-data**: Core returns an enum kind and fields, and the App's catalog renders each kind. It keeps
+Core free of any text at all, and live switching re-renders from kinds without re-running Core. Its costs here: a
+second English renderer in the agent tool for every shared surface, a typed exception hierarchy across about 31 files,
+and about 380 sites restructured instead of rekeyed. The resource-table shape gets the same separation where it
+matters (no English literal in a sentence, one place per language), and live switching (L8a) re-runs the composers on
+refresh, which the strip and the lists already do. If a surface later needs structured data for its own reasons
+(sorting, a harness), it can grow a kind then.
+
+## Exit criteria
+
+- `CoreProseFenceTests` baseline is zero outside the exempt list, and asserted.
+- `CoreStrings.resx` holds every user-facing Core sentence; every key Core uses exists in it.
+- The English a person sees is byte-identical to before L2 (every pin green, none edited to match).
+- The agent tool returns the same English as before, pinned by test, while the App could run in any language.
+- Suite green, `CorePurityTests` included.
