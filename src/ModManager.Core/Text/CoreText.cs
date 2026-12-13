@@ -71,7 +71,7 @@ public static class CoreText
 
     /// <summary>The English sentence, whatever the culture: for logs, never for a person.</summary>
     public static string FormatInvariant(string key, params object?[] args)
-        => string.Format(CultureInfo.InvariantCulture, Lookup(key, CultureInfo.InvariantCulture), args);
+        => string.Format(EnglishFormat.Instance, Lookup(key, CultureInfo.InvariantCulture), args);
 
     /// <summary>Tests only: read from <paramref name="table"/> on this async flow until disposed.</summary>
     internal static IDisposable UseTable(ITextTable table)
