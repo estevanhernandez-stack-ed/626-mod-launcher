@@ -1,7 +1,7 @@
 # Roadmap
 
 Drafted 2026-12-12 for #457. It replaces `docs/2026-08-05-backlog.md`, which is retired: 46 of its 50 items
-shipped. **Status: ratified by Este 2026-12-12.** Every Now item has a GitHub issue or a dashboard task. Edit this file in
+shipped. **Status: ratified by Este 2026-12-12; Now refreshed 2026-12-13 (localization, awaiting rulings).** Every Now item has a GitHub issue or a dashboard task. Edit this file in
 place as items ship or the order changes. Don't write a second, dated roadmap beside it.
 
 Sizes run from `XS` to `L`. "Task" means a 626 dashboard task on this project.
@@ -16,36 +16,65 @@ Sizes run from `XS` to `L`. "Task" means a 626 dashboard task on this project.
   monthly. Mod Organizer 2 and the Nexus Mods App have gone quiet.
 - **Este**, directly: desktop icons for modded games.
 
-## Now: before and with v0.31.0
+## Shipped from the first Now
 
-Master is 21 commits past v0.30.0, and six merged PRs (#450 to #455) haven't reached anyone. The first three items
-below fix bugs that can cost a user data or files, so they go in before the release.
+All five shipped 2026-12-12 and 2026-12-13: damaged per-game files set aside (#458, PR #462), Game Pass Skyrim base
+files (#463), the missing-master chip (#464), v0.31.0 with `verify-published.ps1` (#459, #465), and the Store listing
+in German, Russian and Simplified Chinese (#460, published as submission 1152921505702694595).
 
-1. **Stop saving over a damaged per-game file.** `S-M` (#458)
-   `Scanner.LoadMetadata` and `LoadClassification` read a damaged file as empty, and the next save writes the empty
-   version over it, so one torn `metadata.json` drops every mod's Nexus link and install date. The same
-   read-as-empty shape is in `DirectInjectConfigOverrides.Load`, `InstalledPluginsStore` and `LibraryCheckLog`.
-   Separately, `DirectInjectConfigOverrides.Save` deletes the old file before moving the new one in. Fix: set a
-   damaged file aside as `<file>.corrupt-<UTC>` before the next save (RoRoRo's StoreAside), say so in one line,
-   write through `AtomicJson`, and add a torn-file test per store. `games.json` is already safe:
-   `RegistryStore.Update` refuses to write on a bad read.
-2. **Game Pass Skyrim lists base files as mods.** `S` (task)
-   MarketplaceTextures.bsa, ShaderCache and Video show as mod rows, so Disable all and Play vanilla would move real
-   game files. Add them to the base-game set for the Game Pass layout.
-3. **The missing-master chip disappears once the game turns the plugin off.** `S` (task)
-   `FindMissingMastersAsync` reads only active plugins. After the game deactivates the plugin, the chip is gone and
-   the plugin sits dark with no explanation. Apply and restore then write it back on, and the game turns it off
-   again.
-4. **Cut v0.31.0, and check it with `verify-published.ps1`.** `S` + `XS` (#459)
-   Finish the library check's remaining smoke steps, release, then one command confirms the version is live on the
-   Store (x64 and arm64), GitHub Latest, the Velopack feed, the Setup link and the privacy page. Port it from
-   RoRoRo. It's plain HTTPS with no sign-in.
-5. **Translate the Store listing.** `S` (#460)
-   The listing stayed English-only "until someone can check them." Translation Verification now can, so translate
-   it, with no app code change. Use the publication tools, not hand edits: the Store Listing Console
-   (`apps/mod-launcher`), the Translation Verification gate (review plus Partner Center readiness) and the
-   `/store-api` and `/store-commit` flow. Ride the v0.31.0 submission if it's ready in time; otherwise send it on
-   its own. The app's own UI stays English for now (see Later).
+## Now: localize the app's UI
+
+Refreshed 2026-12-13. **Status: draft, awaiting Este's rulings (end of file).** The listing speaks four languages;
+the app speaks one. Every translated description says so, which is honest but a promise to keep. RoRoRo already made
+this trip on the same platform family and paid for most of the mistakes. The research, with commits and counts, is
+`docs/superpowers/research/2026-12-13-localization-lessons-from-rororo.md`. 626 starts from zero: no `.resw`, no
+`x:Uid`, ~570 XAML literals, ~660 in App C# and ~470 in Core. The order below follows RoRoRo's rework, not its
+original plan.
+
+L1. **Prove the shape before touching a string.** `XS`, a spike
+    Decided 2026-12-13 (rulings below): the language applies on restart while the sweep runs, and switches live
+    before the Store ship (L8a); wave 1 is German, Russian and Simplified Chinese; dates and numbers follow the UI
+    language; the agent tool stays English. The spike confirms restart works on the Store and Velopack builds with
+    `PrimaryLanguageOverride` set in `Program.Main`, and measures what live switching costs on one open surface, so
+    L3's mechanism is built to allow it (RoRoRo swept its XAML twice because it decided late).
+L2. **Core stops writing sentences.** `L`
+    Core returns a kind and its data. One App-side catalog turns each kind into a resource key. The biggest item, and
+    the one RoRoRo underestimated: half its prose lived outside XAML, and seven Core composers slipped past a fence
+    that banned members by name. The fence bans prose by shape instead. Logs and exception text stay English. Do it
+    per surface (state strip, library check, Patch Day, intake refusals, Safe Clear), one PR each, and each is a
+    behavior-preserving refactor with the English output pinned first.
+L3. **The mechanism and its fences, on one surface.** `M`
+    `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
+    RoRoRo's `Plurals.cs`), and the culture bootstrap. The fences land in the same PR, each with a vacuity floor:
+    - every key in every culture, with cultures read from disk;
+    - no raw prose in XAML display attributes;
+    - the same format tokens in each translation;
+    - every plural category present;
+    - product nouns kept English.
+    Convert one surface (Settings) end to end as the reference.
+L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
+    Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
+    files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI
+    consumer and does the bulk XAML sweep. If it stalls, the sweep goes by hand from the same scanner inventory.
+L5. **Sweep the rest.** `L`
+    XAML through L4, then App C#: view-models, dialogs built in code-behind, `catch` sites, formatters. Count C#
+    literals per PR, not just XAML.
+L6. **Translate, lint, verify.** `M`
+    Port RoRoRo's pipeline (`lint-translations.py`, `translate-cycle.py`, the generator with a `.resw` writer). The
+    deterministic lint gates. Translation Verification judges voice, in chunks per language (it timed out on
+    RoRoRo's whole catalog at once). Translations land in the same PR as their keys.
+L7. **Measure layout in every language.** `M`
+    A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
+    German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
+    tested: font fallback and line breaking.
+L8a. **Switch the language live.** `M`
+    Este's ruling: restart is fine during the sweep, live ships before the Store does. Picking a language in Settings
+    reloads every open surface in place, the main window, the library and any open dialog, without a restart. It
+    reuses the `x:Uid` keys from L3 to L5, so no second sweep. The L7 harness lane runs once per switch, not just once
+    per launch.
+L8. **Declare the languages and ship.** `S`
+    Package manifest languages only once a catalog is complete, a language picker in Settings, localized listing
+    screenshots (with #456), and the listing's "the app is in English" line removed per language as each one ships.
 
 ## Next: the next stretch
 
@@ -119,8 +148,6 @@ Ranked. The first three change what a user does every day. The rest close gaps a
 - **An agent that sees the app.** `L` (task, backlog E2). Connect `ModManager.Mcp` to the UIA harness, so an agent
   can check the window, not just the registry. All four v0.18.x bugs were window-only.
 - **Thunderstore for BepInEx games.** `M`. Lethal Company, Content Warning and R.E.P.O. live there, not on Nexus.
-- **Localize the app's UI.** `L`. No `.resw` files or `x:Uid` yet, and Vibe Lingual has no WinUI adapter, so 626
-  would be its first WinUI consumer. The listing goes first (Now, item 5).
 - **Screenshot-safe mode.** `S` at capture time, `M` as a user toggle. Mask user paths on screen; #456 (product-page
   screenshots) hits this today.
 - **EA covers for games with no Steam listing.** `S`. Try the Microsoft catalog Poster by title.
@@ -143,3 +170,15 @@ Ranked. The first three change what a user does every day. The rest close gaps a
 3. `nxm://` and shareable loadouts move up into Next.
 4. E1 is decided: the agent writes without asking, in every build. The ban-risk acknowledgment stays user-only
    (Next, item 9).
+
+## Rulings, 2026-12-13
+
+A. **Restart to apply for now, live before the Store ship.** The sweep builds on restart; live switching (L8a) is a
+   gate on the localized Store release, not a later nicety.
+B. **Wave 1 is German, Russian and Simplified Chinese**, matching the listing, so every listing line saying the app
+   is English can come down.
+C. **Dates and numbers follow the UI language**, not the region.
+D. **The agent tool stays English.** Its ~125 strings are read by agents, and they parse them.
+E. **Interleave.** The `S` items from Next (refresh on Plugins.txt change, the network-disclosure test) go between
+   the `L` localization PRs.
+
