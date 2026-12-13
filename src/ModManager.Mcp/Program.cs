@@ -2,6 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
+// English, whatever language Windows runs: Core's sentences come from its table by UI culture (L2).
+ModManager.Mcp.McpCulture.Pin();
+
 // The 626 Mod Launcher agent-access MCP server (stdio). It exposes the launcher's state to a local
 // agent over the Model Context Protocol, running headless against ModManager.Core (the app need not
 // be open): read tools, plus write tools (toggle, loadouts, intake, register, uninstall, save mods,
