@@ -9,6 +9,9 @@ internal sealed class PseudoTable : ITextTable
 {
     private readonly ITextTable _english = CoreText.DefaultTable;
 
+    /// <summary>No translations, so no culture has a table of its own.</summary>
+    public bool HasCulture(CultureInfo culture) => false;
+
     public string? Get(string key, CultureInfo culture)
     {
         var value = _english.Get(key, CultureInfo.InvariantCulture);

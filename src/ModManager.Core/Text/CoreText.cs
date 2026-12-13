@@ -7,6 +7,10 @@ namespace ModManager.Core.Text;
 internal interface ITextTable
 {
     string? Get(string key, CultureInfo culture);
+
+    /// <summary>Whether this table holds translations for <paramref name="culture"/> or one of its parents (short of
+    /// the invariant culture). Plurals use a language's own rule only when this is true.</summary>
+    bool HasCulture(CultureInfo culture);
 }
 
 internal sealed class ResourceTable : ITextTable
@@ -15,6 +19,19 @@ internal sealed class ResourceTable : ITextTable
         new("ModManager.Core.Text.CoreStrings", typeof(ResourceTable).Assembly);
 
     public string? Get(string key, CultureInfo culture) => Manager.GetString(key, culture);
+
+    public bool HasCulture(CultureInfo culture)
+    {
+        // GetString caches the neutral set under a culture it fell back from, so a set that IS the neutral set
+        // is not a translation: compare against it rather than trusting non-null.
+        var neutral = Manager.GetResourceSet(CultureInfo.InvariantCulture, createIfNotExists: true, tryParents: false);
+        for (var c = culture; !c.Equals(CultureInfo.InvariantCulture); c = c.Parent)
+        {
+            var set = Manager.GetResourceSet(c, createIfNotExists: true, tryParents: false);
+            if (set is not null && !ReferenceEquals(set, neutral)) return true;
+        }
+        return false;
+    }
 }
 
 /// <summary>
@@ -35,12 +52,14 @@ public static class CoreText
         => string.Format(CultureInfo.CurrentCulture, Lookup(key, CultureInfo.CurrentUICulture), args);
 
     /// <summary>A plural family: <c>key_one</c>, <c>key_few</c>, … picked by the UI culture's rule, with the count
-    /// as <c>{0}</c> and <paramref name="args"/> after it. When the culture's form is missing (no table for that
-    /// language yet), English's rule picks the English form, so a Russian Windows never shows a key.</summary>
+    /// as <c>{0}</c> and <paramref name="args"/> after it. A language's own rule applies only when the table has that
+    /// language; until then English's rule picks the English form ("21 probes", never "21 probe"). A table that has
+    /// the language but lacks one form falls back to English's form for that count.</summary>
     public static string Plural(string key, long n, params object?[] args)
     {
         var ui = CultureInfo.CurrentUICulture;
-        var value = Table.Get($"{key}_{Plurals.Category(ui, n)}", ui)
+        var rule = Table.HasCulture(ui) ? ui : CultureInfo.InvariantCulture;
+        var value = Table.Get($"{key}_{Plurals.Category(rule, n)}", ui)
             ?? Lookup($"{key}_{Plurals.Category(CultureInfo.InvariantCulture, n)}", ui);
         return string.Format(CultureInfo.CurrentCulture, value, [n, .. args]);
     }

@@ -46,23 +46,68 @@ public class CoreTextTests
         Assert.Equal("Probe with Alpha and 3.", CoreText.FormatInvariant("CoreText_ProbeFormat", "Alpha", 3));
     }
 
+#if DEBUG
     [Fact]
     public void A_missing_key_throws_in_debug()
         => Assert.Throws<KeyNotFoundException>(() => CoreText.Get("CoreText_NoSuchKey"));
+#endif
+
+    [Theory]
+    [InlineData("ru-RU", 1, "1 probe")]
+    [InlineData("ru-RU", 21, "21 probes")]
+    [InlineData("ru-RU", 3, "3 probes")]
+    [InlineData("zh-Hans", 1, "1 probe")]
+    [InlineData("zh-Hans", 7, "7 probes")]
+    public void With_no_table_for_the_culture_English_rules_pick_the_form(string culture, long n, string expected)
+    {
+        using var _ = new UiCultureScope(culture);
+        Assert.Equal(expected, CoreText.Plural("CoreText_ProbeCount", n));
+    }
+
+    [Fact]
+    public void A_table_that_claims_the_culture_gets_the_cultures_own_rule()
+    {
+        using var table = CoreText.UseTable(new RussianProbeTable());
+        using var _ = new UiCultureScope("ru-RU");
+        Assert.Equal("3 probki", CoreText.Plural("CoreText_ProbeCount", 3));
+        // The table claims ru but holds no _many: that one form falls back to English's _other.
+        Assert.Equal("5 probes", CoreText.Plural("CoreText_ProbeCount", 5));
+    }
+
+    private sealed class RussianProbeTable : ITextTable
+    {
+        public bool HasCulture(CultureInfo culture) => culture.TwoLetterISOLanguageName == "ru";
+
+        public string? Get(string key, CultureInfo culture) => key switch
+        {
+            "CoreText_ProbeCount_few" when HasCulture(culture) => "{0} probki",
+            "CoreText_ProbeCount_other" => "{0} probes",
+            _ => null,
+        };
+    }
 
     [Fact]
     public async Task The_test_table_does_not_leak_out_of_its_scope()
     {
         using var _ = new UiCultureScope("de-DE");
+        using var inScope = new ManualResetEventSlim();
+        using var read = new ManualResetEventSlim();
+        // Started before UseTable, so its execution context never carries the override. It reads while the scope is open.
         var other = Task.Run(() =>
         {
             using var c = new UiCultureScope("de-DE");
-            Thread.Sleep(50);
-            return CoreText.Get("CoreText_Probe");
+            inScope.Wait();
+            var value = CoreText.Get("CoreText_Probe");
+            read.Set();
+            return value;
         });
         using (CoreText.UseTable(new PseudoTable()))
+        {
             Assert.Equal("[Probe sentence for the table.]", CoreText.Get("CoreText_Probe"));
-        Assert.Equal("Probe sentence for the table.", await other);
+            inScope.Set();
+            read.Wait();
+            Assert.Equal("Probe sentence for the table.", await other);
+        }
         Assert.Equal("Probe sentence for the table.", CoreText.Get("CoreText_Probe"));
     }
 
