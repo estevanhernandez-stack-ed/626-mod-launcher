@@ -5,7 +5,7 @@
 ## Short description (≤270 chars)
 
 ```
-Ein nativer Mod-Manager für die PC-Spiele, die du schon besitzt. Zieh eine Mod hinein, und er findet heraus, wohin sie gehört; schalte Mods an und aus, ohne etwas zu löschen; durchsuche Nexus in der App; sichere dein ganzes Setup und nimm es auf einen anderen PC mit.
+Nativer Mod-Manager für PC-Spiele, die du schon besitzt. Zieh eine Mod hinein, und er weiß, wohin sie gehört; schalte Mods an und aus, ohne etwas zu löschen; durchsuche Nexus, ohne die App zu verlassen; sichere dein Setup und nimm es auf einen anderen PC mit.
 ```
 
 ## Long description (≤10000 chars)
