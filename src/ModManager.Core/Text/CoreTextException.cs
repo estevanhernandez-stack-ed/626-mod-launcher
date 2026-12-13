@@ -3,7 +3,7 @@ namespace ModManager.Core.Text;
 /// <summary>An exception whose message a person reads. <see cref="Exception.Message"/> is in the UI language; the key
 /// and arguments ride along so the error log can write <see cref="EnglishMessage"/> instead, keeping
 /// app-errors.log English and searchable whatever language the user runs.</summary>
-public class CoreTextException : Exception
+public class CoreTextException : Exception, ICoreText
 {
     public CoreTextException(string textKey, object?[] textArgs, Exception? inner = null)
         : base(CoreText.Format(textKey, textArgs), inner)
@@ -36,10 +36,18 @@ public static class CoreTextLog
         }
     }
 
+    /// <summary>The message to write to disk: English for a keyed exception, the message itself otherwise. Never
+    /// throws. A restore point or audit line written on a German Windows still reads in English.</summary>
+    public static string English(Exception ex)
+    {
+        try { return ex is ICoreText t ? t.EnglishMessage : ex.Message; }
+        catch { return ex.GetType().FullName ?? "Exception"; }
+    }
+
     private static string Compose(Exception ex)
     {
         var hasCore = false;
-        for (var e = ex; e is not null; e = e.InnerException) hasCore |= e is CoreTextException;
+        for (var e = ex; e is not null; e = e.InnerException) hasCore |= e is ICoreText;
         if (!hasCore) return ex.ToString();
 
         return ComposeChain(ex);
@@ -49,8 +57,8 @@ public static class CoreTextLog
     /// header, then <c> ---> </c> and the inner link, an end-of-inner marker, and this link's own stack trace.</summary>
     internal static string ComposeChain(Exception ex)
     {
-        var line = ex is CoreTextException c
-            ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
+        var line = ex is ICoreText c
+            ? $"{ex.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
             : $"{ex.GetType().FullName}: {ex.Message}";
         if (ex.InnerException is { } inner)
             line += Environment.NewLine + " ---> " + ComposeChain(inner) + Environment.NewLine + "   --- End of inner exception stack trace ---"; // not-prose: .NET's own log marker, English on purpose

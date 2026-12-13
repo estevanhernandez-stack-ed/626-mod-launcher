@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -46,16 +48,14 @@ public static class SafeMove
         // Everything at dest is about to be treated as this call's own, removable on failure. That is
         // only true if nothing was there first, so refuse rather than copy into someone else's folder.
         if (File.Exists(dest) || Directory.Exists(dest))
-            throw new IOException($"Couldn't move \"{src}\": \"{dest}\" already exists. Nothing was copied.");
+            throw new CoreIOException("SafeMove_DestExists", [src, dest]);
 
         // A junction or symlink inside the tree would be walked THROUGH by the enumeration below, and the
         // file-by-file delete would then empty a folder that was never part of this move. A rename moves
         // the link itself and is fine; a copy across drives has no honest way to carry one. Refuse first.
         var link = FirstLink(src);
         if (link is not null)
-            throw new IOException(
-                $"Couldn't move \"{src}\": it contains a link (\"{link}\"), and 626 won't copy a link across "
-                + "drives. Nothing was changed.");
+            throw new CoreIOException("SafeMove_ContainsLink", [src, link]);
 
         var createdParents = MissingAncestors(dest);
         if (Directory.Exists(src)) MoveDirByCopy(src, dest, createdParents);
@@ -96,7 +96,7 @@ public static class SafeMove
         {
             FallbackStepForTests?.Invoke("delete", src);
             if (new FileInfo(src).Length != new FileInfo(dest).Length)
-                throw new IOException($"\"{src}\" changed after it was copied, so it was not deleted. Nothing was moved.");
+                throw new CoreIOException("SafeMove_ChangedAfterCopy", [src]);
             File.Delete(src);
         }
         catch { RemoveWhatThisCallCreated(dest, createdParents); throw; }
@@ -139,7 +139,7 @@ public static class SafeMove
                 if (new FileInfo(srcFile).Length != new FileInfo(Path.Combine(dest, f)).Length)
                 {
                     changed = f;
-                    throw new IOException($"\"{srcFile}\" changed after it was copied, so it was not deleted. Nothing was moved.");
+                    throw new CoreIOException("SafeMove_ChangedAfterCopy", [srcFile]);
                 }
                 File.Delete(srcFile);
             }
@@ -183,16 +183,14 @@ public static class SafeMove
             foreach (var f in copied)
             {
                 var back = Path.Combine(src, f);
-                if (!File.Exists(back)) throw new IOException($"\"{back}\" is still missing after the copy back.");
+                if (!File.Exists(back)) throw new IOException($"\"{back}\" is still missing after the copy back."); // not-prose: reaches only the inner-exception log chain, wrapped by the put-back failure below
                 if (f != changed && new FileInfo(back).Length != new FileInfo(Path.Combine(dest, f)).Length)
-                    throw new IOException($"\"{back}\" no longer matches its copy.");
+                    throw new IOException($"\"{back}\" no longer matches its copy."); // not-prose: reaches only the inner-exception log chain, wrapped by the put-back failure below
             }
         }
         catch (Exception restoreFailure)
         {
-            throw new IOException(
-                $"Moving \"{src}\" failed partway and it could not be put back, so the original is incomplete. "
-                + $"The full copy is kept at \"{dest}\".", restoreFailure);
+            throw new CoreIOException("SafeMove_PutBackFailed", [src, dest], restoreFailure);
         }
 
         RemoveWhatThisCallCreated(dest, createdParents);
@@ -237,7 +235,7 @@ public static class SafeMove
         Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
         File.Copy(src, dest, overwrite: false);
         if (new FileInfo(dest).Length != srcLen)
-            throw new IOException($"Verification failed copying \"{src}\" -> \"{dest}\" (size mismatch); source left intact.");
+            throw new CoreIOException("SafeMove_SizeMismatch", [src, dest]);
     }
 
     public static void CopyDirVerified(string src, string dest)

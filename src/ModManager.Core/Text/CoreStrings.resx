@@ -96,4 +96,66 @@
   <data name="BrokenMods_Summary_other" xml:space="preserve"><value>{0} mods failed to start after the game's update: {1}. They usually need a new release from their authors.</value></data>
   <data name="BrokenMods_SummaryOn_one" xml:space="preserve"><value>{0} mod failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
   <data name="BrokenMods_SummaryOn_other" xml:space="preserve"><value>{0} mods failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
+  <!-- Refusals and failures: ErrorRemedy, AntiCheat, HoldingName, SafeMove. -->
+  <data name="ErrorRemedy_WithAction" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ErrorRemedy_InUse" xml:space="preserve"><value>a file is in use — close the game (and any mod tools), then try again.</value></data>
+  <data name="ErrorRemedy_DiskFull" xml:space="preserve"><value>the disk is full — free some space, then try again.</value></data>
+  <data name="ErrorRemedy_Denied" xml:space="preserve"><value>Windows denied permission to a file. If the game folder needs elevation, run the launcher as administrator once, or check the folder isn't read-only.</value></data>
+  <data name="ErrorRemedy_Missing" xml:space="preserve"><value>a file the launcher expected is missing — the game or another tool may have moved it. Hit Refresh to re-scan.</value></data>
+  <data name="ErrorRemedy_TryAgainSuffix" xml:space="preserve"><value>If it keeps happening, try again after a Refresh.</value></data>
+  <data name="AntiCheat_NotFound" xml:space="preserve"><value>Couldn't find {0}.</value></data>
+  <data name="AntiCheat_DisableFailed" xml:space="preserve"><value>Couldn't disable anti-cheat ({0}) — is the game running?</value></data>
+  <data name="HoldingName_TooLong" xml:space="preserve"><value>626 can't turn "{0}" off: its name is too long to hold safely. Rename the file and try again. Nothing was moved.</value></data>
+  <data name="SafeMove_DestExists" xml:space="preserve"><value>Couldn't move "{0}": "{1}" already exists. Nothing was copied.</value></data>
+  <data name="SafeMove_ContainsLink" xml:space="preserve"><value>Couldn't move "{0}": it contains a link ("{1}"), and 626 won't copy a link across drives. Nothing was changed.</value></data>
+  <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>"{0}" changed after it was copied, so it was not deleted. Nothing was moved.</value></data>
+  <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>Moving "{0}" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at "{1}".</value></data>
+  <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>Verification failed copying "{0}" -&gt; "{1}" (size mismatch); source left intact.</value></data>
+  <data name="GameFile_PutOriginalBack" xml:space="preserve"><value>Put the game's original back</value></data>
+  <data name="MissingGameFile_Missing" xml:space="preserve"><value>{0} is missing from the game folder, so the game can't start.</value></data>
+  <data name="MissingGameFile_PutBack" xml:space="preserve"><value>An earlier version of 626 turned "{0}" off without putting the game's own copy back. 626 still has it. Putting it back leaves "{1}" off; turning it on later works as usual.</value></data>
+  <data name="MissingGameFile_OlderCopy" xml:space="preserve"><value>"{0}" is turned off, and the copy 626 kept is from an older version of the game, which won't start with this one. Verify the game's files in Steam to get the current one.</value></data>
+  <data name="MissingGameFile_NoCopy" xml:space="preserve"><value>"{0}" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's files in Steam to get it back.</value></data>
+  <data name="MissingGameFile_BackAlready" xml:space="preserve"><value>The game's file is back already, so 626 left it as it is. Nothing was moved.</value></data>
+  <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.</value></data>
+  <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {1} on again to bring it back.</value></data>
+  <data name="EditedGameFile_Changed" xml:space="preserve"><value>The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.</value></data>
+  <data name="ModToggle_GameFileInTheWay" xml:space="preserve"><value>Couldn't turn "{0}" back on: {1} in the game folder is the game's own file, so 626 won't move it or swap the held copy in over it. The held copy stays in {2}; remove it by hand if you don't want it. Nothing was moved.</value></data>
+  <data name="ModUninstall_NoName" xml:space="preserve"><value>626 can't uninstall a mod with no name. Nothing was deleted.</value></data>
+  <data name="ModUninstall_LooseFiles" xml:space="preserve"><value>"{0}" is loose files in the game folder, which 626 never deletes. Turn it off instead (its files move aside and can come back), or remove them by hand.</value></data>
+  <data name="ModUninstall_ManagedByAnotherTool" xml:space="preserve"><value>"{0}" is managed by another tool. Uninstall it there.</value></data>
+  <data name="ModUninstall_NotAnInstalledMod" xml:space="preserve"><value>"{0}" is a loader or shared library 626 lists alongside your mods, not an installed mod. Turn it off instead.</value></data>
+  <data name="ModUninstall_HoldingIsALink" xml:space="preserve"><value>626 won't delete what it holds for "{0}": the holding folder {1} is a link, so it may lead somewhere else. Nothing was changed.</value></data>
+  <data name="ModUninstall_HeldTrees_one" xml:space="preserve"><value>626 is also holding some of its files in {1}, and will delete those too.</value></data>
+  <data name="ModUninstall_HeldTrees_other" xml:space="preserve"><value>626 is also holding some of their files in {1}, and will delete those too.</value></data>
+  <data name="ModUninstall_HeldFiles_one" xml:space="preserve"><value>626 is also holding files for it in {1} and will delete those too.</value></data>
+  <data name="ModUninstall_HeldFiles_other" xml:space="preserve"><value>626 is also holding files for them in {1} and will delete those too.</value></data>
+  <data name="ModUninstall_HeldUnreadable_one" xml:space="preserve"><value>626 couldn't read {1} to see what it's holding for it; anything there will be deleted too.</value></data>
+  <data name="ModUninstall_HeldUnreadable_other" xml:space="preserve"><value>626 couldn't read {1} to see what it's holding for them; anything there will be deleted too.</value></data>
+  <data name="ModUninstall_Left_one" xml:space="preserve"><value>{1} was uninstalled, but 626 couldn't delete everything it was holding for it in {2}. Close anything using those files and delete the folder, or try again.</value></data>
+  <data name="ModUninstall_Left_other" xml:space="preserve"><value>{1} were uninstalled, but 626 couldn't delete everything it was holding for them in {2}. Close anything using those files and delete the folders, or try again.</value></data>
+  <data name="FrameworkInstaller_NoGameExecutable" xml:space="preserve"><value>The resolved install folder has no game executable to load {0} — nothing was changed. (Expected the game's .exe under the project's Binaries/Win64.)</value></data>
+  <data name="FrameworkInstaller_ArchiveMissing" xml:space="preserve"><value>Archive missing.</value></data>
+  <data name="FrameworkInstaller_NoProjectSubfolder" xml:space="preserve"><value>Couldn't resolve a project subfolder for {0} from the game's mod locations — nothing was changed. (Re-scan the game's mod folders and try again.)</value></data>
+  <data name="FrameworkInstaller_EntryOutsideRoot" xml:space="preserve"><value>Archive entry '{0}' resolves outside the install root — refusing install.</value></data>
+  <data name="FrameworkInstaller_ForbiddenPath" xml:space="preserve"><value>Archive contains a forbidden path '{0}' — refusing install. Frameworks must never overwrite the game's protected files.</value></data>
+  <data name="Ue4ssLua_ArchiveMissing" xml:space="preserve"><value>Archive missing.</value></data>
+  <data name="Ue4ssLua_NotALuaMod" xml:space="preserve"><value>That archive doesn't look like a UE4SS Lua mod (no Scripts/*.lua or enabled.txt+dlls). Nothing was changed.</value></data>
+  <data name="Ue4ssLua_ModExists" xml:space="preserve"><value>A mod folder named "{0}" already exists in ue4ss\Mods — refusing to overwrite. Remove or rename it first. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>Archive entry '{0}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>Archive entry '{0}' resolves outside the mod folder — refusing install. Nothing was changed.</value></data>
+  <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>The archive's Lua mod folder is empty after validation — nothing to install.</value></data>
+  <data name="SaveModFlow_NoWorldGuid" xml:space="preserve"><value>Save mod detected but no world GUID - only Worlds/&lt;GUID&gt; packages auto-install for now.</value></data>
+  <data name="SaveModFlow_AlreadyInstalled" xml:space="preserve"><value>World {0} is already installed. Nothing was changed. Reset it to start it over from its kept zip, or remove it first to install this one.</value></data>
+  <data name="SaveModFlow_AlreadyPresentNotOurs" xml:space="preserve"><value>A world with id {0} is already in the save folder ({1}), and 626 didn't install it, so it won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldId" xml:space="preserve"><value>Unsafe world id "{0}" — refusing to touch the save tree.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldIdOutside" xml:space="preserve"><value>Unsafe world id "{0}" — resolves outside the Worlds folder.</value></data>
+  <data name="SaveModInstaller_OffLimits" xml:space="preserve"><value>Refusing to write under the game-managed save folder "{0}" — that path is off-limits.</value></data>
+  <data name="SaveModInstaller_NoSaveProfile" xml:space="preserve"><value>No save profile found — open the game once.</value></data>
+  <data name="SaveModInstaller_MultipleProfiles" xml:space="preserve"><value>Multiple save profiles found — not yet supported.</value></data>
+  <data name="SaveModInstaller_StoreUnreadable" xml:space="preserve"><value>626 couldn't read {0} to check whether this world has already been played there, so it won't install it. Nothing was changed.</value></data>
+  <data name="SaveModInstaller_NoRocksDbVersion" xml:space="preserve"><value>Could not find a RocksDB save version — open the game once.</value></data>
+  <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>World {0} is already in the save folder ({1}). Nothing was changed.</value></data>
+  <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 snapshots this world first, into {0}. Saves doesn't list those: to undo, unzip the newest one into {1}.</value></data>
+  <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>World {0} is already in the game's own saves ({1}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.</value></data>
 </root>

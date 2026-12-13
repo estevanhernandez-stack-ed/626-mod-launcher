@@ -46,6 +46,11 @@ public static class CoreText
 
     private static ITextTable Table => Override.Value ?? DefaultTable;
 
+    /// <summary>The table's English with its holes unfilled, from the default table and never the test override. A
+    /// missing key throws so a typo in the conversion ledger is red. For the ledger test only.</summary>
+    internal static string RawEnglish(string key)
+        => DefaultTable.Get(key, CultureInfo.InvariantCulture) ?? throw new KeyNotFoundException(key); // not-prose
+
     public static string Get(string key) => Lookup(key, CultureInfo.CurrentUICulture);
 
     public static string Format(string key, params object?[] args)

@@ -1,4 +1,5 @@
 using ModManager.Core.Plugins;
+using ModManager.Core.Text;
 using ModManager.Plugins.Abstractions;
 
 namespace ModManager.Core;
@@ -27,7 +28,7 @@ public static class Ue4ssLuaInstaller
     {
         if (string.IsNullOrEmpty(archivePath)) throw new ArgumentException("archivePath empty", nameof(archivePath));
         if (string.IsNullOrEmpty(ue4ssModsDir)) throw new ArgumentException("ue4ssModsDir empty", nameof(ue4ssModsDir));
-        if (!File.Exists(archivePath)) throw new FileNotFoundException("Archive missing.", archivePath);
+        if (!File.Exists(archivePath)) throw new CoreFileNotFoundException("Ue4ssLua_ArchiveMissing", [], archivePath);
 
         reader ??= new SharpCompressArchiveReader();
         using var archive = reader.Open(archivePath);
@@ -36,8 +37,7 @@ public static class Ue4ssLuaInstaller
         // 1) Classify. Must be a Lua mod (gives us the leaf name + the wrapper prefix to strip).
         var verdict = Ue4ssLuaDetect.Detect(entryNames);
         if (!verdict.IsLuaMod || verdict.ModFolderName is null || verdict.ModFolderPath is null)
-            throw new InvalidOperationException(
-                "That archive doesn't look like a UE4SS Lua mod (no Scripts/*.lua or enabled.txt+dlls). Nothing was changed.");
+            throw new CoreInvalidOperationException("Ue4ssLua_NotALuaMod", []);
 
         var modName = verdict.ModFolderName;
         var modRoot = Path.Combine(ue4ssModsDir, modName);
@@ -49,9 +49,7 @@ public static class Ue4ssLuaInstaller
 
         // 2) Refuse to clobber an existing mod of the same name — no silent replace (reversibility).
         if (Directory.Exists(modRoot))
-            throw new InvalidOperationException(
-                $"A mod folder named \"{modName}\" already exists in ue4ss\\Mods — refusing to overwrite. " +
-                "Remove or rename it first. Nothing was changed.");
+            throw new CoreInvalidOperationException("Ue4ssLua_ModExists", [modName]);
 
         var modRootFull = Path.GetFullPath(modRoot);
         var prefix = verdict.ModFolderPath.TrimEnd('/') + "/";
@@ -71,23 +69,20 @@ public static class Ue4ssLuaInstaller
                 // An unsafe entry that IS inside the mod's wrapper must abort the whole install; an entry
                 // outside the wrapper (a stray sibling) is simply not part of the mod, so skip it.
                 if (insideWrapper && !norm.EndsWith("/"))
-                    throw new InvalidOperationException(
-                        $"Archive entry '{name}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.");
+                    throw new CoreInvalidOperationException("Ue4ssLua_EntryUnsafe", [name]);
                 continue;
             }
 
             var absTarget = Path.GetFullPath(Path.Combine(modRoot, underMod));
             if (!PathGate.IsContainedAbsolute(absTarget, modRootFull) &&
                 !string.Equals(absTarget, modRootFull, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException(
-                    $"Archive entry '{name}' resolves outside the mod folder — refusing install. Nothing was changed.");
+                throw new CoreInvalidOperationException("Ue4ssLua_EntryOutsideMod", [name]);
 
             planned.Add((name, underMod));
         }
 
         if (planned.Count == 0)
-            throw new InvalidOperationException(
-                "The archive's Lua mod folder is empty after validation — nothing to install.");
+            throw new CoreInvalidOperationException("Ue4ssLua_EmptyAfterValidation", []);
 
         // 4) Extract to a staging dir SIBLING to the mod folder (same drive => atomic move). Only after the
         //    whole mod is staged do we move it into place, so the live Mods folder never sees a partial mod.

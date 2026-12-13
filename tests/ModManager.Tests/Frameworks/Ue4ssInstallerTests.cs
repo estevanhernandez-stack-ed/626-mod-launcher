@@ -103,7 +103,7 @@ public class Ue4ssInstallerTests : IDisposable
             ("ue4ss/UE4SS-settings.ini", new byte[] { 3 }),
             ("AceCombat8.exe", new byte[] { 66 }));
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(hostile, Ue4ss(), gameRoot, MakeGameData(), Ac8ModLocs));
         Assert.Contains("forbidden", ex.Message, StringComparison.OrdinalIgnoreCase);
         Assert.Equal(new byte[] { 7, 7, 7 }, File.ReadAllBytes(Path.Combine(binWin64, "AceCombat8.exe")));
@@ -170,7 +170,7 @@ public class Ue4ssInstallerTests : IDisposable
             ("ue4ss/UE4SS-settings.ini", new byte[] { 3 }),
             ("Windrose-Win64-Shipping.exe", new byte[] { 66 })); // forbidden by *-Shipping.exe
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(hostile, Ue4ss(), gameRoot, data, WindroseModLocs));
         Assert.Contains("forbidden", ex.Message, StringComparison.OrdinalIgnoreCase);
         // Nothing extracted — exe still the stub bytes.
@@ -201,7 +201,7 @@ public class Ue4ssInstallerTests : IDisposable
     {
         var (gameRoot, _) = MakeUeGameRoot();
         var data = MakeGameData();
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(Ue4ssZip(), Ue4ss(), gameRoot, data, new[] { "Content/Paks/~mods" }));
         Assert.Contains("project subfolder", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
@@ -213,7 +213,7 @@ public class Ue4ssInstallerTests : IDisposable
         var gameRoot = Path.Combine(_tmp, "GameRoot");
         Directory.CreateDirectory(Path.Combine(gameRoot, "R5", "Binaries", "Win64")); // no exe
         var data = MakeGameData();
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(Ue4ssZip(), Ue4ss(), gameRoot, data, WindroseModLocs));
         Assert.Contains("executable", ex.Message, StringComparison.OrdinalIgnoreCase);
         // Nothing written.
@@ -229,7 +229,7 @@ public class Ue4ssInstallerTests : IDisposable
             ("../../Windows/System32/evil.dll", new byte[] { 1 }),
             ("ue4ss/UE4SS.dll", new byte[] { 2 }),
             ("ue4ss/UE4SS-settings.ini", new byte[] { 3 }));
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(zip, Ue4ss(), gameRoot, data, WindroseModLocs));
     }
 

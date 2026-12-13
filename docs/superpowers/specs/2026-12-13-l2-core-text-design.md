@@ -134,9 +134,20 @@ their English pinned in a test **before** their strings move (Restore, Registrat
    module initializer, the agent tool's invariant-culture line, the two fences with today's baseline, and
    `GameStateStrip` + `PatchDay` + `KnownGood` + `BrokenModLogs` converted (~35 strings, 9 of 13 already pinned, two
    shared with the agent: the best proof the agent's English does not move).
-2. **Intake and refusals** (~45): `ErrorRemedy`, `DropRouter`, `DirectInject`, `FrameworkInstaller`,
-   `Ue4ssLuaInstaller`, `SaveModFlow`, `SaveModInstaller`, `ModUninstall`, `ModToggle`, `Scanner`'s messages,
-   `SafeMove`, `HoldingName`, `AntiCheat`, `MissingGameFile`, `EditedGameFile`. Most of the exception work.
+2. **Intake and refusals**, split in two because the exception work outgrew one review.
+   - **2a. Refusals** (plan `docs/superpowers/plans/2026-12-13-l2-pr2a-refusals.md`): `ICoreText` so typed
+     exceptions keep their base type, the conversion ledger, then `ErrorRemedy`, `AntiCheat`, `HoldingName`,
+     `SafeMove`, `MissingGameFile`, `EditedGameFile`, `ModToggle`, `ModUninstall`, `FrameworkInstaller`,
+     `Ue4ssLuaInstaller`, `SaveModFlow`, `SaveModInstaller`, and English on disk (`CoreTextLog.English` for the
+     restore-point remainder, the turn-off skip record and the agent audit).
+   - **2b. Intake**: `DirectInject`, `Scanner`'s messages and `DropRouter`. First, the `SkippedItem.Reason` status
+     tokens move to a code field, because `'kept existing'` is compared at `IntakeTools.cs:224` and in four tests.
+     `DirectInject.LoaderName` stays English as an identity. Also: the `HoldingName.TooLongMessage` throw sites in
+     `Scanner` and `TreeHolding` become `CoreInvalidOperationException("HoldingName_TooLong")`, and the
+     `HeldCopyCollisionException` sites in `DirectInject` and `Scanner` switch to its keyed constructor.
+     Scanner's plain wrappers that embed another exception's `.Message` as an argument (`Scanner.cs:739`, 745, 889,
+     895, 904, 1285, 1291) pass `CoreTextLog.English(inner)` for the persisted copy, pinned through the scanner lane,
+     because `CoreTextLog.English` reads only the outermost exception.
 3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
 4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
    `CoreText.Plural` gets its real workout.

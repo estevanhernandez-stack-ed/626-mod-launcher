@@ -2,6 +2,7 @@ using System.ComponentModel;
 using ModelContextProtocol.Server;
 using ModManager.Core;
 using ModManager.Core.Agent;
+using ModManager.Core.Text;
 using ModManager.Core.Persistence;
 
 namespace ModManager.Mcp.Tools;
@@ -86,7 +87,7 @@ public static class WriteTools
         catch (Exception e)
         {
             AgentAudit.Append(ctx.DataDir, new AgentAuditEntry(
-                DateTime.UtcNow, "set_mod_enabled", gameId, args, "error", e.Message));
+                DateTime.UtcNow, "set_mod_enabled", gameId, args, "error", CoreTextLog.English(e)));
             return new { ok = false, refusal = "error", detail = e.Message };
         }
 
@@ -160,16 +161,20 @@ public static class WriteTools
     // A refusal is a result, not an exception: the agent gets a code it can branch on, and the same
     // line lands in the audit trail so the user sees what was attempted.
     internal static object Refuse(
-        string tool, string? dataDir, string gameId, Dictionary<string, string> args, AgentRefusal refusal, string detail)
-        => Refuse(tool, dataDir, gameId, args, ToCode(refusal), detail);
+        string tool, string? dataDir, string gameId, Dictionary<string, string> args, AgentRefusal refusal, string detail,
+        string? auditDetail = null)
+        => Refuse(tool, dataDir, gameId, args, ToCode(refusal), detail, auditDetail);
 
     // A code no AgentRefusal names (already_installed, error): written and returned the same way.
+    // auditDetail is the line the audit file keeps, in English whatever the culture (the file outlives the process
+    // that wrote it); detail is what the caller is told. Omitted when they are the same sentence.
     internal static object Refuse(
-        string tool, string? dataDir, string gameId, Dictionary<string, string> args, string code, string detail)
+        string tool, string? dataDir, string gameId, Dictionary<string, string> args, string code, string detail,
+        string? auditDetail = null)
     {
         if (dataDir is not null)
             AgentAudit.Append(dataDir, new AgentAuditEntry(
-                DateTime.UtcNow, tool, gameId, args, code, detail));
+                DateTime.UtcNow, tool, gameId, args, code, auditDetail ?? detail));
         return new { ok = false, refusal = code, detail };
     }
 

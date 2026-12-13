@@ -8,7 +8,7 @@ namespace ModManager.Tests.Text;
 public class CoreTextKeyTests
 {
     private static readonly Regex Call = new(@"CoreText\.(Get|Format|Plural)\(\s*""(\w+)""", RegexOptions.Compiled);
-    private static readonly Regex Thrown = new(@"new\s+Core(?:User|Text)Exception\(\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex Thrown = new(@"new\s+(?:Core|Held)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()
     {

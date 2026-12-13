@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -11,7 +12,12 @@ public enum SaveModDropOutcome { Installed, NotASaveMod, Failed, NeedsAcknowledg
 
 /// <summary>One archive's verdict + the world GUID (when installed) + a reason (when failed).</summary>
 public sealed record SaveModDropVerdict(
-    string SourcePath, SaveModDropOutcome Outcome, string? WorldGuid, string? Reason);
+    string SourcePath, SaveModDropOutcome Outcome, string? WorldGuid, string? Reason, string? EnglishReason = null)
+{
+    /// <summary>The reason in English, for an audit line: the table's English where the reason came from a keyed
+    /// failure, else the reason as it stands.</summary>
+    public string? AuditReason => EnglishReason ?? Reason;
+}
 
 /// <summary>
 /// Drop-time orchestrator over <see cref="SaveModDetect"/> + <see cref="SaveModInstaller"/> +
@@ -83,7 +89,7 @@ public static class SaveModFlow
             return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, writeRefusal);
         if (string.IsNullOrEmpty(verdict.WorldGuid))
             return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, null,
-                "Save mod detected but no world GUID - only Worlds/<GUID> packages auto-install for now.");
+                CoreText.Get("SaveModFlow_NoWorldGuid"), CoreText.FormatInvariant("SaveModFlow_NoWorldGuid"));
 
         // Before the ban-risk question: nobody is asked to accept a risk for an install that would be refused. A drop
         // the router only classifies (no save folder given) skips this; the install below runs it again anyway.
@@ -93,7 +99,7 @@ public static class SaveModFlow
             catch (Exception e) when (ExistingWorld(e, dataDir, verdict.WorldGuid!, path) is { } existing) { return existing; }
             catch (Exception e) when (e is InvalidOperationException or IOException or UnauthorizedAccessException)
             {
-                return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, e.Message);
+                return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, e.Message, CoreTextLog.English(e));
             }
         }
 
@@ -117,7 +123,7 @@ public static class SaveModFlow
         }
         catch (Exception e)
         {
-            return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, e.Message);
+            return new SaveModDropVerdict(path, SaveModDropOutcome.Failed, verdict.WorldGuid, e.Message, CoreTextLog.English(e));
         }
     }
 
@@ -125,10 +131,11 @@ public static class SaveModFlow
     // installed by 626 (reset or remove it) or not (626 won't write over it). Null for any other failure.
     private static SaveModDropVerdict? ExistingWorld(Exception e, string dataDir, string worldGuid, string path) => e switch
     {
-        WorldInGameSaveException => new SaveModDropVerdict(path, SaveModDropOutcome.WorldExists, worldGuid, e.Message),
+        WorldInGameSaveException => new SaveModDropVerdict(path, SaveModDropOutcome.WorldExists, worldGuid, e.Message, CoreTextLog.English(e)),
         WorldAlreadyPresentException p => new SaveModDropVerdict(path,
             Installed626(dataDir, worldGuid) ? SaveModDropOutcome.AlreadyInstalled : SaveModDropOutcome.WorldExists,
-            worldGuid, AlreadyInstalledReason(dataDir, worldGuid, p.WorldDir)),
+            worldGuid, AlreadyInstalledReason(dataDir, worldGuid, p.WorldDir),
+            AlreadyInstalledReason(dataDir, worldGuid, p.WorldDir, english: true)),
         _ => null,
     };
 
@@ -138,12 +145,10 @@ public static class SaveModFlow
 
     /// <summary>Why a world that is already in the save folder wasn't installed, and what to do: reset or remove it
     /// when 626 installed it (it is in the Saves list), else move the folder away, since 626 has no record of it.</summary>
-    public static string AlreadyInstalledReason(string dataDir, string worldGuid, string worldDir)
+    public static string AlreadyInstalledReason(string dataDir, string worldGuid, string worldDir, bool english = false)
         => Installed626(dataDir, worldGuid)
-            ? $"World {worldGuid} is already installed. Nothing was changed. Reset it to start it over from its kept zip, "
-              + "or remove it first to install this one."
-            : $"A world with id {worldGuid} is already in the save folder ({worldDir}), and 626 didn't install it, so it "
-              + "won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.";
+            ? (english ? CoreText.FormatInvariant("SaveModFlow_AlreadyInstalled", worldGuid) : CoreText.Format("SaveModFlow_AlreadyInstalled", worldGuid))
+            : (english ? CoreText.FormatInvariant("SaveModFlow_AlreadyPresentNotOurs", worldGuid, worldDir) : CoreText.Format("SaveModFlow_AlreadyPresentNotOurs", worldGuid, worldDir));
 
     private static bool IsArchive(string p)
     {

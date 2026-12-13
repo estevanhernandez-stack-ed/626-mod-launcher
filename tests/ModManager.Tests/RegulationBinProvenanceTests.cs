@@ -320,6 +320,18 @@ public class RegulationBinProvenanceTests : IDisposable
     }
 
     [Fact]
+    public void The_refusal_over_a_live_game_file_reads_in_full()
+    {
+        var heldDir = HoldOldCopyThenPutFreshOneBack();
+
+        var ex = Assert.Throws<HeldCopyCollisionException>(() => ModToggle.SetDirectInjectEnabled(Game(), RowName, enabled: true));
+
+        Assert.Equal($"Couldn't turn \"{RowName}\" back on: {Reg} in the game folder is the game's own file, so 626 won't move it or "
+                     + $"swap the held copy in over it. The held copy stays in {heldDir}; remove it by hand if you don't want it. Nothing was moved.",
+            ex.Message);
+    }
+
+    [Fact]
     public void A_live_copy_626_replaced_keeps_the_ordinary_collision_message()
     {
         // Provenance on the live file: it is a mod, so the usual "turn that copy off or remove it" advice is true.

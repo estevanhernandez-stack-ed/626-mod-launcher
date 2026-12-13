@@ -98,7 +98,8 @@ public static class SaveModTools
                 + "To install a regular mod, use intake.");
         if (verdict.Outcome == SaveModDropOutcome.Failed || verdict.WorldGuid is null)
             return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.None,
-                verdict.Reason ?? "626 couldn't tell which world this zip installs.");
+                verdict.Reason ?? "626 couldn't tell which world this zip installs.",
+                verdict.AuditReason ?? "626 couldn't tell which world this zip installs.");
         args["worldId"] = verdict.WorldGuid;
 
         if (WorldDir(tool, ctx, game, gameId, args, verdict.WorldGuid, out var worldDir) is { } noFolder) return noFolder;
@@ -112,11 +113,12 @@ public static class SaveModTools
         // is there but not 626's, or the game already holds it (it has been played); neither tool is the answer.
         if (v.Outcome == SaveModDropOutcome.AlreadyInstalled)
             return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "already_installed",
-                (v.Reason ?? "") + " (Agent tools: reset_save_mod, remove_save_mod.)");
+                (v.Reason ?? "") + " (Agent tools: reset_save_mod, remove_save_mod.)",
+                (v.AuditReason ?? "") + " (Agent tools: reset_save_mod, remove_save_mod.)");
         if (v.Outcome == SaveModDropOutcome.WorldExists)
-            return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "world_exists", v.Reason ?? "");
+            return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "world_exists", v.Reason ?? "", v.AuditReason ?? "");
         if (v.Outcome != SaveModDropOutcome.Installed)
-            return Error(tool, ctx, gameId, args, v.Reason ?? v.Outcome.ToString());
+            return Error(tool, ctx, gameId, args, v.Reason ?? v.Outcome.ToString(), v.AuditReason ?? v.Outcome.ToString());
 
         // Check, don't assume: the world is in the save folder, recorded, and resettable.
         var entry = SaveModStore.Load(ctx.DataDir).FirstOrDefault(e => string.Equals(e.Guid, v.WorldGuid, StringComparison.OrdinalIgnoreCase));
@@ -305,7 +307,8 @@ public static class SaveModTools
         catch (Exception e) when (e is InvalidOperationException or IOException or UnauthorizedAccessException) { return ""; }
     }
 
-    private static object Error(string tool, GameContext ctx, string gameId, Dictionary<string, string> args, string detail)
-        => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "error", detail);
+    private static object Error(string tool, GameContext ctx, string gameId, Dictionary<string, string> args, string detail,
+        string? auditDetail = null)
+        => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "error", detail, auditDetail);
 }
 

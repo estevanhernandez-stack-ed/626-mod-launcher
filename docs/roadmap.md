@@ -51,6 +51,11 @@ L2. **Core stops writing sentences.** `L`
     with a reason, so budget triage on top of the ~380 moves. Left for the surface PRs and L6: details that join whole
     sentences with a space in code, fallback nouns ("This game", "Your loader") spliced into a sentence, callers that
     still pass English fragments as arguments ("12 mods and 79 save files"), and lists joined in code ("A, B and C").
+    PR 2 split into 2a (refusals) and 2b (intake: `DirectInject`, `Scanner`, `DropRouter`). 2a,
+    `docs/superpowers/plans/2026-12-13-l2-pr2a-refusals.md`: typed exceptions keep their base type through `ICoreText`,
+    a conversion ledger proves each moved literal reads the same from the table, twelve surfaces converted, and restore
+    points and the agent audit write English whatever the UI language. The fence stands at 985 lines in 110 files.
+    Left for PR 3: audit records that still store a composed English sentence instead of kind and data.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

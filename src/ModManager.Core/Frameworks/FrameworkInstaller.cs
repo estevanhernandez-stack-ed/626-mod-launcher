@@ -1,6 +1,8 @@
 using System.IO.Compression;
 using System.Text.Json;
 
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Frameworks;
 
 /// <summary>
@@ -64,8 +66,7 @@ public static class FrameworkInstaller
     }
 
     public static string NoGameExecutableMessage(KnownFramework framework) =>
-        $"The resolved install folder has no game executable to load {framework.DisplayName} " +
-        "— nothing was changed. (Expected the game's .exe under the project's Binaries/Win64.)";
+        CoreText.Format("FrameworkInstaller_NoGameExecutable", framework.DisplayName);
 
     public static string? ResolveInstallRoot(
         string installRootSymbol, string gameRoot,
@@ -79,7 +80,7 @@ public static class FrameworkInstaller
             // throw) when no project subfolder resolves, so Install can convert it to a clear refusal.
             "UeProjectBinariesWin64" => ResolveUeProjectBinariesWin64(gameRoot, modLocationRelPaths),
             _ => throw new InvalidOperationException(
-                $"Unknown framework install root '{installRootSymbol}'."),
+                $"Unknown framework install root '{installRootSymbol}'."), // not-prose: catalog data bug (InstallRoot is shipped data), a programmer-error guard no person reads
         };
     }
 
@@ -112,22 +113,20 @@ public static class FrameworkInstaller
         if (framework is null) throw new ArgumentNullException(nameof(framework));
         if (string.IsNullOrEmpty(gameRoot)) throw new ArgumentException("gameRoot empty", nameof(gameRoot));
         if (string.IsNullOrEmpty(gameDataDir)) throw new ArgumentException("gameDataDir empty", nameof(gameDataDir));
-        if (!File.Exists(archivePath)) throw new FileNotFoundException("Archive missing.", archivePath);
+        if (!File.Exists(archivePath)) throw new CoreFileNotFoundException("FrameworkInstaller_ArchiveMissing", [], archivePath);
 
         // Project-aware roots can fail to resolve; surface a clear refusal rather than a null deref.
         // Throws (not a Fail value) to match the existing forbidden-path / traversal refusals, which
         // the App caller already wraps in try/catch and shows as ex.Message.
         string? installRoot = ResolveInstallRoot(framework.InstallRoot, gameRoot, modLocationRelPaths);
         if (installRoot is null)
-            throw new InvalidOperationException(
-                $"Couldn't resolve a project subfolder for {framework.DisplayName} from the game's " +
-                "mod locations — nothing was changed. (Re-scan the game's mod folders and try again.)");
+            throw new CoreInvalidOperationException("FrameworkInstaller_NoProjectSubfolder", [framework.DisplayName]);
 
         // For a project-relative install (UE4SS), the loader proxy must land next to the game exe.
         // If the resolved Binaries/Win64 has no exe, the proxy would sit where nothing chain-loads
         // it — refuse loudly before writing rather than "install" into a dead folder.
         if (framework.InstallRoot == "UeProjectBinariesWin64" && !HasGameExecutable(installRoot))
-            throw new InvalidOperationException(NoGameExecutableMessage(framework));
+            throw new CoreInvalidOperationException("FrameworkInstaller_NoGameExecutable", [framework.DisplayName]);
 
         var frameworkDir = Path.Combine(gameDataDir, "frameworks", framework.FrameworkId);
         var backupRoot = Path.Combine(frameworkDir, "backup", DateTime.UtcNow.ToString("yyyyMMddHHmmss"));
@@ -145,12 +144,9 @@ public static class FrameworkInstaller
 
             var relNorm = entry.FullName.Replace('\\', '/');
             if (!PathGate.IsContained(relNorm, installRootFull))
-                throw new InvalidOperationException(
-                    $"Archive entry '{entry.FullName}' resolves outside the install root — refusing install.");
+                throw new CoreInvalidOperationException("FrameworkInstaller_EntryOutsideRoot", [entry.FullName]);
             if (PathGate.IsForbidden(relNorm, framework.ForbiddenPaths))
-                throw new InvalidOperationException(
-                    $"Archive contains a forbidden path '{entry.FullName}' — refusing install. " +
-                    $"Frameworks must never overwrite the game's protected files.");
+                throw new CoreInvalidOperationException("FrameworkInstaller_ForbiddenPath", [entry.FullName]);
             var absTarget = Path.GetFullPath(Path.Combine(installRoot, relNorm.Replace('/', Path.DirectorySeparatorChar)));
             plannedEntries.Add((entry, relNorm, absTarget));
         }

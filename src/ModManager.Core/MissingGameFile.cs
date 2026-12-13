@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>What the MISSING chip says and does. <paramref name="ActionLabel"/> is null when 626 has no original it can put
@@ -14,7 +16,7 @@ public sealed record MissingGameFileOffer(string Entry, string ModName, string D
 /// </summary>
 public static class MissingGameFile
 {
-    public const string ActionText = "Put the game's original back";
+    public static string ActionText => CoreText.Get("GameFile_PutOriginalBack");
 
     /// <summary>The offer for <paramref name="game"/>, or null when no game file a held mod owns is missing.</summary>
     public static MissingGameFileOffer? Offer(GameEntry game)
@@ -33,19 +35,16 @@ public static class MissingGameFile
                     if (File.Exists(slot) || Directory.Exists(slot)) continue;
                     var name = Path.GetFileName(entry);
                     var (original, older) = DirectInject.KeptOriginal(folder, entry);
-                    var missing = $"{name} is missing from the game folder, so the game can't start. ";
+                    var missing = CoreText.Format("MissingGameFile_Missing", name) + " ";
                     if (original is not null && !older)
                         return new MissingGameFileOffer(entry, held.Name, missing
-                            + $"An earlier version of 626 turned \"{held.Name}\" off without putting the game's own copy back. "
-                            + $"626 still has it. Putting it back leaves \"{held.Name}\" off; turning it on later works as usual.",
+                            + CoreText.Format("MissingGameFile_PutBack", held.Name, held.Name),
                             ActionText);
                     // No usable copy can also follow a current turn-off whose stash was gone, so no build is blamed here.
                     fallback ??= new MissingGameFileOffer(entry, held.Name, missing
                         + (original is not null
-                            ? $"\"{held.Name}\" is turned off, and the copy 626 kept is from an older version of the game, which "
-                              + "won't start with this one. Verify the game's files in Steam to get the current one."
-                            : $"\"{held.Name}\" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's "
-                              + "files in Steam to get it back."),
+                            ? CoreText.Format("MissingGameFile_OlderCopy", held.Name)
+                            : CoreText.Format("MissingGameFile_NoCopy", held.Name)),
                         null);
                 }
             }
@@ -59,11 +58,8 @@ public static class MissingGameFile
     public static MissingGameFileOffer PutOriginalBack(GameEntry game)
     {
         var offer = Offer(game);
-        if (offer?.ActionLabel is null)
-            throw new InvalidOperationException(offer is null
-                ? "The game's file is back already, so 626 left it as it is. Nothing was moved."
-                : "626 doesn't have an original it can put back for the game version installed now. Nothing was moved. "
-                  + "Verify the game's files in Steam to get it back.");
+        if (offer is null) throw new CoreInvalidOperationException("MissingGameFile_BackAlready", []);
+        if (offer.ActionLabel is null) throw new CoreInvalidOperationException("MissingGameFile_NoOriginalToPutBack", []);
         DirectInject.PutBackMissingOriginal(DirectInjectListing.PlayFolder(game.GameRoot)!, DirectInjectListing.Holding(game),
             offer.ModName, offer.Entry);
         return offer;

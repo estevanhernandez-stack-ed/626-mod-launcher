@@ -220,10 +220,7 @@ public static class ModToggle
 
             foreach (var (b, f) in filed)
                 try { DirectInject.UnfileOriginal(folder, b, f); } catch { /* it stays in its batch, where Restore finds it */ }
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{held.Name}\" back on: {e} in the game folder is the game's own file, so 626 won't move it or "
-                + $"swap the held copy in over it. The held copy stays in {heldDir}; "
-                + "remove it by hand if you don't want it. Nothing was moved.");
+            throw new HeldCopyCollisionException("ModToggle_GameFileInTheWay", [held.Name, e, heldDir]);
         }
         return filed;
     }

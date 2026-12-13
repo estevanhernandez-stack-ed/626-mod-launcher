@@ -82,7 +82,7 @@ public class Ue4ssLuaInstallerTests : IDisposable
         Directory.CreateDirectory(Path.Combine(modsDir, "Windrose Shanties Anywhere"));
         File.WriteAllText(Path.Combine(modsDir, "Windrose Shanties Anywhere", "keep.txt"), "mine");
 
-        var ex = Assert.Throws<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(ShantiesZip(), modsDir));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(ShantiesZip(), modsDir));
         Assert.Contains("already", ex.Message, StringComparison.OrdinalIgnoreCase);
         Assert.True(File.Exists(Path.Combine(modsDir, "Windrose Shanties Anywhere", "keep.txt"))); // untouched
         Assert.False(File.Exists(Path.Combine(modsDir, "Windrose Shanties Anywhere", "Scripts", "main.lua")));
@@ -96,7 +96,7 @@ public class Ue4ssLuaInstallerTests : IDisposable
             ("Mod/Scripts/main.lua", B(1)),
             ("Mod/../../../../Windows/System32/evil.dll", B(66)));
 
-        Assert.Throws<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(hostile, modsDir));
+        Assert.ThrowsAny<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(hostile, modsDir));
         // Nothing landed — the mod folder wasn't created.
         Assert.False(Directory.Exists(Path.Combine(modsDir, "Mod")));
     }
@@ -107,7 +107,7 @@ public class Ue4ssLuaInstallerTests : IDisposable
         var modsDir = MakeModsDir();
         // A content (pak) archive is not a Lua mod — the installer must refuse, not guess.
         var pak = BuildZip(("CoolMod_P.pak", B(1, 2, 3)));
-        var ex = Assert.Throws<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(pak, modsDir));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => Ue4ssLuaInstaller.Install(pak, modsDir));
         Assert.Contains("lua", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 

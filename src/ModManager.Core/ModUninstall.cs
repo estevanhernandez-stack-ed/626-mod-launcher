@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>Why a mod can't be uninstalled.</summary>
@@ -14,7 +16,13 @@ public enum UninstallBlock
     GameFile,
 }
 
-public sealed record UninstallRefusal(UninstallBlock Kind, string Message);
+public sealed record UninstallRefusal(UninstallBlock Kind, string Message, string? TextKey = null, object?[]? TextArgs = null)
+{
+    /// <summary>The sentence in English, whatever the culture: for an audit line or a log, never for a person. A refusal
+    /// that did not come from the table is already the sentence it is.</summary>
+    public string EnglishMessage => TextKey is null ? Message : CoreText.FormatInvariant(TextKey, TextArgs ?? []);
+
+}
 
 /// <summary>One mod an uninstall will delete: its name and its files, as the listing reports them.</summary>
 public sealed record UninstallPreviewMod(string Name, IReadOnlyList<string> Files);
@@ -41,16 +49,17 @@ public sealed record UninstallPreview(IReadOnlyList<UninstallPreviewMod> Mods, I
     /// </summary>
     public string? HeldSentence()
     {
-        var (its, it) = Mods.Count > 1 ? ("their", "them") : ("its", "it");
+        // The real count picks the form: "its"/"it" against "their"/"them" in English, a language's own categories elsewhere.
+        var n = Mods.Count;
         var sentences = new List<string>();
         var trees = HeldFolders.Where(h => !h.Unreadable).SelectMany(h => h.Trees)
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (trees.Count > 0)
-            sentences.Add($"626 is also holding some of {its} files in {string.Join(", ", trees)}, and will delete those too.");
+            sentences.Add(CoreText.Plural("ModUninstall_HeldTrees", n, string.Join(", ", trees)));
         foreach (var h in HeldFolders.Where(h => !h.Unreadable && h.Trees.Count == 0))
-            sentences.Add($"626 is also holding files for {it} in {h.Path} and will delete those too.");
+            sentences.Add(CoreText.Plural("ModUninstall_HeldFiles", n, h.Path));
         foreach (var h in HeldFolders.Where(h => h.Unreadable))
-            sentences.Add($"626 couldn't read {h.Path} to see what it's holding for {it}; anything there will be deleted too.");
+            sentences.Add(CoreText.Plural("ModUninstall_HeldUnreadable", n, h.Path));
         return sentences.Count == 0 ? null : string.Join(" ", sentences);
     }
 }
@@ -67,9 +76,6 @@ public sealed record UninstallPreview(IReadOnlyList<UninstallPreviewMod> Mods, I
 /// </summary>
 public static class ModUninstall
 {
-    /// <summary>The refusal for a mod whose name is empty or only spaces, here and in the scanner's uninstall.</summary>
-    internal const string NoNameMessage = "626 can't uninstall a mod with no name. Nothing was deleted.";
-
     /// <summary>Why this mod can't be uninstalled, or null when it can.</summary>
     public static UninstallRefusal? Refusal(GameContext ctx, Mod mod) => Refusal(ModListing.MechanismFor(ctx.Game, ctx), mod);
 
@@ -79,21 +85,17 @@ public static class ModUninstall
     public static UninstallRefusal? Refusal(ListingMechanism lane, Mod mod)
     {
         if (lane is ListingMechanism.DirectInject or ListingMechanism.LooseRoot)
-            return new(UninstallBlock.LooseFiles,
-                $"\"{mod.Name}\" is loose files in the game folder, which 626 never deletes. Turn it off instead "
-                + "(its files move aside and can come back), or remove them by hand.");
+            return new(UninstallBlock.LooseFiles, CoreText.Format("ModUninstall_LooseFiles", mod.Name), "ModUninstall_LooseFiles", [mod.Name]);
         // The game's own files, live or held. Named by the file, the same sentence the scanner's uninstall
         // throws, so the app, the agent and the scanner refuse alike.
         if (mod.IsBase)
             return new(UninstallBlock.GameFile, BaseGameFiles.RemoveRefusal(BaseFileName(mod)));
         if (mod.ReadOnly)
-            return new(UninstallBlock.ManagedByAnotherTool, $"\"{mod.Name}\" is managed by another tool. Uninstall it there.");
+            return new(UninstallBlock.ManagedByAnotherTool, CoreText.Format("ModUninstall_ManagedByAnotherTool", mod.Name), "ModUninstall_ManagedByAnotherTool", [mod.Name]);
         // Appended by the listing on any lane, so the scanner's uninstall cannot find them by name and
         // would report success having deleted nothing (the trap ModToggle routes around for toggles).
         if (mod.Location == ProxyLoaderRows.LocationTag || mod.Class == "library")
-            return new(UninstallBlock.NotAnInstalledMod,
-                $"\"{mod.Name}\" is a loader or shared library 626 lists alongside your mods, not an installed mod. "
-                + "Turn it off instead.");
+            return new(UninstallBlock.NotAnInstalledMod, CoreText.Format("ModUninstall_NotAnInstalledMod", mod.Name), "ModUninstall_NotAnInstalledMod", [mod.Name]);
         return null;
     }
 
@@ -196,13 +198,15 @@ public static class ModUninstall
     {
         // A key can come out empty (`_P.pak` under strip_underscore_p_suffix, a bare `.pak`). Refused here,
         // before any member is touched, so a family can't lose its earlier members first.
-        if (mods.Any(m => string.IsNullOrWhiteSpace(m.Name))) throw new InvalidOperationException(NoNameMessage);
+        if (mods.Any(m => string.IsNullOrWhiteSpace(m.Name))) throw new CoreInvalidOperationException("ModUninstall_NoName", []);
         var lane = ModListing.MechanismFor(ctx.Game, ctx);
         foreach (var m in mods)
             if (Refusal(lane, m) is { } why)
                 throw why.Kind == UninstallBlock.GameFile
                     ? new BaseGameFileException(Scanner.BaseFileNameFor(m, ctx), remove: true)
-                    : new InvalidOperationException(why.Message);
+                    : why.TextKey is not null
+                        ? new CoreInvalidOperationException(why.TextKey, why.TextArgs ?? [])
+                        : new InvalidOperationException(why.Message);
         // Containment before anything is deleted: a name that escapes stops the whole run here.
         var heldDirs = mods.Select(m => HeldDir(ctx, m.Name)).ToList();
 
@@ -268,13 +272,13 @@ public static class ModUninstall
         var root = Path.GetFullPath(TreeHolding.Root(ctx)).TrimEnd(Path.DirectorySeparatorChar);
         if (!FolderNames.StrictlyUnder(root, dataDir))
             throw new InvalidOperationException(
-                $"626's holding folder {root} is not inside its data folder {dataDir}, so nothing in it was deleted.");
+                $"626's holding folder {root} is not inside its data folder {dataDir}, so nothing in it was deleted."); // not-prose: a guard for a misconfigured holding root, which TreeHolding.Root never produces
 
         // Null for a risky name too long to encode.
         var folder = HoldingName.Folder(modName);
         if (folder is not null && FolderNames.Escapes(root, folder))
             throw new InvalidOperationException(
-                $"626 won't uninstall \"{modName}\": that name leads outside 626's holding folder {root}. Nothing was changed.");
+                $"626 won't uninstall \"{modName}\": that name leads outside 626's holding folder {root}. Nothing was changed."); // not-prose: unreachable by construction, HoldingName encodes ".." and separators
 
         // An older build's hold under the raw name (disabled-trees/Aux, which Windows 11 allows) when there is
         // no encoded one: read and deleted by its exact real name, like the toggle reads it.
@@ -287,9 +291,7 @@ public static class ModUninstall
         if (dir is null) return null;
 
         if (Directory.Exists(root) && LinkSafeDelete.IsLink(new DirectoryInfo(root)))
-            throw new InvalidOperationException(
-                $"626 won't delete what it holds for \"{modName}\": the holding folder {root} is a link, so it may lead "
-                + "somewhere else. Nothing was changed.");
+            throw new CoreInvalidOperationException("ModUninstall_HoldingIsALink", [modName, root]);
         return dir;
     }
 
@@ -313,11 +315,18 @@ public static class ModUninstall
 /// a permission). Thrown once at the end of the run, naming every folder left; the first cause is the
 /// <see cref="Exception.InnerException"/>.
 /// </summary>
-public sealed class HeldFolderLeftException : IOException
+public sealed class HeldFolderLeftException : IOException, ICoreText
 {
+    private readonly long _count;
+    private readonly string _mods;
+    private readonly string _paths;
+
     public HeldFolderLeftException(IReadOnlyList<(string Mod, string Path)> left, IReadOnlyList<string> deleted, Exception? inner)
         : base(MessageFor(left), inner)
     {
+        _count = left.Count;
+        _mods = JoinAnd(left.Select(l => l.Mod));
+        _paths = JoinAnd(left.Select(l => l.Path));
         Left = left.Select(l => l.Path).ToArray();
         Deleted = deleted.ToArray();
     }
@@ -328,13 +337,19 @@ public sealed class HeldFolderLeftException : IOException
     /// <summary>The held folders that were deleted.</summary>
     public IReadOnlyList<string> Deleted { get; }
 
-    public static string MessageFor(IReadOnlyList<(string Mod, string Path)> left)
-        => left.Count == 1
-            ? $"{left[0].Mod} was uninstalled, but 626 couldn't delete everything it was holding for it in {left[0].Path}. "
-              + "Close anything using those files and delete the folder, or try again."
-            : $"{JoinAnd(left.Select(l => l.Mod))} were uninstalled, but 626 couldn't delete everything it was holding for them in "
-              + $"{JoinAnd(left.Select(l => l.Path))}. Close anything using those files and delete the folders, or try again.";
+    /// <summary>The sentence's table key: <c>ModUninstall_Left</c> in the form English picks for the count.</summary>
+    public string TextKey => $"ModUninstall_Left_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, _count)}";
 
+    /// <summary>The count, then the mods and the folders as one English list each, the way <see cref="CoreText.Plural"/> takes them.</summary>
+    public IReadOnlyList<object?> TextArgs => [_count, _mods, _paths];
+
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
+
+    public static string MessageFor(IReadOnlyList<(string Mod, string Path)> left)
+        => CoreText.Plural("ModUninstall_Left", left.Count,
+            JoinAnd(left.Select(l => l.Mod)), JoinAnd(left.Select(l => l.Path)));
+
+    // The English joiner ("A, B and C") is left for L6: a list needs the language's own conjunction.
     private static string JoinAnd(IEnumerable<string> items)
     {
         var list = items.ToList();

@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
 using ModManager.Core.Manifest;
 using ModManager.Core.Plugins;
+using ModManager.Core.Text;
 using ModManager.Plugins.Abstractions;
 
 namespace ModManager.Core;
@@ -774,7 +775,7 @@ public static class Scanner
         // A name that leads outside disabled/ is refused before anything is deleted: the turned-off-copy
         // delete below joins the name onto that root, and for ".." that join is the whole data folder.
         // An empty key used to join onto disabled/ as disabled/ itself: every turned-off mod, deleted.
-        if (string.IsNullOrWhiteSpace(name)) throw new InvalidOperationException(ModUninstall.NoNameMessage);
+        if (string.IsNullOrWhiteSpace(name)) throw new CoreInvalidOperationException("ModUninstall_NoName", []);
         // The guard is on the folder the name is held in (HoldingName), which never leaves the root by
         // construction: ".." is held in its own encoded folder. Kept as the last word before a recursive delete.
         // Null for a risky name too long to encode: it has no holding folder, so nothing held is deleted.

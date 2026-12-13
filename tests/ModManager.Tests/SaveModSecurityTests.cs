@@ -40,7 +40,7 @@ public class SaveModSecurityTests : IDisposable
     [Fact]
     public void RemoveWorld_refuses_a_traversal_worldGuid_and_leaves_v2_untouched()
     {
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             SaveModInstaller.RemoveWorld(Profiles, Snapshots, EvilGuid, null, null));
         Assert.True(File.Exists(SacredV2));
         Assert.Equal("GAME-OWNED", File.ReadAllText(SacredV2));
@@ -50,7 +50,7 @@ public class SaveModSecurityTests : IDisposable
     public void InstallWorld_refuses_a_traversal_worldGuid_and_writes_nothing_outside_worlds()
     {
         var zip = MakeWorldZip(EvilGuid);
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             SaveModInstaller.InstallWorld(Profiles, Snapshots, Store, zip, EvilGuid, null, null));
         Assert.True(File.Exists(SacredV2)); // v2 untouched
         Assert.False(File.Exists(Path.Combine(Profile, "RocksDB_v2", "level.db"))); // nothing escaped into v2
@@ -60,7 +60,7 @@ public class SaveModSecurityTests : IDisposable
     public void ResetWorld_refuses_a_traversal_worldGuid()
     {
         var zip = MakeWorldZip(EvilGuid);
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             SaveModInstaller.ResetWorld(Profiles, Snapshots, zip, EvilGuid, null, null));
         Assert.True(File.Exists(SacredV2));
     }
@@ -68,9 +68,9 @@ public class SaveModSecurityTests : IDisposable
     [Fact]
     public void A_worldGuid_with_a_separator_or_non_guid_is_refused()
     {
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             SaveModInstaller.RemoveWorld(Profiles, Snapshots, "a/b", null, null));
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             SaveModInstaller.RemoveWorld(Profiles, Snapshots, "not-a-guid", null, null));
     }
 

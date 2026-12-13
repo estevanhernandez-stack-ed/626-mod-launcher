@@ -133,7 +133,7 @@ public class SaveModTests : IDisposable
         var prof = MakeSaveTree(version: "0.10.0");
         var before = Directory.GetFileSystemEntries(Path.Combine(prof, "RocksDB_v2"), "*", SearchOption.AllDirectories).Length;
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveModInstaller.ResolveWorldsTarget(Profiles, "RocksDB_v2/{version}/Worlds", null));
         Assert.Contains("RocksDB_v2", ex.Message);
 
@@ -148,7 +148,7 @@ public class SaveModTests : IDisposable
     {
         MakeSaveTree(version: "0.10.0");
         // Default path is fine, but the caller declares an extra forbidden segment that it hits.
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveModInstaller.ResolveWorldsTarget(Profiles, "RocksDB/{version}/Worlds", new[] { "Worlds" }));
         Assert.Contains("Worlds", ex.Message);
     }
@@ -157,7 +157,7 @@ public class SaveModTests : IDisposable
     public void Resolve_throws_clear_error_with_no_profile()
     {
         Directory.CreateDirectory(Profiles); // empty
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
         Assert.Contains("No save profile", ex.Message);
     }
 
@@ -166,7 +166,7 @@ public class SaveModTests : IDisposable
     {
         Directory.CreateDirectory(Path.Combine(Profiles, "a"));
         Directory.CreateDirectory(Path.Combine(Profiles, "b"));
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
         Assert.Contains("Multiple save profiles", ex.Message);
     }
 
@@ -175,7 +175,7 @@ public class SaveModTests : IDisposable
     {
         var prof = Path.Combine(Profiles, "prof");
         Directory.CreateDirectory(prof); // profile exists but no RocksDB
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveModInstaller.ResolveWorldsTarget(Profiles, null, null));
         Assert.Contains("RocksDB", ex.Message);
     }
 
@@ -575,7 +575,7 @@ public class SaveModTests : IDisposable
     [Fact]
     public void Remove_refuses_when_savemodpath_is_forbidden()
         // Defense-in-depth: even Remove must refuse a forbidden resolved target.
-        => Assert.Throws<InvalidOperationException>(() =>
+        => Assert.ThrowsAny<InvalidOperationException>(() =>
         {
             MakeSaveTree(version: "0.10.0");
             SaveModInstaller.RemoveWorld(Profiles, Snaps, Guid32, "RocksDB_v2/{version}/Worlds", null);

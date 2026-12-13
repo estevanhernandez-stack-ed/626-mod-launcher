@@ -13,7 +13,19 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
 - A message a person reads from a throw: `throw new CoreUserException("Key", [args])`. Programmer-error guards
   (`ArgumentException`) stay plain English. The error log writes `CoreTextLog.Describe(ex)`, which is English with the
   key, through wrappers, and never throws.
-- Never persist a composed sentence. Store the kind and data; compose when shown.
+- A typed exception that code catches by its type keeps that type and implements `ICoreText` (`TextKey`, `TextArgs`,
+  `EnglishMessage`, from a `CoreTextParts` or its own stored key and args), passing the localized text to its base
+  constructor. The keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException` and
+  `CoreFileNotFoundException`: each is still its base type, so an existing `catch` keeps firing. A test that asserted
+  the exact base type moves to `Assert.ThrowsAny<Base>`, never to a different base.
+- Never persist a composed sentence. Store the kind and data; compose when shown. Until a record stores kind and data,
+  anything written to disk or the agent audit takes `CoreTextLog.English(ex)`, never `ex.Message`, so a German Windows
+  never leaves a German restore point. `EnglishOnDiskTests` is the reference.
+- Every literal a conversion moves gets a line in `tests/ModManager.Tests/Text/conversion-ledger.txt`:
+  `Key<TAB>literal`, the C# string body as written in the source (escapes and holes as written), under a
+  `# <file>` header, one header per key. `ConversionLedgerTests` proves the table's English reproduces it. A plural
+  family whose singular has no `{0}` cannot be ledgered: pin both forms' English instead. Pass the real count to
+  `CoreText.Plural`, never a count clamped to 1 or 2.
 - English on purpose (LLM prompts, agent-only text, text matched against a mod's own log, a format string the fence
   mistakes for prose): end the line with `// not-prose: <why>`, or list the file in `CoreProseFenceTests.Exempt` with
   the reason. The marker counts only as a real trailing comment, not inside a string.

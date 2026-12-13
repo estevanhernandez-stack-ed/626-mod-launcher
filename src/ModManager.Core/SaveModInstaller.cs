@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using ModManager.Core.Text;
 using System.Text.RegularExpressions;
 
 namespace ModManager.Core;
@@ -23,7 +24,7 @@ public static partial class SaveModInstaller
     /// profile-declared forbidden list.</summary>
     public static readonly IReadOnlyList<string> DefaultForbidden = new[] { "RocksDB_v2", "RocksDB_v2_Backups" };
 
-    private const string DefaultSaveModPath = "RocksDB/{version}/Worlds";
+    private const string DefaultSaveModPath = "RocksDB/{version}/Worlds"; // not-prose: a path template the code parses, never shown
     private const string VersionToken = "{version}";
 
     /// <summary>
@@ -208,7 +209,7 @@ public static partial class SaveModInstaller
         if (string.IsNullOrWhiteSpace(worldGuid)
             || worldGuid != System.IO.Path.GetFileName(worldGuid) // no separators / path parts
             || !GuidRe().IsMatch(worldGuid))
-            throw new InvalidOperationException($"Unsafe world id \"{worldGuid}\" — refusing to touch the save tree.");
+            throw new CoreInvalidOperationException("SaveModInstaller_UnsafeWorldId", [worldGuid]);
     }
 
     // Combine the (validated) guid under target and re-assert containment — defense in depth.
@@ -217,7 +218,7 @@ public static partial class SaveModInstaller
         RequireSafeGuid(worldGuid);
         var worldDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(target, worldGuid));
         if (!IsUnder(target, worldDir))
-            throw new InvalidOperationException($"Unsafe world id \"{worldGuid}\" — resolves outside the Worlds folder.");
+            throw new CoreInvalidOperationException("SaveModInstaller_UnsafeWorldIdOutside", [worldGuid]);
         return worldDir;
     }
 
@@ -240,8 +241,7 @@ public static partial class SaveModInstaller
         {
             if (string.IsNullOrEmpty(seg)) continue;
             if (forbidden.Contains(seg))
-                throw new InvalidOperationException(
-                    $"Refusing to write under the game-managed save folder \"{seg}\" — that path is off-limits.");
+                throw new CoreInvalidOperationException("SaveModInstaller_OffLimits", [seg]);
         }
     }
 
@@ -256,7 +256,7 @@ public static partial class SaveModInstaller
     private static string SingleProfileDir(string saveProfilesDir, string storeRoot)
     {
         if (!Directory.Exists(saveProfilesDir))
-            throw new InvalidOperationException("No save profile found — open the game once.");
+            throw new CoreInvalidOperationException("SaveModInstaller_NoSaveProfile", []);
 
         // A save folder registered INSIDE a profile belongs to that profile. Windrose's curated hint is
         // ...\SaveProfiles\<id>\RocksDB_v2 (the store the game writes now), so the profile is the folder
@@ -273,8 +273,8 @@ public static partial class SaveModInstaller
         var dirs = Directory.GetDirectories(saveProfilesDir)
             .Where(d => !System.IO.Path.GetFileName(d).EndsWith("_Backups", StringComparison.OrdinalIgnoreCase))
             .ToArray();
-        if (dirs.Length == 0) throw new InvalidOperationException("No save profile found — open the game once.");
-        if (dirs.Length > 1) throw new InvalidOperationException("Multiple save profiles found — not yet supported.");
+        if (dirs.Length == 0) throw new CoreInvalidOperationException("SaveModInstaller_NoSaveProfile", []);
+        if (dirs.Length > 1) throw new CoreInvalidOperationException("SaveModInstaller_MultipleProfiles", []);
         return dirs[0];
     }
 
@@ -305,9 +305,7 @@ public static partial class SaveModInstaller
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 // Not knowing is not "not there": an install that can't check could be imported over progress.
-                throw new InvalidOperationException(
-                    $"626 couldn't read {store} to check whether this world has already been played there, so it won't "
-                    + "install it. Nothing was changed.", e);
+                throw new CoreInvalidOperationException("SaveModInstaller_StoreUnreadable", [store], e);
             }
         }
         return null;
@@ -389,11 +387,11 @@ public static partial class SaveModInstaller
         var rocksRel = RocksDbRelBeforeVersion(relTemplate);
         var rocksDir = System.IO.Path.Combine(profile, rocksRel);
         if (!Directory.Exists(rocksDir))
-            throw new InvalidOperationException("Could not find a RocksDB save version — open the game once.");
+            throw new CoreInvalidOperationException("SaveModInstaller_NoRocksDbVersion", []);
 
         var versions = Directory.GetDirectories(rocksDir).Select(d => new DirectoryInfo(d).Name).ToList();
         if (versions.Count == 0)
-            throw new InvalidOperationException("Could not find a RocksDB save version — open the game once.");
+            throw new CoreInvalidOperationException("SaveModInstaller_NoRocksDbVersion", []);
 
         return versions
             .OrderByDescending(v => System.Version.TryParse(v, out var parsed) ? parsed : new System.Version(0, 0))
@@ -472,10 +470,14 @@ public static partial class SaveModInstaller
 /// so it is refused before anything is written. Whether 626 installed it (and so can reset or remove it) is
 /// the caller's to say: this only knows the folder is there.</summary>
 public sealed class WorldAlreadyPresentException(string worldGuid, string worldDir)
-    : InvalidOperationException($"World {worldGuid} is already in the save folder ({worldDir}). Nothing was changed.")
+    : InvalidOperationException(CoreText.Format("SaveModInstaller_WorldAlreadyPresent", worldGuid, worldDir)), ICoreText
 {
     public string WorldGuid { get; } = worldGuid;
     public string WorldDir { get; } = worldDir;
+
+    public string TextKey => "SaveModInstaller_WorldAlreadyPresent";
+    public IReadOnlyList<object?> TextArgs => [WorldGuid, WorldDir];
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
 }
 
 /// <summary>Read-only: where a save-mod reset or remove snapshots a world when the Saves dialog doesn't cover it.
@@ -497,8 +499,7 @@ public static class SaveModSnapshots
     /// <summary>The sentence that says where a world's snapshots went and how to undo from them, for a snapshot
     /// Saves doesn't list. One copy, said by the agent and by the Saves dialog alike.</summary>
     public static string UndoNote(string snapshotDir, string worldDir) =>
-        $"626 snapshots this world first, into {snapshotDir}. Saves doesn't list those: to undo, unzip the newest one "
-        + $"into {worldDir}.";
+        CoreText.Format("SaveModInstaller_UndoNote", snapshotDir, worldDir);
 
     /// <summary>The <see cref="UndoNote"/> for this world, or null when the save folder holds it and Saves lists
     /// its snapshots. Writes nothing.</summary>
@@ -512,12 +513,14 @@ public static class SaveModSnapshots
 /// <summary>The world is already in the game's own save store (it has been imported and played), so installing it
 /// again could be imported over that progress. Refused before anything is written.</summary>
 public sealed class WorldInGameSaveException(string worldGuid, string foundAt)
-    : InvalidOperationException($"World {worldGuid} is already in the game's own saves ({foundAt}), so it has been "
-                                + "played. Installing it again could replace that progress when the game next imports "
-                                + "it, so 626 won't. Nothing was changed.")
+    : InvalidOperationException(CoreText.Format("SaveModInstaller_WorldInGame", worldGuid, foundAt)), ICoreText
 {
     public string WorldGuid { get; } = worldGuid;
     public string FoundAt { get; } = foundAt;
+
+    public string TextKey => "SaveModInstaller_WorldInGame";
+    public IReadOnlyList<object?> TextArgs => [WorldGuid, FoundAt];
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
 }
 
 /// <summary>Read-only questions about a game's save-mod folders, for callers that must not look like they write

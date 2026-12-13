@@ -148,7 +148,7 @@ public class FrameworkInstallerTests : IDisposable
             ("mod_loader_config.ini", new byte[] { 2 }),
             ("eldenring.exe", new byte[] { 99 }));  // forbidden
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(zip, Elm(), gameRoot, gameData));
         Assert.Contains("forbidden", ex.Message, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("eldenring.exe", ex.Message);
@@ -168,7 +168,7 @@ public class FrameworkInstallerTests : IDisposable
             ("dinput8.dll", new byte[] { 2 }),
             ("mod_loader_config.ini", new byte[] { 3 }));
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.Install(zip, Elm(), gameRoot, gameData));
     }
 
@@ -239,7 +239,7 @@ public class FrameworkInstaller_PlayFolderTests : IDisposable
     [Fact]
     public void ResolveInstallRoot_throws_on_unknown_symbol()
     {
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => FrameworkInstaller.ResolveInstallRoot("Bogus", _tmp));
     }
 

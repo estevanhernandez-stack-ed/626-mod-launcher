@@ -1,0 +1,74 @@
+# The conversion ledger. One line per English literal L2 moved out of Core into CoreStrings.resx:
+#   Key<TAB>literal
+# literal is the C# string body exactly as it stood in source, without the quotes and without the $ prefix.
+# Escapes stay as written (\" and \\). Holes stay as written ({name}, {count:N0}, {(x ? "a" : "b")}).
+# Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.
+# ConversionLedgerTests renders each key's table value with the literal's own holes and asserts equality.
+# ErrorRemedy.cs
+ErrorRemedy_WithAction	{action} — {body}
+ErrorRemedy_InUse	a file is in use — close the game (and any mod tools), then try again.
+ErrorRemedy_DiskFull	the disk is full — free some space, then try again.
+ErrorRemedy_Denied	Windows denied permission to a file. If the game folder needs elevation, run the launcher as administrator once, or check the folder isn't read-only.
+ErrorRemedy_Missing	a file the launcher expected is missing — the game or another tool may have moved it. Hit Refresh to re-scan.
+ErrorRemedy_TryAgainSuffix	If it keeps happening, try again after a Refresh.
+# AntiCheat.cs
+AntiCheat_NotFound	Couldn't find {bootstrapper}.
+AntiCheat_NotFound	Couldn't find {realExe}.
+AntiCheat_DisableFailed	Couldn't disable anti-cheat ({e.Message}) — is the game running?
+# HoldingName.cs
+HoldingName_TooLong	626 can't turn \"{modName}\" off: its name is too long to hold safely. Rename the file and try again. Nothing was moved.
+# SafeMove.cs
+SafeMove_DestExists	Couldn't move \"{src}\": \"{dest}\" already exists. Nothing was copied.
+SafeMove_ContainsLink	Couldn't move \"{src}\": it contains a link (\"{link}\"), and 626 won't copy a link across drives. Nothing was changed.
+SafeMove_ChangedAfterCopy	\"{src}\" changed after it was copied, so it was not deleted. Nothing was moved.
+SafeMove_ChangedAfterCopy	\"{srcFile}\" changed after it was copied, so it was not deleted. Nothing was moved.
+SafeMove_PutBackFailed	Moving \"{src}\" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at \"{dest}\".
+SafeMove_SizeMismatch	Verification failed copying \"{src}\" -> \"{dest}\" (size mismatch); source left intact.
+# MissingGameFile.cs
+GameFile_PutOriginalBack	Put the game's original back
+MissingGameFile_Missing	{name} is missing from the game folder, so the game can't start.
+MissingGameFile_PutBack	An earlier version of 626 turned \"{held.Name}\" off without putting the game's own copy back. 626 still has it. Putting it back leaves \"{held.Name}\" off; turning it on later works as usual.
+MissingGameFile_OlderCopy	\"{held.Name}\" is turned off, and the copy 626 kept is from an older version of the game, which won't start with this one. Verify the game's files in Steam to get the current one.
+MissingGameFile_NoCopy	\"{held.Name}\" is turned off, and 626 didn't keep a copy of the game's own. Verify the game's files in Steam to get it back.
+MissingGameFile_BackAlready	The game's file is back already, so 626 left it as it is. Nothing was moved.
+MissingGameFile_NoOriginalToPutBack	626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
+# EditedGameFile.cs
+GameFile_PutOriginalBack	Put the game's original back
+EditedGameFile_Detail	{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {name} on again to bring it back.
+EditedGameFile_Changed	The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.
+# ModToggle.cs
+ModToggle_GameFileInTheWay	Couldn't turn \"{held.Name}\" back on: {e} in the game folder is the game's own file, so 626 won't move it or swap the held copy in over it. The held copy stays in {heldDir}; remove it by hand if you don't want it. Nothing was moved.
+# ModUninstall.cs
+ModUninstall_NoName	626 can't uninstall a mod with no name. Nothing was deleted.
+ModUninstall_LooseFiles	\"{mod.Name}\" is loose files in the game folder, which 626 never deletes. Turn it off instead (its files move aside and can come back), or remove them by hand.
+ModUninstall_ManagedByAnotherTool	\"{mod.Name}\" is managed by another tool. Uninstall it there.
+ModUninstall_NotAnInstalledMod	\"{mod.Name}\" is a loader or shared library 626 lists alongside your mods, not an installed mod. Turn it off instead.
+ModUninstall_HoldingIsALink	626 won't delete what it holds for \"{modName}\": the holding folder {root} is a link, so it may lead somewhere else. Nothing was changed.
+# FrameworkInstaller.cs
+FrameworkInstaller_NoGameExecutable	The resolved install folder has no game executable to load {framework.DisplayName} — nothing was changed. (Expected the game's .exe under the project's Binaries/Win64.)
+FrameworkInstaller_ArchiveMissing	Archive missing.
+FrameworkInstaller_NoProjectSubfolder	Couldn't resolve a project subfolder for {framework.DisplayName} from the game's mod locations — nothing was changed. (Re-scan the game's mod folders and try again.)
+FrameworkInstaller_EntryOutsideRoot	Archive entry '{entry.FullName}' resolves outside the install root — refusing install.
+FrameworkInstaller_ForbiddenPath	Archive contains a forbidden path '{entry.FullName}' — refusing install. Frameworks must never overwrite the game's protected files.
+# Ue4ssLuaInstaller.cs
+Ue4ssLua_ArchiveMissing	Archive missing.
+Ue4ssLua_NotALuaMod	That archive doesn't look like a UE4SS Lua mod (no Scripts/*.lua or enabled.txt+dlls). Nothing was changed.
+Ue4ssLua_ModExists	A mod folder named \"{modName}\" already exists in ue4ss\\Mods — refusing to overwrite. Remove or rename it first. Nothing was changed.
+Ue4ssLua_EntryUnsafe	Archive entry '{name}' is unsafe (path traversal or absolute) — refusing install. Nothing was changed.
+Ue4ssLua_EntryOutsideMod	Archive entry '{name}' resolves outside the mod folder — refusing install. Nothing was changed.
+Ue4ssLua_EmptyAfterValidation	The archive's Lua mod folder is empty after validation — nothing to install.
+# SaveModFlow.cs
+SaveModFlow_NoWorldGuid	Save mod detected but no world GUID - only Worlds/<GUID> packages auto-install for now.
+SaveModFlow_AlreadyInstalled	World {worldGuid} is already installed. Nothing was changed. Reset it to start it over from its kept zip, or remove it first to install this one.
+SaveModFlow_AlreadyPresentNotOurs	A world with id {worldGuid} is already in the save folder ({worldDir}), and 626 didn't install it, so it won't write over it. Nothing was changed. Move that folder somewhere else first to install this one.
+# SaveModInstaller.cs
+SaveModInstaller_UnsafeWorldId	Unsafe world id \"{worldGuid}\" — refusing to touch the save tree.
+SaveModInstaller_UnsafeWorldIdOutside	Unsafe world id \"{worldGuid}\" — resolves outside the Worlds folder.
+SaveModInstaller_OffLimits	Refusing to write under the game-managed save folder \"{seg}\" — that path is off-limits.
+SaveModInstaller_NoSaveProfile	No save profile found — open the game once.
+SaveModInstaller_MultipleProfiles	Multiple save profiles found — not yet supported.
+SaveModInstaller_StoreUnreadable	626 couldn't read {store} to check whether this world has already been played there, so it won't install it. Nothing was changed.
+SaveModInstaller_NoRocksDbVersion	Could not find a RocksDB save version — open the game once.
+SaveModInstaller_WorldAlreadyPresent	World {worldGuid} is already in the save folder ({worldDir}). Nothing was changed.
+SaveModInstaller_UndoNote	626 snapshots this world first, into {snapshotDir}. Saves doesn't list those: to undo, unzip the newest one into {worldDir}.
+SaveModInstaller_WorldInGame	World {worldGuid} is already in the game's own saves ({foundAt}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.

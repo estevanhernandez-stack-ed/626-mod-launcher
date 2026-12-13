@@ -3,6 +3,8 @@
 // absent from the shipped Store Core binary — not merely off-by-default. The launch-option surface
 // (LaunchOptions.For) filters the toggle out for Store too, and the App's call sites are #if FULL.
 #if FULL
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>Whether a game's anti-cheat is currently engaged. Unsupported = no bootstrapper present.</summary>
@@ -34,8 +36,8 @@ public static class AntiCheat
         var backup = boot + OffSuffix;
         var real = Path.Combine(playFolder, realExe);
         if (File.Exists(backup)) return; // already off — don't clobber the preserved original
-        if (!File.Exists(boot)) throw new InvalidOperationException($"Couldn't find {bootstrapper}.");
-        if (!File.Exists(real)) throw new InvalidOperationException($"Couldn't find {realExe}.");
+        if (!File.Exists(boot)) throw new CoreInvalidOperationException("AntiCheat_NotFound", [bootstrapper]);
+        if (!File.Exists(real)) throw new CoreInvalidOperationException("AntiCheat_NotFound", [realExe]);
 
         File.Move(boot, backup); // preserve the original (never deleted)
         try
@@ -47,7 +49,7 @@ public static class AntiCheat
             // Roll back so the game is never left without a working launcher.
             try { if (File.Exists(boot)) File.Delete(boot); } catch { /* best effort */ }
             try { File.Move(backup, boot); } catch { /* best effort */ }
-            throw new InvalidOperationException($"Couldn't disable anti-cheat ({e.Message}) — is the game running?", e);
+            throw new CoreInvalidOperationException("AntiCheat_DisableFailed", [e.Message], e);
         }
     }
 
