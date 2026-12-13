@@ -76,4 +76,24 @@
   <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Couldn't save a restore point: {0}.</value></data>
   <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Playing vanilla since the patch</value></data>
   <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Updated since your last modded launch</value></data>
+  <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
+  <data name="KnownGood_GameUpdated" xml:space="preserve"><value>the game updated</value></data>
+  <data name="KnownGood_TurnedOn" xml:space="preserve"><value>you turned on {0}</value></data>
+  <data name="KnownGood_TurnedOff" xml:space="preserve"><value>turned off {0}</value></data>
+  <data name="KnownGood_Removed" xml:space="preserve"><value>removed {0}</value></data>
+  <data name="KnownGood_PartSeparator" xml:space="preserve"><value>;</value></data>
+  <data name="KnownGood_Since" xml:space="preserve"><value>Since mods last loaded cleanly on {0}: {1}.</value></data>
+  <data name="KnownGood_LoaderDidNotRun" xml:space="preserve"><value>A mod loader didn't run on your last launch.</value></data>
+  <data name="KnownGood_RemovedCantReturn_one" xml:space="preserve"><value>{1} was removed, so going back can't bring it back.</value></data>
+  <data name="KnownGood_RemovedCantReturn_other" xml:space="preserve"><value>{1} were removed, so going back can't bring them back.</value></data>
+  <data name="KnownGood_GameUpdatedSince" xml:space="preserve"><value>The game updated since, so going back may not be enough on its own.</value></data>
+  <data name="KnownGood_GoBackAction" xml:space="preserve"><value>Go back to the {0} setup</value></data>
+  <data name="KnownGood_ListSeparator" xml:space="preserve"><value>,</value></data>
+  <data name="KnownGood_ListAnd" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="KnownGood_ListAndMore_one" xml:space="preserve"><value>{1} and {0} more</value></data>
+  <data name="KnownGood_ListAndMore_other" xml:space="preserve"><value>{1} and {0} more</value></data>
+  <data name="BrokenMods_Summary_one" xml:space="preserve"><value>{0} mod failed to start after the game's update: {1}. They usually need a new release from their authors.</value></data>
+  <data name="BrokenMods_Summary_other" xml:space="preserve"><value>{0} mods failed to start after the game's update: {1}. They usually need a new release from their authors.</value></data>
+  <data name="BrokenMods_SummaryOn_one" xml:space="preserve"><value>{0} mod failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
+  <data name="BrokenMods_SummaryOn_other" xml:space="preserve"><value>{0} mods failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
 </root>
