@@ -9,7 +9,7 @@ public class CoreTextKeyTests
 {
     private static readonly Regex Call = new(@"CoreText\.(Get|Format|Plural)\(\s*""(\w+)""", RegexOptions.Compiled);
     // A plural family thrown through a typed exception's factory: HeldCopyCollisionException.Plural("Key", n, [..]).
-    private static readonly Regex ThrownPlural = new(@"HeldCopyCollisionException\.Plural\(\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex ThrownPlural = new(@"(?:HeldCopyCollision|CoreInvalidOperation)Exception\.Plural\(\s*""(\w+)""", RegexOptions.Compiled);
     private static readonly Regex Thrown = new(@"new\s+(?:Core|Held|OlderBuild)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()

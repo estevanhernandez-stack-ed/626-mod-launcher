@@ -600,11 +600,10 @@ public static class DirectInject
                 // Only a folder this call created, and only once it holds no files.
                 if (!dirExisted) HoldingFolder.RemoveIfNoFiles(dir);
             }
-            throw new InvalidOperationException(
-                $"Couldn't disable \"{mod.Name}\" ({e.Message}) — is the game running?"
-                + (stranded.Count == 0
-                    ? " Nothing was left moved."
-                    : $" {Names(stranded)} could not be moved back, {(stranded.Count == 1 ? "is" : "are")} held in {dir}, and show{(stranded.Count == 1 ? "s" : "")} as turned off."), e);
+            // One whole sentence per branch, so the key the exception carries holds all of it. The names stay joined in code.
+            throw stranded.Count == 0
+                ? new CoreInvalidOperationException("DirectInject_DisableFailedClean", [mod.Name, CoreTextArg.MessageOf(e)], e)
+                : CoreInvalidOperationException.Plural("DirectInject_DisableFailedStranded", stranded.Count, [mod.Name, CoreTextArg.MessageOf(e), Names(stranded), dir], e);
         }
     }
 
@@ -667,9 +666,9 @@ public static class DirectInject
                 try { MoveAny(Path.Combine(ReplacedRoot(playFolder), s.Batch, s.Entry), Path.Combine(playFolder, s.Entry)); }
                 catch { /* it stays in its batch, where Restore finds it */ }
             }
-            throw new InvalidOperationException(
-                $"Couldn't turn \"{meta.Name}\" back on ({e.Message}) — is the game running?"
-                + (stranded.Count == 0 ? " It is still turned off." : $" {Names(stranded)} could not be moved back to holding and {(stranded.Count == 1 ? "is" : "are")} in the game folder."), e);
+            throw stranded.Count == 0
+                ? new CoreInvalidOperationException("DirectInject_EnableFailedClean", [meta.Name, CoreTextArg.MessageOf(e)], e)
+                : CoreInvalidOperationException.Plural("DirectInject_EnableFailedStranded", stranded.Count, [meta.Name, CoreTextArg.MessageOf(e), Names(stranded)], e);
         }
 
         // Every held entry is back. The record goes; the folder goes only if nothing else is in it.

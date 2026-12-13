@@ -74,7 +74,7 @@ public class DirectInjectToggleTests : IDisposable
 
         // Disable wraps the IOException in an InvalidOperationException with user-facing context
         // ("is the game running?"). The inner exception is the raw IOException from SafeMove.
-        var ex = Assert.Throws<InvalidOperationException>(() => DirectInject.Disable(Play, Holding, reshade));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => DirectInject.Disable(Play, Holding, reshade));
         Assert.IsType<IOException>(ex.InnerException);
 
         // Game folder is unchanged — no partial disable.

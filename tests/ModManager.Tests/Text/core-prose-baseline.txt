@@ -10,7 +10,6 @@ src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
 src/ModManager.Core/DataDirMoveJournal.cs	4
-src/ModManager.Core/DirectInject.cs	9
 src/ModManager.Core/Discovery/AdoptionReviewText.cs	15
 src/ModManager.Core/Discovery/DiscoveryNameSearch.cs	8
 src/ModManager.Core/Discovery/DiscoverySweep.cs	1

@@ -97,3 +97,5 @@ DirectInject_OlderBuildOriginal	Couldn't turn \"{mod.Name}\" off: the game updat
 DirectInject_OriginalUnreadable	Couldn't turn \"{mod.Name}\" off: the game's own {e}, kept at {original}, can't be read ({ex.Message}). Nothing was moved.
 DirectInject_HeldBelongsToAnother	626 can't turn \"{modName}\" on: the files held under that name belong to \"{meta.Name}\". Nothing was moved.
 DirectInject_OriginalCantReturn	Couldn't turn \"{meta.Name}\" back on: the game's original {Names(refilled)} can't go back to where 626 keeps it, because another copy is already there ({ReplacedRoot(playFolder)}). Nothing was moved.
+DirectInject_DisableFailedClean	Couldn't disable \"{mod.Name}\" ({e.Message}) — is the game running? Nothing was left moved.
+DirectInject_EnableFailedClean	Couldn't turn \"{meta.Name}\" back on ({e.Message}) — is the game running? It is still turned off.

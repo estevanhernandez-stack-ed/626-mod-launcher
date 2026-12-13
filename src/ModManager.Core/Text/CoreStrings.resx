@@ -180,4 +180,10 @@
   <data name="DirectInject_TakenInGameFolder_one" xml:space="preserve"><value>Couldn't turn "{1}" back on: {2} is already in the game folder, probably from a fresh install. Nothing was moved. Turn that copy off or remove it, then try again.</value></data>
   <data name="DirectInject_TakenInGameFolder_other" xml:space="preserve"><value>Couldn't turn "{1}" back on: {2} are already in the game folder, probably from a fresh install. Nothing was moved. Turn that copy off or remove it, then try again.</value></data>
   <data name="DirectInject_OriginalCantReturn" xml:space="preserve"><value>Couldn't turn "{0}" back on: the game's original {1} can't go back to where 626 keeps it, because another copy is already there ({2}). Nothing was moved.</value></data>
+  <data name="DirectInject_DisableFailedClean" xml:space="preserve"><value>Couldn't disable "{0}" ({1}) — is the game running? Nothing was left moved.</value></data>
+  <data name="DirectInject_DisableFailedStranded_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) — is the game running? {3} could not be moved back, is held in {4}, and shows as turned off.</value></data>
+  <data name="DirectInject_DisableFailedStranded_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) — is the game running? {3} could not be moved back, are held in {4}, and show as turned off.</value></data>
+  <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>Couldn't turn "{0}" back on ({1}) — is the game running? It is still turned off.</value></data>
+  <data name="DirectInject_EnableFailedStranded_one" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and is in the game folder.</value></data>
+  <data name="DirectInject_EnableFailedStranded_other" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and are in the game folder.</value></data>
 </root>
