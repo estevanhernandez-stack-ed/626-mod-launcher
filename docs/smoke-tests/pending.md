@@ -3199,14 +3199,17 @@ for the run).** Plugins.txt was backed up first (SHA-256 `f1a2f9ac...8da25`).
 
 ## Library check (auto-repair)
 
-**Run 2026-12-12 on Neb** (Debug build of master f03ce221, throwaway `smoke-lc-*` games in a scratch folder, `games.json`
+**Run 2026-12-12 on Neb, all 8 steps pass** (Debug build of master f03ce221, throwaway `smoke-lc-*` games in a scratch folder, `games.json`
 backed up first and restored byte-identical after; the smoke's own log entries removed from `library-check.json`):
 
 - 1 PASS. Quiet fix line exact; Undo restored the Steam id, launch URL and store source and the line left; after a hand
   edit Undo answered "Someone changed Smoke LC Game Pass after 626 fixed it, so 626 left it alone." and changed nothing.
 - 2 PASS. `launch-stale` row; Apply added the launch target and the row left. (Staging note: a folder of bare exes
   proposes nothing; a Steam id with no saved target is what re-detection picks up.)
-- 3 NOT RUN. Needs a real Steam game moved between libraries through Steam.
+- 3 PASS. Este moved Content Warning from the C: Steam library to E: through Steam. The `moved` row read "Point it at
+  E:\SteamLibrary\steamapps\common\Content Warning. Its launcher data (3 files) moves with it."; Apply repointed the
+  game root, moved the three files from `C:\Program Files (x86)\Steam\_626mods\content-warning` to
+  `E:\SteamLibrary\_626mods\content-warning` with their dates kept and the old folder gone, and offered no Undo.
 - 4 PASS. `missing` row offered Remove and no Apply; Remove asked in the row ("Remove Smoke LC Gone from 626? Your mod
   files stay on disk."), changed nothing until Confirm, then the game left the registry.
 - 5 PASS. A skipped finding stayed hidden across a restart, and came back once its facts changed.
