@@ -158,4 +158,15 @@
   <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>World {0} is already in the save folder ({1}). Nothing was changed.</value></data>
   <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 snapshots this world first, into {0}. Saves doesn't list those: to undo, unzip the newest one into {1}.</value></data>
   <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>World {0} is already in the game's own saves ({1}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.</value></data>
+  <data name="DropRouter_FrameworkNoProjectSubfolder" xml:space="preserve"><value>Couldn't install {0}: no project subfolder found in the game's mod locations. Re-scan the game's mod folders and try again.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotManaged" xml:space="preserve"><value>A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS, so it can't be installed here. Install it into UE4SS's Mods folder by hand.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotInstalled" xml:space="preserve"><value>A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed).</value></data>
+  <data name="DropRouter_ModEngine2Notice" xml:space="preserve"><value>For Mod Engine 2 games, place the mod's folder under the ME2 'mod' folder, then add it in the config. Auto-install is coming.</value></data>
+  <data name="TreeHolding_ShadowedByAnotherMod" xml:space="preserve"><value>626 has no holding folder for "{0}": the one it would use belongs to another mod. Nothing was moved.</value></data>
+  <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>"{0}" is managed by another tool — uninstall it there.</value></data>
+  <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}" is a file at "{2}", where a folder belongs — conflict.)</value></data>
+  <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}/{2}" already exists at "{3}" — conflict.)</value></data>
+  <data name="Scanner_ProfileApplyFailed" xml:space="preserve"><value>Couldn't apply {0} change(s): {1}</value></data>
+  <data name="Scanner_NoModLocation" xml:space="preserve"><value>No mod location configured for this game.</value></data>
+  <data name="LoadOrder_AnotherTool" xml:space="preserve"><value>another tool</value></data>
 </root>

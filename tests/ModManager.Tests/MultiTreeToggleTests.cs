@@ -310,11 +310,13 @@ public class MultiTreeToggleTests : IDisposable
         var heldTrees = Hashes(HeldTrees);
         var heldMain = Hashes(HeldMain);
 
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
 
         Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
         Assert.Contains("conflict", e.Message);
         Assert.Contains("r6/tweaks/CoolMod.yaml", e.Message);
+        Assert.Equal($"Couldn't enable \"CoolMod\" (\"r6/tweaks/CoolMod.yaml\" already exists at "
+                     + $"\"{Path.Combine(Ctx().GameRoot, "r6", "tweaks", "CoolMod.yaml")}\" — conflict.)", e.Message);
         // Not even the main file, which has no collision of its own, was written.
         Assert.Equal(game, Hashes(GameRoot));
         Assert.False(File.Exists(Path.Combine(GameRoot, "archive", "pc", "mod", "CoolMod.archive")));
@@ -487,11 +489,13 @@ public class MultiTreeToggleTests : IDisposable
         var game = Hashes(GameRoot);
         var heldTrees = Hashes(HeldTrees);
 
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
 
         Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
         Assert.Contains("\"r6/tweaks\"", e.Message);
         Assert.Contains("conflict", e.Message);
+        Assert.Equal($"Couldn't enable \"CoolMod\" (\"r6/tweaks\" is a file at \"{Path.Combine(Ctx().GameRoot, "r6", "tweaks")}\", "
+                     + "where a folder belongs — conflict.)", e.Message);
         Assert.Equal(game, Hashes(GameRoot));
         Assert.Equal(heldTrees, Hashes(HeldTrees));
     }

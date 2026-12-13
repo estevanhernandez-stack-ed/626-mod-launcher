@@ -178,7 +178,7 @@ public static class IntakeTools
                         if (luaDir is null)
                         {
                             skipped.Add(new { path = p, route = "ue4ss_lua", reason = item.Problem
-                                ?? "A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed)." });
+                                ?? DropRouter.Ue4ssLuaNotInstalledReason });
                             break;
                         }
                         try

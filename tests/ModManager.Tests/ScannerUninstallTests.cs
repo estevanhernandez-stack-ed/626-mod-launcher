@@ -67,7 +67,7 @@ public class ScannerUninstallTests
         File.WriteAllText(Path.Combine(primary, "__folder_managed_by_vortex"), "");
 
         // Act + Assert: must throw, not silently succeed.
-        await Assert.ThrowsAsync<InvalidOperationException>(
+        await Assert.ThrowsAnyAsync<InvalidOperationException>(
             () => Scanner.UninstallModAsync("cool", c));
 
         // The file must still exist — nothing was deleted.

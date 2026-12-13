@@ -386,8 +386,8 @@ public static class Scanner
     }
 
     // The name a status line gives the tool holding a folder.
-    private static string ToolName(OwnerTool? owner, string? declared)
-        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? "another tool" : declared };
+    internal static string ToolName(OwnerTool? owner, string? declared)
+        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? CoreText.Get("LoadOrder_AnotherTool") : declared };
 
     public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
 
@@ -782,7 +782,7 @@ public static class Scanner
         var heldFolder = HoldingName.Folder(name);
         if (heldFolder is not null && FolderNames.Escapes(c.DisabledRoot, heldFolder))
             throw new InvalidOperationException(
-                $"626 won't uninstall \"{name}\": that name leads outside 626's folder for turned-off mods. Nothing was changed.");
+                $"626 won't uninstall \"{name}\": that name leads outside 626's folder for turned-off mods. Nothing was changed."); // not-prose: unreachable by construction, the last word before a recursive delete
 
         var m = BuildModList(c).FirstOrDefault(x => x.Name == name);
         if (m is not null)
@@ -791,7 +791,7 @@ public static class Scanner
             // Uninstall is a single, explicit, destructive op — throw so the caller can surface
             // a clear message rather than silently succeeding or producing a false toast.
             if (m.ReadOnly)
-                throw new InvalidOperationException($"\"{name}\" is managed by another tool — uninstall it there.");
+                throw new CoreInvalidOperationException("Scanner_UninstallManagedElsewhere", [name]);
 
             var loc = LocByName(m.Location, c);
             // The game's own files are never deleted, live or held. Refused in words: uninstall is a single,
@@ -901,7 +901,7 @@ public static class Scanner
         // them onto, and CON its own instead of the console device.
         // A risky name too long to encode has no holding folder: refused here, before anything moves.
         var destFolder = HoldingName.Folder(m.Name)
-            ?? throw new InvalidOperationException(HoldingName.TooLongMessage(m.Name));
+            ?? throw new CoreInvalidOperationException("HoldingName_TooLong", [m.Name]);
         var dest = Path.Combine(c.DisabledRoot, destFolder);
         var files = m.IsFolder ? new List<string> { m.Files[0] } : m.Files;
 
@@ -1353,14 +1353,12 @@ public static class Scanner
             {
                 var segPath = Path.Combine(c.GameRoot, Path.Combine(segments[..i]));
                 if (File.Exists(segPath))
-                    throw new InvalidOperationException(
-                        $"Couldn't enable \"{name}\" (\"{string.Join('/', segments[..i])}\" is a file at \"{segPath}\", "
-                        + "where a folder belongs — conflict.)");
+                    throw new CoreInvalidOperationException("Scanner_EnableTreeFileInTheWay",
+                        [name, string.Join('/', segments[..i]), segPath]);
             }
             var dst = LiveFor(x);
             if (Directory.Exists(dst) || File.Exists(dst))
-                throw new InvalidOperationException(
-                    $"Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)");
+                throw new CoreInvalidOperationException("Scanner_EnableTreeEntryExists", [name, x.Tree, x.EntryName, dst]);
         }
 
         var hadOnServer = meta.HadOnServer ?? new Dictionary<string, bool>();
@@ -1953,8 +1951,8 @@ public static class Scanner
     {
         var failed = await ApplyProfilePlanAsync(ProfilePlan(name, c), c);
         if (failed.Count > 0)
-            throw new IOException($"Couldn't apply {failed.Count} change(s): "
-                + string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}")));
+            throw new CoreIOException("Scanner_ProfileApplyFailed",
+                [failed.Count, string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))]);
     }
 
     /// <summary>
@@ -2098,7 +2096,7 @@ public static class Scanner
 
     private static bool PlaceFile(string srcAbs, string fileName, GameContext c)
     {
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
         var dest = Path.Combine(primary.Abs, fileName);
         if (File.Exists(dest)) return false;
         Directory.CreateDirectory(primary.Abs);
@@ -2202,7 +2200,7 @@ public static class Scanner
     /// relative path that may carry directories, which is what a preserved archive tree produces.</summary>
     private static string DestForRel(string relPath, GameContext c)
     {
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
         var root = Path.GetFullPath(primary.Abs);
         var dest = Path.GetFullPath(Path.Combine(root, relPath));
 
@@ -2213,7 +2211,7 @@ public static class Scanner
         // write boundary costs one GetFullPath and cannot be forgotten the way a caller-side rule can.
         var rootWithSep = root.EndsWith(Path.DirectorySeparatorChar) ? root : root + Path.DirectorySeparatorChar;
         if (!dest.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException($"Refusing to place a file outside the mod folder: '{relPath}'.");
+            throw new InvalidOperationException($"Refusing to place a file outside the mod folder: '{relPath}'."); // not-prose: belt-and-braces guard behind IntakeNesting's traversal check, never reached
 
         return dest;
     }
@@ -2328,7 +2326,7 @@ public static class Scanner
         var result = new IntakeResult();
         foreach (var u in plan.Unsafe) result.Skipped.Add(u);
 
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
 
         // Defensive guard: if the primary is owned, write nothing. PlanIntake already routes all
         // items into plan.Unsafe, so this only fires when ExecuteIntake is called directly with a

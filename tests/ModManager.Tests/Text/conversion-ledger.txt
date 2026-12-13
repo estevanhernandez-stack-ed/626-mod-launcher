@@ -72,3 +72,18 @@ SaveModInstaller_NoRocksDbVersion	Could not find a RocksDB save version — open
 SaveModInstaller_WorldAlreadyPresent	World {worldGuid} is already in the save folder ({worldDir}). Nothing was changed.
 SaveModInstaller_UndoNote	626 snapshots this world first, into {snapshotDir}. Saves doesn't list those: to undo, unzip the newest one into {worldDir}.
 SaveModInstaller_WorldInGame	World {worldGuid} is already in the game's own saves ({foundAt}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.
+# DropRouter.cs
+DropRouter_FrameworkNoProjectSubfolder	Couldn't install {fw.DisplayName}: no project subfolder found in the game's mod locations. Re-scan the game's mod folders and try again.
+DropRouter_Ue4ssLuaNotManaged	A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS, so it can't be installed here. Install it into UE4SS's Mods folder by hand.
+DropRouter_ModEngine2Notice	For Mod Engine 2 games, place the mod's folder under the ME2 'mod' folder, then add it in the config. Auto-install is coming.
+# IntakeTools.cs
+DropRouter_Ue4ssLuaNotInstalled	A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed).
+# TreeHolding.cs
+TreeHolding_ShadowedByAnotherMod	626 has no holding folder for \"{mod}\": the one it would use belongs to another mod. Nothing was moved.
+# Scanner.cs
+Scanner_UninstallManagedElsewhere	\"{name}\" is managed by another tool — uninstall it there.
+Scanner_EnableTreeFileInTheWay	Couldn't enable \"{name}\" (\"{string.Join('/', segments[..i])}\" is a file at \"{segPath}\", where a folder belongs — conflict.)
+Scanner_EnableTreeEntryExists	Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)
+Scanner_ProfileApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
+Scanner_NoModLocation	No mod location configured for this game.
+LoadOrder_AnotherTool	another tool

@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -38,9 +40,9 @@ internal static class TreeHolding
     /// Throws for a name with no holding folder (<see cref="CanHold"/> is false); every caller asks first or
     /// goes through <see cref="Held"/> / <see cref="HoldsFiles"/>, which answer "nothing held" for it.</summary>
     public static string ModDir(GameContext ctx, string mod)
-        => DirFor(ctx, mod) ?? throw new InvalidOperationException(HoldingName.Folder(mod) is null
-            ? HoldingName.TooLongMessage(mod)
-            : $"626 has no holding folder for \"{mod}\": the one it would use belongs to another mod. Nothing was moved.");
+        => DirFor(ctx, mod) ?? throw (HoldingName.Folder(mod) is null
+            ? new CoreInvalidOperationException("HoldingName_TooLong", [mod])
+            : new CoreInvalidOperationException("TreeHolding_ShadowedByAnotherMod", [mod]));
 
     /// <summary>False when the mod has no holding folder: a risky name too long to encode
     /// (<see cref="HoldingName.Folder"/> is null) with no older raw-named hold, or one whose encoded folder is

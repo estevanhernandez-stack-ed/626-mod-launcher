@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using ModManager.Core.Frameworks;
+using ModManager.Core.Text;
 using ModManager.Core.Tools;
 
 namespace ModManager.Core;
@@ -179,8 +180,7 @@ public static class DropRouter
         var root = FrameworkInstaller.ResolveInstallRoot(fw.InstallRoot, ctx.GameRoot ?? "", relPaths);
         if (root is null)
             return new DropItem(path, DropRoute.Framework, Framework: fw,
-                Problem: $"Couldn't install {fw.DisplayName}: no project subfolder found in the game's mod locations. "
-                         + "Re-scan the game's mod folders and try again.");
+                Problem: CoreText.Format("DropRouter_FrameworkNoProjectSubfolder", fw.DisplayName));
         if (fw.InstallRoot == "UeProjectBinariesWin64" && !FrameworkInstaller.HasGameExecutable(root))
             return new DropItem(path, DropRoute.Framework, Framework: fw, FrameworkInstallRoot: root,
                 Problem: FrameworkInstaller.NoGameExecutableMessage(fw));
@@ -218,7 +218,7 @@ public static class DropRouter
                     return new DropItem(path, DropRoute.Ue4ssLua,
                         LuaModFolder: lua.ModFolderName ?? Path.GetFileNameWithoutExtension(path),
                         Problem: ue4ssModsDir is null
-                            ? "A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS, so it can't be installed here. Install it into UE4SS's Mods folder by hand."
+                            ? CoreText.Get("DropRouter_Ue4ssLuaNotManaged")
                             : null);
             }
             catch { /* unreadable here: the next checks get it */ }
@@ -239,9 +239,11 @@ public static class DropRouter
         return new DropItem(path, DropRoute.Mod);
     }
 
+    /// <summary>The agent's reason for a Lua mod left unplaced when the UE4SS in the same drop was not installed.</summary>
+    public static string Ue4ssLuaNotInstalledReason => CoreText.Get("DropRouter_Ue4ssLuaNotInstalled");
+
     /// <summary>The line the app shows for a Mod Engine 2 game's drop.</summary>
-    public const string ModEngine2DropNotice =
-        "For Mod Engine 2 games, place the mod's folder under the ME2 'mod' folder, then add it in the config. Auto-install is coming.";
+    public static string ModEngine2DropNotice => CoreText.Get("DropRouter_ModEngine2Notice");
 
     private static bool IsArchive(string path) => Intake.IsArchive(path);
 
