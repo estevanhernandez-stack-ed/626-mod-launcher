@@ -351,4 +351,5 @@ finding, bound from the App-side `LibraryCheckFindingRow` off `<gameId>.<kind>`:
 (Problem then Fix, the id on the label, not a panel), buttons `LibraryCheckApply.<gameId>.<kind>`, `LibraryCheckSkip.<gameId>.<kind>`,
 `LibraryCheckRemove.<gameId>.<kind>` (a `missing` row only, in place of Apply), then `LibraryCheckRemoveNote.<gameId>.<kind>` (`TextBlock`) with
 `LibraryCheckRemoveConfirm.<gameId>.<kind>` after Remove from 626 is pressed, and the inline error `TextBlock` `LibraryCheckError.<gameId>.<kind>`.
-Per-row button names are `Apply <game>`, `Skip <game>`, `Remove <game>` and `Confirm remove <game>`. Not walked on a live tree yet.
+Per-row button names are `Apply <game>`, `Skip <game>`, `Remove <game>` and `Confirm remove <game>`. Walked live 2026-12-12 on Neb:
+every id above, `LibraryCheckClean` included.
