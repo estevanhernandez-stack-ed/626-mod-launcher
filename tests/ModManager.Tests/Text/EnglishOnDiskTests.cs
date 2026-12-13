@@ -315,4 +315,194 @@ public class EnglishOnDiskTests : IDisposable
         Assert.Equal("Couldn't disable \"alpha\" (Couldn't probe a.pak.)", skip.Reason);
         Assert.DoesNotContain("[", skip.Reason);
     }
+
+    // ---------- Safe Clear's records, end to end (L2 PR 3a, Task 7) ----------
+
+    private sealed class TwoGames(params GameEntry[] games) : IGameProvider
+    {
+        public IReadOnlyList<GameEntry> Games { get; } = games;
+        public GameContext ContextFor(GameEntry x) => Scanner.GameContext(x);
+        public void Reload() { }
+    }
+
+    private GameEntry PakGame()
+    {
+        var gameRoot = Path.Combine(_root, "pakgame2");
+        Put(Path.Combine(gameRoot, "mods", "alpha.pak"), "ALPHA");
+        Put(Path.Combine(gameRoot, "toolmods", "tooled.pak"), "T");
+        var g = new GameEntry
+        {
+            Id = "pak2", GameName = "Pak Game", Engine = "minecraft", GameRoot = gameRoot, DataDir = Path.Combine(_root, "data-pak2"),
+            FileExtensions = ["pak"], GroupingRule = "filename_no_ext",
+            ModLocations = [new ModLocation("mods", "Mods", "mods"), new ModLocation("tool", "Tool", "toolmods") { Managed = "vortex" }],
+        };
+        Directory.CreateDirectory(g.DataDir!);
+        return g;
+    }
+
+    private GameEntry BethesdaGame()
+    {
+        var root = Path.Combine(_root, "skyrim");
+        Put(Path.Combine(root, "Data", "Skyrim.esm"), "M");
+        Put(Path.Combine(root, "Data", "MyMod.esp"), "X");
+        Put(Path.Combine(root, "Data", "readme.txt"), "R");
+        var data = Path.Combine(_root, "data-sk");
+        Directory.CreateDirectory(data);
+        return new GameEntry
+        {
+            Id = "sk", GameName = "Skyrim", Engine = "bethesda", GameRoot = root, DataDir = data,
+            FileExtensions = ["esp", "esm", "bsa"], ModLocations = [new ModLocation("mods", "Mods", "Data")],
+        };
+    }
+
+    private async Task<(RestorePointManifest Manifest, string ManifestJson)> GermanSafeClear()
+    {
+        const string ts = "20261213-130000";
+        var pak = PakGame();
+        var sk = BethesdaGame();
+        var dataRoot = Path.Combine(_root, "rp-data2");
+        var orch = new RestorePointOrchestrator(dataRoot, Path.Combine(dataRoot, "restore-points"), "0.5.0",
+            new TwoGames(pak, sk), new FakeNexus(), new FakeProbe());
+
+        var was = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+        try
+        {
+            SafeClearResult r;
+            using (new FileStream(Path.Combine(pak.GameRoot, "mods", "alpha.pak"), FileMode.Open, FileAccess.Read, FileShare.None))
+                r = await orch.SafeClearAsync(new SafeClearOptions { DefaultEndState = "vanilla" }, ts, default);
+            Assert.True(r.Ok, r.RefusedReason);
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = was; }
+
+        var dir = Path.Combine(dataRoot, "restore-points", ts);
+        return (RestorePointManifestStore.Read(dir)!, File.ReadAllText(Path.Combine(dir, RestorePointManifestStore.FileName)));
+    }
+
+    private static IEnumerable<string> Reasons(JsonElement e)
+    {
+        switch (e.ValueKind)
+        {
+            case JsonValueKind.Object:
+                foreach (var p in e.EnumerateObject())
+                {
+                    if (p.Name is "reason" && p.Value.ValueKind == JsonValueKind.String) yield return p.Value.GetString()!;
+                    foreach (var x in Reasons(p.Value)) yield return x;
+                }
+                break;
+            case JsonValueKind.Array:
+                foreach (var i in e.EnumerateArray()) foreach (var x in Reasons(i)) yield return x;
+                break;
+        }
+    }
+
+    [Fact]
+    public async Task A_safe_clear_under_a_German_pseudo_table_writes_English_reasons_beside_keys()
+    {
+        var (m, json) = await GermanSafeClear();
+
+        var reasons = Reasons(JsonDocument.Parse(json).RootElement).ToList();
+        Assert.NotEmpty(reasons);
+        foreach (var reason in reasons) Assert.DoesNotContain("[", reason);
+
+        var skips = m.Games.SelectMany(g => g.TurnOffSkipped ?? Array.Empty<ClearSkip>()).ToList();
+        Assert.Contains(skips, s => s.Name == "alpha");
+        foreach (var s in skips) Assert.DoesNotContain("[", s.Reason);
+
+        var notes = m.Games.SelectMany(g => g.LeftInPlace ?? Array.Empty<InPlaceNote>()).ToList();
+        Assert.Contains(notes, n => n.Text?.Key == "Remainder_LeftAlone_ManagedBy");
+        Assert.Contains(notes, n => n.Text?.Key == "Remainder_BaseFileRow");
+        Assert.Contains(notes, n => n.Text?.Key == "Remainder_CantTellFolder");
+        foreach (var n in notes)
+        {
+            Assert.NotNull(n.Text);
+            Assert.DoesNotContain("[", n.Reason);
+        }
+        // text is on disk as a camelCase key, and its args are English too.
+        Assert.Contains("\"text\"", json);
+        Assert.Contains("\"Remainder_BaseFileRow\"", json);
+        Assert.DoesNotContain("\"Text\"", json);
+    }
+
+    [Fact]
+    public async Task The_sheet_from_that_manifest_reads_in_the_UI_language()
+    {
+        var (m, _) = await GermanSafeClear();
+
+        var sheet = OffBoardingSheet.Render(OffBoardingHydrator.Hydrate(m.Games.Single(g => g.Id == "sk"), Path.Combine(_root, "rp")));
+
+        Assert.StartsWith("[How to launch Skyrim after resetting", sheet.TrimStart());
+        Assert.Contains("[HOW TO START THE GAME]", sheet);
+        Assert.Contains("[STILL IN PLACE]", sheet);
+    }
+
+    [Fact]
+    public async Task The_same_manifest_with_its_text_stripped_classifies_every_note_and_mod_the_same()
+    {
+        var (m, _) = await GermanSafeClear();
+
+        GameArchive Strip(GameArchive g) => g with
+        {
+            LeftInPlace = g.LeftInPlace?.Select(n => n with { Text = null }).ToList(),
+            TurnOffSkipped = g.TurnOffSkipped?.Select(s => s with { Text = null }).ToList(),
+        };
+
+        foreach (var g in m.Games)
+        {
+            foreach (var n in g.LeftInPlace ?? Array.Empty<InPlaceNote>())
+                Assert.Equal(InPlaceKinds.KindOf(n), InPlaceKinds.KindOf(n with { Text = null }));
+            var keyed = OffBoardingHydrator.Hydrate(g, "rp").Mods.Select(x => (x.Name, x.State)).ToList();
+            var stripped = OffBoardingHydrator.Hydrate(Strip(g), "rp").Mods.Select(x => (x.Name, x.State)).ToList();
+            Assert.Equal(keyed, stripped);
+            Assert.Equal(OffBoardingHydrator.WhatHappened(g), OffBoardingHydrator.WhatHappened(Strip(g)));
+        }
+        Assert.Contains(m.Games.SelectMany(g => g.LeftInPlace ?? Array.Empty<InPlaceNote>()), n => InPlaceKinds.KindOf(n) == InPlaceKind.LeftAlone);
+    }
+}
+
+/// <summary>L2 PR 3a, Task 7: a manifest in the shape master writes today (no <c>text</c> anywhere), read through the
+/// store's own deserializer, renders the Task 1 golden byte for byte. Runs on the default English table.</summary>
+public class MasterShapeManifestTests : IDisposable
+{
+    private readonly string _root = TestSupport.TempDir("mmb-master-shape-");
+
+    public void Dispose() { try { Directory.Delete(_root, recursive: true); } catch { } }
+
+    private const string Rp = @"D:\626\restore-points\20261213-120000";
+
+    private static string GoldenPath()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "src", "ModManager.Core")))
+            dir = dir.Parent;
+        Assert.NotNull(dir);
+        return Path.Combine(dir!.FullName, "tests", "ModManager.Tests", "Text", "offboarding-sheet-english.golden.txt");
+    }
+
+    [Fact]
+    public void An_old_manifest_renders_the_pinned_sheet_for_every_fixture()
+    {
+        var fixtures = (IEnumerable<(string Name, GameArchive Archive)>)typeof(OffBoardingSheetEnglishTests)
+            .GetMethod("Fixtures", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+            .Invoke(null, null)!;
+
+        var actual = new System.Text.StringBuilder();
+        foreach (var (name, archive) in fixtures.ToList())
+        {
+            var dir = Path.Combine(_root, name);
+            Directory.CreateDirectory(dir);
+            var written = new RestorePointManifest(1, "0.5.0", "2026-12-13T12:00:00Z", true, false, 0, 0, [archive]);
+            RestorePointManifestStore.WriteSealed(dir, written);
+            var json = File.ReadAllText(Path.Combine(dir, RestorePointManifestStore.FileName));
+            Assert.DoesNotContain("\"text\"", json);   // the shape master writes: no key anywhere
+
+            var read = RestorePointManifestStore.Read(dir)!.Games.Single();
+            Assert.All(read.LeftInPlace ?? Array.Empty<InPlaceNote>(), n => Assert.Null(n.Text));
+            Assert.All(read.TurnOffSkipped ?? Array.Empty<ClearSkip>(), s => Assert.Null(s.Text));
+            actual.Append($"===== {name} =====\n")
+                .Append(OffBoardingSheet.Render(OffBoardingHydrator.Hydrate(read, Rp)).Replace("\r\n", "\n"));
+        }
+
+        Assert.Equal(File.ReadAllText(GoldenPath()).Replace("\r\n", "\n"), actual.ToString());
+    }
 }
