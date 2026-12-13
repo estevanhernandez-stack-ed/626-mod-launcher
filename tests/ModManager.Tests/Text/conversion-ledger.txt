@@ -33,7 +33,6 @@ MissingGameFile_NoCopy	\"{held.Name}\" is turned off, and 626 didn't keep a copy
 MissingGameFile_BackAlready	The game's file is back already, so 626 left it as it is. Nothing was moved.
 MissingGameFile_NoOriginalToPutBack	626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
 # EditedGameFile.cs
-GameFile_PutOriginalBack	Put the game's original back
 EditedGameFile_Detail	{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {name} on again to bring it back.
 EditedGameFile_Changed	The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.
 # ModToggle.cs
