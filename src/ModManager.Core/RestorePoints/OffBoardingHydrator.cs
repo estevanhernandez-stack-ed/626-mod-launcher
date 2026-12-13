@@ -12,7 +12,7 @@ public static class OffBoardingHydrator
             GameName: ga.GameName,
             RestorePointPath: restorePointPath,
             LaunchLines: LaunchLinesFrom(ga),
-            Frameworks: ga.Frameworks.Select(f => $"{f.DisplayName} (by {f.Author})").ToList(),
+            Frameworks: ga.Frameworks.Select(f => CoreText.Format("OffBoarding_Framework", f.DisplayName, f.Author)).ToList(),
             Mods: ga.Mods.Select(m =>
             {
                 var how = HowTurnedOff(ga, m);
@@ -55,7 +55,12 @@ public static class OffBoardingHydrator
     private static (string? English, StoredText? Text) LeftAloneWhy(GameArchive ga, string name)
     {
         if (ga.OwnedMods.FirstOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase)) is { } owned)
-            return ($"managed by {owned.ManagedBy} — 626 didn't touch it", null);
+        {
+            // The sentence the clear's own writers store for a tool-owned row (Remainder_LeftAlone_ManagedBy): composed
+            // here from the owned list, so an archive from before the per-row notes reads the same.
+            var managed = StoredText.Of("Remainder_LeftAlone_ManagedBy", owned.ManagedBy);
+            return (managed.English(), managed);
+        }
         foreach (var n in (ga.LeftInPlace ?? Array.Empty<InPlaceNote>())
                      .Where(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase)))
         {
@@ -77,11 +82,18 @@ public static class OffBoardingHydrator
         if (StateOf(ga, m) != OffBoardingModState.TurnedOff) return (null, null);
         if (TurnedOff(ga).Any(c => string.Equals(c.Name, m.Name, StringComparison.OrdinalIgnoreCase))) return (null, null);
         if (ga.LoaderMods.Any(l => string.Equals(l.Name, m.Name, StringComparison.OrdinalIgnoreCase)))
-            return ("its loader was turned off", null);
-        return ("taken out with the game's mod files (in your restore point)", null);
+            return Said("OffBoarding_LoaderTurnedOff");
+        return Said("OffBoarding_TakenOutWithGameFiles");
     }
 
-    private static bool IsVanilla(GameArchive ga) => string.Equals(ga.EndState, "vanilla", StringComparison.OrdinalIgnoreCase);
+    // A note the hydrator writes itself: its English (for the record and the fallback) and the key to show it by.
+    private static (string? English, StoredText? Text) Said(string key)
+    {
+        var text = StoredText.Of(key);
+        return (text.English(), text);
+    }
+
+    private static bool IsVanilla(GameArchive ga) => string.Equals(ga.EndState, "vanilla", StringComparison.OrdinalIgnoreCase); // not-prose: EndState value matched on disk
 
     /// <summary>True only when the clear can honestly say the game is vanilla: the mod folders were swept
     /// (a remainder record exists), nothing was left in place, no turn-off refused, and no other tool's mods
@@ -93,7 +105,7 @@ public static class OffBoardingHydrator
            && ga.OwnedMods.Count == 0;
 
     private static bool IsProxy(ClearedMod m) => m.Location == ProxyLoaderRows.LocationTag;
-    private static bool IsConfig(ClearedMod m) => m.Location == "mod engine 2";
+    private static bool IsConfig(ClearedMod m) => m.Location == "mod engine 2"; // not-prose: matched against manifests on disk
 
     // The sealed set minus the turn-offs that refused (those are still active).
     private static IReadOnlyList<ClearedMod> TurnedOff(GameArchive ga)
@@ -121,24 +133,33 @@ public static class OffBoardingHydrator
         if (IsVanilla(ga))
         {
             if (FullyVanilla(ga))
-                lines.Add("Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).");
+                lines.Add(CoreText.Get("OffBoarding_LaunchVanilla"));
             else if (ga.VanillaRemainder is not null)
                 lines.Add(WhatHappened(ga));
             else
-                lines.Add("626 turned off the mods it manages. Files it doesn't manage may still be in the game's mod folders, "
-                    + "so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).");
+                lines.Add(CoreText.Get("OffBoarding_LaunchVanillaPartial"));
             return lines;
         }
         // modsActive — mods + their launchers are still installed.
         var def = ga.LaunchTargets.FirstOrDefault(t => t.IsDefault) ?? ga.LaunchTargets.FirstOrDefault();
-        if (def is not null && string.Equals(def.Kind, "exe", StringComparison.OrdinalIgnoreCase))
-            lines.Add($"Your mods are still active. Launch with: {def.Label} — {def.Target}");
+        if (def is not null && string.Equals(def.Kind, "exe", StringComparison.OrdinalIgnoreCase)) // not-prose: launch-target kind matched on disk
+            lines.Add(CoreText.Format("OffBoarding_LaunchModsActiveWith", def.Label, def.Target));
         else
-            lines.Add("Your mods are still active. Launch the game the way you normally do.");
+            lines.Add(CoreText.Get("OffBoarding_LaunchModsActive"));
         if (!string.IsNullOrEmpty(ga.RequiredLauncher))
-            lines.Add($"This game needs its mod launcher ({ga.RequiredLauncher}) while mods are installed — don't launch vanilla from Steam.");
+            lines.Add(CoreText.Format("OffBoarding_LaunchNeedsLauncher", ga.RequiredLauncher));
         return lines;
     }
+
+    // The head's families by how many files were swept: none, one, several. Full keys, so the key test sees them.
+    private static readonly string[] StillActiveKeys =
+        ["OffBoarding_WhatHappened_StillActive", "OffBoarding_WhatHappened_StillActive_MovedOne", "OffBoarding_WhatHappened_StillActive_MovedMany"];
+    private static readonly string[] AllOffKeys =
+        ["OffBoarding_WhatHappened_AllOff", "OffBoarding_WhatHappened_AllOff_MovedOne", "OffBoarding_WhatHappened_AllOff_MovedMany"];
+    private static readonly string[] SureOffKeys =
+        ["OffBoarding_WhatHappened_SureOff", "OffBoarding_WhatHappened_SureOff_MovedOne", "OffBoarding_WhatHappened_SureOff_MovedMany"];
+    private static readonly string[] SomeOffKeys =
+        ["OffBoarding_WhatHappened_SomeOff", "OffBoarding_WhatHappened_SomeOff_MovedOne", "OffBoarding_WhatHappened_SomeOff_MovedMany"];
 
     /// <summary>
     /// The vanilla launch line when the game isn't fully vanilla, in counts: how many mods went off, how many
@@ -159,22 +180,26 @@ public static class OffBoardingHydrator
                                          or InPlaceKind.BaseFileRow or InPlaceKind.UnprovenGameFile)
             .Select(n => n.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count();
         var moved = ga.VanillaRemainder?.Count ?? 0;
-        static string Mods(int n) => n == 1 ? "1 mod" : $"{n} mods";
-        static string IsAre(int n) => n == 1 ? "is" : "are";
+        // One whole-sentence key per branch, the head repeated. The first sentence is the head, plus the swept files
+        // when there are any; the count the head turns on goes through Plural. The swept count's one-versus-many is
+        // the key's suffix, chosen here (L6: a language that needs more than two forms for "moved N files" needs the
+        // _Moved* families widened, the head's count is already a plural family).
+        var swept = moved == 0 ? 0 : moved == 1 ? 1 : 2;
+        var first = (off, activeMods) switch
+        {
+            (0, 0) => moved == 0 ? CoreText.Get("OffBoarding_WhatHappened_NoneOff")
+                : CoreText.Plural("OffBoarding_WhatHappened_NoneOff_Moved", moved),
+            (0, _) => Counted(StillActiveKeys, activeMods),
+            (_, 0) => items == 0 ? Counted(AllOffKeys, off) : Counted(SureOffKeys, off),
+            // "N of M mods": the total is never below 2 here, so only the still-active count turns the sentence.
+            _ => Counted(SomeOffKeys, activeMods, off, off + activeMods),
+        };
+        string Counted(string[] keys, long n, params object[] more) => CoreText.Plural(keys[swept], n, [.. more, moved]);
 
-        var head = off == 0
-            ? (activeMods == 0 ? "626 didn't turn off any mods here" : $"626 didn't turn off any mods here: {Mods(activeMods)} {IsAre(activeMods)} still active")
-            : activeMods == 0
-                // "All" only when nothing else was left in place. Beside items 626 couldn't tell apart, it would
-                // read as "every mod there was" (replica r6: "all 3 mods" next to 191 items).
-                ? (items == 0 ? $"626 turned off all {Mods(off)} it found" : (off == 1 ? "626 turned off the 1 mod it could tell was a mod" : $"626 turned off the {off} mods it could tell were mods"))
-                : $"626 turned off {off} of {off + activeMods} mods; {activeMods} {IsAre(activeMods)} still active";
-        var sweep = moved > 0 ? $", and moved {moved} other file{(moved == 1 ? "" : "s")} from the mod folders into your restore point" : "";
-        var unknown = items > 0
-            ? $". {items} item{(items == 1 ? "" : "s")} 626 can't tell from the game's own files {IsAre(items)} still in place"
-            : "";
-        return head + sweep + unknown + ". Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. "
-            + "Launch it the way you normally would (e.g. from Steam).";
+        var sentences = new List<string> { first };
+        if (items > 0) sentences.Add(CoreText.Plural("OffBoarding_WhatHappened_Unknown", items));
+        sentences.Add(CoreText.Get("OffBoarding_WhatHappened_Tail"));
+        return string.Join(" ", sentences);
     }
 
     private static string? FormatDate(string? iso)

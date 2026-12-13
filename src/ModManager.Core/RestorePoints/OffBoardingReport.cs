@@ -50,8 +50,8 @@ public sealed record OffBoardingModLine(
     // Why a turned-off mod went off when it wasn't the toggle ("its loader was turned off"). Null otherwise.
     string? StateNote = null,
     // The stored sentence behind StateNote when the manifest keeps one (a left-alone why): shown in the
-    // reader's language, with StateNote as the English fallback. Null on an older manifest and on every note
-    // the sheet writes itself.
+    // reader's language, with StateNote as the English fallback. Null on an older manifest's own notes; the notes the
+    // hydrator composes itself (tool-owned, loader off, taken out with the game's files) always carry it.
     ModManager.Core.Text.StoredText? StateNoteText = null);
 
 /// <summary>The states a mod line can carry on a vanilla sheet.</summary>

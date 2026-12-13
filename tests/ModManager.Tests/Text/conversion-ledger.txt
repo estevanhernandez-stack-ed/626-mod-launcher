@@ -133,3 +133,12 @@ Remainder_ChangedWhileMoving	it changed while 626 was moving it, so it was left 
 Remainder_CouldntBeMoved	couldn't be moved ({CoreTextLog.English(e)})
 # RestorePointEngine.cs
 Engine_StillOnAfterTurnOff	it was still on after the turn-off
+# OffBoardingHydrator.cs
+OffBoarding_Framework	{f.DisplayName} (by {f.Author})
+Remainder_LeftAlone_ManagedBy	managed by {owned.ManagedBy} — 626 didn't touch it
+OffBoarding_LoaderTurnedOff	its loader was turned off
+OffBoarding_TakenOutWithGameFiles	taken out with the game's mod files (in your restore point)
+OffBoarding_LaunchVanilla	Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).
+OffBoarding_LaunchModsActiveWith	Your mods are still active. Launch with: {def.Label} — {def.Target}
+OffBoarding_LaunchModsActive	Your mods are still active. Launch the game the way you normally do.
+OffBoarding_LaunchNeedsLauncher	This game needs its mod launcher ({ga.RequiredLauncher}) while mods are installed — don't launch vanilla from Steam.

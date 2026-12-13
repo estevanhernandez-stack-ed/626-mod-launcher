@@ -255,4 +255,42 @@
   <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the Program Files folder), so 626 didn't touch it</value></data>
   <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the ProgramData folder), so 626 didn't touch it</value></data>
   <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>it was still on after the turn-off</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 didn't turn off any mods here.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_one" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_other" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_one" xml:space="preserve"><value>626 turned off all {0} mod it found.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_other" xml:space="preserve"><value>626 turned off all {0} mods it found.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_one" xml:space="preserve"><value>626 turned off all {0} mod it found, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_other" xml:space="preserve"><value>626 turned off all {0} mods it found, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_one" xml:space="preserve"><value>626 turned off all {0} mod it found, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_other" xml:space="preserve"><value>626 turned off all {0} mods it found, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active, and moved {3} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active, and moved {3} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active, and moved {3} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active, and moved {3} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_one" xml:space="preserve"><value>{0} item 626 can't tell from the game's own files is still in place.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_other" xml:space="preserve"><value>{0} items 626 can't tell from the game's own files are still in place.</value></data>
+  <data name="OffBoarding_WhatHappened_Tail" xml:space="preserve"><value>Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_Framework" xml:space="preserve"><value>{0} (by {1})</value></data>
+  <data name="OffBoarding_LaunchVanilla" xml:space="preserve"><value>Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_LaunchVanillaPartial" xml:space="preserve"><value>626 turned off the mods it manages. Files it doesn't manage may still be in the game's mod folders, so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_LaunchModsActiveWith" xml:space="preserve"><value>Your mods are still active. Launch with: {0} — {1}</value></data>
+  <data name="OffBoarding_LaunchModsActive" xml:space="preserve"><value>Your mods are still active. Launch the game the way you normally do.</value></data>
+  <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>This game needs its mod launcher ({0}) while mods are installed — don't launch vanilla from Steam.</value></data>
+  <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>its loader was turned off</value></data>
+  <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>taken out with the game's mod files (in your restore point)</value></data>
 </root>

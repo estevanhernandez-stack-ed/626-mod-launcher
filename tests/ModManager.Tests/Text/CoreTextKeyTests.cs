@@ -15,7 +15,7 @@ public class CoreTextKeyTests
     private static readonly Regex Stored = new(@"(?:StoredText\.(Of|PluralOf)|\bStored)\(\s*""(\w+)""", RegexOptions.Compiled);
     // A key named in a table of keys (the system-folder kinds in RestorePointEngine, the hydrator's key kinds): only
     // counted as in use, because it reaches a call through a variable.
-    private static readonly Regex KeyLiteral = new(@"""((?:Remainder|Engine)_\w+)""", RegexOptions.Compiled);
+    private static readonly Regex KeyLiteral = new(@"""((?:Remainder|Engine|OffBoarding)_\w+)""", RegexOptions.Compiled);
     private static readonly Regex Thrown = new(@"new\s+(?:Core|Held|OlderBuild)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()
@@ -91,7 +91,13 @@ public class CoreTextKeyTests
         var used = plain.Concat(plural.SelectMany(k => new[] { k + "_one", k + "_other" })).ToHashSet(StringComparer.Ordinal);
         foreach (var f in Directory.EnumerateFiles(Path.Combine(RepoRoot(), "src", "ModManager.Core"), "*.cs", SearchOption.AllDirectories)
                      .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")))
-            foreach (Match m in KeyLiteral.Matches(File.ReadAllText(f))) used.Add(m.Groups[1].Value);
+            foreach (Match m in KeyLiteral.Matches(File.ReadAllText(f)))
+            {
+                // A literal may name a plural family's base, which the table holds as _one and _other.
+                used.Add(m.Groups[1].Value);
+                used.Add(m.Groups[1].Value + "_one");
+                used.Add(m.Groups[1].Value + "_other");
+            }
         var orphans = TableKeys().Where(k => !k.StartsWith("CoreText_") && !used.Contains(k)).ToList();
         Assert.True(orphans.Count == 0, "Keys in CoreStrings.resx nothing asks for: " + string.Join(", ", orphans));
     }
