@@ -293,4 +293,54 @@
   <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>This game needs its mod launcher ({0}) while mods are installed — don't launch vanilla from Steam.</value></data>
   <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>its loader was turned off</value></data>
   <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>taken out with the game's mod files (in your restore point)</value></data>
+  <data name="Sheet_Title" xml:space="preserve"><value>How to launch {0} after resetting 626 Mod Launcher</value></data>
+  <data name="Sheet_Preserved" xml:space="preserve"><value>Your mods are preserved. The full setup is saved in your restore point:</value></data>
+  <data name="Sheet_Saves_Heading" xml:space="preserve"><value>YOUR SAVES</value></data>
+  <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>Your game saves were not touched by this reset — they stay exactly where the game keeps them.</value></data>
+  <data name="Sheet_Saves_Location" xml:space="preserve"><value>Location:  {0}</value></data>
+  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Plus {0} save backup the launcher made are preserved in your restore point.</value></data>
+  <data name="Sheet_Saves_Backups_other" xml:space="preserve"><value>Plus {0} save backups the launcher made are preserved in your restore point.</value></data>
+  <data name="Sheet_Launch_Heading" xml:space="preserve"><value>HOW TO START THE GAME</value></data>
+  <data name="Sheet_Launch_Normal" xml:space="preserve"><value>Launch the game the way you normally do.</value></data>
+  <data name="Sheet_TurnedOff_Heading" xml:space="preserve"><value>MODS TURNED OFF</value></data>
+  <data name="Sheet_TurnedOff_Count_one" xml:space="preserve"><value>626 turned off {0} mod.</value></data>
+  <data name="Sheet_TurnedOff_Count_other" xml:space="preserve"><value>626 turned off {0} mods.</value></data>
+  <data name="Sheet_TurnedOff_InData" xml:space="preserve"><value>{0} held in its data folder:</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_one" xml:space="preserve"><value>A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_other" xml:space="preserve"><value>A copy of each of them is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.</value></data>
+  <data name="Sheet_TurnedOff_CopiedSome" xml:space="preserve"><value>A copy of {0} of them is saved in your restore point. Keep that folder until you restore: it is the only copy of the other {1}.</value></data>
+  <data name="Sheet_TurnedOff_CopiedNone" xml:space="preserve"><value>Keep that folder until you restore: it is where they are.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_one" xml:space="preserve"><value>{0} loader DLL stepped aside into the game's _626\vanilla-proxy folder.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_other" xml:space="preserve"><value>{0} loader DLLs stepped aside into the game's _626\vanilla-proxy folder.</value></data>
+  <data name="Sheet_TurnedOff_InConfig" xml:space="preserve"><value>{0} switched off in Mod Engine 2's config.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_one" xml:space="preserve"><value>Restoring this setup turns exactly that {0} back on.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_other" xml:space="preserve"><value>Restoring this setup turns exactly those {0} back on.</value></data>
+  <data name="Sheet_TurnedOff_Skip" xml:space="preserve"><value>{0} is still active: 626 couldn't turn it off. {1}</value></data>
+  <data name="Sheet_Moved_Heading" xml:space="preserve"><value>ALSO MOVED TO YOUR RESTORE POINT</value></data>
+  <data name="Sheet_Moved_Body_one" xml:space="preserve"><value>{0} other file in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) was moved into your restore point. Restoring puts it back.</value></data>
+  <data name="Sheet_Moved_Body_other" xml:space="preserve"><value>{0} other files in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) were moved into your restore point. Restoring puts them back.</value></data>
+  <data name="Sheet_StillInPlace_Heading" xml:space="preserve"><value>STILL IN PLACE</value></data>
+  <data name="Sheet_StillInPlace_Item" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Mods_HeadingSplit" xml:space="preserve"><value>YOUR MODS</value></data>
+  <data name="Sheet_Mods_HeadingKept" xml:space="preserve"><value>YOUR MODS (KEPT, TURNED OFF)</value></data>
+  <data name="Sheet_Mods_HeadingInstalled" xml:space="preserve"><value>WHAT'S STILL INSTALLED</value></data>
+  <data name="Sheet_Frameworks_None" xml:space="preserve"><value>Frameworks:  (none)</value></data>
+  <data name="Sheet_Frameworks_List" xml:space="preserve"><value>Frameworks:  {0}</value></data>
+  <data name="Sheet_Mod_NoSource" xml:space="preserve"><value>{0} — source not recorded — sideloaded; you'll need to find it again</value></data>
+  <data name="Sheet_Mod_LikelySource" xml:space="preserve"><value>{0} — likely source: {1}</value></data>
+  <data name="Sheet_Mod_LikelySourceDated" xml:space="preserve"><value>{0} — likely source: {1}   (installed {2})</value></data>
+  <data name="Sheet_Mod_Source" xml:space="preserve"><value>{0} — source: {1}</value></data>
+  <data name="Sheet_Mod_SourceDated" xml:space="preserve"><value>{0} — source: {1}   (installed {2})</value></data>
+  <data name="Sheet_Mod_WithNote" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Group_TurnedOff" xml:space="preserve"><value>Turned off by 626 (restoring turns these back on) ({0}):</value></data>
+  <data name="Sheet_Group_StillActive" xml:space="preserve"><value>Still active (626 left these on) ({0}):</value></data>
+  <data name="Sheet_Group_LeftAlone" xml:space="preserve"><value>Left alone (626 didn't touch these) ({0}):</value></data>
+  <data name="Sheet_Group_AlreadyOff" xml:space="preserve"><value>Already off before the reset ({0}):</value></data>
+  <data name="Sheet_Group_Other" xml:space="preserve"><value>Other mods ({0}):</value></data>
+  <data name="Sheet_Mods_ListKept" xml:space="preserve"><value>Mods ({0}), with where to find each again:</value></data>
+  <data name="Sheet_Mods_List" xml:space="preserve"><value>Mods ({0}):</value></data>
+  <data name="Sheet_Owned" xml:space="preserve"><value>Managed by {0} ({1}): {2} — clean these up in {0}.</value></data>
+  <data name="Sheet_Restore_Heading" xml:space="preserve"><value>TO RESTORE THIS SETUP</value></data>
+  <data name="Sheet_Restore_Open" xml:space="preserve"><value>Open 626 Mod Launcher and choose "Restore a previous setup", or</value></data>
+  <data name="Sheet_Restore_Settings" xml:space="preserve"><value>Settings -&gt; Restore points.</value></data>
 </root>

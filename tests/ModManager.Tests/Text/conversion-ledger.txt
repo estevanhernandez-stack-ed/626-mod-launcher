@@ -141,3 +141,33 @@ OffBoarding_LaunchVanilla	Your game has been returned to vanilla — launch it t
 OffBoarding_LaunchModsActiveWith	Your mods are still active. Launch with: {def.Label} — {def.Target}
 OffBoarding_LaunchModsActive	Your mods are still active. Launch the game the way you normally do.
 OffBoarding_LaunchNeedsLauncher	This game needs its mod launcher ({ga.RequiredLauncher}) while mods are installed — don't launch vanilla from Steam.
+# OffBoardingSheet.cs
+Sheet_Title	How to launch {r.GameName} after resetting 626 Mod Launcher
+Sheet_Preserved	Your mods are preserved. The full setup is saved in your restore point:
+Sheet_Saves_Heading	YOUR SAVES
+Sheet_Saves_NotTouched	Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+Sheet_Launch_Heading	HOW TO START THE GAME
+Sheet_Launch_Normal	Launch the game the way you normally do.
+Sheet_TurnedOff_Heading	MODS TURNED OFF
+Sheet_TurnedOff_InData	{inData} held in its data folder:
+Sheet_TurnedOff_CopiedAll_one	A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.
+Sheet_TurnedOff_CopiedAll_other	A copy of each of them is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.
+Sheet_TurnedOff_CopiedSome	A copy of {copied} of them is saved in your restore point. Keep that folder until you restore: it is the only copy of the other {inData - copied}.
+Sheet_TurnedOff_CopiedNone	Keep that folder until you restore: it is where they are.
+Sheet_TurnedOff_InConfig	{r.InConfig} switched off in Mod Engine 2's config.
+Sheet_TurnedOff_Skip	{s.Name} is still active: 626 couldn't turn it off. {s.Reason}
+Sheet_Moved_Heading	ALSO MOVED TO YOUR RESTORE POINT
+Sheet_StillInPlace_Heading	STILL IN PLACE
+Sheet_StillInPlace_Item	{n.Path} — {n.Reason}
+Sheet_Mods_HeadingSplit	YOUR MODS
+Sheet_Mods_HeadingKept	YOUR MODS (KEPT, TURNED OFF)
+Sheet_Mods_HeadingInstalled	WHAT'S STILL INSTALLED
+Sheet_Frameworks_None	Frameworks:  (none)
+Sheet_Mod_NoSource	{m.Name} — source not recorded — sideloaded; you'll need to find it again
+Sheet_Mod_WithNote	{line} — {m.StateNote}
+Sheet_Mods_ListKept	Mods ({r.Mods.Count}), with where to find each again:
+Sheet_Mods_List	Mods ({r.Mods.Count}):
+Sheet_Owned	Managed by {grp.Key} ({grp.Count()}): {names} — clean these up in {grp.Key}.
+Sheet_Restore_Heading	TO RESTORE THIS SETUP
+Sheet_Restore_Open	Open 626 Mod Launcher and choose \"Restore a previous setup\", or
+Sheet_Restore_Settings	Settings -> Restore points.
