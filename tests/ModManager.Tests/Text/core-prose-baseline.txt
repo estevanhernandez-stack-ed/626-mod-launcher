@@ -3,7 +3,6 @@ src/ModManager.Core/AppSettingsFile.cs	2
 src/ModManager.Core/ArchiveReader.cs	2
 src/ModManager.Core/BaseGameFiles.cs	3
 src/ModManager.Core/BepInExPlugins.cs	1
-src/ModManager.Core/BrokenModLogs.cs	1
 src/ModManager.Core/BulkSnapshot.cs	2
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
 src/ModManager.Core/Characters/CyberpunkCharacters.cs	4

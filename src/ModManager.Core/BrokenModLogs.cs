@@ -24,7 +24,7 @@ public sealed record BrokenMod(string RowName, string LogPath, DateTime LogUtc, 
 /// </summary>
 public static class BrokenModLogs
 {
-    private const string Signature = "Could not find signature";
+    private const string Signature = "Could not find signature"; // not-prose: matches the mod's own log text, English on purpose
     private const int TailBytes = 64 * 1024;
 
     /// <summary>Every live DLL-loader mod in <paramref name="playFolder"/> (<c>mods\&lt;Mod&gt;.dll</c> with its

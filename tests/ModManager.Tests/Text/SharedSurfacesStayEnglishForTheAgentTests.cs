@@ -24,6 +24,8 @@ public class SharedSurfacesStayEnglishForTheAgentTests
     }
 
     [Fact]
+    // Proves Pin plus Core only. The other links are McpCultureTests.The_agent_tool_pins_English_before_anything_else_runs
+    // (Program calls Pin first) and McpCultureTests.Pin_sets_the_invariant_UI_culture.
     public void In_the_agent_tool_they_are_English()
     {
         using var table = CoreText.UseTable(new PseudoTable());

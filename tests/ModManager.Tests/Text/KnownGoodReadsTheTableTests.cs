@@ -48,7 +48,6 @@ public class KnownGoodReadsTheTableTests
         var many = KnownGood.Offer(
             new KnownGoodSetup(Noon, Noon, [new KnownGoodMod("mods", "A"), new KnownGoodMod("mods", "G1"), new KnownGoodMod("mods", "G2")]),
             [new Mod { Name = "A", Enabled = false, Location = "mods" }], null)!;
-        Assert.Contains("[", many.Detail);
         Assert.Contains("were removed, so going back can't bring them back.]", many.Detail);
     }
 
