@@ -1,0 +1,13 @@
+Version 0.31.0
+
+• New: Check my library. 626 compares every game you added against what's on disk. A Game Pass copy saved as a Steam game gets fixed quietly, with Undo. A game you moved to another Steam library gets offered a fix that points 626 at the new folder and brings its data along. A game whose folder is gone can be removed from 626, and your mod files stay put.
+
+• New: load order on Skyrim Special Edition, Fallout 4 and Starfield. Reorder writes the game's own Plugins.txt, and turning a plugin off and back on puts it back where it was. If a plugin needs a master that isn't on, 626 says so, even after the game has switched the plugin off.
+
+• Game Pass and EA app games get proper cover art.
+
+• Tips that appear where you need them, plus a guide in the Help menu. Dismiss one and it stays gone; Settings brings them back.
+
+• If one of 626's own settings files is damaged, 626 sets it aside instead of saving over it, so the old copy is kept.
+
+• On Game Pass Skyrim, the game's own files no longer list as mods.
