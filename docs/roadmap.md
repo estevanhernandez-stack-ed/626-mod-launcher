@@ -31,12 +31,11 @@ this trip on the same platform family and paid for most of the mistakes. The res
 `x:Uid`, ~570 XAML literals, ~660 in App C# and ~470 in Core. The order below follows RoRoRo's rework, not its
 original plan.
 
-L1. **Prove the shape before touching a string.** `XS`, a spike
-    Decided 2026-12-13 (rulings below): the language applies on restart while the sweep runs, and switches live
-    before the Store ship (L8a); wave 1 is German, Russian and Simplified Chinese; dates and numbers follow the UI
-    language; the agent tool stays English. The spike confirms restart works on the Store and Velopack builds with
-    `PrimaryLanguageOverride` set in `Program.Main`, and measures what live switching costs on one open surface, so
-    L3's mechanism is built to allow it (RoRoRo swept its XAML twice because it decided late).
+L1. **Prove the shape before touching a string.** Done 2026-12-13
+    Restart and live switching both work on the unpackaged, Velopack-published and packaged Store builds. Four traps
+    went into L3 and L8: the Store manifest declares a language from a single `.resw`; the packaged override is sticky
+    and the WinAppSDK getter hides it; clearing it through the WinAppSDK API crashes the packaged app; and the publish
+    trims WinUI's own languages. Write-up: `docs/superpowers/research/2026-12-13-l1-localization-spike.md`.
 L2. **Core stops writing sentences.** `L`
     Core returns a kind and its data. One App-side catalog turns each kind into a resource key. The biggest item, and
     the one RoRoRo underestimated: half its prose lived outside XAML, and seven Core composers slipped past a fence
@@ -45,7 +44,10 @@ L2. **Core stops writing sentences.** `L`
     behavior-preserving refactor with the English output pinned first.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
-    RoRoRo's `Plurals.cs`), and the culture bootstrap. The fences land in the same PR, each with a vacuity floor:
+    RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`
+    and applies it in `Program.Main` on every launch, through `Windows.Globalization` when packaged and the WinAppSDK
+    API when not, never throwing at startup. The manifest's languages are pinned instead of `x-generate`, and a test
+    reads the built manifest. The fences land in the same PR, each with a vacuity floor:
     - every key in every culture, with cultures read from disk;
     - no raw prose in XAML display attributes;
     - the same format tokens in each translation;
@@ -73,7 +75,8 @@ L8a. **Switch the language live.** `M`
     reuses the `x:Uid` keys from L3 to L5, so no second sweep. The L7 harness lane runs once per switch, not just once
     per launch.
 L8. **Declare the languages and ship.** `S`
-    Package manifest languages only once a catalog is complete, a language picker in Settings, localized listing
+    Package manifest languages only once a catalog is complete (and the publish's `TrimWinUiLanguages` keeps the same
+    cultures, or WinUI's own control text stays English), a language picker in Settings, localized listing
     screenshots (with #456), and the listing's "the app is in English" line removed per language as each one ships.
 
 ## Next: the next stretch
