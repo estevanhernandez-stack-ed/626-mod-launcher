@@ -254,4 +254,65 @@ public class EnglishOnDiskTests : IDisposable
         Assert.Equal("already_installed", entry.Result);
         AssertEnglishOnDisk($"World {World} is already installed.", entry.Detail);
     }
+
+    // ---------- the manifest, through the scanner lane (L2 PR 2b, Task 9) ----------
+
+    private sealed class FakeNexus : INexusGate
+    {
+        public bool IsConnected => true;
+        public void DeleteStoredKey() { }
+    }
+
+    private sealed class FakeProbe : IGameRunningProbe { public bool AnyRunning(GameEntry g) => false; }
+
+    private sealed class OneGame(GameEntry g) : IGameProvider
+    {
+        public IReadOnlyList<GameEntry> Games { get; } = [g];
+        public GameContext ContextFor(GameEntry x) => Scanner.GameContext(x);
+        public void Reload() { }
+    }
+
+    [Fact]
+    public async Task A_scanner_turn_off_that_failed_is_written_to_the_manifest_in_English()
+    {
+        const string ts = "20261213-120000";
+        var gameRoot = Path.Combine(_root, "pakgame");
+        Put(Path.Combine(gameRoot, "mods", "alpha.pak"), "ALPHA");
+        var g = new GameEntry
+        {
+            Id = "pak", GameName = "Pak Game", Engine = "minecraft", GameRoot = gameRoot, DataDir = Path.Combine(_root, "data-pak"),
+            FileExtensions = ["pak"], GroupingRule = "filename_no_ext",
+            ModLocations = [new ModLocation("mods", "Mods", "mods")],
+        };
+        Directory.CreateDirectory(g.DataDir!);
+        var dataRoot = Path.Combine(_root, "rp-data");
+        var orch = new RestorePointOrchestrator(dataRoot, Path.Combine(dataRoot, "restore-points"), "0.5.0",
+            new OneGame(g), new FakeNexus(), new FakeProbe());
+
+        SafeClearResult r;
+        // Held open without sharing: the scanner's move of alpha.pak fails with the operating system's own IOException.
+        using (new FileStream(Path.Combine(gameRoot, "mods", "alpha.pak"), FileMode.Open, FileAccess.Read, FileShare.None))
+            r = await orch.SafeClearAsync(new SafeClearOptions { DefaultEndState = "vanilla" }, ts, default);
+        Assert.True(r.Ok, r.RefusedReason);
+
+        var m = RestorePointManifestStore.Read(Path.Combine(dataRoot, "restore-points", ts))!;
+        var skip = Assert.Single(Assert.Single(m.Games).TurnOffSkipped!);
+        Assert.Equal("alpha", skip.Name);
+        Assert.StartsWith("Couldn't disable \"alpha\" (", skip.Reason);
+        Assert.DoesNotContain("[", skip.Reason);
+        Assert.DoesNotContain("Couldn't disable", skip.Reason.Substring("Couldn't disable".Length));
+    }
+
+    [Fact]
+    public void A_scanner_failure_wrapping_a_keyed_inner_is_written_in_English_all_the_way_down()
+    {
+        var inner = new CoreIOException("CoreText_ProbeError", ["a.pak"]);
+        var outer = new CoreInvalidOperationException("Scanner_DisableFailed", ["alpha", CoreTextArg.MessageOf(inner)], inner);
+
+        Assert.StartsWith("[", outer.Message);
+        var skip = RestorePointEngine.TurnOffSkip("alpha", outer);
+
+        Assert.Equal("Couldn't disable \"alpha\" (Couldn't probe a.pak.)", skip.Reason);
+        Assert.DoesNotContain("[", skip.Reason);
+    }
 }
