@@ -464,6 +464,17 @@ public class GameStateStripTests
     }
 
     [Fact]
+    public void A_plugin_the_game_already_switched_off_says_so()
+    {
+        var chip = Assert.Single(GameStateStrip.For(new GameStateConditions
+        {
+            MissingMasters = new[] { new ModManager.Core.Plugins.MissingMaster("Patch.esp", "SkyUI_SE.esp", "SkyUI_SE", TurnedOffByGame: true) },
+        }), ch => ch.Id == "missing-master");
+        Assert.Equal("Patch.esp needs SkyUI_SE.esp, which isn't turned on, so the game switched Patch.esp off.", chip.Detail);
+        Assert.Equal("Turn on SkyUI_SE.esp", chip.ActionLabel);
+    }
+
+    [Fact]
     public void A_missing_master_626_does_not_hold_has_no_action_and_counts_the_rest()
     {
         var chip = Assert.Single(GameStateStrip.For(new GameStateConditions

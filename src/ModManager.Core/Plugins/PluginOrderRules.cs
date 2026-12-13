@@ -6,7 +6,7 @@ public sealed record PluginFacts(string Name, PluginHeader? Header);
 
 /// <param name="OffRow">The 626 row holding <paramref name="Master"/> turned off, when there is one. The chip
 /// offers "Turn on" only then.</param>
-public sealed record MissingMaster(string Plugin, string Master, string? OffRow);
+public sealed record MissingMaster(string Plugin, string Master, string? OffRow, bool TurnedOffByGame = false);
 
 /// <summary>The engine's own order rules and nothing more: masters load before regular plugins whatever
 /// the file says, and a plugin can't load before a master it names. 626 refuses an order that breaks
@@ -46,15 +46,22 @@ public static class PluginOrderRules
         return null;
     }
 
+    /// <param name="switchedOff">Plugins 626 has on (live in Data) that the game's list holds without its <c>*</c>: what
+    /// the game does to a plugin whose master is missing. Checked like the active ones, after them, so the warning
+    /// outlives the game's own fix. They don't count as present for anyone else's masters.</param>
     public static IReadOnlyList<MissingMaster> FindMissing(IReadOnlyList<PluginFacts> active,
-        Func<string, bool> isImplicit, Func<string, string?> offRowFor)
+        Func<string, bool> isImplicit, Func<string, string?> offRowFor, IReadOnlyList<PluginFacts>? switchedOff = null)
     {
         var on = new HashSet<string>(active.Select(f => f.Name), StringComparer.OrdinalIgnoreCase);
         var result = new List<MissingMaster>();
-        foreach (var f in active)
+        void Check(PluginFacts f, bool byGame)
+        {
             foreach (var m in f.Header?.Masters ?? Array.Empty<string>())
                 if (!on.Contains(m) && !isImplicit(m))
-                    result.Add(new MissingMaster(f.Name, m, offRowFor(m)));
+                    result.Add(new MissingMaster(f.Name, m, offRowFor(m), byGame));
+        }
+        foreach (var f in active) Check(f, false);
+        foreach (var f in switchedOff ?? Array.Empty<PluginFacts>()) Check(f, true);
         return result;
     }
 }

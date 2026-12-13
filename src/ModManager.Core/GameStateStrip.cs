@@ -107,7 +107,8 @@ public sealed record GameStateConditions
     /// <summary>A game file a held mod owns is missing from the game folder (an old turn-off left it empty), so the game
     /// can't start (<see cref="MissingGameFile.Offer"/>).</summary>
     public MissingGameFileOffer? MissingGameFile { get; init; }
-    /// <summary>Active plugins that name a master which isn't turned on (<see cref="Scanner.FindMissingMastersAsync"/>).</summary>
+    /// <summary>Plugins that name a master which isn't turned on, active ones and ones the game already switched off for
+    /// it (<see cref="Scanner.FindMissingMastersAsync"/>).</summary>
     public IReadOnlyList<Plugins.MissingMaster>? MissingMasters { get; init; }
     public bool CoopLauncherMissing { get; init; }
     /// <summary>Non-empty when files in this game's mod folders carry a load-order prefix 626 wrote
@@ -199,7 +200,9 @@ public static class GameStateStrip
         {
             var first = missingMasters[0];
             var more = missingMasters.Count - 1;
-            var detail = $"{first.Plugin} needs {first.Master}, which isn't turned on. The game will switch {first.Plugin} off when it starts."
+            var detail = (first.TurnedOffByGame
+                    ? $"{first.Plugin} needs {first.Master}, which isn't turned on, so the game switched {first.Plugin} off."
+                    : $"{first.Plugin} needs {first.Master}, which isn't turned on. The game will switch {first.Plugin} off when it starts.")
                 + (more == 0 ? "" : more == 1 ? " 1 more plugin has the same problem." : $" {more} more plugins have the same problem.");
             chips.Add(new GameStateChip("missing-master", GameStateSeverity.Warning, "MISSING MASTER", detail,
                 first.OffRow is null ? null : $"Turn on {first.Master}", Dismissible: false));
