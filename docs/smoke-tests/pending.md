@@ -3250,3 +3250,14 @@ Read-only on the real install; turns nothing off.
    mod or a library.
 3. Turning any of the three off refuses with "… is part of the game, so 626 won't turn it off." Disable all and Play
    vanilla leave all three in place.
+
+## Missing-master chip after the game switches the plugin off (fix/missing-master-after-game-turns-off)
+
+Use a throwaway plugin on Game Pass Skyrim SE. Don't touch the real masters.
+
+1. Drop a test plugin into Data that names a master that isn't there, and turn it on in 626.
+2. Expected before launch: `StateChip.missing-master` reads "… The game will switch <plugin> off when it starts."
+3. Launch the game to the main menu and quit. The game drops the `*` from the plugin's line in Plugins.txt.
+4. Expected after: the chip is still there and reads "<plugin> needs <master>, which isn't turned on, so the game switched
+   <plugin> off."
+5. Remove the test plugin. The chip clears.

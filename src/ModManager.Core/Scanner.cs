@@ -405,9 +405,15 @@ public static class Scanner
         var offRows = BuildModList(c).Where(m => !m.Enabled)
             .SelectMany(m => m.Files.Select(f => (File: f, Row: m.Name)))
             .GroupBy(x => x.File, StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First().Row, StringComparer.OrdinalIgnoreCase);
+        // Live in Data (so on, to 626) but listed without its *: the game switched it off, which it does when a master
+        // is missing. Still checked, so the chip doesn't vanish the moment the game acts on it.
+        var switchedOff = inData.Where(f => BaseGameFiles.IsPlugin(f) && txt.IsListed(f) && !txt.IsActive(f))
+            .OrderBy(f => f, StringComparer.OrdinalIgnoreCase)
+            .Select(p => new Plugins.PluginFacts(p, Plugins.PluginHeader.Read(Path.Combine(sync.DataAbs, p), light))).ToList();
         return Plugins.PluginOrderRules.FindMissing(active,
             isImplicit: m => BaseGameFiles.IsBethesdaBaseMaster(m) || (cc.Contains(m) && inData.Contains(m)),
-            offRowFor: m => offRows.GetValueOrDefault(m));
+            offRowFor: m => offRows.GetValueOrDefault(m),
+            switchedOff: switchedOff);
     }
 
     private static IReadOnlyList<Mod> BuildModList(GameContext c)
