@@ -221,7 +221,7 @@ public static class IntakeTools
         // as kept, with the relPath that would replace it.
         var keptNames = keptCollisions.Select(c => c.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var refused = (intakeResult?.Skipped ?? new List<SkippedItem>())
-            .Where(x => !(x.Reason == "kept existing" && keptNames.Contains(x.Name)))
+            .Where(x => !(x.Reason == SkipReasons.KeptExisting && keptNames.Contains(x.Name)))
             .Select(x => new { name = x.Name, reason = x.Reason }).ToArray();
         var outcome = failed.Count > 0 ? "partial" : "ok";
         var summary = $"installed {installed.Count}, mods added {intakeResult?.Added.Count ?? 0}, updated {intakeResult?.Updated.Count ?? 0}, "

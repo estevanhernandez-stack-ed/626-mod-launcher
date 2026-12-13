@@ -72,7 +72,7 @@ public static class DirectInject
     }
 
     /// <summary>The catalog label for the bare DLL mod loader — hidden once its individual mods are listed.</summary>
-    public const string LoaderName = "DLL mod loader";
+    public const string LoaderName = "DLL mod loader"; // not-prose: identity, compared at DirectInjectListing.cs:89 and persisted as DisabledMeta.Name
     internal const string ModsDir = "mods";
 
     /// <summary>DLL proxies the OS auto-loads into ANY process started from the game's exe folder (the
@@ -746,7 +746,7 @@ public static class DirectInject
         void Consider(string rel, string existingAbsDir, string incoming)
         {
             var dest = Path.Combine(existingAbsDir, rel);
-            if (!IsUnder(playFolder, dest)) { unsafeItems.Add(new SkippedItem(rel, "unsafe path")); return; }
+            if (!IsUnder(playFolder, dest)) { unsafeItems.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); return; }
             var name = Path.GetFileName(rel);
             if (Exists(dest)) collisions.Add(new IntakeCollision(name, rel, dest, incoming));
             else add.Add(new IntakeItem(name, rel, incoming));
@@ -766,7 +766,7 @@ public static class DirectInject
                     {
                         var entryName = baseName + "/" + Path.GetRelativePath(src, file).Replace('\\', '/');
                         var rel = SafeRelative(entryName, baseName);
-                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
                         Consider(rel, playFolder, file);
                     }
                 }
@@ -778,7 +778,7 @@ public static class DirectInject
                     foreach (var entryName in names)
                     {
                         var rel = SafeRelative(entryName, prefix);
-                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
                         Consider(rel, playFolder, $"{src}!{entryName}");
                     }
                 }
@@ -820,7 +820,7 @@ public static class DirectInject
         var manifest = new List<ReplacedStore.ReplacedEntry>();
         foreach (var col in plan.Collisions)
         {
-            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, "kept existing")); continue; }
+            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.KeptExisting)); continue; }
             string? backupPath = null;
             try
             {
@@ -879,10 +879,10 @@ public static class DirectInject
         foreach (var entryName in names)
         {
             var rel = SafeRelative(entryName, prefix);
-            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
             var dest = Path.Combine(playFolder, rel);
-            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, "unsafe path")); continue; }
-            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, "already present")); continue; }
+            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); continue; }
+            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.AlreadyPresent)); continue; }
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             zip.Extract(entryName, dest, overwrite: false);
             result.Added.Add(rel);
@@ -892,7 +892,7 @@ public static class DirectInject
     private static void InstallFile(string src, string name, string playFolder, IntakeResult result)
     {
         var dest = Path.Combine(playFolder, name);
-        if (Exists(dest)) { result.Skipped.Add(new SkippedItem(name, "already present")); return; }
+        if (Exists(dest)) { result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyPresent)); return; }
         File.Copy(src, dest);
         result.Added.Add(name);
     }
@@ -906,10 +906,10 @@ public static class DirectInject
         {
             var entryName = baseName + "/" + Path.GetRelativePath(src, file).Replace('\\', '/');
             var rel = SafeRelative(entryName, baseName);
-            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
             var dest = Path.Combine(playFolder, rel);
-            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, "unsafe path")); continue; }
-            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, "already present")); continue; }
+            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); continue; }
+            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.AlreadyPresent)); continue; }
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             File.Copy(file, dest);
             result.Added.Add(rel);

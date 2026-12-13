@@ -10,7 +10,7 @@ src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
 src/ModManager.Core/DataDirMoveJournal.cs	4
-src/ModManager.Core/DirectInject.cs	42
+src/ModManager.Core/DirectInject.cs	30
 src/ModManager.Core/Discovery/AdoptionReviewText.cs	15
 src/ModManager.Core/Discovery/DiscoveryNameSearch.cs	8
 src/ModManager.Core/Discovery/DiscoverySweep.cs	1
@@ -42,7 +42,6 @@ src/ModManager.Core/LoadOrderSupport.cs	19
 src/ModManager.Core/LongOperationSlot.cs	2
 src/ModManager.Core/LooseMods/LoaderIdentity.cs	11
 src/ModManager.Core/LooseMods/LooseModScan.cs	4
-src/ModManager.Core/LooseMods/LooseRootIntake.cs	1
 src/ModManager.Core/LooseMods/LooseRootListing.cs	3
 src/ModManager.Core/LuaScan.cs	1
 src/ModManager.Core/Manifest/EmbeddedGameManifest.cs	2
@@ -88,7 +87,7 @@ src/ModManager.Core/SaveLocations.cs	3
 src/ModManager.Core/SaveManager.cs	20
 src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
-src/ModManager.Core/Scanner.cs	62
+src/ModManager.Core/Scanner.cs	52
 src/ModManager.Core/StaleLoaders.cs	5
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1

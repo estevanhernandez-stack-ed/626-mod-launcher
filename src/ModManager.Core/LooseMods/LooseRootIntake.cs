@@ -17,7 +17,7 @@ namespace ModManager.Core.LooseMods;
 public static class LooseRootIntake
 {
     /// <summary>The skip reason for a drop the recognition gate refuses.</summary>
-    public const string RefusalReason = "not a recognized loose mod";
+    public const string RefusalReason = SkipReasons.NotARecognizedLooseMod;
 
     private static readonly IArchiveReader Archive = new SharpCompressArchiveReader();
 

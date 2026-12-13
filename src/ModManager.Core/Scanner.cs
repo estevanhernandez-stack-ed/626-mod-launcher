@@ -2148,7 +2148,7 @@ public static class Scanner
         if (primaryLoc is not null && ToolOwnership.Resolve(Path.GetFullPath(primaryLoc.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var p in ExpandPaths(pathList, c))
-                result.Skipped.Add(new SkippedItem(Path.GetFileName(p), "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.ManagedByAnotherTool));
             return result;
         }
 
@@ -2164,7 +2164,7 @@ public static class Scanner
                 {
                     var name = Path.GetFileName(p);
                     if (PlaceFile(p, name, c)) result.Added.Add(name);
-                    else result.Skipped.Add(new SkippedItem(name, "already installed"));
+                    else result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyInstalled));
                 }
                 else if (kind == "zip")
                 {
@@ -2180,12 +2180,12 @@ public static class Scanner
                         try
                         {
                             if (PlaceFile(tmp, name, c)) result.Added.Add(name);
-                            else result.Skipped.Add(new SkippedItem(name, "already installed"));
+                            else result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyInstalled));
                         }
                         finally { try { File.Delete(tmp); } catch { /* best effort */ } }
                     }
                 }
-                else result.Skipped.Add(new SkippedItem(Path.GetFileName(p), "not a mod file"));
+                else result.Skipped.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.NotAModFile));
             }
             catch (Exception e) { result.Skipped.Add(new SkippedItem(Path.GetFileName(p), e.Message)); }
         }
@@ -2231,7 +2231,7 @@ public static class Scanner
         if (primaryLoc is not null && ToolOwnership.Resolve(Path.GetFullPath(primaryLoc.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var p in ExpandPaths(paths, c))
-                unsafeItems.Add(new SkippedItem(Path.GetFileName(p), "location is managed by another tool"));
+                unsafeItems.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.ManagedByAnotherTool));
             return new IntakePlan(add, collisions, unsafeItems);
         }
 
@@ -2248,7 +2248,7 @@ public static class Scanner
         {
             var kind = Intake.ClassifyDrop(p, c.Exts);
             if (kind == "skip" && looseCarried.Contains(p)) kind = "mod";   // a companion the scanner lists (.ba2, .xl)
-            if (kind == "skip") { unsafeItems.Add(new SkippedItem(Path.GetFileName(p), "not a mod file")); continue; }
+            if (kind == "skip") { unsafeItems.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.NotAModFile)); continue; }
             if (kind == "mod")
             {
                 var name = Path.GetFileName(p);
@@ -2336,9 +2336,9 @@ public static class Scanner
         if (ToolOwnership.Resolve(Path.GetFullPath(primary.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var item in plan.ToAdd)
-                result.Skipped.Add(new SkippedItem(item.Name, "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(item.Name, SkipReasons.ManagedByAnotherTool));
             foreach (var col in plan.Collisions)
-                result.Skipped.Add(new SkippedItem(col.Name, "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.ManagedByAnotherTool));
             return result;
         }
 
@@ -2398,7 +2398,7 @@ public static class Scanner
         var manifest = new List<ReplacedStore.ReplacedEntry>();
         foreach (var col in plan.Collisions)
         {
-            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, "kept existing")); continue; }
+            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.KeptExisting)); continue; }
             string? backupPath = null;
             try
             {
@@ -2435,7 +2435,7 @@ public static class Scanner
                 catch (Exception e)
                 {
                     foreach (var p in toList)
-                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {e.Message}"));
+                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {ModManager.Core.Text.CoreTextLog.English(e)}")); // not-prose: agent-facing skip reason
                 }
         }
 
