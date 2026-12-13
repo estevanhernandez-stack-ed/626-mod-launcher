@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 using ModManager.Core;
+using ModManager.Core.Text;
+using ModManager.Tests.Text;
 
 namespace ModManager.Tests;
 
@@ -498,6 +500,35 @@ public class MultiTreeToggleTests : IDisposable
                      + "where a folder belongs — conflict.)", e.Message);
         Assert.Equal(game, Hashes(GameRoot));
         Assert.Equal(heldTrees, Hashes(HeldTrees));
+    }
+
+    [Fact]
+    public async Task The_enable_tree_file_in_the_way_refusal_reads_the_table()
+    {
+        await Scanner.DisableModAsync("CoolMod", Ctx());
+        Directory.Delete(Path.Combine(GameRoot, "r6", "tweaks"), recursive: true);
+        File.WriteAllText(Path.Combine(GameRoot, "r6", "tweaks"), "NOT-A-FOLDER");
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+
+        Assert.Equal($"[Couldn't enable \"CoolMod\" (\"r6/tweaks\" is a file at \"{Path.Combine(Ctx().GameRoot, "r6", "tweaks")}\", "
+                     + "where a folder belongs — conflict.)]", e.Message);
+    }
+
+    [Fact]
+    public async Task The_enable_tree_entry_exists_refusal_reads_the_table()
+    {
+        await Scanner.DisableModAsync("CoolMod", Ctx());
+        Put("r6/tweaks/CoolMod.yaml", "SOMEONE-ELSES");
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+
+        Assert.Equal($"[Couldn't enable \"CoolMod\" (\"r6/tweaks/CoolMod.yaml\" already exists at "
+                     + $"\"{Path.Combine(Ctx().GameRoot, "r6", "tweaks", "CoolMod.yaml")}\" — conflict.)]", e.Message);
     }
 
     // ---- Every public entry point reaches the same DisableEntry / EnableMod (Task 5) ----
