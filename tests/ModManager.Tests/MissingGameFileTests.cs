@@ -267,7 +267,7 @@ public class MissingGameFileTests : IDisposable
         var offer = MissingGameFile.Offer(Game())!;
         File.WriteAllBytes(RegPath, new byte[] { 7 });                              // Steam's verify, mid-click
 
-        Assert.Throws<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
+        Assert.ThrowsAny<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
             Play, DirectInjectListing.Holding(Game()), offer.ModName, offer.Entry));
         Assert.Equal(new byte[] { 7 }, File.ReadAllBytes(RegPath));
         Assert.Equal(Vanilla, File.ReadAllBytes(Path.Combine(Batch(), Reg)));
@@ -282,7 +282,7 @@ public class MissingGameFileTests : IDisposable
         node["name"] = "Some other mod";
         File.WriteAllText(MetaPath, node.ToJsonString());
 
-        Assert.Throws<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
+        Assert.ThrowsAny<InvalidOperationException>(() => DirectInject.PutBackMissingOriginal(
             Play, DirectInjectListing.Holding(Game()), RowName, Reg));
         Assert.False(File.Exists(RegPath));
         Assert.Null(RestoredNode());

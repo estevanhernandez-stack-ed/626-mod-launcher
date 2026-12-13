@@ -8,7 +8,9 @@ namespace ModManager.Tests.Text;
 public class CoreTextKeyTests
 {
     private static readonly Regex Call = new(@"CoreText\.(Get|Format|Plural)\(\s*""(\w+)""", RegexOptions.Compiled);
-    private static readonly Regex Thrown = new(@"new\s+(?:Core|Held)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
+    // A plural family thrown through a typed exception's factory: HeldCopyCollisionException.Plural("Key", n, [..]).
+    private static readonly Regex ThrownPlural = new(@"HeldCopyCollisionException\.Plural\(\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex Thrown = new(@"new\s+(?:Core|Held|OlderBuild)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()
     {
@@ -35,6 +37,7 @@ public class CoreTextKeyTests
             foreach (Match m in Call.Matches(src))
                 (m.Groups[1].Value == "Plural" ? plural : plain).Add(m.Groups[2].Value);
             foreach (Match m in Thrown.Matches(src)) plain.Add(m.Groups[1].Value);
+            foreach (Match m in ThrownPlural.Matches(src)) plural.Add(m.Groups[1].Value);
         }
         return (plain, plural);
     }

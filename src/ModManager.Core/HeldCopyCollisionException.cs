@@ -22,6 +22,15 @@ public sealed class HeldCopyCollisionException : InvalidOperationException, ICor
 
     private HeldCopyCollisionException(CoreTextParts parts) : base(parts.Localized) => _parts = parts;
 
+    // A plural family: the count rides first in the args, and the key is the English form's, the way HeldFolderLeftException does it.
+    private HeldCopyCollisionException(string message, CoreTextParts parts) : base(message) => _parts = parts;
+
+    /// <summary>A sentence from a plural family (<c>key_one</c>, <c>key_other</c>): the form the person's language picks for
+    /// <paramref name="n"/> is shown, the English form is logged. The count is <c>{0}</c> and <paramref name="args"/> follow.</summary>
+    public static HeldCopyCollisionException Plural(string key, long n, object?[] args)
+        => new(CoreText.Plural(key, n, args),
+               new CoreTextParts($"{key}_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, n)}", [n, .. args]));
+
     /// <summary>The table key, or empty for a message composed outside the table.</summary>
     public string TextKey => _parts?.Key ?? "";
     public IReadOnlyList<object?> TextArgs => _parts?.Args ?? [];

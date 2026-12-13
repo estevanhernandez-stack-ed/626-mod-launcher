@@ -87,3 +87,13 @@ Scanner_EnableTreeEntryExists	Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryNam
 Scanner_ProfileApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
 Scanner_NoModLocation	No mod location configured for this game.
 LoadOrder_AnotherTool	another tool
+# DirectInject.cs
+DirectInject_NotHoldingEntry	626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.
+DirectInject_AlreadyBack	{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.
+DirectInject_NoOriginalForVersion	626 doesn't have an original of {Path.GetFileName(entry)} for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
+DirectInject_HoldingAnotherMod	626 can't turn \"{mod.Name}\" off: 626 is already holding \"{heldName}\" in the same folder. Turn \"{heldName}\" on first. Nothing was moved.
+DirectInject_EarlierCopyHeld	Couldn't turn \"{mod.Name}\" off: an earlier copy of it is already turned off and held. Nothing was moved. Turn that copy on, or remove one of the two, first.
+DirectInject_OlderBuildOriginal	Couldn't turn \"{mod.Name}\" off: the game updated since 626 put {Path.GetFileName(e)} there, and the original 626 kept is from the older version, which won't start with this one. Nothing was moved. To get the game's current file, verify the game's files in Steam.
+DirectInject_OriginalUnreadable	Couldn't turn \"{mod.Name}\" off: the game's own {e}, kept at {original}, can't be read ({ex.Message}). Nothing was moved.
+DirectInject_HeldBelongsToAnother	626 can't turn \"{modName}\" on: the files held under that name belong to \"{meta.Name}\". Nothing was moved.
+DirectInject_OriginalCantReturn	Couldn't turn \"{meta.Name}\" back on: the game's original {Names(refilled)} can't go back to where 626 keeps it, because another copy is already there ({ReplacedRoot(playFolder)}). Nothing was moved.
