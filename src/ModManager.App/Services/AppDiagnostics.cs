@@ -16,8 +16,9 @@ public static class AppDiagnostics
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "ModManagerBuilder", "app-errors.log");
 
-    /// <summary>Log an exception under a short source tag (e.g. "ui", "popular-pick").</summary>
-    public static void Log(string source, Exception ex) => Write(source, ex.ToString());
+    /// <summary>Log an exception under a short source tag (e.g. "ui", "popular-pick"). A Core exception a person read
+    /// in their language is logged in English (<see cref="ModManager.Core.Text.CoreTextLog"/>).</summary>
+    public static void Log(string source, Exception ex) => Write(source, ModManager.Core.Text.CoreTextLog.Describe(ex));
 
     /// <summary>Log a plain diagnostic message under a short source tag.</summary>
     public static void Log(string source, string message) => Write(source, message);

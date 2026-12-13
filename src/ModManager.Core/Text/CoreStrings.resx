@@ -11,4 +11,5 @@
   <data name="CoreText_ProbeFormat" xml:space="preserve"><value>Probe with {0} and {1}.</value></data>
   <data name="CoreText_ProbeCount_one" xml:space="preserve"><value>{0} probe</value></data>
   <data name="CoreText_ProbeCount_other" xml:space="preserve"><value>{0} probes</value></data>
+  <data name="CoreText_ProbeError" xml:space="preserve"><value>Couldn't probe {0}.</value></data>
 </root>
