@@ -20,6 +20,7 @@ public class McpCultureTests
         var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
         try
         {
+            CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("de-DE");
             CultureInfo.CurrentUICulture = new CultureInfo("de-DE");
             ModManager.Mcp.McpCulture.Pin();
             Assert.Equal(CultureInfo.InvariantCulture, CultureInfo.CurrentUICulture);
