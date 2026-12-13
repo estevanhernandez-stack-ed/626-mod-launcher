@@ -7,8 +7,8 @@
     "ru",
     "zh-hans"
   ],
-  "sourceCommit": "a242e925",
-  "generatedUtc": "2026-12-13T06:11:07+00:00",
+  "sourceCommit": "b6121888",
+  "generatedUtc": "2026-12-13T06:14:17+00:00",
   "sourceOfTruth": "docs/store/listing/listing-copy*.md - corrections are edits there, then re-run this script",
   "untranslatedTokens": [
     "626 Mod Launcher",
@@ -39,7 +39,7 @@
       "field": "shortDescription",
       "en": "A native mod manager for the PC games you already own. Drop in a mod and it works out where it goes; turn mods on and off without deleting anything; browse Nexus without leaving the app; back your whole setup up and move it to another PC.",
       "translations": {
-        "de": "Ein nativer Mod-Manager für die PC-Spiele, die du schon besitzt. Zieh eine Mod hinein, und er findet heraus, wohin sie gehört; schalte Mods an und aus, ohne etwas zu löschen; durchsuche Nexus in der App; sichere dein ganzes Setup und nimm es auf einen anderen PC mit.",
+        "de": "Nativer Mod-Manager für PC-Spiele, die du schon besitzt. Zieh eine Mod hinein, und er weiß, wohin sie gehört; schalte Mods an und aus, ohne etwas zu löschen; durchsuche Nexus, ohne die App zu verlassen; sichere dein Setup und nimm es auf einen anderen PC mit.",
         "ru": "Нативный менеджер модов для PC-игр, которые у вас уже есть. Перетащите мод, и он сам поймёт, куда его поместить; включайте и выключайте моды, ничего не удаляя; смотрите Nexus, не выходя из приложения; сохраняйте всю конфигурацию и переносите её на другой ПК.",
         "zh-hans": "专为你已拥有的 PC 游戏打造的原生模组管理器。把模组拖进来，它会自己判断该放到哪里；开关模组不会删除任何文件；不离开应用就能浏览 Nexus；还能备份你的整套设置，迁移到另一台电脑。"
       },
@@ -103,7 +103,7 @@
       "en": "mod manager\nmods\nload order\ngame mods\nsave backup\nmodding\nmod installer",
       "translations": {
         "de": "mod manager\nmods installieren\nladereihenfolge\nmod verwaltung\nspielstand sicherung\nmodding\nmod installer",
-        "ru": "менеджер модов\nmod manager\nмоды для игр\nпорядок загрузки\nбэкап сохранений\nмоддинг\nустановка модов",
+        "ru": "менеджер модов\nмоды\nпорядок загрузки\nмоды для игр\nбэкап сохранений\nмоддинг\nустановка модов",
         "zh-hans": "模组管理器\nmod manager\nMOD管理器\n游戏模组\n加载顺序\n存档备份\n模组安装器"
       },
       "perLineCharCap": 30,
