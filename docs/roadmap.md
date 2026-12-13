@@ -31,11 +31,12 @@ this trip on the same platform family and paid for most of the mistakes. The res
 `x:Uid`, ~570 XAML literals, ~660 in App C# and ~470 in Core. The order below follows RoRoRo's rework, not its
 original plan.
 
-L1. **Decide the shape before touching a string.** `XS`, a spike
-    Live switching or "applies on restart" (on WinUI, `x:Uid` resolves at page load, so live means reloading every
-    open surface; RoRoRo had to sweep its XAML twice because it decided late). Which languages ship in wave 1. Whether
-    dates and numbers follow the UI language or the region. A one-day spike confirms the restart path works on the
-    Store and Velopack builds, with `PrimaryLanguageOverride` set in `Program.Main`.
+L1. **Prove the shape before touching a string.** `XS`, a spike
+    Decided 2026-12-13 (rulings below): the language applies on restart while the sweep runs, and switches live
+    before the Store ship (L8a); wave 1 is German, Russian and Simplified Chinese; dates and numbers follow the UI
+    language; the agent tool stays English. The spike confirms restart works on the Store and Velopack builds with
+    `PrimaryLanguageOverride` set in `Program.Main`, and measures what live switching costs on one open surface, so
+    L3's mechanism is built to allow it (RoRoRo swept its XAML twice because it decided late).
 L2. **Core stops writing sentences.** `L`
     Core returns a kind and its data. One App-side catalog turns each kind into a resource key. The biggest item, and
     the one RoRoRo underestimated: half its prose lived outside XAML, and seven Core composers slipped past a fence
@@ -66,6 +67,11 @@ L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
     tested: font fallback and line breaking.
+L8a. **Switch the language live.** `M`
+    Este's ruling: restart is fine during the sweep, live ships before the Store does. Picking a language in Settings
+    reloads every open surface in place, the main window, the library and any open dialog, without a restart. It
+    reuses the `x:Uid` keys from L3 to L5, so no second sweep. The L7 harness lane runs once per switch, not just once
+    per launch.
 L8. **Declare the languages and ship.** `S`
     Package manifest languages only once a catalog is complete, a language picker in Settings, localized listing
     screenshots (with #456), and the listing's "the app is in English" line removed per language as each one ships.
@@ -165,16 +171,14 @@ Ranked. The first three change what a user does every day. The rest close gaps a
 4. E1 is decided: the agent writes without asking, in every build. The ban-risk acknowledgment stays user-only
    (Next, item 9).
 
-## Open rulings, 2026-12-13
+## Rulings, 2026-12-13
 
-A. **Live switch or restart to apply?** Recommendation: restart. It's honest and cheap, and live can come later
-   without a second sweep, because `x:Uid` stays the same either way.
-B. **Wave 1 languages.** Recommendation: German, Russian and Simplified Chinese, matching the listing, so every
-   listing line saying the app is English can come down. Alternative: pull the Partner Center acquisitions-by-market
-   CSV first, the way RoRoRo picked its six.
-C. **Dates and numbers follow the UI language, or the region?** Recommendation: the UI language. RoRoRo shipped the
-   other way by accident and fixed it.
-D. **The agent tool stays English.** Its ~125 strings are read by agents, and they parse them. Recommendation: yes.
-E. **Next stays ranked behind localization, or interleaves?** Recommendation: interleave the `S` items from Next
-   (refresh on Plugins.txt change, the network-disclosure test) between the `L` localization PRs.
+A. **Restart to apply for now, live before the Store ship.** The sweep builds on restart; live switching (L8a) is a
+   gate on the localized Store release, not a later nicety.
+B. **Wave 1 is German, Russian and Simplified Chinese**, matching the listing, so every listing line saying the app
+   is English can come down.
+C. **Dates and numbers follow the UI language**, not the region.
+D. **The agent tool stays English.** Its ~125 strings are read by agents, and they parse them.
+E. **Interleave.** The `S` items from Next (refresh on Plugins.txt change, the network-disclosure test) go between
+   the `L` localization PRs.
 
