@@ -65,6 +65,20 @@ Check `dist/release/` — you should see:
 
 Run the Setup.exe on a clean Windows install (or a VM, or another user account). It should land in **Start → 626 Mod Launcher**, write nothing outside `%LOCALAPPDATA%\626ModLauncher\`, and uninstall cleanly via the standard Add/Remove Programs.
 
+## Confirm it is live everywhere
+
+After the Store update is live and the GitHub Release is published (Store-first), one command checks every channel:
+
+```powershell
+pwsh scripts/verify-published.ps1 0.31.0
+```
+
+It reads the Store's public catalog (the version it serves, and the architectures: x64 by default, since the bundle is
+x64 only), GitHub's Latest release and its "Live on the Microsoft Store" title, the Velopack feed installed Setup
+builds update from, the Setup link (HEAD only) and the privacy page. Plain HTTPS, no sign-in. Exit 0 means every check
+passed; 1 names the ones that didn't. Partner Center's "accepted" can come before the catalog serves the update, so
+run this before calling a version live.
+
 ## Things that can go wrong
 
 - **`vpk pack failed`** — usually a publish output issue. Check `dist/publish/` exists and has `ModManager.App.exe`. The publish step bundles VC++ runtime + trims WinUI MUI + strips the AI runtime via csproj targets; those should run automatically.
