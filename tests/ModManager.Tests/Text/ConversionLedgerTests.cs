@@ -199,13 +199,12 @@ public class ConversionLedgerTests
         }
     }
 
-    // xUnit fails a theory whose data is empty, so this skips with the Fact below until Task 3 adds the first line.
-    [Theory(Skip = "until Task 3")]
+    [Theory]
     [MemberData(nameof(Lines))]
     public void Each_moved_literal_reads_the_same_from_the_table(string key, string literal)
         => Assert.Equal(Decode(literal), Render(CoreText.RawEnglish(key), literal));
 
-    [Fact(Skip = "until Task 3")]
+    [Fact]
     public void The_ledger_is_not_empty_once_a_surface_moved()
         => Assert.NotEmpty(Lines());
 }

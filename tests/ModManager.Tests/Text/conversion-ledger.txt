@@ -4,3 +4,23 @@
 # Escapes stay as written (\" and \\). Holes stay as written ({name}, {count:N0}, {(x ? "a" : "b")}).
 # Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.
 # ConversionLedgerTests renders each key's table value with the literal's own holes and asserts equality.
+# ErrorRemedy.cs
+ErrorRemedy_WithAction	{action} — {body}
+ErrorRemedy_InUse	a file is in use — close the game (and any mod tools), then try again.
+ErrorRemedy_DiskFull	the disk is full — free some space, then try again.
+ErrorRemedy_Denied	Windows denied permission to a file. If the game folder needs elevation, run the launcher as administrator once, or check the folder isn't read-only.
+ErrorRemedy_Missing	a file the launcher expected is missing — the game or another tool may have moved it. Hit Refresh to re-scan.
+ErrorRemedy_TryAgainSuffix	If it keeps happening, try again after a Refresh.
+# AntiCheat.cs
+AntiCheat_NotFound	Couldn't find {bootstrapper}.
+AntiCheat_NotFound	Couldn't find {realExe}.
+AntiCheat_DisableFailed	Couldn't disable anti-cheat ({e.Message}) — is the game running?
+# HoldingName.cs
+HoldingName_TooLong	626 can't turn \"{modName}\" off: its name is too long to hold safely. Rename the file and try again. Nothing was moved.
+# SafeMove.cs
+SafeMove_DestExists	Couldn't move \"{src}\": \"{dest}\" already exists. Nothing was copied.
+SafeMove_ContainsLink	Couldn't move \"{src}\": it contains a link (\"{link}\"), and 626 won't copy a link across drives. Nothing was changed.
+SafeMove_ChangedAfterCopy	\"{src}\" changed after it was copied, so it was not deleted. Nothing was moved.
+SafeMove_ChangedAfterCopy	\"{srcFile}\" changed after it was copied, so it was not deleted. Nothing was moved.
+SafeMove_PutBackFailed	Moving \"{src}\" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at \"{dest}\".
+SafeMove_SizeMismatch	Verification failed copying \"{src}\" -> \"{dest}\" (size mismatch); source left intact.

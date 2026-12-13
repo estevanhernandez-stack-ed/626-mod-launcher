@@ -1,4 +1,5 @@
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -59,8 +60,7 @@ internal static class HoldingName
 
     /// <summary>The refusal for turning off a mod whose name has no holding folder.</summary>
     public static string TooLongMessage(string modName)
-        => $"626 can't turn \"{modName}\" off: its name is too long to hold safely. Rename the file and try again. "
-           + "Nothing was moved.";
+        => CoreText.Format("HoldingName_TooLong", modName);
 
     /// <summary>
     /// The mod a holding folder belongs to: the exact inverse of <see cref="Folder"/>. A <see cref="Prefix"/>

@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -12,7 +14,7 @@ public static class ErrorRemedy
     public static string Describe(Exception e, string? action = null)
     {
         var body = Body(e);
-        return string.IsNullOrWhiteSpace(action) ? body : $"{action} — {body}";
+        return string.IsNullOrWhiteSpace(action) ? body : CoreText.Format("ErrorRemedy_WithAction", action, body);
     }
 
     private static string Body(Exception e) => e switch
@@ -31,15 +33,15 @@ public static class ErrorRemedy
         OlderBuildOriginalException => e.Message,
         // Win32 error codes discriminate first — exception MESSAGES are localized to the OS
         // language, so English fragments only serve as a fallback for non-Win32 IOExceptions.
-        IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") =>
-            "a file is in use — close the game (and any mod tools), then try again.",
-        IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") =>
-            "the disk is full — free some space, then try again.",
+        IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
+            CoreText.Get("ErrorRemedy_InUse"),
+        IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") => // not-prose: matches Windows' own message text
+            CoreText.Get("ErrorRemedy_DiskFull"),
         UnauthorizedAccessException =>
-            "Windows denied permission to a file. If the game folder needs elevation, run the launcher as administrator once, or check the folder isn't read-only.",
+            CoreText.Get("ErrorRemedy_Denied"),
         FileNotFoundException or DirectoryNotFoundException =>
-            "a file the launcher expected is missing — the game or another tool may have moved it. Hit Refresh to re-scan.",
-        _ => $"{Sentence(e.Message)} If it keeps happening, try again after a Refresh.",
+            CoreText.Get("ErrorRemedy_Missing"),
+        _ => string.Join(" ", Sentence(e.Message), CoreText.Get("ErrorRemedy_TryAgainSuffix")),
     };
 
     // ERROR_SHARING_VIOLATION 32 / ERROR_LOCK_VIOLATION 33 / ERROR_HANDLE_DISK_FULL 39 /

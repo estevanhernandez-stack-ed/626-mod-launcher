@@ -96,4 +96,19 @@
   <data name="BrokenMods_Summary_other" xml:space="preserve"><value>{0} mods failed to start after the game's update: {1}. They usually need a new release from their authors.</value></data>
   <data name="BrokenMods_SummaryOn_one" xml:space="preserve"><value>{0} mod failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
   <data name="BrokenMods_SummaryOn_other" xml:space="preserve"><value>{0} mods failed to start after the game's {2} update: {1}. They usually need a new release from their authors.</value></data>
+  <!-- Refusals and failures: ErrorRemedy, AntiCheat, HoldingName, SafeMove. -->
+  <data name="ErrorRemedy_WithAction" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ErrorRemedy_InUse" xml:space="preserve"><value>a file is in use — close the game (and any mod tools), then try again.</value></data>
+  <data name="ErrorRemedy_DiskFull" xml:space="preserve"><value>the disk is full — free some space, then try again.</value></data>
+  <data name="ErrorRemedy_Denied" xml:space="preserve"><value>Windows denied permission to a file. If the game folder needs elevation, run the launcher as administrator once, or check the folder isn't read-only.</value></data>
+  <data name="ErrorRemedy_Missing" xml:space="preserve"><value>a file the launcher expected is missing — the game or another tool may have moved it. Hit Refresh to re-scan.</value></data>
+  <data name="ErrorRemedy_TryAgainSuffix" xml:space="preserve"><value>If it keeps happening, try again after a Refresh.</value></data>
+  <data name="AntiCheat_NotFound" xml:space="preserve"><value>Couldn't find {0}.</value></data>
+  <data name="AntiCheat_DisableFailed" xml:space="preserve"><value>Couldn't disable anti-cheat ({0}) — is the game running?</value></data>
+  <data name="HoldingName_TooLong" xml:space="preserve"><value>626 can't turn "{0}" off: its name is too long to hold safely. Rename the file and try again. Nothing was moved.</value></data>
+  <data name="SafeMove_DestExists" xml:space="preserve"><value>Couldn't move "{0}": "{1}" already exists. Nothing was copied.</value></data>
+  <data name="SafeMove_ContainsLink" xml:space="preserve"><value>Couldn't move "{0}": it contains a link ("{1}"), and 626 won't copy a link across drives. Nothing was changed.</value></data>
+  <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>"{0}" changed after it was copied, so it was not deleted. Nothing was moved.</value></data>
+  <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>Moving "{0}" failed partway and it could not be put back, so the original is incomplete. The full copy is kept at "{1}".</value></data>
+  <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>Verification failed copying "{0}" -&gt; "{1}" (size mismatch); source left intact.</value></data>
 </root>
