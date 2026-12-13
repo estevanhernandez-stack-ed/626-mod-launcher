@@ -53,7 +53,7 @@ public static class CoreTextLog
             ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
             : $"{ex.GetType().FullName}: {ex.Message}";
         if (ex.InnerException is { } inner)
-            line += Environment.NewLine + " ---> " + ComposeChain(inner) + Environment.NewLine + "   --- End of inner exception stack trace ---";
+            line += Environment.NewLine + " ---> " + ComposeChain(inner) + Environment.NewLine + "   --- End of inner exception stack trace ---"; // not-prose: .NET's own log marker, English on purpose
         if (ex.StackTrace is { } stack) line += Environment.NewLine + stack;
         return line;
     }

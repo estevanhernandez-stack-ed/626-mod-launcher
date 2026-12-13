@@ -109,7 +109,6 @@ src/ModManager.Core/SteamInstall.cs	1
 src/ModManager.Core/Stores/MicrosoftStoreArt.cs	1
 src/ModManager.Core/Stores/MicrosoftStoreInstall.cs	2
 src/ModManager.Core/Stores/SteamNonGames.cs	2
-src/ModManager.Core/Text/CoreTextException.cs	1
 src/ModManager.Core/Themes.cs	6
 src/ModManager.Core/Tools/ToolCatalog.cs	6
 src/ModManager.Core/Tools/ToolRegistry.cs	2
