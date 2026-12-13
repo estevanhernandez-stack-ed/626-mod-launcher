@@ -334,7 +334,7 @@ mods = [
         var plain = ModListing.Resolve(g).Single(m => m.Name == "Plain");
         var nameless = new Mod { Name = empty, Location = "mods", Enabled = true, Files = new List<string>() };
 
-        var e = Assert.Throws<InvalidOperationException>(() => ModUninstall.RunAll(ctx, new[] { plain, nameless }));
+        var e = Assert.ThrowsAny<InvalidOperationException>(() => ModUninstall.RunAll(ctx, new[] { plain, nameless }));
 
         Assert.Equal("626 can't uninstall a mod with no name. Nothing was deleted.", e.Message);
         Assert.Equal("PLAIN", File.ReadAllText(plainPak));
@@ -349,7 +349,7 @@ mods = [
         var (_, ctx) = TreeGame();
         var nameless = new Mod { Name = empty, Location = "mods", Enabled = true, Files = new List<string>() };
 
-        var e = Assert.Throws<InvalidOperationException>(() => ModUninstall.Run(ctx, nameless));
+        var e = Assert.ThrowsAny<InvalidOperationException>(() => ModUninstall.Run(ctx, nameless));
 
         Assert.Equal("626 can't uninstall a mod with no name. Nothing was deleted.", e.Message);
     }
@@ -491,6 +491,8 @@ mods = [
         var e = Assert.ThrowsAny<InvalidOperationException>(() => ModUninstall.Run(ctx, row));
 
         Assert.Contains("link", e.Message);
+        Assert.Equal($"626 won't delete what it holds for \"Plain\": the holding folder {Path.GetFullPath(TreeHolding.Root(ctx)).TrimEnd(Path.DirectorySeparatorChar)} "
+                     + "is a link, so it may lead somewhere else. Nothing was changed.", e.Message);
         Assert.Equal("NOT 626'S", File.ReadAllText(targetFile));
         Assert.Equal("PLAIN", File.ReadAllText(pak));
     }

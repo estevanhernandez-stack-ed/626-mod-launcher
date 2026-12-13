@@ -150,7 +150,7 @@ public class ScannerUninstallTests
         await Scanner.DisableModAsync("cool", c);
         var coolsCopy = Path.Combine(c.DisabledRoot, "cool", "cool.pak");
 
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.UninstallModAsync(empty, c));
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.UninstallModAsync(empty, c));
 
         Assert.Equal("626 can't uninstall a mod with no name. Nothing was deleted.", e.Message);
         Assert.Equal("X", File.ReadAllText(coolsCopy));

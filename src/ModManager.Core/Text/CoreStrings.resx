@@ -120,4 +120,18 @@
   <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.</value></data>
   <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {1} on again to bring it back.</value></data>
   <data name="EditedGameFile_Changed" xml:space="preserve"><value>The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.</value></data>
+  <data name="ModToggle_GameFileInTheWay" xml:space="preserve"><value>Couldn't turn "{0}" back on: {1} in the game folder is the game's own file, so 626 won't move it or swap the held copy in over it. The held copy stays in {2}; remove it by hand if you don't want it. Nothing was moved.</value></data>
+  <data name="ModUninstall_NoName" xml:space="preserve"><value>626 can't uninstall a mod with no name. Nothing was deleted.</value></data>
+  <data name="ModUninstall_LooseFiles" xml:space="preserve"><value>"{0}" is loose files in the game folder, which 626 never deletes. Turn it off instead (its files move aside and can come back), or remove them by hand.</value></data>
+  <data name="ModUninstall_ManagedByAnotherTool" xml:space="preserve"><value>"{0}" is managed by another tool. Uninstall it there.</value></data>
+  <data name="ModUninstall_NotAnInstalledMod" xml:space="preserve"><value>"{0}" is a loader or shared library 626 lists alongside your mods, not an installed mod. Turn it off instead.</value></data>
+  <data name="ModUninstall_HoldingIsALink" xml:space="preserve"><value>626 won't delete what it holds for "{0}": the holding folder {1} is a link, so it may lead somewhere else. Nothing was changed.</value></data>
+  <data name="ModUninstall_HeldTrees_one" xml:space="preserve"><value>626 is also holding some of its files in {1}, and will delete those too.</value></data>
+  <data name="ModUninstall_HeldTrees_other" xml:space="preserve"><value>626 is also holding some of their files in {1}, and will delete those too.</value></data>
+  <data name="ModUninstall_HeldFiles_one" xml:space="preserve"><value>626 is also holding files for it in {1} and will delete those too.</value></data>
+  <data name="ModUninstall_HeldFiles_other" xml:space="preserve"><value>626 is also holding files for them in {1} and will delete those too.</value></data>
+  <data name="ModUninstall_HeldUnreadable_one" xml:space="preserve"><value>626 couldn't read {1} to see what it's holding for it; anything there will be deleted too.</value></data>
+  <data name="ModUninstall_HeldUnreadable_other" xml:space="preserve"><value>626 couldn't read {1} to see what it's holding for them; anything there will be deleted too.</value></data>
+  <data name="ModUninstall_Left_one" xml:space="preserve"><value>{1} was uninstalled, but 626 couldn't delete everything it was holding for it in {2}. Close anything using those files and delete the folder, or try again.</value></data>
+  <data name="ModUninstall_Left_other" xml:space="preserve"><value>{1} were uninstalled, but 626 couldn't delete everything it was holding for them in {2}. Close anything using those files and delete the folders, or try again.</value></data>
 </root>

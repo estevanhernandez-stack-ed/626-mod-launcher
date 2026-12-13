@@ -36,3 +36,11 @@ MissingGameFile_NoOriginalToPutBack	626 doesn't have an original it can put back
 GameFile_PutOriginalBack	Put the game's original back
 EditedGameFile_Detail	{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {name} on again to bring it back.
 EditedGameFile_Changed	The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.
+# ModToggle.cs
+ModToggle_GameFileInTheWay	Couldn't turn \"{held.Name}\" back on: {e} in the game folder is the game's own file, so 626 won't move it or swap the held copy in over it. The held copy stays in {heldDir}; remove it by hand if you don't want it. Nothing was moved.
+# ModUninstall.cs
+ModUninstall_NoName	626 can't uninstall a mod with no name. Nothing was deleted.
+ModUninstall_LooseFiles	\"{mod.Name}\" is loose files in the game folder, which 626 never deletes. Turn it off instead (its files move aside and can come back), or remove them by hand.
+ModUninstall_ManagedByAnotherTool	\"{mod.Name}\" is managed by another tool. Uninstall it there.
+ModUninstall_NotAnInstalledMod	\"{mod.Name}\" is a loader or shared library 626 lists alongside your mods, not an installed mod. Turn it off instead.
+ModUninstall_HoldingIsALink	626 won't delete what it holds for \"{modName}\": the holding folder {root} is a link, so it may lead somewhere else. Nothing was changed.

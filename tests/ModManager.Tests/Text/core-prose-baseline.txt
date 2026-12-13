@@ -52,9 +52,8 @@ src/ModManager.Core/ModEngine2Config.cs	4
 src/ModManager.Core/ModEngine2Listing.cs	1
 src/ModManager.Core/ModListing.cs	12
 src/ModManager.Core/ModOnlyFolders.cs	8
-src/ModManager.Core/ModToggle.cs	3
 src/ModManager.Core/ModTreesText.cs	24
-src/ModManager.Core/ModUninstall.cs	18
+src/ModManager.Core/ModUninstall.cs	1
 src/ModManager.Core/MpCompat.cs	32
 src/ModManager.Core/Nexus/NexusModPage.cs	1
 src/ModManager.Core/Nexus/NexusTokenSet.cs	1
