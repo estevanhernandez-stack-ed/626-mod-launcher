@@ -1,0 +1,182 @@
+{
+  "schema": 1,
+  "product": "626 Mod Launcher",
+  "generatedAt": "2026-12-13T06:17:06.399Z",
+  "sourceCommit": "b3ad83b546042fbb3d72524aba3f1a304d720b87",
+  "entries": {
+    "de": {
+      "shortDescription": {
+        "enHash": "c751f0e978dd7409bf76a4288cb712663a74a80a75add058ab1cc29c49e7b8bf",
+        "translationHash": "3f91a9ebb6b0da558f87af75403983ae33924abd3e2d7efcdc843d3d66173c48",
+        "pairHash": "ae893c62997df548bc9e8e9e13b8d132121cca9a88a93b7841079cffbd20471f",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:03.938Z"
+      },
+      "longDescription": {
+        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
+        "translationHash": "508d3bd9f06d267f7ce877a24062152ce601245d912f8ed47b190b007864e991",
+        "pairHash": "45dc5058bb68171fc82c109a04ed1c076b75ebd2fb0c95ab5665fd72c5420b8f",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.006Z"
+      },
+      "features": {
+        "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
+        "translationHash": "048ad781a771e233e0168502ef70a945aef674da85990719c06b827ee982a810",
+        "pairHash": "1e4f66fff55a0ff2c95f8922eb44d83594dcec6760f1e837f491fce0606fa26e",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.413Z"
+      },
+      "whatsNew": {
+        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
+        "translationHash": "e0616de7944e5e443c131b5179c12c2fd1fc96eb9de68b5e416857d690396a1b",
+        "pairHash": "12c4ae09a291dd75fe59af6e7437ac03b82832b7295c3c22b27c1f8739c5b407",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.079Z"
+      },
+      "copyright": {
+        "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "translationHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "pairHash": "8abde6906910a173af953758fba765bdb2ddc6f072ae1ebb69c935804e3f6bd3",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.144Z"
+      },
+      "screenshotCaptions": {
+        "enHash": "32ce08c187fa5c7ea317d6e569a4814898f6bccef4ae8f2e61647f062e708b65",
+        "translationHash": "da68a95394d8137a90a08790b86e4abcfbda3f9cfa162a37a9a2ac81291d597b",
+        "pairHash": "dc5fed10f432cb6f3b688c784ec3377e44f2765e14f491125ee9117ec9562935",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.245Z"
+      },
+      "keywords": {
+        "enHash": "529c6d1c1a28eeb53c59cb5f701810b6bde756557ac7e9f5cd4882467dfd11f0",
+        "translationHash": "b6c539a3fe03bac2dd789ff4c0baeaa7c3c7c22068046083d77aeb4e6e9f4d40",
+        "pairHash": "76d90656b0d1a2eec9d18e83d99d2067a438918ead1c21e96dea48374de2284f",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.305Z"
+      }
+    },
+    "ru": {
+      "shortDescription": {
+        "enHash": "c751f0e978dd7409bf76a4288cb712663a74a80a75add058ab1cc29c49e7b8bf",
+        "translationHash": "7e9088cce2c8c96774e4bf824f3d9b94415aa26f44be949e7c9b642a561818ba",
+        "pairHash": "6a15a80e4521945ab1a9c64686addc326c5adca09b6b0c627fadccc8c092111a",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.924Z"
+      },
+      "longDescription": {
+        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
+        "translationHash": "082c5bfd65abe28cbafaba76ef089d71ddaae66b2dfd939a412f1f70fa48089f",
+        "pairHash": "f1a8bc5633be12515d9646c4ece445a5ae33524c3f8a2c9eb0e088d6801ce196",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.648Z"
+      },
+      "features": {
+        "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
+        "translationHash": "498616fcae761bd943b859f638549fb4bc4da419a75afad02fcd34d351ef19be",
+        "pairHash": "8622f8930492941be8d7f591a7900e01517a6397aa13f9399f652f664137fc4f",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.721Z"
+      },
+      "whatsNew": {
+        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
+        "translationHash": "31e67449a219be541e99324aad135c9a5383a1eb498c42b73b544632b325dcb9",
+        "pairHash": "0e35820095f0dadb35195f0a08bd87080e8e8d9186006e1955025aa5f2532dd5",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.799Z"
+      },
+      "copyright": {
+        "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "translationHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "pairHash": "8abde6906910a173af953758fba765bdb2ddc6f072ae1ebb69c935804e3f6bd3",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.849Z"
+      },
+      "screenshotCaptions": {
+        "enHash": "32ce08c187fa5c7ea317d6e569a4814898f6bccef4ae8f2e61647f062e708b65",
+        "translationHash": "0600e7c3e12e9e75d097698be27ab8a390047f017d30c4c6452b6c3fe954f4c5",
+        "pairHash": "a4dfbaf7d449fd529dd6072f9a0935191c921ea049fc2948bb45efde12b6affa",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.493Z"
+      },
+      "keywords": {
+        "enHash": "529c6d1c1a28eeb53c59cb5f701810b6bde756557ac7e9f5cd4882467dfd11f0",
+        "translationHash": "752b4ca74b2a7c908771da9b8cad4107b1856463da98e30558a82e0a557d2e9e",
+        "pairHash": "a689a4be7506c5dc4a28de7290a661b50276f44b97d370dd197d585f1599489c",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:04.574Z"
+      }
+    },
+    "zh-hans": {
+      "shortDescription": {
+        "enHash": "c751f0e978dd7409bf76a4288cb712663a74a80a75add058ab1cc29c49e7b8bf",
+        "translationHash": "c4d4706029bfb318ca29e1fea8f25e6d6d0f5096426ea9af4cf534517c260b87",
+        "pairHash": "e75b66dca69e9f85c210768c1b4ec5219d37e2b5deb8e76a8cb761c5c60cc909",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.008Z"
+      },
+      "longDescription": {
+        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
+        "translationHash": "8b573c708de364c3a12d1074db4376ee4a1d27c06bde8702df679bc1598680d9",
+        "pairHash": "71a179502bb12cca442d879e2da0893d6b65fe9cc286d78a2fbabf5868fd6336",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.064Z"
+      },
+      "features": {
+        "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
+        "translationHash": "a08f5794cf50af1fa780b769b7e2f83fb73f42f34ab34445907340346c13a0ad",
+        "pairHash": "24fc2c5c9c98bcaba95d70985fce79eaab09a7eb885c3931fec5b0187d155e27",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.138Z"
+      },
+      "whatsNew": {
+        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
+        "translationHash": "8d92c40c2f3ddf33baa913a9830316c50d2b095dc1d0e6ebf79555a785f48fd0",
+        "pairHash": "751ec6491dd81868b87d53fb58a57358024dea704a4fa20afb26e6b2728ed6e9",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.189Z"
+      },
+      "copyright": {
+        "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "translationHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
+        "pairHash": "8abde6906910a173af953758fba765bdb2ddc6f072ae1ebb69c935804e3f6bd3",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.308Z"
+      },
+      "screenshotCaptions": {
+        "enHash": "32ce08c187fa5c7ea317d6e569a4814898f6bccef4ae8f2e61647f062e708b65",
+        "translationHash": "f8485449d7e5cbf505deb842a72fe46d2d18cf247903153763e8d8eadbb2c574",
+        "pairHash": "79425ebe3ebde7a517768161dc63171d05136cf9311a0c91c1a35fd06cbdc2de",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.367Z"
+      },
+      "keywords": {
+        "enHash": "529c6d1c1a28eeb53c59cb5f701810b6bde756557ac7e9f5cd4882467dfd11f0",
+        "translationHash": "851c6e1022aadf5a0ed3f5d5ea6792db58cd8c54954bde73643a76495892038d",
+        "pairHash": "d700a0f05b55f5041a262da54610bd868b6d3f249fb07a0cebf8850e3a051089",
+        "status": "approved",
+        "approvedBy": "agent:gemini-verified",
+        "approvedAt": "2026-12-13T06:17:05.441Z"
+      }
+    }
+  }
+}
