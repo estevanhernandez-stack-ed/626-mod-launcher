@@ -120,7 +120,7 @@ public sealed class PatchDayDetector
             }
             catch (Exception e)
             {
-                result = new ModManager.Core.RestorePoints.CaptureOnlyResult(false, ErrorRemedy.Describe(e), null);
+                result = new ModManager.Core.RestorePoints.CaptureOnlyResult(false, ErrorRemedy.Describe(e), null, null, ErrorRemedy.DescribeEnglish(e));
             }
 
             // From what is stored now: the player may have chosen or snoozed while the snapshot copied.
@@ -129,7 +129,9 @@ public sealed class PatchDayDetector
                 if (rec is null || !PatchDay.NeedsRestorePoint(rec)) return rec;
                 return result.Ok && result.RestorePointTimestamp is { } id
                     ? PatchDay.WithRestorePoint(rec, id)
-                    : PatchDay.WithRestorePointError(rec, result.RefusedReason ?? "the snapshot could not be written");
+                    : result.RefusedReason is null && result.RefusedEnglish is null
+                        ? PatchDay.WithRestorePointError(rec, PatchDay.SnapshotNotWritten.English(), PatchDay.SnapshotNotWritten)
+                        : PatchDay.WithRestorePointError(rec, result.RefusedEnglish ?? result.RefusedReason!, result.RefusedText);
             });
             RestorePointSettled?.Invoke(gameId, saved);
         }

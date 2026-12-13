@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.RestorePoints;
 
 /// <summary>
@@ -356,36 +358,38 @@ public sealed class RestorePointOrchestrator
         {
             ct.ThrowIfCancellationRequested();
             if (!IsPlainName(timestamp))
-                return Refused("Couldn't save a restore point: the restore point's name isn't a plain name.");
+                return Refused("RestorePoint_NameNotPlain");
             if (!IsPlainName(gameId))
-                return Refused($"Couldn't find the game \"{gameId}\" to save a restore point.");
+                return Refused("RestorePoint_GameNotFound", gameId);
             var game = _provider.Games.FirstOrDefault(g => string.Equals(g.Id, gameId, StringComparison.OrdinalIgnoreCase));
-            if (game is null) return Refused($"Couldn't find the game \"{gameId}\" to save a restore point.");
+            if (game is null) return Refused("RestorePoint_GameNotFound", gameId);
 
             if (File.Exists(Path.Combine(_dataRoot, LockName)))
-                return Refused("A reset didn't finish. Deal with it first, then 626 can save a restore point.");
+                return Refused("RestorePoint_ResetUnfinished");
 
             var ctx = _provider.ContextFor(game);
             if (!DriveReachable(ctx.GameRoot) || !DriveReachable(ctx.DataDir))
-                return Refused($"{game.GameName}'s drive is unavailable, so 626 couldn't save a restore point.");
+                return Refused("RestorePoint_DriveUnavailable", game.GameName);
 
             var name = $"{timestamp}-{game.Id}";
             if (!IsPlainName(name))
-                return Refused($"Couldn't save a restore point for {game.GameName}: its id can't be used in a name.");
+                return Refused("RestorePoint_IdNotUsable", game.GameName);
             var rpDir = Path.Combine(_restorePointsRoot, name);
             SweepAbandonedCaptures();
             if (Directory.Exists(rpDir) || File.Exists(rpDir))
-                return Refused($"A restore point named {name} already exists, so 626 didn't save another.");
+                return Refused("RestorePoint_AlreadyExists", name);
 
             var payload = CaptureBytes(ctx);
             var space = SpaceCheckForTests is { } fake ? fake(_restorePointsRoot, payload) : SpaceCheck.Require(_restorePointsRoot, payload);
             if (!space.Ok)
-                return Refused($"Not enough free space: need ~{Gb(space.RequiredBytes)} GB, have {Gb(space.AvailableBytes)} GB on {space.VolumeRoot}.");
+                return RefusedWith("RestorePoint_NotEnoughSpace",
+                    [Gb(space.RequiredBytes), Gb(space.AvailableBytes), space.VolumeRoot],
+                    [GbEnglish(space.RequiredBytes), GbEnglish(space.AvailableBytes), space.VolumeRoot]);
 
             var claim = Path.Combine(rpDir, CaptureClaimFile);
             try { Directory.CreateDirectory(rpDir); }
             catch (Exception e) when (e is not OperationCanceledException)
-            { return Refused($"Couldn't save a restore point for {game.GameName}: {e.Message}"); }
+            { return RefusedWith("RestorePoint_CouldntSave", [game.GameName, CoreTextArg.MessageOf(e)], [game.GameName, CoreTextLog.English(e)]); }
             long claimBytes;
             try
             {
@@ -396,12 +400,12 @@ public sealed class RestorePointOrchestrator
             catch (IOException) when (File.Exists(claim))
             {
                 // Someone else claimed this folder between the check and here: it is theirs, not ours to remove.
-                return Refused($"A restore point named {name} already exists, so 626 didn't save another.");
+                return Refused("RestorePoint_AlreadyExists", name);
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
                 DeleteRestorePoint(name);
-                return Refused($"Couldn't save a restore point for {game.GameName}: {e.Message}");
+                return RefusedWith("RestorePoint_CouldntSave", [game.GameName, CoreTextArg.MessageOf(e)], [game.GameName, CoreTextLog.English(e)]);
             }
 
             try
@@ -420,12 +424,18 @@ public sealed class RestorePointOrchestrator
                 // Ours alone: this call created rpDir (it did not exist above) and holds its claim, so it
                 // holds only what this call copied.
                 DeleteRestorePoint(name);
-                return Refused($"Couldn't save a restore point for {game.GameName}: {e.Message}");
+                return RefusedWith("RestorePoint_CouldntSave", [game.GameName, CoreTextArg.MessageOf(e)], [game.GameName, CoreTextLog.English(e)]);
             }
         }
         finally { if (!gateHeld) _gate.Release(); }
 
-        static CaptureOnlyResult Refused(string reason) => new(false, reason, null);
+        // The sentence for the screen from the key, and the key with its English data beside it for the record.
+        static CaptureOnlyResult RefusedWith(string key, object?[] shown, string[] stored)
+        {
+            var text = StoredText.Of(key, stored);
+            return new CaptureOnlyResult(false, CoreText.Format(key, shown), null, text, text.English());
+        }
+        static CaptureOnlyResult Refused(string key, params string[] args) => RefusedWith(key, args, args);
     }
 
     // A plain file name: no separators, no "..", nothing a file name can't hold.
@@ -518,6 +528,7 @@ public sealed class RestorePointOrchestrator
     }
 
     private static string Gb(long bytes) => (bytes / 1_073_741_824.0).ToString("0.0");
+    private static string GbEnglish(long bytes) => (bytes / 1_073_741_824.0).ToString("0.0", System.Globalization.CultureInfo.InvariantCulture);
 
     // ── Tasks 4 + 5 ─────────────────────────────────────────────────────────────────────────────
 

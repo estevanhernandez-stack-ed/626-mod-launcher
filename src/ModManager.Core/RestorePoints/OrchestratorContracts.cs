@@ -27,7 +27,10 @@ public sealed record RestorePointInfo(string Timestamp, IReadOnlyList<string> Ga
 /// <summary>Result of <see cref="RestorePointOrchestrator.CaptureGameOnlyAsync"/>. An expected failure
 /// (unknown game, a Safe Clear in progress, no space, an unreadable file) is <c>Ok=false</c> with a reason in
 /// the app's voice, never a throw; nothing is left behind.</summary>
-public sealed record CaptureOnlyResult(bool Ok, string? RefusedReason, string? RestorePointTimestamp);
+/// <remarks><c>RefusedText</c> is the reason as a key and data, and <c>RefusedEnglish</c> its English: what Patch Day
+/// stores. A refusal that never had a key (a thrown failure the caller described) carries only the English.</remarks>
+public sealed record CaptureOnlyResult(bool Ok, string? RefusedReason, string? RestorePointTimestamp,
+    ModManager.Core.Text.StoredText? RefusedText = null, string? RefusedEnglish = null);
 
 public sealed record RestoreResult(bool Ok, string? RefusedReason, IReadOnlyList<RestoreConflict> Conflicts, IReadOnlyList<string> Warnings);
 

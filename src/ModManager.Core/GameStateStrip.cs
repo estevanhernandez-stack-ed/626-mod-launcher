@@ -371,7 +371,11 @@ public static class GameStateStrip
         }
 
         if (!string.IsNullOrWhiteSpace(v.Record?.RestorePointError))
-            detail += " " + CoreText.Format("PatchDay_RestorePointFailed", v.Record!.RestorePointError!.Trim().TrimEnd('.'));
+        {
+            // The key beside the stored English reads in the UI language; an older record shows its English as stored.
+            var error = v.Record!.RestorePointErrorText?.ShowOr(v.Record.RestorePointError!) ?? v.Record.RestorePointError!;
+            detail += " " + CoreText.Format("PatchDay_RestorePointFailed", error.Trim().TrimEnd('.'));
+        }
 
         return new GameStateChip("patch-day", GameStateSeverity.Warning, CoreText.Get("PatchDay_Label"), detail,
             primary.Label, Dismissible: false,

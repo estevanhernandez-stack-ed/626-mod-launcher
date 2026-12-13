@@ -17,6 +17,27 @@ public static class ErrorRemedy
         return string.IsNullOrWhiteSpace(action) ? body : CoreText.Format("ErrorRemedy_WithAction", action, body);
     }
 
+    /// <summary>The same sentence in English, whatever the UI culture: for a record written to disk. Composed from the
+    /// same keys as <see cref="Describe"/>, with an inner message taken as <see cref="CoreTextLog.English"/>.</summary>
+    public static string DescribeEnglish(Exception e, string? action = null)
+    {
+        var body = BodyEnglish(e);
+        return string.IsNullOrWhiteSpace(action) ? body : CoreText.FormatInvariant("ErrorRemedy_WithAction", action, body);
+    }
+
+    private static string BodyEnglish(Exception e) => e switch
+    {
+        HeldCopyCollisionException or HeldFolderLeftException or Plugins.PluginsTxtException
+            or BaseGameFileException or OlderBuildOriginalException => CoreTextLog.English(e),
+        IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
+            CoreText.FormatInvariant("ErrorRemedy_InUse"),
+        IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") => // not-prose: matches Windows' own message text
+            CoreText.FormatInvariant("ErrorRemedy_DiskFull"),
+        UnauthorizedAccessException => CoreText.FormatInvariant("ErrorRemedy_Denied"),
+        FileNotFoundException or DirectoryNotFoundException => CoreText.FormatInvariant("ErrorRemedy_Missing"),
+        _ => string.Join(" ", Sentence(CoreTextLog.English(e)), CoreText.FormatInvariant("ErrorRemedy_TryAgainSuffix")),
+    };
+
     private static string Body(Exception e) => e switch
     {
         // Already says what happened, that nothing moved, and what to do. The generic remedy below

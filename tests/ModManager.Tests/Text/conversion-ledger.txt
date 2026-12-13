@@ -168,3 +168,20 @@ Sheet_Mods_ListKept	Mods ({r.Mods.Count}), with where to find each again:
 Sheet_Mods_List	Mods ({r.Mods.Count}):
 Sheet_Owned	Managed by {grp.Key} ({grp.Count()}): {names} — clean these up in {grp.Key}.
 Sheet_Restore_Heading	TO RESTORE THIS SETUP
+# RestorePointOrchestrator.cs
+RestorePoint_NameNotPlain	Couldn't save a restore point: the restore point's name isn't a plain name.
+RestorePoint_GameNotFound	Couldn't find the game \"{gameId}\" to save a restore point.
+RestorePoint_GameNotFound	Couldn't find the game \"{gameId}\" to save a restore point.
+RestorePoint_ResetUnfinished	A reset didn't finish. Deal with it first, then 626 can save a restore point.
+RestorePoint_DriveUnavailable	{game.GameName}'s drive is unavailable, so 626 couldn't save a restore point.
+RestorePoint_IdNotUsable	Couldn't save a restore point for {game.GameName}: its id can't be used in a name.
+RestorePoint_AlreadyExists	A restore point named {name} already exists, so 626 didn't save another.
+RestorePoint_AlreadyExists	A restore point named {name} already exists, so 626 didn't save another.
+RestorePoint_NotEnoughSpace	Not enough free space: need ~{Gb(space.RequiredBytes)} GB, have {Gb(space.AvailableBytes)} GB on {space.VolumeRoot}.
+RestorePoint_CouldntSave	Couldn't save a restore point for {game.GameName}: {e.Message}
+RestorePoint_CouldntSave	Couldn't save a restore point for {game.GameName}: {e.Message}
+RestorePoint_CouldntSave	Couldn't save a restore point for {game.GameName}: {e.Message}
+# RestorePointEngine.cs
+RestorePoint_ArchiveDirPopulated	Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.
+# PatchDayDetector.cs
+PatchDay_SnapshotNotWritten	the snapshot could not be written

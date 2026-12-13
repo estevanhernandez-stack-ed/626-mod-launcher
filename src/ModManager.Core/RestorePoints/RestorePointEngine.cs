@@ -1031,8 +1031,8 @@ public static partial class RestorePointEngine
         var c = input.Context;
 
         if (Directory.Exists(Path.Combine(gameArchiveDir, "data")))
-            throw new InvalidOperationException(
-                $"Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.");
+            // A guard on the caller's own bug, caught by nothing: a plain InvalidOperationException, its sentence from the table.
+            throw new InvalidOperationException(CoreText.Format("RestorePoint_ArchiveDirPopulated", gameArchiveDir));
 
         Directory.CreateDirectory(gameArchiveDir);
 

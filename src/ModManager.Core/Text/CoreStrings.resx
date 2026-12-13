@@ -74,6 +74,7 @@
   <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Your mod loader is from before that update and probably won't load yet.</value></data>
   <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>If you launch from Steam, your mods load as they are.</value></data>
   <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Couldn't save a restore point: {0}.</value></data>
+  <data name="PatchDay_SnapshotNotWritten" xml:space="preserve"><value>the snapshot could not be written</value></data>
   <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Playing vanilla since the patch</value></data>
   <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Updated since your last modded launch</value></data>
   <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
@@ -343,4 +344,13 @@
   <data name="Sheet_Restore_Heading" xml:space="preserve"><value>TO RESTORE THIS SETUP</value></data>
   <data name="Sheet_Restore_How" xml:space="preserve"><value>Open 626 Mod Launcher and choose "Restore a previous setup", or
 Settings -&gt; Restore points.</value></data>
+  <data name="RestorePoint_NameNotPlain" xml:space="preserve"><value>Couldn't save a restore point: the restore point's name isn't a plain name.</value></data>
+  <data name="RestorePoint_GameNotFound" xml:space="preserve"><value>Couldn't find the game "{0}" to save a restore point.</value></data>
+  <data name="RestorePoint_ResetUnfinished" xml:space="preserve"><value>A reset didn't finish. Deal with it first, then 626 can save a restore point.</value></data>
+  <data name="RestorePoint_DriveUnavailable" xml:space="preserve"><value>{0}'s drive is unavailable, so 626 couldn't save a restore point.</value></data>
+  <data name="RestorePoint_IdNotUsable" xml:space="preserve"><value>Couldn't save a restore point for {0}: its id can't be used in a name.</value></data>
+  <data name="RestorePoint_AlreadyExists" xml:space="preserve"><value>A restore point named {0} already exists, so 626 didn't save another.</value></data>
+  <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>Not enough free space: need ~{0} GB, have {1} GB on {2}.</value></data>
+  <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>Couldn't save a restore point for {0}: {1}</value></data>
+  <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>Restore-point archive dir already populated: "{0}". Capture requires a fresh directory.</value></data>
 </root>
