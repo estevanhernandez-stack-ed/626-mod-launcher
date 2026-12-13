@@ -72,11 +72,11 @@ src/ModManager.Core/RegistrationRepairText.cs	18
 src/ModManager.Core/RestorePoints/OffBoardingHydrator.cs	22
 src/ModManager.Core/RestorePoints/OffBoardingSheet.cs	44
 src/ModManager.Core/RestorePoints/RestoreJournal.cs	5
-src/ModManager.Core/RestorePoints/RestorePointEngine.cs	45
+src/ModManager.Core/RestorePoints/RestorePointEngine.cs	29
 src/ModManager.Core/RestorePoints/RestorePointManifestStore.cs	3
 src/ModManager.Core/RestorePoints/RestorePointOrchestrator.cs	56
 src/ModManager.Core/RestorePoints/RestorePointOverlay.cs	11
-src/ModManager.Core/RestorePoints/RestorePointRemainder.cs	43
+src/ModManager.Core/RestorePoints/RestorePointRemainder.cs	10
 src/ModManager.Core/RestorePoints/SafeClearSummary.cs	6
 src/ModManager.Core/SaveEditor/FromSoft/Bnd4Reader.cs	12
 src/ModManager.Core/SaveEditor/FromSoft/EldenRingSave.cs	26

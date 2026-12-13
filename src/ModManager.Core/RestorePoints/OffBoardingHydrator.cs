@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.RestorePoints;
 
 /// <summary>Builds the off-boarding report from a captured GameArchive — SELF-CONTAINED (no live
@@ -11,8 +13,12 @@ public static class OffBoardingHydrator
             RestorePointPath: restorePointPath,
             LaunchLines: LaunchLinesFrom(ga),
             Frameworks: ga.Frameworks.Select(f => $"{f.DisplayName} (by {f.Author})").ToList(),
-            Mods: ga.Mods.Select(m => new OffBoardingModLine(
-                m.Name, m.SourceUrl, m.SourceConfidence, FormatDate(m.InstalledUtc), StateOf(ga, m), HowTurnedOff(ga, m))).ToList(),
+            Mods: ga.Mods.Select(m =>
+            {
+                var how = HowTurnedOff(ga, m);
+                return new OffBoardingModLine(
+                    m.Name, m.SourceUrl, m.SourceConfidence, FormatDate(m.InstalledUtc), StateOf(ga, m), how.English, how.Text);
+            }).ToList(),
             OwnedMods: ga.OwnedMods.Select(o => new OffBoardingOwnedMod(o.Name, o.ManagedBy)).ToList(),
             SaveLocation: ga.SaveLocation,
             SaveBackupCount: ga.SaveBackupCount,
@@ -39,21 +45,24 @@ public static class OffBoardingHydrator
     {
         if (!IsVanilla(ga) || ga.TurnedOffByClear is null) return null;
         if (!m.Enabled) return OffBoardingModState.AlreadyOff;
-        if (LeftAloneWhy(ga, m.Name) is not null) return OffBoardingModState.LeftAlone;
+        if (LeftAloneWhy(ga, m.Name).English is not null) return OffBoardingModState.LeftAlone;
         return LeftOn(ga, m.Name) ? OffBoardingModState.StillActive : OffBoardingModState.TurnedOff;
     }
 
     // Why vanilla never touched this row because of WHERE it is: another tool's folder (the capture's owned
     // list, so archives from before the per-row notes are honest too), a system folder, a location with no
-    // folder. Null when that isn't the case.
-    private static string? LeftAloneWhy(GameArchive ga, string name)
+    // folder. English null when that isn't the case. Text is the stored sentence when the note carries one.
+    private static (string? English, StoredText? Text) LeftAloneWhy(GameArchive ga, string name)
     {
         if (ga.OwnedMods.FirstOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase)) is { } owned)
-            return $"managed by {owned.ManagedBy} — 626 didn't touch it";
-        return (ga.LeftInPlace ?? Array.Empty<InPlaceNote>())
-            .Where(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase))
-            .Select(n => { InPlaceKinds.LeftAloneWhy(n, out var why); return why; })
-            .FirstOrDefault(why => why is not null);
+            return ($"managed by {owned.ManagedBy} — 626 didn't touch it", null);
+        foreach (var n in (ga.LeftInPlace ?? Array.Empty<InPlaceNote>())
+                     .Where(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase)))
+        {
+            var text = InPlaceKinds.LeftAloneWhy(n, out var why);
+            if (why is not null) return (why, text);
+        }
+        return (null, null);
     }
 
     private static bool LeftOn(GameArchive ga, string name)
@@ -62,14 +71,14 @@ public static class OffBoardingHydrator
                && InPlaceKinds.LeavesItOn(n));
 
     // Why a turned-off mod went off, when it wasn't the toggle: said on its line, so the list explains itself.
-    private static string? HowTurnedOff(GameArchive ga, ArchivedMod m)
+    private static (string? English, StoredText? Text) HowTurnedOff(GameArchive ga, ArchivedMod m)
     {
         if (StateOf(ga, m) == OffBoardingModState.LeftAlone) return LeftAloneWhy(ga, m.Name);
-        if (StateOf(ga, m) != OffBoardingModState.TurnedOff) return null;
-        if (TurnedOff(ga).Any(c => string.Equals(c.Name, m.Name, StringComparison.OrdinalIgnoreCase))) return null;
+        if (StateOf(ga, m) != OffBoardingModState.TurnedOff) return (null, null);
+        if (TurnedOff(ga).Any(c => string.Equals(c.Name, m.Name, StringComparison.OrdinalIgnoreCase))) return (null, null);
         if (ga.LoaderMods.Any(l => string.Equals(l.Name, m.Name, StringComparison.OrdinalIgnoreCase)))
-            return "its loader was turned off";
-        return "taken out with the game's mod files (in your restore point)";
+            return ("its loader was turned off", null);
+        return ("taken out with the game's mod files (in your restore point)", null);
     }
 
     private static bool IsVanilla(GameArchive ga) => string.Equals(ga.EndState, "vanilla", StringComparison.OrdinalIgnoreCase);
@@ -143,13 +152,11 @@ public static class OffBoardingHydrator
         // Mods still active: named mods 626 left on (it replaced a game file), and turn-offs that refused.
         // Everything else left on is an ITEM 626 can't tell from the game's own files (a row in Data, a base
         // pak): never called a mod, and each name counted once (review r5, m-c).
-        var activeMods = notes.Where(n => n.Reason == RestorePointEngine.ReplacedGameFileNote).Select(n => n.Path)
+        var activeMods = notes.Where(n => InPlaceKinds.KindOf(n) == InPlaceKind.ReplacedGameFile).Select(n => n.Path)
             .Concat((ga.TurnOffSkipped ?? Array.Empty<ClearSkip>()).Select(s => s.Name))
             .Distinct(StringComparer.OrdinalIgnoreCase).Count();
-        var items = notes.Where(n => n.Reason.StartsWith(RestorePointEngine.CantTellRowPrefix, StringComparison.Ordinal)
-                                     || n.Reason == RestorePointEngine.BasePakRowNote
-                                     || n.Reason == RestorePointEngine.BaseFileRowNote
-                                     || n.Reason.EndsWith(RestorePointEngine.UnprovenGameFileSuffix, StringComparison.Ordinal))
+        var items = notes.Where(n => InPlaceKinds.KindOf(n) is InPlaceKind.CantTellRow or InPlaceKind.BasePakRow
+                                         or InPlaceKind.BaseFileRow or InPlaceKind.UnprovenGameFile)
             .Select(n => n.Path).Distinct(StringComparer.OrdinalIgnoreCase).Count();
         var moved = ga.VanillaRemainder?.Count ?? 0;
         static string Mods(int n) => n == 1 ? "1 mod" : $"{n} mods";
@@ -176,39 +183,84 @@ public static class OffBoardingHydrator
                ? d.ToString("yyyy-MM-dd") : null);
 }
 
-/// <summary>How a stored <see cref="InPlaceNote"/> is classified. A note with <see cref="InPlaceNote.Text"/> is
-/// decided by its key, against the sets below; an older note, which has only its English, by the frozen English
-/// matchers on <see cref="RestorePointEngine"/>. The key sets sit beside the keys the writers store.</summary>
+/// <summary>What a stored <see cref="InPlaceNote"/> says about its row, at the grain the sheet needs.</summary>
+internal enum InPlaceKind
+{
+    /// <summary>Anything else: a link, an unreadable file, a folder 626 can't tell, a tool's folder.</summary>
+    Other,
+    /// <summary>A mod left on because installing it put aside a file that was already there.</summary>
+    ReplacedGameFile,
+    BasePakRow,
+    BaseFileRow,
+    UnprovenGameFile,
+    /// <summary>An item in a folder 626 can't read: not necessarily a mod.</summary>
+    CantTellRow,
+    /// <summary>Never touched because of where it is.</summary>
+    LeftAlone,
+}
+
+/// <summary>How a stored <see cref="InPlaceNote"/> is classified. A note with <see cref="InPlaceNote.Text"/> whose
+/// key this build knows is decided by that key, against the table below; an older note, which has only its English,
+/// and a note whose key this build has never heard of (a newer build wrote it), by the frozen English matchers on
+/// <see cref="RestorePointEngine"/>. Every question goes through <see cref="KindOf"/>, so the key path and the
+/// English path can't disagree.</summary>
 internal static class InPlaceKinds
 {
-    // Task 3 fills these beside the writers' keys: the keys whose note says "626 left this on" (a replaced game
-    // file, a base pak or file row, an unproven game file, a row 626 can't tell).
-    private static readonly HashSet<string> LeavesItOnKeys = new(StringComparer.Ordinal);
-    // The keys whose note says why vanilla never touched a row because of where it is.
-    private static readonly HashSet<string> LeftAloneKeys = new(StringComparer.Ordinal);
+    // The keys the writers store, and what each says. Keys not here but in the table (a link, a folder 626 can't
+    // tell) are Other. The left-alone keys are the WHY that follows the prefix.
+    private static readonly Dictionary<string, InPlaceKind> KeyKinds = new(StringComparer.Ordinal)
+    {
+        ["Remainder_ReplacedGameFile"] = InPlaceKind.ReplacedGameFile,
+        ["Remainder_BasePakRow"] = InPlaceKind.BasePakRow,
+        ["Remainder_BaseFileRow"] = InPlaceKind.BaseFileRow,
+        ["Remainder_UnprovenGameFile"] = InPlaceKind.UnprovenGameFile,
+        ["Remainder_CantTellRow"] = InPlaceKind.CantTellRow,
+        ["Remainder_CantTellRowLink"] = InPlaceKind.CantTellRow,
+        ["Remainder_LeftAlone_DriveNoFolder"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_ManagedBy"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_ContainsGame"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_WholeDrive"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_UserProfile"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_AppData"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_Documents"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_Desktop"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_Windows"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_WindowsSystem"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_ProgramFiles"] = InPlaceKind.LeftAlone,
+        ["Remainder_LeftAlone_SystemFolder_ProgramData"] = InPlaceKind.LeftAlone,
+    };
 
-    public static bool LeavesItOn(InPlaceNote n)
-        => n.Text is { } t
-            ? LeavesItOnKeys.Contains(t.Key)
-            : n.Reason == RestorePointEngine.ReplacedGameFileNote || n.Reason == RestorePointEngine.BasePakRowNote
-              || n.Reason == RestorePointEngine.BaseFileRowNote
-              || n.Reason.EndsWith(RestorePointEngine.UnprovenGameFileSuffix, StringComparison.Ordinal)
-              || n.Reason.StartsWith(RestorePointEngine.CantTellRowPrefix, StringComparison.Ordinal);
-
-    /// <summary>The note's "left alone because of where it is" sentence: the stored text (when the note has a key
-    /// that says so) and the English that goes with it. Null, with <paramref name="englishWhy"/> null, when it is
-    /// not that kind of note. An older note has English only, so the text is null and the English is set.</summary>
-    public static Text.StoredText? LeftAloneWhy(InPlaceNote n, out string? englishWhy)
+    public static InPlaceKind KindOf(InPlaceNote n)
     {
         if (n.Text is { } t)
         {
-            if (!LeftAloneKeys.Contains(t.Key)) { englishWhy = null; return null; }
-            englishWhy = n.Reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal)
-                ? n.Reason[RestorePointEngine.LeftAlonePrefix.Length..] : n.Reason;
-            return t;
+            if (KeyKinds.TryGetValue(t.Key, out var kind)) return kind;
+            if (CoreText.Has(t.Key) || CoreText.Has(t.Key + "_other")) return InPlaceKind.Other;
+            // A key this build has never heard of: the English on the note says what it is, as for an old note.
         }
+        return KindByEnglish(n.Reason);
+    }
+
+    private static InPlaceKind KindByEnglish(string reason)
+        => reason == RestorePointEngine.ReplacedGameFileNote ? InPlaceKind.ReplacedGameFile
+         : reason == RestorePointEngine.BasePakRowNote ? InPlaceKind.BasePakRow
+         : reason == RestorePointEngine.BaseFileRowNote ? InPlaceKind.BaseFileRow
+         : reason.EndsWith(RestorePointEngine.UnprovenGameFileSuffix, StringComparison.Ordinal) ? InPlaceKind.UnprovenGameFile
+         : reason.StartsWith(RestorePointEngine.CantTellRowPrefix, StringComparison.Ordinal) ? InPlaceKind.CantTellRow
+         : reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal) ? InPlaceKind.LeftAlone
+         : InPlaceKind.Other;
+
+    /// <summary>True when the note says 626 left this row on.</summary>
+    public static bool LeavesItOn(InPlaceNote n) => KindOf(n) is not (InPlaceKind.Other or InPlaceKind.LeftAlone);
+
+    /// <summary>The note's "left alone because of where it is" sentence: the stored text (when the note has a key
+    /// that says so) and the English that goes with it. Both null when it is not that kind of note. An older note
+    /// has English only, so the text is null and the English is set.</summary>
+    public static StoredText? LeftAloneWhy(InPlaceNote n, out string? englishWhy)
+    {
+        if (KindOf(n) != InPlaceKind.LeftAlone) { englishWhy = null; return null; }
         englishWhy = n.Reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal)
-            ? n.Reason[RestorePointEngine.LeftAlonePrefix.Length..] : null;
-        return null;
+            ? n.Reason[RestorePointEngine.LeftAlonePrefix.Length..] : n.Reason;
+        return n.Text is { } t && KeyKinds.ContainsKey(t.Key) ? t : null;
     }
 }

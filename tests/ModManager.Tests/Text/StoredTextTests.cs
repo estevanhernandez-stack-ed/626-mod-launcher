@@ -110,4 +110,27 @@ public class StoredTextTests
         Assert.DoesNotContain("restorePointErrorText", JsonSerializer.Serialize(new PatchDayRecord { BuildId = "1" }, Opts));
         Assert.Null(JsonSerializer.Deserialize<PatchDayRecord>("{\"buildId\":\"1\"}", Opts)!.RestorePointErrorText);
     }
+
+    [Fact]
+    public void A_text_without_arguments_or_a_count_writes_neither()
+    {
+        var json = JsonSerializer.Serialize(StoredText.Of("CoreText_Probe"), Opts);
+        Assert.Equal("{\"key\":\"CoreText_Probe\"}", json);
+        Assert.DoesNotContain("args", json);
+        Assert.DoesNotContain("count", json);
+    }
+
+    private sealed class OtherOnlyTable : ITextTable
+    {
+        public bool HasCulture(System.Globalization.CultureInfo culture) => false;
+        public string? Get(string key, System.Globalization.CultureInfo culture) => key == "Fam_other" ? "{0} things" : null;
+    }
+
+    [Fact]
+    public void A_plural_family_missing_its_one_form_shows_the_stored_English_and_never_throws()
+    {
+        using var table = CoreText.UseTable(new OtherOnlyTable());
+        Assert.Equal("stored", StoredText.PluralOf("Fam", 1).ShowOr("stored"));
+        Assert.Equal("2 things", StoredText.PluralOf("Fam", 2).ShowOr("stored"));
+    }
 }

@@ -114,3 +114,22 @@ DirectInject_HeldBelongsToAnother	626 can't turn \"{modName}\" on: the files hel
 DirectInject_OriginalCantReturn	Couldn't turn \"{meta.Name}\" back on: the game's original {Names(refilled)} can't go back to where 626 keeps it, because another copy is already there ({ReplacedRoot(playFolder)}). Nothing was moved.
 DirectInject_DisableFailedClean	Couldn't disable \"{mod.Name}\" ({e.Message}) — is the game running? Nothing was left moved.
 DirectInject_EnableFailedClean	Couldn't turn \"{meta.Name}\" back on ({e.Message}) — is the game running? It is still turned off.
+# RestorePointRemainder.cs
+Remainder_ExactNameOnly	its name can only be reached exactly, so 626 can't move it safely
+Remainder_CouldntBeRead	couldn't be read ({CoreTextLog.English(e)})
+Remainder_LooksLikeBasePak	looks like the base game's own pak — 626 doesn't move it
+Remainder_ManagedBy	managed by {own.Owner} — clean it up there
+Remainder_ManagedBy	managed by {loc.Managed} — clean it up there
+Remainder_ManagedBy	managed by {owned.Owner} — clean it up there
+Remainder_LinkNotSwept	it is a link to somewhere else, so 626 doesn't sweep it
+Remainder_DriveNoFolder	this location names a drive but no folder (it would mean whatever folder is current), so 626 ignored it
+Remainder_LeftAlone_DriveNoFolder	its location names a drive but no folder, so 626 didn't touch it
+Remainder_LeftAlone_ManagedBy	managed by {loc.Managed} — 626 didn't touch it
+Remainder_LeftAlone_ManagedBy	managed by {owned.Owner} — 626 didn't touch it
+Remainder_PlayFolderLeft	626 moved the mods it recognises there; it can't tell any other file there from the game's own, so it left them
+Remainder_LinkNotFollowed	it is a link to somewhere else, so 626 doesn't follow or move it
+Remainder_GoneBeforeMove	it was gone before 626 could move it
+Remainder_ChangedWhileMoving	it changed while 626 was moving it, so it was left in place
+Remainder_CouldntBeMoved	couldn't be moved ({CoreTextLog.English(e)})
+# RestorePointEngine.cs
+Engine_StillOnAfterTurnOff	it was still on after the turn-off

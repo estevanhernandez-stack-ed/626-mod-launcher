@@ -10,6 +10,12 @@ public class CoreTextKeyTests
     private static readonly Regex Call = new(@"CoreText\.(Get|Format|Plural)\(\s*""(\w+)""", RegexOptions.Compiled);
     // A plural family thrown through a typed exception's factory: HeldCopyCollisionException.Plural("Key", n, [..]).
     private static readonly Regex ThrownPlural = new(@"(?:HeldCopyCollision|CoreInvalidOperation)Exception\.Plural\(\s*""(\w+)""", RegexOptions.Compiled);
+    // A sentence stored beside its English: StoredText.Of("Key", ..), StoredText.PluralOf("Key", n, ..), or the writers
+    // Stored("Key", ..) in RestorePointRemainder.
+    private static readonly Regex Stored = new(@"(?:StoredText\.(Of|PluralOf)|\bStored)\(\s*""(\w+)""", RegexOptions.Compiled);
+    // A key named in a table of keys (the system-folder kinds in RestorePointEngine, the hydrator's key kinds): only
+    // counted as in use, because it reaches a call through a variable.
+    private static readonly Regex KeyLiteral = new(@"""((?:Remainder|Engine)_\w+)""", RegexOptions.Compiled);
     private static readonly Regex Thrown = new(@"new\s+(?:Core|Held|OlderBuild)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()
@@ -36,6 +42,8 @@ public class CoreTextKeyTests
             var src = File.ReadAllText(f);
             foreach (Match m in Call.Matches(src))
                 (m.Groups[1].Value == "Plural" ? plural : plain).Add(m.Groups[2].Value);
+            foreach (Match m in Stored.Matches(src))
+                (m.Groups[1].Value == "PluralOf" ? plural : plain).Add(m.Groups[2].Value);
             foreach (Match m in Thrown.Matches(src)) plain.Add(m.Groups[1].Value);
             foreach (Match m in ThrownPlural.Matches(src)) plural.Add(m.Groups[1].Value);
         }
@@ -60,6 +68,9 @@ public class CoreTextKeyTests
     {
         var (plain, plural) = UsedKeys();
         var used = plain.Concat(plural.SelectMany(k => new[] { k + "_one", k + "_other" })).ToHashSet(StringComparer.Ordinal);
+        foreach (var f in Directory.EnumerateFiles(Path.Combine(RepoRoot(), "src", "ModManager.Core"), "*.cs", SearchOption.AllDirectories)
+                     .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}") && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")))
+            foreach (Match m in KeyLiteral.Matches(File.ReadAllText(f))) used.Add(m.Groups[1].Value);
         var orphans = TableKeys().Where(k => !k.StartsWith("CoreText_") && !used.Contains(k)).ToList();
         Assert.True(orphans.Count == 0, "Keys in CoreStrings.resx nothing asks for: " + string.Join(", ", orphans));
     }
