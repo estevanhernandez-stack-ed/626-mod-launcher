@@ -43,8 +43,8 @@ public sealed record UninstallPreview(IReadOnlyList<UninstallPreviewMod> Mods, I
     /// </summary>
     public string? HeldSentence()
     {
-        // One mod or several picks the whole sentence: "its"/"it" against "their"/"them" is the plural family.
-        var n = Mods.Count > 1 ? 2 : 1;
+        // The real count picks the form: "its"/"it" against "their"/"them" in English, a language's own categories elsewhere.
+        var n = Mods.Count;
         var sentences = new List<string>();
         var trees = HeldFolders.Where(h => !h.Unreadable).SelectMany(h => h.Trees)
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();

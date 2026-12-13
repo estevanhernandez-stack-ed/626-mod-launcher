@@ -173,4 +173,42 @@ public class ModToggleUninstallTextTests
         Assert.IsAssignableFrom<InvalidOperationException>(e);
         Assert.Equal("a composed one", CoreTextLog.English(new HeldCopyCollisionException("a composed one")));
     }
+
+    // A table whose language has a distinct "few" and "many": proves the real count reaches the plural rule.
+    private sealed class RussianLikeTable : ITextTable
+    {
+        public bool HasCulture(System.Globalization.CultureInfo culture) => culture.TwoLetterISOLanguageName == "ru";
+        public string? Get(string key, System.Globalization.CultureInfo culture)
+            => key.StartsWith("ModUninstall_HeldTrees_") ? key.Split('_')[^1].ToUpperInvariant() + " {1}"
+             : key.StartsWith("ModUninstall_Left_") ? key.Split('_')[^1].ToUpperInvariant() + " {1}|{2}"
+             : CoreText.DefaultTable.Get(key, System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static UninstallPreview Count(int mods)
+        => new(Enumerable.Range(0, mods).Select(i => new UninstallPreviewMod("M" + i, ["f"])).ToArray(),
+               [new UninstallHeldFolder("M0", @"D:\h\M0", ["r6/scripts"], false)]);
+
+    [Fact]
+    public void The_held_sentence_picks_its_form_from_the_real_count()
+    {
+        using var _c = new UiCultureScope("ru-RU");
+        using var _t = CoreText.UseTable(new RussianLikeTable());
+
+        Assert.Equal("MANY r6/scripts", Count(5).HeldSentence());
+        Assert.Equal("FEW r6/scripts", Count(2).HeldSentence());
+        Assert.Equal("ONE r6/scripts", Count(1).HeldSentence());
+        Assert.Equal("ONE r6/scripts", Count(21).HeldSentence());
+    }
+
+    [Fact]
+    public void The_left_behind_message_picks_its_form_from_the_real_count()
+    {
+        using var _c = new UiCultureScope("ru-RU");
+        using var _t = CoreText.UseTable(new RussianLikeTable());
+
+        string Msg(int n) => HeldFolderLeftException.MessageFor(Enumerable.Range(0, n).Select(i => ("M" + i, "P" + i)).ToArray());
+        Assert.StartsWith("MANY ", Msg(5));
+        Assert.StartsWith("FEW ", Msg(3));
+        Assert.StartsWith("ONE ", Msg(1));
+    }
 }
