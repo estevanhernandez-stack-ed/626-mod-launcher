@@ -159,4 +159,11 @@ The string-contains assertion is what protects you — without it, the round-tri
   skipped: [{ gameId, kind, fingerprint, utc }], lastRunUtc }`, written via `AtomicJson`, a torn file reads as empty;
   covered by `LibraryCheckApplyTests.The_log_round_trips_as_camelCase`)
 
+- `StoredText` beside the English in Safe Clear's records (`src/ModManager.Core/Text/StoredText.cs`: `{ key, args, count }`, a sentence
+  stored as key and data so it is composed in the reader's language; the English `reason` stays beside it for older builds): `InPlaceNote.text`
+  and `ClearSkip.text` in the restore-point manifest, and `PatchDayRecord.restorePointErrorText` in the registry; each omitted when null,
+  an older file loads with it null; covered by `StoredTextTests.InPlaceNote_text_round_trips_as_camelCase_and_is_omitted_when_null`,
+  `StoredTextTests.ClearSkip_text_round_trips_as_camelCase_and_is_omitted_when_null` and
+  `StoredTextTests.RestorePointErrorText_round_trips_as_camelCase_and_is_omitted_when_null`
+
 If you're adding a new on-disk shape and it isn't in this list, add it.

@@ -69,6 +69,17 @@ public static class CoreText
         return string.Format(CultureInfo.CurrentCulture, value, [n, .. args]);
     }
 
+    /// <summary>Whether the English table holds <paramref name="key"/>. Never throws.</summary>
+    public static bool Has(string key) => Table.Get(key, CultureInfo.InvariantCulture) is not null;
+
+    /// <summary>A plural family in English, whatever the culture: English's rule, English's form, formatted through
+    /// <see cref="EnglishFormat"/>, count as <c>{0}</c>. For a stored <c>reason</c> and for logs.</summary>
+    public static string PluralInvariant(string key, long n, params object?[] args)
+    {
+        var value = Lookup($"{key}_{Plurals.Category(CultureInfo.InvariantCulture, n)}", CultureInfo.InvariantCulture);
+        return string.Format(EnglishFormat.Instance, value, [n, .. args]);
+    }
+
     /// <summary>The English sentence, whatever the culture: for logs, never for a person.</summary>
     public static string FormatInvariant(string key, params object?[] args)
         => string.Format(EnglishFormat.Instance, Lookup(key, CultureInfo.InvariantCulture), args);

@@ -95,7 +95,8 @@ public sealed record GameArchive(
 public sealed record PluginsTxtRecord(string Path, string Sha256);
 
 /// <summary>Something vanilla left in place: a folder or file (relative to the game root) and why.</summary>
-public sealed record InPlaceNote(string Path, string Reason);
+public sealed record InPlaceNote(string Path, string Reason,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ModManager.Core.Text.StoredText? Text = null);
 
 /// <summary>The archived copy of one turned-off mod's data-dir holding folders.</summary>
 public sealed record HeldCopy(string Name, IReadOnlyList<MovedFile> Files);
@@ -138,4 +139,5 @@ public sealed record ArchivedMod(
 public sealed record ClearedMod(string Name, string Location);
 
 /// <summary>A turn-off that did not take, and why (the toggle's own words). The mod is still active.</summary>
-public sealed record ClearSkip(string Name, string Reason);
+public sealed record ClearSkip(string Name, string Reason,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] ModManager.Core.Text.StoredText? Text = null);

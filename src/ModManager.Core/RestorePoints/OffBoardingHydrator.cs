@@ -51,18 +51,15 @@ public static class OffBoardingHydrator
         if (ga.OwnedMods.FirstOrDefault(o => string.Equals(o.Name, name, StringComparison.OrdinalIgnoreCase)) is { } owned)
             return $"managed by {owned.ManagedBy} — 626 didn't touch it";
         return (ga.LeftInPlace ?? Array.Empty<InPlaceNote>())
-            .FirstOrDefault(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase)
-                                 && n.Reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal))
-            ?.Reason[RestorePointEngine.LeftAlonePrefix.Length..];
+            .Where(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase))
+            .Select(n => { InPlaceKinds.LeftAloneWhy(n, out var why); return why; })
+            .FirstOrDefault(why => why is not null);
     }
 
     private static bool LeftOn(GameArchive ga, string name)
         => (ga.TurnOffSkipped ?? Array.Empty<ClearSkip>()).Any(s => string.Equals(s.Name, name, StringComparison.OrdinalIgnoreCase))
            || (ga.LeftInPlace ?? Array.Empty<InPlaceNote>()).Any(n => string.Equals(n.Path, name, StringComparison.OrdinalIgnoreCase)
-               && (n.Reason == RestorePointEngine.ReplacedGameFileNote || n.Reason == RestorePointEngine.BasePakRowNote
-                   || n.Reason == RestorePointEngine.BaseFileRowNote
-                   || n.Reason.EndsWith(RestorePointEngine.UnprovenGameFileSuffix, StringComparison.Ordinal)
-                   || n.Reason.StartsWith(RestorePointEngine.CantTellRowPrefix, StringComparison.Ordinal)));
+               && InPlaceKinds.LeavesItOn(n));
 
     // Why a turned-off mod went off, when it wasn't the toggle: said on its line, so the list explains itself.
     private static string? HowTurnedOff(GameArchive ga, ArchivedMod m)
@@ -177,4 +174,41 @@ public static class OffBoardingHydrator
         => string.IsNullOrEmpty(iso) ? null
            : (DateTimeOffset.TryParse(iso, null, System.Globalization.DateTimeStyles.RoundtripKind, out var d)
                ? d.ToString("yyyy-MM-dd") : null);
+}
+
+/// <summary>How a stored <see cref="InPlaceNote"/> is classified. A note with <see cref="InPlaceNote.Text"/> is
+/// decided by its key, against the sets below; an older note, which has only its English, by the frozen English
+/// matchers on <see cref="RestorePointEngine"/>. The key sets sit beside the keys the writers store.</summary>
+internal static class InPlaceKinds
+{
+    // Task 3 fills these beside the writers' keys: the keys whose note says "626 left this on" (a replaced game
+    // file, a base pak or file row, an unproven game file, a row 626 can't tell).
+    private static readonly HashSet<string> LeavesItOnKeys = new(StringComparer.Ordinal);
+    // The keys whose note says why vanilla never touched a row because of where it is.
+    private static readonly HashSet<string> LeftAloneKeys = new(StringComparer.Ordinal);
+
+    public static bool LeavesItOn(InPlaceNote n)
+        => n.Text is { } t
+            ? LeavesItOnKeys.Contains(t.Key)
+            : n.Reason == RestorePointEngine.ReplacedGameFileNote || n.Reason == RestorePointEngine.BasePakRowNote
+              || n.Reason == RestorePointEngine.BaseFileRowNote
+              || n.Reason.EndsWith(RestorePointEngine.UnprovenGameFileSuffix, StringComparison.Ordinal)
+              || n.Reason.StartsWith(RestorePointEngine.CantTellRowPrefix, StringComparison.Ordinal);
+
+    /// <summary>The note's "left alone because of where it is" sentence: the stored text (when the note has a key
+    /// that says so) and the English that goes with it. Null, with <paramref name="englishWhy"/> null, when it is
+    /// not that kind of note. An older note has English only, so the text is null and the English is set.</summary>
+    public static Text.StoredText? LeftAloneWhy(InPlaceNote n, out string? englishWhy)
+    {
+        if (n.Text is { } t)
+        {
+            if (!LeftAloneKeys.Contains(t.Key)) { englishWhy = null; return null; }
+            englishWhy = n.Reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal)
+                ? n.Reason[RestorePointEngine.LeftAlonePrefix.Length..] : n.Reason;
+            return t;
+        }
+        englishWhy = n.Reason.StartsWith(RestorePointEngine.LeftAlonePrefix, StringComparison.Ordinal)
+            ? n.Reason[RestorePointEngine.LeftAlonePrefix.Length..] : null;
+        return null;
+    }
 }
