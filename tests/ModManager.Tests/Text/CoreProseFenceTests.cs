@@ -78,11 +78,36 @@ public class CoreProseFenceTests
     }
 
     [Fact]
+    public void The_scanner_counts_a_planted_sentence()
+        => Assert.Equal(1, CoreProseScanner.Count("var s = \"Two words here.\";"));
+
+    [Theory]
+    [InlineData("[Fact]", true)]
+    [InlineData("[Theory]", true)]
+    [InlineData("[InlineData(\"A sentence here.\")]", true)]
+    [InlineData("[JsonPropertyName(\"x\")]", true)]
+    [InlineData("[assembly: InternalsVisibleTo(\"A sentence here\")]", true)]
+    [InlineData("[Description(", true)]
+    [InlineData("[\"key\"] = \"A sentence here.\",", false)]
+    [InlineData("[Key] = \"A sentence here.\",", false)]
+    [InlineData("[SomeKey.Value] = \"A sentence here.\",", false)]
+    public void Only_attribute_lines_are_skipped(string line, bool skipped)
+        => Assert.Equal(skipped ? 0 : 1, CoreProseScanner.Count(line));
+
+    [Fact]
+    public void The_not_prose_marker_counts_only_as_a_trailing_comment()
+    {
+        Assert.Equal(1, CoreProseScanner.Count("var a = \"Mentions // not-prose inside the text.\";"));
+        Assert.Equal(1, CoreProseScanner.Count("var a = \"Mentions // not-prose inside the text.\"; // a real comment"));
+        Assert.Equal(0, CoreProseScanner.Count("var a = \"A kept sentence here.\"; // not-prose: reason with \"quotes\""));
+    }
+
+    [Fact]
     public void Core_holds_exactly_the_baseline_of_English_sentences()
     {
         var actual = Actual(out var scanned);
         Assert.True(scanned >= 100, $"Scanned only {scanned} Core files; the walk is broken.");
-        Assert.True(actual.Count > 0 || File.Exists(BaselinePath()), "Found no prose and no baseline; the scanner is broken.");
+        Assert.True(actual.Count > 0, "Found no prose in Core at all; the scanner is broken.");
 
         var text = string.Join("\n", actual.Select(kv => $"{kv.Key}\t{kv.Value}")) + "\n";
         if (Environment.GetEnvironmentVariable("MMB_UPDATE_BASELINE") == "1")

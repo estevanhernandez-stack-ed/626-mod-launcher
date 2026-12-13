@@ -20,7 +20,7 @@ src/ModManager.Core/Discovery/GameShape.cs	23
 src/ModManager.Core/Discovery/IdentifyRunReport.cs	14
 src/ModManager.Core/DropRouter.cs	4
 src/ModManager.Core/EditedGameFile.cs	5
-src/ModManager.Core/EnginePresets.cs	12
+src/ModManager.Core/EnginePresets.cs	23
 src/ModManager.Core/EngineScan.cs	1
 src/ModManager.Core/ErrorRemedy.cs	7
 src/ModManager.Core/FirstRunHints.cs	5
@@ -120,6 +120,6 @@ src/ModManager.Core/Transport/SafeExtractPath.cs	1
 src/ModManager.Core/Transport/SaveBundle.cs	7
 src/ModManager.Core/TreeHolding.cs	1
 src/ModManager.Core/Ue4ssAutoLocation.cs	1
-src/ModManager.Core/Ue4ssBuiltins.cs	11
+src/ModManager.Core/Ue4ssBuiltins.cs	21
 src/ModManager.Core/Ue4ssLuaInstaller.cs	7
 src/ModManager.Core/VanillaLaunch.cs	1
