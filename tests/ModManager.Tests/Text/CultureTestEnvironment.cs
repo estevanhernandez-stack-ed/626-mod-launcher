@@ -12,5 +12,8 @@ internal static class CultureTestEnvironment
     {
         CultureInfo.DefaultThreadCurrentUICulture = CultureInfo.InvariantCulture;
         CultureInfo.CurrentUICulture = CultureInfo.InvariantCulture;
+        // Formatting culture too: ICU is on in this project, so without this numbers and dates would follow the machine.
+        CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
+        CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
     }
 }

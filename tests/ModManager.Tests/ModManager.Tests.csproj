@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
-    <!-- Directory.Build.props turns invariant globalization on; the L2 tests build real cultures (ru-RU, de-DE). -->
+    <!-- Directory.Build.props turns invariant globalization on; the L2 tests build real cultures (ru-RU, de-DE); CultureTestEnvironment pins the formatting culture back to invariant. -->
     <InvariantGlobalization>false</InvariantGlobalization>
   </PropertyGroup>
 
