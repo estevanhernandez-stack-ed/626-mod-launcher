@@ -1,0 +1,341 @@
+===== a-mods-active =====
+How to launch Elden Ring after resetting 626 Mod Launcher
+=========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+  Location:  C:\Users\fixture\AppData\Roaming\EldenRing\1234
+  Plus 2 save backups the launcher made are preserved in your restore point.
+
+HOW TO START THE GAME
+  Your mods are still active. Launch with: Play (Seamless Co-op) — Game\sc\launch.exe
+  This game needs its mod launcher (seamlesscoop) while mods are installed — don't launch vanilla from Steam.
+
+WHAT'S STILL INSTALLED
+  Frameworks:  Elden Mod Loader (by TechieW), Seamless Co-op (by LukeYui)
+  Mods (4):
+    Fingerprinted Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Guessed Mod — likely source: https://www.nexusmods.com/game/mods/2   (installed 2026-04-05)
+    Sideloaded Mod — source not recorded — sideloaded; you'll need to find it again
+    Undated Mod — source: https://www.nexusmods.com/game/mods/1
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== b-fully-vanilla =====
+How to launch Elden Ring after resetting 626 Mod Launcher
+=========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+  Location:  C:\Users\fixture\AppData\Roaming\EldenRing\1234
+  Plus 1 save backup the launcher made are preserved in your restore point.
+
+HOW TO START THE GAME
+  Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  626 turned off 1 mod.
+  1 held in its data folder:
+    D:\626\data\fixture
+  A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.
+  Restoring this setup turns exactly that 1 back on.
+
+YOUR MODS
+  Frameworks:  (none)
+  Turned off by 626 (restoring turns these back on) (1):
+    Solo Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== c-vanilla-partial =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+  Location:  C:\Users\fixture\AppData\Roaming\Fixture
+
+HOW TO START THE GAME
+  626 turned off 4 of 6 mods; 2 are still active, and moved 3 other files from the mod folders into your restore point. 4 items 626 can't tell from the game's own files are still in place. Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  626 turned off 4 mods.
+  2 held in its data folder:
+    D:\626\data\fixture
+  A copy of 1 of them is saved in your restore point. Keep that folder until you restore: it is the only copy of the other 1.
+  1 loader DLL stepped aside into the game's _626\vanilla-proxy folder.
+  1 switched off in Mod Engine 2's config.
+  Restoring this setup turns exactly those 4 back on.
+  Gamma Mod is still active: 626 couldn't turn it off. The file is in use by another program.
+
+ALSO MOVED TO YOUR RESTORE POINT
+  3 other files in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) were moved into your restore point. Restoring puts them back.
+
+STILL IN PLACE
+  Replaced Mod — still active: 626 kept an earlier copy of a file here; turning this off could leave the game without it
+  Base Pak Mod — still active: it looks like the base game's own pak, so 626 left it on
+  Base File Mod — still active: it is the game's own file, so 626 left it on
+  Unproven Mod — 626 can't tell the game's regulation.bin from a modded copy it didn't install. Verify the game's files in Steam before playing online.
+  Cant Tell Mod — still active: it sits in D:\Games\Fixture\Data, which 626 can't read as a mod folder
+  System Folder Mod — left alone: it sits in C:\Windows, which is not a mod folder (the Windows folder), so 626 didn't touch it
+  Other Tool Mod — left alone: managed by Mod Organizer 2 — 626 didn't touch it
+  Drive Only Mod — left alone: its location names a drive but no folder, so 626 didn't touch it
+  C:\Windows — not a mod folder: the Windows folder, so 626 left it alone
+  Data — 626 can't tell the game's own files from mods in Data; 191 files no mod claims are still in place
+
+YOUR MODS
+  Frameworks:  UE4SS (by Okaetsu)
+  Turned off by 626 (restoring turns these back on) (6):
+    Alpha Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Beta Mod — likely source: https://www.nexusmods.com/game/mods/3   (installed 2026-02-01)
+    Proxy Loader — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Config Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Loader Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — its loader was turned off
+    Swept Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — taken out with the game's mod files (in your restore point)
+  Still active (626 left these on) (6):
+    Gamma Mod — source not recorded — sideloaded; you'll need to find it again
+    Replaced Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Base Pak Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Base File Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Unproven Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Cant Tell Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+  Left alone (626 didn't touch these) (4):
+    System Folder Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — it sits in C:\Windows, which is not a mod folder (the Windows folder), so 626 didn't touch it
+    Tool Owned Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — managed by Vortex — 626 didn't touch it
+    Other Tool Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — managed by Mod Organizer 2 — 626 didn't touch it
+    Drive Only Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04) — its location names a drive but no folder, so 626 didn't touch it
+  Already off before the reset (1):
+    Off Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+  Managed by Vortex (1): Tool Owned Mod — clean these up in Vortex.
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== d-older-no-turn-off-record =====
+How to launch Old Game after resetting 626 Mod Launcher
+=======================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  626 turned off the mods it manages. Files it doesn't manage may still be in the game's mod folders, so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).
+
+WHAT'S STILL INSTALLED
+  Frameworks:  Elden Mod Loader (by TechieW)
+  Mods (2):
+    Legacy Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Legacy Off Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== e-owned-mods =====
+How to launch Skyrim Special Edition after resetting 626 Mod Launcher
+=====================================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  Your mods are still active. Launch the game the way you normally do.
+
+WHAT'S STILL INSTALLED
+  Frameworks:  (none)
+  Mods (1):
+    My Own Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+  Managed by Vortex (2): USSEP, SkyUI — clean these up in Vortex.
+  Managed by Mod Organizer 2 (1): Frostfall — clean these up in Mod Organizer 2.
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x1-mods-active-steam-target =====
+How to launch Plain Game after resetting 626 Mod Launcher
+=========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+  Location:  D:\Games\Fixture\Saves
+
+HOW TO START THE GAME
+  Your mods are still active. Launch the game the way you normally do.
+
+WHAT'S STILL INSTALLED
+  Frameworks:  (none)
+  Mods (0):
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x2-mods-active-nothing =====
+How to launch Empty Game after resetting 626 Mod Launcher
+=========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  Your mods are still active. Launch the game the way you normally do.
+
+WHAT'S STILL INSTALLED
+  Frameworks:  (none)
+  Mods (0):
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x3-vanilla-all-copied-many =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  626 turned off 2 mods.
+  2 held in its data folder:
+    D:\626\data\fixture
+  A copy of each of them is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.
+  Restoring this setup turns exactly those 2 back on.
+
+ALSO MOVED TO YOUR RESTORE POINT
+  1 other file in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) was moved into your restore point. Restoring puts it back.
+
+YOUR MODS
+  Frameworks:  (none)
+  Turned off by 626 (restoring turns these back on) (2):
+    One — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Two — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x4-vanilla-none-copied =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  626 turned off 2 mods.
+  2 held in its data folder:
+    D:\626\data\fixture
+  Keep that folder until you restore: it is where they are.
+  Restoring this setup turns exactly those 2 back on.
+
+YOUR MODS
+  Frameworks:  (none)
+  Turned off by 626 (restoring turns these back on) (2):
+    One — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Two — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x5-vanilla-only-refusals =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  626 didn't turn off any mods here: 1 mod is still active. Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  Stuck Mod is still active: 626 couldn't turn it off. A copy is already held.
+
+YOUR MODS
+  Frameworks:  (none)
+  Still active (626 left these on) (1):
+    Stuck Mod — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x6-vanilla-nothing-to-turn-off =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).
+
+YOUR MODS (KEPT, TURNED OFF)
+  Frameworks:  (none)
+  Mods (0), with where to find each again:
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
+===== x7-vanilla-one-lane-each =====
+How to launch Fixture Game after resetting 626 Mod Launcher
+===========================================================
+Your mods are preserved. The full setup is saved in your restore point:
+  D:\626\restore-points\20261213-120000
+
+YOUR SAVES
+  Your game saves were not touched by this reset — they stay exactly where the game keeps them.
+
+HOW TO START THE GAME
+  626 turned off the 3 mods it could tell were mods, and moved 1 other file from the mod folders into your restore point. 1 item 626 can't tell from the game's own files is still in place. Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).
+
+MODS TURNED OFF
+  626 turned off 3 mods.
+  1 held in its data folder:
+    D:\626\data\fixture
+  A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.
+  1 loader DLL stepped aside into the game's _626\vanilla-proxy folder.
+  1 switched off in Mod Engine 2's config.
+  Restoring this setup turns exactly those 3 back on.
+
+ALSO MOVED TO YOUR RESTORE POINT
+  1 other file in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) was moved into your restore point. Restoring puts it back.
+
+STILL IN PLACE
+  Base Pak Mod — still active: it looks like the base game's own pak, so 626 left it on
+
+YOUR MODS
+  Frameworks:  (none)
+  Turned off by 626 (restoring turns these back on) (3):
+    Held One — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Proxy One — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+    Config One — source: https://www.nexusmods.com/game/mods/1   (installed 2026-03-04)
+
+TO RESTORE THIS SETUP
+  Open 626 Mod Launcher and choose "Restore a previous setup", or
+  Settings -> Restore points.
