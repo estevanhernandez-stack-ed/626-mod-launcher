@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- Every sentence Core shows a person (L2, docs/superpowers/specs/2026-12-13-l2-core-text-design.md).
+       Keys are <Surface>_<Thing>. Plural families are <Key>_one / <Key>_other, the count as {0}.
+       No leading or trailing spaces in a value: compose with " " in code. -->
+  <data name="CoreText_Probe" xml:space="preserve"><value>Probe sentence for the table.</value></data>
+  <data name="CoreText_ProbeFormat" xml:space="preserve"><value>Probe with {0} and {1}.</value></data>
+  <data name="CoreText_ProbeCount_one" xml:space="preserve"><value>{0} probe</value></data>
+  <data name="CoreText_ProbeCount_other" xml:space="preserve"><value>{0} probes</value></data>
+</root>
