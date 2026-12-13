@@ -1775,12 +1775,6 @@ public static class Scanner
         return null;
     }
 
-    /// <summary>
-    /// Rename every (dir, from, to) or none of them. Refuses up front when any destination exists (never
-    /// clobbers). If a move fails partway — a server holding its copy open — the moves already made are
-    /// moved back, so a mod's primary, mirrors and sidecars never end up under different names. Returns
-    /// null on success, else why nothing changed.
-    /// </summary>
     /// <summary>The clause a failed rename returns: what failed, and, when the rollback could not move every earlier
     /// rename back, which files are left under their new names.</summary>
     internal static string RenameFailedClause(string from, Exception e, IReadOnlyList<string> stranded)
@@ -1791,6 +1785,12 @@ public static class Scanner
             : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, string.Join(", ", stranded));
     }
 
+    /// <summary>
+    /// Rename every (dir, from, to) or none of them. Refuses up front when any destination exists (never
+    /// clobbers). If a move fails partway — a server holding its copy open — the moves already made are
+    /// moved back, so a mod's primary, mirrors and sidecars never end up under different names. Returns
+    /// null on success, else why nothing changed.
+    /// </summary>
     private static string? MoveAllOrNone(IReadOnlyList<(string Dir, string From, string To)> moves)
     {
         foreach (var m in moves)
