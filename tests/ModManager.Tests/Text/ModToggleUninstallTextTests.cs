@@ -171,7 +171,9 @@ public class ModToggleUninstallTextTests
         Assert.StartsWith("Couldn't turn \"Mod\" back on: regulation.bin in the game folder", CoreTextLog.English(e));
         Assert.Equal("ModToggle_GameFileInTheWay", e.TextKey);
         Assert.IsAssignableFrom<InvalidOperationException>(e);
-        Assert.Equal("a composed one", CoreTextLog.English(new HeldCopyCollisionException("a composed one")));
+        // The log line carries the real key, never an empty "[]".
+        Assert.Contains("[ModToggle_GameFileInTheWay]", CoreTextLog.Describe(e));
+        Assert.DoesNotContain("[]", CoreTextLog.Describe(e));
     }
 
     // A table whose language has a distinct "few" and "many": proves the real count reaches the plural rule.

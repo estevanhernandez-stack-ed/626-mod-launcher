@@ -917,9 +917,8 @@ public static class Scanner
         if (destFolder != m.Name)
             foreach (var root in new[] { c.DisabledRoot, TreeHolding.Root(c) })
                 if (HoldingName.Shadowed(root, destFolder, out var other))
-                    throw new HeldCopyCollisionException(
-                        $"Couldn't turn \"{m.Name}\" off: its holding folder would be {Path.Combine(root, other!)}, which "
-                        + $"626 holds for \"{HoldingName.ModName(other!)}\". Nothing was moved. Turn that mod on first.");
+                    throw new HeldCopyCollisionException("Scanner_HoldingFolderShadowed",
+                        [m.Name, Path.Combine(root, other!), HoldingName.ModName(other!)]);
 
         // An older build's hold under the raw name (disabled/Aux) is such a copy too, and the refusal names it.
         // A legacy hold with only its record protects nothing, exactly like a lone record in the encoded folder
@@ -927,16 +926,10 @@ public static class Scanner
         // where it is, and the listing and turn-on both prefer the encoded hold.
         if (HoldingName.LegacyPath(c.DisabledRoot, m.Name) is { } legacyHeld
             && HoldingFolder.HoldsFiles(legacyHeld, "meta.json"))
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {legacyHeld}, "
-                + "and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of "
-                + "the two copies first.");
+            throw new HeldCopyCollisionException("Scanner_LegacyCopyHeld", [m.Name, legacyHeld]);
         if (HoldingFolder.HoldsFiles(dest, "meta.json")
             || files.Any(f => File.Exists(Path.Combine(dest, f)) || Directory.Exists(Path.Combine(dest, f))))
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {dest}, "
-                + "and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of "
-                + "the two copies first.");
+            throw new HeldCopyCollisionException("Scanner_EarlierCopyHeld", [m.Name, dest]);
 
         // B4 stage two: the mod's same-named entries in the game's extra trees (Cyberpunk's r6/scripts,
         // red4ext/plugins, ...) go to disabled-trees/<Mod> in the same operation. Decided and checked
@@ -960,10 +953,7 @@ public static class Scanner
             }
             catch { collides = true; }
             if (collides)
-                throw new HeldCopyCollisionException(
-                    $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of its files in other folders is "
-                    + $"already held in {treesDir}, or that folder could not be read. Nothing was moved. Move or "
-                    + "remove the held copy first.");
+                throw new HeldCopyCollisionException("Scanner_EarlierTreeCopyHeld", [m.Name, treesDir]);
         }
 
         // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): guard, record each plugin's anchor and remove its
