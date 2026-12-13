@@ -3199,6 +3199,25 @@ for the run).** Plugins.txt was backed up first (SHA-256 `f1a2f9ac...8da25`).
 
 ## Library check (auto-repair)
 
+**Run 2026-12-12 on Neb** (Debug build of master f03ce221, throwaway `smoke-lc-*` games in a scratch folder, `games.json`
+backed up first and restored byte-identical after; the smoke's own log entries removed from `library-check.json`):
+
+- 1 PASS. Quiet fix line exact; Undo restored the Steam id, launch URL and store source and the line left; after a hand
+  edit Undo answered "Someone changed Smoke LC Game Pass after 626 fixed it, so 626 left it alone." and changed nothing.
+- 2 PASS. `launch-stale` row; Apply added the launch target and the row left. (Staging note: a folder of bare exes
+  proposes nothing; a Steam id with no saved target is what re-detection picks up.)
+- 3 NOT RUN. Needs a real Steam game moved between libraries through Steam.
+- 4 PASS. `missing` row offered Remove and no Apply; Remove asked in the row ("Remove Smoke LC Gone from 626? Your mod
+  files stay on disk."), changed nothing until Confirm, then the game left the registry.
+- 5 PASS. A skipped finding stayed hidden across a restart, and came back once its facts changed.
+- 6 PASS. Apply all fixed both applyable rows and left the `missing` rows alone; with the game running, Apply answered
+  "Smoke LC Stale A is running. Close it, then try again." and changed nothing.
+- 7 NOT RUN. A clean library needs no real findings, and this machine has two (Marvel's Spider-Man 2 and Monster Hunter
+  Wilds are gone from G:). Run it after those are settled.
+- 8 PASS except `LibraryCheckClean` (step 7). Every other id surfaced on a control: finding ids on the label `Text`,
+  Apply/Skip/Remove/RemoveConfirm on buttons, RemoveNote and Error on `Text`.
+
+
 Run on a machine with a Game Pass game, a Steam game and a spare library folder. Back up `games.json` first.
 
 1. **Quiet fix with Undo.** Give a Game Pass game a Steam id in `games.json` (a Steam launch URL too), then press Check my library. Expected: `LibraryCheckFixed` reads "626 corrected 1 game: <name> launches through the Xbox app." with `LibraryCheckUndo`. Undo puts the Steam id back and the line goes away; a hand edit made after the fix makes Undo answer in `LibraryCheckUndoMessage` and change nothing.
