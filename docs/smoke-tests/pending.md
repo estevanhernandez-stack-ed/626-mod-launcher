@@ -3240,3 +3240,13 @@ Core tests cover every store (`DamagedFilesTests`). The live steps still to walk
 - [ ] Hold `metadata.json` open with no sharing (PowerShell `[IO.File]::Open(..., 'Open', 'Read', 'None')`) and refresh.
   Expected: "626 couldn't read metadata.json, so it won't save over it until it can." Matching a mod to Nexus fails
   with that sentence and leaves the file unchanged. Close the handle, refresh, and saves work again.
+
+## Game Pass Skyrim base files (fix/gamepass-skyrim-base-files)
+
+Read-only on the real install; turns nothing off.
+
+1. Open Game Pass Skyrim SE in 626 (or `list_mods` on a Release MCP rebuilt from this branch).
+2. Expected: `MarketplaceTextures`, `Video` and `ShaderCache` read as the game's own (locked like `Skyrim.esm`), not as a
+   mod or a library.
+3. Turning any of the three off refuses with "… is part of the game, so 626 won't turn it off." Disable all and Play
+   vanilla leave all three in place.

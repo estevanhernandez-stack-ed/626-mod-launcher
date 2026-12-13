@@ -65,6 +65,7 @@ public class BaseGameFilesTests : IDisposable
     [InlineData("SFBGS003 - Main.ba2", true)]
     [InlineData("Fallout - Meshes.bsa", false)] // only with a Fallout 3 / New Vegas master in the folder
     [InlineData("ccBGSSSE001-Fish.bsa", true)]
+    [InlineData("MarketplaceTextures.bsa", true)] // Skyrim's own Creations archive, owned by no plugin (Game Pass)
     [InlineData("MyMod.bsa", false)]
     [InlineData("SkyrimTextures.bsa", false)]  // no " - ": not Skyrim's
     [InlineData("MyMod - Textures.ba2", false)]
@@ -145,6 +146,35 @@ public class BaseGameFilesTests : IDisposable
         Assert.True(rows["Skyrim - Textures0"].IsBase);
         Assert.True(rows["ccBGSSSE001-Fish"].IsBase);
         Assert.False(rows["MyMod"].IsBase);
+    }
+
+    [Fact]
+    public void The_game_pass_layout_lists_its_own_archive_and_folders_as_the_games()
+    {
+        // Game Pass Skyrim SE ships MarketplaceTextures.bsa (no plugin owns it), Data\Video\BGS_Logo.bik and an empty
+        // Data\ShaderCache. All three listed as switchable mods (the archive) or libraries (the folders), so Disable all
+        // and Play vanilla would have moved the archive.
+        var game = Skyrim();
+        var data = Path.Combine(game.GameRoot!, "Data");
+        File.WriteAllText(Path.Combine(data, "MarketplaceTextures.bsa"), "x");
+        Directory.CreateDirectory(Path.Combine(data, "Video"));
+        File.WriteAllText(Path.Combine(data, "Video", "BGS_Logo.bik"), "x");
+        Directory.CreateDirectory(Path.Combine(data, "ShaderCache"));
+
+        var rows = ModListing.Resolve(game).ToDictionary(m => m.Name, StringComparer.OrdinalIgnoreCase);
+        Assert.True(rows["MarketplaceTextures"].IsBase);
+        Assert.True(rows["Video"].IsBase);
+        Assert.True(rows["ShaderCache"].IsBase);
+        Assert.False(rows["MyMod"].IsBase);
+    }
+
+    [Fact]
+    public void Video_and_ShaderCache_are_only_the_games_on_a_bethesda_game()
+    {
+        Assert.True(BaseGameFiles.IsBethesdaBaseFolder("bethesda", "video"));
+        Assert.True(BaseGameFiles.IsBethesdaBaseFolder("bethesda", "ShaderCache"));
+        Assert.False(BaseGameFiles.IsBethesdaBaseFolder("bethesda", "SKSE"));
+        Assert.False(BaseGameFiles.IsBethesdaBaseFolder("ue-pak", "Video"));
     }
 
     [Fact]

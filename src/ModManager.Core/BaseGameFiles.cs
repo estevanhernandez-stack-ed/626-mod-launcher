@@ -52,7 +52,12 @@ public static class BaseGameFiles
 
     // Archive owners that are not a plugin's stem: Skyrim VR's master is SkyrimVR.esm, its archives are
     // "Skyrim_VR - Main.bsa". Read by the archive rule exactly as a base plugin's stem is.
-    private static readonly HashSet<string> ArchiveOwnerAliases = new(StringComparer.OrdinalIgnoreCase) { "Skyrim_VR" };
+    // MarketplaceTextures.bsa is Skyrim SE's own Creations archive (seen on the Game Pass build), owned by no plugin.
+    private static readonly HashSet<string> ArchiveOwnerAliases = new(StringComparer.OrdinalIgnoreCase) { "Skyrim_VR", "MarketplaceTextures" };
+
+    // Folders a Creation Engine game keeps in Data itself: Video holds the studio logo (BGS_Logo.bik), ShaderCache is
+    // the game's own cache. Unpaired folders otherwise list as library rows; these list as the game's.
+    private static readonly HashSet<string> BethesdaDataFolders = new(StringComparer.OrdinalIgnoreCase) { "Video", "ShaderCache" };
 
     // Oblivion's official DLC ships as .esp and Oblivion keeps no .ccc. Only the game's own beside Oblivion.esm
     // (OblivionDlcApplies), so a Skyrim mod that happens to be called Knights.esp stays a mod.
@@ -79,6 +84,12 @@ public static class BaseGameFiles
         try { return FalloutArchiveMasters.Any(m => File.Exists(Path.Combine(dataDir, m))); }
         catch { return false; }
     }
+
+    /// <summary>True when <paramref name="folder"/>, a top-level folder in a Bethesda game's Data, is the game's own
+    /// (<c>Video</c>, <c>ShaderCache</c>). Only on the <c>bethesda</c> engine.</summary>
+    public static bool IsBethesdaBaseFolder(string? engine, string? folder)
+        => string.Equals(engine, "bethesda", StringComparison.OrdinalIgnoreCase)
+           && !string.IsNullOrEmpty(folder) && BethesdaDataFolders.Contains(folder);
 
     /// <summary>True for a Creation Engine plugin extension (.esm, .esp, .esl).</summary>
     public static bool IsPlugin(string? fileName)
