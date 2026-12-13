@@ -148,7 +148,9 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      sentences are one whole-sentence key per branch; thrown plurals use the `Plural` factories. `Scanner.cs` left
      the fence entirely; it stands at 875 lines in 105 files. Carried to PR 3: `RestorePointEngine.cs:950-952` copies a
      reason and `e.Message` into a `ClearSkip` (display only). Carried to L6: sentences spliced in `MainViewModel.cs`
-     (1690, 2307, 4798) and `LoadOrderSupport.cs` (85, 136, 171), the noun-phrase key `LoadOrder_AnotherTool`, lists
+     (1690, 2307, 4798) and `LoadOrderSupport.cs` (85, 136, 171), the noun-phrase key `LoadOrder_AnotherTool` (spliced in `LoadOrderSupport` and in Scanner's
+     `LoadOrder_MirrorManaged`), `Scanner_ProfileApplyFailed` (`Scanner.cs:1955-1977`: raw `e.Message` arguments and a
+     "change(s)" built in code; no production caller yet), lists
      joined in code, two-count sentences whose second count picks its form in code, and a check that a translated
      value keeps its holes (or falls back to English on a `FormatException`).
 3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
