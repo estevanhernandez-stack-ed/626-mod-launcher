@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -191,8 +193,8 @@ public static class PatchDay
     public static string? LibraryLine(PatchDayRecord? record, LaunchMode mode) => record switch
     {
         null => null,
-        { Choice: PatchDayChoice.Vanilla } => mode == LaunchMode.Vanilla ? "Playing vanilla since the patch" : null,
-        _ => "Updated since your last modded launch",
+        { Choice: PatchDayChoice.Vanilla } => mode == LaunchMode.Vanilla ? CoreText.Get("PatchDay_LibraryVanilla") : null,
+        _ => CoreText.Get("PatchDay_LibraryUpdated"),
     };
 
     public static PatchDayRecord Choose(PatchDayRecord record, PatchDayChoice choice) => record with { Choice = choice };

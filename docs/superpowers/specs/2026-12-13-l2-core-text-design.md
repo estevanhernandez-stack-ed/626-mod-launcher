@@ -110,7 +110,8 @@ outside 626. It is written in the UI language at the time it is written, like an
 (`string Message`) and seven composers slipped past it, so this one bans prose by **shape**:
 
 - It scans every `.cs` under `src/ModManager.Core` for string literals and interpolated strings that look like prose:
-  a letter first, at least three words, outside comments.
+  a letter first, at least two words of two or more letters, outside comments (PR 1 built it at two; one-word labels
+  and multi-line verbatim strings stay invisible to it and are converted by hand).
 - It ignores literals inside log calls, `nameof`, attribute arguments, and programmer-error throws
   (`ArgumentException` and its subclasses, `ArgumentNullException.ThrowIfNull`).
 - Exempt files are listed by path with the reason beside each (the prompt templates, agent-only files).
@@ -166,7 +167,9 @@ Next's `S` items interleave between these (ruling E). Order after PR 1 can bend 
 - Any translation. L2 ships zero non-English words; translations are L6.
 - The App's own strings, XAML and `x:Uid` (L3, L4, L5).
 - The language setting and the culture bootstrap in `Program.Main` (L3, from the L1 spike). Until L3, the App runs on
-  the default UI culture and gets the neutral English, exactly as today.
+  the default UI culture and gets the neutral English, exactly as today. L3 must first turn `InvariantGlobalization`
+  off for the App (found in PR 1: `Directory.Build.props` sets it for every project, and under it a named culture
+  throws). The test project already overrides it.
 
 ## The alternative, recorded
 

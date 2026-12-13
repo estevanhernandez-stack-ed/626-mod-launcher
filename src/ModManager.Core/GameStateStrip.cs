@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>How much a condition costs. Drives both the ordering and how loudly it renders.</summary>
@@ -177,8 +179,8 @@ public static class GameStateStrip
         //
         // What we actually know is the RISK, not its enforcement. So the sentence says only that.
         if (c.BanRisk)
-            chips.Add(new GameStateChip("ban-risk", GameStateSeverity.Danger, "BAN RISK",
-                "Modding this game for online play can get your account banned.",
+            chips.Add(new GameStateChip("ban-risk", GameStateSeverity.Danger, CoreText.Get("StateStrip_BanRiskLabel"),
+                CoreText.Get("StateStrip_BanRiskDetail"),
                 null, Dismissible: false));
 
         // 1b. A game updated and its version-locked loader didn't. Amber, never red: red is the account.
@@ -191,7 +193,7 @@ public static class GameStateStrip
         // 1c. The game itself can't start: a file it ships is missing, left empty by an old turn-off. Shown in vanilla mode
         // too (the game needs it either way) and not dismissible: putting the chip away would not put the file back.
         if (c.MissingGameFile is { } missing)
-            chips.Add(new GameStateChip("missing-game-file", GameStateSeverity.Danger, "MISSING",
+            chips.Add(new GameStateChip("missing-game-file", GameStateSeverity.Danger, CoreText.Get("StateStrip_MissingLabel"),
                 missing.Detail, missing.ActionLabel, Dismissible: false));
 
         // 1d. An active plugin names a master that isn't on. The game doesn't crash: it switches the plugin
@@ -200,73 +202,73 @@ public static class GameStateStrip
         {
             var first = missingMasters[0];
             var more = missingMasters.Count - 1;
-            var detail = (first.TurnedOffByGame
-                    ? $"{first.Plugin} needs {first.Master}, which isn't turned on, so the game switched {first.Plugin} off."
-                    : $"{first.Plugin} needs {first.Master}, which isn't turned on. The game will switch {first.Plugin} off when it starts.")
-                + (more == 0 ? "" : more == 1 ? " 1 more plugin has the same problem." : $" {more} more plugins have the same problem.");
-            chips.Add(new GameStateChip("missing-master", GameStateSeverity.Warning, "MISSING MASTER", detail,
-                first.OffRow is null ? null : $"Turn on {first.Master}", Dismissible: false));
+            var detail = first.TurnedOffByGame
+                ? CoreText.Format("StateStrip_MissingMasterTurnedOff", first.Plugin, first.Master)
+                : CoreText.Format("StateStrip_MissingMasterWillTurnOff", first.Plugin, first.Master);
+            if (more > 0) detail += " " + CoreText.Plural("StateStrip_MissingMasterMore", more);
+            chips.Add(new GameStateChip("missing-master", GameStateSeverity.Warning, CoreText.Get("StateStrip_MissingMasterLabel"), detail,
+                first.OffRow is null ? null : CoreText.Format("StateStrip_MissingMasterAction", first.Master), Dismissible: false));
         }
 
         // 2. Nothing loads at all until this is set.
         // Not while stepped aside: in vanilla mode no mod is meant to load, and Seamless Co-op reads as not
         // installed because it is in holding (Elden Ring, 2026-11-09 smoke).
         if (c.LaunchOptionsNeeded && !c.SteppedAside)
-            chips.Add(new GameStateChip("launch-options", GameStateSeverity.Danger, "LAUNCH OPTION",
-                "This game needs a launch option set before any mod will load.",
-                "Show me", Dismissible: false));
+            chips.Add(new GameStateChip("launch-options", GameStateSeverity.Danger, CoreText.Get("StateStrip_LaunchOptionLabel"),
+                CoreText.Get("StateStrip_LaunchOptionDetail"),
+                CoreText.Get("StateStrip_LaunchOptionAction"), Dismissible: false));
 
         // 3. The mods that need it do not load. Until this wave, this state had no surface at all —
         // the summary was computed on every reload and bound in no XAML file.
         if (!string.IsNullOrWhiteSpace(c.MissingFrameworks))
-            chips.Add(new GameStateChip("framework-missing", GameStateSeverity.Danger, "FRAMEWORK",
-                c.MissingFrameworks!.Trim() + " — mods that need it will not load.",
-                "Get it", Dismissible: false));
+            chips.Add(new GameStateChip("framework-missing", GameStateSeverity.Danger, CoreText.Get("StateStrip_FrameworkLabel"),
+                CoreText.Format("StateStrip_FrameworkDetail", c.MissingFrameworks!.Trim()),
+                CoreText.Get("StateStrip_FrameworkAction"), Dismissible: false));
 
         // 4. The launcher is looking somewhere the mods are not.
         if (c.SetupDrift)
-            chips.Add(new GameStateChip("setup-drift", GameStateSeverity.Warning, "SETUP",
-                "No mods found, and the folder this game is set to look in doesn't exist.",
-                "Check setup", Dismissible: true));
+            chips.Add(new GameStateChip("setup-drift", GameStateSeverity.Warning, CoreText.Get("StateStrip_SetupLabel"),
+                CoreText.Get("StateStrip_SetupDetail"),
+                CoreText.Get("StateStrip_SetupAction"), Dismissible: true));
 
         // 5. What worked yesterday may not today.
         if (c.SteamUpdated && patchDay is null)
-            chips.Add(new GameStateChip("steam-updated", GameStateSeverity.Warning, "UPDATED",
+            chips.Add(new GameStateChip("steam-updated", GameStateSeverity.Warning, CoreText.Get("StateStrip_UpdatedLabel"),
                 string.IsNullOrWhiteSpace(c.SteamMessage)
-                    ? "Steam updated this game since you last modded it — your installed mods may need rechecking."
+                    ? CoreText.Get("StateStrip_UpdatedDetail")
                     : c.SteamMessage!.Trim(),
                 // An ACTION, not a dismissal: it re-records the baseline. Keeping the distinction is
                 // why the strip can state one dismiss rule and still keep this button.
-                "Mark as rechecked", Dismissible: false));
+                CoreText.Get("StateStrip_UpdatedAction"), Dismissible: false));
 
         // 5b. The same question asked of the loader: it hooks the game's own code, and it is older than
         // the binary it hooks. Below UPDATED because that one is a fact (Steam changed the build) and this
         // one is an inference from file dates.
         if (!string.IsNullOrWhiteSpace(c.StaleLoader) && patchDay is null)
-            chips.Add(new GameStateChip("stale-loader", GameStateSeverity.Warning, "OLD LOADER",
+            chips.Add(new GameStateChip("stale-loader", GameStateSeverity.Warning, CoreText.Get("StateStrip_OldLoaderLabel"),
                 c.StaleLoader!.Trim(),
                 // An ACTION like UPDATED's: it records the executable it was checked against, so the next
                 // patch brings it back. A session dismissal would bring it back every launch instead.
-                "Mark as checked", Dismissible: false));
+                CoreText.Get("StateStrip_OldLoaderAction"), Dismissible: false));
 
         // 5b2. Mods whose own logs say they failed after the game's update: a fact read off disk, beside the inference
         // above. Amber like it. The action sets them aside through the reversible toggle; nothing happens unasked.
         if (!string.IsNullOrWhiteSpace(c.BrokenOnUpdate))
-            chips.Add(new GameStateChip("broke-on-update", GameStateSeverity.Warning, "BROKE ON UPDATE",
-                c.BrokenOnUpdate!.Trim(), "Set these aside", Dismissible: true));
+            chips.Add(new GameStateChip("broke-on-update", GameStateSeverity.Warning, CoreText.Get("StateStrip_BrokeOnUpdateLabel"),
+                c.BrokenOnUpdate!.Trim(), CoreText.Get("StateStrip_BrokeOnUpdateAction"), Dismissible: true));
 
         // 5b3. What broke, second slice: a loader did not run on the last launch, and the last setup where every one ran
         // is a few toggles away. Amber like the other "may not load" findings. Not while stepped aside: the mods are set
         // aside on purpose then. The action is the loadout path's reversible toggles, on the user's click only.
         if (c.LastGood is { } lastGood && !c.SteppedAside)
-            chips.Add(new GameStateChip("last-good", GameStateSeverity.Warning, "LAST GOOD",
+            chips.Add(new GameStateChip("last-good", GameStateSeverity.Warning, CoreText.Get("StateStrip_LastGoodLabel"),
                 lastGood.Detail, lastGood.ActionLabel, Dismissible: true));
 
         // 5b4. A game file 626 replaced, edited in place since (regulation.bin by a param editor). An offer rather than a
         // fault, so Info: the way back to the game's original, which the row's refusal otherwise leaves no road to. Not
         // while stepped aside, when the strip is about getting the mods back.
         if (c.EditedGameFile is { } edited && !c.SteppedAside)
-            chips.Add(new GameStateChip("edited-game-file", GameStateSeverity.Info, "EDITED",
+            chips.Add(new GameStateChip("edited-game-file", GameStateSeverity.Info, CoreText.Get("StateStrip_EditedLabel"),
                 edited.Detail, edited.ActionLabel, Dismissible: true));
 
         // 5c. 626's own load-order renames, on a game where a renamed file is a missing one (a Bethesda
@@ -278,13 +280,13 @@ public static class GameStateStrip
 
         // 6. Co-op specifically is broken.
         if (c.CoopLauncherMissing)
-            chips.Add(new GameStateChip("coop-launcher", GameStateSeverity.Warning, "CO-OP",
-                "Seamless Co-op is installed but its launcher is missing — co-op needs the full mod.",
-                "What to do", Dismissible: false));
+            chips.Add(new GameStateChip("coop-launcher", GameStateSeverity.Warning, CoreText.Get("StateStrip_CoopLabel"),
+                CoreText.Get("StateStrip_CoopDetail"),
+                CoreText.Get("StateStrip_CoopAction"), Dismissible: false));
 
         // 7. Affects other people rather than this install.
         if (!string.IsNullOrWhiteSpace(c.MpWarning))
-            chips.Add(new GameStateChip("mp-desync", GameStateSeverity.Warning, "MP RISK",
+            chips.Add(new GameStateChip("mp-desync", GameStateSeverity.Warning, CoreText.Get("StateStrip_MpRiskLabel"),
                 c.MpWarning!.Trim(), null, Dismissible: false));
 
         // 7b. The same renames where they are the load order working as asked (Unreal paks). True and
@@ -297,22 +299,21 @@ public static class GameStateStrip
         // waiting. It sits below everything that is actually broken - reinstalling a game is exactly
         // when a framework goes missing, so these turn up together more often than either alone.
         if (!string.IsNullOrWhiteSpace(c.HeldBackup))
-            chips.Add(new GameStateChip("backup-waiting", GameStateSeverity.Info, "BACKUP",
-                c.HeldBackup!.Trim() + " from an earlier backup are waiting for this game — "
-                + "nothing is put back until you say so.",
-                "Put it back", Dismissible: true));
+            chips.Add(new GameStateChip("backup-waiting", GameStateSeverity.Info, CoreText.Get("StateStrip_BackupLabel"),
+                CoreText.Format("StateStrip_BackupDetail", c.HeldBackup!.Trim()),
+                CoreText.Get("StateStrip_BackupAction"), Dismissible: true));
 
         // 9. A takeover was undone behind the user's back — worse than never having taken over.
         if (c.VortexReDeployed)
-            chips.Add(new GameStateChip("vortex-redeployed", GameStateSeverity.Warning, "VORTEX",
-                "Vortex re-deployed into a folder you took over.",
-                "Take over again", Dismissible: false));
+            chips.Add(new GameStateChip("vortex-redeployed", GameStateSeverity.Warning, CoreText.Get("StateStrip_VortexLabel"),
+                CoreText.Get("StateStrip_VortexRedeployedDetail"),
+                CoreText.Get("StateStrip_VortexRedeployedAction"), Dismissible: false));
 
         // 10. True, worth knowing, costs nothing.
         else if (c.VortexManaged)
-            chips.Add(new GameStateChip("vortex-managed", GameStateSeverity.Info, "VORTEX",
-                "Some folders here are managed by Vortex, so 626 leaves them alone.",
-                "Take them over", Dismissible: true));
+            chips.Add(new GameStateChip("vortex-managed", GameStateSeverity.Info, CoreText.Get("StateStrip_VortexLabel"),
+                CoreText.Get("StateStrip_VortexManagedDetail"),
+                CoreText.Get("StateStrip_VortexManagedAction"), Dismissible: true));
 
         return chips;
     }
@@ -323,55 +324,56 @@ public static class GameStateStrip
     /// in the Americas is already tomorrow in UTC.</summary>
     public static GameStateChip PatchDayChip(PatchDayVerdict v, string? gameName, TimeZoneInfo? zone = null)
     {
-        var game = string.IsNullOrWhiteSpace(gameName) ? "This game" : gameName.Trim();
+        var game = string.IsNullOrWhiteSpace(gameName) ? CoreText.Get("PatchDay_ThisGame") : gameName.Trim();
         string detail;
         (string Label, PatchDayAction Key) primary;
         (string Label, PatchDayAction Key)? secondary = null, tertiary = null;
 
-        const string BringBackLabel = "Bring my mods back";
-        const string VanillaLabel = "Play vanilla for now";
+        var bringBackLabel = CoreText.Get("PatchDay_BringBack");
+        var vanillaLabel = CoreText.Get("PatchDay_PlayVanilla");
 
         switch (v.State)
         {
             case PatchDayState.PlayingVanilla:
-                detail = "Your mods are set aside since the patch. Bring them back any time.";
-                primary = (BringBackLabel, PatchDayAction.BringBack);
+                detail = CoreText.Get("PatchDay_VanillaDetail");
+                primary = (bringBackLabel, PatchDayAction.BringBack);
                 break;
             case PatchDayState.UpdateAvailable:
-                detail = (v.Loader?.Name ?? "Your loader") + " has an update since the patch.";
-                primary = ("Get the update", PatchDayAction.GetUpdate);
-                secondary = (BringBackLabel, PatchDayAction.BringBack);
+                detail = CoreText.Format("PatchDay_UpdateAvailableDetail", v.Loader?.Name ?? CoreText.Get("PatchDay_YourLoader"));
+                primary = (CoreText.Get("PatchDay_GetUpdate"), PatchDayAction.GetUpdate);
+                secondary = (bringBackLabel, PatchDayAction.BringBack);
                 break;
             case PatchDayState.LoaderUpdated:
-                detail = "Your loader is newer than the game now. Bring your mods back?";
-                primary = (BringBackLabel, PatchDayAction.BringBack);
+                detail = CoreText.Get("PatchDay_LoaderUpdatedDetail");
+                primary = (bringBackLabel, PatchDayAction.BringBack);
                 break;
             default: // Patched
                 if (v.Choice == PatchDayChoice.Modded)
                 {
-                    detail = $"You chose to play modded after the {game} update. Your loader may not load.";
-                    primary = (VanillaLabel, PatchDayAction.PlayVanilla);
+                    detail = CoreText.Format("PatchDay_ModdedDetail", game);
+                    primary = (vanillaLabel, PatchDayAction.PlayVanilla);
                     break;
                 }
+                // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
                 var when = (v.GameExeUtc ?? v.Record?.DetectedUtc) is { } stamp
                     ? TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(stamp, DateTimeKind.Utc), zone ?? TimeZoneInfo.Local)
                         .ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)
                     : null;
-                detail = (when is null ? $"{game} updated." : $"{game} updated on {when}.")
-                    + " Your mod loader is from before that update and probably won't load yet.";
+                detail = (when is null ? CoreText.Format("PatchDay_Updated", game) : CoreText.Format("PatchDay_UpdatedOn", game, when))
+                    + " " + CoreText.Get("PatchDay_LoaderBeforeUpdate");
                 // 626 can't intercept a launch from Steam; say so once, before a choice is made.
                 if (v.Choice == PatchDayChoice.None)
-                    detail += " If you launch from Steam, your mods load as they are.";
-                primary = (VanillaLabel, PatchDayAction.PlayVanilla);
-                secondary = ("Play modded anyway", PatchDayAction.PlayModded);
-                tertiary = ("Tell me when it's fixed", PatchDayAction.Snooze);
+                    detail += " " + CoreText.Get("PatchDay_SteamLaunchNote");
+                primary = (vanillaLabel, PatchDayAction.PlayVanilla);
+                secondary = (CoreText.Get("PatchDay_PlayModded"), PatchDayAction.PlayModded);
+                tertiary = (CoreText.Get("PatchDay_Snooze"), PatchDayAction.Snooze);
                 break;
         }
 
         if (!string.IsNullOrWhiteSpace(v.Record?.RestorePointError))
-            detail += $" Couldn't save a restore point: {v.Record!.RestorePointError!.Trim().TrimEnd('.')}.";
+            detail += " " + CoreText.Format("PatchDay_RestorePointFailed", v.Record!.RestorePointError!.Trim().TrimEnd('.'));
 
-        return new GameStateChip("patch-day", GameStateSeverity.Warning, "PATCH DAY", detail,
+        return new GameStateChip("patch-day", GameStateSeverity.Warning, CoreText.Get("PatchDay_Label"), detail,
             primary.Label, Dismissible: false,
             secondary?.Label, tertiary?.Label, primary.Key, secondary?.Key, tertiary?.Key);
     }
@@ -379,7 +381,8 @@ public static class GameStateStrip
     // One id in both places: a harness keys on the fact (626 renamed files here), not on how bad it is.
     // Undo is reversible and restores the original names, so it is an ordinary action, never a danger one.
     private static GameStateChip LoadOrderPrefixChip(string sentence, GameStateSeverity severity, bool dismissible)
-        => new("load-order-prefix", severity, "LOAD ORDER", sentence.Trim(), "Undo", dismissible);
+        => new("load-order-prefix", severity, CoreText.Get("StateStrip_LoadOrderLabel"), sentence.Trim(),
+            CoreText.Get("StateStrip_LoadOrderAction"), dismissible);
 
     /// <summary>The chip that reads as a full sentence without anyone tapping anything: the first
     /// one, which by the ordering above is the most consequential thing true about this game.

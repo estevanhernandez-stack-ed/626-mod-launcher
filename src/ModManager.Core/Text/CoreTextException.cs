@@ -1,0 +1,60 @@
+namespace ModManager.Core.Text;
+
+/// <summary>An exception whose message a person reads. <see cref="Exception.Message"/> is in the UI language; the key
+/// and arguments ride along so the error log can write <see cref="EnglishMessage"/> instead, keeping
+/// app-errors.log English and searchable whatever language the user runs.</summary>
+public class CoreTextException : Exception
+{
+    public CoreTextException(string textKey, object?[] textArgs, Exception? inner = null)
+        : base(CoreText.Format(textKey, textArgs), inner)
+    {
+        TextKey = textKey;
+        TextArgs = textArgs;
+    }
+
+    public string TextKey { get; }
+    public IReadOnlyList<object?> TextArgs { get; }
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
+}
+
+/// <summary>The general case: Core refuses or fails and says why, in a sentence a person reads. Replaces
+/// <c>throw new InvalidOperationException("Couldn't …")</c> wherever that message reaches the screen.</summary>
+public sealed class CoreUserException(string textKey, object?[] textArgs, Exception? inner = null)
+    : CoreTextException(textKey, textArgs, inner);
+
+/// <summary>How an exception is written to a log: English wherever a <see cref="CoreTextException"/> sits in the chain,
+/// <see cref="Exception.ToString"/> unchanged when none does. Never throws: the crash logger calls it.</summary>
+public static class CoreTextLog
+{
+    public static string Describe(Exception ex)
+    {
+        try { return Compose(ex); }
+        catch
+        {
+            try { return ex.ToString(); }
+            catch { return ex.GetType().FullName ?? "Exception"; }
+        }
+    }
+
+    private static string Compose(Exception ex)
+    {
+        var hasCore = false;
+        for (var e = ex; e is not null; e = e.InnerException) hasCore |= e is CoreTextException;
+        if (!hasCore) return ex.ToString();
+
+        return ComposeChain(ex);
+    }
+
+    /// <summary>The layout <see cref="Exception.ToString"/> uses, with Core links' messages swapped for their English:
+    /// header, then <c> ---> </c> and the inner link, an end-of-inner marker, and this link's own stack trace.</summary>
+    internal static string ComposeChain(Exception ex)
+    {
+        var line = ex is CoreTextException c
+            ? $"{c.GetType().FullName}: {c.EnglishMessage} [{c.TextKey}]"
+            : $"{ex.GetType().FullName}: {ex.Message}";
+        if (ex.InnerException is { } inner)
+            line += Environment.NewLine + " ---> " + ComposeChain(inner) + Environment.NewLine + "   --- End of inner exception stack trace ---"; // not-prose: .NET's own log marker, English on purpose
+        if (ex.StackTrace is { } stack) line += Environment.NewLine + stack;
+        return line;
+    }
+}

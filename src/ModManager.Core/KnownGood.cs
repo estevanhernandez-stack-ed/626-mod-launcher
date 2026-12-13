@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -24,13 +25,14 @@ public sealed record KnownGoodDiff(
     public string? Describe()
     {
         var parts = new List<string>();
-        if (GameUpdated) parts.Add("the game updated");
-        if (TurnedOn.Count > 0) parts.Add("you turned on " + KnownGood.List(TurnedOn));
-        if (TurnedOff.Count > 0) parts.Add("turned off " + KnownGood.List(TurnedOff));
-        if (Removed.Count > 0) parts.Add("removed " + KnownGood.List(Removed));
+        if (GameUpdated) parts.Add(CoreText.Get("KnownGood_GameUpdated"));
+        if (TurnedOn.Count > 0) parts.Add(CoreText.Format("KnownGood_TurnedOn", KnownGood.List(TurnedOn)));
+        if (TurnedOff.Count > 0) parts.Add(CoreText.Format("KnownGood_TurnedOff", KnownGood.List(TurnedOff)));
+        if (Removed.Count > 0) parts.Add(CoreText.Format("KnownGood_Removed", KnownGood.List(Removed)));
         if (parts.Count == 0) return null;
+        // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
         var when = StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture);
-        return $"Since mods last loaded cleanly on {when}: {string.Join("; ", parts)}.";
+        return CoreText.Format("KnownGood_Since", when, string.Join(CoreText.Get("KnownGood_PartSeparator") + " ", parts));
     }
 }
 
@@ -120,15 +122,15 @@ public static class KnownGood
         var mods = now.ToList();
         if (BackPlan(then, mods).Count == 0) return null;
         var diff = Since(then, mods, gameExeUtcNow);
-        var detail = "A mod loader didn't run on your last launch. " + (diff.Describe() ?? "");
+        var sentences = new List<string> { CoreText.Get("KnownGood_LoaderDidNotRun") };
+        if (diff.Describe() is { } changed) sentences.Add(changed);
         if (diff.Removed.Count > 0)
-            detail += diff.Removed.Count == 1
-                ? $" {diff.Removed[0]} was removed, so going back can't bring it back."
-                : $" {List(diff.Removed)} were removed, so going back can't bring them back.";
+            sentences.Add(CoreText.Plural("KnownGood_RemovedCantReturn", diff.Removed.Count,
+                diff.Removed.Count == 1 ? diff.Removed[0] : List(diff.Removed)));
         if (diff.GameUpdated)
-            detail += " The game updated since, so going back may not be enough on its own.";
+            sentences.Add(CoreText.Get("KnownGood_GameUpdatedSince"));
         var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture);
-        return new KnownGoodOffer(detail.Trim(), $"Go back to the {when} setup");
+        return new KnownGoodOffer(string.Join(" ", sentences), CoreText.Format("KnownGood_GoBackAction", when));
     }
 
     public static KnownGoodSetup? Load(string dataDir)
@@ -149,8 +151,9 @@ public static class KnownGood
 
     internal static string List(IReadOnlyList<string> names)
     {
+        var sep = CoreText.Get("KnownGood_ListSeparator") + " ";
         if (names.Count <= ListMax)
-            return names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1)) + " and " + names[^1];
-        return string.Join(", ", names.Take(ListMax)) + $" and {names.Count - ListMax} more";
+            return names.Count == 1 ? names[0] : CoreText.Format("KnownGood_ListAnd", string.Join(sep, names.Take(names.Count - 1)), names[^1]);
+        return CoreText.Plural("KnownGood_ListAndMore", names.Count - ListMax, string.Join(sep, names.Take(ListMax)));
     }
 }

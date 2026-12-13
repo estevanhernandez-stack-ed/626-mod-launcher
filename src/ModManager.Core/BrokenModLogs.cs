@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -23,7 +24,7 @@ public sealed record BrokenMod(string RowName, string LogPath, DateTime LogUtc, 
 /// </summary>
 public static class BrokenModLogs
 {
-    private const string Signature = "Could not find signature";
+    private const string Signature = "Could not find signature"; // not-prose: matches the mod's own log text, English on purpose
     private const int TailBytes = 64 * 1024;
 
     /// <summary>Every live DLL-loader mod in <paramref name="playFolder"/> (<c>mods\&lt;Mod&gt;.dll</c> with its
@@ -85,9 +86,10 @@ public static class BrokenModLogs
     public static string? Summary(IReadOnlyList<BrokenMod> broken, DateTime? exeUtc)
     {
         if (broken.Count == 0) return null;
-        var when = exeUtc is { } e ? " " + e.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture) : "";
         var names = string.Join(", ", broken.Select(b => b.RowName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase));
-        var count = broken.Count == 1 ? "1 mod" : $"{broken.Count} mods";
-        return $"{count} failed to start after the game's{when} update: {names}. They usually need a new release from their authors.";
+        // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
+        return exeUtc is { } e
+            ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, e.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture))
+            : CoreText.Plural("BrokenMods_Summary", broken.Count, names);
     }
 }
