@@ -216,21 +216,21 @@ public static partial class RestorePointEngine
         return false;
     }
 
-    /// <summary>One kind of system folder: the clause the English names it by (for tests and logs), and the two
+    /// <summary>One kind of system folder: the two
     /// whole sentences the manifest keeps for it, one for the folder's own note and one for a row inside it. A
     /// sentence per kind, never a clause passed into another key.</summary>
-    internal sealed record SystemFolderKind(string Why, string NoteKey, string LeftAloneKey);
+    internal sealed record SystemFolderKind(string NoteKey, string LeftAloneKey);
 
-    private static readonly SystemFolderKind SysContainsGame = new("it contains the game folder itself", "Remainder_SystemFolder_ContainsGame", "Remainder_LeftAlone_SystemFolder_ContainsGame"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysWholeDrive = new("it is a whole drive", "Remainder_SystemFolder_WholeDrive", "Remainder_LeftAlone_SystemFolder_WholeDrive"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysUserProfile = new("it is your user profile folder", "Remainder_SystemFolder_UserProfile", "Remainder_LeftAlone_SystemFolder_UserProfile"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysAppData = new("it is your AppData folder", "Remainder_SystemFolder_AppData", "Remainder_LeftAlone_SystemFolder_AppData"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysDocuments = new("it is your Documents folder", "Remainder_SystemFolder_Documents", "Remainder_LeftAlone_SystemFolder_Documents"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysDesktop = new("it is your Desktop folder", "Remainder_SystemFolder_Desktop", "Remainder_LeftAlone_SystemFolder_Desktop"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysWindows = new("it is the Windows folder", "Remainder_SystemFolder_Windows", "Remainder_LeftAlone_SystemFolder_Windows"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysWindowsSystem = new("it is the Windows system folder", "Remainder_SystemFolder_WindowsSystem", "Remainder_LeftAlone_SystemFolder_WindowsSystem"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysProgramFiles = new("it is the Program Files folder", "Remainder_SystemFolder_ProgramFiles", "Remainder_LeftAlone_SystemFolder_ProgramFiles"); // not-prose: the clause the keys quote, read by tests
-    private static readonly SystemFolderKind SysProgramData = new("it is the ProgramData folder", "Remainder_SystemFolder_ProgramData", "Remainder_LeftAlone_SystemFolder_ProgramData"); // not-prose: the clause the keys quote, read by tests
+    private static readonly SystemFolderKind SysContainsGame = new("Remainder_SystemFolder_ContainsGame", "Remainder_LeftAlone_SystemFolder_ContainsGame");
+    private static readonly SystemFolderKind SysWholeDrive = new("Remainder_SystemFolder_WholeDrive", "Remainder_LeftAlone_SystemFolder_WholeDrive");
+    private static readonly SystemFolderKind SysUserProfile = new("Remainder_SystemFolder_UserProfile", "Remainder_LeftAlone_SystemFolder_UserProfile");
+    private static readonly SystemFolderKind SysAppData = new("Remainder_SystemFolder_AppData", "Remainder_LeftAlone_SystemFolder_AppData");
+    private static readonly SystemFolderKind SysDocuments = new("Remainder_SystemFolder_Documents", "Remainder_LeftAlone_SystemFolder_Documents");
+    private static readonly SystemFolderKind SysDesktop = new("Remainder_SystemFolder_Desktop", "Remainder_LeftAlone_SystemFolder_Desktop");
+    private static readonly SystemFolderKind SysWindows = new("Remainder_SystemFolder_Windows", "Remainder_LeftAlone_SystemFolder_Windows");
+    private static readonly SystemFolderKind SysWindowsSystem = new("Remainder_SystemFolder_WindowsSystem", "Remainder_LeftAlone_SystemFolder_WindowsSystem");
+    private static readonly SystemFolderKind SysProgramFiles = new("Remainder_SystemFolder_ProgramFiles", "Remainder_LeftAlone_SystemFolder_ProgramFiles");
+    private static readonly SystemFolderKind SysProgramData = new("Remainder_SystemFolder_ProgramData", "Remainder_LeftAlone_SystemFolder_ProgramData");
 
     /// <summary>
     /// What kind of system folder this is (an ancestor of the game, a drive, the profile and its well-known
@@ -257,9 +257,6 @@ public static partial class RestorePointEngine
         }
         return null;
     }
-
-    /// <summary>The English clause for a system folder (the kind's <see cref="SystemFolderKind.Why"/>), or null.</summary>
-    internal static string? SystemFolderReason(GameContext c, string folder) => SystemFolder(c, folder)?.Why;
 
     private static readonly (Environment.SpecialFolder Folder, SystemFolderKind Kind)[] SystemFolders =
     {

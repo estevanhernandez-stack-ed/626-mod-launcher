@@ -50,6 +50,27 @@ public class CoreTextKeyTests
         return (plain, plural);
     }
 
+    private static HashSet<string> LiteralKeys()
+    {
+        var sep = Path.DirectorySeparatorChar;
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var f in Directory.EnumerateFiles(Path.Combine(RepoRoot(), "src", "ModManager.Core"), "*.cs", SearchOption.AllDirectories)
+                     .Where(f => !f.Contains($"{sep}obj{sep}") && !f.Contains($"{sep}bin{sep}")))
+            foreach (Match m in KeyLiteral.Matches(File.ReadAllText(f))) keys.Add(m.Groups[1].Value);
+        return keys;
+    }
+
+    [Fact]
+    public void Every_key_named_by_a_literal_is_in_the_table()
+    {
+        var table = TableKeys();
+        // A family base (Remainder_CantTellFolder) exists when both its forms do.
+        var missing = LiteralKeys()
+            .Where(k => !table.Contains(k) && !(table.Contains(k + "_one") && table.Contains(k + "_other")))
+            .ToList();
+        Assert.True(missing.Count == 0, "Keys named in Core but missing from CoreStrings.resx: " + string.Join(", ", missing));
+    }
+
     [Fact]
     public void Every_key_Core_uses_is_in_the_table()
     {
