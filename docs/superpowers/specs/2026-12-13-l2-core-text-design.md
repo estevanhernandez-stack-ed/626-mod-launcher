@@ -166,7 +166,9 @@ Next's `S` items interleave between these (ruling E). Order after PR 1 can bend 
 - Any translation. L2 ships zero non-English words; translations are L6.
 - The App's own strings, XAML and `x:Uid` (L3, L4, L5).
 - The language setting and the culture bootstrap in `Program.Main` (L3, from the L1 spike). Until L3, the App runs on
-  the default UI culture and gets the neutral English, exactly as today.
+  the default UI culture and gets the neutral English, exactly as today. L3 must first turn `InvariantGlobalization`
+  off for the App (found in PR 1: `Directory.Build.props` sets it for every project, and under it a named culture
+  throws). The test project already overrides it.
 
 ## The alternative, recorded
 

@@ -44,6 +44,13 @@ L2. **Core stops writing sentences.** `L`
     the agent reads is also UI, and ~107 thrown messages are UI copy. ~380 strings in 88 files, eight PRs by
     surface, a fence that bans prose by shape (RoRoRo's name-based fence let seven composers slip), and the English
     byte-identical throughout.
+    PR 1 (foundation, the state strip, Patch Day, Known Good, broken-mod logs):
+    `docs/superpowers/plans/2026-12-13-l2-pr1-core-text-foundation.md`. The fence's real size is larger than the
+    survey: it counted 1143 lines in 125 files on day one (shape-based, so it also counts text nobody sees), 1080 in
+    121 after PR 1. Each surface PR moves its user-facing sentences to the table and marks the rest `// not-prose`
+    with a reason, so budget triage on top of the ~380 moves. Left for the surface PRs and L6: details that join whole
+    sentences with a space in code, fallback nouns ("This game", "Your loader") spliced into a sentence, callers that
+    still pass English fragments as arguments ("12 mods and 79 save files"), and lists joined in code ("A, B and C").
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`
@@ -56,6 +63,10 @@ L3. **The mechanism and its fences, on one surface.** `M`
     - every plural category present;
     - product nouns kept English.
     Convert one surface (Settings) end to end as the reference.
+    Turn `InvariantGlobalization` off for `ModManager.App` first. `Directory.Build.props` has set it on for every
+    project since the scaffold, and under it `new CultureInfo("de-DE")` throws, so Core's text could never leave
+    English and setting the culture at startup would crash. Windows supplies ICU; check the Store and Velopack builds
+    still start. The agent tool pins invariant and can keep it on.
 L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI
@@ -75,7 +86,10 @@ L8a. **Switch the language live.** `M`
     Este's ruling: restart is fine during the sweep, live ships before the Store does. Picking a language in Settings
     reloads every open surface in place, the main window, the library and any open dialog, without a restart. It
     reuses the `x:Uid` keys from L3 to L5, so no second sweep. The L7 harness lane runs once per switch, not just once
-    per launch.
+    per launch. Core's text is translated when it is composed (L2), so a surface that recomputes switches, but a
+    one-shot message the App is holding (a status line after an action, an error shown) keeps its language until
+    something replaces it. If that is not good enough for the Store, keep the key and arguments beside the message
+    (`CoreTextException` already carries them) and recompose on switch. Sized with that cost named.
 L8. **Declare the languages and ship.** `S`
     Package manifest languages only once a catalog is complete (and the publish's `TrimWinUiLanguages` keeps the same
     cultures, or WinUI's own control text stays English), a language picker in Settings, localized listing
