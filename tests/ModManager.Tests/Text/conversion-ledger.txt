@@ -164,10 +164,7 @@ Sheet_Mods_HeadingKept	YOUR MODS (KEPT, TURNED OFF)
 Sheet_Mods_HeadingInstalled	WHAT'S STILL INSTALLED
 Sheet_Frameworks_None	Frameworks:  (none)
 Sheet_Mod_NoSource	{m.Name} — source not recorded — sideloaded; you'll need to find it again
-Sheet_Mod_WithNote	{line} — {m.StateNote}
 Sheet_Mods_ListKept	Mods ({r.Mods.Count}), with where to find each again:
 Sheet_Mods_List	Mods ({r.Mods.Count}):
 Sheet_Owned	Managed by {grp.Key} ({grp.Count()}): {names} — clean these up in {grp.Key}.
 Sheet_Restore_Heading	TO RESTORE THIS SETUP
-Sheet_Restore_Open	Open 626 Mod Launcher and choose \"Restore a previous setup\", or
-Sheet_Restore_Settings	Settings -> Restore points.

@@ -179,8 +179,8 @@ public class OffBoardingReadsTheTableTests
             + "    [T — source: https://x/t   (installed 2026-01-01)]\n"
             + "  [Managed by Vortex (1): O — clean these up in Vortex.]\n\n"
             + "[TO RESTORE THIS SETUP]\n"
-            + "  [Open 626 Mod Launcher and choose \"Restore a previous setup\", or]\n"
-            + "  [Settings -> Restore points.]\n";
+            + "  [Open 626 Mod Launcher and choose \"Restore a previous setup\", or\n"
+            + "  Settings -> Restore points.]\n";
         Assert.Equal(expected, Sheet(report));
     }
 

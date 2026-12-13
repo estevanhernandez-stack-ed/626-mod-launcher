@@ -148,8 +148,9 @@ public static class OffBoardingSheet
         sb.AppendLine();
 
         sb.AppendLine(CoreText.Get("Sheet_Restore_Heading"));
-        sb.AppendLine("  " + CoreText.Get("Sheet_Restore_Open"));
-        sb.AppendLine("  " + CoreText.Get("Sheet_Restore_Settings"));
+        // One sentence over two lines: the table holds it whole, the break is re-cut and indented here.
+        foreach (var row in CoreText.Get("Sheet_Restore_How").Split('\n'))
+            sb.AppendLine("  " + row.TrimEnd('\r'));
         return sb.ToString();
     }
 }

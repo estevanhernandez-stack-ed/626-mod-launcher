@@ -341,6 +341,6 @@
   <data name="Sheet_Mods_List" xml:space="preserve"><value>Mods ({0}):</value></data>
   <data name="Sheet_Owned" xml:space="preserve"><value>Managed by {0} ({1}): {2} — clean these up in {0}.</value></data>
   <data name="Sheet_Restore_Heading" xml:space="preserve"><value>TO RESTORE THIS SETUP</value></data>
-  <data name="Sheet_Restore_Open" xml:space="preserve"><value>Open 626 Mod Launcher and choose "Restore a previous setup", or</value></data>
-  <data name="Sheet_Restore_Settings" xml:space="preserve"><value>Settings -&gt; Restore points.</value></data>
+  <data name="Sheet_Restore_How" xml:space="preserve"><value>Open 626 Mod Launcher and choose "Restore a previous setup", or
+Settings -&gt; Restore points.</value></data>
 </root>
