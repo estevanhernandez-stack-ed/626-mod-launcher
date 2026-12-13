@@ -352,4 +352,4 @@ finding, bound from the App-side `LibraryCheckFindingRow` off `<gameId>.<kind>`:
 `LibraryCheckRemove.<gameId>.<kind>` (a `missing` row only, in place of Apply), then `LibraryCheckRemoveNote.<gameId>.<kind>` (`TextBlock`) with
 `LibraryCheckRemoveConfirm.<gameId>.<kind>` after Remove from 626 is pressed, and the inline error `TextBlock` `LibraryCheckError.<gameId>.<kind>`.
 Per-row button names are `Apply <game>`, `Skip <game>`, `Remove <game>` and `Confirm remove <game>`. Walked live 2026-12-12 on Neb:
-every id above except `LibraryCheckClean`, which needs a library with nothing to fix.
+every id above, `LibraryCheckClean` included.

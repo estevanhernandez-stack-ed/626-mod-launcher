@@ -3212,9 +3212,10 @@ backed up first and restored byte-identical after; the smoke's own log entries r
 - 5 PASS. A skipped finding stayed hidden across a restart, and came back once its facts changed.
 - 6 PASS. Apply all fixed both applyable rows and left the `missing` rows alone; with the game running, Apply answered
   "Smoke LC Stale A is running. Close it, then try again." and changed nothing.
-- 7 NOT RUN. A clean library needs no real findings, and this machine has two (Marvel's Spider-Man 2 and Monster Hunter
-  Wilds are gone from G:). Run it after those are settled.
-- 8 PASS except `LibraryCheckClean` (step 7). Every other id surfaced on a control: finding ids on the label `Text`,
+- 7 PASS. After Este removed Marvel's Spider-Man 2 and Monster Hunter Wilds (both really gone from G:) through the
+  check's own Remove from 626, Check my library showed `LibraryCheckClean` "Your library matches the disk." and the
+  button was enabled. The check finished inside 250 ms, so the disabled-while-running state was not caught.
+- 8 PASS, `LibraryCheckClean` included. Every other id surfaced on a control: finding ids on the label `Text`,
   Apply/Skip/Remove/RemoveConfirm on buttons, RemoveNote and Error on `Text`.
 
 
