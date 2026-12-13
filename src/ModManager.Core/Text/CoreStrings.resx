@@ -12,4 +12,68 @@
   <data name="CoreText_ProbeCount_one" xml:space="preserve"><value>{0} probe</value></data>
   <data name="CoreText_ProbeCount_other" xml:space="preserve"><value>{0} probes</value></data>
   <data name="CoreText_ProbeError" xml:space="preserve"><value>Couldn't probe {0}.</value></data>
+
+  <!-- State strip (GameStateStrip.For). Labels are the chip faces; keep them short. -->
+  <data name="StateStrip_BanRiskLabel" xml:space="preserve"><value>BAN RISK</value></data>
+  <data name="StateStrip_BanRiskDetail" xml:space="preserve"><value>Modding this game for online play can get your account banned.</value></data>
+  <data name="StateStrip_MissingLabel" xml:space="preserve"><value>MISSING</value></data>
+  <data name="StateStrip_MissingMasterLabel" xml:space="preserve"><value>MISSING MASTER</value></data>
+  <data name="StateStrip_MissingMasterTurnedOff" xml:space="preserve"><value>{0} needs {1}, which isn't turned on, so the game switched {0} off.</value></data>
+  <data name="StateStrip_MissingMasterWillTurnOff" xml:space="preserve"><value>{0} needs {1}, which isn't turned on. The game will switch {0} off when it starts.</value></data>
+  <data name="StateStrip_MissingMasterMore_one" xml:space="preserve"><value>{0} more plugin has the same problem.</value></data>
+  <data name="StateStrip_MissingMasterMore_other" xml:space="preserve"><value>{0} more plugins have the same problem.</value></data>
+  <data name="StateStrip_MissingMasterAction" xml:space="preserve"><value>Turn on {0}</value></data>
+  <data name="StateStrip_LaunchOptionLabel" xml:space="preserve"><value>LAUNCH OPTION</value></data>
+  <data name="StateStrip_LaunchOptionDetail" xml:space="preserve"><value>This game needs a launch option set before any mod will load.</value></data>
+  <data name="StateStrip_LaunchOptionAction" xml:space="preserve"><value>Show me</value></data>
+  <data name="StateStrip_FrameworkLabel" xml:space="preserve"><value>FRAMEWORK</value></data>
+  <data name="StateStrip_FrameworkDetail" xml:space="preserve"><value>{0} — mods that need it will not load.</value></data>
+  <data name="StateStrip_FrameworkAction" xml:space="preserve"><value>Get it</value></data>
+  <data name="StateStrip_SetupLabel" xml:space="preserve"><value>SETUP</value></data>
+  <data name="StateStrip_SetupDetail" xml:space="preserve"><value>No mods found, and the folder this game is set to look in doesn't exist.</value></data>
+  <data name="StateStrip_SetupAction" xml:space="preserve"><value>Check setup</value></data>
+  <data name="StateStrip_UpdatedLabel" xml:space="preserve"><value>UPDATED</value></data>
+  <data name="StateStrip_UpdatedDetail" xml:space="preserve"><value>Steam updated this game since you last modded it — your installed mods may need rechecking.</value></data>
+  <data name="StateStrip_UpdatedAction" xml:space="preserve"><value>Mark as rechecked</value></data>
+  <data name="StateStrip_OldLoaderLabel" xml:space="preserve"><value>OLD LOADER</value></data>
+  <data name="StateStrip_OldLoaderAction" xml:space="preserve"><value>Mark as checked</value></data>
+  <data name="StateStrip_BrokeOnUpdateLabel" xml:space="preserve"><value>BROKE ON UPDATE</value></data>
+  <data name="StateStrip_BrokeOnUpdateAction" xml:space="preserve"><value>Set these aside</value></data>
+  <data name="StateStrip_LastGoodLabel" xml:space="preserve"><value>LAST GOOD</value></data>
+  <data name="StateStrip_EditedLabel" xml:space="preserve"><value>EDITED</value></data>
+  <data name="StateStrip_CoopLabel" xml:space="preserve"><value>CO-OP</value></data>
+  <data name="StateStrip_CoopDetail" xml:space="preserve"><value>Seamless Co-op is installed but its launcher is missing — co-op needs the full mod.</value></data>
+  <data name="StateStrip_CoopAction" xml:space="preserve"><value>What to do</value></data>
+  <data name="StateStrip_MpRiskLabel" xml:space="preserve"><value>MP RISK</value></data>
+  <data name="StateStrip_LoadOrderLabel" xml:space="preserve"><value>LOAD ORDER</value></data>
+  <data name="StateStrip_LoadOrderAction" xml:space="preserve"><value>Undo</value></data>
+  <data name="StateStrip_BackupLabel" xml:space="preserve"><value>BACKUP</value></data>
+  <data name="StateStrip_BackupDetail" xml:space="preserve"><value>{0} from an earlier backup are waiting for this game — nothing is put back until you say so.</value></data>
+  <data name="StateStrip_BackupAction" xml:space="preserve"><value>Put it back</value></data>
+  <data name="StateStrip_VortexLabel" xml:space="preserve"><value>VORTEX</value></data>
+  <data name="StateStrip_VortexRedeployedDetail" xml:space="preserve"><value>Vortex re-deployed into a folder you took over.</value></data>
+  <data name="StateStrip_VortexRedeployedAction" xml:space="preserve"><value>Take over again</value></data>
+  <data name="StateStrip_VortexManagedDetail" xml:space="preserve"><value>Some folders here are managed by Vortex, so 626 leaves them alone.</value></data>
+  <data name="StateStrip_VortexManagedAction" xml:space="preserve"><value>Take them over</value></data>
+
+  <!-- Patch Day (GameStateStrip.PatchDayChip, PatchDay.LibraryLine). -->
+  <data name="PatchDay_Label" xml:space="preserve"><value>PATCH DAY</value></data>
+  <data name="PatchDay_ThisGame" xml:space="preserve"><value>This game</value></data>
+  <data name="PatchDay_YourLoader" xml:space="preserve"><value>Your loader</value></data>
+  <data name="PatchDay_BringBack" xml:space="preserve"><value>Bring my mods back</value></data>
+  <data name="PatchDay_PlayVanilla" xml:space="preserve"><value>Play vanilla for now</value></data>
+  <data name="PatchDay_PlayModded" xml:space="preserve"><value>Play modded anyway</value></data>
+  <data name="PatchDay_GetUpdate" xml:space="preserve"><value>Get the update</value></data>
+  <data name="PatchDay_Snooze" xml:space="preserve"><value>Tell me when it's fixed</value></data>
+  <data name="PatchDay_VanillaDetail" xml:space="preserve"><value>Your mods are set aside since the patch. Bring them back any time.</value></data>
+  <data name="PatchDay_UpdateAvailableDetail" xml:space="preserve"><value>{0} has an update since the patch.</value></data>
+  <data name="PatchDay_LoaderUpdatedDetail" xml:space="preserve"><value>Your loader is newer than the game now. Bring your mods back?</value></data>
+  <data name="PatchDay_ModdedDetail" xml:space="preserve"><value>You chose to play modded after the {0} update. Your loader may not load.</value></data>
+  <data name="PatchDay_Updated" xml:space="preserve"><value>{0} updated.</value></data>
+  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{0} updated on {1}.</value></data>
+  <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Your mod loader is from before that update and probably won't load yet.</value></data>
+  <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>If you launch from Steam, your mods load as they are.</value></data>
+  <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Couldn't save a restore point: {0}.</value></data>
+  <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Playing vanilla since the patch</value></data>
+  <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Updated since your last modded launch</value></data>
 </root>

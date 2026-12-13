@@ -1,0 +1,74 @@
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+
+namespace ModManager.Tests.Text;
+
+/// <summary>Every key Core asks for exists in CoreStrings.resx, every plural family has its English forms, and the
+/// table holds no key nobody asks for. A typo is a red test, not a key on someone's screen.</summary>
+public class CoreTextKeyTests
+{
+    private static readonly Regex Call = new(@"CoreText\.(Get|Format|Plural)\(\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex Thrown = new(@"new\s+Core(?:User|Text)Exception\(\s*""(\w+)""", RegexOptions.Compiled);
+
+    private static string RepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "src", "ModManager.Core")))
+            dir = dir.Parent;
+        Assert.NotNull(dir);
+        return dir!.FullName;
+    }
+
+    private static HashSet<string> TableKeys()
+        => XDocument.Load(Path.Combine(RepoRoot(), "src", "ModManager.Core", "Text", "CoreStrings.resx"))
+            .Root!.Elements("data").Select(d => (string)d.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
+
+    private static (HashSet<string> Plain, HashSet<string> Plural) UsedKeys()
+    {
+        var sep = Path.DirectorySeparatorChar;
+        var plain = new HashSet<string>(StringComparer.Ordinal);
+        var plural = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var f in Directory.EnumerateFiles(Path.Combine(RepoRoot(), "src", "ModManager.Core"), "*.cs", SearchOption.AllDirectories)
+                     .Where(f => !f.Contains($"{sep}obj{sep}") && !f.Contains($"{sep}bin{sep}")))
+        {
+            var src = File.ReadAllText(f);
+            foreach (Match m in Call.Matches(src))
+                (m.Groups[1].Value == "Plural" ? plural : plain).Add(m.Groups[2].Value);
+            foreach (Match m in Thrown.Matches(src)) plain.Add(m.Groups[1].Value);
+        }
+        return (plain, plural);
+    }
+
+    [Fact]
+    public void Every_key_Core_uses_is_in_the_table()
+    {
+        var table = TableKeys();
+        var (plain, plural) = UsedKeys();
+        Assert.True(plain.Count + plural.Count >= 30, "Found too few CoreText calls; the scan is broken.");
+
+        var missing = plain.Where(k => !table.Contains(k))
+            .Concat(plural.SelectMany(k => new[] { k + "_one", k + "_other" }).Where(k => !table.Contains(k)))
+            .ToList();
+        Assert.True(missing.Count == 0, "Keys used in Core but missing from CoreStrings.resx: " + string.Join(", ", missing));
+    }
+
+    [Fact]
+    public void The_table_holds_no_key_nobody_uses()
+    {
+        var (plain, plural) = UsedKeys();
+        var used = plain.Concat(plural.SelectMany(k => new[] { k + "_one", k + "_other" })).ToHashSet(StringComparer.Ordinal);
+        var orphans = TableKeys().Where(k => !k.StartsWith("CoreText_") && !used.Contains(k)).ToList();
+        Assert.True(orphans.Count == 0, "Keys in CoreStrings.resx nothing asks for: " + string.Join(", ", orphans));
+    }
+
+    [Fact]
+    public void No_value_starts_or_ends_with_a_space()
+    {
+        var doc = XDocument.Load(Path.Combine(RepoRoot(), "src", "ModManager.Core", "Text", "CoreStrings.resx"));
+        var padded = doc.Root!.Elements("data")
+            .Where(d => d.Element("value")!.Value is { } v && v != v.Trim())
+            .Select(d => (string)d.Attribute("name")!)
+            .ToList();
+        Assert.True(padded.Count == 0, "Values with leading or trailing spaces: " + string.Join(", ", padded));
+    }
+}

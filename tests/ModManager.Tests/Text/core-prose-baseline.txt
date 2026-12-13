@@ -34,7 +34,6 @@ src/ModManager.Core/Frameworks/KnownFramework.cs	2
 src/ModManager.Core/GameDefinitionImport.cs	13
 src/ModManager.Core/GameRequestUrl.cs	10
 src/ModManager.Core/GameSaveTypes.cs	8
-src/ModManager.Core/GameStateStrip.cs	49
 src/ModManager.Core/HoldingName.cs	2
 src/ModManager.Core/HomePlay.cs	6
 src/ModManager.Core/KnownGood.cs	10
@@ -69,7 +68,6 @@ src/ModManager.Core/Nexus/NexusTokenSet.cs	1
 src/ModManager.Core/NexusRefresh.cs	1
 src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PalworldWorldName.cs	9
-src/ModManager.Core/PatchDay.cs	2
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/Persistence/DamagedFiles.cs	3
 src/ModManager.Core/Persistence/RegistryStore.cs	4
