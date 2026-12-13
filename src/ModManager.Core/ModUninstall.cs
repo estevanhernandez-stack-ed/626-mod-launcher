@@ -16,7 +16,13 @@ public enum UninstallBlock
     GameFile,
 }
 
-public sealed record UninstallRefusal(UninstallBlock Kind, string Message);
+public sealed record UninstallRefusal(UninstallBlock Kind, string Message, string? TextKey = null, object?[]? TextArgs = null)
+{
+    /// <summary>The sentence in English, whatever the culture: for an audit line or a log, never for a person. A refusal
+    /// that did not come from the table is already the sentence it is.</summary>
+    public string EnglishMessage => TextKey is null ? Message : CoreText.FormatInvariant(TextKey, TextArgs ?? []);
+
+}
 
 /// <summary>One mod an uninstall will delete: its name and its files, as the listing reports them.</summary>
 public sealed record UninstallPreviewMod(string Name, IReadOnlyList<string> Files);
@@ -79,17 +85,17 @@ public static class ModUninstall
     public static UninstallRefusal? Refusal(ListingMechanism lane, Mod mod)
     {
         if (lane is ListingMechanism.DirectInject or ListingMechanism.LooseRoot)
-            return new(UninstallBlock.LooseFiles, CoreText.Format("ModUninstall_LooseFiles", mod.Name));
+            return new(UninstallBlock.LooseFiles, CoreText.Format("ModUninstall_LooseFiles", mod.Name), "ModUninstall_LooseFiles", [mod.Name]);
         // The game's own files, live or held. Named by the file, the same sentence the scanner's uninstall
         // throws, so the app, the agent and the scanner refuse alike.
         if (mod.IsBase)
             return new(UninstallBlock.GameFile, BaseGameFiles.RemoveRefusal(BaseFileName(mod)));
         if (mod.ReadOnly)
-            return new(UninstallBlock.ManagedByAnotherTool, CoreText.Format("ModUninstall_ManagedByAnotherTool", mod.Name));
+            return new(UninstallBlock.ManagedByAnotherTool, CoreText.Format("ModUninstall_ManagedByAnotherTool", mod.Name), "ModUninstall_ManagedByAnotherTool", [mod.Name]);
         // Appended by the listing on any lane, so the scanner's uninstall cannot find them by name and
         // would report success having deleted nothing (the trap ModToggle routes around for toggles).
         if (mod.Location == ProxyLoaderRows.LocationTag || mod.Class == "library")
-            return new(UninstallBlock.NotAnInstalledMod, CoreText.Format("ModUninstall_NotAnInstalledMod", mod.Name));
+            return new(UninstallBlock.NotAnInstalledMod, CoreText.Format("ModUninstall_NotAnInstalledMod", mod.Name), "ModUninstall_NotAnInstalledMod", [mod.Name]);
         return null;
     }
 
@@ -198,7 +204,9 @@ public static class ModUninstall
             if (Refusal(lane, m) is { } why)
                 throw why.Kind == UninstallBlock.GameFile
                     ? new BaseGameFileException(Scanner.BaseFileNameFor(m, ctx), remove: true)
-                    : new InvalidOperationException(why.Message);
+                    : why.TextKey is not null
+                        ? new CoreInvalidOperationException(why.TextKey, why.TextArgs ?? [])
+                        : new InvalidOperationException(why.Message);
         // Containment before anything is deleted: a name that escapes stops the whole run here.
         var heldDirs = mods.Select(m => HeldDir(ctx, m.Name)).ToList();
 

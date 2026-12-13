@@ -2,6 +2,7 @@ using System.ComponentModel;
 using ModelContextProtocol.Server;
 using ModManager.Core;
 using ModManager.Core.Agent;
+using ModManager.Core.Text;
 
 namespace ModManager.Mcp.Tools;
 
@@ -193,9 +194,9 @@ public static class GameWriteTools
             return why.Kind switch
             {
                 // The game's own file: the same code set_mod_enabled answers with.
-                UninstallBlock.GameFile => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "game_file", why.Message),
-                UninstallBlock.ManagedByAnotherTool => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.ManagedByAnotherTool, why.Message),
-                _ => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.None, why.Message),
+                UninstallBlock.GameFile => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, "game_file", why.Message, why.EnglishMessage),
+                UninstallBlock.ManagedByAnotherTool => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.ManagedByAnotherTool, why.Message, why.EnglishMessage),
+                _ => WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.None, why.Message, why.EnglishMessage),
             };
 
         // What it will delete, from the same preview the app's confirm dialog reads. A name that would resolve
@@ -204,7 +205,7 @@ public static class GameWriteTools
         try { preview = ModUninstall.Preview(ctx, mod); }
         catch (InvalidOperationException e)
         {
-            return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.None, e.Message);
+            return WriteTools.Refuse(tool, ctx.DataDir, gameId, args, AgentRefusal.None, e.Message, CoreTextLog.English(e));
         }
 
         if (!confirm)
@@ -221,7 +222,8 @@ public static class GameWriteTools
             // which half happened: whether the listing still shows the mod is checked, not assumed.
             var removed = !ModListing.Resolve(game).Any(m => string.Equals(m.Name, mod.Name, StringComparison.OrdinalIgnoreCase));
             var detail = removed ? left.Message : left.Message + $" The mod list still shows {mod.Name}, though.";
-            AgentAudit.Append(ctx.DataDir, new AgentAuditEntry(DateTime.UtcNow, tool, gameId, args, "error", detail));
+            var auditDetail = CoreTextLog.English(left) + (removed ? "" : $" The mod list still shows {mod.Name}, though.");
+            AgentAudit.Append(ctx.DataDir, new AgentAuditEntry(DateTime.UtcNow, tool, gameId, args, "error", auditDetail));
             return new
             {
                 ok = false, refusal = "error", gameId, modName = mod.Name, modRemoved = removed,

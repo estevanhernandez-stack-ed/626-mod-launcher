@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using ModManager.Core.Frameworks;
 
 namespace ModManager.Core.RestorePoints;
@@ -427,6 +428,10 @@ public static partial class RestorePointEngine
                                     && string.Equals(m.Location, cm.Location, StringComparison.OrdinalIgnoreCase))
            ?? rows.FirstOrDefault(m => string.Equals(m.Name, cm.Name, StringComparison.OrdinalIgnoreCase));
 
+    // The skip lands in the manifest as turnOffSkipped, so its reason is written in English whatever language the
+    // refusal was read in. (Storing the kind and data instead, and composing when shown, is L2 PR 3.)
+    internal static ClearSkip TurnOffSkip(string name, Exception e) => new(name, CoreTextLog.English(e));
+
     // Turn the sealed set off through the one write path. A refusal is recorded and the rest go on: vanilla
     // is best-effort, and the toggle rolls back its own partial move, so a refused mod is left as it was.
     // Judged by one listing at the end as well, so a lane that refuses without throwing is still caught.
@@ -445,7 +450,7 @@ public static partial class RestorePointEngine
             var row = FindRow(rows, cm);
             if (row is null || !row.Enabled) continue;   // gone or already off since the seal: nothing live
             try { ModToggle.SetEnabledAsync(c, row, false, scope).GetAwaiter().GetResult(); }
-            catch (Exception e) { skips.Add(new ClearSkip(cm.Name, e.Message)); }
+            catch (Exception e) { skips.Add(TurnOffSkip(cm.Name, e)); }
         }
         var now = ModListing.Resolve(c.Game);
         foreach (var cm in set)

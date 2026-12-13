@@ -63,7 +63,7 @@ mods = [
         var real = ModListing.Resolve(g).Single();
         var managed = new Mod { Name = "Faster_10x", ReadOnly = true, Files = new List<string> { "Faster_10x_P.pak" }, Location = "mods" };
 
-        Assert.Throws<InvalidOperationException>(() => ModUninstall.RunAll(ctx, new[] { real, managed }));
+        Assert.ThrowsAny<InvalidOperationException>(() => ModUninstall.RunAll(ctx, new[] { real, managed }));
         Assert.True(File.Exists(pak));
     }
 
@@ -77,7 +77,7 @@ mods = [
         var managed = new Mod { Name = "Managed", ReadOnly = true, Files = new List<string> { "Managed.pak" }, Location = "mods" };
 
         Assert.Equal(UninstallBlock.ManagedByAnotherTool, ModUninstall.Refusal(ctx, managed)!.Kind);
-        Assert.Throws<InvalidOperationException>(() => ModUninstall.Run(ctx, managed));
+        Assert.ThrowsAny<InvalidOperationException>(() => ModUninstall.Run(ctx, managed));
     }
     // B4 stage two: a turned-off mod can hold its extra-tree entries in disabled-trees/<Mod>, and a live one
     // can hold leftovers there. Este, 2026-10-02: "let them know what it's going to do and let them choose to

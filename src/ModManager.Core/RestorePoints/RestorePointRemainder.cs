@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using ModManager.Core.Frameworks;
 
 namespace ModManager.Core.RestorePoints;
@@ -147,14 +148,14 @@ public static partial class RestorePointEngine
                 }
                 long size;
                 try { size = new FileInfo(full).Length; }
-                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({e.Message})")); continue; }
+                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({CoreTextLog.English(e)})")); continue; }
                 if (BaseGameFiles.IsBaseGameArchive(Path.GetFileName(full), size))
                 {
                     left.Add(new InPlaceNote(rel, "looks like the base game's own pak — 626 doesn't move it"));
                     continue;
                 }
                 try { files.Add(new MovedFile(rel, size, FileTally.Sha256(full))); }
-                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({e.Message})")); }
+                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({CoreTextLog.English(e)})")); }
             }
         }
         return new RemainderPlan(files, left);
@@ -305,7 +306,7 @@ public static partial class RestorePointEngine
             try { entries = dir.EnumerateFileSystemInfos().ToList(); }
             catch (Exception e)
             {
-                left?.Add(new InPlaceNote(Rel(gameRoot, dir.FullName), $"couldn't be read ({e.Message})"));
+                left?.Add(new InPlaceNote(Rel(gameRoot, dir.FullName), $"couldn't be read ({CoreTextLog.English(e)})"));
                 continue;
             }
             foreach (var entry in entries)
@@ -410,7 +411,7 @@ public static partial class RestorePointEngine
                 // Record where the file REALLY is. Archived (moved, then a check or a move-back failed): it
                 // keeps its record, so Restore brings it back. Only a file that is still live "stayed".
                 if (!File.Exists(src) && File.Exists(dest)) continue;
-                stayed.Add(new InPlaceNote(f.Rel, $"couldn't be moved ({e.Message})"));
+                stayed.Add(new InPlaceNote(f.Rel, $"couldn't be moved ({CoreTextLog.English(e)})"));
             }
         }
         return stayed;
