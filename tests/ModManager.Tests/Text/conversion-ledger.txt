@@ -1,0 +1,6 @@
+# The conversion ledger. One line per English literal L2 moved out of Core into CoreStrings.resx:
+#   Key<TAB>literal
+# literal is the C# string body exactly as it stood in source, without the quotes and without the $ prefix.
+# Escapes stay as written (\" and \\). Holes stay as written ({name}, {count:N0}, {(x ? "a" : "b")}).
+# Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.
+# ConversionLedgerTests renders each key's table value with the literal's own holes and asserts equality.

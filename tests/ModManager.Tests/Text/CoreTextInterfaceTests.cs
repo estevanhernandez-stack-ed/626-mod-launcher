@@ -37,6 +37,14 @@ public class CoreTextInterfaceTests
     }
 
     [Fact]
+    public void The_log_header_names_the_real_exception_type()
+    {
+        Exception ex = new CoreInvalidOperationException("CoreText_ProbeError", ["Thing"]);
+        Assert.Contains("ModManager.Core.Text.CoreInvalidOperationException: Couldn't probe Thing. [CoreText_ProbeError]",
+            CoreTextLog.Describe(ex));
+    }
+
+    [Fact]
     public void English_is_the_message_for_an_exception_with_no_key()
         => Assert.Equal("plain", CoreTextLog.English(new IOException("plain")));
 
