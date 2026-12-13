@@ -85,7 +85,6 @@ src/ModManager.Core/SaveLocations.cs	3
 src/ModManager.Core/SaveManager.cs	20
 src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
-src/ModManager.Core/Scanner.cs	12
 src/ModManager.Core/StaleLoaders.cs	5
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1

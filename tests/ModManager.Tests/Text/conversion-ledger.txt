@@ -94,6 +94,15 @@ Scanner_EarlierTreeCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-of
 Scanner_DisableFailed	Couldn't disable \"{m.Name}\" ({e.Message})
 Scanner_EnableFailed	Couldn't enable \"{name}\" ({e.Message})
 Scanner_EnableEntryExists	\"{entryName}\" already exists at \"{dst}\" — conflict.
+Scanner_EnableManagedElsewhere	managed by another tool
+Scanner_EnableNoMeta	no readable disabled metadata
+Scanner_EnableEmptyMeta	empty disabled metadata
+Scanner_EnableTargetOwned	target folder now owned by another tool
+Scanner_EnableFilesRemain	turned on, but files remain in {TreeHolding.ModDir(c, name)}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.
+LoadOrder_MirrorManaged	a mirror folder is managed by {tool}
+LoadOrder_AlreadyExists	{m.To} already exists
+LoadOrder_RenameFailed	couldn't rename {from}: {e.Message.TrimEnd('.')}
+LoadOrder_RenameFailedStranded	couldn't rename {from}: {e.Message.TrimEnd('.')}; and couldn't put back {string.Join(", ", stranded)}
 # DirectInject.cs
 DirectInject_NotHoldingEntry	626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.
 DirectInject_AlreadyBack	{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.

@@ -1273,7 +1273,7 @@ public static class Scanner
         // path (SetLoaderModEnabledAsync), never through a bulk/profile-reachable EnableMod call.
         // Mirrors DisableEntry, which guards ReadOnly first.
         if (live is { ReadOnly: true })
-            return new EnableOutcome(name, false, true, "managed by another tool");
+            return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableManagedElsewhere"));
         if (live?.Loader == "ue4ss")
         {
             try { Ue4ssManifest.SetEnabled(LocByName(live.Location, c).Abs, name, enabled: true); }
@@ -1302,17 +1302,17 @@ public static class Scanner
         if ((src is null || !File.Exists(Path.Combine(src, "meta.json")))
             && HoldingName.LegacyPath(c.DisabledRoot, name) is { } legacySrc)
             src = legacySrc;
-        if (src is null) return new EnableOutcome(name, false, true, "no readable disabled metadata");
+        if (src is null) return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableNoMeta"));
         DisabledMeta? meta;
         try { meta = JsonSerializer.Deserialize<DisabledMeta>(File.ReadAllText(Path.Combine(src, "meta.json")), Json); }
-        catch { return new EnableOutcome(name, false, true, "no readable disabled metadata"); }
-        if (meta is null) return new EnableOutcome(name, false, true, "empty disabled metadata");
+        catch { return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableNoMeta")); }
+        if (meta is null) return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableEmptyMeta"));
         var loc = LocByName(meta.Location, c);
         // If the target location is currently owned by another tool, leave it alone — the
         // meta.json records where this mod came from; restoring into an owned folder would
         // corrupt the external tool's deployment manifest.
         if (ToolOwnership.Resolve(Path.GetFullPath(loc.Abs), c.TakenOver).State == OwnershipState.Owned)
-            return new EnableOutcome(name, false, true, "target folder now owned by another tool");
+            return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableTargetOwned"));
 
         var heldNames = Directory.GetFileSystemEntries(src).Select(Path.GetFileName).OfType<string>()
             .Where(n => n != "meta.json").ToList();
@@ -1337,7 +1337,7 @@ public static class Scanner
         {
             var treeDir = Path.GetFullPath(Path.Combine(c.GameRoot, Path.Combine(tree.Split('/'))));
             if (ToolOwnership.Resolve(treeDir, c.TakenOver).State is OwnershipState.Owned or OwnershipState.ReDeployed)
-                return new EnableOutcome(name, false, true, "target folder now owned by another tool");
+                return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableTargetOwned"));
         }
         foreach (var x in heldExtras)
         {
@@ -1484,9 +1484,7 @@ public static class Scanner
         bool leftover;
         try { leftover = TreeHolding.HoldsFiles(c, name); } catch { leftover = true; }
         if (leftover)
-            return new EnableOutcome(name, true, false,
-                $"turned on, but files remain in {TreeHolding.ModDir(c, name)}: they sit under folders this game "
-                + "no longer lists, so 626 left them there. Move them back or remove them by hand.");
+            return new EnableOutcome(name, true, false, CoreText.Format("Scanner_EnableFilesRemain", TreeHolding.ModDir(c, name)));
         return new EnableOutcome(name, true, false, null);
     }
 
@@ -1725,7 +1723,7 @@ public static class Scanner
             // keeps its names; one the owned mirror has no copy of has nothing to desync. Same rule undo uses.
             if (OwnedMirrorHolding(loc, m.Files, c) is { } tool)
             {
-                leftAlone.Add((key, $"a mirror folder is managed by {tool}"));
+                leftAlone.Add((key, CoreText.Format("LoadOrder_MirrorManaged", tool)));
                 index++;
                 continue;
             }
@@ -1783,10 +1781,20 @@ public static class Scanner
     /// moved back, so a mod's primary, mirrors and sidecars never end up under different names. Returns
     /// null on success, else why nothing changed.
     /// </summary>
+    /// <summary>The clause a failed rename returns: what failed, and, when the rollback could not move every earlier
+    /// rename back, which files are left under their new names.</summary>
+    internal static string RenameFailedClause(string from, Exception e, IReadOnlyList<string> stranded)
+    {
+        var msg = CoreTextArg.MessageOf(e, trimPeriod: true);
+        return stranded.Count == 0
+            ? CoreText.Format("LoadOrder_RenameFailed", from, msg)
+            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, string.Join(", ", stranded));
+    }
+
     private static string? MoveAllOrNone(IReadOnlyList<(string Dir, string From, string To)> moves)
     {
         foreach (var m in moves)
-            if (File.Exists(Path.Combine(m.Dir, m.To))) return $"{m.To} already exists";
+            if (File.Exists(Path.Combine(m.Dir, m.To))) return CoreText.Format("LoadOrder_AlreadyExists", m.To);
         var done = new List<(string Dir, string From, string To)>();
         foreach (var m in moves)
         {
@@ -1804,8 +1812,7 @@ public static class Scanner
                     try { File.Move(Path.Combine(d.Dir, d.To), Path.Combine(d.Dir, d.From), overwrite: false); }
                     catch { stranded.Add(Path.Combine(d.Dir, d.To)); }
                 }
-                var why = $"couldn't rename {m.From}: {e.Message.TrimEnd('.')}";
-                return stranded.Count == 0 ? why : why + "; and couldn't put back " + string.Join(", ", stranded);
+                return RenameFailedClause(m.From, e, stranded);
             }
         }
         return null;

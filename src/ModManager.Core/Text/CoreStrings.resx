@@ -203,4 +203,13 @@
   <data name="Scanner_DisableFailedStuckBothManyExtras_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}. {6} are held in {7}.</value></data>
   <data name="Scanner_EnableFailedStuck_one" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and is still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
   <data name="Scanner_EnableFailedStuck_other" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and are still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
+  <data name="Scanner_EnableManagedElsewhere" xml:space="preserve"><value>managed by another tool</value></data>
+  <data name="Scanner_EnableNoMeta" xml:space="preserve"><value>no readable disabled metadata</value></data>
+  <data name="Scanner_EnableEmptyMeta" xml:space="preserve"><value>empty disabled metadata</value></data>
+  <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>target folder now owned by another tool</value></data>
+  <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>turned on, but files remain in {0}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.</value></data>
+  <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>a mirror folder is managed by {0}</value></data>
+  <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} already exists</value></data>
+  <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>couldn't rename {0}: {1}</value></data>
+  <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>couldn't rename {0}: {1}; and couldn't put back {2}</value></data>
 </root>
