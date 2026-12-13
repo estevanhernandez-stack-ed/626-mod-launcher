@@ -1,5 +1,7 @@
 using System.Security.Cryptography;
 using ModManager.Core;
+using ModManager.Core.Text;
+using ModManager.Tests.Text;
 
 namespace ModManager.Tests;
 
@@ -144,7 +146,7 @@ public class MultiTreeToggleTests : IDisposable
 
         using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+            var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
             // It failed on the CET entry, after the main file and two extras had already moved.
             Assert.Contains("cyber_engine_tweaks", e.Message);
             Assert.DoesNotContain("could not be moved back", e.Message);
@@ -183,7 +185,7 @@ public class MultiTreeToggleTests : IDisposable
         var locked = Path.Combine(GameRoot, "bin", "x64", "plugins", "cyber_engine_tweaks", "mods", "CoolMod", "init.lua");
 
         using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
-            await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+            await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
 
         Assert.Equal(before, GameTree());
         Assert.False(Directory.Exists(HeldTrees));
@@ -206,7 +208,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(locked, FileMode.Open, FileAccess.Read, FileShare.None))
-                e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+                e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeRollbackMoveForTests = null; }
 
@@ -310,11 +312,13 @@ public class MultiTreeToggleTests : IDisposable
         var heldTrees = Hashes(HeldTrees);
         var heldMain = Hashes(HeldMain);
 
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
 
         Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
         Assert.Contains("conflict", e.Message);
         Assert.Contains("r6/tweaks/CoolMod.yaml", e.Message);
+        Assert.Equal($"Couldn't enable \"CoolMod\" (\"r6/tweaks/CoolMod.yaml\" already exists at "
+                     + $"\"{Path.Combine(Ctx().GameRoot, "r6", "tweaks", "CoolMod.yaml")}\" — conflict.)", e.Message);
         // Not even the main file, which has no collision of its own, was written.
         Assert.Equal(game, Hashes(GameRoot));
         Assert.False(File.Exists(Path.Combine(GameRoot, "archive", "pc", "mod", "CoolMod.archive")));
@@ -373,7 +377,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(Path.Combine(LiveCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
-                await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
+                await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.DisableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeRollbackMoveForTests = null; }
         Assert.True(File.Exists(Path.Combine(heldScripts, "main.reds")));
@@ -402,7 +406,7 @@ public class MultiTreeToggleTests : IDisposable
 
         using (new FileStream(Path.Combine(heldCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
         {
-            var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+            var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
             Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
             Assert.DoesNotContain("could not be moved back", e.Message);
         }
@@ -434,7 +438,7 @@ public class MultiTreeToggleTests : IDisposable
         try
         {
             using (new FileStream(Path.Combine(heldCet, "init.lua"), FileMode.Open, FileAccess.Read, FileShare.None))
-                e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+                e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
         }
         finally { Scanner.BeforeEnableRollbackMoveForTests = null; }
 
@@ -487,13 +491,44 @@ public class MultiTreeToggleTests : IDisposable
         var game = Hashes(GameRoot);
         var heldTrees = Hashes(HeldTrees);
 
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
 
         Assert.Contains("Couldn't enable \"CoolMod\"", e.Message);
         Assert.Contains("\"r6/tweaks\"", e.Message);
         Assert.Contains("conflict", e.Message);
+        Assert.Equal($"Couldn't enable \"CoolMod\" (\"r6/tweaks\" is a file at \"{Path.Combine(Ctx().GameRoot, "r6", "tweaks")}\", "
+                     + "where a folder belongs — conflict.)", e.Message);
         Assert.Equal(game, Hashes(GameRoot));
         Assert.Equal(heldTrees, Hashes(HeldTrees));
+    }
+
+    [Fact]
+    public async Task The_enable_tree_file_in_the_way_refusal_reads_the_table()
+    {
+        await Scanner.DisableModAsync("CoolMod", Ctx());
+        Directory.Delete(Path.Combine(GameRoot, "r6", "tweaks"), recursive: true);
+        File.WriteAllText(Path.Combine(GameRoot, "r6", "tweaks"), "NOT-A-FOLDER");
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+
+        Assert.Equal($"[Couldn't enable \"CoolMod\" (\"r6/tweaks\" is a file at \"{Path.Combine(Ctx().GameRoot, "r6", "tweaks")}\", "
+                     + "where a folder belongs — conflict.)]", e.Message);
+    }
+
+    [Fact]
+    public async Task The_enable_tree_entry_exists_refusal_reads_the_table()
+    {
+        await Scanner.DisableModAsync("CoolMod", Ctx());
+        Put("r6/tweaks/CoolMod.yaml", "SOMEONE-ELSES");
+        using var _c = new UiCultureScope("de-DE");
+        using var _t = CoreText.UseTable(new PseudoTable());
+
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() => Scanner.EnableModAsync("CoolMod", Ctx()));
+
+        Assert.Equal($"[Couldn't enable \"CoolMod\" (\"r6/tweaks/CoolMod.yaml\" already exists at "
+                     + $"\"{Path.Combine(Ctx().GameRoot, "r6", "tweaks", "CoolMod.yaml")}\" — conflict.)]", e.Message);
     }
 
     // ---- Every public entry point reaches the same DisableEntry / EnableMod (Task 5) ----

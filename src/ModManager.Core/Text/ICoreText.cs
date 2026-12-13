@@ -20,10 +20,23 @@ public readonly record struct CoreTextParts(string Key, object?[] Args)
 
 /// <summary>A refusal that callers catch as <see cref="InvalidOperationException"/>. Use where a plain
 /// InvalidOperationException was thrown and something catches that type; otherwise use <see cref="CoreUserException"/>.</summary>
-public class CoreInvalidOperationException(string textKey, object?[] textArgs, Exception? inner = null)
-    : InvalidOperationException(CoreText.Format(textKey, textArgs), inner), ICoreText
+public class CoreInvalidOperationException : InvalidOperationException, ICoreText
 {
-    public string TextKey { get; } = textKey;
-    public IReadOnlyList<object?> TextArgs { get; } = textArgs;
-    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
+    private readonly CoreTextParts _parts;
+
+    public CoreInvalidOperationException(string textKey, object?[] textArgs, Exception? inner = null)
+        : this(CoreText.Format(textKey, textArgs), new CoreTextParts(textKey, textArgs), inner) { }
+
+    private CoreInvalidOperationException(string message, CoreTextParts parts, Exception? inner) : base(message, inner)
+        => _parts = parts;
+
+    /// <summary>A sentence from a plural family (<c>key_one</c>, <c>key_other</c>): the form the person's language picks
+    /// for <paramref name="n"/> is shown, the English form is logged. The count is <c>{0}</c>, <paramref name="args"/> follow.</summary>
+    public static CoreInvalidOperationException Plural(string key, long n, object?[] args, Exception? inner = null)
+        => new(CoreText.Plural(key, n, args),
+               new CoreTextParts($"{key}_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, n)}", [n, .. args]), inner);
+
+    public string TextKey => _parts.Key;
+    public IReadOnlyList<object?> TextArgs => _parts.Args;
+    public string EnglishMessage => _parts.English;
 }

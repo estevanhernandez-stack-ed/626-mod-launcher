@@ -56,6 +56,9 @@ L2. **Core stops writing sentences.** `L`
     a conversion ledger proves each moved literal reads the same from the table, twelve surfaces converted, and restore
     points and the agent audit write English whatever the UI language. The fence stands at 985 lines in 110 files.
     Left for PR 3: audit records that still store a composed English sentence instead of kind and data.
+    2b, `docs/superpowers/plans/2026-12-13-l2-pr2b-intake.md`: intake's refusals, toggle failures and outcome reasons
+    read the table, embedded failures stay English on disk through `CoreTextArg.MessageOf`, and skip reasons became
+    named constants. `Scanner.cs` is off the fence. The fence stands at 875 lines in 105 files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

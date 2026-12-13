@@ -105,6 +105,19 @@ public sealed class GameContext
 /// <summary>An item intake skipped, with why (already installed / not a mod file / error).</summary>
 public sealed record SkippedItem(string Name, string Reason);
 
+/// <summary>The codes <see cref="SkippedItem.Reason"/> carries. Agent-facing, never shown to a person, compared
+/// by value, English on purpose. A failure's own message also lands in Reason; these are the fixed tokens.</summary>
+public static class SkipReasons
+{
+    public const string UnsafePath = "unsafe path"; // not-prose: agent-facing skip code, compared by value
+    public const string KeptExisting = "kept existing"; // not-prose: agent-facing skip code, compared by value
+    public const string AlreadyPresent = "already present"; // not-prose: agent-facing skip code, compared by value
+    public const string AlreadyInstalled = "already installed"; // not-prose: agent-facing skip code, compared by value
+    public const string ManagedByAnotherTool = "location is managed by another tool"; // not-prose: agent-facing skip code, compared by value
+    public const string NotAModFile = "not a mod file"; // not-prose: agent-facing skip code, compared by value
+    public const string NotARecognizedLooseMod = "not a recognized loose mod"; // not-prose: agent-facing skip code, compared by value
+}
+
 /// <summary>The outcome of an intake: what was placed and what was skipped (with reasons).</summary>
 public sealed class IntakeResult
 {

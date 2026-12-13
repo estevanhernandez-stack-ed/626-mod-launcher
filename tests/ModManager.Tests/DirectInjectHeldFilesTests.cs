@@ -198,7 +198,7 @@ public class DirectInjectHeldFilesTests : IDisposable
     {
         // The generic remedy appends "try again after a Refresh", which would send someone in a circle:
         // refreshing changes nothing when the fix is choosing which copy to keep.
-        var e = new HeldCopyCollisionException("Couldn't turn \"ReShade\" back on: \"ReShadePreset.ini\" is already in the game folder. Nothing was moved.");
+        var e = new HeldCopyCollisionException("DirectInject_EarlierCopyHeld", ["ReShade"]);
 
         var said = ErrorRemedy.Describe(e);
 

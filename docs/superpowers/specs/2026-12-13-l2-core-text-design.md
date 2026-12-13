@@ -140,14 +140,19 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      `SafeMove`, `MissingGameFile`, `EditedGameFile`, `ModToggle`, `ModUninstall`, `FrameworkInstaller`,
      `Ue4ssLuaInstaller`, `SaveModFlow`, `SaveModInstaller`, and English on disk (`CoreTextLog.English` for the
      restore-point remainder, the turn-off skip record and the agent audit).
-   - **2b. Intake**: `DirectInject`, `Scanner`'s messages and `DropRouter`. First, the `SkippedItem.Reason` status
-     tokens move to a code field, because `'kept existing'` is compared at `IntakeTools.cs:224` and in four tests.
-     `DirectInject.LoaderName` stays English as an identity. Also: the `HoldingName.TooLongMessage` throw sites in
-     `Scanner` and `TreeHolding` become `CoreInvalidOperationException("HoldingName_TooLong")`, and the
-     `HeldCopyCollisionException` sites in `DirectInject` and `Scanner` switch to its keyed constructor.
-     Scanner's plain wrappers that embed another exception's `.Message` as an argument (`Scanner.cs:739`, 745, 889,
-     895, 904, 1285, 1291) pass `CoreTextLog.English(inner)` for the persisted copy, pinned through the scanner lane,
-     because `CoreTextLog.English` reads only the outermost exception.
+   - **2b. Intake** (done): `DirectInject`, `Scanner`'s messages and `DropRouter`. The `SkippedItem.Reason` tokens
+     became named `SkipReasons` constants (`GameContext.cs`, `// not-prose`), not a separate code field: the reason
+     stays the agent-facing token, and `IntakeTools.cs:224` and the tests compare by name. `DirectInject.LoaderName`
+     stays English as an identity. Embedded failures pass `CoreTextArg.MessageOf(e)`, which renders English when
+     `CoreText.FormatInvariant` writes the persisted copy, so a keyed inner never reaches disk translated. Branching
+     sentences are one whole-sentence key per branch; thrown plurals use the `Plural` factories. `Scanner.cs` left
+     the fence entirely; it stands at 875 lines in 105 files. Carried to PR 3: `RestorePointEngine.cs:950-952` copies a
+     reason and `e.Message` into a `ClearSkip` (display only). Carried to L6: sentences spliced in `MainViewModel.cs`
+     (1690, 2307, 4798) and `LoadOrderSupport.cs` (85, 136, 171), the noun-phrase key `LoadOrder_AnotherTool` (spliced in `LoadOrderSupport` and in Scanner's
+     `LoadOrder_MirrorManaged`), `Scanner_ProfileApplyFailed` (`Scanner.cs:1955-1977`: raw `e.Message` arguments and a
+     "change(s)" built in code; no production caller yet), lists
+     joined in code, two-count sentences whose second count picks its form in code, and a check that a translated
+     value keeps its holes (or falls back to English on a `FormatException`).
 3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
 4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
    `CoreText.Plural` gets its real workout.

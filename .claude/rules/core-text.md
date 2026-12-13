@@ -18,6 +18,16 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   constructor. The keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException` and
   `CoreFileNotFoundException`: each is still its base type, so an existing `catch` keeps firing. A test that asserted
   the exact base type moves to `Assert.ThrowsAny<Base>`, never to a different base.
+- A sentence that embeds another failure's message passes `CoreTextArg.MessageOf(e)` as the argument, never `e.Message`.
+  It renders the localized message on screen and `CoreTextLog.English(e)` when the sentence is written in English, so a
+  keyed inner exception never puts its translation into a log or onto disk.
+- A string code compares or matches (a skip reason an agent or a test checks, a token read back from a file) is not
+  prose: make it a named constant marked `// not-prose`, compared by name. `SkipReasons` in `GameContext.cs` is the
+  reference.
+- A sentence with branches gets one whole-sentence key per branch, the shared head repeated in each. Never a head key
+  and a tail key joined in code: a keyed exception carries one key, and a translator needs the whole sentence. A
+  thrown plural goes through `CoreInvalidOperationException.Plural` or `HeldCopyCollisionException.Plural`, count
+  first in the arguments.
 - Never persist a composed sentence. Store the kind and data; compose when shown. Until a record stores kind and data,
   anything written to disk or the agent audit takes `CoreTextLog.English(ex)`, never `ex.Message`, so a German Windows
   never leaves a German restore point. `EnglishOnDiskTests` is the reference.

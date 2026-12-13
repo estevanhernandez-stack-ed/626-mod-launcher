@@ -158,4 +158,58 @@
   <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>World {0} is already in the save folder ({1}). Nothing was changed.</value></data>
   <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 snapshots this world first, into {0}. Saves doesn't list those: to undo, unzip the newest one into {1}.</value></data>
   <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>World {0} is already in the game's own saves ({1}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.</value></data>
+  <data name="DropRouter_FrameworkNoProjectSubfolder" xml:space="preserve"><value>Couldn't install {0}: no project subfolder found in the game's mod locations. Re-scan the game's mod folders and try again.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotManaged" xml:space="preserve"><value>A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS, so it can't be installed here. Install it into UE4SS's Mods folder by hand.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotInstalled" xml:space="preserve"><value>A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed).</value></data>
+  <data name="DropRouter_ModEngine2Notice" xml:space="preserve"><value>For Mod Engine 2 games, place the mod's folder under the ME2 'mod' folder, then add it in the config. Auto-install is coming.</value></data>
+  <data name="TreeHolding_ShadowedByAnotherMod" xml:space="preserve"><value>626 has no holding folder for "{0}": the one it would use belongs to another mod. Nothing was moved.</value></data>
+  <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>"{0}" is managed by another tool — uninstall it there.</value></data>
+  <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}" is a file at "{2}", where a folder belongs — conflict.)</value></data>
+  <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}/{2}" already exists at "{3}" — conflict.)</value></data>
+  <data name="Scanner_ProfileApplyFailed" xml:space="preserve"><value>Couldn't apply {0} change(s): {1}</value></data>
+  <data name="Scanner_NoModLocation" xml:space="preserve"><value>No mod location configured for this game.</value></data>
+  <data name="LoadOrder_AnotherTool" xml:space="preserve"><value>another tool</value></data>
+  <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 isn't holding "{0}" with {1}, so it left the game folder as it is. Nothing was moved.</value></data>
+  <data name="DirectInject_AlreadyBack" xml:space="preserve"><value>{0} is already back in the game folder. Nothing was moved.</value></data>
+  <data name="DirectInject_NoOriginalForVersion" xml:space="preserve"><value>626 doesn't have an original of {0} for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.</value></data>
+  <data name="Scanner_HoldingFolderShadowed" xml:space="preserve"><value>Couldn't turn "{0}" off: its holding folder would be {1}, which 626 holds for "{2}". Nothing was moved. Turn that mod on first.</value></data>
+  <data name="Scanner_LegacyCopyHeld" xml:space="preserve"><value>Couldn't turn "{0}" off: an earlier turned-off copy of it is already held in {1}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.</value></data>
+  <data name="Scanner_EarlierCopyHeld" xml:space="preserve"><value>Couldn't turn "{0}" off: an earlier turned-off copy of it is already held in {1}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.</value></data>
+  <data name="Scanner_EarlierTreeCopyHeld" xml:space="preserve"><value>Couldn't turn "{0}" off: an earlier turned-off copy of its files in other folders is already held in {1}, or that folder could not be read. Nothing was moved. Move or remove the held copy first.</value></data>
+  <data name="DirectInject_HoldingAnotherMod" xml:space="preserve"><value>626 can't turn "{0}" off: 626 is already holding "{1}" in the same folder. Turn "{1}" on first. Nothing was moved.</value></data>
+  <data name="DirectInject_EarlierCopyHeld" xml:space="preserve"><value>Couldn't turn "{0}" off: an earlier copy of it is already turned off and held. Nothing was moved. Turn that copy on, or remove one of the two, first.</value></data>
+  <data name="DirectInject_OlderBuildOriginal" xml:space="preserve"><value>Couldn't turn "{0}" off: the game updated since 626 put {1} there, and the original 626 kept is from the older version, which won't start with this one. Nothing was moved. To get the game's current file, verify the game's files in Steam.</value></data>
+  <data name="DirectInject_OriginalUnreadable" xml:space="preserve"><value>Couldn't turn "{0}" off: the game's own {1}, kept at {2}, can't be read ({3}). Nothing was moved.</value></data>
+  <data name="DirectInject_HeldBelongsToAnother" xml:space="preserve"><value>626 can't turn "{0}" on: the files held under that name belong to "{1}". Nothing was moved.</value></data>
+  <data name="DirectInject_TakenInGameFolder_one" xml:space="preserve"><value>Couldn't turn "{1}" back on: {2} is already in the game folder, probably from a fresh install. Nothing was moved. Turn that copy off or remove it, then try again.</value></data>
+  <data name="DirectInject_TakenInGameFolder_other" xml:space="preserve"><value>Couldn't turn "{1}" back on: {2} are already in the game folder, probably from a fresh install. Nothing was moved. Turn that copy off or remove it, then try again.</value></data>
+  <data name="DirectInject_OriginalCantReturn" xml:space="preserve"><value>Couldn't turn "{0}" back on: the game's original {1} can't go back to where 626 keeps it, because another copy is already there ({2}). Nothing was moved.</value></data>
+  <data name="DirectInject_DisableFailedClean" xml:space="preserve"><value>Couldn't disable "{0}" ({1}) — is the game running? Nothing was left moved.</value></data>
+  <data name="DirectInject_DisableFailedStranded_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) — is the game running? {3} could not be moved back, is held in {4}, and shows as turned off.</value></data>
+  <data name="DirectInject_DisableFailedStranded_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) — is the game running? {3} could not be moved back, are held in {4}, and show as turned off.</value></data>
+  <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>Couldn't turn "{0}" back on ({1}) — is the game running? It is still turned off.</value></data>
+  <data name="DirectInject_EnableFailedStranded_one" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and is in the game folder.</value></data>
+  <data name="DirectInject_EnableFailedStranded_other" xml:space="preserve"><value>Couldn't turn "{1}" back on ({2}) — is the game running? {3} could not be moved back to holding and are in the game folder.</value></data>
+  <data name="Scanner_DisableFailed" xml:space="preserve"><value>Couldn't disable "{0}" ({1})</value></data>
+  <data name="Scanner_EnableFailed" xml:space="preserve"><value>Couldn't enable "{0}" ({1})</value></data>
+  <data name="Scanner_EnableEntryExists" xml:space="preserve"><value>"{0}" already exists at "{1}" — conflict.</value></data>
+  <data name="Scanner_DisableFailedStranded_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) {3} could not be moved back and is held in {4}.</value></data>
+  <data name="Scanner_DisableFailedStranded_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) {3} could not be moved back and are held in {4}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}. {6} is held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}. {6} is held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_one" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} is held in {5}. {6} are held in {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_other" xml:space="preserve"><value>Couldn't disable "{1}" ({2}) "{3}" could not be moved back, so "{1}" stays off and can be turned on from the app. {4} are held in {5}. {6} are held in {7}.</value></data>
+  <data name="Scanner_EnableFailedStuck_one" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and is still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
+  <data name="Scanner_EnableFailedStuck_other" xml:space="preserve"><value>Couldn't enable "{1}" ({2}) {3} could not be moved back and are still in the game, so "{1}" stays off; turning it on again restores the rest.</value></data>
+  <data name="Scanner_EnableManagedElsewhere" xml:space="preserve"><value>managed by another tool</value></data>
+  <data name="Scanner_EnableNoMeta" xml:space="preserve"><value>no readable disabled metadata</value></data>
+  <data name="Scanner_EnableEmptyMeta" xml:space="preserve"><value>empty disabled metadata</value></data>
+  <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>target folder now owned by another tool</value></data>
+  <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>turned on, but files remain in {0}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.</value></data>
+  <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>a mirror folder is managed by {0}</value></data>
+  <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} already exists</value></data>
+  <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>couldn't rename {0}: {1}</value></data>
+  <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>couldn't rename {0}: {1}; and couldn't put back {2}</value></data>
 </root>

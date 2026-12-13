@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using ModManager.Core.Catalog;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -72,7 +73,7 @@ public static class DirectInject
     }
 
     /// <summary>The catalog label for the bare DLL mod loader — hidden once its individual mods are listed.</summary>
-    public const string LoaderName = "DLL mod loader";
+    public const string LoaderName = "DLL mod loader"; // not-prose: identity, compared at DirectInjectListing.cs:89 and persisted as DisabledMeta.Name
     internal const string ModsDir = "mods";
 
     /// <summary>DLL proxies the OS auto-loads into ANY process started from the game's exe folder (the
@@ -235,15 +236,13 @@ public static class DirectInject
         var meta = ReadMeta(dir);
         if (meta is null || (meta.Name is { Length: > 0 } && !SameMod(meta.Name, modName))
             || !meta.Entries.Any(e => NormEntry(e) == NormEntry(entry)))
-            throw new InvalidOperationException($"626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.");
+            throw new CoreInvalidOperationException("DirectInject_NotHoldingEntry", [modName, entry]);
         var slot = Path.Combine(playFolder, entry);
         if (Exists(slot))
-            throw new InvalidOperationException($"{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.");
+            throw new CoreInvalidOperationException("DirectInject_AlreadyBack", [Path.GetFileName(entry)]);
         var (batch, older) = PickOriginal(playFolder, entry);
         if (batch is null || older)
-            throw new InvalidOperationException(
-                $"626 doesn't have an original of {Path.GetFileName(entry)} for the game version installed now. Nothing was moved. "
-                + "Verify the game's files in Steam to get it back.");
+            throw new CoreInvalidOperationException("DirectInject_NoOriginalForVersion", [Path.GetFileName(entry)]);
         var original = Path.Combine(batch, entry);
         var line = new RestoredOriginal
         {
@@ -295,7 +294,7 @@ public static class DirectInject
             });
             // Checked again at the last moment: only a copy identical to one already kept may leave the game folder.
             if (!MatchesAKeptOriginal(playFolder, entry, live, except: batch))
-                throw new IOException($"{entry} changed while 626 was checking it.");
+                throw new IOException($"{entry} changed while 626 was checking it."); // not-prose: swallowed at ModToggle.cs, never shown
             MoveAny(live, Path.Combine(batch, entry));
             return batch;
         }
@@ -512,16 +511,12 @@ public static class DirectInject
         // more) protects nothing, so it is treated as empty and replaced.
         if (ReadMeta(dir) is { Name: { Length: > 0 } heldName } other && !SameMod(heldName, mod.Name)
             && (other.Entries ?? new List<string>()).Any(e => Exists(Path.Combine(dir, e))))
-            throw new HeldCopyCollisionException(
-                $"626 can't turn \"{mod.Name}\" off: 626 is already holding \"{heldName}\" in the same folder. "
-                + $"Turn \"{heldName}\" on first. Nothing was moved.");
+            throw new HeldCopyCollisionException("DirectInject_HoldingAnotherMod", [mod.Name, heldName]);
 
         // Validate before acting. Files already in holding are an earlier copy; moving over them would
         // collide, and writing a new record over theirs would orphan them even where no name collides.
         if (HoldingFolder.HoldsFiles(dir, MetaFile) || present.Any(e => Exists(Path.Combine(dir, e))))
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{mod.Name}\" off: an earlier copy of it is already turned off and held. "
-                + "Nothing was moved. Turn that copy on, or remove one of the two, first.");
+            throw new HeldCopyCollisionException("DirectInject_EarlierCopyHeld", [mod.Name]);
 
         // A file 626 put OVER one of the game's own has the original waiting in the replaced store. Turning the mod off
         // puts it back, or "off" leaves the game with no file at all (Elden Ring's regulation.bin, #397 audit). Found
@@ -536,10 +531,7 @@ public static class DirectInject
             var (picked, olderBuildOnly) = PickOriginal(playFolder, e);
             if (picked is not { } batch) continue;
             if (olderBuildOnly)
-                throw new OlderBuildOriginalException(
-                    $"Couldn't turn \"{mod.Name}\" off: the game updated since 626 put {Path.GetFileName(e)} there, and the "
-                    + "original 626 kept is from the older version, which won't start with this one. Nothing was moved. "
-                    + "To get the game's current file, verify the game's files in Steam.");
+                throw new OlderBuildOriginalException("DirectInject_OlderBuildOriginal", [mod.Name, Path.GetFileName(e)]);
             var original = Path.Combine(batch, e);
             try
             {
@@ -552,9 +544,7 @@ public static class DirectInject
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 // Nothing has moved yet. Turning the mod off without its original would leave the game with no file.
-                throw new InvalidOperationException(
-                    $"Couldn't turn \"{mod.Name}\" off: the game's own {e}, kept at {original}, can't be read ({ex.Message}). "
-                    + "Nothing was moved.", ex);
+                throw new CoreInvalidOperationException("DirectInject_OriginalUnreadable", [mod.Name, e, original, CoreTextArg.MessageOf(ex)], ex);
             }
         }
 
@@ -610,11 +600,10 @@ public static class DirectInject
                 // Only a folder this call created, and only once it holds no files.
                 if (!dirExisted) HoldingFolder.RemoveIfNoFiles(dir);
             }
-            throw new InvalidOperationException(
-                $"Couldn't disable \"{mod.Name}\" ({e.Message}) — is the game running?"
-                + (stranded.Count == 0
-                    ? " Nothing was left moved."
-                    : $" {Names(stranded)} could not be moved back, {(stranded.Count == 1 ? "is" : "are")} held in {dir}, and show{(stranded.Count == 1 ? "s" : "")} as turned off."), e);
+            // One whole sentence per branch, so the key the exception carries holds all of it. The names stay joined in code.
+            throw stranded.Count == 0
+                ? new CoreInvalidOperationException("DirectInject_DisableFailedClean", [mod.Name, CoreTextArg.MessageOf(e)], e)
+                : CoreInvalidOperationException.Plural("DirectInject_DisableFailedStranded", stranded.Count, [mod.Name, CoreTextArg.MessageOf(e), Names(stranded), dir], e);
         }
     }
 
@@ -636,8 +625,7 @@ public static class DirectInject
         // The slug merges names, so the folder may hold a different mod. The record stores whose it is; a
         // record from an older build without a name keeps the old behaviour.
         if (meta.Name is { Length: > 0 } && !SameMod(meta.Name, modName))
-            throw new HeldCopyCollisionException(
-                $"626 can't turn \"{modName}\" on: the files held under that name belong to \"{meta.Name}\". Nothing was moved.");
+            throw new HeldCopyCollisionException("DirectInject_HeldBelongsToAnother", [modName, meta.Name]);
 
         var held = meta.Entries.Where(e => Exists(Path.Combine(dir, e))).ToList();
         // A game original the turn-off swapped back in occupies the mod's name on purpose; it goes back to its batch
@@ -648,16 +636,11 @@ public static class DirectInject
         var swapNames = swaps.Select(r => NormEntry(r.Entry)).ToHashSet(StringComparer.Ordinal);
         var taken = held.Where(e => Exists(Path.Combine(playFolder, e)) && !swapNames.Contains(NormEntry(e))).ToList();
         if (taken.Count > 0)
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{meta.Name}\" back on: {Names(taken)} {(taken.Count == 1 ? "is" : "are")} already in "
-                + "the game folder, probably from a fresh install. Nothing was moved. Turn that copy off or remove it, "
-                + "then try again.");
+            throw HeldCopyCollisionException.Plural("DirectInject_TakenInGameFolder", taken.Count, [meta.Name, Names(taken)]);
         // The batch slot an original returns to must be empty, or moving it in would destroy whichever file is there.
         var refilled = swaps.Where(r => Exists(Path.Combine(ReplacedRoot(playFolder), r.Batch, r.Entry))).Select(r => r.Entry).ToList();
         if (refilled.Count > 0)
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{meta.Name}\" back on: the game's original {Names(refilled)} can't go back to where 626 keeps it, "
-                + $"because another copy is already there ({ReplacedRoot(playFolder)}). Nothing was moved.");
+            throw new HeldCopyCollisionException("DirectInject_OriginalCantReturn", [meta.Name, Names(refilled), ReplacedRoot(playFolder)]);
 
         var unswapped = new List<RestoredOriginal>();
         var restored = new List<string>();
@@ -683,9 +666,9 @@ public static class DirectInject
                 try { MoveAny(Path.Combine(ReplacedRoot(playFolder), s.Batch, s.Entry), Path.Combine(playFolder, s.Entry)); }
                 catch { /* it stays in its batch, where Restore finds it */ }
             }
-            throw new InvalidOperationException(
-                $"Couldn't turn \"{meta.Name}\" back on ({e.Message}) — is the game running?"
-                + (stranded.Count == 0 ? " It is still turned off." : $" {Names(stranded)} could not be moved back to holding and {(stranded.Count == 1 ? "is" : "are")} in the game folder."), e);
+            throw stranded.Count == 0
+                ? new CoreInvalidOperationException("DirectInject_EnableFailedClean", [meta.Name, CoreTextArg.MessageOf(e)], e)
+                : CoreInvalidOperationException.Plural("DirectInject_EnableFailedStranded", stranded.Count, [meta.Name, CoreTextArg.MessageOf(e), Names(stranded)], e);
         }
 
         // Every held entry is back. The record goes; the folder goes only if nothing else is in it.
@@ -746,7 +729,7 @@ public static class DirectInject
         void Consider(string rel, string existingAbsDir, string incoming)
         {
             var dest = Path.Combine(existingAbsDir, rel);
-            if (!IsUnder(playFolder, dest)) { unsafeItems.Add(new SkippedItem(rel, "unsafe path")); return; }
+            if (!IsUnder(playFolder, dest)) { unsafeItems.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); return; }
             var name = Path.GetFileName(rel);
             if (Exists(dest)) collisions.Add(new IntakeCollision(name, rel, dest, incoming));
             else add.Add(new IntakeItem(name, rel, incoming));
@@ -766,7 +749,7 @@ public static class DirectInject
                     {
                         var entryName = baseName + "/" + Path.GetRelativePath(src, file).Replace('\\', '/');
                         var rel = SafeRelative(entryName, baseName);
-                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
                         Consider(rel, playFolder, file);
                     }
                 }
@@ -778,7 +761,7 @@ public static class DirectInject
                     foreach (var entryName in names)
                     {
                         var rel = SafeRelative(entryName, prefix);
-                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+                        if (rel is null) { unsafeItems.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
                         Consider(rel, playFolder, $"{src}!{entryName}");
                     }
                 }
@@ -820,7 +803,7 @@ public static class DirectInject
         var manifest = new List<ReplacedStore.ReplacedEntry>();
         foreach (var col in plan.Collisions)
         {
-            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, "kept existing")); continue; }
+            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.KeptExisting)); continue; }
             string? backupPath = null;
             try
             {
@@ -879,10 +862,10 @@ public static class DirectInject
         foreach (var entryName in names)
         {
             var rel = SafeRelative(entryName, prefix);
-            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
             var dest = Path.Combine(playFolder, rel);
-            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, "unsafe path")); continue; }
-            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, "already present")); continue; }
+            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); continue; }
+            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.AlreadyPresent)); continue; }
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             zip.Extract(entryName, dest, overwrite: false);
             result.Added.Add(rel);
@@ -892,7 +875,7 @@ public static class DirectInject
     private static void InstallFile(string src, string name, string playFolder, IntakeResult result)
     {
         var dest = Path.Combine(playFolder, name);
-        if (Exists(dest)) { result.Skipped.Add(new SkippedItem(name, "already present")); return; }
+        if (Exists(dest)) { result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyPresent)); return; }
         File.Copy(src, dest);
         result.Added.Add(name);
     }
@@ -906,10 +889,10 @@ public static class DirectInject
         {
             var entryName = baseName + "/" + Path.GetRelativePath(src, file).Replace('\\', '/');
             var rel = SafeRelative(entryName, baseName);
-            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, "unsafe path")); continue; }
+            if (rel is null) { result.Skipped.Add(new SkippedItem(entryName, SkipReasons.UnsafePath)); continue; }
             var dest = Path.Combine(playFolder, rel);
-            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, "unsafe path")); continue; }
-            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, "already present")); continue; }
+            if (!IsUnder(playFolder, dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.UnsafePath)); continue; }
+            if (Exists(dest)) { result.Skipped.Add(new SkippedItem(rel, SkipReasons.AlreadyPresent)); continue; }
             Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
             File.Copy(file, dest);
             result.Added.Add(rel);

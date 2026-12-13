@@ -33,7 +33,6 @@ MissingGameFile_NoCopy	\"{held.Name}\" is turned off, and 626 didn't keep a copy
 MissingGameFile_BackAlready	The game's file is back already, so 626 left it as it is. Nothing was moved.
 MissingGameFile_NoOriginalToPutBack	626 doesn't have an original it can put back for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
 # EditedGameFile.cs
-GameFile_PutOriginalBack	Put the game's original back
 EditedGameFile_Detail	{name} isn't the game's original or the copy 626 put there, so it may be an edited copy (a param editor such as Smithbox changes it in place). 626 still has the game's original. Putting it back keeps your copy: turn {name} on again to bring it back.
 EditedGameFile_Changed	The file changed since 626 offered to put the original back, so 626 left it where it is. Nothing was moved.
 # ModToggle.cs
@@ -72,3 +71,46 @@ SaveModInstaller_NoRocksDbVersion	Could not find a RocksDB save version — open
 SaveModInstaller_WorldAlreadyPresent	World {worldGuid} is already in the save folder ({worldDir}). Nothing was changed.
 SaveModInstaller_UndoNote	626 snapshots this world first, into {snapshotDir}. Saves doesn't list those: to undo, unzip the newest one into {worldDir}.
 SaveModInstaller_WorldInGame	World {worldGuid} is already in the game's own saves ({foundAt}), so it has been played. Installing it again could replace that progress when the game next imports it, so 626 won't. Nothing was changed.
+# DropRouter.cs
+DropRouter_FrameworkNoProjectSubfolder	Couldn't install {fw.DisplayName}: no project subfolder found in the game's mod locations. Re-scan the game's mod folders and try again.
+DropRouter_Ue4ssLuaNotManaged	A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS, so it can't be installed here. Install it into UE4SS's Mods folder by hand.
+DropRouter_ModEngine2Notice	For Mod Engine 2 games, place the mod's folder under the ME2 'mod' folder, then add it in the config. Auto-install is coming.
+# IntakeTools.cs
+DropRouter_Ue4ssLuaNotInstalled	A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed).
+# TreeHolding.cs
+TreeHolding_ShadowedByAnotherMod	626 has no holding folder for \"{mod}\": the one it would use belongs to another mod. Nothing was moved.
+# Scanner.cs
+Scanner_UninstallManagedElsewhere	\"{name}\" is managed by another tool — uninstall it there.
+Scanner_EnableTreeFileInTheWay	Couldn't enable \"{name}\" (\"{string.Join('/', segments[..i])}\" is a file at \"{segPath}\", where a folder belongs — conflict.)
+Scanner_EnableTreeEntryExists	Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)
+Scanner_ProfileApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
+Scanner_NoModLocation	No mod location configured for this game.
+LoadOrder_AnotherTool	another tool
+Scanner_HoldingFolderShadowed	Couldn't turn \"{m.Name}\" off: its holding folder would be {Path.Combine(root, other!)}, which 626 holds for \"{HoldingName.ModName(other!)}\". Nothing was moved. Turn that mod on first.
+Scanner_LegacyCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {legacyHeld}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
+Scanner_EarlierCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {dest}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
+Scanner_EarlierTreeCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of its files in other folders is already held in {treesDir}, or that folder could not be read. Nothing was moved. Move or remove the held copy first.
+Scanner_DisableFailed	Couldn't disable \"{m.Name}\" ({e.Message})
+Scanner_EnableFailed	Couldn't enable \"{name}\" ({e.Message})
+Scanner_EnableEntryExists	\"{entryName}\" already exists at \"{dst}\" — conflict.
+Scanner_EnableManagedElsewhere	managed by another tool
+Scanner_EnableNoMeta	no readable disabled metadata
+Scanner_EnableEmptyMeta	empty disabled metadata
+Scanner_EnableTargetOwned	target folder now owned by another tool
+Scanner_EnableFilesRemain	turned on, but files remain in {TreeHolding.ModDir(c, name)}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.
+LoadOrder_MirrorManaged	a mirror folder is managed by {tool}
+LoadOrder_AlreadyExists	{m.To} already exists
+LoadOrder_RenameFailed	couldn't rename {from}: {e.Message.TrimEnd('.')}
+LoadOrder_RenameFailedStranded	couldn't rename {from}: {e.Message.TrimEnd('.')}; and couldn't put back {string.Join(", ", stranded)}
+# DirectInject.cs
+DirectInject_NotHoldingEntry	626 isn't holding \"{modName}\" with {entry}, so it left the game folder as it is. Nothing was moved.
+DirectInject_AlreadyBack	{Path.GetFileName(entry)} is already back in the game folder. Nothing was moved.
+DirectInject_NoOriginalForVersion	626 doesn't have an original of {Path.GetFileName(entry)} for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.
+DirectInject_HoldingAnotherMod	626 can't turn \"{mod.Name}\" off: 626 is already holding \"{heldName}\" in the same folder. Turn \"{heldName}\" on first. Nothing was moved.
+DirectInject_EarlierCopyHeld	Couldn't turn \"{mod.Name}\" off: an earlier copy of it is already turned off and held. Nothing was moved. Turn that copy on, or remove one of the two, first.
+DirectInject_OlderBuildOriginal	Couldn't turn \"{mod.Name}\" off: the game updated since 626 put {Path.GetFileName(e)} there, and the original 626 kept is from the older version, which won't start with this one. Nothing was moved. To get the game's current file, verify the game's files in Steam.
+DirectInject_OriginalUnreadable	Couldn't turn \"{mod.Name}\" off: the game's own {e}, kept at {original}, can't be read ({ex.Message}). Nothing was moved.
+DirectInject_HeldBelongsToAnother	626 can't turn \"{modName}\" on: the files held under that name belong to \"{meta.Name}\". Nothing was moved.
+DirectInject_OriginalCantReturn	Couldn't turn \"{meta.Name}\" back on: the game's original {Names(refilled)} can't go back to where 626 keeps it, because another copy is already there ({ReplacedRoot(playFolder)}). Nothing was moved.
+DirectInject_DisableFailedClean	Couldn't disable \"{mod.Name}\" ({e.Message}) — is the game running? Nothing was left moved.
+DirectInject_EnableFailedClean	Couldn't turn \"{meta.Name}\" back on ({e.Message}) — is the game running? It is still turned off.

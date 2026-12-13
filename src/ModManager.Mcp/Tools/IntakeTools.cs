@@ -178,7 +178,7 @@ public static class IntakeTools
                         if (luaDir is null)
                         {
                             skipped.Add(new { path = p, route = "ue4ss_lua", reason = item.Problem
-                                ?? "A UE4SS Lua mod, but 626 doesn't manage this game's UE4SS (the UE4SS in this drop was not installed)." });
+                                ?? DropRouter.Ue4ssLuaNotInstalledReason });
                             break;
                         }
                         try
@@ -221,7 +221,7 @@ public static class IntakeTools
         // as kept, with the relPath that would replace it.
         var keptNames = keptCollisions.Select(c => c.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var refused = (intakeResult?.Skipped ?? new List<SkippedItem>())
-            .Where(x => !(x.Reason == "kept existing" && keptNames.Contains(x.Name)))
+            .Where(x => !(x.Reason == SkipReasons.KeptExisting && keptNames.Contains(x.Name)))
             .Select(x => new { name = x.Name, reason = x.Reason }).ToArray();
         var outcome = failed.Count > 0 ? "partial" : "ok";
         var summary = $"installed {installed.Count}, mods added {intakeResult?.Added.Count ?? 0}, updated {intakeResult?.Updated.Count ?? 0}, "

@@ -386,8 +386,8 @@ public static class Scanner
     }
 
     // The name a status line gives the tool holding a folder.
-    private static string ToolName(OwnerTool? owner, string? declared)
-        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? "another tool" : declared };
+    internal static string ToolName(OwnerTool? owner, string? declared)
+        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? CoreText.Get("LoadOrder_AnotherTool") : declared };
 
     public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
 
@@ -736,13 +736,13 @@ public static class Scanner
         {
             // Manifest flip only — never a content move. Allowed regardless of ReadOnly.
             try { Ue4ssManifest.SetEnabled(LocByName(m.Location, c).Abs, name, enabled); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't {(enabled ? "enable" : "disable")} \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw enabled ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e) : new CoreInvalidOperationException("Scanner_DisableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return Task.FromResult<EnableOutcome?>(null);
         }
         if (m?.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(m.Location, c).Abs, name, enabled); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't {(enabled ? "enable" : "disable")} \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw enabled ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e) : new CoreInvalidOperationException("Scanner_DisableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return Task.FromResult<EnableOutcome?>(null);
         }
         // Non-loader mod: fall back to the normal gated path (ReadOnly guard applies).
@@ -782,7 +782,7 @@ public static class Scanner
         var heldFolder = HoldingName.Folder(name);
         if (heldFolder is not null && FolderNames.Escapes(c.DisabledRoot, heldFolder))
             throw new InvalidOperationException(
-                $"626 won't uninstall \"{name}\": that name leads outside 626's folder for turned-off mods. Nothing was changed.");
+                $"626 won't uninstall \"{name}\": that name leads outside 626's folder for turned-off mods. Nothing was changed."); // not-prose: unreachable by construction, the last word before a recursive delete
 
         var m = BuildModList(c).FirstOrDefault(x => x.Name == name);
         if (m is not null)
@@ -791,7 +791,7 @@ public static class Scanner
             // Uninstall is a single, explicit, destructive op — throw so the caller can surface
             // a clear message rather than silently succeeding or producing a false toast.
             if (m.ReadOnly)
-                throw new InvalidOperationException($"\"{name}\" is managed by another tool — uninstall it there.");
+                throw new CoreInvalidOperationException("Scanner_UninstallManagedElsewhere", [name]);
 
             var loc = LocByName(m.Location, c);
             // The game's own files are never deleted, live or held. Refused in words: uninstall is a single,
@@ -886,13 +886,13 @@ public static class Scanner
         if (m.Loader == "ue4ss")
         {
             try { Ue4ssManifest.SetEnabled(LocByName(m.Location, c).Abs, m.Name, enabled: false); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't disable \"{m.Name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, CoreTextArg.MessageOf(e)], e); }
             return;
         }
         if (m.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(m.Location, c).Abs, m.Name, enable: false); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't disable \"{m.Name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, CoreTextArg.MessageOf(e)], e); }
             return;
         }
         var loc = LocByName(m.Location, c);
@@ -901,7 +901,7 @@ public static class Scanner
         // them onto, and CON its own instead of the console device.
         // A risky name too long to encode has no holding folder: refused here, before anything moves.
         var destFolder = HoldingName.Folder(m.Name)
-            ?? throw new InvalidOperationException(HoldingName.TooLongMessage(m.Name));
+            ?? throw new CoreInvalidOperationException("HoldingName_TooLong", [m.Name]);
         var dest = Path.Combine(c.DisabledRoot, destFolder);
         var files = m.IsFolder ? new List<string> { m.Files[0] } : m.Files;
 
@@ -917,9 +917,8 @@ public static class Scanner
         if (destFolder != m.Name)
             foreach (var root in new[] { c.DisabledRoot, TreeHolding.Root(c) })
                 if (HoldingName.Shadowed(root, destFolder, out var other))
-                    throw new HeldCopyCollisionException(
-                        $"Couldn't turn \"{m.Name}\" off: its holding folder would be {Path.Combine(root, other!)}, which "
-                        + $"626 holds for \"{HoldingName.ModName(other!)}\". Nothing was moved. Turn that mod on first.");
+                    throw new HeldCopyCollisionException("Scanner_HoldingFolderShadowed",
+                        [m.Name, Path.Combine(root, other!), HoldingName.ModName(other!)]);
 
         // An older build's hold under the raw name (disabled/Aux) is such a copy too, and the refusal names it.
         // A legacy hold with only its record protects nothing, exactly like a lone record in the encoded folder
@@ -927,16 +926,10 @@ public static class Scanner
         // where it is, and the listing and turn-on both prefer the encoded hold.
         if (HoldingName.LegacyPath(c.DisabledRoot, m.Name) is { } legacyHeld
             && HoldingFolder.HoldsFiles(legacyHeld, "meta.json"))
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {legacyHeld}, "
-                + "and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of "
-                + "the two copies first.");
+            throw new HeldCopyCollisionException("Scanner_LegacyCopyHeld", [m.Name, legacyHeld]);
         if (HoldingFolder.HoldsFiles(dest, "meta.json")
             || files.Any(f => File.Exists(Path.Combine(dest, f)) || Directory.Exists(Path.Combine(dest, f))))
-            throw new HeldCopyCollisionException(
-                $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {dest}, "
-                + "and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of "
-                + "the two copies first.");
+            throw new HeldCopyCollisionException("Scanner_EarlierCopyHeld", [m.Name, dest]);
 
         // B4 stage two: the mod's same-named entries in the game's extra trees (Cyberpunk's r6/scripts,
         // red4ext/plugins, ...) go to disabled-trees/<Mod> in the same operation. Decided and checked
@@ -960,10 +953,7 @@ public static class Scanner
             }
             catch { collides = true; }
             if (collides)
-                throw new HeldCopyCollisionException(
-                    $"Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of its files in other folders is "
-                    + $"already held in {treesDir}, or that folder could not be read. Nothing was moved. Move or "
-                    + "remove the held copy first.");
+                throw new HeldCopyCollisionException("Scanner_EarlierTreeCopyHeld", [m.Name, treesDir]);
         }
 
         // Plugins.txt (Skyrim SE / Fallout 4 / Starfield): guard, record each plugin's anchor and remove its
@@ -1063,16 +1053,21 @@ public static class Scanner
             // Only a folder this call created, and only once no file is left in it. Never a recursive
             // delete over something that could be the user's.
             else if (!destExisted) HoldingFolder.RemoveIfNoFiles(dest);
+            // One whole sentence per branch, so the key the exception carries holds all of it. Each list of names stays
+            // joined in code. Two lists can differ in number inside one sentence, so a sentence that holds both picks its
+            // family by the extras' form and lets the stranded count choose within it.
             static string Quoted(List<string> items) => string.Join(", ", items.Select(f => $"\"{f}\""));
-            static string IsAre(List<string> items) => items.Count == 1 ? "is" : "are";
-            throw new InvalidOperationException(
-                $"Couldn't disable \"{m.Name}\" ({e.Message})"
-                + (stuckExtra is null
-                    ? (stranded.Count == 0 ? ""
-                        : $" {Quoted(stranded)} could not be moved back and {IsAre(stranded)} held in {dest}.")
-                    : $" \"{stuckExtra}\" could not be moved back, so \"{m.Name}\" stays off and can be turned on from the app."
-                      + (stranded.Count == 0 ? "" : $" {Quoted(stranded)} {IsAre(stranded)} held in {dest}.")
-                      + $" {Quoted(strandedExtras)} {IsAre(strandedExtras)} held in {treesDir}."), e);
+            var extrasName = Quoted(strandedExtras);
+            var msg = CoreTextArg.MessageOf(e);
+            throw stuckExtra is null
+                ? (stranded.Count == 0
+                    ? new CoreInvalidOperationException("Scanner_DisableFailed", [m.Name, msg], e)
+                    : CoreInvalidOperationException.Plural("Scanner_DisableFailedStranded", stranded.Count, [m.Name, msg, Quoted(stranded), dest], e))
+                : stranded.Count == 0
+                    ? CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckExtra", strandedExtras.Count, [m.Name, msg, stuckExtra, extrasName, treesDir], e)
+                    : strandedExtras.Count == 1
+                        ? CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckBothOneExtra", stranded.Count, [m.Name, msg, stuckExtra, Quoted(stranded), dest, extrasName, treesDir], e)
+                        : CoreInvalidOperationException.Plural("Scanner_DisableFailedStuckBothManyExtras", stranded.Count, [m.Name, msg, stuckExtra, Quoted(stranded), dest, extrasName, treesDir], e);
         }
 
         // Phase 2: primary files are safely held. Snapshot-first — write meta.json BEFORE clearing any
@@ -1278,17 +1273,17 @@ public static class Scanner
         // path (SetLoaderModEnabledAsync), never through a bulk/profile-reachable EnableMod call.
         // Mirrors DisableEntry, which guards ReadOnly first.
         if (live is { ReadOnly: true })
-            return new EnableOutcome(name, false, true, "managed by another tool");
+            return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableManagedElsewhere"));
         if (live?.Loader == "ue4ss")
         {
             try { Ue4ssManifest.SetEnabled(LocByName(live.Location, c).Abs, name, enabled: true); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return new EnableOutcome(name, true, false, null);
         }
         if (live?.Loader == "bepinex")
         {
             try { BepInExPlugins.SetEnabled(LocByName(live.Location, c).Abs, name, enable: true); }
-            catch (Exception e) { throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})", e); }
+            catch (Exception e) { throw new CoreInvalidOperationException("Scanner_EnableFailed", [name, CoreTextArg.MessageOf(e)], e); }
             return new EnableOutcome(name, true, false, null);
         }
 
@@ -1307,17 +1302,17 @@ public static class Scanner
         if ((src is null || !File.Exists(Path.Combine(src, "meta.json")))
             && HoldingName.LegacyPath(c.DisabledRoot, name) is { } legacySrc)
             src = legacySrc;
-        if (src is null) return new EnableOutcome(name, false, true, "no readable disabled metadata");
+        if (src is null) return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableNoMeta"));
         DisabledMeta? meta;
         try { meta = JsonSerializer.Deserialize<DisabledMeta>(File.ReadAllText(Path.Combine(src, "meta.json")), Json); }
-        catch { return new EnableOutcome(name, false, true, "no readable disabled metadata"); }
-        if (meta is null) return new EnableOutcome(name, false, true, "empty disabled metadata");
+        catch { return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableNoMeta")); }
+        if (meta is null) return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableEmptyMeta"));
         var loc = LocByName(meta.Location, c);
         // If the target location is currently owned by another tool, leave it alone — the
         // meta.json records where this mod came from; restoring into an owned folder would
         // corrupt the external tool's deployment manifest.
         if (ToolOwnership.Resolve(Path.GetFullPath(loc.Abs), c.TakenOver).State == OwnershipState.Owned)
-            return new EnableOutcome(name, false, true, "target folder now owned by another tool");
+            return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableTargetOwned"));
 
         var heldNames = Directory.GetFileSystemEntries(src).Select(Path.GetFileName).OfType<string>()
             .Where(n => n != "meta.json").ToList();
@@ -1342,7 +1337,7 @@ public static class Scanner
         {
             var treeDir = Path.GetFullPath(Path.Combine(c.GameRoot, Path.Combine(tree.Split('/'))));
             if (ToolOwnership.Resolve(treeDir, c.TakenOver).State is OwnershipState.Owned or OwnershipState.ReDeployed)
-                return new EnableOutcome(name, false, true, "target folder now owned by another tool");
+                return new EnableOutcome(name, false, true, CoreText.Get("Scanner_EnableTargetOwned"));
         }
         foreach (var x in heldExtras)
         {
@@ -1353,14 +1348,12 @@ public static class Scanner
             {
                 var segPath = Path.Combine(c.GameRoot, Path.Combine(segments[..i]));
                 if (File.Exists(segPath))
-                    throw new InvalidOperationException(
-                        $"Couldn't enable \"{name}\" (\"{string.Join('/', segments[..i])}\" is a file at \"{segPath}\", "
-                        + "where a folder belongs — conflict.)");
+                    throw new CoreInvalidOperationException("Scanner_EnableTreeFileInTheWay",
+                        [name, string.Join('/', segments[..i]), segPath]);
             }
             var dst = LiveFor(x);
             if (Directory.Exists(dst) || File.Exists(dst))
-                throw new InvalidOperationException(
-                    $"Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)");
+                throw new CoreInvalidOperationException("Scanner_EnableTreeEntryExists", [name, x.Tree, x.EntryName, dst]);
         }
 
         var hadOnServer = meta.HadOnServer ?? new Dictionary<string, bool>();
@@ -1396,7 +1389,7 @@ public static class Scanner
                 foreach (var dst in dests)
                 {
                     if (Directory.Exists(dst) || File.Exists(dst))
-                        throw new IOException($"\"{entryName}\" already exists at \"{dst}\" — conflict.");
+                        throw new CoreIOException("Scanner_EnableEntryExists", [entryName, dst]);
                     created.Add(dst);                                 // track BEFORE the write
                     if (isDir) CopyDir(entry, dst); else File.Copy(entry, dst);
                 }
@@ -1446,11 +1439,11 @@ public static class Scanner
                 try { if (Directory.Exists(p)) Directory.Delete(p, recursive: true); else if (File.Exists(p)) File.Delete(p); }
                 catch { /* best effort */ }
             }
-            throw new InvalidOperationException($"Couldn't enable \"{name}\" ({e.Message})"
-                + (stuck.Count == 0 ? ""
-                    : $" {string.Join(", ", stuck.Select(s => $"\"{s}\""))} could not be moved back and "
-                      + $"{(stuck.Count == 1 ? "is" : "are")} still in the game, so \"{name}\" stays off; turning it on "
-                      + "again restores the rest."), e);
+            var msg = CoreTextArg.MessageOf(e);
+            throw stuck.Count == 0
+                ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, msg], e)
+                : CoreInvalidOperationException.Plural("Scanner_EnableFailedStuck", stuck.Count,
+                    [name, msg, string.Join(", ", stuck.Select(s => $"\"{s}\""))], e);
         }
 
         // All live/mirror copies succeeded — now tear down the holding folder.
@@ -1491,9 +1484,7 @@ public static class Scanner
         bool leftover;
         try { leftover = TreeHolding.HoldsFiles(c, name); } catch { leftover = true; }
         if (leftover)
-            return new EnableOutcome(name, true, false,
-                $"turned on, but files remain in {TreeHolding.ModDir(c, name)}: they sit under folders this game "
-                + "no longer lists, so 626 left them there. Move them back or remove them by hand.");
+            return new EnableOutcome(name, true, false, CoreText.Format("Scanner_EnableFilesRemain", TreeHolding.ModDir(c, name)));
         return new EnableOutcome(name, true, false, null);
     }
 
@@ -1732,7 +1723,7 @@ public static class Scanner
             // keeps its names; one the owned mirror has no copy of has nothing to desync. Same rule undo uses.
             if (OwnedMirrorHolding(loc, m.Files, c) is { } tool)
             {
-                leftAlone.Add((key, $"a mirror folder is managed by {tool}"));
+                leftAlone.Add((key, CoreText.Format("LoadOrder_MirrorManaged", tool)));
                 index++;
                 continue;
             }
@@ -1784,6 +1775,16 @@ public static class Scanner
         return null;
     }
 
+    /// <summary>The clause a failed rename returns: what failed, and, when the rollback could not move every earlier
+    /// rename back, which files are left under their new names.</summary>
+    internal static string RenameFailedClause(string from, Exception e, IReadOnlyList<string> stranded)
+    {
+        var msg = CoreTextArg.MessageOf(e, trimPeriod: true);
+        return stranded.Count == 0
+            ? CoreText.Format("LoadOrder_RenameFailed", from, msg)
+            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, string.Join(", ", stranded));
+    }
+
     /// <summary>
     /// Rename every (dir, from, to) or none of them. Refuses up front when any destination exists (never
     /// clobbers). If a move fails partway — a server holding its copy open — the moves already made are
@@ -1793,7 +1794,7 @@ public static class Scanner
     private static string? MoveAllOrNone(IReadOnlyList<(string Dir, string From, string To)> moves)
     {
         foreach (var m in moves)
-            if (File.Exists(Path.Combine(m.Dir, m.To))) return $"{m.To} already exists";
+            if (File.Exists(Path.Combine(m.Dir, m.To))) return CoreText.Format("LoadOrder_AlreadyExists", m.To);
         var done = new List<(string Dir, string From, string To)>();
         foreach (var m in moves)
         {
@@ -1811,8 +1812,7 @@ public static class Scanner
                     try { File.Move(Path.Combine(d.Dir, d.To), Path.Combine(d.Dir, d.From), overwrite: false); }
                     catch { stranded.Add(Path.Combine(d.Dir, d.To)); }
                 }
-                var why = $"couldn't rename {m.From}: {e.Message.TrimEnd('.')}";
-                return stranded.Count == 0 ? why : why + "; and couldn't put back " + string.Join(", ", stranded);
+                return RenameFailedClause(m.From, e, stranded);
             }
         }
         return null;
@@ -1953,8 +1953,8 @@ public static class Scanner
     {
         var failed = await ApplyProfilePlanAsync(ProfilePlan(name, c), c);
         if (failed.Count > 0)
-            throw new IOException($"Couldn't apply {failed.Count} change(s): "
-                + string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}")));
+            throw new CoreIOException("Scanner_ProfileApplyFailed",
+                [failed.Count, string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))]);
     }
 
     /// <summary>
@@ -2098,7 +2098,7 @@ public static class Scanner
 
     private static bool PlaceFile(string srcAbs, string fileName, GameContext c)
     {
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
         var dest = Path.Combine(primary.Abs, fileName);
         if (File.Exists(dest)) return false;
         Directory.CreateDirectory(primary.Abs);
@@ -2148,7 +2148,7 @@ public static class Scanner
         if (primaryLoc is not null && ToolOwnership.Resolve(Path.GetFullPath(primaryLoc.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var p in ExpandPaths(pathList, c))
-                result.Skipped.Add(new SkippedItem(Path.GetFileName(p), "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.ManagedByAnotherTool));
             return result;
         }
 
@@ -2164,7 +2164,7 @@ public static class Scanner
                 {
                     var name = Path.GetFileName(p);
                     if (PlaceFile(p, name, c)) result.Added.Add(name);
-                    else result.Skipped.Add(new SkippedItem(name, "already installed"));
+                    else result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyInstalled));
                 }
                 else if (kind == "zip")
                 {
@@ -2180,12 +2180,12 @@ public static class Scanner
                         try
                         {
                             if (PlaceFile(tmp, name, c)) result.Added.Add(name);
-                            else result.Skipped.Add(new SkippedItem(name, "already installed"));
+                            else result.Skipped.Add(new SkippedItem(name, SkipReasons.AlreadyInstalled));
                         }
                         finally { try { File.Delete(tmp); } catch { /* best effort */ } }
                     }
                 }
-                else result.Skipped.Add(new SkippedItem(Path.GetFileName(p), "not a mod file"));
+                else result.Skipped.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.NotAModFile));
             }
             catch (Exception e) { result.Skipped.Add(new SkippedItem(Path.GetFileName(p), e.Message)); }
         }
@@ -2202,7 +2202,7 @@ public static class Scanner
     /// relative path that may carry directories, which is what a preserved archive tree produces.</summary>
     private static string DestForRel(string relPath, GameContext c)
     {
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
         var root = Path.GetFullPath(primary.Abs);
         var dest = Path.GetFullPath(Path.Combine(root, relPath));
 
@@ -2213,7 +2213,7 @@ public static class Scanner
         // write boundary costs one GetFullPath and cannot be forgotten the way a caller-side rule can.
         var rootWithSep = root.EndsWith(Path.DirectorySeparatorChar) ? root : root + Path.DirectorySeparatorChar;
         if (!dest.StartsWith(rootWithSep, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException($"Refusing to place a file outside the mod folder: '{relPath}'.");
+            throw new InvalidOperationException($"Refusing to place a file outside the mod folder: '{relPath}'."); // not-prose: belt-and-braces guard behind IntakeNesting's traversal check, never reached
 
         return dest;
     }
@@ -2231,7 +2231,7 @@ public static class Scanner
         if (primaryLoc is not null && ToolOwnership.Resolve(Path.GetFullPath(primaryLoc.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var p in ExpandPaths(paths, c))
-                unsafeItems.Add(new SkippedItem(Path.GetFileName(p), "location is managed by another tool"));
+                unsafeItems.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.ManagedByAnotherTool));
             return new IntakePlan(add, collisions, unsafeItems);
         }
 
@@ -2248,7 +2248,7 @@ public static class Scanner
         {
             var kind = Intake.ClassifyDrop(p, c.Exts);
             if (kind == "skip" && looseCarried.Contains(p)) kind = "mod";   // a companion the scanner lists (.ba2, .xl)
-            if (kind == "skip") { unsafeItems.Add(new SkippedItem(Path.GetFileName(p), "not a mod file")); continue; }
+            if (kind == "skip") { unsafeItems.Add(new SkippedItem(Path.GetFileName(p), SkipReasons.NotAModFile)); continue; }
             if (kind == "mod")
             {
                 var name = Path.GetFileName(p);
@@ -2328,7 +2328,7 @@ public static class Scanner
         var result = new IntakeResult();
         foreach (var u in plan.Unsafe) result.Skipped.Add(u);
 
-        var primary = c.Locations.FirstOrDefault() ?? throw new InvalidOperationException("No mod location configured for this game.");
+        var primary = c.Locations.FirstOrDefault() ?? throw new CoreInvalidOperationException("Scanner_NoModLocation", []);
 
         // Defensive guard: if the primary is owned, write nothing. PlanIntake already routes all
         // items into plan.Unsafe, so this only fires when ExecuteIntake is called directly with a
@@ -2336,9 +2336,9 @@ public static class Scanner
         if (ToolOwnership.Resolve(Path.GetFullPath(primary.Abs), c.TakenOver).State == OwnershipState.Owned)
         {
             foreach (var item in plan.ToAdd)
-                result.Skipped.Add(new SkippedItem(item.Name, "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(item.Name, SkipReasons.ManagedByAnotherTool));
             foreach (var col in plan.Collisions)
-                result.Skipped.Add(new SkippedItem(col.Name, "location is managed by another tool"));
+                result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.ManagedByAnotherTool));
             return result;
         }
 
@@ -2398,7 +2398,7 @@ public static class Scanner
         var manifest = new List<ReplacedStore.ReplacedEntry>();
         foreach (var col in plan.Collisions)
         {
-            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, "kept existing")); continue; }
+            if (!replaceRelPaths.Contains(col.RelPath)) { result.Skipped.Add(new SkippedItem(col.Name, SkipReasons.KeptExisting)); continue; }
             string? backupPath = null;
             try
             {
@@ -2435,7 +2435,7 @@ public static class Scanner
                 catch (Exception e)
                 {
                     foreach (var p in toList)
-                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {e.Message}"));
+                        result.Skipped.Add(new SkippedItem(p, $"Installed, but 626 couldn't turn it on in Plugins.txt: {ModManager.Core.Text.CoreTextLog.English(e)}")); // not-prose: agent-facing skip reason
                 }
         }
 
