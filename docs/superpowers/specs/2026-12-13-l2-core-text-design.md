@@ -145,6 +145,9 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      `DirectInject.LoaderName` stays English as an identity. Also: the `HoldingName.TooLongMessage` throw sites in
      `Scanner` and `TreeHolding` become `CoreInvalidOperationException("HoldingName_TooLong")`, and the
      `HeldCopyCollisionException` sites in `DirectInject` and `Scanner` switch to its keyed constructor.
+     Scanner's plain wrappers that embed another exception's `.Message` as an argument (`Scanner.cs:739`, 745, 889,
+     895, 904, 1285, 1291) pass `CoreTextLog.English(inner)` for the persisted copy, pinned through the scanner lane,
+     because `CoreTextLog.English` reads only the outermost exception.
 3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
 4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
    `CoreText.Plural` gets its real workout.

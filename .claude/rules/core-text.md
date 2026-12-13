@@ -14,8 +14,8 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   (`ArgumentException`) stay plain English. The error log writes `CoreTextLog.Describe(ex)`, which is English with the
   key, through wrappers, and never throws.
 - A typed exception that code catches by its type keeps that type and implements `ICoreText` (`TextKey`, `TextArgs`,
-  `EnglishMessage`, usually through a `CoreTextParts` field), passing `parts.Localized` to its base constructor. The
-  keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException` and
+  `EnglishMessage`, from a `CoreTextParts` or its own stored key and args), passing the localized text to its base
+  constructor. The keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException` and
   `CoreFileNotFoundException`: each is still its base type, so an existing `catch` keeps firing. A test that asserted
   the exact base type moves to `Assert.ThrowsAny<Base>`, never to a different base.
 - Never persist a composed sentence. Store the kind and data; compose when shown. Until a record stores kind and data,
