@@ -1,4 +1,5 @@
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.SaveEditor.FromSoft;
 
@@ -129,10 +130,7 @@ public static class EldenRingSave
             }
         }
         var foundNames = string.Join(", ", entries.Select(e => e.Name));
-        throw new InvalidDataException(
-            $"BND4 entry for the save-header section not found. Tried '{SaveHeaderEntryNameCurrent}' " +
-            $"(current ER) and '{SaveHeaderEntryNameLegacy}' (pre-DLC / fixture). " +
-            $"Found entries: {foundNames}");
+        throw new CoreInvalidDataException("EldenRing_NoSaveHeaderEntry", [SaveHeaderEntryNameCurrent, SaveHeaderEntryNameLegacy, foundNames]);
     }
 
     /// <summary>Read every populated character slot. Skips slots whose MD5 doesn't match their
@@ -151,8 +149,7 @@ public static class EldenRingSave
         var bytes = File.ReadAllBytes(savePath);
         if (bytes.Length < MinimumFileSize)
         {
-            throw new InvalidDataException(
-                $"Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.");
+            throw new CoreInvalidDataException("EldenRing_FileTooSmall", [bytes.Length, MinimumFileSize]);
         }
 
         // Walk the BND4 file table — locate the save-header section + each slot by NAME,
@@ -200,13 +197,12 @@ public static class EldenRingSave
             throw new ArgumentOutOfRangeException(nameof(slotIndex),
                 $"Slot index must be 0..{SlotCount - 1}; got {slotIndex}."); // not-prose: programmer-error guard, wrapped onto its own line
         }
-        if (!File.Exists(savePath)) throw new FileNotFoundException("Save file not found.", savePath);
+        if (!File.Exists(savePath)) throw new FileNotFoundException("Save file not found.", savePath); // not-prose: a race, and ErrorRemedy_Missing shadows it unless the editor wrapper carries it
 
         var bytes = File.ReadAllBytes(savePath);
         if (bytes.Length < MinimumFileSize)
         {
-            throw new InvalidDataException(
-                $"Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.");
+            throw new CoreInvalidDataException("EldenRing_FileTooSmall", [bytes.Length, MinimumFileSize]);
         }
 
         // Walk the BND4 file table — resolve the save-header section + this slot by NAME, not
@@ -229,8 +225,7 @@ public static class EldenRingSave
         // must create a character in-game first.
         if (bytes[charActiveStatusAbs + slotIndex] == 0)
         {
-            throw new InvalidOperationException(
-                $"Slot {slotIndex} is inactive — cannot edit an empty slot. Create a character in-game first.");
+            throw new CoreInvalidOperationException("EldenRing_SlotInactive", [slotIndex]);
         }
 
         // Snapshot the pre-edit slot body for post-write verification (Step 6 below).
@@ -326,9 +321,7 @@ public static class EldenRingSave
         int lowestStatOffset = magicOffset + SlotData.MinRelativeOffset;
         if (lowestStatOffset < 0 || magicOffset + 4 > slotBody.Length)
         {
-            throw new InvalidDataException(
-                $"Discovered magic offset 0x{magicOffset:X} is outside the slot body (slot size 0x{slotBody.Length:X}). " +
-                $"The GA-items walk likely hit an unknown handle type. Bisect against a real save.");
+            throw new CoreInvalidDataException("EldenRing_MagicOffsetOutside", [magicOffset, slotBody.Length]);
         }
 
         return magicOffset;
@@ -343,8 +336,7 @@ public static class EldenRingSave
         var verifyBytes = File.ReadAllBytes(savePath);
         if (verifyBytes.Length < MinimumFileSize)
         {
-            throw new InvalidDataException(
-                $"Post-write verify: file is too small ({verifyBytes.Length} bytes) — expected at least {MinimumFileSize}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyFileTooSmall", [verifyBytes.Length, MinimumFileSize]);
         }
 
         // 1) Re-parse the slot via the same path the public reader uses (BND4 file-table walk).
@@ -360,28 +352,27 @@ public static class EldenRingSave
         int slotDataStartAbs = slotMd5StartAbs + 0x10;
 
         var verified = TryReadSlot(verifyBytes, slotEntry, charActiveStatusAbs, perSlotSummaryStartAbs, slotIndex)
-            ?? throw new InvalidDataException(
-                $"Post-write verify: slot {slotIndex} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.");
+            ?? throw new CoreInvalidDataException("EldenRing_VerifyReReadFailed", [slotIndex]);
 
         // 2) Every edited field must equal the edit.
         if (verified.Runes != edit.Runes)
-            throw new InvalidDataException($"Post-write verify: Runes mismatch — wrote {edit.Runes}, read back {verified.Runes}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Runes", edit.Runes, verified.Runes]);
         if (verified.Vig != edit.Vig)
-            throw new InvalidDataException($"Post-write verify: Vig mismatch — wrote {edit.Vig}, read back {verified.Vig}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Vig", edit.Vig, verified.Vig]);
         if (verified.Mnd != edit.Mnd)
-            throw new InvalidDataException($"Post-write verify: Mnd mismatch — wrote {edit.Mnd}, read back {verified.Mnd}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Mnd", edit.Mnd, verified.Mnd]);
         if (verified.End != edit.End)
-            throw new InvalidDataException($"Post-write verify: End mismatch — wrote {edit.End}, read back {verified.End}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["End", edit.End, verified.End]);
         if (verified.Str != edit.Str)
-            throw new InvalidDataException($"Post-write verify: Str mismatch — wrote {edit.Str}, read back {verified.Str}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Str", edit.Str, verified.Str]);
         if (verified.Dex != edit.Dex)
-            throw new InvalidDataException($"Post-write verify: Dex mismatch — wrote {edit.Dex}, read back {verified.Dex}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Dex", edit.Dex, verified.Dex]);
         if (verified.Int != edit.Int)
-            throw new InvalidDataException($"Post-write verify: Int mismatch — wrote {edit.Int}, read back {verified.Int}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Int", edit.Int, verified.Int]);
         if (verified.Fai != edit.Fai)
-            throw new InvalidDataException($"Post-write verify: Fai mismatch — wrote {edit.Fai}, read back {verified.Fai}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Fai", edit.Fai, verified.Fai]);
         if (verified.Arc != edit.Arc)
-            throw new InvalidDataException($"Post-write verify: Arc mismatch — wrote {edit.Arc}, read back {verified.Arc}.");
+            throw new CoreInvalidDataException("EldenRing_VerifyMismatch", ["Arc", edit.Arc, verified.Arc]);
 
         // 3) Byte-compare slot body against preSlot OUTSIDE the touched ranges. The touched ranges
         //    inside the slot body, computed at the DISCOVERED anchor (not the fixture anchor), are:
@@ -404,8 +395,7 @@ public static class EldenRingSave
             if (inStats || inRunes) continue;
             if (postSlot[i] != preSlot[i])
             {
-                throw new InvalidDataException(
-                    $"Post-write verify: unexpected byte drift in slot {slotIndex} body at offset 0x{i:X} (pre=0x{preSlot[i]:X2}, post=0x{postSlot[i]:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.");
+                throw new CoreInvalidDataException("EldenRing_VerifyByteDrift", [slotIndex, i, preSlot[i], postSlot[i]]);
             }
         }
     }
@@ -441,7 +431,7 @@ public static class EldenRingSave
         {
             magicOffset = DiscoverMagicOffset(slotData);
         }
-        catch (InvalidDataException)
+        catch (CoreInvalidDataException)
         {
             return null;
         }

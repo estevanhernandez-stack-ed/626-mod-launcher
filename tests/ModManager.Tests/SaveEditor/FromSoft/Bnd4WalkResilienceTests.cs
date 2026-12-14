@@ -1,5 +1,6 @@
 using System.IO;
 using ModManager.Core.SaveEditor.FromSoft;
+using ModManager.Core.Text;
 
 namespace ModManager.Tests.SaveEditor.FromSoft;
 
@@ -158,7 +159,7 @@ public class Bnd4WalkResilienceTests : IDisposable
             vig: 10, mnd: 10, end_: 10, str: 10, dex: 10, int_: 10, fai: 10, arc: 10);
         var path = WriteToTemp(bytes);
 
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.ReadCharacters(path));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ReadCharacters(path));
         Assert.Contains("USER_DATA011", ex.Message);
         Assert.Contains("USER_DATA099", ex.Message);
     }

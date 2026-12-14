@@ -1,5 +1,6 @@
 using ModManager.Core;
 using ModManager.Core.SaveEditor.FromSoft;
+using ModManager.Core.Text;
 
 namespace ModManager.App.Services;
 
@@ -35,7 +36,7 @@ public sealed class SaveEditorService
         catch (Exception e)
         {
             throw new InvalidOperationException(
-                $"Couldn't snapshot the save before editing ({e.Message}). Edit was NOT applied.", e);
+                $"Couldn't snapshot the save before editing ({CoreTextArg.MessageOf(e)}). Edit was NOT applied.", e);
         }
 
         try
@@ -46,7 +47,7 @@ public sealed class SaveEditorService
         {
             // The snapshot is still on disk — point the user at it.
             throw new InvalidOperationException(
-                $"Edit failed ({e.Message}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.", e);
+                $"Edit failed ({CoreTextArg.MessageOf(e)}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.", e);
         }
 
         return snap;

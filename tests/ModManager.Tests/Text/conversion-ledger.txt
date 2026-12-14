@@ -396,3 +396,35 @@ Saves_Empty_NoFolder	No save folder set for this game yet. Set one above and sna
 Saves_Empty_NotItemized	This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.
 # GameSaveTypes.cs
 Saves_Empty_NoneFound	No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.
+# Bnd4Reader.cs
+Bnd4_BufferTooSmall	BND4 buffer is too small to contain a header (got {bytes.Length} bytes, need at least {MinHeaderBytes}).
+# Bnd4Reader.cs
+Bnd4_NotAContainer	Not a BND4 container — expected magic 'BND4', got '{actual}'.
+# Bnd4Reader.cs
+Bnd4_FileCountNegative	BND4 file_count is negative: {fileCount}.
+# Bnd4Reader.cs
+Bnd4_HeaderOffsetOutside	BND4 file_header_offset 0x{fileHeaderOffset:X} is outside the buffer (length {bytes.Length}).
+# Bnd4Reader.cs
+Bnd4_EntryTableDoesNotFit	BND4 file_count {fileCount} at stride 0x{entryStride:X} requires entry table through 0x{entryTableEnd:X}, but buffer is only {bytes.Length} bytes.
+# Bnd4Reader.cs
+Bnd4_EntryDataOutside	BND4 entry {i} data range (offset 0x{dataOffset:X}, size 0x{dataSize:X}) is outside the buffer (length {bytes.Length}, stride 0x{entryStride:X}).
+# Bnd4Reader.cs
+Bnd4_EntryNotFound	BND4 entry '{name}' not found. Found entries: {foundNames}
+# Bnd4Reader.cs
+Bnd4_NameOffsetOutside	BND4 entry {entryIndex} name_offset 0x{nameOffset:X} is outside the buffer (length {bytes.Length}).
+# Bnd4Reader.cs
+Bnd4_NameNotTerminated	BND4 entry {entryIndex} name at 0x{nameOffset:X} is not null-terminated within the buffer (length {bytes.Length}).
+# EldenRingSave.cs
+EldenRing_NoSaveHeaderEntry	BND4 entry for the save-header section not found. Tried '{SaveHeaderEntryNameCurrent}' (current ER) and '{SaveHeaderEntryNameLegacy}' (pre-DLC / fixture). Found entries: {foundNames}
+# EldenRingSave.cs
+EldenRing_FileTooSmall	Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.
+# EldenRingSave.cs
+EldenRing_SlotInactive	Slot {slotIndex} is inactive — cannot edit an empty slot. Create a character in-game first.
+# EldenRingSave.cs
+EldenRing_MagicOffsetOutside	Discovered magic offset 0x{magicOffset:X} is outside the slot body (slot size 0x{slotBody.Length:X}). The GA-items walk likely hit an unknown handle type. Bisect against a real save.
+# EldenRingSave.cs
+EldenRing_VerifyFileTooSmall	Post-write verify: file is too small ({verifyBytes.Length} bytes) — expected at least {MinimumFileSize}.
+# EldenRingSave.cs
+EldenRing_VerifyReReadFailed	Post-write verify: slot {slotIndex} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.
+# EldenRingSave.cs
+EldenRing_VerifyByteDrift	Post-write verify: unexpected byte drift in slot {slotIndex} body at offset 0x{i:X} (pre=0x{preSlot[i]:X2}, post=0x{postSlot[i]:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.

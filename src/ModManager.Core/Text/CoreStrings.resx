@@ -533,4 +533,21 @@ Settings -&gt; Restore points.</value></data>
   <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>No save folder set for this game yet. Set one above and snapshots can start covering it.</value></data>
   <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.</value></data>
   <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.</value></data>
+  <data name="Bnd4_BufferTooSmall" xml:space="preserve"><value>BND4 buffer is too small to contain a header (got {0} bytes, need at least {1}).</value></data>
+  <data name="Bnd4_NotAContainer" xml:space="preserve"><value>Not a BND4 container — expected magic 'BND4', got '{0}'.</value></data>
+  <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 file_count is negative: {0}.</value></data>
+  <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 file_header_offset 0x{0:X} is outside the buffer (length {1}).</value></data>
+  <data name="Bnd4_EntryTableDoesNotFit" xml:space="preserve"><value>BND4 file_count {0} at stride 0x{1:X} requires entry table through 0x{2:X}, but buffer is only {3} bytes.</value></data>
+  <data name="Bnd4_EntryDataOutside" xml:space="preserve"><value>BND4 entry {0} data range (offset 0x{1:X}, size 0x{2:X}) is outside the buffer (length {3}, stride 0x{4:X}).</value></data>
+  <data name="Bnd4_EntryNotFound" xml:space="preserve"><value>BND4 entry '{0}' not found. Found entries: {1}</value></data>
+  <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4 entry {0} name_offset 0x{1:X} is outside the buffer (length {2}).</value></data>
+  <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>BND4 entry {0} name at 0x{1:X} is not null-terminated within the buffer (length {2}).</value></data>
+  <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>BND4 entry for the save-header section not found. Tried '{0}' (current ER) and '{1}' (pre-DLC / fixture). Found entries: {2}</value></data>
+  <data name="EldenRing_FileTooSmall" xml:space="preserve"><value>Save file is too small ({0} bytes) to be a valid Elden Ring .sl2 — expected at least {1}.</value></data>
+  <data name="EldenRing_SlotInactive" xml:space="preserve"><value>Slot {0} is inactive — cannot edit an empty slot. Create a character in-game first.</value></data>
+  <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>Discovered magic offset 0x{0:X} is outside the slot body (slot size 0x{1:X}). The GA-items walk likely hit an unknown handle type. Bisect against a real save.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall" xml:space="preserve"><value>Post-write verify: file is too small ({0} bytes) — expected at least {1}.</value></data>
+  <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Post-write verify: slot {0} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.</value></data>
+  <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Post-write verify: {0} mismatch — wrote {1}, read back {2}.</value></data>
+  <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Post-write verify: unexpected byte drift in slot {0} body at offset 0x{1:X} (pre=0x{2:X2}, post=0x{3:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.</value></data>
 </root>

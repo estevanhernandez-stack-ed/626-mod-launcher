@@ -404,7 +404,7 @@ public sealed partial class SavesDialog : ContentDialog
                         // Log every failure to Debug for dev-build visibility; keep iterating so partial reads still populate.
                         var fileName = System.IO.Path.GetFileName(savePath);
                         // Debug keeps the CLR type for root-causing; the user-facing copy doesn't (F-063).
-                        System.Diagnostics.Debug.WriteLine($"[SavesDialog] ReadCharacters failed: {fileName}: {ex.GetType().Name} — {ex.Message}");
+                        System.Diagnostics.Debug.WriteLine($"[SavesDialog] ReadCharacters failed: {fileName}: {ModManager.Core.Text.CoreTextLog.Describe(ex)}");
                         firstReadError ??= $"Couldn't read {fileName} — {ex.Message}";
                         continue;
                     }

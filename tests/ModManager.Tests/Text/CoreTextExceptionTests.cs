@@ -106,6 +106,21 @@ public class CoreTextExceptionTests
         Assert.Equal(thrown.ToString(), CoreTextLog.ComposeChain(thrown));
     }
 
+    [Fact]
+    public void The_invalid_data_stand_in_keeps_its_base_type_and_logs_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var e = new CoreInvalidDataException("CoreText_ProbeError", ["Alpha"]);
+
+        Assert.IsAssignableFrom<IOException>(e);
+        Assert.Equal("[Couldn't probe Alpha.]", e.Message);
+        Assert.Equal("Couldn't probe Alpha.", e.EnglishMessage);
+        Assert.Equal("CoreText_ProbeError", e.TextKey);
+        Assert.Equal(new object?[] { "Alpha" }, e.TextArgs);
+        Assert.StartsWith("ModManager.Core.Text.CoreInvalidDataException: Couldn't probe Alpha. [CoreText_ProbeError]", CoreTextLog.Describe(e));
+    }
+
     private static Exception Wrap()
     {
         try { ThrowCore(); }

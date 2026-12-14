@@ -1,4 +1,5 @@
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.SaveEditor.FromSoft;
 
@@ -78,8 +79,7 @@ public static class Bnd4Reader
 
         if (bytes.Length < MinHeaderBytes)
         {
-            throw new InvalidDataException(
-                $"BND4 buffer is too small to contain a header (got {bytes.Length} bytes, need at least {MinHeaderBytes}).");
+            throw new CoreInvalidDataException("Bnd4_BufferTooSmall", [bytes.Length, MinHeaderBytes]);
         }
 
         // Magic check.
@@ -87,8 +87,7 @@ public static class Bnd4Reader
             || bytes[2] != Bnd4Magic[2] || bytes[3] != Bnd4Magic[3])
         {
             var actual = Encoding.ASCII.GetString(bytes, 0, 4);
-            throw new InvalidDataException(
-                $"Not a BND4 container — expected magic 'BND4', got '{actual}'.");
+            throw new CoreInvalidDataException("Bnd4_NotAContainer", [actual]);
         }
 
         int fileCount = BitConverter.ToInt32(bytes, FileCountOffset);
@@ -96,7 +95,7 @@ public static class Bnd4Reader
 
         if (fileCount < 0)
         {
-            throw new InvalidDataException($"BND4 file_count is negative: {fileCount}.");
+            throw new CoreInvalidDataException("Bnd4_FileCountNegative", [fileCount]);
         }
 
         // Detect per-entry stride. file_header_size at 0x20 IS the stride in real ER saves;
@@ -116,16 +115,13 @@ public static class Bnd4Reader
         // file_header_offset must land inside the buffer, and the full entry table must fit.
         if (fileHeaderOffset < 0 || fileHeaderOffset > bytes.Length)
         {
-            throw new InvalidDataException(
-                $"BND4 file_header_offset 0x{fileHeaderOffset:X} is outside the buffer (length {bytes.Length}).");
+            throw new CoreInvalidDataException("Bnd4_HeaderOffsetOutside", [fileHeaderOffset, bytes.Length]);
         }
 
         long entryTableEnd = fileHeaderOffset + (long)fileCount * entryStride;
         if (entryTableEnd > bytes.Length)
         {
-            throw new InvalidDataException(
-                $"BND4 file_count {fileCount} at stride 0x{entryStride:X} requires entry table " +
-                $"through 0x{entryTableEnd:X}, but buffer is only {bytes.Length} bytes.");
+            throw new CoreInvalidDataException("Bnd4_EntryTableDoesNotFit", [fileCount, entryStride, entryTableEnd, bytes.Length]);
         }
 
         int dataSizeFieldOff = entryStride == Stride32 ? Entry32DataSize : Entry40DataSize;
@@ -155,9 +151,7 @@ public static class Bnd4Reader
                 || dataSize > bytes.Length
                 || dataOffset + dataSize > bytes.Length)
             {
-                throw new InvalidDataException(
-                    $"BND4 entry {i} data range (offset 0x{dataOffset:X}, size 0x{dataSize:X}) " +
-                    $"is outside the buffer (length {bytes.Length}, stride 0x{entryStride:X}).");
+                throw new CoreInvalidDataException("Bnd4_EntryDataOutside", [i, dataOffset, dataSize, bytes.Length, entryStride]);
             }
 
             string name = ReadUtf16Name(bytes, nameOffset, entryIndex: i);
@@ -187,8 +181,7 @@ public static class Bnd4Reader
         }
 
         var foundNames = string.Join(", ", entries.Select(e => e.Name));
-        throw new InvalidDataException(
-            $"BND4 entry '{name}' not found. Found entries: {foundNames}");
+        throw new CoreInvalidDataException("Bnd4_EntryNotFound", [name, foundNames]);
     }
 
     /// <summary>
@@ -201,9 +194,7 @@ public static class Bnd4Reader
     {
         if (nameOffset < 0 || nameOffset > bytes.Length)
         {
-            throw new InvalidDataException(
-                $"BND4 entry {entryIndex} name_offset 0x{nameOffset:X} is outside the buffer " +
-                $"(length {bytes.Length}).");
+            throw new CoreInvalidDataException("Bnd4_NameOffsetOutside", [entryIndex, nameOffset, bytes.Length]);
         }
 
         // Scan for a 16-bit null. Each step is 2 bytes; we need both bytes to read.
@@ -216,9 +207,7 @@ public static class Bnd4Reader
 
         if (end + 1 >= bytes.Length)
         {
-            throw new InvalidDataException(
-                $"BND4 entry {entryIndex} name at 0x{nameOffset:X} is not null-terminated " +
-                $"within the buffer (length {bytes.Length}).");
+            throw new CoreInvalidDataException("Bnd4_NameNotTerminated", [entryIndex, nameOffset, bytes.Length]);
         }
 
         int byteLength = end - nameOffset;

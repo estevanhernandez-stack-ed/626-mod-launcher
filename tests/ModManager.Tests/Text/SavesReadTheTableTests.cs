@@ -1,6 +1,9 @@
 using System.IO.Compression;
+using System.Text;
 using ModManager.Core;
+using ModManager.Core.SaveEditor.FromSoft;
 using ModManager.Core.Text;
+using ModManager.Tests.SaveEditor.FromSoft;
 
 namespace ModManager.Tests.Text;
 
@@ -175,5 +178,97 @@ public class SavesReadTheTableTests
             SaveListingEmptyState.MessageFor(folderSet: true, declaresTypes: false));
         Assert.Equal("[No save files of this game's known types in this folder. Check the folder above " + Dash + " snapshots still cover everything in it.]",
             SaveListingEmptyState.MessageFor(folderSet: true, declaresTypes: true));
+    }
+
+    private static byte[] Bnd4(int length, int fileCount = 0, long headerOffset = 0x40, string magic = "BND4")
+    {
+        var b = new byte[length];
+        Encoding.ASCII.GetBytes(magic).CopyTo(b, 0);
+        BitConverter.TryWriteBytes(b.AsSpan(0x0C, 4), fileCount);
+        BitConverter.TryWriteBytes(b.AsSpan(0x10, 8), headerOffset);
+        return b;
+    }
+
+    private static byte[] Bnd4OneEntry(long dataOffset, long dataSize, int nameOffset)
+    {
+        var b = Bnd4(256, fileCount: 1);
+        BitConverter.TryWriteBytes(b.AsSpan(0x40 + 0x10, 8), dataSize);
+        BitConverter.TryWriteBytes(b.AsSpan(0x40 + 0x18, 8), dataOffset);
+        BitConverter.TryWriteBytes(b.AsSpan(0x40 + 0x24, 4), nameOffset);
+        return b;
+    }
+
+    private static string Bnd4Message(byte[] bytes) => Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes)).Message;
+
+    [Fact]
+    public void The_bnd4_diagnostics_read_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[BND4 buffer is too small to contain a header (got 8 bytes, need at least 24).]", Bnd4Message(new byte[8]));
+        Assert.Equal("[Not a BND4 container " + Dash + " expected magic 'BND4', got 'XXXX'.]", Bnd4Message(Bnd4(0x40, magic: "XXXX")));
+        Assert.Equal("[BND4 file_count is negative: -5.]", Bnd4Message(Bnd4(0x40, fileCount: -5)));
+        Assert.Equal("[BND4 file_header_offset 0x1000 is outside the buffer (length 64).]", Bnd4Message(Bnd4(0x40, headerOffset: 0x1000)));
+        Assert.Equal("[BND4 file_count 10 at stride 0x28 requires entry table through 0x1D0, but buffer is only 64 bytes.]",
+            Bnd4Message(Bnd4(0x40, fileCount: 10)));
+        Assert.Equal("[BND4 entry 0 data range (offset 0x1000, size 0x10) is outside the buffer (length 256, stride 0x28).]",
+            Bnd4Message(Bnd4OneEntry(0x1000, 0x10, 0)));
+        Assert.Equal("[BND4 entry 0 name_offset 0x7FFFFFFF is outside the buffer (length 256).]",
+            Bnd4Message(Bnd4OneEntry(0, 0, int.MaxValue)));
+        Assert.Equal("[BND4 entry 0 name at 0xFF is not null-terminated within the buffer (length 256).]",
+            Bnd4Message(Bnd4OneEntry(0, 0, 255)));
+        var entries = new List<Bnd4Entry> { new("A", 0x100, 0x10), new("BB", 0x200, 0x10) };
+        Assert.Equal("[BND4 entry 'USER_DATA011' not found. Found entries: A, BB]",
+            Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011")).Message);
+    }
+
+    private static string ErFile(string prefix, byte[] bytes)
+    {
+        var path = Path.Combine(TestSupport.TempDir(prefix), "ER0000.sl2");
+        File.WriteAllBytes(path, bytes);
+        return path;
+    }
+
+    private static CharacterEdit AnEdit(byte stat = 10) => new("X", 1u, stat, stat, stat, stat, stat, stat, stat, stat);
+
+    [Fact]
+    public void The_elden_ring_refusals_read_the_table()
+    {
+        using var _ = Pseudo();
+        var small = ErFile("rt-er-small-", new byte[100]);
+        const string tooSmall = "[Save file is too small (100 bytes) to be a valid Elden Ring .sl2 " + Dash + " expected at least 26608560.]";
+        Assert.Equal(tooSmall, Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ReadCharacters(small)).Message);
+        Assert.Equal(tooSmall, Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.WriteEdit(small, 0, AnEdit())).Message);
+
+        var noHeader = new List<Bnd4Entry> { new("USER_DATA000", 0x100, 0x10), new("OTHER", 0x200, 0x10) };
+        Assert.Equal("[BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
+            + "Found entries: USER_DATA000, OTHER]",
+            Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(noHeader)).Message);
+
+        var inactive = ErFile("rt-er-inactive-", EldenRingFixture.BuildEmptySave());
+        Assert.Equal("[Slot 0 is inactive " + Dash + " cannot edit an empty slot. Create a character in-game first.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => EldenRingSave.WriteEdit(inactive, 0, AnEdit())).Message);
+
+        Assert.Equal("[Discovered magic offset 0xA1CF is outside the slot body (slot size 0xA020). "
+            + "The GA-items walk likely hit an unknown handle type. Bisect against a real save.]",
+            Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.DiscoverMagicOffset(new byte[0xA020])).Message);
+
+        var zero = ErFile("rt-er-zero-", EldenRingFixture.BuildSaveWithOneCharacter(1000u, 10, 10, 10, 10, 10, 10, 10, 10));
+        Assert.Equal("[Post-write verify: slot 0 failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.]",
+            Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.WriteEdit(zero, 0, AnEdit(stat: 0))).Message);
+    }
+
+    // The post-write verify lines can't be reached from a public entry point, so the table is read directly.
+    [Fact]
+    public void The_elden_ring_post_write_verify_sentences_read_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[Post-write verify: file is too small (100 bytes) " + Dash + " expected at least 26608560.]",
+            CoreText.Format("EldenRing_VerifyFileTooSmall", 100, 26608560));
+        foreach (var field in new[] { "Runes", "Vig", "Mnd", "End", "Str", "Dex", "Int", "Fai", "Arc" })
+            Assert.Equal($"[Post-write verify: {field} mismatch " + Dash + " wrote 5, read back 6.]",
+                CoreText.Format("EldenRing_VerifyMismatch", field, 5, 6));
+        Assert.Equal("[Post-write verify: unexpected byte drift in slot 2 body at offset 0x1F (pre=0x0A, post=0xFF). "
+            + "The write touched bytes outside the edit's mask " + Dash + " the file may be corrupt.]",
+            CoreText.Format("EldenRing_VerifyByteDrift", 2, 31, (byte)10, (byte)255));
     }
 }

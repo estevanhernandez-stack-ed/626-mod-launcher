@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using ModManager.Core;
+using ModManager.Core.Text;
 using ModManager.Core.Characters;
 using ModManager.Core.SaveEditor.FromSoft;
 using ModManager.Tests.SaveEditor.FromSoft;
@@ -385,7 +386,7 @@ public class SavesEnglishPinsTests
         return b;
     }
 
-    private static string Bnd4Message(byte[] bytes) => Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes)).Message;
+    private static string Bnd4Message(byte[] bytes) => Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes)).Message;
 
     [Fact]
     public void Bnd4_buffer_too_small_for_a_header()
@@ -428,7 +429,7 @@ public class SavesEnglishPinsTests
     {
         var entries = new List<Bnd4Entry> { new("A", 0x100, 0x10), new("BB", 0x200, 0x10) };
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011"));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011"));
 
         Assert.Equal("BND4 entry 'USER_DATA011' not found. Found entries: A, BB", ex.Message);
     }
@@ -451,7 +452,7 @@ public class SavesEnglishPinsTests
     {
         var entries = new List<Bnd4Entry> { new("USER_DATA000", 0x100, 0x10), new("OTHER", 0x200, 0x10) };
 
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(entries));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(entries));
 
         Assert.Equal("BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
             + "Found entries: USER_DATA000, OTHER", ex.Message);
@@ -462,7 +463,7 @@ public class SavesEnglishPinsTests
     {
         var path = ErFile("pin-er-small-read-", new byte[100]);
 
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.ReadCharacters(path));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ReadCharacters(path));
 
         Assert.Equal("Save file is too small (100 bytes) to be a valid Elden Ring .sl2 " + Dash + " expected at least 26608560.", ex.Message);
     }
@@ -472,7 +473,7 @@ public class SavesEnglishPinsTests
     {
         var path = ErFile("pin-er-small-write-", new byte[100]);
 
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit()));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit()));
 
         Assert.Equal("Save file is too small (100 bytes) to be a valid Elden Ring .sl2 " + Dash + " expected at least 26608560.", ex.Message);
     }
@@ -502,7 +503,7 @@ public class SavesEnglishPinsTests
     {
         var path = ErFile("pin-er-inactive-", EldenRingFixture.BuildEmptySave());
 
-        var ex = Assert.Throws<InvalidOperationException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit()));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit()));
 
         Assert.Equal("Slot 0 is inactive " + Dash + " cannot edit an empty slot. Create a character in-game first.", ex.Message);
     }
@@ -511,7 +512,7 @@ public class SavesEnglishPinsTests
     public void EldenRing_the_ga_items_walk_leaves_the_slot_body()
     {
         // 5120 empty 8-byte entries from 0x20 end at 0xA020; the anchor lands 0x1AF past that, beyond a body that short.
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.DiscoverMagicOffset(new byte[0xA020]));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.DiscoverMagicOffset(new byte[0xA020]));
 
         Assert.Equal("Discovered magic offset 0xA1CF is outside the slot body (slot size 0xA020). "
             + "The GA-items walk likely hit an unknown handle type. Bisect against a real save.", ex.Message);
@@ -522,8 +523,24 @@ public class SavesEnglishPinsTests
     {
         var path = ErFile("pin-er-zero-", EldenRingFixture.BuildSaveWithOneCharacter(1000u, 10, 10, 10, 10, 10, 10, 10, 10));
 
-        var ex = Assert.Throws<InvalidDataException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit(stat: 0)));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.WriteEdit(path, 0, AnEdit(stat: 0)));
 
         Assert.Equal("Post-write verify: slot 0 failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.", ex.Message);
     }
+
+    // The nine verify-mismatch sentences differ only in the stat abbreviation, which the table takes as a hole, so the
+    // ledger cannot reproduce them from source; each is pinned here in today's English instead.
+    [Theory]
+    [InlineData("Runes")]
+    [InlineData("Vig")]
+    [InlineData("Mnd")]
+    [InlineData("End")]
+    [InlineData("Str")]
+    [InlineData("Dex")]
+    [InlineData("Int")]
+    [InlineData("Fai")]
+    [InlineData("Arc")]
+    public void EldenRing_post_write_verify_names_the_stat_that_did_not_land(string field)
+        => Assert.Equal($"Post-write verify: {field} mismatch " + Dash + " wrote 5, read back 6.",
+            CoreText.FormatInvariant("EldenRing_VerifyMismatch", field, 5, 6));
 }
