@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -123,13 +124,11 @@ public static class DataDirMoveJournal
 
     /// <summary>The line the player sees for a record that needs them.</summary>
     public static string NeedsYouMessage(DataDirMoveRecord r, string gameName)
-        => $"A change to {gameName}'s folders was interrupted, and its launcher data is in both {r.From} and {r.To}. "
-           + $"The game still uses {r.From}. Nothing was moved or deleted; if {r.To} is the copy you want, "
-           + "open the game's setup and point it there.";
+        => CoreText.Format("DataDirMoveJournal_NeedsYou", gameName, r.From, r.To);
 
     /// <summary>The line the player sees when an interrupted save was finished.</summary>
     public static string FinishedMessage(DataDirMoveRecord r, string gameName)
-        => $"Finished an interrupted change to {gameName}: its launcher data is in {r.To}.";
+        => CoreText.Format("DataDirMoveJournal_Finished", gameName, r.To);
 
     private static bool Same(string? a, string? b)
     {

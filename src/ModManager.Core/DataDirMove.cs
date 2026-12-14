@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>How a data-dir move will be carried out.</summary>
@@ -64,8 +66,7 @@ public static class DataDirMove
             {
                 From = src, To = dst, Kind = DataDirMoveKind.Nothing,
                 FileCount = fileCount, TotalBytes = bytes,
-                Refusal = "There is already launcher data in that location. Move or remove it first — "
-                          + "merging two data folders would leave no way to tell the two games' files apart.",
+                Refusal = CoreText.Get("DataDirMove_AlreadyLauncherData"),
             };
 
         var sameVolume = string.Equals(
@@ -136,8 +137,13 @@ public static class DataDirMove
             {
                 if (Directory.Exists(staging)) Directory.Delete(staging, recursive: true);
                 CopyTreeReporting(plan.From, staging, progress);
-                if (!Verify(plan.From, staging, out var mismatch))
-                    throw new IOException("The copy did not match the original: " + mismatch);
+                if (Verify(plan.From, staging) is { } mismatch)
+                    throw mismatch.Kind switch
+                    {
+                        MismatchKind.Missing => new CoreIOException("DataDirMove_Mismatch_Missing", [mismatch.Rel]),
+                        MismatchKind.DifferentSize => new CoreIOException("DataDirMove_Mismatch_DifferentSize", [mismatch.Rel]),
+                        _ => new CoreIOException("DataDirMove_Mismatch_ExtraFiles", []),
+                    };
 
                 Directory.CreateDirectory(Path.GetDirectoryName(plan.To)!);
                 // Plan guarantees the target is EMPTY if it exists at all (a non-empty one is refused
@@ -175,8 +181,7 @@ public static class DataDirMove
             return new DataDirMoveResult
             {
                 Moved = false, SourceRemoved = false,
-                Error = "One of these files is in use, so nothing was moved. Close the game and any "
-                        + "tool that has its folder open, then try again.",
+                Error = CoreText.Get("DataDirMove_InUse"),
             };
         }
         catch (Exception e)
@@ -233,7 +238,9 @@ public static class DataDirMove
     /// all. Stated here rather than implied away, so no caller reads "verify" as a guarantee this
     /// does not provide.</para>
     /// </summary>
-    private static bool Verify(string from, string to, out string mismatch)
+    private enum MismatchKind { Missing, DifferentSize, ExtraFiles }
+
+    private static (MismatchKind Kind, string? Rel)? Verify(string from, string to)
     {
         var a = Directory.GetFiles(from, "*", SearchOption.AllDirectories)
             .ToDictionary(f => Path.GetRelativePath(from, f), f => new FileInfo(f).Length, StringComparer.OrdinalIgnoreCase);
@@ -242,13 +249,12 @@ public static class DataDirMove
 
         foreach (var (rel, len) in a)
         {
-            if (!b.TryGetValue(rel, out var copied)) { mismatch = rel + " is missing."; return false; }
-            if (copied != len) { mismatch = rel + " is a different size."; return false; }
+            if (!b.TryGetValue(rel, out var copied)) return (MismatchKind.Missing, rel);
+            if (copied != len) return (MismatchKind.DifferentSize, rel);
         }
-        if (b.Count != a.Count) { mismatch = "the copy has extra files."; return false; }
+        if (b.Count != a.Count) return (MismatchKind.ExtraFiles, null);
 
-        mismatch = "";
-        return true;
+        return null;
     }
 
     /// <summary>The folders above <paramref name="path"/> that do not exist yet, nearest first - the
@@ -311,8 +317,8 @@ public static class DataDirMove
     internal static string? SpaceRefusal(long payloadBytes, SpaceCheck.Result space)
     {
         if (space.Ok || space.AvailableBytes < 0) return null;
-        return $"Moving {Mb(payloadBytes)} to {space.VolumeRoot} needs {Mb(space.RequiredBytes)} free, "
-               + $"and there is {Mb(space.AvailableBytes)}. Free up some space and try again.";
+        return CoreText.Format("DataDirMove_NotEnoughSpace",
+            Mb(payloadBytes), space.VolumeRoot, Mb(space.RequiredBytes), Mb(space.AvailableBytes));
     }
 
     private static string Mb(long bytes) => $"{bytes / 1024.0 / 1024.0:N0} MB";

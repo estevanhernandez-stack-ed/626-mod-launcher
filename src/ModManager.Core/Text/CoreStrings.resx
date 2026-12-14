@@ -623,4 +623,18 @@ Settings -&gt; Restore points.</value></data>
   <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 can't list "{0}" in Plugins.txt yet: its name has characters outside plain English letters and numbers.</value></data>
   <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>Close {0} first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
   <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>Close the game first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
+  <data name="RegistrationChange_IdCannotChange" xml:space="preserve"><value>A game's id cannot change once it is registered — it is how the launcher finds this game's disabled mods, profiles, and installed tools. Rename the game instead; the id stays as it is.</value></data>
+  <data name="RegistrationChange_GameRootRequired" xml:space="preserve"><value>A game folder is required — the launcher keeps this game's disabled mods and installed tools next to it.</value></data>
+  <data name="RegistrationChange_NoFolderAt" xml:space="preserve"><value>There is no folder at {0}.</value></data>
+  <data name="RegistrationChange_ModPathBlank" xml:space="preserve"><value>A mod folder can't be blank. Type the folder your mods go in, relative to the game folder — or "." if they sit in the game folder itself.</value></data>
+  <data name="RegistrationChange_EngineChange" xml:space="preserve"><value>Changing the engine from '{0}' to '{1}' changes which defaults this game is compared against, so it can change whether future definition updates reach it.</value></data>
+  <data name="RegistrationChange_GameRootNote" xml:space="preserve"><value>Changing the game folder does not re-check how this game launches. Use Re-detect afterwards if the Launch button stops working.</value></data>
+  <data name="DataDirMove_AlreadyLauncherData" xml:space="preserve"><value>There is already launcher data in that location. Move or remove it first — merging two data folders would leave no way to tell the two games' files apart.</value></data>
+  <data name="DataDirMove_InUse" xml:space="preserve"><value>One of these files is in use, so nothing was moved. Close the game and any tool that has its folder open, then try again.</value></data>
+  <data name="DataDirMove_NotEnoughSpace" xml:space="preserve"><value>Moving {0} to {1} needs {2} free, and there is {3}. Free up some space and try again.</value></data>
+  <data name="DataDirMove_Mismatch_Missing" xml:space="preserve"><value>The copy did not match the original: {0} is missing.</value></data>
+  <data name="DataDirMove_Mismatch_DifferentSize" xml:space="preserve"><value>The copy did not match the original: {0} is a different size.</value></data>
+  <data name="DataDirMove_Mismatch_ExtraFiles" xml:space="preserve"><value>The copy did not match the original: the copy has extra files.</value></data>
+  <data name="DataDirMoveJournal_NeedsYou" xml:space="preserve"><value>A change to {0}'s folders was interrupted, and its launcher data is in both {1} and {2}. The game still uses {1}. Nothing was moved or deleted; if {2} is the copy you want, open the game's setup and point it there.</value></data>
+  <data name="DataDirMoveJournal_Finished" xml:space="preserve"><value>Finished an interrupted change to {0}: its launcher data is in {1}.</value></data>
 </root>

@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>What saving an edit would actually do. Produced by <see cref="RegistrationChange.Plan"/>.</summary>
@@ -106,9 +108,7 @@ public static class RegistrationChange
         // orphans every disabled mod, profile, and installed tool — silently, from what may have
         // looked like a cosmetic rename. An edit may never do this.
         if (!string.Equals(stored.Id, proposed.Id, StringComparison.Ordinal))
-            blockers.Add("A game's id cannot change once it is registered — it is how the launcher "
-                         + "finds this game's disabled mods, profiles, and installed tools. Rename the "
-                         + "game instead; the id stays as it is.");
+            blockers.Add(CoreText.Get("RegistrationChange_IdCannotChange"));
 
         if (!SameExtensions(stored.FileExtensions, proposed.FileExtensions))
             changed.Add(GameEntry.UserSetFileExtensions);
@@ -131,10 +131,9 @@ public static class RegistrationChange
         // mods into the launcher's install folder, with CanSave true and no blocker. A pasted or
         // half-typed folder is the likeliest error a repair surface will ever see.
         if (string.IsNullOrWhiteSpace(proposed.GameRoot))
-            blockers.Add("A game folder is required — the launcher keeps this game's disabled mods "
-                         + "and installed tools next to it.");
+            blockers.Add(CoreText.Get("RegistrationChange_GameRootRequired"));
         else if (rootChanged && !Directory.Exists(proposed.GameRoot))
-            blockers.Add($"There is no folder at {proposed.GameRoot}.");
+            blockers.Add(CoreText.Format("RegistrationChange_NoFolderAt", proposed.GameRoot));
 
         // A BLANK MOD FOLDER IS NEVER A CHOICE. An empty relative path resolves to the game root
         // (Scanner.LocationAbs is a Path.Combine), so clearing the box would quietly make the whole
@@ -147,8 +146,7 @@ public static class RegistrationChange
             if (string.IsNullOrWhiteSpace(proposed.ModLocations[i].Path)
                 && !(i < stored.ModLocations.Count && string.IsNullOrWhiteSpace(stored.ModLocations[i].Path)))
             {
-                blockers.Add("A mod folder can't be blank. Type the folder your mods go in, relative to "
-                             + "the game folder — or \".\" if they sit in the game folder itself.");
+                blockers.Add(CoreText.Get("RegistrationChange_ModPathBlank"));
                 break;
             }
 
@@ -169,9 +167,7 @@ public static class RegistrationChange
         // whether future manifest corrections reach this game. Report it; the user decides.
         var engineChanged = !string.Equals(stored.Engine ?? "", proposed.Engine ?? "", StringComparison.OrdinalIgnoreCase);
         if (engineChanged)
-            notes.Add($"Changing the engine from '{stored.Engine}' to '{proposed.Engine}' changes which "
-                      + "defaults this game is compared against, so it can change whether future "
-                      + "definition updates reach it.");
+            notes.Add(CoreText.Format("RegistrationChange_EngineChange", stored.Engine, proposed.Engine));
 
         // A game folder is not the only place the old folder is written down. ModEngineConfig is an
         // ABSOLUTE path and ModEngine2Listing.Applies gates on File.Exists of it, so correcting a
@@ -182,8 +178,7 @@ public static class RegistrationChange
         // re-opening the false-pin hazard this whole surface exists to close. So: say it, and let the
         // user reach for Re-detect deliberately.
         if (changed.Contains(GameEntry.UserSetGameRoot))
-            notes.Add("Changing the game folder does not re-check how this game launches. Use "
-                      + "Re-detect afterwards if the Launch button stops working.");
+            notes.Add(CoreText.Get("RegistrationChange_GameRootNote"));
 
         DataDirMovePlan? move = null;
         if (rootChanged && blockers.Count == 0)

@@ -534,3 +534,20 @@ PluginsTxt_UnsafeName	626 can't list \"{name}\" in Plugins.txt yet: its name has
 PluginsTxt_CloseGameNamed	Close {gameName} first. It rewrites its plugin list when it exits, and that would undo this change.
 # PluginsTxtSync.cs
 PluginsTxt_CloseGame	Close the game first. It rewrites its plugin list when it exits, and that would undo this change.
+# RegistrationChange.cs
+RegistrationChange_IdCannotChange	A game's id cannot change once it is registered — it is how the launcher finds this game's disabled mods, profiles, and installed tools. Rename the game instead; the id stays as it is.
+RegistrationChange_GameRootRequired	A game folder is required — the launcher keeps this game's disabled mods and installed tools next to it.
+RegistrationChange_NoFolderAt	There is no folder at {proposed.GameRoot}.
+RegistrationChange_ModPathBlank	A mod folder can't be blank. Type the folder your mods go in, relative to the game folder — or \".\" if they sit in the game folder itself.
+RegistrationChange_EngineChange	Changing the engine from '{stored.Engine}' to '{proposed.Engine}' changes which defaults this game is compared against, so it can change whether future definition updates reach it.
+RegistrationChange_GameRootNote	Changing the game folder does not re-check how this game launches. Use Re-detect afterwards if the Launch button stops working.
+# DataDirMove.cs
+DataDirMove_AlreadyLauncherData	There is already launcher data in that location. Move or remove it first — merging two data folders would leave no way to tell the two games' files apart.
+DataDirMove_InUse	One of these files is in use, so nothing was moved. Close the game and any tool that has its folder open, then try again.
+DataDirMove_NotEnoughSpace	Moving {Mb(payloadBytes)} to {space.VolumeRoot} needs {Mb(space.RequiredBytes)} free, and there is {Mb(space.AvailableBytes)}. Free up some space and try again.
+DataDirMove_Mismatch_Missing	The copy did not match the original: {rel} is missing.
+DataDirMove_Mismatch_DifferentSize	The copy did not match the original: {rel} is a different size.
+DataDirMove_Mismatch_ExtraFiles	The copy did not match the original: the copy has extra files.
+# DataDirMoveJournal.cs
+DataDirMoveJournal_NeedsYou	A change to {gameName}'s folders was interrupted, and its launcher data is in both {r.From} and {r.To}. The game still uses {r.From}. Nothing was moved or deleted; if {r.To} is the copy you want, open the game's setup and point it there.
+DataDirMoveJournal_Finished	Finished an interrupted change to {gameName}: its launcher data is in {r.To}.
