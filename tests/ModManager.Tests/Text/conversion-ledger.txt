@@ -644,3 +644,13 @@ PendingRestore_NotInBackup	This backup does not contain {gameId}, so there is no
 PendingRestore_Settings	Settings
 # SafeExtractPath.cs
 SafeExtract_Outside	This archive tries to write outside the folder it was given ({relativeEntry}). Refused.
+# BulkSnapshot.cs
+BulkSnapshot_Saved	Saved your current set as \"{profileName}\" — restore it from Profiles.
+# ToolRegistry.cs
+ToolRegistry_ReadFailed	Couldn't read tools.json: {e.Message}
+# ToolRegistry.cs
+ToolRegistry_Malformed	tools.json is malformed: {e.Message}
+# ArchiveReader.cs
+ArchiveReader_EntryNotFound	Archive entry not found: {entryName}
+# ArchiveReader.cs
+ArchiveReader_DestExists	The file '{destAbs}' already exists.

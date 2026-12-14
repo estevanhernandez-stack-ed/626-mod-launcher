@@ -1298,7 +1298,7 @@ public sealed partial class MainViewModel : ObservableObject
             {
                 foreach (var t in ToolRegistry.Load(_ctx.DataDir).Tools) Tools.Add(t);
             }
-            catch (InvalidDataException) { /* malformed tools.json — leave empty */ }
+            catch (ModManager.Core.Text.CoreInvalidDataException) { /* malformed tools.json — leave empty */ }
 
             // Derive missing-tools: catalog entries that apply to this game but aren't installed yet.
             MissingTools.Clear();

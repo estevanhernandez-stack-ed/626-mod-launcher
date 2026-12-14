@@ -40,7 +40,7 @@ public static class BulkSnapshot
     /// <summary>What the status line says after one is taken. Names the profile, because a snapshot the
     /// user cannot find is the same as no snapshot.</summary>
     public static string Reassurance(string profileName)
-        => $"Saved your current set as \"{profileName}\" — restore it from Profiles.";
+        => Text.CoreText.Format("BulkSnapshot_Saved", profileName);
 
     // Collapse whitespace and strip the characters a profile file name cannot carry. SafeProfileName
     // sanitises again at the write; this only keeps the DISPLAY sensible.

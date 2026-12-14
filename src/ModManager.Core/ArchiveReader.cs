@@ -1,5 +1,6 @@
 using SharpCompress.Archives;
 using SharpCompress.Common;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -53,11 +54,11 @@ public sealed class SharpCompressArchiveReader : IArchiveReader
             var want = NormalizeKey(entryName);
             var entry = _archive.Entries.FirstOrDefault(
                 e => !e.IsDirectory && e.Key is not null && NormalizeKey(e.Key) == want)
-                ?? throw new FileNotFoundException($"Archive entry not found: {entryName}");
+                ?? throw new CoreFileNotFoundException("ArchiveReader_EntryNotFound", [entryName], entryName);
 
             // Preserve the old ExtractToFile(overwrite:false) semantics exactly — refuse, don't clobber.
             if (!overwrite && File.Exists(destAbs))
-                throw new IOException($"The file '{destAbs}' already exists.");
+                throw new CoreIOException("ArchiveReader_DestExists", [destAbs]);
 
             var dir = Path.GetDirectoryName(destAbs);
             if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);

@@ -726,4 +726,10 @@ Settings -&gt; Restore points.</value></data>
   <data name="PendingRestore_Both" xml:space="preserve"><value>{0} and {1}</value></data>
   <data name="SafeExtract_Outside" xml:space="preserve"><value>This archive tries to write outside the folder it was given ({0}). Refused.</value></data>
   <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.</value></data>
+  <data name="Themes_ContrastBelowFloor" xml:space="preserve"><value>{0} on {1} is {2}:1 — below the 4.5:1 readability floor.</value></data>
+  <data name="BulkSnapshot_Saved" xml:space="preserve"><value>Saved your current set as "{0}" — restore it from Profiles.</value></data>
+  <data name="ToolRegistry_ReadFailed" xml:space="preserve"><value>Couldn't read tools.json: {0}</value></data>
+  <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json is malformed: {0}</value></data>
+  <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>Archive entry not found: {0}</value></data>
+  <data name="ArchiveReader_DestExists" xml:space="preserve"><value>The file '{0}' already exists.</value></data>
 </root>

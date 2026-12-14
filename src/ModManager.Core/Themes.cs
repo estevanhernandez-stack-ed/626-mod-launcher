@@ -210,7 +210,7 @@ public static class Themes
             // rgba strings) are skipped, never thrown, because the theme is already imported.
             if (!ColorContrast.TryRatio(t[fg], t[bg], out var ratio)) continue;
             if (ratio < 4.5)
-                warnings.Add($"{fg} on {bg} is {ratio.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}:1 — below the 4.5:1 readability floor.");
+                warnings.Add(Text.CoreText.Format("Themes_ContrastBelowFloor", fg, bg, ratio.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)));
         }
         return warnings;
     }

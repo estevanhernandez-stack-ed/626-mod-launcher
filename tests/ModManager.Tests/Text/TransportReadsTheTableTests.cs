@@ -299,4 +299,106 @@ public class TransportReadsTheTableTests
         Assert.Equal("[79 save files]", DescribePseudo(0, 79));
         Assert.Equal("[[12 mod files] and [79 save files]]", DescribePseudo(12, 79));
     }
+
+    // --- Themes, BulkSnapshot, ToolRegistry, ArchiveReader --------------------------------------------
+
+    private static Theme Murk()
+    {
+        var raw = new RawTheme { Tokens = new(Themes.BuiltinThemes[Themes.DefaultThemeId].Tokens) };
+        raw.Tokens["text"] = "#111111";
+        raw.Tokens["bg"] = "#111111";   // the same colour twice: a ratio of exactly 1.0
+        return Themes.NormalizeTheme("murk", raw)!;
+    }
+
+    [Fact]
+    public void The_contrast_line_reads_the_table_and_the_ratio_stays_1_0_under_de_DE()
+    {
+        var was = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+            using var table = CoreText.UseTable(new PseudoTable());
+        using var ui = new UiCultureScope("de-DE");
+            Assert.Contains("[text on bg is 1.0:1 \u2014 below the 4.5:1 readability floor.]", Themes.ContrastReport(Murk()));
+        }
+        finally { CultureInfo.CurrentCulture = was; }
+    }
+
+    [Fact]
+    public void The_bulk_snapshot_reassurance_reads_the_table_with_the_profile_name_inside()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var ui = new UiCultureScope("de-DE");
+        Assert.Equal("[Saved your current set as \"Before bulk change 1\" \u2014 restore it from Profiles.]",
+            BulkSnapshot.Reassurance("Before bulk change 1"));
+    }
+
+    [Fact]
+    public void ToolRegistry_malformed_reads_the_table_keeps_the_inner_and_is_a_CoreInvalidDataException()
+    {
+        var dir = TestSupport.TempDir("trt-tr-bad-");
+        File.WriteAllText(Path.Combine(dir, "tools.json"), "not json");
+
+        CoreInvalidDataException ex;
+        using (CoreText.UseTable(new PseudoTable()))
+        using (new UiCultureScope("de-DE"))
+            ex = Assert.ThrowsAny<CoreInvalidDataException>(() => ModManager.Core.Tools.ToolRegistry.Load(dir));
+        var inner = Assert.IsAssignableFrom<System.Text.Json.JsonException>(ex.InnerException);
+
+        Assert.Equal("[tools.json is malformed: " + inner.Message + "]", ex.Message);
+        Assert.Equal("tools.json is malformed: " + inner.Message, CoreTextLog.English(ex));
+    }
+
+    [Fact]
+    public void ToolRegistry_read_failure_reads_the_table_keeps_the_inner_and_is_a_CoreInvalidDataException()
+    {
+        var dir = TestSupport.TempDir("trt-tr-lock-");
+        var path = Path.Combine(dir, "tools.json");
+        File.WriteAllText(path, "{}");
+        using var hold = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
+
+        CoreInvalidDataException ex;
+        using (CoreText.UseTable(new PseudoTable()))
+        using (new UiCultureScope("de-DE"))
+            ex = Assert.ThrowsAny<CoreInvalidDataException>(() => ModManager.Core.Tools.ToolRegistry.Load(dir));
+        var inner = Assert.IsAssignableFrom<IOException>(ex.InnerException);
+
+        Assert.Equal("[Couldn't read tools.json: " + inner.Message + "]", ex.Message);
+        Assert.Equal("Couldn't read tools.json: " + inner.Message, CoreTextLog.English(ex));
+    }
+
+    [Fact]
+    public void ArchiveReader_entry_not_found_reads_the_table_and_keeps_its_type_and_file_name()
+    {
+        var dir = TestSupport.TempDir("trt-ar-miss-");
+        var zip = Path.Combine(dir, "pack.zip");
+        TestSupport.WriteZip(zip, ("real.pak", "x"));
+        using var h = new SharpCompressArchiveReader().Open(zip);
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var ui = new UiCultureScope("de-DE");
+        var ex = Assert.ThrowsAny<FileNotFoundException>(() => h.Extract("ghost.pak", Path.Combine(dir, "out.pak"), overwrite: true));
+
+        Assert.Equal("[Archive entry not found: ghost.pak]", ex.Message);
+        Assert.Equal("ghost.pak", ex.FileName);
+        Assert.Equal("Archive entry not found: ghost.pak", CoreTextLog.English(ex));
+    }
+
+    [Fact]
+    public void ArchiveReader_dest_exists_reads_the_table_and_keeps_its_type()
+    {
+        var dir = TestSupport.TempDir("trt-ar-exists-");
+        var zip = Path.Combine(dir, "pack.zip");
+        TestSupport.WriteZip(zip, ("mod.pak", "new"));
+        var dest = Path.Combine(dir, "mod.pak");
+        File.WriteAllText(dest, "existing");
+        using var h = new SharpCompressArchiveReader().Open(zip);
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var ui = new UiCultureScope("de-DE");
+        var ex = Assert.ThrowsAny<IOException>(() => h.Extract("mod.pak", dest, overwrite: false));
+
+        Assert.Equal($"[The file '{dest}' already exists.]", ex.Message);
+        Assert.Equal($"The file '{dest}' already exists.", CoreTextLog.English(ex));
+    }
 }

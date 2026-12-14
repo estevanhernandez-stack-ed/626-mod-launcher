@@ -29,6 +29,10 @@ public static class ErrorRemedy
     {
         HeldCopyCollisionException or HeldFolderLeftException or Plugins.PluginsTxtException
             or BaseGameFileException or OlderBuildOriginalException => CoreTextLog.English(e),
+        // A malformed or unreadable file wrapped in a keyed diagnostic (tools.json). Its message may quote an inner
+        // IOException's text, which is not a verdict on this failure, so it takes the default arm like the
+        // InvalidDataException it replaced.
+        Text.CoreInvalidDataException => string.Join(" ", Sentence(CoreTextLog.English(e)), CoreText.FormatInvariant("ErrorRemedy_TryAgainSuffix")),
         IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
             CoreText.FormatInvariant("ErrorRemedy_InUse"),
         IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") => // not-prose: matches Windows' own message text
@@ -54,6 +58,7 @@ public static class ErrorRemedy
         OlderBuildOriginalException => e.Message,
         // Win32 error codes discriminate first — exception MESSAGES are localized to the OS
         // language, so English fragments only serve as a fallback for non-Win32 IOExceptions.
+        Text.CoreInvalidDataException => string.Join(" ", Sentence(e.Message), CoreText.Get("ErrorRemedy_TryAgainSuffix")),
         IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
             CoreText.Get("ErrorRemedy_InUse"),
         IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") => // not-prose: matches Windows' own message text
