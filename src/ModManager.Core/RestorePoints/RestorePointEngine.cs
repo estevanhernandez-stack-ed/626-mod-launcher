@@ -1032,7 +1032,7 @@ public static partial class RestorePointEngine
 
         if (Directory.Exists(Path.Combine(gameArchiveDir, "data")))
             // A guard on the caller's own bug, caught by nothing: a plain InvalidOperationException, its sentence from the table.
-            throw new InvalidOperationException(CoreText.Format("RestorePoint_ArchiveDirPopulated", gameArchiveDir));
+            throw new CoreInvalidOperationException("RestorePoint_ArchiveDirPopulated", [gameArchiveDir]);
 
         Directory.CreateDirectory(gameArchiveDir);
 

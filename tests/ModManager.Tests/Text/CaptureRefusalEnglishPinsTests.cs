@@ -207,7 +207,7 @@ public class CaptureRefusalEnglishPinsTests : IDisposable
         var (_, game, _, _) = Fixture();
         var dir = Path.Combine(_root, "archive");
         Directory.CreateDirectory(Path.Combine(dir, "data"));
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => RestorePointEngine.CaptureGame(new GameCaptureInput(game, Scanner.GameContext(game), "modsActive"), dir));
         Assert.Equal($"Restore-point archive dir already populated: \"{dir}\". Capture requires a fresh directory.", ex.Message);
     }

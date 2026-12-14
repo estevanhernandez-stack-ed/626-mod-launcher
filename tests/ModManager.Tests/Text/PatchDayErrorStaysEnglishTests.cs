@@ -145,9 +145,11 @@ public class PatchDayErrorStaysEnglishTests : IDisposable
         var g = new GameEntry { Id = "t", GameName = "T", GameRoot = _root, DataDir = Path.Combine(_root, "d") };
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => RestorePointEngine.CaptureGame(new GameCaptureInput(g, Scanner.GameContext(g), "modsActive"), dir));
         Assert.Equal($"[Restore-point archive dir already populated: \"{dir}\". Capture requires a fresh directory.]", ex.Message);
+        // Keyed, so the error log and anything stored from it stay English under any UI language.
+        Assert.Equal($"Restore-point archive dir already populated: \"{dir}\". Capture requires a fresh directory.", CoreTextLog.English(ex));
     }
 
     [Fact]
