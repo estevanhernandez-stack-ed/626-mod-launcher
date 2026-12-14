@@ -1,4 +1,3 @@
-src/ModManager.Core/AppSettingsFile.cs	2
 src/ModManager.Core/ArchiveReader.cs	2
 src/ModManager.Core/BaseGameFiles.cs	3
 src/ModManager.Core/BulkSnapshot.cs	2
@@ -7,7 +6,7 @@ src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
 src/ModManager.Core/DataDirMoveJournal.cs	4
-src/ModManager.Core/EnginePresets.cs	23
+src/ModManager.Core/EnginePresets.cs	2
 src/ModManager.Core/EngineScan.cs	1
 src/ModManager.Core/FirstRunHints.cs	5
 src/ModManager.Core/FolderNames.cs	1
@@ -37,7 +36,7 @@ src/ModManager.Core/Nexus/NexusTokenSet.cs	1
 src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/Persistence/DamagedFiles.cs	3
-src/ModManager.Core/Persistence/RegistryStore.cs	4
+src/ModManager.Core/Persistence/RegistryStore.cs	3
 src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/RegistrationChange.cs	13

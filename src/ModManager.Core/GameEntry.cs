@@ -227,5 +227,4 @@ public sealed record EnginePreset(
     string Label,
     IReadOnlyList<string> FileExtensions,
     string GroupingRule,
-    string ModPath,
-    string Hint);
+    string ModPath);

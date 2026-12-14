@@ -97,7 +97,7 @@ public static class RegistryStore
         try
         {
             return JsonSerializer.Deserialize<GameRegistry>(File.ReadAllText(path), ReadOpts)
-                   ?? throw new JsonException("games.json is empty.");
+                   ?? throw new JsonException("games.json is empty."); // not-prose: inner of a wrapped refusal, never shown
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {

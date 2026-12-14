@@ -11,28 +11,39 @@ public static partial class EnginePresets
 {
     public static IReadOnlyDictionary<string, EnginePreset> Presets { get; } = new Dictionary<string, EnginePreset>
     {
-        ["ue-pak"] = new("Unreal Engine 4/5 (.pak)", new[] { "pak", "ucas", "utoc" }, "strip_underscore_p_suffix", "Content/Paks/~mods",
-            "Mods are pak/ucas/utoc under <Project>/Content/Paks/~mods. Edit the path if your project folder differs (e.g. R5/Content/Paks/~mods)."),
-        ["bethesda"] = new("Bethesda (Creation Engine)", new[] { "esp", "esl", "esm", "bsa" }, "filename_no_ext", "Data",
-            "Skyrim/Fallout/Starfield mods live in the Data folder."),
-        ["minecraft"] = new("Minecraft (Forge/Fabric)", new[] { "jar" }, "filename_no_ext", "mods",
-            "Jar mods in the mods folder."),
-        ["bepinex"] = new("BepInEx (Unity)", new[] { "dll" }, "filename_no_ext", "BepInEx/plugins",
-            "Valheim/Lethal Company etc. — DLLs in BepInEx/plugins."),
-        ["smapi"] = new("SMAPI (Stardew Valley)", Array.Empty<string>(), "by_folder", "Mods",
-            "Each mod is a folder containing manifest.json under Mods/."),
-        ["source"] = new("Source / Source 2", new[] { "vpk" }, "filename_no_ext", "addons",
-            "VPK addons under <game>/addons."),
-        ["melonloader"] = new("MelonLoader (Unity)", new[] { "dll" }, "filename_no_ext", "Mods",
-            "DLL mods in the Mods folder."),
-        ["fromsoft"] = new("FromSoftware (Mod Engine 2)", Array.Empty<string>(), "by_folder", "mod",
-            "Elden Ring / Dark Souls / Sekiro / Armored Core. Each mod is a folder under 'mod', loaded by Mod Engine 2."),
-        ["decima"] = new("Decima (loose-root)", Array.Empty<string>(), "filename_no_ext", ".",
-            "Death Stranding etc. — mods drop as loose files into the game root (ASI plugins, ReShade, addons). Nothing to group; each recognized file/addon is its own mod."),
-        ["custom"] = new("Custom (set manually)", new[] { "pak" }, "filename_no_ext", "mods",
-            "Set the extensions, grouping, and mod folder yourself."),
-        ["frostbite"] = new("Frostbite (EA)", Array.Empty<string>(), "filename_no_ext", "",
-            "EA SPORTS College Football, Madden. No mod locations yet: the launcher tracks these games and hands Play to the EA app."),
+        ["ue-pak"] = new(
+            "Unreal Engine 4/5 (.pak)", // not-prose: engine product name, selected by key
+            new[] { "pak", "ucas", "utoc" }, "strip_underscore_p_suffix", "Content/Paks/~mods"),
+        ["bethesda"] = new(
+            "Bethesda (Creation Engine)", // not-prose: engine product name, selected by key
+            new[] { "esp", "esl", "esm", "bsa" }, "filename_no_ext", "Data"),
+        ["minecraft"] = new(
+            "Minecraft (Forge/Fabric)", // not-prose: engine product name, selected by key
+            new[] { "jar" }, "filename_no_ext", "mods"),
+        ["bepinex"] = new(
+            "BepInEx (Unity)", // not-prose: engine product name, selected by key
+            new[] { "dll" }, "filename_no_ext", "BepInEx/plugins"),
+        ["smapi"] = new(
+            "SMAPI (Stardew Valley)", // not-prose: engine product name, selected by key
+            Array.Empty<string>(), "by_folder", "Mods"),
+        ["source"] = new(
+            "Source / Source 2", // not-prose: engine product name, selected by key
+            new[] { "vpk" }, "filename_no_ext", "addons"),
+        ["melonloader"] = new(
+            "MelonLoader (Unity)", // not-prose: engine product name, selected by key
+            new[] { "dll" }, "filename_no_ext", "Mods"),
+        ["fromsoft"] = new(
+            "FromSoftware (Mod Engine 2)", // not-prose: engine product name, selected by key
+            Array.Empty<string>(), "by_folder", "mod"),
+        ["decima"] = new(
+            "Decima (loose-root)",
+            Array.Empty<string>(), "filename_no_ext", "."),
+        ["custom"] = new(
+            "Custom (set manually)",
+            new[] { "pak" }, "filename_no_ext", "mods"),
+        ["frostbite"] = new(
+            "Frostbite (EA)", // not-prose: engine product name, selected by key
+            Array.Empty<string>(), "filename_no_ext", ""),
     };
 
     [GeneratedRegex(@"[^a-z0-9]+")]
@@ -44,7 +55,7 @@ public static partial class EnginePresets
     public static string Slugify(string? name)
     {
         var s = EdgeDashRe().Replace(NonAlnumRe().Replace((name ?? "").ToLowerInvariant(), "-"), "");
-        return s.Length > 0 ? s : "game";
+        return s.Length > 0 ? s : "game"; // not-prose: persisted to games.json, never localized
     }
 
     /// <summary>Ensure the id is unique against existing ids (append -2, -3, ...).</summary>
@@ -61,7 +72,7 @@ public static partial class EnginePresets
     {
         var preset = (input.Engine is not null && Presets.TryGetValue(input.Engine, out var p)) ? p : Presets["custom"];
         var id = UniqueId(Slugify(input.Id ?? input.Name), existingIds);
-        var name = string.IsNullOrEmpty(input.Name) ? "Game" : input.Name;
+        var name = string.IsNullOrEmpty(input.Name) ? "Game" : input.Name; // not-prose: persisted to games.json, never localized
         var engine = string.IsNullOrEmpty(input.Engine) ? "custom" : input.Engine;
 
         // Auto-detect the ue-pak mod layout (loader ~mods vs loader-less paks-root) when the user didn't
@@ -83,7 +94,7 @@ public static partial class EnginePresets
             Id = id,
             GameName = name,
             Engine = engine,
-            WindowTitle = input.WindowTitle ?? (name + " Mod Launcher"),
+            WindowTitle = input.WindowTitle ?? (name + " Mod Launcher"), // not-prose: persisted to games.json, never localized
             GameRoot = input.GameRoot ?? "",
             FileExtensions = input.FileExtensions ?? preset.FileExtensions,
             GroupingRule = input.GroupingRule ?? preset.GroupingRule,

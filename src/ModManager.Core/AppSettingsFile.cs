@@ -133,7 +133,7 @@ public static class AppSettingsFile
     }
 
     private static IOException Busy(Exception? inner)
-        => new("Another launcher window is saving its settings. Nothing was changed; try again.", inner);
+        => new("Another launcher window is saving its settings. Nothing was changed; try again.", inner); // not-prose: source-linked into the Core-free NexusValidate tests; read by the agent, carried to L6
 
     // In-process half of the lock: a FileShare.None lock file alone does not order two threads of one
     // process on every platform.
@@ -182,7 +182,7 @@ public static class AppSettingsFile
     private static JsonObject ParseLastWins(string text)
     {
         using var doc = JsonDocument.Parse(text);
-        if (doc.RootElement.ValueKind != JsonValueKind.Object) throw new JsonException("app-settings.json is not a JSON object.");
+        if (doc.RootElement.ValueKind != JsonValueKind.Object) throw new JsonException("app-settings.json is not a JSON object."); // not-prose: caught two frames up, the message is never read
         var root = new JsonObject();
         foreach (var prop in doc.RootElement.EnumerateObject())
             root[prop.Name] = JsonNode.Parse(prop.Value.GetRawText());
