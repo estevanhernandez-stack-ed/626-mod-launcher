@@ -48,7 +48,7 @@ public static class LaunchScan
             {
                 var exeAbs = Path.Combine(gameRoot, opt.Exe!);
                 if (!File.Exists(exeAbs)) continue;
-                targets.Add(new LaunchTarget(opt.Title, "exe", exeAbs)
+                targets.Add(new LaunchTarget(opt.TargetLabel ?? opt.Title, "exe", exeAbs)
                 {
                     Args = opt.Args,
                     WorkingDir = opt.WorkingSubdir is null ? gameRoot : Path.Combine(gameRoot, opt.WorkingSubdir),
