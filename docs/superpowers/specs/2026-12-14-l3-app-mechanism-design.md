@@ -5,7 +5,7 @@
 > (`docs/superpowers/research/2026-12-13-l1-localization-spike.md`) and RoRoRo's fences
 > (`docs/superpowers/research/2026-12-13-localization-lessons-from-rororo.md`). Builds on L2
 > (`docs/superpowers/specs/2026-12-13-l2-core-text-design.md`), which is done: Core's prose fence stands at zero.
-> Status: draft for Este's review.
+> Status: approved by Este 2026-12-14, with both questions taken as recommended.
 
 ## The problem
 
@@ -195,6 +195,9 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
 
 1. **L3a. ICU on, comparisons pinned.**
    - Turn `InvariantGlobalization` off for the App.
+   - Pin both .NET cultures to `en-US` at the top of `Program.Main`, inside a `try`. Without that pin, L3a alone would
+     hand every App thread the Windows region's formats until L3b lands. L3b replaces the pin with the resolved
+     language.
    - Add the Mcp guard test.
    - Switch the 16 comparisons and sorts to `Ordinal`, and pass `InvariantCulture` at the 6 on-disk date names.
    - Before the flip, search for every other date or number a person reads that is formatted implicitly. Each one
@@ -235,7 +238,11 @@ Ruling E still holds: `S` items from Next can run between these PRs.
   "Stop", "Profiles", "+ Game", "+ Add"). Each belongs to the PR that converts the App surface it names (L5). Settings
   names none of them.
 
-## Questions for Este
+## Este's rulings, 2026-12-14
+
+Both questions below were approved as recommended: the two sorts go `OrdinalIgnoreCase`, and 626's feature names
+are translated.
+
 
 1. **The two sorts a person reads** (`PopularGames` for the game picker, `UpdatesView` for updates by game name). **I
    recommend `OrdinalIgnoreCase`.** It matches today's order exactly, and the agent tool's order too. It also keeps
