@@ -66,6 +66,9 @@ L2. **Core stops writing sentences.** `L`
     3b, `docs/superpowers/plans/2026-12-13-l2-pr3b-display.md`: Safe Clear's pre-flight and summary, restore, kind
     restore, prune, replay and overlay reasons, the restore journal and vanilla launch read the table, and the
     constants that carried sentences became properties. The fence stands at 639 lines in 95 files.
+    PR 4, `docs/superpowers/plans/2026-12-13-l2-pr4-discovery.md`: the game-shape notes, stale-loader warning,
+    adoption review, name search and Identify's run report read the table, with real plural families in place of
+    the inline "s". The fence stands at 573 lines in 89 files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

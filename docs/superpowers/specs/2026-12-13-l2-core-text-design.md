@@ -177,8 +177,15 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      current setup first" (`RefusedReason`, Orch:626), `VanillaLaunch`'s `RestoreAsync` paths (~147, ~170) embedding
      `ex.Message` in a list joined in code, `TurnBackOn` passing `e.Message` / `o.Reason` as an opaque clause, and
      the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture.
-4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
-   `CoreText.Plural` gets its real workout.
+4. **Discovery, identify, adoption, game shape** (done, `docs/superpowers/plans/2026-12-13-l2-pr4-discovery.md`):
+   `GameShape`, `StaleLoaders`, `AdoptionReviewText`, `DiscoveryNameSearch`, `DiscoverySweep` and `IdentifyRunReport`
+   read the table and left the fence, which stands at 573 lines in 89 files. The inline `n == 1 ? "" : "s"` plurals
+   became `CoreText.Plural` families on their real counts; the drift line is one whole sentence per lane, and the
+   name-match and covered-by details are whole keys with and without the author or evidence. The agent's
+   `get_game_shape` notes stay English, pinned under `McpCulture.Pin`. Carried to L6: Identify's pass clauses joined
+   by `Identify_Did_Two` / `_Three` with the capital and final period added in code, the loader names and the name
+   search's disagreeing titles joined in code, the separator spaces joined in code before the name-search lines and
+   between note parts, and `Shape_Drift_*` and `Shape_AllDisabled` keeping "file(s)" and "mod(s)" byte-identical.
 5. **Saves and save editor** (~35).
 6. **Frameworks, UE4SS, load order** (~35).
 7. **Registration, setup, launch, profiles, transport** (~65).
