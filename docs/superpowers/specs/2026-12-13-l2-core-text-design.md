@@ -219,10 +219,17 @@ their English pinned in a test **before** their strings move (Restore, Registrat
 7. **Registration, setup, launch, profiles, transport**, re-cut in three after the PR 6 inventory counted 186
    segments where this line once estimated ~65 (the per-file table is in that inventory, *Every other file in the
    baseline*):
-   - **7a. Registration and setup** (~90): `RegistrationChange`, `RegistrationRepairText`, `EnginePresets` (the engine
-     labels need a ruling; the `Hint` sentences are read nowhere; the window-title suffix is persisted),
-     `GameDefinitionImport`, `DataDirMove`, `DataDirMoveJournal`, `Persistence/RegistryStore`,
-     `Persistence/DamagedFiles`, `AppSettingsFile`.
+   - **7a. Registration and setup** (done, `docs/superpowers/plans/2026-12-14-l2-pr7a-registration.md`): registration
+     changes and the repair-save outcome, the engine labels, pasted game definitions, the data-folder move and its
+     journal, the persistence refusals and the damaged-file notice read the table. The window-title suffix is persisted,
+     so it is marked, not keyed, and `AppSettingsFile`'s Busy stays marked. The fence stands at 244 lines in 50 files.
+     Carried to L6: the `DataDirMoveJournal` possessive, the `" and "` and "not set" inside Clobbered, `Mb()`'s unit and
+     separators, the `", "` allowed lists, and `AppSettingsFile`'s marked Busy. Carried to L3: the "Re-detect" menu
+     label named inside a Core sentence. Bugs found and left alone, each a behavior or copy change outside L2: the
+     double "try again", raw `e.Message` on a failed data-folder move, `''` for an unset engine, the dropped Clobbered
+     tail, the lowercase extra-files fragment, and the write-only `WindowTitle`. The first six are filed as dashboard
+     tasks. `RegistryLockTests` also walks repo files, so it belongs with the tests left out of a Release
+     `--artifacts-path` run.
    - **7b. Launch** (~40): `LaunchOptions`, `LaunchVerification`, `HomePlay`, `LaunchScan`, `LaunchTargetPicker`,
      `LaunchStatus`, `LongOperationSlot`, `Stores/MicrosoftStoreInstall`.
    - **7c. Profiles and transport** (~56): `Transport/ProfileReport`, `ProfileRestore`, `SaveBundle`, `PendingRestore`,
