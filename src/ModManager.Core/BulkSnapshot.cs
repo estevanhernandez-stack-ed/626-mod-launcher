@@ -25,7 +25,7 @@ public static class BulkSnapshot
     public static string NameFor(string operation, DateTime whenLocal)
     {
         var what = Clean(operation);
-        if (what.Length == 0) what = "bulk change";
+        if (what.Length == 0) what = "bulk change"; // not-prose: part of a profile name, written to disk and matched by IsAutomatic
         // HH.mm, not HH:mm. A colon is illegal in a Windows filename, and this name becomes one.
         // Profile.SafeProfileName would sanitise it at the write, but a name that is only safe
         // because something downstream repairs it is a name waiting to be used somewhere else.

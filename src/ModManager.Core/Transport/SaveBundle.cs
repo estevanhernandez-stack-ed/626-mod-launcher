@@ -148,10 +148,10 @@ public static class SaveBundle
         var shareable = scope == BundleScope.Shareable;
         if (shareable && (playerPaths is null || playerPaths.Count == 0))
             throw new NotSupportedException(
-                "Shareable needs this game's world/character seam, which is not curated.");
+                "Shareable needs this game's world/character seam, which is not curated."); // not-prose: programming guard, the panel never asks (see the comment above)
 
         if (!Directory.Exists(saveDir))
-            throw new DirectoryNotFoundException($"Save folder not found: {saveDir}");
+            throw new DirectoryNotFoundException($"Save folder not found: {saveDir}"); // not-prose: ErrorRemedy shows its own sentence for this type; the message is never read
 
         var excluded = new List<BundleExclusion>();
         var notices = new List<BundleNotice>();

@@ -1,6 +1,6 @@
 src/ModManager.Core/ArchiveReader.cs	2
 src/ModManager.Core/BaseGameFiles.cs	3
-src/ModManager.Core/BulkSnapshot.cs	2
+src/ModManager.Core/BulkSnapshot.cs	1
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
 src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
@@ -30,12 +30,12 @@ src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1
 src/ModManager.Core/Stores/MicrosoftStoreArt.cs	1
 src/ModManager.Core/Stores/SteamNonGames.cs	2
-src/ModManager.Core/Themes.cs	6
+src/ModManager.Core/Themes.cs	2
 src/ModManager.Core/Tools/ToolCatalog.cs	6
 src/ModManager.Core/Tools/ToolRegistry.cs	2
 src/ModManager.Core/Transport/PendingRestore.cs	4
 src/ModManager.Core/Transport/PersonalDataScan.cs	3
-src/ModManager.Core/Transport/ProfileReport.cs	16
+src/ModManager.Core/Transport/ProfileReport.cs	15
 src/ModManager.Core/Transport/ProfileRestore.cs	13
 src/ModManager.Core/Transport/SafeExtractPath.cs	1
-src/ModManager.Core/Transport/SaveBundle.cs	7
+src/ModManager.Core/Transport/SaveBundle.cs	5

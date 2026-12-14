@@ -116,7 +116,7 @@ public static class ProfileReportText
     /// parsed — the manifest writes ISO 8601 and a locale-sensitive read would drift.</summary>
     public static string WhenMade(string? createdUtc)
         => DateTime.TryParse(createdUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t)
-            ? t.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+            ? t.ToLocalTime().ToString("yyyy-MM-dd HH:mm") // not-prose: a date format
             : "";
 
     /// <summary>One line per game, for the list.</summary>
