@@ -202,9 +202,36 @@ their English pinned in a test **before** their strings move (Restore, Registrat
    (kept byte-identical), the separators joined in code, and `ErrorRemedy`'s English-text match on an `IOException`
    message that can now carry a save's own entry names. `Transport/SaveBundle.cs` moves to PR 7. Follow-up outside L2:
    putting back a file that fails its checksum during replay.
-6. **Frameworks, UE4SS, load order** (~35).
-7. **Registration, setup, launch, profiles, transport** (~65).
-8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~50).
+6. **Frameworks, UE4SS, load order** (done, `docs/superpowers/plans/2026-12-14-l2-pr6-frameworks.md`, inventory
+   `docs/superpowers/research/2026-12-14-l2-pr6-inventory.md`): `FrameworkDeps`, `FrameworkRegistry`, `FrameworkUsage`,
+   `LoaderIdentity`, `ProxyLoaderRows`, the UE4SS built-in descriptions, `BepInExPlugins`, `LoadOrderSupport`,
+   `PluginOrderRules` and the Plugins.txt refusals read the table. Static tables (`FrameworkDeps.Catalog`,
+   `Ue4ssBuiltins`, `LoaderIdentity.Known`) resolve their text on read, so a language chosen after first touch applies.
+   `PluginsTxtException` stays sealed and became `ICoreText`; `LoadOrderSupport`'s reasons became properties. Names
+   that code matches by value (Mod Engine 2, Elden Mod Loader, the UE4SS built-in titles, the Bethesda AppData folder
+   names, the loader matchers) are marked, not keyed. The same PR marked the two files no PR owned: `MpCompat`'s
+   phrases are matched against authors' English readmes, and `ManifestValidator`'s reasons reach only the manifest
+   miner. The fence stands at 334 lines in 59 files. Carried to L6: the load-order clause and list joins (`{list}`,
+   `({WhyLeft})`, the trimmed final period, the left-alone lead plus its list), the eleven UE4SS descriptions each
+   keyed with its own "Ships with UE4SS." tail, `UnsafeNameMessage` saying "plain English letters and numbers" where the
+   rule accepts any printable ASCII, the `" — "` and `", "` joins in `FrameworkDeps.Describe`, and its component names
+   ("runtime", "loader") left English inside the keyed present/missing sentences because `StaleLoaders` matches them.
+7. **Registration, setup, launch, profiles, transport**, re-cut in three after the PR 6 inventory counted 186
+   segments where this line once estimated ~65 (the per-file table is in that inventory, *Every other file in the
+   baseline*):
+   - **7a. Registration and setup** (~90): `RegistrationChange`, `RegistrationRepairText`, `EnginePresets` (the engine
+     labels need a ruling; the `Hint` sentences are read nowhere; the window-title suffix is persisted),
+     `GameDefinitionImport`, `DataDirMove`, `DataDirMoveJournal`, `Persistence/RegistryStore`,
+     `Persistence/DamagedFiles`, `AppSettingsFile`.
+   - **7b. Launch** (~40): `LaunchOptions`, `LaunchVerification`, `HomePlay`, `LaunchScan`, `LaunchTargetPicker`,
+     `LaunchStatus`, `LongOperationSlot`, `Stores/MicrosoftStoreInstall`.
+   - **7c. Profiles and transport** (~56): `Transport/ProfileReport`, `ProfileRestore`, `SaveBundle`, `PendingRestore`,
+     `PersonalDataScan`, `SafeExtractPath`, `Themes`, `Tools/ToolRegistry`, `BulkSnapshot`, `ArchiveReader`.
+8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~97, against the ~50 first estimated):
+   `ModTreesText`, `SayWhatYouCanDo`, `ModListing`, `ModOnlyFolders`, `LibraryCheck/*`, `FirstRunHints`,
+   `LooseMods/LooseModScan`, `LooseRootListing`, `BaseGameFiles`, `CurseForgeClient`. The rest of the baseline
+   (about 50 segments in one- and few-segment files: URLs, regexes, file names, catalog identities, an external form's
+   option strings) needs only a marker, given by whichever PR touches the file or by a closing sweep.
 
 Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
 
