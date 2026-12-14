@@ -32,7 +32,10 @@ public sealed record RestorePointInfo(string Timestamp, IReadOnlyList<string> Ga
 public sealed record CaptureOnlyResult(bool Ok, string? RefusedReason, string? RestorePointTimestamp,
     ModManager.Core.Text.StoredText? RefusedText = null, string? RefusedEnglish = null);
 
-public sealed record RestoreResult(bool Ok, string? RefusedReason, IReadOnlyList<RestoreConflict> Conflicts, IReadOnlyList<string> Warnings);
+/// <param name="LogDetail">On a restore that failed partway, the failure in English with its key and stack
+/// (<c>CoreTextLog.Describe</c>), for the error log: <see cref="RefusedReason"/> is the person's language.</param>
+public sealed record RestoreResult(bool Ok, string? RefusedReason, IReadOnlyList<RestoreConflict> Conflicts, IReadOnlyList<string> Warnings,
+    string? LogDetail = null);
 
 /// <summary>A Safe Clear that didn't finish. <c>NewerSchema</c>: the point IS sealed, by a newer 626 than
 /// this one; it can't be restored here and must never be offered for discard (it is not partial).</summary>

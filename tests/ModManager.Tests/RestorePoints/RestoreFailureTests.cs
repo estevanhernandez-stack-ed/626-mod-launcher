@@ -29,7 +29,8 @@ public class RestoreFailureTests : IDisposable
         private readonly List<GameEntry> _games = games.ToList();
         public IReadOnlyList<GameEntry> Games => _games;
         public GameContext ContextFor(GameEntry g) => Scanner.GameContext(g);
-        public void Reload() { }
+        public int Reloads;
+        public void Reload() => Reloads++;
     }
 
     private static void Put(string abs, string content)
@@ -155,6 +156,38 @@ public class RestoreFailureTests : IDisposable
             using var culture = new UiCultureScope("de-DE");
             Assert.Equal("[" + english[i] + "]", CoreText.Format(keys[i], ["a"]));
         }
+    }
+
+    [Fact]
+    public async Task A_failed_restore_carries_an_english_line_for_the_error_log()
+    {
+        var (orch, _, _) = await Cleared();
+        TamperChecksum();
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var culture = new UiCultureScope("de-DE");
+
+        var r = await orch.RestoreAsync(Ts, default);
+
+        Assert.False(r.Ok);
+        Assert.NotNull(r.LogDetail);
+        Assert.Contains("Restore checksum mismatch on \"tampered.bin\".", r.LogDetail);
+        Assert.Contains("[Engine_Replay_ChecksumMismatch]", r.LogDetail);   // Describe's key tag
+        Assert.DoesNotContain("[Restore checksum", r.LogDetail);            // English, not the pseudo table's wrap
+    }
+
+    [Fact]
+    public async Task A_failure_after_games_json_is_back_still_reloads_the_registry()
+    {
+        Put(Path.Combine(DataRoot, "themes", "dark.json"), "{}");
+        var (orch, p, _) = await Cleared();
+        Put(Path.Combine(DataRoot, "themes"), "a file where the themes folder goes");   // the folder copy fails
+        p.Reloads = 0;
+
+        var r = await orch.RestoreAsync(Ts, default);
+
+        Assert.False(r.Ok);
+        Assert.Equal("ORIGINAL", File.ReadAllText(Path.Combine(DataRoot, "games.json")));
+        Assert.Equal(1, p.Reloads);
     }
 
     // ---- the lock ----

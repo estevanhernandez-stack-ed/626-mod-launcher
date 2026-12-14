@@ -562,11 +562,15 @@ public sealed class RestorePointOrchestrator
             // One failure anywhere stops the restore and is returned, not thrown: the person gets the sentence
             // instead of a frozen window and a line in the error log. Restoring again is safe (replay overwrites per
             // file), and the undo marker and any safe-clear.lock stay, so the prompt comes back.
+            var topLevelStarted = false;
+            var reloaded = false;
             try
             {
                 // Top-level launcher state back, verbatim (games.json + themes/ + profile/ + app-settings.json).
+                topLevelStarted = true;
                 RestoreTopLevelFrom(rpDir);
                 _provider.Reload();   // re-read the restored games.json (no-op in tests; real impl re-reads disk)
+                reloaded = true;
 
                 foreach (var ga in m!.Games)
                 {
@@ -594,8 +598,11 @@ public sealed class RestorePointOrchestrator
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
+                // games.json may already be the restored one even though a later top-level copy failed: re-read it
+                // so the library shows what is on disk. Best effort; the failure below is what the person needs.
+                if (topLevelStarted && !reloaded) { try { _provider.Reload(); } catch { } }
                 return new RestoreResult(false, CoreText.Format("RestorePoint_Restore_FinishFailed", CoreTextArg.MessageOf(e)),
-                    Array.Empty<RestoreConflict>(), warnings);
+                    Array.Empty<RestoreConflict>(), warnings, CoreTextLog.Describe(e));
             }
 
             RestoreMarkers.ClearLastClear(_dataRoot);

@@ -375,6 +375,8 @@ public sealed partial class MainWindow : Window
     // sentence Core composed (a restore that stopped partway says so and that it is safe to run again).
     private async Task ShowRestoreFailedAsync(ModManager.Core.RestorePoints.RestoreResult r)
     {
+        // A restore that stopped partway returns rather than throws, so its English detail is logged here.
+        if (r.LogDetail is { } detail) Services.AppDiagnostics.Log("restore", detail);
         string msg;
         if (r.Conflicts.Count > 0)
         {
