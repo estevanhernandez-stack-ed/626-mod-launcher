@@ -365,4 +365,86 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             try { Directory.Delete(root, recursive: true); } catch { }
         }
     }
+
+    private static GameEntry SkyrimBaseGame(string root)
+    {
+        var gameRoot = Path.Combine(root, "Skyrim Special Edition");
+        var data = Path.Combine(gameRoot, "Data");
+        Directory.CreateDirectory(data);
+        foreach (var f in new[] { "Skyrim.esm", "Update.esm", "MyMod.esp" })
+            File.WriteAllText(Path.Combine(data, f), "bytes-of-" + f);
+        File.WriteAllText(Path.Combine(gameRoot, "Skyrim.ccc"), "ccBGSSSE001-Fish.esm\r\n");
+        var game = new GameEntry
+        {
+            Id = "skyrim-agent-pin", GameName = "Skyrim Pin", Engine = "bethesda", GameRoot = gameRoot,
+            FileExtensions = new[] { "esp", "esl", "esm", "bsa" }, GroupingRule = "filename_no_ext",
+            DataDir = Path.Combine(root, "data-skyrim"),
+            ModLocations = new[] { new ModLocation("mods", "Data", "Data") },
+        };
+        Directory.CreateDirectory(game.DataDir!);
+        return game;
+    }
+
+    [Fact]
+    // set_mod_enabled turning off a game file: the refusal is the row's detail, read by the agent. Pinned in English
+    // under the pseudo table and a German UI, so it stays English once BaseGameFileException reads the table.
+    public async Task In_the_agent_tool_set_mod_enabled_off_on_a_game_file_returns_the_English_detail()
+    {
+        var root = TestSupport.TempDir("mmb-agent-basefile-off-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var game = SkyrimBaseGame(root);
+        RegistryStore.Save(McpConfig.DataRoot, Registry.UpsertGame(Registry.EmptyRegistry(), game));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var result = JsonSerializer.SerializeToElement(await WriteTools.SetModEnabled(game.Id!, "Skyrim", enabled: false));
+
+            Assert.False(result.GetProperty("ok").GetBoolean(), result.ToString());
+            Assert.Equal("Skyrim.esm is part of the game, so 626 won't turn it off.", result.GetProperty("detail").GetString());
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
+
+    [Fact]
+    // uninstall_mod on a game file: the refusal reaches the agent through UninstallRefusal.EnglishMessage.
+    public void In_the_agent_tool_uninstall_mod_on_a_game_file_returns_the_English_refusal()
+    {
+        var root = TestSupport.TempDir("mmb-agent-basefile-rm-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var game = SkyrimBaseGame(root);
+        RegistryStore.Save(McpConfig.DataRoot, Registry.UpsertGame(Registry.EmptyRegistry(), game));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var json = JsonSerializer.SerializeToElement(GameWriteTools.UninstallMod(game.Id!, "Skyrim", confirm: true));
+
+            Assert.Equal("game_file", json.GetProperty("refusal").GetString());
+            Assert.Equal("Skyrim.esm is part of the game, so 626 won't remove it.", json.GetProperty("detail").GetString());
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
 }

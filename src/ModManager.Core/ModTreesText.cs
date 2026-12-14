@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -20,14 +22,12 @@ public sealed record ModTreesText(string Line, string Tooltip)
 
     public bool Visible => Line.Length > 0;
 
-    public const string MovingTooltip = "626 turns these on and off with the mod.";
-    public const string OffTooltip = "626 turned these off with the mod. Turning it on puts them back.";
-    public const string RowNotMovedTooltip =
-        "626 doesn't move this mod's files in these folders. They stay where they are, on or off.";
-    public const string StillOnTooltip =
-        "These files didn't move when the mod was turned off. Turn it on and off again to move them.";
-    public const string UnknownHeldTooltip = "626 can't tell which folders these came from.";
-    public const string UnreadableHeldTooltip = "626 couldn't check whether this mod's other files are held here.";
+    public static string MovingTooltip => CoreText.Get("ModTrees_MovingTip");
+    public static string OffTooltip => CoreText.Get("ModTrees_OffTip");
+    public static string RowNotMovedTooltip => CoreText.Get("ModTrees_RowNotMovedTip");
+    public static string StillOnTooltip => CoreText.Get("ModTrees_StillOnTip");
+    public static string UnknownHeldTooltip => CoreText.Get("ModTrees_UnknownHeldTip");
+    public static string UnreadableHeldTooltip => CoreText.Get("ModTrees_UnreadableHeldTip");
 
     public static ModTreesText For(
         IEnumerable<string> moving, IEnumerable<HeldTree> heldBack, IEnumerable<string> heldWhileOff,
@@ -40,13 +40,13 @@ public sealed record ModTreesText(string Line, string Tooltip)
         var backSentences = HeldSentences(back, move);
 
         // Off: what is held, and what did not move, in one line.
-        var heldPart = off.Count > 0 ? "Also turned off in " + string.Join(", ", off)
-            : heldUnknown is { Readable: true } ? $"Some files are held in {heldUnknown.Path}."
-            : heldUnknown is { Readable: false } ? $"626 couldn't read {heldUnknown.Path}."
+        var heldPart = off.Count > 0 ? CoreText.Format("ModTrees_AlsoOff", string.Join(", ", off))
+            : heldUnknown is { Readable: true } ? CoreText.Format("ModTrees_HeldIn", heldUnknown.Path)
+            : heldUnknown is { Readable: false } ? CoreText.Format("ModTrees_CouldntRead", heldUnknown.Path)
             : null;
         if (heldPart is not null || still.Count > 0)
         {
-            var stillLine = still.Count > 0 ? $"Files in {string.Join(", ", still)} are still on." : null;
+            var stillLine = still.Count > 0 ? CoreText.Format("ModTrees_StillOnLine", string.Join(", ", still)) : null;
             var line = heldPart is null ? stillLine!
                 : stillLine is null ? heldPart
                 : EndSentence(heldPart) + " " + stillLine;
@@ -57,8 +57,7 @@ public sealed record ModTreesText(string Line, string Tooltip)
                 : null;
             var stillTip = still.Count == 0 ? null
                 : heldPart is null ? StillOnTooltip
-                : $"Files in {string.Join(", ", still)} didn't move when the mod was turned off. "
-                  + "Turn it on and off again to move them.";
+                : CoreText.Format("ModTrees_StillOnDetail", string.Join(", ", still));
             return new ModTreesText(line, Join(new[] { heldTip, stillTip }.Concat(backSentences)));
         }
 
@@ -67,7 +66,7 @@ public sealed record ModTreesText(string Line, string Tooltip)
         var tooltip = back.Any(h => h.Reason == HeldReason.RowNotMoved) && move.Count == 0
             ? RowNotMovedTooltip
             : Join(new[] { move.Count > 0 ? MovingTooltip : null }.Concat(backSentences));
-        return new ModTreesText("Also has files in " + string.Join(", ", trees), tooltip);
+        return new ModTreesText(CoreText.Format("ModTrees_AlsoHas", string.Join(", ", trees)), tooltip);
     }
 
     /// <summary>This text with <c>Some files are held in &lt;path&gt;.</c> after the line, for a live row whose
@@ -75,7 +74,7 @@ public sealed record ModTreesText(string Line, string Tooltip)
     /// a row that said nothing before still explains itself.</summary>
     public ModTreesText WithHeldLeftover(string path)
     {
-        var held = $"Some files are held in {path}.";
+        var held = CoreText.Format("ModTrees_HeldIn", path);
         return new ModTreesText(
             Line.Length == 0 ? held : EndSentence(Line) + " " + held,
             Join(new[] { Tooltip, UnknownHeldTooltip }));
@@ -85,8 +84,8 @@ public sealed record ModTreesText(string Line, string Tooltip)
     /// The mod is on; the user is told where the rest is, or that 626 couldn't look.</summary>
     public static string LeftoverStatus(string modName, TreeLeftover leftover)
         => leftover.Readable
-            ? $"{modName} is on, but some of its files are still held in {leftover.Path}. 626 couldn't tell where they go."
-            : $"{modName} is on, but 626 couldn't read {leftover.Path} to check for leftover files.";
+            ? CoreText.Format("ModTrees_LeftoverHeld", modName, leftover.Path)
+            : CoreText.Format("ModTrees_LeftoverUnreadable", modName, leftover.Path);
 
     // One sentence per reason, in a fixed order. "Some files in" when any named tree also has an entry
     // that moves. RowNotMoved is the whole tooltip on its own, never a sentence here.
@@ -95,17 +94,19 @@ public sealed record ModTreesText(string Line, string Tooltip)
         var cantTell = back.Where(h => h.Reason is HeldReason.Contested or HeldReason.Protected)
             .Select(h => h.Tree).ToList();
         if (cantTell.Count > 0)
-            yield return Lead(cantTell, move) + " stay where they are: 626 can't tell they belong only to this mod.";
+            yield return AlsoMoves(cantTell, move)
+                ? CoreText.Format("ModTrees_CantTellSome", string.Join(", ", cantTell))
+                : CoreText.Format("ModTrees_CantTellAll", string.Join(", ", cantTell));
 
         var owned = back.Where(h => h.Reason == HeldReason.OwnedTree).Select(h => h.Tree).ToList();
         if (owned.Count > 0)
-            yield return Lead(owned, move) + " stay where they are: another tool manages "
-                + (owned.Count == 1 ? "that folder." : "those folders.");
+            yield return AlsoMoves(owned, move)
+                ? CoreText.Plural("ModTrees_OwnedSome", owned.Count, string.Join(", ", owned))
+                : CoreText.Plural("ModTrees_OwnedAll", owned.Count, string.Join(", ", owned));
     }
 
-    private static string Lead(IReadOnlyList<string> trees, IReadOnlyList<string> move)
-        => (trees.Any(t => move.Contains(t, StringComparer.OrdinalIgnoreCase)) ? "Some files in " : "Files in ")
-           + string.Join(", ", trees);
+    private static bool AlsoMoves(IReadOnlyList<string> trees, IReadOnlyList<string> move)
+        => trees.Any(t => move.Contains(t, StringComparer.OrdinalIgnoreCase));
 
     private static string EndSentence(string s) => s.EndsWith('.') ? s : s + ".";
 

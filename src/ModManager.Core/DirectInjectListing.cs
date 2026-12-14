@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.IO;
 
 namespace ModManager.Core;
@@ -82,7 +83,7 @@ public static class DirectInjectListing
         Class = d.Kind,                 // chip: GRAPHICS / CO-OP / UPSCALER / DISPLAY / GAMEPLAY / DLL
         Location = "direct-inject",       // chip: loose-file mod, not Mod Engine 2
         Enabled = enabled,
-        Description = "Detected: " + d.Evidence,
+        Description = CoreText.Format("ModRow_Detected", d.Evidence),
         Files = d.Entries.ToList(),
         // The bare DLL mod loader row: rendered distinguished (LOADER chip) and its toggle cascades.
         // DetectLoaderMods never emits LoaderName, so hosted-mod rows are never mis-tagged.

@@ -89,7 +89,10 @@ public static class ModUninstall
         // The game's own files, live or held. Named by the file, the same sentence the scanner's uninstall
         // throws, so the app, the agent and the scanner refuse alike.
         if (mod.IsBase)
-            return new(UninstallBlock.GameFile, BaseGameFiles.RemoveRefusal(BaseFileName(mod)));
+        {
+            var file = BaseFileName(mod);
+            return new(UninstallBlock.GameFile, BaseGameFiles.RemoveRefusal(file), "BaseGameFiles_RemoveRefused", [file]);
+        }
         if (mod.ReadOnly)
             return new(UninstallBlock.ManagedByAnotherTool, CoreText.Format("ModUninstall_ManagedByAnotherTool", mod.Name), "ModUninstall_ManagedByAnotherTool", [mod.Name]);
         // Appended by the listing on any lane, so the scanner's uninstall cannot find them by name and

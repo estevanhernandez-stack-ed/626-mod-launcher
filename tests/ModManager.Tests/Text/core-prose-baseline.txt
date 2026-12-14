@@ -1,4 +1,3 @@
-src/ModManager.Core/BaseGameFiles.cs	3
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
 src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
@@ -9,14 +8,10 @@ src/ModManager.Core/GameRequestUrl.cs	10
 src/ModManager.Core/Library/LibraryList.cs	1
 src/ModManager.Core/LibraryCheck/LibraryCheckApply.cs	5
 src/ModManager.Core/LibraryCheck/LibraryChecker.cs	13
-src/ModManager.Core/LooseMods/LooseModScan.cs	4
-src/ModManager.Core/LooseMods/LooseRootListing.cs	3
 src/ModManager.Core/Manifest/EmbeddedGameManifest.cs	2
 src/ModManager.Core/ModEngine2Config.cs	4
 src/ModManager.Core/ModEngine2Listing.cs	1
-src/ModManager.Core/ModListing.cs	12
 src/ModManager.Core/ModOnlyFolders.cs	8
-src/ModManager.Core/ModTreesText.cs	24
 src/ModManager.Core/ModUninstall.cs	1
 src/ModManager.Core/Nexus/NexusModPage.cs	1
 src/ModManager.Core/Nexus/NexusTokenSet.cs	1

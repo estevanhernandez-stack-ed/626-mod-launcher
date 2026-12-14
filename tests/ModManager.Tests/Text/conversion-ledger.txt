@@ -654,3 +654,36 @@ ToolRegistry_Malformed	tools.json is malformed: {e.Message}
 ArchiveReader_EntryNotFound	Archive entry not found: {entryName}
 # ArchiveReader.cs
 ArchiveReader_DestExists	The file '{destAbs}' already exists.
+# ModTreesText.cs
+ModTrees_MovingTip	626 turns these on and off with the mod.
+# ModTreesText.cs
+ModTrees_OffTip	626 turned these off with the mod. Turning it on puts them back.
+# ModTreesText.cs
+ModTrees_RowNotMovedTip	626 doesn't move this mod's files in these folders. They stay where they are, on or off.
+# ModTreesText.cs
+ModTrees_StillOnTip	These files didn't move when the mod was turned off. Turn it on and off again to move them.
+# ModTreesText.cs
+ModTrees_UnknownHeldTip	626 can't tell which folders these came from.
+# ModTreesText.cs
+ModTrees_UnreadableHeldTip	626 couldn't check whether this mod's other files are held here.
+# ModTreesText.cs
+ModTrees_HeldIn	Some files are held in {heldUnknown.Path}.
+# ModTreesText.cs
+ModTrees_CouldntRead	626 couldn't read {heldUnknown.Path}.
+# ModTreesText.cs
+ModTrees_StillOnLine	Files in {string.Join(", ", still)} are still on.
+# ModTreesText.cs
+ModTrees_LeftoverHeld	{modName} is on, but some of its files are still held in {leftover.Path}. 626 couldn't tell where they go.
+# ModTreesText.cs
+ModTrees_LeftoverUnreadable	{modName} is on, but 626 couldn't read {leftover.Path} to check for leftover files.
+# ModListing.cs
+ModListing_LibraryHead	A shared library other mods load. 626 did not install this.
+# LooseModScan.cs
+LooseScan_EvidenceLoose	loose {ext} in game root
+# LooseModScan.cs
+LooseScan_EvidenceIdentified	{LoaderIdentity.Label(hit, product, version)} — a loader in the game root
+# LooseModScan.cs
+LooseScan_EvidenceProxy	proxy loader DLL in game root
+# BaseGameFiles.cs
+BaseGameFiles_TurnOffRefused	{file} is part of the game, so 626 won't turn it off.
+BaseGameFiles_RemoveRefused	{file} is part of the game, so 626 won't remove it.

@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 namespace ModManager.Core.LooseMods;
 
 /// <summary>By-nature detection of loose-file root mods: files that are RELIABLY mods regardless of
@@ -41,7 +42,7 @@ public static class LooseModScan
                 }
                 var dir = topDirs.FirstOrDefault(d => d.Equals(stem, StringComparison.OrdinalIgnoreCase) && Free(d));
                 if (dir is not null) entries.Add(dir);
-                mods.Add(new DirectInjectMod(stem, kind, $"loose {ext} in game root", entries));
+                mods.Add(new DirectInjectMod(stem, kind, CoreText.Format("LooseScan_EvidenceLoose", ext), entries));
             }
         }
 
@@ -56,9 +57,9 @@ public static class LooseModScan
             // was called an ASI loader when the file itself reports DLSS Enabler 4.5.2.2 (A24).
             var (product, version) = identify?.Invoke(hit) ?? (null, null);
             var evidence = LoaderIdentity.Identified(product)
-                ? $"{LoaderIdentity.Label(hit, product, version)} — a loader in the game root"
-                : "proxy loader DLL in game root";
-            mods.Add(new DirectInjectMod(Path.GetFileNameWithoutExtension(hit) + " (ASI loader)",
+                ? CoreText.Format("LooseScan_EvidenceIdentified", LoaderIdentity.Label(hit, product, version))
+                : CoreText.Get("LooseScan_EvidenceProxy");
+            mods.Add(new DirectInjectMod(Path.GetFileNameWithoutExtension(hit) + " (ASI loader)", // not-prose: part of the row name, persisted as the holding folder and matched by the agent
                 "loader", evidence, new List<string> { hit }));
         }
 

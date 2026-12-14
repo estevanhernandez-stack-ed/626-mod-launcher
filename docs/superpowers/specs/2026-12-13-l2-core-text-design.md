@@ -265,6 +265,22 @@ their English pinned in a test **before** their strings move (Restore, Registrat
    `LooseMods/LooseModScan`, `LooseRootListing`, `BaseGameFiles`, `CurseForgeClient`. The rest of the baseline
    (about 50 segments in one- and few-segment files: URLs, regexes, file names, catalog identities, an external form's
    option strings) needs only a marker, given by whichever PR touches the file or by a closing sweep.
+   - **8a. Mod rows** (done, `docs/superpowers/plans/2026-12-14-l2-pr8a-mod-rows.md`): `ModTreesText`, `ModListing`,
+     `LooseModScan`, `LooseRootListing`, the direct-inject "Detected" line and `BaseGameFiles` read the table. The
+     fence stands at 101 lines in 26 files. `ModTreesText.Lead()` is gone: "Files in X" and "Some files in X" are branch
+     keys, and the owned-folder sentences are plural families on the real folder count. `BaseGameFileException` is
+     `ICoreText` in place, still sealed, and `ModUninstall` passes the key so the agent's refusal stays English. The
+     ASI-loader row-name suffix and the Starfield regex are marked. The identified-loader label stays unbracketed under
+     pseudo, because it is data with no prose. Carried to L6: `EndSentence`'s full stop and the `", "` list joins in
+     `ModTreesText`, the library row's head and tail joined with `" "`, the evidence noun phrase spliced into
+     `ModRow_Detected`, the unreachable `ModListing_LibraryInUse_one`, and `LoaderIdentity.Label`, which joins
+     "{name} — {product} {version}" in code (`LoaderIdentity.cs:49`). Carried to L3: "Play vanilla" inside the
+     library-row keys, and the App's own base-file sentence at `ModRowViewModel.cs:31`, which `scripts/smoke-run.ps1:1569`
+     matches. Bugs found and left alone, each a behavior or copy change outside L2: two copies of the base-file refusal
+     (the Core sentence and the App's at `ModRowViewModel.cs:31`). Four more belong to 8b's surfaces and are filed
+     dashboard tasks: "None of your 1 mods are marked MP.", the lowercase nameless-framework title, the "Find mods in
+     browser" button ignoring `BrowserLabel`, and the App's "Wilds's" possessive. 8b follows: the browse door, the
+     empty states, the hints and the library check.
 
 Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
 
