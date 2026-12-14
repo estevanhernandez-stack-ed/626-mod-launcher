@@ -125,6 +125,16 @@ public class LaunchEnglishPinsTests : IDisposable
     }
 
     [Fact]
+    public void Launch_status_with_mods_and_through_a_label_is_pinned_whole()
+    {
+        Assert.Equal("Launched ELDEN RING with mods.", LaunchStatus.Launched("ELDEN RING", null, LaunchMode.Modded));
+        Assert.Equal("Launched ELDEN RING with mods, through Play (Seamless Co-op).",
+            LaunchStatus.Launched("ELDEN RING", " Play (Seamless Co-op) ", LaunchMode.Modded));
+        Assert.Equal("Launched ELDEN RING without mods, through Play vanilla (Steam).",
+            LaunchStatus.Launched("ELDEN RING", " Play vanilla (Steam) ", LaunchMode.Vanilla));
+    }
+
+    [Fact]
     public void A_refusal_names_the_holder_when_it_has_a_name()
     {
         var slot = new LongOperationSlot();
