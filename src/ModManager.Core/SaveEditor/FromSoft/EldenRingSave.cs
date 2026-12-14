@@ -146,7 +146,7 @@ public static class EldenRingSave
     public static IReadOnlyList<CharacterSlot> ReadCharacters(string savePath)
     {
         if (savePath is null) throw new ArgumentNullException(nameof(savePath));
-        if (!File.Exists(savePath)) throw new FileNotFoundException("Save file not found.", savePath);
+        if (!File.Exists(savePath)) throw new FileNotFoundException("Save file not found.", savePath); // not-prose: shadowed by ErrorRemedy_Missing
 
         var bytes = File.ReadAllBytes(savePath);
         if (bytes.Length < MinimumFileSize)
@@ -169,7 +169,7 @@ public static class EldenRingSave
         var result = new List<CharacterSlot>(SlotCount);
         for (int i = 0; i < SlotCount; i++)
         {
-            var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{i:D3}");
+            var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{i:D3}"); // not-prose: BND4 entry name, matched by value
             var slot = TryReadSlot(bytes, slotEntry, charActiveStatusAbs, perSlotSummaryStartAbs, i);
             if (slot is not null) result.Add(slot with { SteamId = steamId });
         }
@@ -198,7 +198,7 @@ public static class EldenRingSave
         if (slotIndex < 0 || slotIndex >= SlotCount)
         {
             throw new ArgumentOutOfRangeException(nameof(slotIndex),
-                $"Slot index must be 0..{SlotCount - 1}; got {slotIndex}.");
+                $"Slot index must be 0..{SlotCount - 1}; got {slotIndex}."); // not-prose: programmer-error guard, wrapped onto its own line
         }
         if (!File.Exists(savePath)) throw new FileNotFoundException("Save file not found.", savePath);
 
@@ -215,7 +215,7 @@ public static class EldenRingSave
         // as a clear "entry not found" instead of a silent corrupt write at a stale offset.
         var entries = Bnd4Reader.Parse(bytes);
         var (saveHeaderStart, saveHeaderMd5Start) = ResolveSaveHeaderStart(entries);
-        var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{slotIndex:D3}");
+        var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{slotIndex:D3}"); // not-prose: BND4 entry name, matched by value
 
         int charActiveStatusAbs = saveHeaderStart + CharActiveStatusRelative;
         int perSlotSummaryStartAbs = saveHeaderStart + PerSlotSummaryRelative;
@@ -352,7 +352,7 @@ public static class EldenRingSave
         var (saveHeaderStart, _) = ResolveSaveHeaderStart(entries);
         int charActiveStatusAbs = saveHeaderStart + CharActiveStatusRelative;
         int perSlotSummaryStartAbs = saveHeaderStart + PerSlotSummaryRelative;
-        var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{slotIndex:D3}");
+        var slotEntry = Bnd4Reader.GetByName(entries, $"USER_DATA{slotIndex:D3}"); // not-prose: BND4 entry name, matched by value
         // Same convention as TryReadSlot + WriteEdit — entry data_offset points at the slot MD5,
         // body lives at +0x10. We resolve this once here so the post-write byte mask uses the
         // SAME absolute offset the writer just wrote to, even if the layout has been shifted.

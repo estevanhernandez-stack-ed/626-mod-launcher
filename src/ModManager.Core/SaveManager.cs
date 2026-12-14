@@ -73,7 +73,7 @@ public static partial class SaveManager
     {
         var worldDir = Path.Combine(saveDir, worldId);
         if (!Directory.Exists(worldDir))
-            throw new DirectoryNotFoundException($"World not found: {worldId}");
+            throw new DirectoryNotFoundException($"World not found: {worldId}"); // not-prose: shadowed by ErrorRemedy_Missing
         return Backup(worldDir, WorldSnapshotsDir(snapshotsDir, worldId), label, auto);
     }
 
@@ -99,7 +99,7 @@ public static partial class SaveManager
     {
         var src = Path.Combine(saveDir, worldId);
         if (!Directory.Exists(src))
-            throw new DirectoryNotFoundException($"World not found: {worldId}");
+            throw new DirectoryNotFoundException($"World not found: {worldId}"); // not-prose: shadowed by ErrorRemedy_Missing
 
         var id = Guid.NewGuid().ToString("N").ToUpperInvariant();
         var dst = Path.Combine(saveDir, id);
@@ -145,7 +145,7 @@ public static partial class SaveManager
     public static void RestoreWorld(string snapshotZip, string saveDir, string worldId, string snapshotsDir)
     {
         if (!File.Exists(snapshotZip))
-            throw new FileNotFoundException($"Snapshot not found: {snapshotZip}");
+            throw new FileNotFoundException($"Snapshot not found: {snapshotZip}"); // not-prose: shadowed by ErrorRemedy_Missing
 
         var owner = Path.GetFileName(Path.GetDirectoryName(snapshotZip) ?? "");
         if (!string.Equals(owner, worldId, StringComparison.OrdinalIgnoreCase))
@@ -302,7 +302,7 @@ public static partial class SaveManager
     public static string CloneToType(string saveDir, string sourceFileName, string targetExt, bool overwrite = false)
     {
         var src = System.IO.Path.Combine(saveDir, sourceFileName);
-        if (!File.Exists(src)) throw new FileNotFoundException($"Save not found: {sourceFileName}");
+        if (!File.Exists(src)) throw new FileNotFoundException($"Save not found: {sourceFileName}"); // not-prose: shadowed by ErrorRemedy_Missing
         if (!targetExt.StartsWith('.')) targetExt = "." + targetExt;
 
         var destName = System.IO.Path.GetFileNameWithoutExtension(sourceFileName) + targetExt;
@@ -340,7 +340,7 @@ public static partial class SaveManager
     public static SaveSnapshot Backup(string saveDir, string snapshotsDir, string? label = null, bool auto = false)
     {
         if (!Directory.Exists(saveDir))
-            throw new DirectoryNotFoundException($"Save folder not found: {saveDir}");
+            throw new DirectoryNotFoundException($"Save folder not found: {saveDir}"); // not-prose: shadowed by ErrorRemedy_Missing
 
         Directory.CreateDirectory(snapshotsDir);
         var takenUtc = DateTime.UtcNow;
@@ -471,7 +471,7 @@ public static partial class SaveManager
     public static void Restore(string snapshotZip, string saveDir, string snapshotsDir)
     {
         if (!File.Exists(snapshotZip))
-            throw new FileNotFoundException($"Snapshot not found: {snapshotZip}");
+            throw new FileNotFoundException($"Snapshot not found: {snapshotZip}"); // not-prose: shadowed by ErrorRemedy_Missing
         RequireSameSource(snapshotZip, saveDir);
 
         // Safety: snapshot the current save state before we overwrite it (auto-tagged).
@@ -535,7 +535,7 @@ public static partial class SaveManager
     /// types in place. Snapshots current state first (auto) so it stays reversible.</summary>
     public static void RestoreType(string snapshotZip, string saveDir, string snapshotsDir, string extension)
     {
-        if (!File.Exists(snapshotZip)) throw new FileNotFoundException($"Snapshot not found: {snapshotZip}");
+        if (!File.Exists(snapshotZip)) throw new FileNotFoundException($"Snapshot not found: {snapshotZip}"); // not-prose: shadowed by ErrorRemedy_Missing
         RequireSameSource(snapshotZip, saveDir);
 
         if (Directory.Exists(saveDir) && Directory.EnumerateFileSystemEntries(saveDir).Any())

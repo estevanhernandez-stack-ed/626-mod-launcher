@@ -49,7 +49,7 @@ public static class CyberpunkCharacters
 
     /// <summary>Cyberpunk's own format. Explicit, invariant, and day-first — never
     /// <c>DateTime.Parse</c>, which reads <c>8.07.2025</c> as 7 August in a US locale.</summary>
-    private const string TimestampFormat = "HH:mm:ss, d.MM.yyyy";
+    private const string TimestampFormat = "HH:mm:ss, d.MM.yyyy"; // not-prose: the game's own timestamp parse format
 
     /// <summary>
     /// Every save in the folder, newest first. Never throws — an unreadable save is skipped, because

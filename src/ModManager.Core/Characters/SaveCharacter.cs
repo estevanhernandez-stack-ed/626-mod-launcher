@@ -38,7 +38,7 @@ public sealed record SaveCharacter(
     {
         get
         {
-            var when = LastPlayed is { } t ? t.ToString("yyyy-MM-dd HH:mm") : "";
+            var when = LastPlayed is { } t ? t.ToString("yyyy-MM-dd HH:mm") : ""; // not-prose: date format string
             if (Progress.Length == 0) return when;
             return when.Length == 0 ? Progress : $"{Progress}  ·  {when}";
         }

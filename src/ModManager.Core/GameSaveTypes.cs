@@ -71,14 +71,14 @@ public static class SaveFileKindsCatalog
     // owner's machine 2026-10-02). Careers first, then the league, then the profile that indexes them.
     private static readonly SaveFileKind[] CollegeFootball27 =
     {
-        new("RTG-", "Road to Glory career"),
+        new("RTG-", "Road to Glory career"), // not-prose: save-type label, catalog data like the feed's
         new("ROSTER-", "Roster"),
         new("PROFILE-", "Profile"),
     };
 
     private static readonly SaveFileKind[] Madden27 =
     {
-        new("CAREER-", "Franchise career"),
+        new("CAREER-", "Franchise career"), // not-prose: save-type label, catalog data like the feed's
         new("ROSTER-", "Roster"),
         new("PROFILE-", "Profile"),
     };
@@ -142,7 +142,7 @@ public static class GameSaveTypesCatalog
             "fromsoft" => new[]
             {
                 new SaveType(".sl2", "Vanilla", SaveTypeKind.Vanilla),
-                new SaveType(".co2", "Seamless Co-op", SaveTypeKind.Coop),
+                new SaveType(".co2", "Seamless Co-op", SaveTypeKind.Coop), // not-prose: save-type label, catalog data like the feed's
                 new SaveType(".err", "Reforged", SaveTypeKind.Overhaul),
             },
             _ => Array.Empty<SaveType>(),
