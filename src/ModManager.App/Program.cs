@@ -24,6 +24,10 @@ public static class Program
     {
         VelopackApp.Build().SetArgs(args).Run();
 
+        // Before anything formats a date or number: ICU is on for the App, so the cultures would otherwise follow the
+        // Windows region.
+        PinCultures();
+
         // Close to tray (B1): a launcher hidden in the tray is still running, so starting it again
         // from the Start menu must bring that window back, not open a second one over the same
         // games.json. Only with the setting on; with it off nothing ever hides, and two windows
@@ -46,6 +50,24 @@ public static class Program
 
     /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
     /// (which shows its window), so this process should exit.</summary>
+    // L3a: ICU is on for the App, so CurrentCulture would follow the Windows region. Pin both cultures to English
+    // until L3b resolves the language setting (spec 2026-12-14-l3-app-mechanism-design). Never stops startup.
+    private static void PinCultures()
+    {
+        try
+        {
+            var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = en;
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = en;
+            System.Globalization.CultureInfo.CurrentCulture = en;
+            System.Globalization.CultureInfo.CurrentUICulture = en;
+        }
+        catch (Exception e)
+        {
+            ModManager.App.Services.AppDiagnostics.Log("culture-pin", e);
+        }
+    }
+
     private static bool RedirectedToRunningInstance()
     {
         AppInstance main;

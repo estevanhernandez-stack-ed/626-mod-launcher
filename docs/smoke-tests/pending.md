@@ -3293,3 +3293,17 @@ Core tests cover the returned failure and the lock (`RestoreFailureTests`); the 
 2. Settings > restore points > Restore, confirm. Expected: a "Restore failed" dialog reading "626 couldn't finish restoring your setup: Restore checksum mismatch on ... Some of it may already be back. Nothing in the restore point was changed, so you can try restoring it again." The window does not just freeze and thaw.
 3. Make a second throwaway clear, leave `safe-clear.lock` naming it (or kill 626 mid-reset), tamper the same way, and relaunch. Expected: the "A reset didn't finish" prompt, Restore, then the same "Restore failed" dialog, and after OK the library loads.
 4. Repair the tampered file (or make a clean interrupted reset), relaunch, Restore. Expected: the restore succeeds and `safe-clear.lock` is gone. Relaunch again: no prompt.
+
+## ICU on for the App, cultures pinned to en-US (feat/l3a-icu-on)
+
+The App now runs with ICU and `Program.PinCultures` sets both cultures to `en-US` at startup. A Debug build started and
+closed cleanly on Neb on 2026-12-14, and a scratch program proved the pin from a Thai culture. The packaged builds were
+not run. Don't change the Windows region to test this.
+
+1. Install the Velopack build. Expected: it starts, the library shows, and `%LOCALAPPDATA%\ModManagerBuilder\app-errors.log`
+   gains no `culture-pin` entry.
+2. Start the Store build. Expected: the same.
+3. Open a game whose Saves dialog lists a snapshot or an installed save mod. Expected: the time reads in 12-hour form
+   (`12/14/2026 5:05 PM`), not 24-hour (`12/14/2026 17:05`). This change is accepted.
+4. On a throwaway game, interrupt a restore so the next start shows the interrupted-restore notice. Expected: its time is in the same 12-hour
+   form.

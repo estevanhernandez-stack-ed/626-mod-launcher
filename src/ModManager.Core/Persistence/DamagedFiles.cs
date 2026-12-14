@@ -44,7 +44,7 @@ public static class DamagedFiles
         try { return parse(text) ?? empty(); }
         catch (Exception e) when (e is not OutOfMemoryException)
         {
-            var aside = path + ".corrupt-" + DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'");
+            var aside = path + ".corrupt-" + DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'", System.Globalization.CultureInfo.InvariantCulture);
             try { File.Move(path, aside); }
             catch (Exception m) when (m is IOException or UnauthorizedAccessException)
             {

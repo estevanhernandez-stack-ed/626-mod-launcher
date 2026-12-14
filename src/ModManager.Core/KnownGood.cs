@@ -30,8 +30,7 @@ public sealed record KnownGoodDiff(
         if (TurnedOff.Count > 0) parts.Add(CoreText.Format("KnownGood_TurnedOff", KnownGood.List(TurnedOff)));
         if (Removed.Count > 0) parts.Add(CoreText.Format("KnownGood_Removed", KnownGood.List(Removed)));
         if (parts.Count == 0) return null;
-        // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
-        var when = StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture);
+        var when = StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
         return CoreText.Format("KnownGood_Since", when, string.Join(CoreText.Get("KnownGood_PartSeparator") + " ", parts));
     }
 }
@@ -129,7 +128,7 @@ public static class KnownGood
                 diff.Removed.Count == 1 ? diff.Removed[0] : List(diff.Removed)));
         if (diff.GameUpdated)
             sentences.Add(CoreText.Get("KnownGood_GameUpdatedSince"));
-        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture);
+        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
         return new KnownGoodOffer(string.Join(" ", sentences), CoreText.Format("KnownGood_GoBackAction", when));
     }
 

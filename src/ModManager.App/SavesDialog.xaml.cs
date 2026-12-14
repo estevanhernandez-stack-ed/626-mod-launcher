@@ -815,7 +815,7 @@ public sealed partial class SavesDialog : ContentDialog
         {
             var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop };
             picker.FileTypeChoices.Add("626 save bundle", new List<string> { SaveBundle.Extension });
-            picker.SuggestedFileName = $"{_game.Id}-save-{DateTime.Now:yyyyMMdd-HHmm}";
+            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{_game.Id}-save-{DateTime.Now:yyyyMMdd-HHmm}");
             WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
 
             var file = await picker.PickSaveFileAsync();

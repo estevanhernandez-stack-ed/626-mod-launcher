@@ -354,10 +354,9 @@ public static class GameStateStrip
                     primary = (vanillaLabel, PatchDayAction.PlayVanilla);
                     break;
                 }
-                // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
                 var when = (v.GameExeUtc ?? v.Record?.DetectedUtc) is { } stamp
                     ? TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(stamp, DateTimeKind.Utc), zone ?? TimeZoneInfo.Local)
-                        .ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture)
+                        .ToString("MMM d", System.Globalization.CultureInfo.CurrentCulture)
                     : null;
                 detail = (when is null ? CoreText.Format("PatchDay_Updated", game) : CoreText.Format("PatchDay_UpdatedOn", game, when))
                     + " " + CoreText.Get("PatchDay_LoaderBeforeUpdate");

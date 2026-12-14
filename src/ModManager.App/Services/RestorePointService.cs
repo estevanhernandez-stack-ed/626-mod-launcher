@@ -27,7 +27,7 @@ public sealed class RestorePointService
     /// dialog can conditionally show the "keep my Nexus key" toggle.</summary>
     public bool NexusConnected => _nexus.IsConnected;
 
-    private static string Ts() => DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
+    private static string Ts() => DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
 
     public async Task<SafeClearResult> SafeClearAsync(SafeClearOptions opts, CancellationToken ct = default)
     {

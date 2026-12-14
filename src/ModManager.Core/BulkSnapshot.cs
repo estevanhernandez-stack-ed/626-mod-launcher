@@ -29,7 +29,7 @@ public static class BulkSnapshot
         // HH.mm, not HH:mm. A colon is illegal in a Windows filename, and this name becomes one.
         // Profile.SafeProfileName would sanitise it at the write, but a name that is only safe
         // because something downstream repairs it is a name waiting to be used somewhere else.
-        return $"{Prefix}{what} {whenLocal:yyyy-MM-dd HH.mm}";
+        return string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{Prefix}{what} {whenLocal:yyyy-MM-dd HH.mm}");
     }
 
     /// <summary>True when a profile name looks like one of ours. Lets a caller offer to tidy old

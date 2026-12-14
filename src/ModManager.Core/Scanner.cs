@@ -227,7 +227,7 @@ public static class Scanner
             var backupDir = Path.Combine(c.DataDir, "config-backups",
                 Path.GetFileName(Path.GetDirectoryName(configPath)) ?? "mod");
             Directory.CreateDirectory(backupDir);
-            var stamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss");
+            var stamp = DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture);
             File.Copy(configPath, Path.Combine(backupDir, $"{Path.GetFileName(configPath)}.{stamp}.bak"), overwrite: true);
         }
         var tmp = configPath + "." + Guid.NewGuid().ToString("N") + ".tmp";

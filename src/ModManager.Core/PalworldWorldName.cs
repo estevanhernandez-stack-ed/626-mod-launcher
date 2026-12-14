@@ -126,7 +126,7 @@ public static class PalworldWorldName
         {
             Directory.CreateDirectory(snapshotDir);
             File.Copy(path, Path.Combine(snapshotDir,
-                $"before-rename-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.{MetaFileName}"), overwrite: false); // not-prose: backup file name, not a sentence
+                string.Create(System.Globalization.CultureInfo.InvariantCulture, $"before-rename-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.{MetaFileName}")), overwrite: false); // not-prose: backup file name, not a sentence
         }
 
         var tmp = path + ".tmp";

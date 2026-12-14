@@ -63,7 +63,7 @@ public static class PluginsTxtFile
     private static void Snapshot(string dir, byte[] bytes)
     {
         Directory.CreateDirectory(dir);
-        var stamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'");
+        var stamp = DateTime.UtcNow.ToString("yyyyMMdd'T'HHmmssfff'Z'", System.Globalization.CultureInfo.InvariantCulture);
         var file = Path.Combine(dir, stamp + ".txt");
         // Zero-padded so "-010" sorts after "-009" ordinally.
         for (var n = 1; File.Exists(file); n++) file = Path.Combine(dir, $"{stamp}-{n:D3}.txt");

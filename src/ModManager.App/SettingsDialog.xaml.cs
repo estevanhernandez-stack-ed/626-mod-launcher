@@ -123,7 +123,7 @@ public sealed partial class SettingsDialog : ContentDialog
         {
             var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop };
             picker.FileTypeChoices.Add("626 profile archive", new List<string> { ProfileArchive.Extension });
-            picker.SuggestedFileName = $"626-profile-{DateTime.Now:yyyyMMdd}";
+            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"626-profile-{DateTime.Now:yyyyMMdd}");
             WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
 
             var file = await picker.PickSaveFileAsync();
