@@ -70,7 +70,7 @@ public static class CoreText
     }
 
     /// <summary>Whether the English table holds <paramref name="key"/>. Never throws.</summary>
-    public static bool Has(string key) => Table.Get(key, CultureInfo.InvariantCulture) is not null;
+    public static bool Has(string? key) => key is not null && Table.Get(key, CultureInfo.InvariantCulture) is not null;
 
     /// <summary>A plural family in English, whatever the culture: English's rule, English's form, formatted through
     /// <see cref="EnglishFormat"/>, count as <c>{0}</c>. For a stored <c>reason</c> and for logs.</summary>

@@ -129,9 +129,11 @@ public sealed class PatchDayDetector
                 if (rec is null || !PatchDay.NeedsRestorePoint(rec)) return rec;
                 return result.Ok && result.RestorePointTimestamp is { } id
                     ? PatchDay.WithRestorePoint(rec, id)
-                    : result.RefusedReason is null && result.RefusedEnglish is null
-                        ? PatchDay.WithRestorePointError(rec, PatchDay.SnapshotNotWritten.English(), PatchDay.SnapshotNotWritten)
-                        : PatchDay.WithRestorePointError(rec, result.RefusedEnglish ?? result.RefusedReason!, result.RefusedText);
+                    // games.json only ever takes English: a refusal with no English beside it stores the generic one,
+                    // never its display sentence, which is in the UI language.
+                    : result.RefusedEnglish is { } english
+                        ? PatchDay.WithRestorePointError(rec, english, result.RefusedText)
+                        : PatchDay.WithRestorePointError(rec, PatchDay.SnapshotNotWritten.English(), PatchDay.SnapshotNotWritten);
             });
             RestorePointSettled?.Invoke(gameId, saved);
         }

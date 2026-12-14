@@ -10,6 +10,17 @@ public class StoredTextTests
     private static readonly JsonSerializerOptions Opts = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 
     [Fact]
+    public void A_text_with_no_key_shows_the_stored_English_and_classifies_by_it()
+    {
+        // "text": {} from a hand-edited file or a future reshaped record deserializes with no key.
+        var t = JsonSerializer.Deserialize<StoredText>("{}", Opts)!;
+        Assert.Equal("stored", t.ShowOr("stored"));
+        var note = new InPlaceNote("x.pak", RestorePointEngine.BasePakRowNote, t);
+        Assert.Equal(InPlaceKinds.KindOf(new InPlaceNote("x.pak", RestorePointEngine.BasePakRowNote)), InPlaceKinds.KindOf(note));
+    }
+
+
+    [Fact]
     public void A_plain_key_composes_English_and_shows_it()
     {
         var t = StoredText.Of("CoreText_ProbeFormat", "Alpha", "3");

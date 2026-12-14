@@ -257,7 +257,7 @@ internal static class InPlaceKinds
 
     public static InPlaceKind KindOf(InPlaceNote n)
     {
-        if (n.Text is { } t)
+        if (n.Text is { } t && t.Key is not null) // a keyless text ("text": {}) reads by its English
         {
             if (KeyKinds.TryGetValue(t.Key, out var kind)) return kind;
             if (CoreText.Has(t.Key) || CoreText.Has(t.Key + "_other")) return InPlaceKind.Other;
