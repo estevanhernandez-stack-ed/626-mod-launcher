@@ -76,4 +76,38 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             CultureInfo.CurrentUICulture = was;
         }
     }
+
+    [Fact]
+    // The stale-loader sentence reaches the agent through get_game_shape too, with the "checked" suffix only when the user
+    // marked loaders checked against this build. Same pin as above, both branches.
+    public void In_the_agent_tool_the_stale_loader_note_is_English_checked_and_unchecked()
+    {
+        var (game, _) = DiscoveryEnglishPinsTests.ScannerLoaderGame(withExe: true);
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            const string stale =
+                "REFramework (dinput8.dll, 2025-03-10) is older than the game's executable (Pin.exe, 2026-08-17). "
+                + "REFramework usually needs a new release after a game patch; if the game has been patched since you installed it, "
+                + "update it before launching (https://github.com/praydog/REFramework/releases).";
+
+            Assert.Equal(stale, ModManager.Core.Discovery.GameShape.Of(game).Notes[1]);
+
+            game.LoaderCheckedExeUtc = new DateTime(2026, 8, 17, 12, 0, 0, DateTimeKind.Local).ToUniversalTime();
+            var checkedNotes = ModManager.Core.Discovery.GameShape.Of(game).Notes;
+
+            Assert.Equal(stale + " The user marked loaders as checked against this build.", checkedNotes[1]);
+            Assert.All(checkedNotes, n => Assert.DoesNotContain("[", n));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
 }

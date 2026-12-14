@@ -77,10 +77,17 @@ public static class IdentifyRunReport
         if (o.Filled > 0) did.Add(CoreText.Plural("Identify_Did_Filled", o.Filled));
 
         // Splicing the clauses, and the code-side capital below, are English grammar carried to L6.
-        var clause = "";
-        if (did.Count == 1) clause = did[0];
-        else if (did.Count == 2) clause = CoreText.Format("Identify_Did_Two", did[0], did[1]);
-        else if (did.Count > 2) clause = CoreText.Format("Identify_Did_Three", did[0], did[1], did[2]);
+        // Exhaustive on purpose: a fourth pass needs its own join key, and a test run fails here
+        // instead of the summary quietly saying less than was written.
+        var clause = did.Count switch
+        {
+            0 => "",
+            1 => did[0],
+            2 => CoreText.Format("Identify_Did_Two", did[0], did[1]),
+            3 => CoreText.Format("Identify_Did_Three", did[0], did[1], did[2]),
+            _ => throw new InvalidOperationException( // not-prose: programmer-error guard
+                $"IdentifyRunReport joined {did.Count} passes but only has join keys up to three. Add an Identify_Did_* key for the new pass."), // not-prose: programmer-error guard
+        };
 
         var parts = new List<string>();
 

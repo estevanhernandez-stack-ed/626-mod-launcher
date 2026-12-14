@@ -51,8 +51,7 @@ public class DiscoveryReadsTheTableTests
         var notes = GameShape.Of(Custom(root)).Notes;
 
         Assert.Equal(2, notes.Count);
-        Assert.StartsWith("[Declared mod location 'mods' does not exist on disk (", notes[0]);
-        Assert.EndsWith(").]", notes[0]);
+        Assert.Equal($"[Declared mod location 'mods' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "mods"))}).]", notes[0]);
         Assert.Equal("[No mods detected for this game.]", notes[1]);
     }
 
@@ -69,8 +68,7 @@ public class DiscoveryReadsTheTableTests
 
         var notes = GameShape.Of(game).Notes;
 
-        Assert.StartsWith("[The launcher's own 'ue4ss-mods' folder is not on disk (", notes[0]);
-        Assert.EndsWith(") — the registration does not declare it and does not need to.]", notes[0]);
+        Assert.Equal($"[The launcher's own 'ue4ss-mods' folder is not on disk ({Path.GetFullPath(Path.Combine(win64, "ue4ss", "Mods"))}) — the registration does not declare it and does not need to.]", notes[0]);
     }
 
     [Fact]
@@ -152,7 +150,7 @@ public class DiscoveryReadsTheTableTests
 
         Assert.Equal(ListingMechanism.DirectInject, shape.Mechanism);
         Assert.Equal(4, shape.Notes.Count);
-        Assert.StartsWith("[Declared mod location 'mod' does not exist on disk (", shape.Notes[0]);
+        Assert.Equal($"[Declared mod location 'mod' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "mod"))}).]", shape.Notes[0]);
         Assert.Equal($"[Mods resolve under the play folder '{shape.PlayFolder}', not the game root — paths reported relative to the root will look wrong.]", shape.Notes[1]);
         Assert.Equal("[Loader present: DLL mod loader — sibling mods load from its folder, which the registration does not need to declare.]", shape.Notes[2]);
         Assert.Equal("[No mod is inside a declared location — all 2 file(s) were found by the direct-inject lane instead." + DriftTail + "]", shape.Notes[3]);
@@ -272,8 +270,10 @@ public class AdoptionAndNameSearchReadTheTableTests
     public void Every_detail_reads_the_table()
     {
         using var _ = Pseudo();
-        Assert.StartsWith("[Found at mods/version.dll. This is the loader other mods ride on", AdoptionReviewText.Detail(Proposal(DiscoveryKind.ProxyLoader, rel: "mods/version.dll")));
-        Assert.StartsWith("[Found at dl/a.zip. This is the download, not an installed mod", AdoptionReviewText.Detail(Proposal(DiscoveryKind.Archive, reach: AdoptionReach.NothingToNameYet, rel: "dl/a.zip")));
+        Assert.Equal("[Found at mods/version.dll. This is the loader other mods ride on, not a mod itself. Several different loaders ship under this filename, so it can't be named from the file alone.]",
+            AdoptionReviewText.Detail(Proposal(DiscoveryKind.ProxyLoader, rel: "mods/version.dll")));
+        Assert.Equal("[Found at dl/a.zip. This is the download, not an installed mod — nothing from it is in the game folder. Adopting names mods that are already installed, so it can't help here. Drop the file on the window to install it, and it'll be listed.]",
+            AdoptionReviewText.Detail(Proposal(DiscoveryKind.Archive, reach: AdoptionReach.NothingToNameYet, rel: "dl/a.zip")));
         Assert.Equal("[Found at mods/a.pak. Already named — nothing to add.]",
             AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.Md5, reach: AdoptionReach.AlreadyNamed, rel: "mods/a.pak")));
         Assert.Equal("[Matched exactly by file hash. mods/a.pak]", AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.Md5, rel: "mods/a.pak")));
@@ -385,8 +385,7 @@ public class DiscoveryCorrectedShapeReadsTheTableTests : IDisposable
 
         var notes = GameShape.Of(Game(root)).Notes;
 
-        Assert.StartsWith("[Declared mod location 'nativePC' does not exist on disk (", notes[0]);
-        Assert.EndsWith(").] [The game's definition corrected it from 'mods'.]", notes[0]);
+        Assert.Equal($"[Declared mod location 'nativePC' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "nativePC"))}).] [The game's definition corrected it from 'mods'.]", notes[0]);
     }
 
     [Theory]
@@ -404,10 +403,12 @@ public class DiscoveryCorrectedShapeReadsTheTableTests : IDisposable
         Assert.Equal(expected, GameShape.Of(Game(root)).Notes[0]);
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // IdentifyRunReport
-    // ---------------------------------------------------------------------------------------------
+}
 
+/// <summary>The unified identify run's summary sentence under the pseudo table. Touches no manifest state, so it sits
+/// outside the serialized ManifestState collection.</summary>
+public class IdentifyRunReportReadsTheTableTests
+{
     private static IDisposable Pseudo() => new Pair(CoreText.UseTable(new PseudoTable()), new UiCultureScope("de-DE"));
 
     private sealed class Pair(IDisposable a, IDisposable b) : IDisposable

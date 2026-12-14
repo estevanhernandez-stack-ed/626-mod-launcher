@@ -31,7 +31,7 @@ public static class DiscoverySweep
     {
         var name = fileName ?? "";
         if (name.IndexOf("extension", StringComparison.OrdinalIgnoreCase) < 0) return false; // not-prose: matched against a file name
-        return name.IndexOf("vortex", StringComparison.OrdinalIgnoreCase) >= 0
+        return name.IndexOf("vortex", StringComparison.OrdinalIgnoreCase) >= 0 // not-prose: matched against a file name
                || name.IndexOf("mod organizer", StringComparison.OrdinalIgnoreCase) >= 0; // not-prose: matched against a file name
     }
 
