@@ -576,3 +576,11 @@ GameDefinition_UnknownEngine	Unknown engine '{d.Engine}'. Allowed: {string.Join(
 GameDefinition_UnknownSaveRoot	Unknown saveRoot '{d.SaveRoot}'. Allowed: {string.Join(", ", SaveRoots)}.
 # GameDefinitionImport.cs
 GameDefinition_PathMustBeRelative	The {label} path must be relative (no absolute path, drive root, or '..'): {path}
+# RegistryStore.cs
+RegistryStore_Busy	Another launcher window is saving its game list. Nothing was changed; try again.
+# RegistryStore.cs
+RegistryStore_Unreadable	Couldn't read the game list (games.json), so nothing was changed. If you edited it by hand, check it is valid JSON.
+# DamagedFiles.cs
+DamagedFiles_SetAside	626 found a damaged {name} and set it aside as {System.IO.Path.GetFileName(aside)}. It starts fresh; the old copy is kept.
+# DamagedFiles.cs
+DamagedFiles_CouldNotRead	626 couldn't read {name}, so it won't save over it until it can.

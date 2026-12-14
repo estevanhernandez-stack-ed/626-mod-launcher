@@ -31,8 +31,6 @@ src/ModManager.Core/Nexus/NexusModPage.cs	1
 src/ModManager.Core/Nexus/NexusTokenSet.cs	1
 src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PendingUpdateGroups.cs	2
-src/ModManager.Core/Persistence/DamagedFiles.cs	3
-src/ModManager.Core/Persistence/RegistryStore.cs	3
 src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/SayWhatYouCanDo.cs	19

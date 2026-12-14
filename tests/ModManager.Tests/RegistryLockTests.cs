@@ -56,7 +56,7 @@ public class RegistryLockTests : IDisposable
 
         using (new FileStream(lockPath, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None))
         {
-            var e = Assert.Throws<IOException>(() =>
+            var e = Assert.ThrowsAny<IOException>(() =>
                 RegistryStore.Update(_root, reg => reg.ActiveGameId = "a", TimeSpan.FromMilliseconds(200)));
             Assert.Contains("Nothing was changed", e.Message);
         }
@@ -97,7 +97,7 @@ public class RegistryLockTests : IDisposable
         var path = RegistryStore.PathFor(_root);
         File.WriteAllText(path, "{ \"games\": [ { \"id\": \"a\" }, ");   // a hand edit gone wrong
 
-        var e = Assert.Throws<IOException>(() => RegistryStore.Update(_root, reg => reg.ActiveGameId = "a"));
+        var e = Assert.ThrowsAny<IOException>(() => RegistryStore.Update(_root, reg => reg.ActiveGameId = "a"));
 
         Assert.Contains("nothing was changed", e.Message);
         Assert.Equal("{ \"games\": [ { \"id\": \"a\" }, ", File.ReadAllText(path));
@@ -123,7 +123,7 @@ public class RegistryLockTests : IDisposable
 
         try
         {
-            Assert.Throws<IOException>(() => RegistryStore.Update(_root, reg => reg.ActiveGameId = "a", TimeSpan.FromMilliseconds(200)));
+            Assert.ThrowsAny<IOException>(() => RegistryStore.Update(_root, reg => reg.ActiveGameId = "a", TimeSpan.FromMilliseconds(200)));
         }
         finally { release.Set(); await stuck; }
 

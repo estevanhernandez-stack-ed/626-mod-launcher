@@ -947,7 +947,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         var notices = ModManager.Core.Persistence.DamagedFiles.TakeNotices();
         foreach (var n in notices)
-            AppDiagnostics.Log("damaged-file", $"{ModManager.Core.Persistence.DamagedFiles.Sentence(n)} ({n.AsidePath ?? n.Path})");
+            AppDiagnostics.Log("damaged-file", $"{ModManager.Core.Persistence.DamagedFiles.SentenceEnglish(n)} ({n.AsidePath ?? n.Path})");
         if (notices.Count > 0) AnswerStatus(ModManager.Core.Persistence.DamagedFiles.Sentence(notices[^1]));
     }
 

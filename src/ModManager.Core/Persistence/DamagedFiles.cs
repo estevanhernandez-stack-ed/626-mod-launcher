@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Persistence;
 
@@ -60,7 +61,7 @@ public static class DamagedFiles
     public static void EnsureWritable(string path)
     {
         if (IsHeld(path) || FlowHeld.Value?.Contains(Full(path)) == true)
-            throw new IOException($"626 couldn't read {System.IO.Path.GetFileName(path)}, so it won't save over it until it can.");
+            throw new CoreIOException("DamagedFiles_CouldNotRead", [System.IO.Path.GetFileName(path)]);
     }
 
     public static bool IsHeld(string path) { lock (Gate) return Held.Contains(Full(path)); }
@@ -76,8 +77,17 @@ public static class DamagedFiles
     {
         var name = System.IO.Path.GetFileName(n.Path);
         return n.AsidePath is { } aside
-            ? $"626 found a damaged {name} and set it aside as {System.IO.Path.GetFileName(aside)}. It starts fresh; the old copy is kept."
-            : $"626 couldn't read {name}, so it won't save over it until it can.";
+            ? CoreText.Format("DamagedFiles_SetAside", name, System.IO.Path.GetFileName(aside))
+            : CoreText.Format("DamagedFiles_CouldNotRead", name);
+    }
+
+    /// <summary>The same line in English whatever the UI language, for the error log.</summary>
+    public static string SentenceEnglish(DamagedFileNotice n)
+    {
+        var name = System.IO.Path.GetFileName(n.Path);
+        return n.AsidePath is { } aside
+            ? CoreText.FormatInvariant("DamagedFiles_SetAside", name, System.IO.Path.GetFileName(aside))
+            : CoreText.FormatInvariant("DamagedFiles_CouldNotRead", name);
     }
 
     private static string ReadWithRetry(string path)

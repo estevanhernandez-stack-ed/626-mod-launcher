@@ -1,3 +1,4 @@
+using ModManager.Core.Persistence;
 using ModManager.Core;
 using ModManager.Core.LibraryCheck;
 using ModManager.Core.Manifest;
@@ -518,5 +519,52 @@ public class RegistrationReadsTheTableTests
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal("[steamAppId must be digits only: 12ab]",
             OnlyError(GameDefinitionImport.Load("{" + Good + ",\"steamAppId\":\"12ab\"}")));
+    }
+
+    // ---- RegistryStore and DamagedFiles ---------------------------------------------------------
+
+    [Fact]
+    public void The_registry_busy_refusal_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var e = RegistrationEnglishPinsTests.RegistryBusy();
+        Assert.Equal("[Another launcher window is saving its game list. Nothing was changed; try again.]", e.Message);
+        Assert.Equal("Another launcher window is saving its game list. Nothing was changed; try again.", CoreTextLog.English(e));
+    }
+
+    [Fact]
+    public void An_unreadable_games_json_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var root = TestSupport.TempDir("regread-store-");
+        File.WriteAllText(RegistryStore.PathFor(root), "{ \"games\": [ { \"id\": \"a\" }, ");
+        var e = Assert.ThrowsAny<IOException>(() => RegistryStore.Update(root, reg => reg.ActiveGameId = "a"));
+        Assert.Equal("[Couldn't read the game list (games.json), so nothing was changed. If you edited it by hand, check it is valid JSON.]", e.Message);
+        Assert.Equal("Couldn't read the game list (games.json), so nothing was changed. If you edited it by hand, check it is valid JSON.", CoreTextLog.English(e));
+    }
+
+    [Fact]
+    public void The_held_file_refusal_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var e = RegistrationEnglishPinsTests.HeldFileRefusal();
+        Assert.Equal("[626 couldn't read metadata.json, so it won't save over it until it can.]", e.Message);
+        Assert.Equal("626 couldn't read metadata.json, so it won't save over it until it can.", CoreTextLog.English(e));
+    }
+
+    [Fact]
+    public void The_damaged_file_notice_reads_the_table_in_both_branches_and_english_stays_english()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var aside = new DamagedFileNotice(@"C:\d\meta.json", @"C:\d\meta.json.corrupt-1");
+        var held = new DamagedFileNotice(@"C:\d\meta.json", null);
+        Assert.Equal("[626 found a damaged meta.json and set it aside as meta.json.corrupt-1. It starts fresh; the old copy is kept.]", DamagedFiles.Sentence(aside));
+        Assert.Equal("[626 couldn't read meta.json, so it won't save over it until it can.]", DamagedFiles.Sentence(held));
+        Assert.Equal("626 found a damaged meta.json and set it aside as meta.json.corrupt-1. It starts fresh; the old copy is kept.", DamagedFiles.SentenceEnglish(aside));
+        Assert.Equal("626 couldn't read meta.json, so it won't save over it until it can.", DamagedFiles.SentenceEnglish(held));
     }
 }
