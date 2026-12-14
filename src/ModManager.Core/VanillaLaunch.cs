@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -123,7 +124,7 @@ public static class VanillaLaunch
             foreach (var id in movedFws) try { ops.EnableFramework(id); } catch { stuck.Add(id); }
             foreach (var r in Enumerable.Reverse(movedRows)) try { await ops.EnableModRow(r.Name, r.Location); } catch { stuck.Add(r.Name); }
             return new VanillaLaunchResult(false, stuck.Count == 0 ? ex.Message
-                : $"{ex.Message} These didn't go back and are still set aside: {string.Join(", ", stuck)}.");
+                : CoreText.Format("Vanilla_StuckAfterFailure", CoreTextArg.MessageOf(ex), string.Join(", ", stuck)));
         }
 
         return new VanillaLaunchResult(true);

@@ -69,13 +69,6 @@ src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/RegistrationChange.cs	13
 src/ModManager.Core/RegistrationRepairText.cs	18
-src/ModManager.Core/RestorePoints/RestoreJournal.cs	5
-src/ModManager.Core/RestorePoints/RestorePointEngine.cs	28
-src/ModManager.Core/RestorePoints/RestorePointManifestStore.cs	3
-src/ModManager.Core/RestorePoints/RestorePointOrchestrator.cs	44
-src/ModManager.Core/RestorePoints/RestorePointOverlay.cs	11
-src/ModManager.Core/RestorePoints/RestorePointRemainder.cs	10
-src/ModManager.Core/RestorePoints/SafeClearSummary.cs	6
 src/ModManager.Core/SaveEditor/FromSoft/Bnd4Reader.cs	12
 src/ModManager.Core/SaveEditor/FromSoft/EldenRingSave.cs	26
 src/ModManager.Core/SaveFolderSummary.cs	2
@@ -100,4 +93,3 @@ src/ModManager.Core/Transport/SafeExtractPath.cs	1
 src/ModManager.Core/Transport/SaveBundle.cs	7
 src/ModManager.Core/Ue4ssAutoLocation.cs	1
 src/ModManager.Core/Ue4ssBuiltins.cs	21
-src/ModManager.Core/VanillaLaunch.cs	1

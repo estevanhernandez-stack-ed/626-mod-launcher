@@ -55,3 +55,6 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   table.
 - Tests run with the UI culture and formatting culture pinned to invariant (`CultureTestEnvironment`). A test that
   changes a culture restores it, `DefaultThreadCurrentUICulture` included, in a `finally` or `UiCultureScope`.
+- CI runs Release, where a missing key returns its own name; Debug throws. Code that must tell whether a key exists
+  checks `CoreText.Has`, never catches `KeyNotFoundException`. Run a converted surface's filter in Release locally
+  too (`-c Release --artifacts-path <scratch folder>`), because `ModManager.Mcp` holds the Release DLLs open.

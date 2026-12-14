@@ -63,6 +63,9 @@ L2. **Core stops writing sentences.** `L`
     restore-point reasons and Patch Day's stored error keep a key beside their English (`StoredText`), old manifests
     still read by their English, and the off-boarding sheet reads the table. The fence stands at 747 lines in 103
     files.
+    3b, `docs/superpowers/plans/2026-12-13-l2-pr3b-display.md`: Safe Clear's pre-flight and summary, restore, kind
+    restore, prune, replay and overlay reasons, the restore journal and vanilla launch read the table, and the
+    constants that carried sentences became properties. The fence stands at 639 lines in 95 files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

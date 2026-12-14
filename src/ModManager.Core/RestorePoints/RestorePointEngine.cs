@@ -172,7 +172,7 @@ public static partial class RestorePointEngine
     private static bool InTurnOffScope(GameContext c, Mod m, IReadOnlyList<ModInstallManifest> installed, ReplacedFiles replaced,
         IReadOnlyDictionary<string, LocationScope> scopes)
     {
-        if (m.Location is "direct-inject" or "mod engine 2" or ProxyLoaderRows.LocationTag
+        if (m.Location is "direct-inject" or "mod engine 2" or ProxyLoaderRows.LocationTag // not-prose: location tags matched against listing rows
             || m.Location == LooseMods.LooseRootListing.LooseRootLocation)
             return true;
         if (!scopes.TryGetValue(m.Location, out var scope) || scope.Never) return false;
@@ -512,7 +512,7 @@ public static partial class RestorePointEngine
         switch (cm.Location)
         {
             case ProxyLoaderRows.LocationTag:
-            case "mod engine 2":
+            case "mod engine 2": // not-prose: a location tag matched against listing rows
                 break;
             case "direct-inject":
                 Add(Path.Combine(DirectInjectListing.Holding(c.Game), EnginePresets.Slugify(cm.Name)));
@@ -555,7 +555,7 @@ public static partial class RestorePointEngine
         // records no copy and the data folder stays the source, which still restores.
         foreach (var x in plan)
             if (HasUncopyableSegment(x.Rel))
-                throw new IOException($"\"{x.Rel}\" has a name Windows can only reach exactly, so it can't be copied safely");
+                throw new CoreIOException("Engine_UncopyableName", [x.Rel]);
 
         var copies = new List<HeldCopy>();
         foreach (var grp in plan.GroupBy(x => x.Mod, StringComparer.OrdinalIgnoreCase))
@@ -573,7 +573,7 @@ public static partial class RestorePointEngine
                 if (!string.Equals(sha, FileTally.Sha256(src), StringComparison.OrdinalIgnoreCase))
                 {
                     try { File.Delete(tmp); } catch { }
-                    throw new IOException($"checksum mismatch copying \"{rel}\" into the restore point");
+                    throw new CoreIOException("Engine_ChecksumIntoRestorePoint", [rel]);
                 }
                 var bytes = new FileInfo(tmp).Length;
                 File.Move(tmp, dest, overwrite: true);
@@ -611,7 +611,7 @@ public static partial class RestorePointEngine
         var dataDirFull = Path.GetFullPath(liveCtx.DataDir);
         foreach (var f in h.Files)
             if (IsRooted(f.Rel) || !PathGate.IsContained(f.Rel, dataDirFull))
-                return $"its copy in the restore point names a path outside the data folder (\"{f.Rel}\"); nothing was restored for it";
+                return CoreText.Format("Engine_Reason_PathOutsideDataFolder", f.Rel);
 
         var missing = h.Files.Where(f => !File.Exists(Path.Combine(liveCtx.DataDir, f.Rel))).ToList();
         if (missing.Count == 0) return null;   // still held in the data folder: enable from there, as before
@@ -625,9 +625,9 @@ public static partial class RestorePointEngine
         {
             var src = Path.Combine(gameArchiveDir, HeldDirName, f.Rel);
             if (!File.Exists(src))
-                return $"its copy in the restore point is missing \"{f.Rel}\"; nothing was restored for it";
+                return CoreText.Format("Engine_Reason_CopyMissing", f.Rel);
             if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(src), f.Sha256, StringComparison.OrdinalIgnoreCase))
-                return $"its copy in the restore point is damaged (checksum mismatch on \"{f.Rel}\"); nothing was restored for it";
+                return CoreText.Format("Engine_Reason_CopyDamaged", f.Rel);
         }
 
         var temps = new List<string>();   // tracked BEFORE writing: a failing file's temp is rolled back too
@@ -642,7 +642,7 @@ public static partial class RestorePointEngine
                 BeforeHeldPutBackFileForTests?.Invoke(dest);
                 SafeMove.CopyFileVerified(Path.Combine(gameArchiveDir, HeldDirName, f.Rel), tmp);
                 if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(tmp), f.Sha256, StringComparison.OrdinalIgnoreCase))
-                    throw new IOException($"checksum mismatch after copying \"{f.Rel}\" back");
+                    throw new CoreIOException("Engine_ChecksumAfterCopyBack", [f.Rel]);
                 File.Move(tmp, dest);   // dest was missing: never over a file the data folder has
                 placed.Add(dest);
             }
@@ -653,16 +653,15 @@ public static partial class RestorePointEngine
             // Take back only what this call wrote: its temps, and the finals ITS moves placed. A file that
             // appeared at a destination from elsewhere (the move onto it failed) is not this call's to delete.
             foreach (var w in temps.Concat(placed)) try { if (File.Exists(w)) File.Delete(w); } catch { }
-            return $"its copy couldn't be put back into the data folder ({e.Message}); nothing was restored for it";
+            return CoreText.Format("Engine_Reason_CouldntPutBack", CoreTextArg.MessageOf(e));
         }
     }
 
     /// <summary>Why Restore left a mod that is live under the same name from another location.</summary>
-    public const string AlreadyOnDifferentCopy = "already on (a different copy), so 626 left it as it is";
+    public static string AlreadyOnDifferentCopy => CoreText.Get("Engine_Reason_AlreadyOnDifferentCopy");
 
     /// <summary>Why Restore left a mod whose data-folder copy differs from the restore point's.</summary>
-    public const string DifferentCopy =
-        "the data folder holds a different copy than the restore point, so 626 left it as it is";
+    public static string DifferentCopy => CoreText.Get("Engine_Reason_DifferentCopy");
 
     private static IReadOnlyList<Scanner.EnableOutcome> ReEnableAll(GameContext c)
     {
@@ -785,7 +784,7 @@ public static partial class RestorePointEngine
         {
             // Law B: gate every destination against the game root.
             if (IsRooted(mf.Rel) || !PathGate.IsContained(mf.Rel, gameRootFull))
-                throw new InvalidOperationException($"Restore refused: \"{mf.Rel}\" escapes the game folder.");
+                throw new InvalidOperationException($"Restore refused: \"{mf.Rel}\" escapes the game folder."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
 
             var srcAbs = Path.Combine(gameArchiveDir, "vanilla-moved", mf.Rel);
             var destAbs = Path.Combine(liveCtx.GameRoot, mf.Rel);
@@ -797,13 +796,13 @@ public static partial class RestorePointEngine
                 var tmp = destAbs + ".rp-tmp";
                 File.Copy(srcAbs, tmp, overwrite: true);
                 if (new FileInfo(tmp).Length != new FileInfo(srcAbs).Length)
-                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{mf.Rel}\"."); }
+                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{mf.Rel}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
                 if (File.Exists(destAbs)) File.Delete(destAbs);
                 File.Move(tmp, destAbs);
 
                 // Law C: sha-verify after write.
                 if (mf.Sha256 is not null && !string.Equals(FileTally.Sha256(destAbs), mf.Sha256, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException($"Restore checksum mismatch on \"{mf.Rel}\".");
+                    throw new InvalidOperationException($"Restore checksum mismatch on \"{mf.Rel}\"."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
             }
             else if (Directory.Exists(srcAbs))
             {
@@ -821,7 +820,7 @@ public static partial class RestorePointEngine
             foreach (var rel in fw.InstalledFiles)
             {
                 if (IsRooted(rel) || !PathGate.IsContained(rel, installFull))
-                    throw new InvalidOperationException($"Restore refused: framework file \"{rel}\" escapes the install root.");
+                    throw new InvalidOperationException($"Restore refused: framework file \"{rel}\" escapes the install root."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
                 var srcAbs = Path.Combine(capturedAbs, rel);
                 if (!File.Exists(srcAbs)) continue;
                 var destAbs = Path.Combine(fw.InstallPath, rel);
@@ -829,7 +828,7 @@ public static partial class RestorePointEngine
                 var tmp = destAbs + ".rp-tmp";
                 File.Copy(srcAbs, tmp, overwrite: true);
                 if (new FileInfo(tmp).Length != new FileInfo(srcAbs).Length)
-                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying framework file \"{rel}\"."); }
+                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying framework file \"{rel}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
                 if (File.Exists(destAbs)) File.Delete(destAbs);
                 File.Move(tmp, destAbs);
             }
@@ -851,7 +850,7 @@ public static partial class RestorePointEngine
             BanRiskAckStore.IsAcked(ctx.DataDir, ctx.Game.Id ?? ""));
         IReadOnlyList<ClearSkip> remainderIssues = banGated
             ? (ga.VanillaRemainder is { Count: > 0 } rem
-                ? new[] { new ClearSkip($"{rem.Count} file(s) no mod claims", RemainderKeptForBanRisk) }
+                ? new[] { new ClearSkip(CoreText.Plural("Engine_Reason_FilesNoModClaims", rem.Count), RemainderKeptForBanRisk) }
                 : Array.Empty<ClearSkip>())
             : RestoreRemainder(ga, gameArchiveDir, ctx);
 
@@ -887,9 +886,7 @@ public static partial class RestorePointEngine
     }
 
     /// <summary>Why Restore left a ban-risk game's mods held.</summary>
-    public const string BanRiskLeftOff =
-        "this game carries a ban risk, so 626 won't turn mods on without your say-so. "
-        + "Turn them on from the launcher, which asks first.";
+    public static string BanRiskLeftOff => CoreText.Get("Engine_Reason_BanRiskLeftOff");
 
     // Turn the sealed set back on through ModToggle, loader rows first (the reverse of the turn-off order).
     // Then reconcile against ONE listing: whatever is not on is reported, with the lane's reason when it
@@ -966,7 +963,7 @@ public static partial class RestorePointEngine
                     .Select(f => FullNorm(Path.Combine(bd, f))).Where(p => p is not null).Select(p => p!).ToList();
                 if (missingPaths.Any(mp => mine.Any(p => string.Equals(p, mp, StringComparison.OrdinalIgnoreCase) || IsUnder(mp, p))))
                 {
-                    notBack.Add(new ClearSkip(cm.Name, "some of its files didn't come back from the restore point, so 626 left it off"));
+                    notBack.Add(new ClearSkip(cm.Name, CoreText.Get("Engine_Reason_SomeFilesDidntComeBack")));
                     wanted.Remove(cm);
                 }
             }
@@ -991,9 +988,9 @@ public static partial class RestorePointEngine
         var notOn = ModToggle.NotApplied(game, wanted.Select(cm => (cm.Name, true)));
         var notOnSet = new HashSet<string>(notOn, StringComparer.OrdinalIgnoreCase);
         var recovered = strandedTried.Where(n => !notOnSet.Contains(n))
-            .Select(n => new ClearSkip(n, "it had stopped partway through turning off; it is back on")).ToList();
+            .Select(n => new ClearSkip(n, "it had stopped partway through turning off; it is back on")).ToList(); // not-prose: the Recovered reason, nothing reads it (the orchestrator prints the name only)
         return (notBack.Concat(notOn
-            .Select(n => new ClearSkip(n, reasons.GetValueOrDefault(n) ?? "it didn't come back on"))).ToList(), recovered);
+            .Select(n => new ClearSkip(n, reasons.GetValueOrDefault(n) ?? CoreText.Get("Engine_Reason_DidntComeBackOn")))).ToList(), recovered);
     }
 
     // Verified copy that OVERWRITES existing files (restore replays over a known layout — NOT a
@@ -1010,7 +1007,7 @@ public static partial class RestorePointEngine
             var tmp = target + ".rp-tmp";
             File.Copy(f, tmp, overwrite: true);
             if (new FileInfo(tmp).Length != new FileInfo(f).Length)
-            { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{f}\"."); }
+            { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{f}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
             if (File.Exists(target)) File.Delete(target);
             File.Move(tmp, target);
         }
@@ -1131,22 +1128,22 @@ public static partial class RestorePointEngine
     {
         if (ga.PluginsTxt is null) return null;
         var kept = Path.Combine(gameArchiveDir, "plugins-txt", "Plugins.txt");
-        if (!File.Exists(kept)) return "Plugins.txt: the restore point's copy is missing.";
+        if (!File.Exists(kept)) return CoreText.Get("Engine_Reason_PluginsTxtCopyMissing");
         // The captured path is manifest data: it is information only, never a write target. The live path
         // comes from the scope gate, or nothing is written.
         if (Plugins.PluginsTxtSync.For(liveCtx) is not { } sync)
-            return "Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.";
+            return CoreText.Get("Engine_Reason_PluginsTxtNotSupported");
         var target = sync.Path;
         try
         {
             var bytes = File.ReadAllBytes(kept);
             if (!string.Equals(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)), ga.PluginsTxt.Sha256, StringComparison.OrdinalIgnoreCase))
-                return "Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.";
+                return CoreText.Get("Engine_Reason_PluginsTxtMismatch");
             Plugins.PluginsTxtFile.WriteBytes(target, Path.Combine(liveCtx.DataDir, "plugins-txt"), bytes);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            return $"Plugins.txt: {e.Message}";
+            return CoreText.Format("Engine_Reason_PluginsTxtError", CoreTextArg.MessageOf(e));
         }
 
         // The captured bytes name only what was on at the capture. A mod installed and turned on since stays on
@@ -1160,7 +1157,7 @@ public static partial class RestorePointEngine
         }
         catch (Exception e)
         {
-            return $"Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({e.Message})";
+            return CoreText.Format("Engine_Reason_PluginsTxtNoAdd", CoreTextArg.MessageOf(e));
         }
         return null;
     }

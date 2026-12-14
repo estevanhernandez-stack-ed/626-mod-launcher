@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.RestorePoints;
 
@@ -88,13 +89,9 @@ public static class RestoreJournal
     public static string Message(InterruptedRestore r)
     {
         var when = r.StartedUtc.ToLocalTime().ToString("g", CultureInfo.CurrentCulture);
-        return $"626 was closed in the middle of restoring {r.GameName}'s snapshot from {when}. "
-             + "Some files may be from the snapshot and some from before. "
-             + $"To undo it, restore \"{r.UndoSnapshot}\" in Settings, under Restore points.";
+        return CoreText.Format("RestorePoint_Journal_Message", r.GameName, when, r.UndoSnapshot);
     }
 
     /// <summary>The second paragraph: what the button does and doesn't do.</summary>
-    public const string AcknowledgeNote =
-        "Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, "
-        + "and nothing is restored for you.";
+    public static string AcknowledgeNote => CoreText.Get("RestorePoint_Journal_Acknowledge");
 }

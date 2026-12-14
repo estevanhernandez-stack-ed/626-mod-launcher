@@ -347,7 +347,7 @@ public static partial class RestorePointEngine
     {
         var configDir = string.IsNullOrEmpty(c.Game.ModEngineConfig) ? null : Path.GetDirectoryName(c.Game.ModEngineConfig);
         if (configDir is null) yield break;
-        foreach (var m in rows.Where(r => r.Location == "mod engine 2"))
+        foreach (var m in rows.Where(r => r.Location == "mod engine 2")) // not-prose: a location tag matched against listing rows
             foreach (var f in m.Files)
                 if (FullNorm(Path.Combine(configDir, f)) is { } p) yield return p;
     }
@@ -432,8 +432,7 @@ public static partial class RestorePointEngine
     }
 
     /// <summary>Why Restore kept the remainder in the restore point on a ban-risk game.</summary>
-    public const string RemainderKeptForBanRisk =
-        "kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment";
+    public static string RemainderKeptForBanRisk => CoreText.Get("Remainder_Reason_KeptForBanRisk");
 
     // Put the vanilla remainder back into the game folder, verified: every path refused if rooted, escaping,
     // or not under a folder the launcher knows holds only mods (M4); a file already live with the recorded
@@ -450,22 +449,22 @@ public static partial class RestorePointEngine
         {
             if (IsRooted(f.Rel) || !PathGate.IsContained(f.Rel, gameRootFull))
             {
-                issues.Add(new ClearSkip(f.Rel, "its path is outside the game folder, so it was refused"));
+                issues.Add(new ClearSkip(f.Rel, CoreText.Get("Remainder_Reason_PathOutside")));
                 continue;
             }
             var dest = Path.Combine(liveCtx.GameRoot, f.Rel);
             var destFull = FullNorm(dest);
             if (destFull is null || !roots.Any(r => IsUnder(destFull, r)))
             {
-                issues.Add(new ClearSkip(f.Rel, "it isn't in a folder 626 knows holds only mods now, so it was left in your restore point at "
-                    + Path.Combine(gameArchiveDir, RemainderDirName, f.Rel)));
+                issues.Add(new ClearSkip(f.Rel, CoreText.Format("Remainder_Reason_NotModFolder",
+                    Path.Combine(gameArchiveDir, RemainderDirName, f.Rel))));
                 continue;
             }
             // Re-checked at restore time: a junction planted after the clear (mods\lnk -> bin\) would carry the
             // write out of the mod folder. Any existing folder on the way down that is a link refuses (r4, m3).
             if (LinkOnTheWay(gameRootNorm, destFull) is { } link)
             {
-                issues.Add(new ClearSkip(f.Rel, $"\"{Rel(gameRootNorm, link)}\" is now a link to somewhere else, so 626 won't write through it"));
+                issues.Add(new ClearSkip(f.Rel, CoreText.Format("Remainder_Reason_NowALink", Rel(gameRootNorm, link))));
                 continue;
             }
             var src = Path.Combine(gameArchiveDir, RemainderDirName, f.Rel);
@@ -474,13 +473,13 @@ public static partial class RestorePointEngine
                 if (File.Exists(dest))
                 {
                     if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(dest), f.Sha256, StringComparison.OrdinalIgnoreCase))
-                        issues.Add(new ClearSkip(f.Rel, "a different file is in its place now, so 626 left that file as it is"));
+                        issues.Add(new ClearSkip(f.Rel, CoreText.Get("Remainder_Reason_DifferentFileInPlace")));
                     continue;   // same content: already back
                 }
-                if (!File.Exists(src)) { issues.Add(new ClearSkip(f.Rel, "it is missing from the restore point")); continue; }
+                if (!File.Exists(src)) { issues.Add(new ClearSkip(f.Rel, CoreText.Get("Remainder_Reason_MissingFromRestorePoint"))); continue; }
                 if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(src), f.Sha256, StringComparison.OrdinalIgnoreCase))
                 {
-                    issues.Add(new ClearSkip(f.Rel, "its copy in the restore point is damaged (checksum mismatch)"));
+                    issues.Add(new ClearSkip(f.Rel, CoreText.Get("Remainder_Reason_CopyDamaged")));
                     continue;
                 }
                 var tmp = dest + ".rp-tmp";
@@ -490,13 +489,13 @@ public static partial class RestorePointEngine
                     Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                     SafeMove.CopyFileVerified(src, tmp);
                     if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(tmp), f.Sha256, StringComparison.OrdinalIgnoreCase))
-                        throw new IOException("checksum mismatch after the copy");
+                        throw new CoreIOException("Remainder_ChecksumAfterCopy", []);
                     File.Move(tmp, dest);   // dest was missing: never over a live file
                     moved = true;
                 }
                 finally { if (!moved) try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
             }
-            catch (Exception e) { issues.Add(new ClearSkip(f.Rel, $"couldn't be put back ({e.Message})")); }
+            catch (Exception e) { issues.Add(new ClearSkip(f.Rel, CoreText.Format("Remainder_Reason_CouldntBePutBack", CoreTextArg.MessageOf(e)))); }
         }
         return issues;
     }
