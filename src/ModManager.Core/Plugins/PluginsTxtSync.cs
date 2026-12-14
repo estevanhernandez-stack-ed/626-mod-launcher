@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Plugins;
 
 public sealed record PluginAnchor(string Plugin, string? Anchor);
@@ -40,15 +42,17 @@ public sealed class PluginsTxtSync
         => files.Where(f => f.IndexOfAny(new[] { '/', '\\' }) < 0 && LoadOrderSupport.IsPluginFile(f)).ToList();
 
     public static string RunningMessage(string? gameName)
-        => $"Close {(string.IsNullOrWhiteSpace(gameName) ? "the game" : gameName)} first. It rewrites its plugin list when it exits, and that would undo this change.";
+        => string.IsNullOrWhiteSpace(gameName)
+            ? CoreText.Get("PluginsTxt_CloseGame")
+            : CoreText.Format("PluginsTxt_CloseGameNamed", gameName);
 
     /// <summary>Turn-on and reorder guard: those write plugin NAMES into Plugins.txt, so a name the file can't
     /// hold, a missing file and a running game all refuse.</summary>
     public void GuardWritable(GameEntry game, IEnumerable<string> plugins)
     {
         foreach (var p in plugins)
-            if (!PluginsTxt.IsSafeName(p)) throw new PluginsTxtException(PluginsTxt.UnsafeNameMessage(p));
-        if (!File.Exists(Path)) throw new PluginsTxtException(PluginsTxtFile.NoFileMessage);
+            if (!PluginsTxt.IsSafeName(p)) throw new PluginsTxtException("PluginsTxt_UnsafeName", [p]);
+        if (!File.Exists(Path)) throw new PluginsTxtException("PluginsTxt_NoFile", []);
         GuardNotRunning(game);
     }
 
@@ -58,7 +62,9 @@ public sealed class PluginsTxtSync
 
     private static void GuardNotRunning(GameEntry game)
     {
-        if (PluginsTxtEnvironment.RunningProbe.AnyRunning(game)) throw new PluginsTxtException(RunningMessage(game.GameName));
+        if (!PluginsTxtEnvironment.RunningProbe.AnyRunning(game)) return;
+        if (string.IsNullOrWhiteSpace(game.GameName)) throw new PluginsTxtException("PluginsTxt_CloseGame", []);
+        throw new PluginsTxtException("PluginsTxt_CloseGameNamed", [game.GameName]);
     }
 
     /// <summary>Removes each plugin's line in ONE write, after recording what sat above it. A name that fails

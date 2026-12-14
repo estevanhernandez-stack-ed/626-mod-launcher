@@ -115,7 +115,7 @@ public class PluginsTxtErrorRemedyTests
     [Fact]
     public void A_Plugins_txt_refusal_shows_its_own_sentence_with_no_try_again_tail()
     {
-        var e = new PluginsTxtException(PluginsTxtSync.RunningMessage("Skyrim Test"));
+        var e = new PluginsTxtException("PluginsTxt_CloseGameNamed", ["Skyrim Test"]);
         Assert.Equal(PluginsTxtSync.RunningMessage("Skyrim Test"), ModManager.Core.ErrorRemedy.Describe(e));
     }
 }

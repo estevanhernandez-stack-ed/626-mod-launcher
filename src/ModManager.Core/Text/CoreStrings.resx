@@ -619,4 +619,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>Load order applied. 626 left these mods as they are: {0}.</value></data>
   <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} is a regular plugin, so it loads after every master. 626 won't place it above {1}.</value></data>
   <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} needs {1}, so it has to load after it. 626 won't move it above {1}.</value></data>
+  <data name="PluginsTxt_NoFile" xml:space="preserve"><value>Launch the game once first, so it creates its plugin list.</value></data>
+  <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 can't list "{0}" in Plugins.txt yet: its name has characters outside plain English letters and numbers.</value></data>
+  <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>Close {0} first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
+  <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>Close the game first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
 </root>

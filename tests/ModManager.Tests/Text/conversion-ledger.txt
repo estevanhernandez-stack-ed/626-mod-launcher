@@ -526,3 +526,11 @@ LoadOrder_NotApplied	626 didn't apply the load order: {list}.
 PluginOrder_GroupRefusal	{plugin} is a regular plugin, so it loads after every master. 626 won't place it above {master}.
 # PluginOrderRules.cs
 PluginOrder_MasterRefusal	{plugin} needs {master}, so it has to load after it. 626 won't move it above {master}.
+# PluginsTxtFile.cs
+PluginsTxt_NoFile	Launch the game once first, so it creates its plugin list.
+# PluginsTxt.cs
+PluginsTxt_UnsafeName	626 can't list \"{name}\" in Plugins.txt yet: its name has characters outside plain English letters and numbers.
+# PluginsTxtSync.cs
+PluginsTxt_CloseGameNamed	Close {gameName} first. It rewrites its plugin list when it exits, and that would undo this change.
+# PluginsTxtSync.cs
+PluginsTxt_CloseGame	Close the game first. It rewrites its plugin list when it exits, and that would undo this change.

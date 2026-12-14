@@ -1,13 +1,28 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Plugins;
 
-public sealed class PluginsTxtException(string message) : InvalidOperationException(message);
+/// <summary>A Plugins.txt refusal. Its own type, so <see cref="ErrorRemedy"/> shows the sentence as written (no
+/// "try again" tail) and the callers catch it by name. The sentence is read in the person's language and logged in English.</summary>
+public sealed class PluginsTxtException : InvalidOperationException, ICoreText
+{
+    private readonly CoreTextParts _parts;
+
+    public PluginsTxtException(string key, object?[] args) : this(new CoreTextParts(key, args)) { }
+
+    private PluginsTxtException(CoreTextParts parts) : base(parts.Localized) => _parts = parts;
+
+    public string TextKey => _parts.Key;
+    public IReadOnlyList<object?> TextArgs => _parts.Args;
+    public string EnglishMessage => _parts.English;
+}
 
 /// <summary>Reads and writes Plugins.txt. Every edit re-reads the file first (the game rewrites it on every
 /// launch, so a copy read earlier may be stale), snapshots the old bytes, then writes atomically. 626
 /// never creates the file: the game does, on first launch.</summary>
 public static class PluginsTxtFile
 {
-    public const string NoFileMessage = "Launch the game once first, so it creates its plugin list.";
+    public static string NoFileMessage => CoreText.Get("PluginsTxt_NoFile");
     /// <summary>A batch (Enable all, a restore point) writes once per row, and a snapshot is a few KB.</summary>
     internal const int KeepSnapshots = 50;
 
@@ -15,7 +30,7 @@ public static class PluginsTxtFile
 
     public static byte[] ReadBytes(string path)
     {
-        if (!File.Exists(path)) throw new PluginsTxtException(NoFileMessage);
+        if (!File.Exists(path)) throw new PluginsTxtException("PluginsTxt_NoFile", []);
         return File.ReadAllBytes(path);
     }
 

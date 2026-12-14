@@ -38,9 +38,6 @@ src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/Persistence/DamagedFiles.cs	3
 src/ModManager.Core/Persistence/RegistryStore.cs	4
-src/ModManager.Core/Plugins/PluginsTxt.cs	1
-src/ModManager.Core/Plugins/PluginsTxtFile.cs	1
-src/ModManager.Core/Plugins/PluginsTxtSync.cs	2
 src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/RegistrationChange.cs	13

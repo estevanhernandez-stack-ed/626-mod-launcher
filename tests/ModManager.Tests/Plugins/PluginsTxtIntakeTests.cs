@@ -105,6 +105,33 @@ public class PluginsTxtIntakeTests : IDisposable
     }
 
     [Fact]
+    public void A_running_game_refusal_reaches_the_app_in_its_language_and_the_agent_in_English()
+    {
+        using var env = PluginsTxtEnvironment.Use(LocalAppData, new PluginsTxtTestEnvironment.FixedProbe(true));
+        var c = Skyrim(PluginsTxtTests.RealHeader);
+        const string english = "Close Skyrim Test first. It rewrites its plugin list when it exits, and that would undo this change.";
+        using var table = ModManager.Core.Text.CoreText.UseTable(new ModManager.Tests.Text.PseudoTable());
+        using var _ = new ModManager.Tests.Text.UiCultureScope("de-DE");
+
+        var app = Install(c, Download("New.esp"));
+        Assert.Equal("[" + english + "]", Assert.Single(app.Skipped).Reason);
+
+        var wasDefault = System.Globalization.CultureInfo.DefaultThreadCurrentUICulture;
+        var was = System.Globalization.CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var agent = Install(c, Download("Other.esp"));
+            Assert.Equal(english, Assert.Single(agent.Skipped).Reason);
+        }
+        finally
+        {
+            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            System.Globalization.CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
     public void A_missing_Plugins_txt_refuses_the_install_with_its_sentence_and_creates_nothing()
     {
         using var env = PluginsTxtEnvironment.Use(LocalAppData);

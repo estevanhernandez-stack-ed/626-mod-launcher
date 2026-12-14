@@ -175,7 +175,7 @@ public class PatchDayErrorStaysEnglishTests : IDisposable
         yield return new object[] { new DirectoryNotFoundException("gone") };
         yield return new object[] { new InvalidOperationException("Something odd") };                         // no final period
         yield return new object[] { new InvalidOperationException("Something odd!") };                        // already ends a sentence
-        yield return new object[] { new ModManager.Core.Plugins.PluginsTxtException("The game is running.") };
+        yield return new object[] { new ModManager.Core.Plugins.PluginsTxtException("PluginsTxt_CloseGame", []) };
         yield return new object[] { new BaseGameFileException("eldenring.exe", remove: false) };
         yield return new object[] { new BaseGameFileException("eldenring.exe", remove: true) };
         yield return new object[] { new OlderBuildOriginalException("Older build.") };

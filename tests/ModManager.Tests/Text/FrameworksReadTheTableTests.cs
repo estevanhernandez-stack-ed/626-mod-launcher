@@ -342,4 +342,20 @@ public class FrameworksReadTheTableTests
         Assert.Equal("[Mod.esp needs Base.esm, so it has to load after it. 626 won't move it above Base.esm.]",
             ModManager.Core.Plugins.PluginOrderRules.MasterRefusal("Mod.esp", "Base.esm"));
     }
+
+    [Fact]
+    public void PluginsTxt_the_refusals_read_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[Launch the game once first, so it creates its plugin list.]", ModManager.Core.Plugins.PluginsTxtFile.NoFileMessage);
+        Assert.Equal("[626 can't list \"Caf\u00e9.esp\" in Plugins.txt yet: its name has characters outside plain English letters and numbers.]",
+            ModManager.Core.Plugins.PluginsTxt.UnsafeNameMessage("Caf\u00e9.esp"));
+        Assert.Equal("[Close Skyrim Test first. It rewrites its plugin list when it exits, and that would undo this change.]",
+            ModManager.Core.Plugins.PluginsTxtSync.RunningMessage("Skyrim Test"));
+        Assert.Equal("[Close the game first. It rewrites its plugin list when it exits, and that would undo this change.]",
+            ModManager.Core.Plugins.PluginsTxtSync.RunningMessage(null));
+        Assert.Equal("[Close the game first. It rewrites its plugin list when it exits, and that would undo this change.]",
+            ModManager.Core.Plugins.PluginsTxtSync.RunningMessage("  "));
+    }
 }
