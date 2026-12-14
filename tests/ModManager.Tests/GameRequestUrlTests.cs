@@ -32,6 +32,10 @@ public class GameRequestUrlTests
     [InlineData("ue-pak", "ue-pak%20%28Unreal%20.pak%29")]
     [InlineData("bethesda", "bethesda%20%28Creation%20Engine%20%E2%80%94%20esp%2Fesl%2Fbsa%29")]
     [InlineData("minecraft", "minecraft%20%28jar%20mods%29")]
+    [InlineData("bepinex", "bepinex%20%28Unity%20%E2%80%94%20BepInEx%29")]
+    [InlineData("melonloader", "melonloader%20%28Unity%20%E2%80%94%20MelonLoader%29")]
+    [InlineData("smapi", "smapi%20%28Stardew%29")]
+    [InlineData("source", "source%20%28Source%20engine%20%E2%80%94%20vpk%29")]
     [InlineData("custom", "custom%20%2F%20other")]
     [InlineData("totally-unknown", "Not%20sure")]
     public void Build_maps_engine_key_to_the_exact_dropdown_option(string key, string expectedEncoded)
