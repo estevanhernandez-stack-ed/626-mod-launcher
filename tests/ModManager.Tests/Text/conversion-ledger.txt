@@ -568,7 +568,6 @@ EnginePresets_Label_Custom	Custom (set manually)
 GameDefinition_ExpectedArray	Expected a JSON array of profiles.
 # GameDefinitionImport.cs
 GameDefinition_NotValidJson	Not valid JSON: {e.Message}
-GameDefinition_NotValidJson	Not valid JSON: {e.Message}
 # GameDefinitionImport.cs
 GameDefinition_Empty	Empty profile.
 # GameDefinitionImport.cs
