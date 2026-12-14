@@ -25,8 +25,8 @@ public static class SteamNonGames
     private static readonly string[] NamePrefixes =
     {
         "Proton ",
-        "Steam Linux Runtime",
-        "Steamworks Common Redistributables",
+        "Steam Linux Runtime",   // not-prose: Steam's own product name, matched by value against the manifest
+        "Steamworks Common Redistributables",   // not-prose: Steam's own product name, matched by value against the manifest
         "SteamVR",
     };
 

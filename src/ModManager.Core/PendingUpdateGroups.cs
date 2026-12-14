@@ -64,7 +64,7 @@ public static class PendingUpdateGroups
     private static string KeyFor(PendingUpdate p)
     {
         if (p.NexusModId is int id && id > 0)
-            return $"nexus:{(p.NexusDomain ?? "").Trim().ToLowerInvariant()}:{id}";
+            return $"nexus:{(p.NexusDomain ?? "").Trim().ToLowerInvariant()}:{id}";   // not-prose: a grouping key, compared by value, never shown
         return "base:" + Variant.ParseVariant(p.ModKey ?? "").Base.ToLowerInvariant();
     }
 

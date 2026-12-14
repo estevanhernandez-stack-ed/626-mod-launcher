@@ -23,10 +23,10 @@ public static class EmbeddedGameManifest
             .Single(n => n.EndsWith("games-manifest.json", StringComparison.Ordinal));
 
         using var stream = asm.GetManifestResourceStream(resourceName)
-            ?? throw new InvalidOperationException("embedded games-manifest.json stream was null");
+            ?? throw new InvalidOperationException("embedded games-manifest.json stream was null");   // not-prose: packaging-defect guard, the build embeds the resource; never reaches a person
 
         var raw = JsonSerializer.Deserialize<GameManifest>(stream, ManifestJson.Options)
-            ?? throw new InvalidOperationException("games-manifest.json failed to deserialize");
+            ?? throw new InvalidOperationException("games-manifest.json failed to deserialize");   // not-prose: packaging-defect guard, the build embeds the resource; never reaches a person
 
         var knownEngines = EnginePresets.Presets.Keys.ToHashSet();
         return ManifestValidator.Validate(raw, knownEngines).Manifest;

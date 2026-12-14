@@ -341,7 +341,7 @@ public sealed class HeldFolderLeftException : IOException, ICoreText
     public IReadOnlyList<string> Deleted { get; }
 
     /// <summary>The sentence's table key: <c>ModUninstall_Left</c> in the form English picks for the count.</summary>
-    public string TextKey => $"ModUninstall_Left_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, _count)}";
+    public string TextKey => $"ModUninstall_Left_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, _count)}";   // not-prose: the table key, composed from the plural category
 
     /// <summary>The count, then the mods and the folders as one English list each, the way <see cref="CoreText.Plural"/> takes them.</summary>
     public IReadOnlyList<object?> TextArgs => [_count, _mods, _paths];

@@ -91,7 +91,7 @@ public static class StoreLaunch
     /// <summary>The store URL that launches the install, or null for a store we cannot launch through.</summary>
     public static string? UrlFor(InstalledGame game) => game.StoreKind switch
     {
-        "steam" when !string.IsNullOrWhiteSpace(game.AppId) => $"steam://rungameid/{game.AppId}",
+        "steam" when !string.IsNullOrWhiteSpace(game.AppId) => $"steam://rungameid/{game.AppId}",   // not-prose: a launch URI
         "ea" when !string.IsNullOrWhiteSpace(game.AppId) => EaGameImport.LaunchUrlFor(game.AppId),
         _ => null,
     };

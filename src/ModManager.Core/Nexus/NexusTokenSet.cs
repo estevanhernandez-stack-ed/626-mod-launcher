@@ -19,5 +19,5 @@ public sealed record NexusTokenSet(string AccessToken, string RefreshToken, Date
     public bool NeedsRefresh(DateTimeOffset now, TimeSpan skew) => now + skew >= ExpiresAtUtc;
 
     public override string ToString() =>
-        $"NexusTokenSet {{ AccessToken = <redacted>, RefreshToken = <redacted>, ExpiresAtUtc = {ExpiresAtUtc:o}, Scope = {Scope} }}";
+        $"NexusTokenSet {{ AccessToken = <redacted>, RefreshToken = <redacted>, ExpiresAtUtc = {ExpiresAtUtc:o}, Scope = {Scope} }}";   // not-prose: debugger text that redacts the secrets; no surface shows it
 }

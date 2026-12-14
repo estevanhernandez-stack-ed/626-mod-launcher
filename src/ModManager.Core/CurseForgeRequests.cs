@@ -150,8 +150,8 @@ public static class CurseForgeRequests
         opts ??= new CurseForgeOptions();
         var baseUrl = opts.BaseUrl ?? Base;
         var pageSize = opts.PageSize ?? 10;
-        var qs = $"gameId={gameId}&searchFilter={WebUtility.UrlEncode(query)}&pageSize={pageSize}";
-        return new ApiRequest($"{baseUrl}/v1/mods/search?{qs}", "GET", Headers(opts.ApiKey, false));
+        var qs = $"gameId={gameId}&searchFilter={WebUtility.UrlEncode(query)}&pageSize={pageSize}";   // not-prose: a CurseForge API query string, data for another system
+        return new ApiRequest($"{baseUrl}/v1/mods/search?{qs}", "GET", Headers(opts.ApiKey, false));   // not-prose: a CurseForge API request URL, data for another system
     }
 
     public static IReadOnlyList<CfMod> ParseSearchResults(JsonElement json)
@@ -179,7 +179,7 @@ public static class CurseForgeRequests
         var baseUrl = opts.BaseUrl ?? Base;
         var pageSize = opts.PageSize ?? 50;
         var index = opts.Index ?? 0;
-        return new ApiRequest($"{baseUrl}/v1/games?pageSize={pageSize}&index={index}", "GET", Headers(opts.ApiKey, false));
+        return new ApiRequest($"{baseUrl}/v1/games?pageSize={pageSize}&index={index}", "GET", Headers(opts.ApiKey, false));   // not-prose: a CurseForge API request URL, data for another system
     }
 
     private static string NormGame(string? s) => new string((s ?? "").ToLowerInvariant().Where(char.IsLetterOrDigit).ToArray());

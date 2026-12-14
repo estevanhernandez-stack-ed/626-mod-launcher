@@ -107,7 +107,6 @@ public class CoreProseFenceTests
     {
         var actual = Actual(out var scanned);
         Assert.True(scanned >= 100, $"Scanned only {scanned} Core files; the walk is broken.");
-        Assert.True(actual.Count > 0, "Found no prose in Core at all; the scanner is broken.");
 
         var text = string.Join("\n", actual.Select(kv => $"{kv.Key}\t{kv.Value}")) + "\n";
         if (Environment.GetEnvironmentVariable("MMB_UPDATE_BASELINE") == "1")

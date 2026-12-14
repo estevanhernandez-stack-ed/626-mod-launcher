@@ -47,7 +47,7 @@ public sealed record KnownDirectInjectMod(
            configs: new[] { "reshade.ini", "reshadepreset.ini" },
            selfProvidesProxy: true), // ships its own dxgi/d3d proxy — no separate loader needed
 
-        Mk(modId: "seamless-coop", display: "Seamless Co-op", chip: "co-op", author: "Yui",
+        Mk(modId: "seamless-coop", display: "Seamless Co-op", chip: "co-op", author: "Yui",   // not-prose: catalog name, matched by value and persisted as the row's name (DisabledMeta.Name)
            getUrl: "https://www.nexusmods.com/eldenring/mods/510",
            files: new[] { "ersc.dll", "ersc_settings.ini", "launch_elden_ring_seamlesscoop.exe" },
            dirs: new[] { "seamlesscoop" },
@@ -64,7 +64,7 @@ public sealed record KnownDirectInjectMod(
                "ersc_settings.ini",
            }),
 
-        Mk(modId: "erss2-frame-gen", display: "ERSS2 Frame Gen", chip: "upscaler", author: "(unknown)",
+        Mk(modId: "erss2-frame-gen", display: "ERSS2 Frame Gen", chip: "upscaler", author: "(unknown)",   // not-prose: catalog name, matched by value and persisted as the row's name (DisabledMeta.Name)
            files: new[] { "erss-fg.dll", "erss-fg.toml", "erss2loader.log" },
            dirs: new[] { "erss2" },
            configs: new[] { "erss-fg.toml" },
@@ -72,15 +72,15 @@ public sealed record KnownDirectInjectMod(
            // 2026-11-07). Companion only; ReShade can also install as d3d12.dll.
            companions: new[] { "d3d12.dll" }),
 
-        Mk(modId: "ultrawide-fix", display: "Ultrawide / Widescreen Fix", chip: "display",
+        Mk(modId: "ultrawide-fix", display: "Ultrawide / Widescreen Fix", chip: "display",   // not-prose: catalog name, matched by value and persisted as the row's name (DisabledMeta.Name)
            author: "(community)",
            contains: new[] { "ultrawide", "widescreen" }),
 
-        Mk(modId: "modded-regulation", display: "Modded regulation.bin", chip: "gameplay",
+        Mk(modId: "modded-regulation", display: "Modded regulation.bin", chip: "gameplay",   // not-prose: catalog name, matched by value and persisted as the row's name (DisabledMeta.Name)
            author: "(varies)",
            files: new[] { "regulation.bin" }),
 
-        Mk(modId: "dll-mod-loader", display: "DLL mod loader", chip: "dll", author: "(community)",
+        Mk(modId: "dll-mod-loader", display: "DLL mod loader", chip: "dll", author: "(community)",   // not-prose: catalog name, matched by value and persisted as the row's name (DisabledMeta.Name)
            files: new[] { "dinput8.dll" }),
     };
 

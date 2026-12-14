@@ -21,7 +21,7 @@ public static class ModEngine2Config
     // An array spans from `key = [` to the first `]`. ME2 entries use `{ }`, never `[ ]`, so the
     // first `]` is always the real close. `[ \t]*` (not `\s`) keeps a leading '#' from matching.
     private static readonly Regex ModsRe = new(@"^[ \t]*mods[ \t]*=[ \t]*\[[^\]]*\]", Opt);
-    private static readonly Regex DllsRe = new(@"^[ \t]*external_dlls[ \t]*=[ \t]*\[[^\]]*\]", Opt);
+    private static readonly Regex DllsRe = new(@"^[ \t]*external_dlls[ \t]*=[ \t]*\[[^\]]*\]", Opt);   // not-prose: a regex over Mod Engine 2's config.toml
     private static readonly Regex EntryRe = new(@"\{([^}]*)\}", RegexOptions.Compiled);
     private static readonly Regex QuotedRe = new(@"""((?:[^""\\]|\\.)*)""", RegexOptions.Compiled);
 
@@ -74,8 +74,8 @@ public static class ModEngine2Config
     {
         if (toml is null || !DllsRe.IsMatch(toml)) return toml ?? "";
         var block = dlls.Count == 0
-            ? "external_dlls = []"
-            : "external_dlls = [ " + string.Join(", ", dlls.Select(d => "\"" + Escape(d) + "\"")) + " ]";
+            ? "external_dlls = []"   // not-prose: written into Mod Engine 2's own config.toml, never localized
+            : "external_dlls = [ " + string.Join(", ", dlls.Select(d => "\"" + Escape(d) + "\"")) + " ]";   // not-prose: written into Mod Engine 2's own config.toml, never localized
         return DllsRe.Replace(toml, _ => block, 1);
     }
 
@@ -87,7 +87,7 @@ public static class ModEngine2Config
 
     private static bool? BoolField(string body, string key)
     {
-        var m = Regex.Match(body, key + @"[ \t]*=[ \t]*(true|false)");
+        var m = Regex.Match(body, key + @"[ \t]*=[ \t]*(true|false)");   // not-prose: a regex over Mod Engine 2's config.toml
         return m.Success ? m.Groups[1].Value == "true" : null;
     }
 

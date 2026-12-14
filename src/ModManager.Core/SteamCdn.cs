@@ -10,15 +10,15 @@ public static class SteamCdn
     /// older-catalog games; brand-new games (whose art lives under the hashed store_item_assets path)
     /// 404 here — fall back to <see cref="GetItemsUrl"/> + <see cref="StoreItemAssetUrl"/>.</summary>
     public static string PortraitCoverUrl(string steamAppId)
-        => $"https://cdn.cloudflare.steamstatic.com/steam/apps/{steamAppId}/library_600x900.jpg";
+        => $"https://cdn.cloudflare.steamstatic.com/steam/apps/{steamAppId}/library_600x900.jpg";   // not-prose: a Steam CDN URL
 
     /// <summary>Public store-API endpoint (no key — the store frontend uses it) that returns an app's
     /// asset URL format + hashed asset filenames, incl. the portrait <c>library_capsule</c>. Used when
     /// the legacy portrait path 404s (new games under the hashed store_item_assets layout).</summary>
     public static string GetItemsUrl(string steamAppId)
     {
-        var json = "{\"ids\":[{\"appid\":" + steamAppId + "}],\"context\":{\"language\":\"english\","
-                 + "\"country_code\":\"US\"},\"data_request\":{\"include_assets\":true}}";
+        var json = "{\"ids\":[{\"appid\":" + steamAppId + "}],\"context\":{\"language\":\"english\","   // not-prose: a Steam store API request body, data for another system; the language is the API's parameter, not ours
+                 + "\"country_code\":\"US\"},\"data_request\":{\"include_assets\":true}}";   // not-prose: a Steam store API request body, data for another system; the language is the API's parameter, not ours
         return "https://api.steampowered.com/IStoreBrowseService/GetItems/v1/?input_json="
              + Uri.EscapeDataString(json);
     }
