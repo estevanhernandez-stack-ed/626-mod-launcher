@@ -679,4 +679,26 @@ Settings -&gt; Restore points.</value></data>
   <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} started, and its loader loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
+  <data name="Transport_FileCount_one" xml:space="preserve"><value>{0:N0} file</value></data>
+  <data name="Transport_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="ProfileReport_NoGames" xml:space="preserve"><value>This archive has no games in it.</value></data>
+  <data name="ProfileReport_Head_one" xml:space="preserve"><value>{0} game, {1} ({2}).</value></data>
+  <data name="ProfileReport_Head_other" xml:space="preserve"><value>{0} games, {1} ({2}).</value></data>
+  <data name="ProfileReport_HeadMade_one" xml:space="preserve"><value>{0} game, {1} ({2}), backed up {3}.</value></data>
+  <data name="ProfileReport_HeadMade_other" xml:space="preserve"><value>{0} games, {1} ({2}), backed up {3}.</value></data>
+  <data name="ProfileReport_AllHere" xml:space="preserve"><value>You already have all of them.</value></data>
+  <data name="ProfileReport_NoneHere" xml:space="preserve"><value>None of them are set up on this machine yet.</value></data>
+  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} of them is set up here;</value></data>
+  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} of them are set up here;</value></data>
+  <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} is waiting on the game.</value></data>
+  <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} are waiting on the game.</value></data>
+  <data name="ProfileReport_DetailSaves" xml:space="preserve"><value>{0:N0} save files ({1})</value></data>
+  <data name="ProfileReport_DetailMods_one" xml:space="preserve"><value>{0} mod</value></data>
+  <data name="ProfileReport_DetailMods_other" xml:space="preserve"><value>{0} mods</value></data>
+  <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>settings</value></data>
+  <data name="ProfileReport_DetailNothing" xml:space="preserve"><value>nothing</value></data>
+  <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>not set up here yet</value></data>
+  <data name="ProfileReport_DetailMissing_one" xml:space="preserve"><value>{0} mod not installed here</value></data>
+  <data name="ProfileReport_DetailMissing_other" xml:space="preserve"><value>{0} mods not installed here</value></data>
+  <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.</value></data>
 </root>

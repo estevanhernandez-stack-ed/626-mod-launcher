@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Transport;
 
 /// <summary>
@@ -48,8 +50,6 @@ public static class PersonalDataScan
         var steam = notices.Count(n => n.Reason == "steam-account-id");
         if (steam == 0) return "";
 
-        return "It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks "
-             + "cloud saves. That is fine for moving between your own machines - but it does identify "
-             + "you, so this is not a file to post publicly.";
+        return CoreText.Get("PersonalData_SteamAccountId");
     }
 }

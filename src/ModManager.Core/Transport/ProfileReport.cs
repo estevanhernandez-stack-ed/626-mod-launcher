@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Transport;
 
 /// <summary>What one game in an archive means for THIS machine.</summary>
@@ -45,22 +47,21 @@ public sealed record ProfileReport
         get
         {
             var total = Games.Count;
-            if (total == 0) return "This archive has no games in it.";
+            if (total == 0) return CoreText.Get("ProfileReport_NoGames");
 
             var here = Here.Count;
-            var files = Manifest.TotalFiles;
+            var files = CoreText.Plural("Transport_FileCount", Manifest.TotalFiles);
+            var size = ProfileReportText.Human(Manifest.TotalBytes);
             var made = ProfileReportText.WhenMade(Manifest.CreatedUtc);
 
-            return $"{total} game{(total == 1 ? "" : "s")}, {files:N0} file{(files == 1 ? "" : "s")}"
-                 + $" ({ProfileReportText.Human(Manifest.TotalBytes)})"
-                 + (made.Length == 0 ? "" : $", backed up {made}")
-                 + ". "
-                 + (here == total
-                     ? "You already have all of them."
-                     : here == 0
-                         ? "None of them are set up on this machine yet."
-                         : $"{here} of them {(here == 1 ? "is" : "are")} set up here; "
-                           + $"{total - here} {(total - here == 1 ? "is" : "are")} waiting on the game.");
+            var head = made.Length == 0
+                ? CoreText.Plural("ProfileReport_Head", total, files, size)
+                : CoreText.Plural("ProfileReport_HeadMade", total, files, size, made);
+
+            if (here == total) return head + " " + CoreText.Get("ProfileReport_AllHere");
+            if (here == 0) return head + " " + CoreText.Get("ProfileReport_NoneHere");
+            return head + " " + CoreText.Plural("ProfileReport_SomeHere", here)
+                 + " " + CoreText.Plural("ProfileReport_SomeWaiting", total - here);
         }
     }
 }
@@ -123,15 +124,15 @@ public static class ProfileReportText
     public static string DetailFor(ProfileGameReport g)
     {
         var parts = new List<string>();
-        if (g.Game.SaveIncluded) parts.Add($"{g.Game.SaveFileCount:N0} save files ({Human(g.Game.SaveBytes)})");
-        if (g.Game.Mods.Count > 0) parts.Add($"{g.Game.Mods.Count} mod{(g.Game.Mods.Count == 1 ? "" : "s")}");
-        if (g.Game.DataFileCount > 0) parts.Add("settings");
-        if (parts.Count == 0) parts.Add("nothing");
+        if (g.Game.SaveIncluded) parts.Add(CoreText.Format("ProfileReport_DetailSaves", g.Game.SaveFileCount, Human(g.Game.SaveBytes)));
+        if (g.Game.Mods.Count > 0) parts.Add(CoreText.Plural("ProfileReport_DetailMods", g.Game.Mods.Count));
+        if (g.Game.DataFileCount > 0) parts.Add(CoreText.Get("ProfileReport_DetailSettings"));
+        if (parts.Count == 0) parts.Add(CoreText.Get("ProfileReport_DetailNothing"));
 
         var line = string.Join("  ·  ", parts);
-        if (!g.RegisteredHere) return line + "  ·  not set up here yet";
+        if (!g.RegisteredHere) return line + "  ·  " + CoreText.Get("ProfileReport_DetailNotHere");
         if (g.MissingMods.Count > 0)
-            return line + $"  ·  {g.MissingMods.Count} mod{(g.MissingMods.Count == 1 ? "" : "s")} not installed here";
+            return line + "  ·  " + CoreText.Plural("ProfileReport_DetailMissing", g.MissingMods.Count);
         return line;
     }
 }

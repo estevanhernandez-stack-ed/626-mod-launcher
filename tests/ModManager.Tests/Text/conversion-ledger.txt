@@ -606,3 +606,19 @@ LaunchVerification_WroteLog	{name} wrote its log during this launch.
 LaunchVerification_NotAmongOpen	{name} did not load — it is not among the files the game has open.
 # LaunchVerification.cs
 LaunchVerification_Unknown	Whether {name} loaded could not be determined.
+# ProfileReport.cs
+ProfileReport_NoGames	This archive has no games in it.
+# ProfileReport.cs
+ProfileReport_AllHere	You already have all of them.
+# ProfileReport.cs
+ProfileReport_NoneHere	None of them are set up on this machine yet.
+# ProfileReport.cs
+ProfileReport_DetailSaves	{g.Game.SaveFileCount:N0} save files ({Human(g.Game.SaveBytes)})
+# ProfileReport.cs
+ProfileReport_DetailSettings	settings
+# ProfileReport.cs
+ProfileReport_DetailNothing	nothing
+# ProfileReport.cs
+ProfileReport_DetailNotHere	not set up here yet
+# PersonalDataScan.cs
+PersonalData_SteamAccountId	It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.
