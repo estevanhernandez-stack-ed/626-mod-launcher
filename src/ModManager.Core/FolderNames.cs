@@ -14,8 +14,10 @@ namespace ModManager.Core;
 /// </summary>
 internal static class FolderNames
 {
-    private const string ExtendedPrefix = @"\\?\";            // not-prose: a Windows path prefix
-    private const string ExtendedUncPrefix = @"\\?\UNC\";     // not-prose: a Windows path prefix
+    // Windows extended-length path prefixes. Consts, because a not-prose marker is ignored on a line that holds a
+    // verbatim string ending in a backslash (CoreProseScanner counts quotes for parity).
+    private const string ExtendedPrefix = @"\\?\";
+    private const string ExtendedUncPrefix = @"\\?\UNC\";
 
     /// <summary>One path segment that Windows keeps exactly as written: no separators or other invalid
     /// characters (':' included, so no alternate stream), not "." or "..", and no trailing dot or space.</summary>

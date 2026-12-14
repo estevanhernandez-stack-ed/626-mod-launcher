@@ -102,6 +102,18 @@ public class CoreProseFenceTests
         Assert.Equal(0, CoreProseScanner.Count("var a = \"A kept sentence here.\"; // not-prose: reason with \"quotes\""));
     }
 
+    /// <summary>
+    /// The baseline is empty, so the fence passes when the scanner finds nothing. The exempt files hold English on
+    /// purpose; a scanner that reads them as clean has stopped seeing prose, and the empty baseline would hide it.
+    /// </summary>
+    [Fact]
+    public void The_scanner_still_finds_the_prose_in_the_exempt_files()
+    {
+        var root = RepoRoot();
+        var found = Exempt.Keys.Sum(rel => CoreProseScanner.Count(File.ReadAllText(Path.Combine(root, rel))));
+        Assert.True(found > 0, "The scanner reads the exempt English files as clean; it has stopped seeing prose.");
+    }
+
     [Fact]
     public void Core_holds_exactly_the_baseline_of_English_sentences()
     {

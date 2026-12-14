@@ -58,8 +58,9 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
 - English on purpose (LLM prompts, agent-only text, text matched against a mod's own log, a format string the fence
   mistakes for prose): end the line with `// not-prose: <why>`, or list the file in `CoreProseFenceTests.Exempt` with
   the reason. The marker counts only as a real trailing comment, not inside a string. It is ignored on a line with
-  an odd number of unescaped quotes, such as a verbatim string that ends in `\` beside another literal: move such a
-  literal to a const (`FolderNames.ExtendedPrefix` is the reference).
+  an odd number of unescaped quotes, and one verbatim string that ends in `\` is enough to make it odd. Where such a
+  line is counted, move the literal to a const (`FolderNames.ExtendedPrefix`). `RealPath.cs:89-90` count as even only
+  because each holds two such strings.
 - `CoreProseFenceTests` holds the per-file count at its baseline, exactly, and the baseline is empty: a new
   sentence in Core fails the fence the day it is written. Key it, or mark it with a reason. Never add a line to
   `tests/ModManager.Tests/Text/core-prose-baseline.txt` to make it pass (`MMB_UPDATE_BASELINE=1` only to check that
