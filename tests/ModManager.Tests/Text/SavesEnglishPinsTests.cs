@@ -363,6 +363,15 @@ public class SavesEnglishPinsTests
         Assert.Equal("Level 12" + Dot + "Street Cred 50" + Dot + "1 save (1 incomplete)", Assert.Single(CyberpunkCharacters.ReadCharacters(root)).Progress);
     }
 
+    [Fact]
+    public void Cyberpunk_the_group_line_counts_a_level_less_orphan_as_incomplete()
+    {
+        var root = TestSupport.TempDir("pin-cp-levelless-group-");
+        CpSave(root, "A", "10:00:00, 1.01.2022", null, null, payload: false);
+
+        Assert.Equal("1 save (1 incomplete)", Assert.Single(CyberpunkCharacters.ReadCharacters(root)).Progress);
+    }
+
     // ---------------------------------------------------------------------------------------------
     // Bnd4Reader
     // ---------------------------------------------------------------------------------------------

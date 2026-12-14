@@ -550,4 +550,12 @@ Settings -&gt; Restore points.</value></data>
   <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Post-write verify: slot {0} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.</value></data>
   <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Post-write verify: {0} mismatch — wrote {1}, read back {2}.</value></data>
   <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Post-write verify: unexpected byte drift in slot {0} body at offset 0x{1:X} (pre=0x{2:X2}, post=0x{3:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.</value></data>
+  <data name="Cyberpunk_Level" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>Level {0}  ·  Street Cred {1}</value></data>
+  <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>Incomplete save</value></data>
+  <data name="Cyberpunk_IncompleteTail" xml:space="preserve"><value>incomplete</value></data>
+  <data name="Cyberpunk_Saves_one" xml:space="preserve"><value>{0} save</value></data>
+  <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} saves</value></data>
+  <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} save ({1} incomplete)</value></data>
+  <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} saves ({1} incomplete)</value></data>
 </root>

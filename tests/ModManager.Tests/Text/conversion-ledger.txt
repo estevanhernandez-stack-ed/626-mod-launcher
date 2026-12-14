@@ -428,3 +428,11 @@ EldenRing_VerifyFileTooSmall	Post-write verify: file is too small ({verifyBytes.
 EldenRing_VerifyReReadFailed	Post-write verify: slot {slotIndex} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.
 # EldenRingSave.cs
 EldenRing_VerifyByteDrift	Post-write verify: unexpected byte drift in slot {slotIndex} body at offset 0x{i:X} (pre=0x{preSlot[i]:X2}, post=0x{postSlot[i]:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.
+# CyberpunkCharacters.cs
+Cyberpunk_Level	Level {level}
+# CyberpunkCharacters.cs
+Cyberpunk_LevelStreetCred	Level {level}  ·  Street Cred {cred}
+# CyberpunkCharacters.cs
+Cyberpunk_IncompleteSave	Incomplete save
+# CyberpunkCharacters.cs
+Cyberpunk_IncompleteTail	incomplete

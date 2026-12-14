@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text;
 using ModManager.Core;
+using ModManager.Core.Characters;
 using ModManager.Core.SaveEditor.FromSoft;
 using ModManager.Core.Text;
 using ModManager.Tests.SaveEditor.FromSoft;
@@ -270,5 +271,64 @@ public class SavesReadTheTableTests
         Assert.Equal("[Post-write verify: unexpected byte drift in slot 2 body at offset 0x1F (pre=0x0A, post=0xFF). "
             + "The write touched bytes outside the edit's mask " + Dash + " the file may be corrupt.]",
             CoreText.Format("EldenRing_VerifyByteDrift", 2, 31, (byte)10, (byte)255));
+    }
+
+    private static string CpSave(string root, string folder, string stamp, int? level, int? cred, bool payload)
+    {
+        var dir = Path.Combine(root, folder);
+        Directory.CreateDirectory(dir);
+        var fields = new List<string> { $"\"name\": \"{folder}\"", "\"lifePath\": \"Nomad\"", $"\"timestampString\": \"{stamp}\"", "\"playthroughID\": \"p1\"" };
+        if (level is not null) fields.Add($"\"level\": {level}.0");
+        if (cred is not null) fields.Add($"\"streetCred\": {cred}.0");
+        File.WriteAllText(Path.Combine(dir, "metadata.9.json"), "{ \"Data\": { \"metadata\": { " + string.Join(", ", fields) + " } } }");
+        if (payload) File.WriteAllText(Path.Combine(dir, "sav.dat"), "x");
+        return dir;
+    }
+
+    [Fact]
+    public void Cyberpunk_one_save_reads_the_table()
+    {
+        using var _ = Pseudo();
+        var root = TestSupport.TempDir("rt-cp-");
+        CpSave(root, "A", "10:00:00, 1.01.2025", 47, 39, payload: true);
+        CpSave(root, "B", "10:00:00, 1.01.2024", 12, null, payload: true);
+
+        Assert.Equal("[Level 47  \u00b7  Street Cred 39]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
+        Assert.Equal("[Level 12]", CyberpunkCharacters.ReadOne(Path.Combine(root, "B"))!.Progress);
+    }
+
+    [Fact]
+    public void Cyberpunk_an_incomplete_save_reads_the_table()
+    {
+        using var _ = Pseudo();
+        var root = TestSupport.TempDir("rt-cp-inc-");
+        CpSave(root, "A", "10:00:00, 1.01.2025", 47, 39, payload: false);
+        CpSave(root, "B", "10:00:00, 1.01.2024", null, null, payload: false);
+
+        Assert.Equal("[Level 47  \u00b7  Street Cred 39]  \u00b7  [incomplete]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
+        Assert.Equal("[Incomplete save]", CyberpunkCharacters.ReadOne(Path.Combine(root, "B"))!.Progress);
+    }
+
+    [Fact]
+    public void Cyberpunk_the_group_line_reads_the_table()
+    {
+        using var _ = Pseudo();
+        var one = TestSupport.TempDir("rt-cp-g1-");
+        CpSave(one, "A", "10:00:00, 1.01.2025", 47, 39, payload: true);
+        Assert.Equal("[Level 47  \u00b7  Street Cred 39]  \u00b7  [1 save]", Assert.Single(CyberpunkCharacters.ReadCharacters(one)).Progress);
+
+        var two = TestSupport.TempDir("rt-cp-g2-");
+        CpSave(two, "A", "10:00:00, 1.01.2025", 47, 39, payload: true);
+        CpSave(two, "B", "10:05:00, 1.01.2025", 48, 40, payload: true);
+        Assert.Equal("[Level 48  \u00b7  Street Cred 40]  \u00b7  [2 saves]", Assert.Single(CyberpunkCharacters.ReadCharacters(two)).Progress);
+
+        var broken = TestSupport.TempDir("rt-cp-g3-");
+        CpSave(broken, "A", "10:00:00, 1.01.2025", 47, 39, payload: true);
+        CpSave(broken, "B", "10:05:00, 1.01.2025", 99, 50, payload: false);
+        Assert.Equal("[Level 47  \u00b7  Street Cred 39]  \u00b7  [2 saves (1 incomplete)]", Assert.Single(CyberpunkCharacters.ReadCharacters(broken)).Progress);
+
+        var lone = TestSupport.TempDir("rt-cp-g4-");
+        CpSave(lone, "A", "10:00:00, 1.01.2025", null, null, payload: false);
+        Assert.Equal("[1 save (1 incomplete)]", Assert.Single(CyberpunkCharacters.ReadCharacters(lone)).Progress);
     }
 }
