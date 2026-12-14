@@ -684,3 +684,6 @@ LooseScan_EvidenceLoose	loose {ext} in game root
 LooseScan_EvidenceIdentified	{LoaderIdentity.Label(hit, product, version)} — a loader in the game root
 # LooseModScan.cs
 LooseScan_EvidenceProxy	proxy loader DLL in game root
+# BaseGameFiles.cs
+BaseGameFiles_TurnOffRefused	{file} is part of the game, so 626 won't turn it off.
+BaseGameFiles_RemoveRefused	{file} is part of the game, so 626 won't remove it.

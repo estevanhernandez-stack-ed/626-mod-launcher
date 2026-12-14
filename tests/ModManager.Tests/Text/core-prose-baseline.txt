@@ -1,4 +1,3 @@
-src/ModManager.Core/BaseGameFiles.cs	2
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
 src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3

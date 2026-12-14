@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -385,10 +386,10 @@ public static class BaseGameFiles
     }
 
     /// <summary>The refusal an explicit turn-off gets.</summary>
-    public static string TurnOffRefusal(string file) => $"{file} is part of the game, so 626 won't turn it off.";
+    public static string TurnOffRefusal(string file) => CoreText.Format("BaseGameFiles_TurnOffRefused", file);
 
     /// <summary>The refusal an uninstall gets.</summary>
-    public static string RemoveRefusal(string file) => $"{file} is part of the game, so 626 won't remove it.";
+    public static string RemoveRefusal(string file) => CoreText.Format("BaseGameFiles_RemoveRefused", file);
 
     /// <summary>
     /// The per-scan judge for one game: reads the game's Creation Club lists at most once, and answers
@@ -470,14 +471,25 @@ public static class BaseGameFiles
 /// An explicit request to turn off or remove a file that is part of the game. The message is the
 /// user-facing sentence, so callers show it as it is.
 /// </summary>
-public sealed class BaseGameFileException : InvalidOperationException
+public sealed class BaseGameFileException : InvalidOperationException, ICoreText
 {
+    private readonly CoreTextParts _parts;
+
     public BaseGameFileException(string file, bool remove)
-        : base(remove ? BaseGameFiles.RemoveRefusal(file) : BaseGameFiles.TurnOffRefusal(file))
+        : this(new CoreTextParts(remove ? "BaseGameFiles_RemoveRefused" : "BaseGameFiles_TurnOffRefused", [file]), file)
     {
+    }
+
+    private BaseGameFileException(CoreTextParts parts, string file) : base(parts.Localized)
+    {
+        _parts = parts;
         File = file;
     }
 
     /// <summary>The game's file the request reached.</summary>
     public string File { get; }
+
+    public string TextKey => _parts.Key;
+    public IReadOnlyList<object?> TextArgs => _parts.Args;
+    public string EnglishMessage => _parts.English;
 }

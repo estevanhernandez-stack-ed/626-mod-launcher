@@ -322,4 +322,43 @@ public class ModRowsReadTheTableTests : IDisposable
             + corruptDir + ", or re-disable a fresh copy.]",
             broken.Description);
     }
+
+    // ---- BaseGameFiles: the game-file refusal ----
+
+    [Fact]
+    public void The_game_file_refusals_read_the_table()
+    {
+        Assert.Equal("[Skyrim.esm is part of the game, so 626 won't turn it off.]", Pseudo(() => BaseGameFiles.TurnOffRefusal("Skyrim.esm")));
+        Assert.Equal("[Skyrim.esm is part of the game, so 626 won't remove it.]", Pseudo(() => BaseGameFiles.RemoveRefusal("Skyrim.esm")));
+    }
+
+    [Theory]
+    [InlineData(false, "BaseGameFiles_TurnOffRefused", "Skyrim.esm is part of the game, so 626 won't turn it off.")]
+    [InlineData(true, "BaseGameFiles_RemoveRefused", "Skyrim.esm is part of the game, so 626 won't remove it.")]
+    public void The_game_file_exception_is_keyed_and_reads_the_table(bool remove, string key, string english)
+    {
+        var e = Pseudo(() => new BaseGameFileException("Skyrim.esm", remove));
+
+        Assert.Equal("[" + english + "]", e.Message);
+        Assert.Equal(key, e.TextKey);
+        Assert.Equal(["Skyrim.esm"], e.TextArgs);
+        Assert.Equal(english, e.EnglishMessage);
+        Assert.Equal("Skyrim.esm", e.File);
+        Assert.Equal("[" + english + "]", Pseudo(() => ErrorRemedy.Describe(e)));
+        Assert.Equal(english, Pseudo(() => ErrorRemedy.DescribeEnglish(e)));
+    }
+
+    [Fact]
+    public void The_uninstall_refusal_on_a_game_file_row_reads_the_table_and_keeps_its_english()
+    {
+        var mod = new Mod { Name = "Skyrim", IsBase = true, Files = new List<string> { "Data/Skyrim.esm" } };
+
+        var refusal = Assert.IsType<UninstallRefusal>(Pseudo(() => ModUninstall.Refusal(ModListingMechanism(), mod)));
+
+        Assert.Equal("[Skyrim.esm is part of the game, so 626 won't remove it.]", refusal.Message);
+        Assert.Equal("BaseGameFiles_RemoveRefused", refusal.TextKey);
+        Assert.Equal("Skyrim.esm is part of the game, so 626 won't remove it.", Pseudo(() => refusal.EnglishMessage));
+    }
+
+    private static ListingMechanism ModListingMechanism() => ListingMechanism.Scanner;
 }

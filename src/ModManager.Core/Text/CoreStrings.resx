@@ -763,4 +763,6 @@ Settings -&gt; Restore points.</value></data>
   <data name="LooseScan_EvidenceProxy" xml:space="preserve"><value>proxy loader DLL in game root</value></data>
   <data name="LooseRoot_Unrestorable" xml:space="preserve"><value>Disabled, but its manifest (__626mod.json) is missing or unreadable — the launcher won't guess which files to restore. Move them back by hand from {0}, or re-disable a fresh copy.</value></data>
   <data name="ModRow_Detected" xml:space="preserve"><value>Detected: {0}</value></data>
+  <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't turn it off.</value></data>
+  <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't remove it.</value></data>
 </root>
