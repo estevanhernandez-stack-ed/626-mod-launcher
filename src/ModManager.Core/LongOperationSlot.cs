@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -21,8 +23,6 @@ namespace ModManager.Core;
 /// </summary>
 public sealed class LongOperationSlot
 {
-    private const string Unnamed = "Another operation";
-
     /// <summary>True while an operation holds the slot.</summary>
     public bool IsHeld { get; private set; }
 
@@ -36,9 +36,10 @@ public sealed class LongOperationSlot
     /// <para>Naming the attempted one produces "Identify is already running" in response to clicking
     /// Identify, which reads as a glitch rather than an explanation of what is in the way.</para>
     /// </summary>
-    public string RefusalMessage => IsHeld
-        ? $"{(HolderName.Length == 0 ? Unnamed : HolderName)} is already running — let it finish, or press Stop."
-        : "";
+    public string RefusalMessage => !IsHeld ? ""
+        : HolderName.Length == 0
+            ? CoreText.Get("LongOperation_AnotherRunning")
+            : CoreText.Format("LongOperation_Running", HolderName);
 
     /// <summary>Take the slot, or refuse. A refusal leaves the current holder completely untouched.</summary>
     public bool TryClaim(string name)
