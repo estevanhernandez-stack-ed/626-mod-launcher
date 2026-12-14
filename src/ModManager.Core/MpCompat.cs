@@ -33,22 +33,22 @@ public static class MpCompat
     // precedence order so a negative claim ("single player only") always beats a positive one.
     private static readonly string[] SpOnlyPhrases =
     {
-        "single player only", "singleplayer only", "single-player only", "sp only", "sp-only",
-        "multiplayer not supported", "not multiplayer compatible", "no multiplayer support",
-        "not work in multiplayer", "won't work in multiplayer", "will not work in multiplayer",
+        "single player only", "singleplayer only", "single-player only", "sp only", "sp-only",  // not-prose: matched against an author's English readme
+        "multiplayer not supported", "not multiplayer compatible", "no multiplayer support",  // not-prose: matched against an author's English readme
+        "not work in multiplayer", "won't work in multiplayer", "will not work in multiplayer",  // not-prose: matched against an author's English readme
     };
     private static readonly string[] RiskyPhrases =
     {
-        "get you banned", "get banned", "may get banned", "will get banned",
-        "anti-cheat", "anticheat", "easy anti-cheat",
-        "do not use in multiplayer", "don't use in multiplayer", "do not use online",
+        "get you banned", "get banned", "may get banned", "will get banned",  // not-prose: matched against an author's English readme
+        "anti-cheat", "anticheat", "easy anti-cheat",  // not-prose: matched against an author's English readme
+        "do not use in multiplayer", "don't use in multiplayer", "do not use online",  // not-prose: matched against an author's English readme
     };
     private static readonly string[] SafePhrases =
     {
-        "multiplayer safe", "mp safe", "safe for multiplayer", "safe in multiplayer",
-        "works in multiplayer", "works in mp", "multiplayer compatible", "mp compatible",
-        "co-op compatible", "coop compatible", "works in co-op", "works in coop",
-        "server-side", "server side", "client-side safe",
+        "multiplayer safe", "mp safe", "safe for multiplayer", "safe in multiplayer",  // not-prose: matched against an author's English readme
+        "works in multiplayer", "works in mp", "multiplayer compatible", "mp compatible",  // not-prose: matched against an author's English readme
+        "co-op compatible", "coop compatible", "works in co-op", "works in coop",  // not-prose: matched against an author's English readme
+        "server-side", "server side", "client-side safe",  // not-prose: matched against an author's English readme
     };
 
     /// <summary>

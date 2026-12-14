@@ -12,7 +12,7 @@ namespace ModManager.Core;
 public static class Ue4ssAutoLocation
 {
     internal const string LocationName = "ue4ss-mods";
-    private const string LocationLabel = "UE4SS Mods";
+    private const string LocationLabel = "UE4SS Mods";  // not-prose: location label, never shown
 
     /// <summary>The <c>ue4ss\Mods</c> location implied by an installed UE4SS manifest, or null if UE4SS
     /// isn't installed. The manifest's InstallPath is the framework root (…/Binaries/Win64); Mods sits at

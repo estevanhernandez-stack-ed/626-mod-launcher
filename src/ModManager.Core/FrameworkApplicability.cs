@@ -28,7 +28,7 @@ public static class FrameworkApplicability
     /// through Mod Engine 2. The game's own file (<see cref="Mod.IsBase"/>, Elden Ring's regulation.bin) is read by
     /// the game itself and needs neither.</summary>
     public static string? FromSoftRowNeeds(Mod mod)
-        => mod.IsBase ? null : mod.IsFolder ? "Mod Engine 2" : "Elden Mod Loader";
+        => mod.IsBase ? null : mod.IsFolder ? "Mod Engine 2" : "Elden Mod Loader";  // not-prose: catalog name, matched by value
 
     /// <summary>
     /// The missing frameworks the game-state strip names. A framework with a per-row rule (both FromSoft loaders,

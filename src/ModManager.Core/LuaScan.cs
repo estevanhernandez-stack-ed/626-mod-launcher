@@ -16,7 +16,7 @@ public sealed record LuaConsoleCommand(string Name);
 public static class LuaScan
 {
     private static readonly Regex KeyBindRe =
-        new(@"RegisterKeyBind\s*\(\s*Key\.(\w+)\s*(?:,\s*\{([^}]*)\})?", RegexOptions.Compiled);
+        new(@"RegisterKeyBind\s*\(\s*Key\.(\w+)\s*(?:,\s*\{([^}]*)\})?", RegexOptions.Compiled);  // not-prose: regex
     private static readonly Regex CmdRe =
         new("RegisterConsoleCommandHandler\\s*\\(\\s*\"([^\"]+)\"", RegexOptions.Compiled);
     private static readonly Regex ModRe = new(@"ModifierKey\.(\w+)", RegexOptions.Compiled);

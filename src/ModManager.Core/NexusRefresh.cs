@@ -284,7 +284,7 @@ public static class NexusRefresh
         ContainsAdultContent = existing.ContainsAdultContent,
         NexusModId = existing.NexusModId,
         NexusFileId = existing.NexusFileId,   // installed file — NOT the upstream latest
-        Version = existing.Version,           // installed version — the "what you have" side
+        Version = existing.Version,           // installed version, the side that records what you have
         Endorsed = existing.Endorsed,         // persisted user intent (like IsManual) — preserved, never recomputed-or-wiped
         // Nexus's per-user update flag arrives ONLY on a search hit; a by-mod-id fetch is never told
         // it. Preserved verbatim for the same reason as Endorsed — a refresh that was not told

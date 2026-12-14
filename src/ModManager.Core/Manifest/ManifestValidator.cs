@@ -137,12 +137,12 @@ public static class ManifestValidator
     /// the miner so a bad row is refused before it is signed.</summary>
     public static string? LoaderReleaseProblem(LoaderReleaseEntry release, DateTime nowUtc)
     {
-        if (string.IsNullOrWhiteSpace(release.Loader)) return "a release names no loader";
-        if (string.IsNullOrWhiteSpace(release.Version)) return $"release of '{release.Loader}' has no version";
-        if (!TryParseUtc(release.PublishedUtc, out var when)) return $"release of '{release.Loader}' publishedUtc is not a date";
-        if (when > nowUtc) return $"release of '{release.Loader}' is dated in the future";
+        if (string.IsNullOrWhiteSpace(release.Loader)) return "a release names no loader";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (string.IsNullOrWhiteSpace(release.Version)) return $"release of '{release.Loader}' has no version";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (!TryParseUtc(release.PublishedUtc, out var when)) return $"release of '{release.Loader}' publishedUtc is not a date";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (when > nowUtc) return $"release of '{release.Loader}' is dated in the future";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         if (!Uri.TryCreate(release.Url, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps)
-            return $"release of '{release.Loader}' url is not an absolute https URL";
+            return $"release of '{release.Loader}' url is not an absolute https URL";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         return null;
     }
 
@@ -167,32 +167,32 @@ public static class ManifestValidator
     /// </summary>
     public static string? LoaderProblem(LoaderManifestEntry loader)
     {
-        if (string.IsNullOrWhiteSpace(loader.Id)) return "a loader has no id";
+        if (string.IsNullOrWhiteSpace(loader.Id)) return "a loader has no id";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         // Lowercase kebab only. The merge matches ids exactly, so "Seamless-Coop" would sit beside the
         // built-in seamless-coop as a second loader rather than correct it. Refusing the spelling is
         // what makes exact matching safe.
-        if (!IsLoaderId(loader.Id)) return $"loader id '{loader.Id}' is not lowercase kebab-case";
-        if (string.IsNullOrWhiteSpace(loader.DisplayName)) return $"loader '{loader.Id}' has no displayName";
-        if (string.IsNullOrWhiteSpace(loader.Engine)) return $"loader '{loader.Id}' has no engine";
+        if (!IsLoaderId(loader.Id)) return $"loader id '{loader.Id}' is not lowercase kebab-case";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (string.IsNullOrWhiteSpace(loader.DisplayName)) return $"loader '{loader.Id}' has no displayName";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (string.IsNullOrWhiteSpace(loader.Engine)) return $"loader '{loader.Id}' has no engine";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         // A pin must be a real Steam app id. "" would pass a null check, pin the loader to nothing,
         // and make it vanish from every game without a word.
         if (loader.SteamAppId is { } app && !IsSteamAppId(app))
-            return $"loader '{loader.Id}' steamAppId '{app}' is not a Steam app id; leave it out for an engine-wide loader";
+            return $"loader '{loader.Id}' steamAppId '{app}' is not a Steam app id; leave it out for an engine-wide loader";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         // Manifest ids are lowercase kebab, so any other spelling could never match a game. An empty
         // list is refused for the reason an empty steamAppId is: leave the field out for engine-wide.
         if (loader.GameIds is { } gameIds)
         {
             if (gameIds.Count == 0)
-                return $"loader '{loader.Id}' has an empty gameIds list; leave it out for an engine-wide loader";
+                return $"loader '{loader.Id}' has an empty gameIds list; leave it out for an engine-wide loader";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
             foreach (var gameId in gameIds)
                 if (gameId is null || !IsLoaderId(gameId))
-                    return $"loader '{loader.Id}' gameIds entry '{gameId}' is not a lowercase kebab-case manifest id";
+                    return $"loader '{loader.Id}' gameIds entry '{gameId}' is not a lowercase kebab-case manifest id";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         }
-        if (loader.LauncherExeNames is not { Count: > 0 } exes) return $"loader '{loader.Id}' names no launcher exe";
+        if (loader.LauncherExeNames is not { Count: > 0 } exes) return $"loader '{loader.Id}' names no launcher exe";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         foreach (var exe in exes)
-            if (!IsBareExeName(exe)) return $"loader '{loader.Id}' launcher name '{exe}' is not a bare .exe filename";
+            if (!IsBareExeName(exe)) return $"loader '{loader.Id}' launcher name '{exe}' is not a bare .exe filename";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         if (!Uri.TryCreate(loader.GetUrl, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps)
-            return $"loader '{loader.Id}' getUrl is not an absolute https URL";
+            return $"loader '{loader.Id}' getUrl is not an absolute https URL";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         return null;
     }
 
@@ -230,13 +230,13 @@ public static class ManifestValidator
     /// </summary>
     public static string? ExtraTreeProblem(string? tree)
     {
-        if (string.IsNullOrWhiteSpace(tree)) return "is empty";
-        if (tree[0] is '/' or '\\' || Path.IsPathRooted(tree)) return "is absolute";
-        if (tree.Contains(':')) return "is drive-qualified";
+        if (string.IsNullOrWhiteSpace(tree)) return "is empty";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (tree[0] is '/' or '\\' || Path.IsPathRooted(tree)) return "is absolute";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (tree.Contains(':')) return "is drive-qualified";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         var segments = tree.Split('/', '\\').Where(seg => seg.Length > 0 && seg != ".").ToList();
-        if (segments.Contains("..")) return "climbs out with '..'";
-        if (segments.Any(seg => seg.TrimEnd('.', ' ').Length == 0)) return "has a segment of only dots or spaces";
-        if (segments.Count == 0) return "is the game root, not a folder below it";
+        if (segments.Contains("..")) return "climbs out with '..'";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (segments.Any(seg => seg.TrimEnd('.', ' ').Length == 0)) return "has a segment of only dots or spaces";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
+        if (segments.Count == 0) return "is the game root, not a folder below it";  // not-prose: curator diagnostic for the manifest miner, never shown in the app
         return null;
     }
 

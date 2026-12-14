@@ -42,7 +42,7 @@ public static class ProxyLoaderRows
     {
         new KnownProxyLoader("dinput8.dll", "reframework", "REFramework", "praydog",
             "https://github.com/praydog/REFramework/releases"),
-        new KnownProxyLoader("dinput8.dll", "mod_loader_config.ini", "Elden Mod Loader", "TechieW",
+        new KnownProxyLoader("dinput8.dll", "mod_loader_config.ini", "Elden Mod Loader", "TechieW",  // not-prose: catalog name, matched by value
             "https://www.nexusmods.com/eldenring/mods/117"),
         new KnownProxyLoader("dxgi.dll", "reshade-shaders", "ReShade", "crosire",
             "https://reshade.me"),

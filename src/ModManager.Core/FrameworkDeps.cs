@@ -141,7 +141,7 @@ public static class FrameworkDeps
 
         new FrameworkDep(
             Engine: "fromsoft",
-            Name: "Mod Engine 2",
+            Name: "Mod Engine 2",  // not-prose: catalog name, matched by value
             // REVIEWED, deliberately UNCHANGED. These two are neither variants nor a chain: one is
             // the launcher executable, the other its config. A config alone is not ME2, so an AND
             // would be closer to right than an OR — but ME2 is also installed in layouts we have not
@@ -156,7 +156,7 @@ public static class FrameworkDeps
 
         new FrameworkDep(
             Engine: "fromsoft",
-            Name: "Elden Mod Loader",
+            Name: "Elden Mod Loader",  // not-prose: catalog name, matched by value
             // The catalog name calls out Elden Mod Loader specifically — it's the loader most ER
             // mods chain through and the one the user is searching for. The DLL probes stay broad
             // since the user might have a DIFFERENT proxy installed that also satisfies direct-inject
@@ -177,7 +177,7 @@ public static class FrameworkDeps
 
         new FrameworkDep(
             Engine: "minecraft",
-            Name: "Forge or Fabric",
+            Name: "Forge or Fabric",  // not-prose: catalog name, matched by value
             DetectRelativePaths: new[]
             {
                 "libraries/net/minecraftforge",
