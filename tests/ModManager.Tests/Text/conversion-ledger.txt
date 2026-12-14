@@ -378,3 +378,21 @@ Saves_SnapshotOfAncestor	That snapshot looks like it was taken from a folder abo
 SaveWrite_EaNotice	Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
 # SaveWritePolicy.cs
 SaveWrite_NothingChanged	Nothing was changed.
+# PalworldWorldName.cs
+Palworld_NoMetaFile	This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal for a world somebody else hosts.
+# PalworldWorldName.cs
+Palworld_NoNameFound	Could not find the world name in this save. Palworld may have changed its format — nothing was written.
+# PalworldWorldName.cs
+Palworld_NameBlank	A world name cannot be blank.
+# PalworldWorldName.cs
+Palworld_NameControlChars	A world name cannot contain control characters.
+# PalworldWorldName.cs
+Palworld_NameTooLong_other	That name is {bytes.Length} bytes and this world has room for {site.BudgetBytes}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.
+# SaveFolderSummary.cs
+Saves_Summary_Empty	an empty save folder
+# GameSaveTypes.cs
+Saves_Empty_NoFolder	No save folder set for this game yet. Set one above and snapshots can start covering it.
+# GameSaveTypes.cs
+Saves_Empty_NotItemized	This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.
+# GameSaveTypes.cs
+Saves_Empty_NoneFound	No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.

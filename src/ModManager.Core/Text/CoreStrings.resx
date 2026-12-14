@@ -519,4 +519,18 @@ Settings -&gt; Restore points.</value></data>
   <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>That snapshot looks like it was taken from a folder above {0}: it holds {1} inside it. Restoring it here would empty this folder and unpack it one level too deep. Nothing was changed.</value></data>
   <data name="SaveWrite_EaNotice" xml:space="preserve"><value>Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
   <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
+  <data name="Palworld_NoMetaFile" xml:space="preserve"><value>This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal for a world somebody else hosts.</value></data>
+  <data name="Palworld_NoNameFound" xml:space="preserve"><value>Could not find the world name in this save. Palworld may have changed its format — nothing was written.</value></data>
+  <data name="Palworld_NameBlank" xml:space="preserve"><value>A world name cannot be blank.</value></data>
+  <data name="Palworld_NameControlChars" xml:space="preserve"><value>A world name cannot contain control characters.</value></data>
+  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
+  <data name="Palworld_NameTooLong_other" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
+  <data name="Saves_Summary_Worlds_one" xml:space="preserve"><value>{0} world, {1}</value></data>
+  <data name="Saves_Summary_Worlds_other" xml:space="preserve"><value>{0} worlds, {1}</value></data>
+  <data name="Saves_Summary_Files_one" xml:space="preserve"><value>{0} save file, {1}</value></data>
+  <data name="Saves_Summary_Files_other" xml:space="preserve"><value>{0} save files, {1}</value></data>
+  <data name="Saves_Summary_Empty" xml:space="preserve"><value>an empty save folder</value></data>
+  <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>No save folder set for this game yet. Set one above and snapshots can start covering it.</value></data>
+  <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.</value></data>
+  <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.</value></data>
 </root>

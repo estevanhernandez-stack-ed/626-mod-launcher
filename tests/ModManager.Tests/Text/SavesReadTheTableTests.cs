@@ -118,4 +118,62 @@ public class SavesReadTheTableTests
         using var _ = Pseudo();
         Assert.Equal("[A world folder called ABC123 already exists.]", CoreText.Format("Saves_WorldFolderExists", "ABC123"));
     }
+
+    private const string Dash = "\u2014";
+
+    [Fact]
+    public void Palworld_refusals_read_the_table()
+    {
+        using var _ = Pseudo();
+        var joined = TestSupport.TempDir("rt-pal-joined-");
+        var ex1 = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(joined, "Nope"));
+        Assert.Equal("[This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal for a world somebody else hosts.]", ex1.Message);
+
+        var noName = TestSupport.TempDir("rt-pal-noname-");
+        File.WriteAllBytes(Path.Combine(noName, PalworldWorldName.MetaFileName), new byte[] { 1, 2, 3, 4, 5 });
+        var ex2 = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(noName, "Anything"));
+        Assert.Equal("[Could not find the world name in this save. Palworld may have changed its format " + Dash + " nothing was written.]", ex2.Message);
+
+        var named = PalworldMetaFixture.World("rt-pal-named-", "Named", 5);
+        Assert.Equal("[A world name cannot be blank.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(named, "   ")).Message);
+        Assert.Equal("[A world name cannot contain control characters.]",
+            Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(named, "a\tb")).Message);
+    }
+
+    [Fact]
+    public void Palworld_the_byte_budget_reads_the_table_in_both_forms()
+    {
+        using var _ = Pseudo();
+        const string tail = " Palworld stores the name in a fixed space inside the save, so a new one has to fit it.]";
+        var two = PalworldMetaFixture.World("rt-pal-over-", "Short", 5);
+        Assert.Equal("[That name is 13 bytes and this world has room for 5." + tail,
+            Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(two, "Much too long")).Message);
+        var one = PalworldMetaFixture.World("rt-pal-one-", "", 0);
+        Assert.Equal("[That name is 1 bytes and this world has room for 0." + tail,
+            Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(one, "A")).Message);
+    }
+
+    [Fact]
+    public void The_save_folder_summary_reads_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[1 world, 1 KB]", SaveFolderSummary.Describe(1, 0, 1024));
+        Assert.Equal("[2 worlds, 1 KB]", SaveFolderSummary.Describe(2, 0, 1024));
+        Assert.Equal("[1 save file, 1 KB]", SaveFolderSummary.Describe(0, 1, 1024));
+        Assert.Equal("[2 save files, 1 KB]", SaveFolderSummary.Describe(0, 2, 1024));
+        Assert.Equal("[an empty save folder]", SaveFolderSummary.Describe(0, 0, 0));
+    }
+
+    [Fact]
+    public void The_save_listing_empty_states_read_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[No save folder set for this game yet. Set one above and snapshots can start covering it.]",
+            SaveListingEmptyState.MessageFor(folderSet: false, declaresTypes: true));
+        Assert.Equal("[This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.]",
+            SaveListingEmptyState.MessageFor(folderSet: true, declaresTypes: false));
+        Assert.Equal("[No save files of this game's known types in this folder. Check the folder above " + Dash + " snapshots still cover everything in it.]",
+            SaveListingEmptyState.MessageFor(folderSet: true, declaresTypes: true));
+    }
 }

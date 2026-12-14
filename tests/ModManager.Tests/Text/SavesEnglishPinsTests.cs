@@ -197,7 +197,7 @@ public class SavesEnglishPinsTests
         var dir = TestSupport.TempDir("pin-pal-nometa-");
         File.WriteAllText(Path.Combine(dir, "LocalData.sav"), "local");
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Nope"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Nope"));
 
         Assert.Equal("This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal for a world somebody else hosts.", ex.Message);
     }
@@ -208,7 +208,7 @@ public class SavesEnglishPinsTests
         var dir = TestSupport.TempDir("pin-pal-noname-");
         File.WriteAllBytes(Path.Combine(dir, PalworldWorldName.MetaFileName), new byte[] { 1, 2, 3, 4, 5 });
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Anything"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Anything"));
 
         Assert.Equal("Could not find the world name in this save. Palworld may have changed its format " + Dash + " nothing was written.", ex.Message);
     }
@@ -218,7 +218,7 @@ public class SavesEnglishPinsTests
     {
         var dir = PalworldMetaFixture.World("pin-pal-blank-", "Named", 5);
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "   "));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "   "));
 
         Assert.Equal("A world name cannot be blank.", ex.Message);
     }
@@ -228,7 +228,7 @@ public class SavesEnglishPinsTests
     {
         var dir = PalworldMetaFixture.World("pin-pal-control-", "Named", 5);
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "a\tb"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "a\tb"));
 
         Assert.Equal("A world name cannot contain control characters.", ex.Message);
     }
@@ -238,9 +238,19 @@ public class SavesEnglishPinsTests
     {
         var dir = PalworldMetaFixture.World("pin-pal-over-", "Short", 5);
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Much too long"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Much too long"));
 
         Assert.Equal("That name is 13 bytes and this world has room for 5. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.", ex.Message);
+    }
+
+    [Fact]
+    public void Palworld_a_one_byte_name_over_a_zero_byte_budget_reads_1_bytes()
+    {
+        var dir = PalworldMetaFixture.World("pin-pal-one-", "", 0);
+
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "A"));
+
+        Assert.Equal("That name is 1 bytes and this world has room for 0. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.", ex.Message);
     }
 
     // ---------------------------------------------------------------------------------------------

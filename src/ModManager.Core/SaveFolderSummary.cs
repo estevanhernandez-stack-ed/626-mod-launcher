@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -24,15 +26,13 @@ public static class SaveFolderSummary
     /// </summary>
     public static string Describe(int worlds, int files, long bytes)
     {
-        if (worlds > 0) return $"{worlds} world{S(worlds)}, {Human(bytes)}";
-        if (files > 0) return $"{files} save file{S(files)}, {Human(bytes)}";
+        if (worlds > 0) return CoreText.Plural("Saves_Summary_Worlds", worlds, Human(bytes));
+        if (files > 0) return CoreText.Plural("Saves_Summary_Files", files, Human(bytes));
 
         // Never "0 files, 0 B". A confirm for an empty folder should read like a sentence, and it is
         // also a hint that the folder may be the wrong one.
-        return "an empty save folder";
+        return CoreText.Get("Saves_Summary_Empty");
     }
-
-    private static string S(int n) => n == 1 ? "" : "s";
 
     /// <summary>Byte size for human eyes. Lives here so the App and any confirm copy share ONE
     /// formatter — the saves panel briefly had two, and they disagreed above a gigabyte.</summary>

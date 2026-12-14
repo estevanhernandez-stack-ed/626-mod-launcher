@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>One save kind a game uses: file extension + plain-English label, and its <see cref="SaveTypeKind"/>
@@ -170,16 +172,14 @@ public static class SaveListingEmptyState
     public static string MessageFor(bool folderSet, bool declaresTypes)
     {
         if (!folderSet)
-            return "No save folder set for this game yet. Set one above and snapshots can start covering it.";
+            return CoreText.Get("Saves_Empty_NoFolder");
 
         // The app's own gap, not the user's. Say so, and say what still protects them - the snapshot
         // is a whole-folder zip and it recurses, which is exactly what this case needs them to trust.
         if (!declaresTypes)
-            return "This game's save format isn't itemized yet, so there's nothing to list here. "
-                 + "Snapshots still back up the whole folder, subfolders and all.";
+            return CoreText.Get("Saves_Empty_NotItemized");
 
         // Types ARE declared and none were found. Here the folder genuinely is the thing to look at.
-        return "No save files of this game's known types in this folder. Check the folder above — "
-             + "snapshots still cover everything in it.";
+        return CoreText.Get("Saves_Empty_NoneFound");
     }
 }
