@@ -57,10 +57,13 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   `CoreText.Plural`, never a count clamped to 1 or 2.
 - English on purpose (LLM prompts, agent-only text, text matched against a mod's own log, a format string the fence
   mistakes for prose): end the line with `// not-prose: <why>`, or list the file in `CoreProseFenceTests.Exempt` with
-  the reason. The marker counts only as a real trailing comment, not inside a string.
-- `CoreProseFenceTests` holds the per-file count at its baseline, exactly. Converting a surface lowers its line in
-  `tests/ModManager.Tests/Text/core-prose-baseline.txt` in the same commit (`MMB_UPDATE_BASELINE=1`, then read the
-  diff: only your files should move). The fence counts by shape, so it also counts strings nobody sees; those get the
+  the reason. The marker counts only as a real trailing comment, not inside a string. It is ignored on a line with
+  an odd number of unescaped quotes, such as a verbatim string that ends in `\` beside another literal: move such a
+  literal to a const (`FolderNames.ExtendedPrefix` is the reference).
+- `CoreProseFenceTests` holds the per-file count at its baseline, exactly, and the baseline is empty: a new
+  sentence in Core fails the fence the day it is written. Key it, or mark it with a reason. Never add a line to
+  `tests/ModManager.Tests/Text/core-prose-baseline.txt` to make it pass (`MMB_UPDATE_BASELINE=1` only to check that
+  the file stays empty). The fence counts by shape, so it also counts strings nobody sees; those get the
   marker, never a scanner tweak. CI never sets `MMB_UPDATE_BASELINE`. It cannot see one-word labels ("Remove",
   "MISSING") or multi-line verbatim strings: convert those by hand when you take a surface.
 - Every converted surface proves it reads the table under `PseudoTable` (wraps each value in `[…]`), branch by

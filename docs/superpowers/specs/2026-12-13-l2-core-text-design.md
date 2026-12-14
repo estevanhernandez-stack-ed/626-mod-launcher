@@ -304,6 +304,19 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      option without a `TargetLabel` would put a localized title into games.json and into the fingerprint, so a language
      switch would raise a launch-stale finding. No option does this today. A guard test was not taken: `LaunchOptions`
      keeps its catalog in a private switch with no list to walk.
+   - **Closing sweep** (done, `docs/superpowers/plans/2026-12-14-l2-closing-sweep.md`, inventory
+     `docs/superpowers/research/2026-12-14-l2-closing-sweep-inventory.md`): the fence stands at 0 lines in 0 files, and
+     the exit criterion is met. All 50 last segments were data: URLs, regexes, file names, Steam product names, catalog
+     identities and the game-request form's options. Each got a marker, and no key was added. Catalog display names stay
+     marked literals, never resolvers: `KnownDirectInjectMod` names are saved as `DisabledMeta.Name` and `ToolCatalog`
+     names in the tool registry, both matched by value, so a translated name would orphan a disabled mod.
+     `FolderNames` moved its two path prefixes to consts, because a marker is ignored on a line with an odd number of
+     unescaped quotes. The fence test lost its "found some prose" assert, which fails at zero; a planted sentence still
+     fails the fence. Carried to L6: catalog names that are also identity (an id/label split), `JoinAnd`'s English
+     `" and "`, and the unread `Author` placeholders ("(unknown)", "(varies)", "(community)"). Latent risks, each a
+     dashboard task: `GameRequestUrl` drifting from the form in `626-game-manifest`
+     (`task-1797286040451-65enr6h1v`), and the two "DLL mod loader" literals with no test that they match
+     (`task-1797286040451-sss9xasze`).
 
 Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
 
@@ -343,7 +356,7 @@ refresh, which the strip and the lists already do. If a surface later needs stru
 
 ## Exit criteria
 
-- `CoreProseFenceTests` baseline is zero outside the exempt list, and asserted.
+- `CoreProseFenceTests` baseline is zero outside the exempt list, and asserted. Met by the closing sweep.
 - `CoreStrings.resx` holds every user-facing Core sentence; every key Core uses exists in it.
 - The English a person sees is byte-identical to before L2 (every pin green, none edited to match).
 - The agent tool returns the same English as before, pinned by test, while the App could run in any language.
