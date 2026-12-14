@@ -555,7 +555,7 @@ public sealed class RestorePointOrchestrator
             var conflicts = RestoreReconcile.Check(m!, _provider.Games);
             if (conflicts.Count > 0)
                 return new RestoreResult(false,
-                    "Some games have moved since this restore point — resolve the conflicts first.",
+                    CoreText.Get("RestorePoint_Restore_GamesMoved"),
                     conflicts, Array.Empty<string>());
 
             // Top-level launcher state back, verbatim (games.json + themes/ + profile/ + app-settings.json).
@@ -566,7 +566,7 @@ public sealed class RestorePointOrchestrator
             foreach (var ga in m!.Games)
             {
                 var game = _provider.Games.FirstOrDefault(g => g.Id == ga.Id);
-                if (game is null) { warnings.Add($"{ga.GameName}: not in the restored registry — skipped."); continue; }
+                if (game is null) { warnings.Add(CoreText.Format("RestorePoint_Restore_NotInRegistry", ga.GameName)); continue; }
                 var replay = RestorePointEngine.ReplayGame(ga, Path.Combine(rpDir, "games", ga.Id), _provider.ContextFor(game));
                 // The mods the clear turned off that are not back on, grouped by reason so a 200-mod game
                 // that hit one cause reads as one line, not two hundred.
@@ -574,15 +574,16 @@ public sealed class RestorePointOrchestrator
                 foreach (var grp in replay.RemainderIssues.GroupBy(n => n.Reason))
                 {
                     var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                    var shown = string.Join(", ", names.Take(5)) + (names.Count > 5 ? $" and {names.Count - 5} more" : "");
-                    warnings.Add($"{ga.GameName}: {shown} {(names.Count == 1 ? "was" : "were")} not put back: {grp.Key}");
+                    var shown = string.Join(", ", names.Take(5)) + (names.Count > 5 ? " " + CoreText.Plural("RestorePoint_Restore_AndMore", names.Count - 5) : "");
+                    // grp.Key is an opaque reason string here; the reasons themselves are keyed later.
+                    warnings.Add(CoreText.Plural("RestorePoint_Restore_NotPutBack", names.Count, ga.GameName, shown, grp.Key));
                 }
                 foreach (var rec in replay.Recovered)
-                    warnings.Add($"{ga.GameName}: \"{rec.Name}\" had stopped partway through turning off; it is back on now.");
+                    warnings.Add(CoreText.Format("RestorePoint_Restore_Recovered", ga.GameName, rec.Name));
                 foreach (var grp in replay.NotBackOn.GroupBy(n => n.Reason))
                 {
                     var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                    warnings.Add($"{ga.GameName}: {string.Join(", ", names)} {(names.Count == 1 ? "is" : "are")} not back on: {grp.Key}");
+                    warnings.Add(CoreText.Plural("RestorePoint_Restore_NotBackOn", names.Count, ga.GameName, string.Join(", ", names), grp.Key));
                 }
             }
 
@@ -604,25 +605,25 @@ public sealed class RestorePointOrchestrator
             => new(false, reason, conflicts ?? Array.Empty<RestoreConflict>(), Array.Empty<string>());
 
         ct.ThrowIfCancellationRequested();
-        if (!IsPlainName(timestamp)) return Refused("Couldn't restore: the restore point's name isn't a plain name.");
+        if (!IsPlainName(timestamp)) return Refused("Couldn't restore: the restore point's name isn't a plain name.");   // not-prose: the App always replaces it with its own sentence (MainWindow, restore with conflicts)
         var v = RestorePointManifestStore.Validate(m, RestorePoint.SchemaVersion);
         if (!v.Ok) return Refused(v.Reason!);
         if (File.Exists(Path.Combine(_dataRoot, LockName)))
-            return Refused("A reset didn't finish. Deal with it first, then 626 can restore this snapshot.");
-        if (m.Games.Count != 1) return Refused("This snapshot isn't of a single game, so 626 can't restore it.");
+            return Refused(CoreText.Get("RestorePoint_Kind_ResetUnfinished"));
+        if (m.Games.Count != 1) return Refused(CoreText.Get("RestorePoint_Kind_NotSingleGame"));
         var ga = m.Games[0];
         var gameArchiveDir = Path.Combine(rpDir, "games", ga.Id);
         if (!IsPlainName(ga.Id) || !Directory.Exists(gameArchiveDir))
-            return Refused("This snapshot's files are missing, so nothing was restored.");
+            return Refused(CoreText.Get("RestorePoint_Kind_FilesMissing"));
         var conflicts = RestoreReconcile.Check(m, _provider.Games);
         if (conflicts.Count > 0)
-            return Refused($"{ga.GameName} has moved since this snapshot, so 626 didn't restore it.", conflicts);
+            return Refused(CoreText.Format("RestorePoint_Kind_GameMoved", ga.GameName), conflicts);
         var game = _provider.Games.FirstOrDefault(g => string.Equals(g.Id, ga.Id, StringComparison.OrdinalIgnoreCase));
-        if (game is null) return Refused($"{ga.GameName} isn't in your library any more, so 626 can't restore its snapshot.");
+        if (game is null) return Refused(CoreText.Format("RestorePoint_Kind_NotInLibrary", ga.GameName));
         bool running;
         try { running = _probe.AnyRunning(game); }
-        catch { return Refused($"Couldn't verify whether {game.GameName} is running. Close it and try again."); }   // fails closed, as Safe Clear does
-        if (running) return Refused($"Close {game.GameName} before restoring its snapshot.");
+        catch { return Refused(CoreText.Format("RestorePoint_Kind_VerifyRunningFailed", game.GameName)); }   // fails closed, as Safe Clear does
+        if (running) return Refused(CoreText.Format("RestorePoint_Kind_CloseGame", game.GameName));
 
         // Plan (and validate) first: a snapshot that can't be applied is refused before a pre-restore snapshot
         // is taken, so a refusal leaves nothing behind.
@@ -630,11 +631,11 @@ public sealed class RestorePointOrchestrator
         OverlayPlan plan;
         try { plan = RestorePointEngine.PlanOverlay(ga, gameArchiveDir, ctx); }
         catch (Exception e) when (e is not OperationCanceledException)
-        { return Refused($"This snapshot can't be restored safely: {e.Message} Nothing was changed."); }
+        { return Refused(CoreText.Format("RestorePoint_Kind_CantRestoreSafely", CoreTextArg.MessageOf(e))); }
 
         var snap = await CaptureGameOnlyCoreAsync(game.Id, RestorePointKinds.BeforeRestore,
             snapshotTimestamp ?? DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"), gateHeld: true, ct);
-        if (!snap.Ok) return Refused($"Couldn't save your current setup first, so nothing was restored. {snap.RefusedReason}");
+        if (!snap.Ok) return Refused(CoreText.Format("RestorePoint_Kind_SnapshotFirstFailed", snap.RefusedReason));   // snap.RefusedReason is a whole refusal sentence nested here: listed for L6
         var undo = snap.RestorePointTimestamp!;
 
         // The breadcrumb goes down before the overlay's first write, so a launcher that dies partway can say so
@@ -645,7 +646,7 @@ public sealed class RestorePointOrchestrator
         }
         catch (Exception e) when (e is not OperationCanceledException)
         {
-            return Refused($"Couldn't note the restore first, so nothing was restored. {e.Message} Your setup from before is saved as {undo}.");
+            return Refused(CoreText.Format("RestorePoint_Kind_NoteFailed", CoreTextArg.MessageOf(e), undo));
         }
         BeforeOverlayForTests?.Invoke();
 
@@ -654,11 +655,11 @@ public sealed class RestorePointOrchestrator
         catch (Exception e) when (e is not OperationCanceledException)
         {
             // The record STAYS: some files may be from the snapshot, some from before.
-            return Refused($"626 couldn't finish the restore: {e.Message} Your setup from before it is saved as {undo}; restore that to go back to where you were.");
+            return Refused(CoreText.Format("RestorePoint_Kind_FinishFailed", CoreTextArg.MessageOf(e), undo));
         }
         RestoreJournal.Clear(_dataRoot);
-        var warnings = plan.Notes.Concat(applied).Select(n => $"{ga.GameName}: {n}")
-            .Append($"Your setup from before this restore is saved as {undo}. Restore it to go back.").ToList();
+        var warnings = plan.Notes.Concat(applied).Select(n => CoreText.Format("RestorePoint_Kind_NoteLine", ga.GameName, n))
+            .Append(CoreText.Format("RestorePoint_Kind_UndoSaved", undo)).ToList();
         // Only here: the restore has fully succeeded and its record is cleared. A refusal or a failure above
         // returned already, and Safe Clear never comes through this method.
         PruneOlderUndoSnapshots(game.Id, ga.GameName, undo, timestamp, warnings);
@@ -707,11 +708,9 @@ public sealed class RestorePointOrchestrator
                 if (TryDeleteUnsealedFirst(name)) removed++; else stuck.Add(name);
             }
             if (removed > 0)
-                notes.Add($"Removed {removed} older undo snapshot{(removed == 1 ? "" : "s")} for {gameName} "
-                    + $"(kept the newest {RestorePointRetention.KeepBeforeRestore}).");
+                notes.Add(CoreText.Plural("RestorePoint_Prune_Removed", removed, gameName, RestorePointRetention.KeepBeforeRestore));
             if (stuck.Count > 0)
-                notes.Add($"Couldn't fully remove {stuck.Count} older undo snapshot{(stuck.Count == 1 ? "" : "s")} for {gameName}: "
-                    + $"{string.Join(", ", stuck)}. 626 will try again later.");
+                notes.Add(CoreText.Plural("RestorePoint_Prune_Stuck", stuck.Count, gameName, string.Join(", ", stuck)));
         }
         catch { /* tidying is a courtesy; the restore it follows has already succeeded */ }
     }
@@ -792,14 +791,10 @@ public sealed class RestorePointOrchestrator
     public void AcknowledgeInterruptedRestore() => RestoreJournal.Clear(_dataRoot);
 
     /// <summary>What to tell the user about an interrupted clear sealed by a newer 626.</summary>
-    public const string InterruptedNewerMessage =
-        "A reset made by a newer version of 626 didn't finish. Its restore point is complete, but this version "
-        + "can't read it. Update 626 to restore it. Nothing has been discarded.";
+    public static string InterruptedNewerMessage => CoreText.Get("RestorePoint_InterruptedNewer");
 
     /// <summary>The second paragraph of that dialog: what acknowledging does, and what it doesn't.</summary>
-    public const string InterruptedNewerAcknowledge =
-        "Choose Got it to stop this reminder. Only the reminder goes: the restore point stays where it is, "
-        + "and the newer version of 626 can still restore it.";
+    public static string InterruptedNewerAcknowledge => CoreText.Get("RestorePoint_InterruptedNewerAcknowledge");
 
     /// <summary>Acknowledge an interrupted reset this build can't act on: removes only the lock, never the
     /// restore point (see <see cref="SafeClearLock.Acknowledge"/>).</summary>

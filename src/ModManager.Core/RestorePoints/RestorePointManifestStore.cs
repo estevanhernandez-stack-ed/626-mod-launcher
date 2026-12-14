@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.RestorePoints;
 
@@ -31,10 +32,10 @@ public static class RestorePointManifestStore
     /// <summary>Refuse a manifest that is missing the seal or was written by a newer build.</summary>
     public static Validation Validate(RestorePointManifest? m, int supportedSchema)
     {
-        if (m is null) return new Validation(false, "No manifest found — the restore point is incomplete or missing.");
-        if (!m.Complete) return new Validation(false, "Restore point is incomplete (the Safe Clear didn't finish sealing it).");
+        if (m is null) return new Validation(false, CoreText.Get("RestorePoint_Validate_NoManifest"));
+        if (!m.Complete) return new Validation(false, CoreText.Get("RestorePoint_Validate_Incomplete"));
         if (m.SchemaVersion > supportedSchema)
-            return new Validation(false, $"Restore point uses a newer format (schema {m.SchemaVersion} > supported {supportedSchema}) — update the launcher.");
+            return new Validation(false, CoreText.Format("RestorePoint_Validate_Newer", m.SchemaVersion, supportedSchema));
         return new Validation(true, null);
     }
 }

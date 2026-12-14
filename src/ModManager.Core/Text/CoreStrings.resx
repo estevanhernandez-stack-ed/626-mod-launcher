@@ -372,4 +372,35 @@ Settings -&gt; Restore points.</value></data>
   <data name="SafeClear_Summary_Note" xml:space="preserve"><value>Note: {0}</value></data>
   <data name="SafeClear_Summary_RestoredHeading" xml:space="preserve"><value>Your setup is restored. A few things need a look:</value></data>
   <data name="SafeClear_Summary_Bullet" xml:space="preserve"><value>- {0}</value></data>
+  <data name="RestorePoint_Validate_NoManifest" xml:space="preserve"><value>No manifest found — the restore point is incomplete or missing.</value></data>
+  <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>Restore point is incomplete (the Safe Clear didn't finish sealing it).</value></data>
+  <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>Restore point uses a newer format (schema {0} &gt; supported {1}) — update the launcher.</value></data>
+  <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>Some games have moved since this restore point — resolve the conflicts first.</value></data>
+  <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: not in the restored registry — skipped.</value></data>
+  <data name="RestorePoint_Restore_AndMore_one" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="RestorePoint_Restore_AndMore_other" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_one" xml:space="preserve"><value>{1}: {2} was not put back: {3}</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_other" xml:space="preserve"><value>{1}: {2} were not put back: {3}</value></data>
+  <data name="RestorePoint_Restore_Recovered" xml:space="preserve"><value>{0}: "{1}" had stopped partway through turning off; it is back on now.</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_one" xml:space="preserve"><value>{1}: {2} is not back on: {3}</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_other" xml:space="preserve"><value>{1}: {2} are not back on: {3}</value></data>
+  <data name="RestorePoint_Kind_ResetUnfinished" xml:space="preserve"><value>A reset didn't finish. Deal with it first, then 626 can restore this snapshot.</value></data>
+  <data name="RestorePoint_Kind_NotSingleGame" xml:space="preserve"><value>This snapshot isn't of a single game, so 626 can't restore it.</value></data>
+  <data name="RestorePoint_Kind_FilesMissing" xml:space="preserve"><value>This snapshot's files are missing, so nothing was restored.</value></data>
+  <data name="RestorePoint_Kind_GameMoved" xml:space="preserve"><value>{0} has moved since this snapshot, so 626 didn't restore it.</value></data>
+  <data name="RestorePoint_Kind_NotInLibrary" xml:space="preserve"><value>{0} isn't in your library any more, so 626 can't restore its snapshot.</value></data>
+  <data name="RestorePoint_Kind_VerifyRunningFailed" xml:space="preserve"><value>Couldn't verify whether {0} is running. Close it and try again.</value></data>
+  <data name="RestorePoint_Kind_CloseGame" xml:space="preserve"><value>Close {0} before restoring its snapshot.</value></data>
+  <data name="RestorePoint_Kind_CantRestoreSafely" xml:space="preserve"><value>This snapshot can't be restored safely: {0} Nothing was changed.</value></data>
+  <data name="RestorePoint_Kind_SnapshotFirstFailed" xml:space="preserve"><value>Couldn't save your current setup first, so nothing was restored. {0}</value></data>
+  <data name="RestorePoint_Kind_NoteFailed" xml:space="preserve"><value>Couldn't note the restore first, so nothing was restored. {0} Your setup from before is saved as {1}.</value></data>
+  <data name="RestorePoint_Kind_FinishFailed" xml:space="preserve"><value>626 couldn't finish the restore: {0} Your setup from before it is saved as {1}; restore that to go back to where you were.</value></data>
+  <data name="RestorePoint_Kind_NoteLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="RestorePoint_Kind_UndoSaved" xml:space="preserve"><value>Your setup from before this restore is saved as {0}. Restore it to go back.</value></data>
+  <data name="RestorePoint_Prune_Removed_one" xml:space="preserve"><value>Removed {0} older undo snapshot for {1} (kept the newest {2}).</value></data>
+  <data name="RestorePoint_Prune_Removed_other" xml:space="preserve"><value>Removed {0} older undo snapshots for {1} (kept the newest {2}).</value></data>
+  <data name="RestorePoint_Prune_Stuck_one" xml:space="preserve"><value>Couldn't fully remove {0} older undo snapshot for {1}: {2}. 626 will try again later.</value></data>
+  <data name="RestorePoint_Prune_Stuck_other" xml:space="preserve"><value>Couldn't fully remove {0} older undo snapshots for {1}: {2}. 626 will try again later.</value></data>
+  <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>A reset made by a newer version of 626 didn't finish. Its restore point is complete, but this version can't read it. Update 626 to restore it. Nothing has been discarded.</value></data>
+  <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>Choose Got it to stop this reminder. Only the reminder goes: the restore point stays where it is, and the newer version of 626 can still restore it.</value></data>
 </root>

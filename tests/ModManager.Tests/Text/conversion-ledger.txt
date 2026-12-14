@@ -197,3 +197,24 @@ SafeClear_Summary_RestoredHeading	Your setup is restored. A few things need a lo
 RestorePoint_ArchiveDirPopulated	Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.
 # PatchDayDetector.cs
 PatchDay_SnapshotNotWritten	the snapshot could not be written
+# RestorePointManifestStore.cs
+RestorePoint_Validate_NoManifest	No manifest found — the restore point is incomplete or missing.
+RestorePoint_Validate_Incomplete	Restore point is incomplete (the Safe Clear didn't finish sealing it).
+RestorePoint_Validate_Newer	Restore point uses a newer format (schema {m.SchemaVersion} > supported {supportedSchema}) — update the launcher.
+# RestorePointOrchestrator.cs (restore, kind restore, prune)
+RestorePoint_Restore_GamesMoved	Some games have moved since this restore point — resolve the conflicts first.
+RestorePoint_Restore_NotInRegistry	{ga.GameName}: not in the restored registry — skipped.
+RestorePoint_Restore_Recovered	{ga.GameName}: \"{rec.Name}\" had stopped partway through turning off; it is back on now.
+RestorePoint_Kind_ResetUnfinished	A reset didn't finish. Deal with it first, then 626 can restore this snapshot.
+RestorePoint_Kind_NotSingleGame	This snapshot isn't of a single game, so 626 can't restore it.
+RestorePoint_Kind_FilesMissing	This snapshot's files are missing, so nothing was restored.
+RestorePoint_Kind_GameMoved	{ga.GameName} has moved since this snapshot, so 626 didn't restore it.
+RestorePoint_Kind_NotInLibrary	{ga.GameName} isn't in your library any more, so 626 can't restore its snapshot.
+RestorePoint_Kind_VerifyRunningFailed	Couldn't verify whether {game.GameName} is running. Close it and try again.
+RestorePoint_Kind_CloseGame	Close {game.GameName} before restoring its snapshot.
+RestorePoint_Kind_CantRestoreSafely	This snapshot can't be restored safely: {e.Message} Nothing was changed.
+RestorePoint_Kind_SnapshotFirstFailed	Couldn't save your current setup first, so nothing was restored. {snap.RefusedReason}
+RestorePoint_Kind_NoteFailed	Couldn't note the restore first, so nothing was restored. {e.Message} Your setup from before is saved as {undo}.
+RestorePoint_Kind_FinishFailed	626 couldn't finish the restore: {e.Message} Your setup from before it is saved as {undo}; restore that to go back to where you were.
+RestorePoint_Kind_NoteLine	{ga.GameName}: {n}
+RestorePoint_Kind_UndoSaved	Your setup from before this restore is saved as {undo}. Restore it to go back.
