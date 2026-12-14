@@ -413,6 +413,12 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>Restore point is incomplete (the Safe Clear didn't finish sealing it).</value></data>
   <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>Restore point uses a newer format (schema {0} &gt; supported {1}) — update the launcher.</value></data>
   <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>Some games have moved since this restore point — resolve the conflicts first.</value></data>
+  <data name="RestorePoint_Restore_FinishFailed" xml:space="preserve"><value>626 couldn't finish restoring your setup: {0} Some of it may already be back. Nothing in the restore point was changed, so you can try restoring it again.</value></data>
+  <data name="Engine_Replay_EscapesGameFolder" xml:space="preserve"><value>Restore refused: "{0}" escapes the game folder.</value></data>
+  <data name="Engine_Replay_FrameworkEscapesRoot" xml:space="preserve"><value>Restore refused: framework file "{0}" escapes the install root.</value></data>
+  <data name="Engine_Replay_ChecksumMismatch" xml:space="preserve"><value>Restore checksum mismatch on "{0}".</value></data>
+  <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>Restore verify failed copying "{0}".</value></data>
+  <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>Restore verify failed copying framework file "{0}".</value></data>
   <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: not in the restored registry — skipped.</value></data>
   <data name="RestorePoint_Restore_AndMore_one" xml:space="preserve"><value>and {0} more</value></data>
   <data name="RestorePoint_Restore_AndMore_other" xml:space="preserve"><value>and {0} more</value></data>

@@ -220,6 +220,11 @@ RestorePoint_Kind_FinishFailed	626 couldn't finish the restore: {e.Message} Your
 RestorePoint_Kind_NoteLine	{ga.GameName}: {n}
 RestorePoint_Kind_UndoSaved	Your setup from before this restore is saved as {undo}. Restore it to go back.
 # RestorePointEngine.cs
+Engine_Replay_EscapesGameFolder	Restore refused: \"{mf.Rel}\" escapes the game folder.
+Engine_Replay_FrameworkEscapesRoot	Restore refused: framework file \"{rel}\" escapes the install root.
+Engine_Replay_ChecksumMismatch	Restore checksum mismatch on \"{mf.Rel}\".
+Engine_Replay_VerifyFailed	Restore verify failed copying \"{mf.Rel}\".
+Engine_Replay_FrameworkVerifyFailed	Restore verify failed copying framework file \"{rel}\".
 Engine_UncopyableName	\"{x.Rel}\" has a name Windows can only reach exactly, so it can't be copied safely
 Engine_ChecksumIntoRestorePoint	checksum mismatch copying \"{rel}\" into the restore point
 Engine_Reason_PathOutsideDataFolder	its copy in the restore point names a path outside the data folder (\"{f.Rel}\"); nothing was restored for it

@@ -1262,19 +1262,19 @@ public class RestoreEnglishPinsTests : IDisposable
         var dir = Path.Combine(RpDir, "games", g.Id);
         var c = p.ContextFor(g);
 
-        var escapes = Assert.Throws<InvalidOperationException>(
+        var escapes = Assert.ThrowsAny<InvalidOperationException>(
             () => RestorePointEngine.ReplayGame(ga with { MovedFiles = [new MovedFile("..\\x.txt", 1, "00")] }, dir, c));
         Assert.Equal("Restore refused: \"..\\x.txt\" escapes the game folder.", escapes.Message);
 
         var vanillaMoved = Path.Combine(dir, "vanilla-moved");
         Put(Path.Combine(vanillaMoved, "tampered.bin"), "BODY");
-        var mismatch = Assert.Throws<InvalidOperationException>(
+        var mismatch = Assert.ThrowsAny<InvalidOperationException>(
             () => RestorePointEngine.ReplayGame(ga with { MovedFiles = [new MovedFile("tampered.bin", 4, "00")] }, dir, c));
         Assert.Equal("Restore checksum mismatch on \"tampered.bin\".", mismatch.Message);
 
         var fw = new FrameworkArchive("ue4ss", "UE4SS", "team", g.GameRoot, ["..\\evil.dll"], "fw", Installed);
         Directory.CreateDirectory(Path.Combine(dir, "fw"));
-        var fwEscapes = Assert.Throws<InvalidOperationException>(
+        var fwEscapes = Assert.ThrowsAny<InvalidOperationException>(
             () => RestorePointEngine.ReplayGame(ga with { Frameworks = [fw] }, dir, c));
         Assert.Equal("Restore refused: framework file \"..\\evil.dll\" escapes the install root.", fwEscapes.Message);
     }

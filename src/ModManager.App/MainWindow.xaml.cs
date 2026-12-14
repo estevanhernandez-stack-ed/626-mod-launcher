@@ -285,13 +285,29 @@ public sealed partial class MainWindow : Window
         _loaded = true;
 
         var rp = App.AppHost.Services.GetRequiredService<Services.RestorePointService>();
-        var interrupted = rp.DetectInterruptedClear();
-        if (interrupted is not null)
-            await HandleInterruptedClearAsync(rp, interrupted);
+        // A recovery that throws must never keep the library from loading: it is logged and shown, and the
+        // rest of startup runs. (_loaded is already set, so this block never gets a second chance.)
+        try
+        {
+            var interrupted = rp.DetectInterruptedClear();
+            if (interrupted is not null)
+                await HandleInterruptedClearAsync(rp, interrupted);
 
-        // A Kind restore a previous launcher died in the middle of: said once, never fixed for them.
-        if (rp.DetectInterruptedRestore() is { } interruptedRestore)
-            await HandleInterruptedRestoreAsync(rp, interruptedRestore);
+            // A Kind restore a previous launcher died in the middle of: said once, never fixed for them.
+            if (rp.DetectInterruptedRestore() is { } interruptedRestore)
+                await HandleInterruptedRestoreAsync(rp, interruptedRestore);
+        }
+        catch (Exception ex)
+        {
+            Services.AppDiagnostics.Log("ui", ex);
+            try
+            {
+                await ShowRestoreFailedAsync(new ModManager.Core.RestorePoints.RestoreResult(false,
+                    ModManager.Core.ErrorRemedy.Describe(ex, "Couldn't finish the recovery from the last session"),
+                    Array.Empty<ModManager.Core.RestorePoints.RestoreConflict>(), Array.Empty<string>()));
+            }
+            catch (Exception) { /* a dialog that can't show must not stop the library loading */ }
+        }
 
         // A data-folder move a previous launcher left mid-save is finished or reported before the
         // first load reads the registry (A6).
@@ -353,6 +369,32 @@ public sealed partial class MainWindow : Window
         var launcherService = App.AppHost.Services.GetRequiredService<Services.LauncherService>();
         launcherService.RegistryChanged += () =>
             DispatcherQueue.TryEnqueue(async () => await ViewModel.RefreshAsync());
+    }
+
+    // The "Restore failed" dialog, for a restore that returned a refusal: a game folder that moved, or the
+    // sentence Core composed (a restore that stopped partway says so and that it is safe to run again).
+    private async Task ShowRestoreFailedAsync(ModManager.Core.RestorePoints.RestoreResult r)
+    {
+        string msg;
+        if (r.Conflicts.Count > 0)
+        {
+            var ids = string.Join(", ", r.Conflicts.Select(c => c.Id));
+            msg = $"Some game folders have moved since this restore point was created ({ids}). " +
+                  "Update those game registrations and try again.";
+        }
+        else
+        {
+            msg = r.RefusedReason ?? "Restore failed.";
+        }
+        var err = new ContentDialog
+        {
+            Title = "Restore failed",
+            Content = msg,
+            CloseButtonText = "OK",
+            XamlRoot = Content.XamlRoot,
+        };
+        ModManager.App.Services.DialogTheming.Apply(err); // vibe-glow wave 1: popup-scope theme brushes
+        await err.ShowAsync();
     }
 
     // A restore that went through can still leave something to look at: a mod the clear turned off that is
@@ -448,7 +490,11 @@ public sealed partial class MainWindow : Window
             };
             ModManager.App.Services.DialogTheming.Apply(d); // vibe-glow wave 1: popup-scope theme brushes
             if (await d.ShowAsync() == ContentDialogResult.Primary)
-                await ShowRestoreNotesAsync(await rp.RestoreAsync(ic.Timestamp));
+            {
+                var r = await rp.RestoreAsync(ic.Timestamp);
+                if (!r.Ok) await ShowRestoreFailedAsync(r);
+                else await ShowRestoreNotesAsync(r);
+            }
         }
         else
         {
@@ -1577,29 +1623,7 @@ public sealed partial class MainWindow : Window
                 // active game's rows here, once. Also after a failure: an overlay that stopped partway has
                 // already changed files, and the rows should say so.
                 if (restoreKind is not null) await ViewModel.RefreshAsync();
-                if (!r.Ok)
-                {
-                    string msg;
-                    if (r.Conflicts.Count > 0)
-                    {
-                        var ids = string.Join(", ", r.Conflicts.Select(c => c.Id));
-                        msg = $"Some game folders have moved since this restore point was created ({ids}). " +
-                              "Update those game registrations and try again.";
-                    }
-                    else
-                    {
-                        msg = r.RefusedReason ?? "Restore failed.";
-                    }
-                    var err = new ContentDialog
-                    {
-                        Title = "Restore failed",
-                        Content = msg,
-                        CloseButtonText = "OK",
-                        XamlRoot = Content.XamlRoot,
-                    };
-                    ModManager.App.Services.DialogTheming.Apply(err); // vibe-glow wave 1: popup-scope theme brushes
-                    await err.ShowAsync();
-                }
+                if (!r.Ok) await ShowRestoreFailedAsync(r);
                 else await ShowRestoreNotesAsync(r);
                 // A Safe Clear point refreshes via LauncherService.RegistryChanged → RefreshAsync.
             }

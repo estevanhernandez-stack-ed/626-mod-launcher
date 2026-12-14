@@ -558,36 +558,50 @@ public sealed class RestorePointOrchestrator
                     CoreText.Get("RestorePoint_Restore_GamesMoved"),
                     conflicts, Array.Empty<string>());
 
-            // Top-level launcher state back, verbatim (games.json + themes/ + profile/ + app-settings.json).
-            RestoreTopLevelFrom(rpDir);
-            _provider.Reload();   // re-read the restored games.json (no-op in tests; real impl re-reads disk)
-
             var warnings = new List<string>();
-            foreach (var ga in m!.Games)
+            // One failure anywhere stops the restore and is returned, not thrown: the person gets the sentence
+            // instead of a frozen window and a line in the error log. Restoring again is safe (replay overwrites per
+            // file), and the undo marker and any safe-clear.lock stay, so the prompt comes back.
+            try
             {
-                var game = _provider.Games.FirstOrDefault(g => g.Id == ga.Id);
-                if (game is null) { warnings.Add(CoreText.Format("RestorePoint_Restore_NotInRegistry", ga.GameName)); continue; }
-                var replay = RestorePointEngine.ReplayGame(ga, Path.Combine(rpDir, "games", ga.Id), _provider.ContextFor(game));
-                // The mods the clear turned off that are not back on, grouped by reason so a 200-mod game
-                // that hit one cause reads as one line, not two hundred.
-                // Remainder files not put back, grouped by reason, a few named per line.
-                foreach (var grp in replay.RemainderIssues.GroupBy(n => n.Reason))
+                // Top-level launcher state back, verbatim (games.json + themes/ + profile/ + app-settings.json).
+                RestoreTopLevelFrom(rpDir);
+                _provider.Reload();   // re-read the restored games.json (no-op in tests; real impl re-reads disk)
+
+                foreach (var ga in m!.Games)
                 {
-                    var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                    var shown = string.Join(", ", names.Take(5)) + (names.Count > 5 ? " " + CoreText.Plural("RestorePoint_Restore_AndMore", names.Count - 5) : "");
-                    // grp.Key is an opaque reason string here; the reasons themselves are keyed later.
-                    warnings.Add(CoreText.Plural("RestorePoint_Restore_NotPutBack", names.Count, ga.GameName, shown, grp.Key));
+                    var game = _provider.Games.FirstOrDefault(g => g.Id == ga.Id);
+                    if (game is null) { warnings.Add(CoreText.Format("RestorePoint_Restore_NotInRegistry", ga.GameName)); continue; }
+                    var replay = RestorePointEngine.ReplayGame(ga, Path.Combine(rpDir, "games", ga.Id), _provider.ContextFor(game));
+                    // The mods the clear turned off that are not back on, grouped by reason so a 200-mod game
+                    // that hit one cause reads as one line, not two hundred.
+                    // Remainder files not put back, grouped by reason, a few named per line.
+                    foreach (var grp in replay.RemainderIssues.GroupBy(n => n.Reason))
+                    {
+                        var names = grp.Select(n => $"\"{n.Name}\"").ToList();
+                        var shown = string.Join(", ", names.Take(5)) + (names.Count > 5 ? " " + CoreText.Plural("RestorePoint_Restore_AndMore", names.Count - 5) : "");
+                        // grp.Key is an opaque reason string here; the reasons themselves are keyed later.
+                        warnings.Add(CoreText.Plural("RestorePoint_Restore_NotPutBack", names.Count, ga.GameName, shown, grp.Key));
+                    }
+                    foreach (var rec in replay.Recovered)
+                        warnings.Add(CoreText.Format("RestorePoint_Restore_Recovered", ga.GameName, rec.Name));
+                    foreach (var grp in replay.NotBackOn.GroupBy(n => n.Reason))
+                    {
+                        var names = grp.Select(n => $"\"{n.Name}\"").ToList();
+                        warnings.Add(CoreText.Plural("RestorePoint_Restore_NotBackOn", names.Count, ga.GameName, string.Join(", ", names), grp.Key));
+                    }
                 }
-                foreach (var rec in replay.Recovered)
-                    warnings.Add(CoreText.Format("RestorePoint_Restore_Recovered", ga.GameName, rec.Name));
-                foreach (var grp in replay.NotBackOn.GroupBy(n => n.Reason))
-                {
-                    var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                    warnings.Add(CoreText.Plural("RestorePoint_Restore_NotBackOn", names.Count, ga.GameName, string.Join(", ", names), grp.Key));
-                }
+            }
+            catch (Exception e) when (e is not OperationCanceledException)
+            {
+                return new RestoreResult(false, CoreText.Format("RestorePoint_Restore_FinishFailed", CoreTextArg.MessageOf(e)),
+                    Array.Empty<RestoreConflict>(), warnings);
             }
 
             RestoreMarkers.ClearLastClear(_dataRoot);
+            // A recovery that worked ends the interrupted clear: the lock goes if it names this point, so the
+            // prompt stops returning and Kind restores stop refusing. Best effort, like DiscardPartial.
+            SafeClearLock.Acknowledge(_dataRoot, timestamp);
             return new RestoreResult(true, null, Array.Empty<RestoreConflict>(), warnings);
         }
         finally { _gate.Release(); }
