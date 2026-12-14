@@ -283,4 +283,115 @@ public class RegistrationReadsTheTableTests
             @"[Finished an interrupted change to Cyberpunk 2077: its launcher data is in E:\new.]",
             DataDirMoveJournal.FinishedMessage(Record(), "Cyberpunk 2077"));
     }
+
+    // ---- RegistrationRepairText -----------------------------------------------------------------
+
+    private const string ClobberedHead =
+        "[Your settings were saved and then changed back by something else running at the same time. ";
+
+    [Fact]
+    public void Saved_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal("[Saved.]", RegistrationRepairText.Saved);
+    }
+
+    [Fact]
+    public void The_old_folder_remains_sentence_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            @"[Saved. The old launcher data folder at D:\old could not be removed and may be partly deleted; "
+            + @"this game now reads its data from E:\new, which was verified complete, so check the old folder before you remove it.]",
+            RegistrationRepairText.SavedOldFolderRemains(@"D:\old", @"E:\new"));
+    }
+
+    [Fact]
+    public void The_save_failed_sentence_reads_the_table_when_the_old_folder_survived()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            @"[Your settings could not be saved, so nothing about this game changed, and its launcher data is still at D:\old "
+            + @"where this game expects to find it. The copy at E:\new is the one that was verified complete, so compare the two "
+            + "before you remove either.]",
+            RegistrationRepairText.SaveFailedAfterMove(@"D:\old", @"E:\new", sourceSurvived: true));
+    }
+
+    [Fact]
+    public void The_save_failed_sentence_reads_the_table_when_the_data_could_not_move_back()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            @"[Your settings could not be saved, and the launcher data could not be moved back. It is at E:\new; this game still expects it at D:\old.]",
+            RegistrationRepairText.SaveFailedAfterMove(@"D:\old", @"E:\new", sourceSurvived: false));
+    }
+
+    [Fact]
+    public void Clobbered_with_nothing_moved_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            ClobberedHead + @"This game now reads as being at C:\g\old with its launcher data at C:\d\old; you asked for C:\g\new and C:\d\new. "
+            + "Nothing was moved. Open the setup again and re-apply the change.]",
+            RegistrationRepairText.Clobbered(@"C:\g\old", @"C:\d\old", @"C:\g\new", @"C:\d\new", null, null, sourceSurvived: false));
+    }
+
+    [Fact]
+    public void Clobbered_after_a_move_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            ClobberedHead + @"This game now reads as being at C:\g\old with its launcher data at C:\d\old; you asked for C:\g\new and C:\d\new. "
+            + @"This game's launcher data has already been moved to E:\new, so open the setup again and re-apply the change before using this game.]",
+            RegistrationRepairText.Clobbered(@"C:\g\old", @"C:\d\old", @"C:\g\new", @"C:\d\new", @"D:\old", @"E:\new", sourceSurvived: false));
+    }
+
+    [Fact]
+    public void Clobbered_after_a_move_that_left_the_old_folder_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            ClobberedHead + @"This game now reads as being at C:\g\old with its launcher data at C:\d\old; you asked for C:\g\new and C:\d\new. "
+            + @"This game's launcher data has already been moved to E:\new, so open the setup again and re-apply the change before using this game."
+            + @" The old folder at D:\old could not be removed and may be partly deleted; the copy at E:\new is the one that was verified complete.]",
+            RegistrationRepairText.Clobbered(@"C:\g\old", @"C:\d\old", @"C:\g\new", @"C:\d\new", @"D:\old", @"E:\new", sourceSurvived: true));
+    }
+
+    [Fact]
+    public void Clobbered_reads_not_set_from_the_table_inside_the_sentence()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            ClobberedHead + @"This game now reads as being at [not set] with its launcher data at [not set]; you asked for [not set] and C:\d\new. "
+            + "Nothing was moved. Open the setup again and re-apply the change.]",
+            RegistrationRepairText.Clobbered(null, "   ", "", @"C:\d\new", null, null, sourceSurvived: false));
+    }
+
+    [Fact]
+    public void Clobbered_with_a_surviving_source_and_no_movedFrom_drops_the_tail_and_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal(
+            ClobberedHead + @"This game now reads as being at C:\g\old with its launcher data at C:\d\old; you asked for C:\g\new and C:\d\new. "
+            + @"This game's launcher data has already been moved to E:\new, so open the setup again and re-apply the change before using this game.]",
+            RegistrationRepairText.Clobbered(@"C:\g\old", @"C:\d\old", @"C:\g\new", @"C:\d\new", null, @"E:\new", sourceSurvived: true));
+    }
 }
