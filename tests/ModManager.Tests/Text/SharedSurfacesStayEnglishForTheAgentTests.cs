@@ -326,4 +326,43 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             try { Directory.Delete(root, recursive: true); } catch { }
         }
     }
+
+    [Fact]
+    // list_themes returns each theme's ContrastReport as contrastWarnings. The ratio is formatted invariant in code and the
+    // sentence is English for the agent, whatever the table, the UI culture or the formatting culture is.
+    public void In_the_agent_tool_list_themes_contrast_warnings_are_English()
+    {
+        var root = TestSupport.TempDir("mmb-agent-contrast-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var tokens = new Dictionary<string, string>(Themes.BuiltinThemes[Themes.DefaultThemeId].Tokens)
+            { ["name"] = "Murk", ["text"] = "#111111", ["bg"] = "#111111" };
+        Directory.CreateDirectory(Path.Combine(McpConfig.DataRoot, "themes"));
+        File.WriteAllText(Path.Combine(McpConfig.DataRoot, "themes", "murk.json"), JsonSerializer.Serialize(tokens));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        var wasFormat = CultureInfo.CurrentCulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+            var r = JsonSerializer.SerializeToElement(AppStateTools.ListThemes());
+            var murk = r.GetProperty("themes").EnumerateArray().Single(t => t.GetProperty("id").GetString() == "murk");
+            var warnings = murk.GetProperty("contrastWarnings").EnumerateArray().Select(w => w.GetString()).ToList();
+
+            Assert.Contains("text on bg is 1.0:1 \u2014 below the 4.5:1 readability floor.", warnings);
+            Assert.All(warnings, w => Assert.DoesNotContain("[", w));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            CultureInfo.CurrentCulture = wasFormat;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
 }
