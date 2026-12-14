@@ -205,6 +205,7 @@ RestorePoint_Validate_Newer	Restore point uses a newer format (schema {m.SchemaV
 RestorePoint_Restore_GamesMoved	Some games have moved since this restore point — resolve the conflicts first.
 RestorePoint_Restore_NotInRegistry	{ga.GameName}: not in the restored registry — skipped.
 RestorePoint_Restore_Recovered	{ga.GameName}: \"{rec.Name}\" had stopped partway through turning off; it is back on now.
+RestorePoint_Kind_NameNotPlain	Couldn't restore: the restore point's name isn't a plain name.
 RestorePoint_Kind_ResetUnfinished	A reset didn't finish. Deal with it first, then 626 can restore this snapshot.
 RestorePoint_Kind_NotSingleGame	This snapshot isn't of a single game, so 626 can't restore it.
 RestorePoint_Kind_FilesMissing	This snapshot's files are missing, so nothing was restored.

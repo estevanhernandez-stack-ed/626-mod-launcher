@@ -403,4 +403,5 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_Prune_Stuck_other" xml:space="preserve"><value>Couldn't fully remove {0} older undo snapshots for {1}: {2}. 626 will try again later.</value></data>
   <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>A reset made by a newer version of 626 didn't finish. Its restore point is complete, but this version can't read it. Update 626 to restore it. Nothing has been discarded.</value></data>
   <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>Choose Got it to stop this reminder. Only the reminder goes: the restore point stays where it is, and the newer version of 626 can still restore it.</value></data>
+  <data name="RestorePoint_Kind_NameNotPlain" xml:space="preserve"><value>Couldn't restore: the restore point's name isn't a plain name.</value></data>
 </root>

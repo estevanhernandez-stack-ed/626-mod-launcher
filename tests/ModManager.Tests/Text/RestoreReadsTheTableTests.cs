@@ -306,6 +306,16 @@ public class RestoreReadsTheTableTests : IDisposable
     }
 
     [Fact]
+    public async Task The_plain_name_refusal_reads_the_table()
+    {
+        var fx = Palworld();
+        var ts = await CapturePatchDay(fx);
+        Directory.CreateDirectory(Path.Combine(Points, "sub", "x"));
+        File.Copy(Path.Combine(Points, ts, RestorePointManifestStore.FileName), Path.Combine(Points, "sub", "x", RestorePointManifestStore.FileName));
+        Assert.Equal("[Couldn't restore: the restore point's name isn't a plain name.]", await Refusal(fx, "sub/x"));
+    }
+
+    [Fact]
     public async Task An_unfinished_reset_refusal_reads_the_table()
     {
         var fx = Palworld();

@@ -605,7 +605,7 @@ public sealed class RestorePointOrchestrator
             => new(false, reason, conflicts ?? Array.Empty<RestoreConflict>(), Array.Empty<string>());
 
         ct.ThrowIfCancellationRequested();
-        if (!IsPlainName(timestamp)) return Refused("Couldn't restore: the restore point's name isn't a plain name.");   // not-prose: the App always replaces it with its own sentence (MainWindow, restore with conflicts)
+        if (!IsPlainName(timestamp)) return Refused(CoreText.Get("RestorePoint_Kind_NameNotPlain"));
         var v = RestorePointManifestStore.Validate(m, RestorePoint.SchemaVersion);
         if (!v.Ok) return Refused(v.Reason!);
         if (File.Exists(Path.Combine(_dataRoot, LockName)))
