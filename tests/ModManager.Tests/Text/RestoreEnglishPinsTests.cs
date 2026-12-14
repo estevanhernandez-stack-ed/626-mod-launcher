@@ -983,6 +983,31 @@ public class RestoreEnglishPinsTests : IDisposable
     }
 
     [Fact]
+    public async Task A_direct_inject_mod_whose_holding_is_gone_says_it_did_not_come_back_on()
+    {
+        // No lane but the scanner reports why a toggle did nothing: a direct-inject enable of a name the holding
+        // no longer has is a safe no-op, so the restore finds it still off with no reason recorded. The record's
+        // held copies go too, so nothing puts the holding back first.
+        var gameRoot = Path.Combine(_root, "digame");
+        Put(Path.Combine(gameRoot, "Game", "erss-fg.dll"), "FG");
+        var g = new GameEntry
+        {
+            Id = "di", GameName = "DI Game", Engine = "fromsoft", GameRoot = gameRoot, DataDir = DataDir("di"),
+            ModLocations = [new ModLocation("mods", "mods", "mods")], FileExtensions = ["pak"], GroupingRule = "filename_no_ext",
+        };
+        var orch = Make(new Provider([g]));
+        Assert.True((await orch.SafeClearAsync(Vanilla, Ts, default)).Ok);
+        Directory.Delete(DirectInjectListing.Holding(g), recursive: true);
+        var m = RestorePointManifestStore.Read(RpDir)!;
+        RestorePointManifestStore.WriteSealed(RpDir, m with { Games = [m.Games.Single() with { HeldCopies = [] }] });
+
+        var r = await orch.RestoreAsync(Ts, default);
+
+        Assert.True(r.Ok);
+        Assert.Equal("DI Game: \"ERSS2 Frame Gen\" is not back on: it didn't come back on", Assert.Single(r.Warnings));
+    }
+
+    [Fact]
     public async Task A_mod_with_files_missing_from_the_remainder_is_left_off_and_the_files_are_named()
     {
         var root = Path.Combine(_root, "mc3");
