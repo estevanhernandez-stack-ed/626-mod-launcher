@@ -337,3 +337,17 @@ NameSearch_Stopped	The name search stopped after {r.Searched} of {r.Worth} unnam
 NameSearch_SearchedAuto	Searched Nexus by name for {r.Searched} of {r.Worth} unnamed finds; Identify my mods searches more.
 # DiscoveryNameSearch.cs
 NameSearch_SearchedRequested	Searched Nexus by name for the first {r.Searched} of {r.Worth} unnamed finds; the rest are listed as not identified.
+# IdentifyRunReport.cs
+Identify_StoppedNothing	Stopped. Nothing was changed.
+# IdentifyRunReport.cs
+Identify_NothingChanged	Nothing was changed.
+# IdentifyRunReport.cs
+Identify_FilesNotMoved	Your files were not moved.
+# IdentifyRunReport.cs
+Identify_StoppedEarly	Stopped early — run it again for the rest.
+# IdentifyRunReport.cs
+Identify_Downloads_Capped	Checked the first {checkedCount} of {archivesFound} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.
+# IdentifyRunReport.cs
+Identify_Downloads_NoneMatchedCapped	None of those matched Nexus.
+# IdentifyRunReport.cs
+Identify_Downloads_NoneMatched	Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.

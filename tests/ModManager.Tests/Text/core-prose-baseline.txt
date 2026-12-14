@@ -10,7 +10,6 @@ src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
 src/ModManager.Core/DataDirMoveJournal.cs	4
-src/ModManager.Core/Discovery/IdentifyRunReport.cs	14
 src/ModManager.Core/EnginePresets.cs	23
 src/ModManager.Core/EngineScan.cs	1
 src/ModManager.Core/FirstRunHints.cs	5

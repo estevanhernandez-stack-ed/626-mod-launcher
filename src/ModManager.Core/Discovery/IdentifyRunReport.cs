@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Discovery;
 
 /// <summary>
@@ -64,24 +66,21 @@ public sealed record IdentifyRunOutcome
 /// </summary>
 public static class IdentifyRunReport
 {
-    private static string S(int n) => n == 1 ? "" : "s";
-
     public static string Summarize(IdentifyRunOutcome o)
     {
         // Lowercase verb phrases so they join cleanly in any combination; the joined clause gets its
         // capital once, below. Pre-capitalizing each phrase breaks the moment the first pass that
         // did something is not the first pass in this list.
         var did = new List<string>();
-        if (o.Adopted > 0) did.Add($"adopted {o.Adopted} mod{S(o.Adopted)}");
-        if (o.Named > 0) did.Add($"named {o.Named} mod{S(o.Named)}");
-        if (o.Filled > 0) did.Add($"filled in details for {o.Filled} mod{S(o.Filled)}");
+        if (o.Adopted > 0) did.Add(CoreText.Plural("Identify_Did_Adopted", o.Adopted));
+        if (o.Named > 0) did.Add(CoreText.Plural("Identify_Did_Named", o.Named));
+        if (o.Filled > 0) did.Add(CoreText.Plural("Identify_Did_Filled", o.Filled));
 
-        var clause = did.Count switch
-        {
-            0 => "",
-            1 => did[0],
-            _ => $"{string.Join(", ", did.Take(did.Count - 1))} and {did[^1]}",
-        };
+        // Splicing the clauses, and the code-side capital below, are English grammar carried to L6.
+        var clause = "";
+        if (did.Count == 1) clause = did[0];
+        else if (did.Count == 2) clause = CoreText.Format("Identify_Did_Two", did[0], did[1]);
+        else if (did.Count > 2) clause = CoreText.Format("Identify_Did_Three", did[0], did[1], did[2]);
 
         var parts = new List<string>();
 
@@ -94,15 +93,15 @@ public static class IdentifyRunReport
             // Prefixing it with a generic "Nothing was changed." buries the specific reason behind
             // a vaguer restatement of it.
             var explained = o.AdoptionNote is not null || o.IdentifyNote is not null;
-            if (o.Stopped) parts.Add("Stopped. Nothing was changed.");
-            else if (!explained) parts.Add(o.NothingHappenedLine ?? "Nothing was changed.");
+            if (o.Stopped) parts.Add(CoreText.Get("Identify_StoppedNothing"));
+            else if (!explained) parts.Add(o.NothingHappenedLine ?? CoreText.Get("Identify_NothingChanged"));
         }
         else
         {
             parts.Add($"{char.ToUpperInvariant(clause[0])}{clause[1..]}.");
             // The reversibility promise, and only where it applies — adoption is the pass that could
             // have touched files and deliberately did not.
-            if (o.Adopted > 0) parts.Add("Your files were not moved.");
+            if (o.Adopted > 0) parts.Add(CoreText.Get("Identify_FilesNotMoved"));
         }
 
         // Each apply's own explanation of why it wrote nothing, kept verbatim next to the count it
@@ -116,14 +115,13 @@ public static class IdentifyRunReport
             // Deliberately does NOT say "file hash". ExcludeKeys is tier-agnostic — the keys it
             // filters against come from every adoption the run wrote, including name-index and
             // unidentified ones. Claiming an exact hash match would assert evidence we may not have.
-            parts.Add($"{n} name match{(n == 1 ? " was" : "es were")} skipped — "
-                      + $"{(n == 1 ? "that mod was" : "those mods were")} already named earlier in this run.");
+            parts.Add(CoreText.Plural("Identify_DroppedNameMatches", n));
         }
 
         if (o.IdentifyNote is not null) parts.Add(o.IdentifyNote);
         if (o.DownloadsNote is not null) parts.Add(o.DownloadsNote);
         if (o.NameSearchNote is not null) parts.Add(o.NameSearchNote);
-        if (o.Stopped && did.Count > 0) parts.Add("Stopped early — run it again for the rest.");
+        if (o.Stopped && did.Count > 0) parts.Add(CoreText.Get("Identify_StoppedEarly"));
 
         return string.Join(" ", parts);
     }
@@ -142,17 +140,17 @@ public static class IdentifyRunReport
         var parts = new List<string>();
 
         if (truncated && !stopped)
-            parts.Add($"Checked the first {checkedCount} of {archivesFound} archives in that downloads folder — "
-                      + "that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.");
+            parts.Add(CoreText.Format("Identify_Downloads_Capped", checkedCount, archivesFound));
 
         // "Nothing matched, so these must not be the original archives" is a diagnosis. It is only
         // honest about archives that were actually read, so a stopped pass makes no claim at all.
         // The short form scopes itself to the capped subset via the sentence above it — without that
         // sentence, "those" has no antecedent, so it is gated on the same condition.
         if (matched == 0 && !stopped)
-            parts.Add(truncated
-                ? "None of those matched Nexus."
-                : "Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.");
+        {
+            if (truncated) parts.Add(CoreText.Get("Identify_Downloads_NoneMatchedCapped"));
+            else parts.Add(CoreText.Get("Identify_Downloads_NoneMatched"));
+        }
 
         return parts.Count == 0 ? null : string.Join(" ", parts);
     }
