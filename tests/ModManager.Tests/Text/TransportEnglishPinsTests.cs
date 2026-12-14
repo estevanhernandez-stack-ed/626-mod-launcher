@@ -182,7 +182,7 @@ public class TransportEnglishPinsTests
     private static void AssertThrown<T>(Func<object?> act, string expected) where T : Exception
     {
         var ex = Assert.ThrowsAny<Exception>(act);
-        Assert.IsType<T>(ex);
+        Assert.IsAssignableFrom<T>(ex);   // a keyed stand-in (CoreInvalidOperationException) is still a T
         Assert.Equal(expected, ex.Message);
         Assert.Equal(expected + Suffix, ErrorRemedy.Describe(ex));
     }
