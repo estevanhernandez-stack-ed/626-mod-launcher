@@ -45,4 +45,35 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             CultureInfo.CurrentUICulture = was;
         }
     }
+
+    [Fact]
+    // get_game_shape hands GameShape.Of(game).Notes to the agent verbatim (ModTools.GetGameShape), so the notes are pinned
+    // through GameShape.Of. Pre-conversion this holds because the sentences are literals; once they read the table it holds
+    // because McpCulture.Pin() makes the table's English win over a German UI culture and a pseudo table.
+    public void In_the_agent_tool_get_game_shape_notes_are_English()
+    {
+        var (game, _) = DiscoveryEnglishPinsTests.ScannerLoaderGame();
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var notes = ModManager.Core.Discovery.GameShape.Of(game).Notes;
+
+            Assert.Equal(new[]
+            {
+                "Loader present: REFramework (dinput8.dll) — sibling mods load from its folder, which the registration does not need to declare.",
+                "No mod is inside a declared location — all 1 file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+            }, notes);
+            Assert.All(notes, n => Assert.DoesNotContain("[", n));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
 }

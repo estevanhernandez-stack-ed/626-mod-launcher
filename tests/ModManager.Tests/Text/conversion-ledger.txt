@@ -265,3 +265,89 @@ RestorePoint_Journal_Message	626 was closed in the middle of restoring {r.GameNa
 RestorePoint_Journal_Acknowledge	Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.
 # VanillaLaunch.cs
 Vanilla_StuckAfterFailure	{ex.Message} These didn't go back and are still set aside: {string.Join(", ", stuck)}.
+# GameShape.cs
+Shape_MissingDeclared	Declared mod location '{d.Path}' does not exist on disk ({d.Absolute}).
+# GameShape.cs
+Shape_MissingDeclaredCorrected	The game's definition corrected it from '{was}'.
+# GameShape.cs
+Shape_MissingDerived	The launcher's own '{d.Name}' folder is not on disk ({d.Absolute}) — the registration does not declare it and does not need to.
+# GameShape.cs
+Shape_PlayFolder	Mods resolve under the play folder '{playFolder}', not the game root — paths reported relative to the root will look wrong.
+# GameShape.cs
+Shape_LoaderPresent	Loader present: {string.Join(", ", loaders)} — sibling mods load from its folder, which the registration does not need to declare.
+# GameShape.cs
+Shape_LoaderChecked	The user marked loaders as checked against this build.
+# GameShape.cs
+Shape_NoMods	No mods detected for this game.
+# GameShape.cs
+Shape_AllDisabled	{modCount} mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.
+# GameShape.cs
+Shape_Aligned	Mods are where the registration says they are.
+# GameShape.cs
+Shape_Partial	Some mods are outside every declared location.
+# GameShape.cs
+Shape_Drift_ModEngine2	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_DirectInject	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_LooseRoot	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_Scanner	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# StaleLoaders.cs
+StaleLoader_Sentence_NoUrl	{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable ({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.
+# StaleLoaders.cs
+StaleLoader_Sentence_WithUrl	{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable ({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching ({l.Url}).
+# AdoptionReviewText.cs
+Adoption_Headline_Loader	{name} — mod loader
+# AdoptionReviewText.cs
+Adoption_Headline_InertTitled	{name} — {p.Title} (downloaded, not installed)
+# AdoptionReviewText.cs
+Adoption_Headline_Inert	{name} — downloaded, not installed
+# AdoptionReviewText.cs
+Adoption_Headline_Titled	{name} — {p.Title}
+# AdoptionReviewText.cs
+Adoption_Headline_Unidentified	{name} — not identified
+# AdoptionReviewText.cs
+Adoption_Detail_Loader	Found at {at}. This is the loader other mods ride on, not a mod itself. Several different loaders ship under this filename, so it can't be named from the file alone.
+# AdoptionReviewText.cs
+Adoption_Detail_Inert	Found at {at}. This is the download, not an installed mod — nothing from it is in the game folder. Adopting names mods that are already installed, so it can't help here. Drop the file on the window to install it, and it'll be listed.
+# AdoptionReviewText.cs
+Adoption_Detail_AlreadyNamed	Found at {at}. Already named — nothing to add.
+# AdoptionReviewText.cs
+Adoption_Detail_Md5	Matched exactly by file hash. {at}
+# AdoptionReviewText.cs
+Adoption_Detail_NameByAuthor	Matched by name · by {p.Author}. {at}
+# AdoptionReviewText.cs
+Adoption_Detail_Name	Matched by name. {at}
+# AdoptionReviewText.cs
+Adoption_Detail_Default	Found at {at}. Adopt it to manage it anyway.
+# AdoptionReviewText.cs
+Adoption_NameSearchAgrees	The name search agrees.
+# AdoptionReviewText.cs
+Adoption_NameSearchDisagrees	The name search suggested {string.Join(", ", disagreeing)} instead; it is listed below if you'd rather use it.
+# AdoptionReviewText.cs
+Adoption_Covered_Md5	Already named by the file-hash match above ({coverer.Candidate.FileName}). This applies only if you untick that one.
+# AdoptionReviewText.cs
+Adoption_Covered_Match	Already named by the match above ({coverer.Candidate.FileName}). This applies only if you untick that one.
+# DiscoveryNameSearch.cs
+NameSearch_RateLimited	Nexus rate-limited the name search after {r.Searched} of {r.Worth} unnamed finds, so the rest are listed as not identified. Try Identify my mods again later.
+# DiscoveryNameSearch.cs
+NameSearch_Stopped	The name search stopped after {r.Searched} of {r.Worth} unnamed finds; the rest are listed as not identified.
+# DiscoveryNameSearch.cs
+NameSearch_SearchedAuto	Searched Nexus by name for {r.Searched} of {r.Worth} unnamed finds; Identify my mods searches more.
+# DiscoveryNameSearch.cs
+NameSearch_SearchedRequested	Searched Nexus by name for the first {r.Searched} of {r.Worth} unnamed finds; the rest are listed as not identified.
+# IdentifyRunReport.cs
+Identify_StoppedNothing	Stopped. Nothing was changed.
+# IdentifyRunReport.cs
+Identify_NothingChanged	Nothing was changed.
+# IdentifyRunReport.cs
+Identify_FilesNotMoved	Your files were not moved.
+# IdentifyRunReport.cs
+Identify_StoppedEarly	Stopped early — run it again for the rest.
+# IdentifyRunReport.cs
+Identify_Downloads_Capped	Checked the first {checkedCount} of {archivesFound} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.
+# IdentifyRunReport.cs
+Identify_Downloads_NoneMatchedCapped	None of those matched Nexus.
+# IdentifyRunReport.cs
+Identify_Downloads_NoneMatched	Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.

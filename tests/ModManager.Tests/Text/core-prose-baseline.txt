@@ -10,11 +10,6 @@ src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
 src/ModManager.Core/DataDirMoveJournal.cs	4
-src/ModManager.Core/Discovery/AdoptionReviewText.cs	15
-src/ModManager.Core/Discovery/DiscoveryNameSearch.cs	8
-src/ModManager.Core/Discovery/DiscoverySweep.cs	1
-src/ModManager.Core/Discovery/GameShape.cs	23
-src/ModManager.Core/Discovery/IdentifyRunReport.cs	14
 src/ModManager.Core/EnginePresets.cs	23
 src/ModManager.Core/EngineScan.cs	1
 src/ModManager.Core/FirstRunHints.cs	5
@@ -76,7 +71,6 @@ src/ModManager.Core/SaveLocations.cs	3
 src/ModManager.Core/SaveManager.cs	20
 src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
-src/ModManager.Core/StaleLoaders.cs	5
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1
 src/ModManager.Core/Stores/MicrosoftStoreArt.cs	1

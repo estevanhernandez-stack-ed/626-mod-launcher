@@ -444,4 +444,61 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_Journal_Message" xml:space="preserve"><value>626 was closed in the middle of restoring {0}'s snapshot from {1}. Some files may be from the snapshot and some from before. To undo it, restore "{2}" in Settings, under Restore points.</value></data>
   <data name="RestorePoint_Journal_Acknowledge" xml:space="preserve"><value>Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.</value></data>
   <data name="Vanilla_StuckAfterFailure" xml:space="preserve"><value>{0} These didn't go back and are still set aside: {1}.</value></data>
+  <data name="Shape_Leftover_one" xml:space="preserve"><value>The registration's own '{1}' folder holds {0} file the launcher no longer reads.</value></data>
+  <data name="Shape_Leftover_other" xml:space="preserve"><value>The registration's own '{1}' folder holds {0} files the launcher no longer reads.</value></data>
+  <data name="Shape_MissingDeclared" xml:space="preserve"><value>Declared mod location '{0}' does not exist on disk ({1}).</value></data>
+  <data name="Shape_MissingDeclaredCorrected" xml:space="preserve"><value>The game's definition corrected it from '{0}'.</value></data>
+  <data name="Shape_MissingDerived" xml:space="preserve"><value>The launcher's own '{0}' folder is not on disk ({1}) — the registration does not declare it and does not need to.</value></data>
+  <data name="Shape_PlayFolder" xml:space="preserve"><value>Mods resolve under the play folder '{0}', not the game root — paths reported relative to the root will look wrong.</value></data>
+  <data name="Shape_LoaderPresent" xml:space="preserve"><value>Loader present: {0} — sibling mods load from its folder, which the registration does not need to declare.</value></data>
+  <data name="Shape_LoaderChecked" xml:space="preserve"><value>The user marked loaders as checked against this build.</value></data>
+  <data name="Shape_NoMods" xml:space="preserve"><value>No mods detected for this game.</value></data>
+  <data name="Shape_AllDisabled" xml:space="preserve"><value>{0} mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.</value></data>
+  <data name="Shape_Aligned" xml:space="preserve"><value>Mods are where the registration says they are.</value></data>
+  <data name="Shape_Partial" xml:space="preserve"><value>Some mods are outside every declared location.</value></data>
+  <data name="Shape_Drift_ModEngine2" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_DirectInject" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_LooseRoot" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_Scanner" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching ({6}).</value></data>
+  <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.</value></data>
+  <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — mod loader</value></data>
+  <data name="Adoption_Headline_InertTitled" xml:space="preserve"><value>{0} — {1} (downloaded, not installed)</value></data>
+  <data name="Adoption_Headline_Inert" xml:space="preserve"><value>{0} — downloaded, not installed</value></data>
+  <data name="Adoption_Headline_Titled" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Adoption_Headline_Unidentified" xml:space="preserve"><value>{0} — not identified</value></data>
+  <data name="Adoption_Detail_Loader" xml:space="preserve"><value>Found at {0}. This is the loader other mods ride on, not a mod itself. Several different loaders ship under this filename, so it can't be named from the file alone.</value></data>
+  <data name="Adoption_Detail_Inert" xml:space="preserve"><value>Found at {0}. This is the download, not an installed mod — nothing from it is in the game folder. Adopting names mods that are already installed, so it can't help here. Drop the file on the window to install it, and it'll be listed.</value></data>
+  <data name="Adoption_Detail_AlreadyNamed" xml:space="preserve"><value>Found at {0}. Already named — nothing to add.</value></data>
+  <data name="Adoption_Detail_Md5" xml:space="preserve"><value>Matched exactly by file hash. {0}</value></data>
+  <data name="Adoption_Detail_NameByAuthor" xml:space="preserve"><value>Matched by name · by {0}. {1}</value></data>
+  <data name="Adoption_Detail_Name" xml:space="preserve"><value>Matched by name. {0}</value></data>
+  <data name="Adoption_Detail_Default" xml:space="preserve"><value>Found at {0}. Adopt it to manage it anyway.</value></data>
+  <data name="Adoption_NameSearchAgrees" xml:space="preserve"><value>The name search agrees.</value></data>
+  <data name="Adoption_NameSearchDisagrees" xml:space="preserve"><value>The name search suggested {0} instead; it is listed below if you'd rather use it.</value></data>
+  <data name="Adoption_Covered_Md5" xml:space="preserve"><value>Already named by the file-hash match above ({0}). This applies only if you untick that one.</value></data>
+  <data name="Adoption_Covered_Match" xml:space="preserve"><value>Already named by the match above ({0}). This applies only if you untick that one.</value></data>
+  <data name="NameSearch_RateLimited" xml:space="preserve"><value>Nexus rate-limited the name search after {0} of {1} unnamed finds, so the rest are listed as not identified. Try Identify my mods again later.</value></data>
+  <data name="NameSearch_Stopped" xml:space="preserve"><value>The name search stopped after {0} of {1} unnamed finds; the rest are listed as not identified.</value></data>
+  <data name="NameSearch_SearchedAuto" xml:space="preserve"><value>Searched Nexus by name for {0} of {1} unnamed finds; Identify my mods searches more.</value></data>
+  <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>Searched Nexus by name for the first {0} of {1} unnamed finds; the rest are listed as not identified.</value></data>
+  <data name="NameSearch_Failed_one" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
+  <data name="NameSearch_Failed_other" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
+  <data name="Identify_Did_Adopted_one" xml:space="preserve"><value>adopted {0} mod</value></data>
+  <data name="Identify_Did_Adopted_other" xml:space="preserve"><value>adopted {0} mods</value></data>
+  <data name="Identify_Did_Named_one" xml:space="preserve"><value>named {0} mod</value></data>
+  <data name="Identify_Did_Named_other" xml:space="preserve"><value>named {0} mods</value></data>
+  <data name="Identify_Did_Filled_one" xml:space="preserve"><value>filled in details for {0} mod</value></data>
+  <data name="Identify_Did_Filled_other" xml:space="preserve"><value>filled in details for {0} mods</value></data>
+  <data name="Identify_Did_Two" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="Identify_Did_Three" xml:space="preserve"><value>{0}, {1} and {2}</value></data>
+  <data name="Identify_StoppedNothing" xml:space="preserve"><value>Stopped. Nothing was changed.</value></data>
+  <data name="Identify_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
+  <data name="Identify_FilesNotMoved" xml:space="preserve"><value>Your files were not moved.</value></data>
+  <data name="Identify_StoppedEarly" xml:space="preserve"><value>Stopped early — run it again for the rest.</value></data>
+  <data name="Identify_DroppedNameMatches_one" xml:space="preserve"><value>{0} name match was skipped — that mod was already named earlier in this run.</value></data>
+  <data name="Identify_DroppedNameMatches_other" xml:space="preserve"><value>{0} name matches were skipped — those mods were already named earlier in this run.</value></data>
+  <data name="Identify_Downloads_Capped" xml:space="preserve"><value>Checked the first {0} of {1} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
+  <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>None of those matched Nexus.</value></data>
+  <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.</value></data>
 </root>

@@ -30,9 +30,9 @@ public static class DiscoverySweep
     internal static bool IsManagerExtension(string fileName)
     {
         var name = fileName ?? "";
-        if (name.IndexOf("extension", StringComparison.OrdinalIgnoreCase) < 0) return false;
+        if (name.IndexOf("extension", StringComparison.OrdinalIgnoreCase) < 0) return false; // not-prose: matched against a file name
         return name.IndexOf("vortex", StringComparison.OrdinalIgnoreCase) >= 0
-               || name.IndexOf("mod organizer", StringComparison.OrdinalIgnoreCase) >= 0;
+               || name.IndexOf("mod organizer", StringComparison.OrdinalIgnoreCase) >= 0; // not-prose: matched against a file name
     }
 
     public static IReadOnlyList<DiscoveryCandidate> Classify(
