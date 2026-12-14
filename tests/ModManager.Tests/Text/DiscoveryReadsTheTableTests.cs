@@ -404,10 +404,12 @@ public class DiscoveryCorrectedShapeReadsTheTableTests : IDisposable
         Assert.Equal(expected, GameShape.Of(Game(root)).Notes[0]);
     }
 
-    // ---------------------------------------------------------------------------------------------
-    // IdentifyRunReport
-    // ---------------------------------------------------------------------------------------------
+}
 
+/// <summary>The unified identify run's summary sentence under the pseudo table. Touches no manifest state, so it sits
+/// outside the serialized ManifestState collection.</summary>
+public class IdentifyRunReportReadsTheTableTests
+{
     private static IDisposable Pseudo() => new Pair(CoreText.UseTable(new PseudoTable()), new UiCultureScope("de-DE"));
 
     private sealed class Pair(IDisposable a, IDisposable b) : IDisposable
