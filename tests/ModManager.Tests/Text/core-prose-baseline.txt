@@ -8,12 +8,9 @@ src/ModManager.Core/EngineScan.cs	1
 src/ModManager.Core/FirstRunHints.cs	5
 src/ModManager.Core/FolderNames.cs	1
 src/ModManager.Core/GameRequestUrl.cs	10
-src/ModManager.Core/HomePlay.cs	6
-src/ModManager.Core/LaunchOptions.cs	13
-src/ModManager.Core/LaunchScan.cs	4
+src/ModManager.Core/LaunchOptions.cs	10
 src/ModManager.Core/LaunchStatus.cs	1
-src/ModManager.Core/LaunchTargetPicker.cs	4
-src/ModManager.Core/LaunchVerification.cs	8
+src/ModManager.Core/LaunchVerification.cs	7
 src/ModManager.Core/Library/LibraryList.cs	1
 src/ModManager.Core/LibraryCheck/LibraryCheckApply.cs	5
 src/ModManager.Core/LibraryCheck/LibraryChecker.cs	13
@@ -32,12 +29,10 @@ src/ModManager.Core/Nexus/NexusTokenSet.cs	1
 src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/RealPath.cs	2
-src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/SayWhatYouCanDo.cs	19
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1
 src/ModManager.Core/Stores/MicrosoftStoreArt.cs	1
-src/ModManager.Core/Stores/MicrosoftStoreInstall.cs	2
 src/ModManager.Core/Stores/SteamNonGames.cs	2
 src/ModManager.Core/Themes.cs	6
 src/ModManager.Core/Tools/ToolCatalog.cs	6

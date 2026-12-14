@@ -22,7 +22,7 @@ public static class ReforgedLaunch
 {
     public const string LauncherExe = "ReforgedLauncher.exe";
     private const string DefaultExtension = ".err";
-    private static readonly Regex TomlKey = new(@"^\s*(seamless_extension|extension)\s*=\s*""([^""]*)""", RegexOptions.Multiline);
+    private static readonly Regex TomlKey = new(@"^\s*(seamless_extension|extension)\s*=\s*""([^""]*)""", RegexOptions.Multiline); // not-prose: a TOML-key regex
 
     public static ReforgedLaunchInfo? Inspect(LaunchTarget? target)
     {

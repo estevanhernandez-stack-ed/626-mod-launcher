@@ -107,7 +107,7 @@ public static class LaunchVerification
     /// they are. The App applies this only in a DEBUG build; nothing here reads the environment.</summary>
     public static IReadOnlyList<LoaderOutcome> Forced(IReadOnlyList<LoaderOutcome> outcomes, string? value)
         => string.Equals(value?.Trim(), "didnotrun", StringComparison.OrdinalIgnoreCase)
-            ? outcomes.Select(o => new LoaderOutcome(o.Name, LoadVerdict.DidNotRun, $"{o.Name} did not load (forced by a debug test switch).")).ToList()
+            ? outcomes.Select(o => new LoaderOutcome(o.Name, LoadVerdict.DidNotRun, $"{o.Name} did not load (forced by a debug test switch).")).ToList() // not-prose: DEBUG-build smoke switch, never in a shipped build (LaunchVerifier.cs:55-59)
             : outcomes;
 
     /// <summary>One line for the status bar. Leads with the bad news, because that is the only part

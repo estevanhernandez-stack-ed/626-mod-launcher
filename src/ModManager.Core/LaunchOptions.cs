@@ -18,7 +18,7 @@ public sealed record LaunchOption(string Title, string Detail, LaunchOptionKind 
     public string? SteamOptions { get; init; }  // external: the exact string to paste into Steam
     public string? Bootstrapper { get; init; }  // anti-cheat toggle: the EAC bootstrapper exe (start_protected_game.exe)
     public string? RealExe { get; init; }        // anti-cheat toggle: the real game exe to swap in
-    public bool Recommended { get; init; }      // surface a "needs a launch option" highlight
+    public bool Recommended { get; init; }      // surface a 'needs a launch option' highlight
     public IReadOnlyDictionary<string, string>? Env { get; init; } // internal: environment the process needs
     public bool SkipsAntiCheat { get; init; }   // internal: starts the game without its anti-cheat (never picked for vanilla)
 }
@@ -85,9 +85,9 @@ public static class LaunchOptions
                 + "starts the game through Steam with anti-cheat, for online play.",
                 LaunchOptionKind.Internal)
             {
-                Exe = @"Game\Binaries\Win64\AceCombat8.exe",
+                Exe = @"Game\Binaries\Win64\AceCombat8.exe", // not-prose: a path relative to the game root
                 Args = "-SaveToUserDir",
-                WorkingSubdir = @"Game\Binaries\Win64",
+                WorkingSubdir = @"Game\Binaries\Win64", // not-prose: a path relative to the game root
                 Env = new Dictionary<string, string> { ["SteamAppId"] = "2288340", ["SteamGameId"] = "2288340" },
                 SkipsAntiCheat = true,
             },

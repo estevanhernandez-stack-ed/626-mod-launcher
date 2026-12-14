@@ -44,18 +44,24 @@ public static class LaunchTargetPicker
         if (steam is not null) return steam;
 
         if (!string.IsNullOrWhiteSpace(game.LaunchUrl))
-            return new LaunchTarget("Play vanilla",
+            return new LaunchTarget(
+                "Play vanilla", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
                 game.LaunchUrl.StartsWith("steam://", StringComparison.OrdinalIgnoreCase) ? "steam" : "url",
                 game.LaunchUrl);
 
         if (!string.IsNullOrWhiteSpace(game.SteamAppId))
-            return new LaunchTarget("Play vanilla (Steam)", "steam", $"steam://rungameid/{game.SteamAppId}");
+            return new LaunchTarget(
+                "Play vanilla (Steam)", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                "steam",
+                $"steam://rungameid/{game.SteamAppId}"); // not-prose: a launch URI
 
         var plain = game.LaunchTargets.FirstOrDefault(t => !IsModLauncher(t.Target) && !t.SkipsAntiCheat);
         if (plain is not null) return plain;
 
         if (!string.IsNullOrWhiteSpace(game.LaunchExe) && !IsModLauncher(game.LaunchExe))
-            return new LaunchTarget("Play vanilla", "exe", game.LaunchExe);
+            return new LaunchTarget(
+                "Play vanilla", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                "exe", game.LaunchExe);
 
         return null;
     }
