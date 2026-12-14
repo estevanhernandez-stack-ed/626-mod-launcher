@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Frameworks;
 
 /// <summary>
@@ -48,28 +50,27 @@ public static class FrameworkUsage
 
         var lines = new List<string>
         {
-            "UE4SS loads with the game — just launch it normally. There's no separate .exe to run.",
+            CoreText.Get("FrameworkUsage_Ue4ssLaunch"),
         };
 
         // Hot-reload: "Ctrl + <HotReloadKey>" (CTRL is always required per UE4SS).
         var hotKey = ini.TryGetValue(("General", "HotReloadKey"), out var hk) && !string.IsNullOrWhiteSpace(hk)
             ? hk.Trim()
             : "R";
-        lines.Add($"Hot-reload Lua mods in-game: Ctrl + {hotKey}.");
+        lines.Add(CoreText.Format("FrameworkUsage_Ue4ssHotReload", hotKey));
 
         // Console: on when either the text console OR the GUI console flag is enabled.
         var consoleOn = IsEnabled(ini, "Debug", "ConsoleEnabled") || IsEnabled(ini, "Debug", "GuiConsoleEnabled");
-        lines.Add(consoleOn
-            ? "Debug console: on — it opens with the game."
-            : "Debug console: off — enable ConsoleEnabled in ue4ss/UE4SS-settings.ini to turn it on.");
+        if (consoleOn) lines.Add(CoreText.Get("FrameworkUsage_Ue4ssConsoleOn"));
+        else lines.Add(CoreText.Get("FrameworkUsage_Ue4ssConsoleOff"));
 
-        lines.Add($"Mods go in: {modsPath}");
+        lines.Add(CoreText.Format("FrameworkUsage_Ue4ssModsPath", modsPath));
 
         return new FrameworkUsageInfo("UE4SS", lines, docs);
     }
 
     private static FrameworkUsageInfo Generic(string frameworkId, string installPath)
-        => new(frameworkId, new[] { $"Installed at: {installPath}" }, DocsUrl: null);
+        => new(frameworkId, new[] { CoreText.Format("FrameworkUsage_InstalledAt", installPath) }, DocsUrl: null);
 
     private static bool IsEnabled(
         IReadOnlyDictionary<(string Section, string Key), string> ini, string section, string key)

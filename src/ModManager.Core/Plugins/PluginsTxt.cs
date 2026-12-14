@@ -1,4 +1,5 @@
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Plugins;
 
@@ -129,7 +130,7 @@ public sealed class PluginsTxt
            && LoadOrderSupport.IsPluginFile(name);
 
     public static string UnsafeNameMessage(string name)
-        => $"626 can't list \"{name}\" in Plugins.txt yet: its name has characters outside plain English letters and numbers.";
+        => CoreText.Format("PluginsTxt_UnsafeName", name);
 
     private int IndexOf(string name)
         => _lines.FindIndex(l => l.IsPlugin && string.Equals(l.Name, name, StringComparison.OrdinalIgnoreCase));

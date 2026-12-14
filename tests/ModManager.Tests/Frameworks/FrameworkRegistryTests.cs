@@ -134,7 +134,7 @@ public class FrameworkRegistryTests : IDisposable
         var gameData = Path.Combine(_tmp, "GameData");
         Directory.CreateDirectory(gameData);
 
-        Assert.Throws<FileNotFoundException>(
+        Assert.ThrowsAny<FileNotFoundException>(
             () => FrameworkRegistry.Uninstall(gameData, "nonexistent", _tmp));
     }
 

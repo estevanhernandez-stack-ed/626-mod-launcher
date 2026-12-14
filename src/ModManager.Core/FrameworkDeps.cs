@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -79,11 +81,12 @@ public sealed record FrameworkPresence(
     public string Describe()
     {
         if (!IsPartial) return Dep.Name;
-        var parts = Present.Select(c => $"{Label(c)} present").Concat(Missing.Select(c => $"{Label(c)} missing"));
-        return $"{Dep.Name} — {string.Join(", ", parts)}";
+        var parts = Present.Select(c => CoreText.Format("FrameworkDeps_ComponentPresent", Label(c)))
+            .Concat(Missing.Select(c => CoreText.Format("FrameworkDeps_ComponentMissing", Label(c))));
+        return $"{Dep.Name} — {string.Join(", ", parts)}"; // not-prose: the name and the keyed parts, joined; the join is carried to L6
     }
 
-    private static string Label(FrameworkComponent c) => string.IsNullOrWhiteSpace(c.Name) ? "part" : c.Name;
+    private static string Label(FrameworkComponent c) => string.IsNullOrWhiteSpace(c.Name) ? "part" : c.Name; // not-prose: unreachable fallback, FCT:150 fails a catalog entry with an unnamed half
 }
 /// <summary>
 /// Static catalog of framework dependencies the launcher knows about. One entry per
@@ -93,7 +96,11 @@ public sealed record FrameworkPresence(
 /// </summary>
 public static class FrameworkDeps
 {
-    public static IReadOnlyList<FrameworkDep> Catalog { get; } = new[]
+    /// <summary>Built on each read, so a note resolves in the language set now, never the one at first touch.
+    /// Callers match by <see cref="FrameworkDep.Name"/> (value equality), never by reference.</summary>
+    public static IReadOnlyList<FrameworkDep> Catalog => Build();
+
+    private static IReadOnlyList<FrameworkDep> Build() => new[]
     {
         new FrameworkDep(
             Engine: "ue-pak",
@@ -107,7 +114,7 @@ public static class FrameworkDeps
                 FrameworkComponent.Of("loader", "Binaries/Win64/dwmapi.dll"),
             },
             GetUrl: "https://github.com/UE4SS-RE/RE-UE4SS/releases",
-            Note: "Required for Lua mods and Blueprint LogicMods paks. Plain content paks don't need it.",
+            Note: CoreText.Get("FrameworkDeps_Note_Ue4ss"),
             // Seen on disk: Windrose keeps UE4SS.log beside the runtime, and its staleness is exactly
             // how A13 was diagnosed - the log read 2 August while the launcher said 27 of 27 enabled.
             LogRelativePaths: new[] { "Binaries/Win64/ue4ss/UE4SS.log" }),
@@ -127,7 +134,7 @@ public static class FrameworkDeps
                 "winhttp.dll",
             },
             GetUrl: "https://github.com/BepInEx/BepInEx/releases",
-            Note: "Unity plugin loader. Required for any .dll mod under BepInEx/plugins/."),
+            Note: CoreText.Get("FrameworkDeps_Note_BepInEx")),
 
         new FrameworkDep(
             Engine: "smapi",
@@ -137,11 +144,11 @@ public static class FrameworkDeps
                 "StardewModdingAPI.exe",
             },
             GetUrl: "https://smapi.io/",
-            Note: "Stardew Valley mod loader. Required for any folder mod under Mods/ with a manifest.json."),
+            Note: CoreText.Get("FrameworkDeps_Note_Smapi")),
 
         new FrameworkDep(
             Engine: "fromsoft",
-            Name: "Mod Engine 2",
+            Name: "Mod Engine 2",  // not-prose: catalog name, matched by value
             // REVIEWED, deliberately UNCHANGED. These two are neither variants nor a chain: one is
             // the launcher executable, the other its config. A config alone is not ME2, so an AND
             // would be closer to right than an OR — but ME2 is also installed in layouts we have not
@@ -152,11 +159,11 @@ public static class FrameworkDeps
                 "mod/config_eldenring.toml",
             },
             GetUrl: "https://github.com/soulsmods/ModEngine2/releases",
-            Note: "FromSoft folder-based mod loader. Required for /mod folder mods; not needed for direct-inject loose files."),
+            Note: CoreText.Get("FrameworkDeps_Note_ModEngine2")),
 
         new FrameworkDep(
             Engine: "fromsoft",
-            Name: "Elden Mod Loader",
+            Name: "Elden Mod Loader",  // not-prose: catalog name, matched by value
             // The catalog name calls out Elden Mod Loader specifically — it's the loader most ER
             // mods chain through and the one the user is searching for. The DLL probes stay broad
             // since the user might have a DIFFERENT proxy installed that also satisfies direct-inject
@@ -173,18 +180,18 @@ public static class FrameworkDeps
                 "ersc.dll",               // Seamless loose-at-root layout (older)
             },
             GetUrl: "https://www.nexusmods.com/eldenring/mods/117",
-            Note: "Elden Mod Loader — DLL proxy that direct-inject ER mods chain through (dinput8.dll). Only needed if you run a direct-inject mod that doesn't bring its own proxy; Seamless Co-op and ReShade do."),
+            Note: CoreText.Get("FrameworkDeps_Note_EldenModLoader")),
 
         new FrameworkDep(
             Engine: "minecraft",
-            Name: "Forge or Fabric",
+            Name: "Forge or Fabric",  // not-prose: catalog name, matched by value
             DetectRelativePaths: new[]
             {
                 "libraries/net/minecraftforge",
                 "libraries/net/fabricmc",
             },
             GetUrl: "https://files.minecraftforge.net/",
-            Note: "Minecraft mod loader. Forge OR Fabric — install whichever matches your modpack."),
+            Note: CoreText.Get("FrameworkDeps_Note_ForgeOrFabric")),
     };
 
     /// <summary>

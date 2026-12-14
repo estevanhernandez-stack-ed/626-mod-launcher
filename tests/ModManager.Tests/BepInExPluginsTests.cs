@@ -93,7 +93,7 @@ public class BepInExPluginsTests
         File.WriteAllText(Path.Combine(d, "A.dll"), "NEW");
         File.WriteAllText(Path.Combine(d, "A.dll.disabled"), "OLD");
 
-        var ex = Assert.Throws<IOException>(() => BepInExPlugins.SetEnabled(d, "A", false));
+        var ex = Assert.ThrowsAny<IOException>(() => BepInExPlugins.SetEnabled(d, "A", false));
         Assert.Contains("already has a disabled copy", ex.Message);
         // The original disabled copy must be untouched — no data loss.
         Assert.Equal("OLD", File.ReadAllText(Path.Combine(d, "A.dll.disabled")));

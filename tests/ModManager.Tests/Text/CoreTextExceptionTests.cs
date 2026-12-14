@@ -139,4 +139,20 @@ public class CoreTextExceptionTests
         try { throw new IOException("disk"); }
         catch (Exception inner) { throw new InvalidOperationException("wrapped", inner); }
     }
+
+    [Fact]
+    public void A_Plugins_txt_refusal_is_localized_logged_in_English_and_stays_its_own_type()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var e = new ModManager.Core.Plugins.PluginsTxtException("PluginsTxt_NoFile", []);
+
+        Assert.Equal("[Launch the game once first, so it creates its plugin list.]", e.Message);
+        Assert.Equal("Launch the game once first, so it creates its plugin list.", e.EnglishMessage);
+        Assert.Equal("Launch the game once first, so it creates its plugin list.", CoreTextLog.English(e));
+        Assert.Equal("Launch the game once first, so it creates its plugin list.", ModManager.Core.ErrorRemedy.DescribeEnglish(e));
+        Assert.Equal("[Launch the game once first, so it creates its plugin list.]", ModManager.Core.ErrorRemedy.Describe(e));
+        Assert.Equal("PluginsTxt_NoFile", e.TextKey);
+        Assert.IsAssignableFrom<InvalidOperationException>(e);
+    }
 }

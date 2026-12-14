@@ -45,12 +45,12 @@ public static class BethesdaPluginsPath
 
     public static string FolderName(BethesdaGame g, BethesdaStore s) => (g, s) switch
     {
-        (BethesdaGame.SkyrimSE, BethesdaStore.Steam) => "Skyrim Special Edition",
-        (BethesdaGame.SkyrimSE, BethesdaStore.Microsoft) => "Skyrim Special Edition MS",
-        (BethesdaGame.SkyrimSE, BethesdaStore.Gog) => "Skyrim Special Edition GOG",
-        (BethesdaGame.SkyrimSE, BethesdaStore.Epic) => "Skyrim Special Edition EPIC",
-        (BethesdaGame.Fallout4, BethesdaStore.Microsoft) => "Fallout4 MS",
-        (BethesdaGame.Fallout4, BethesdaStore.Epic) => "Fallout4 EPIC",
+        (BethesdaGame.SkyrimSE, BethesdaStore.Steam) => "Skyrim Special Edition",  // not-prose: the game's own AppData folder name
+        (BethesdaGame.SkyrimSE, BethesdaStore.Microsoft) => "Skyrim Special Edition MS",  // not-prose: the game's own AppData folder name
+        (BethesdaGame.SkyrimSE, BethesdaStore.Gog) => "Skyrim Special Edition GOG",  // not-prose: the game's own AppData folder name
+        (BethesdaGame.SkyrimSE, BethesdaStore.Epic) => "Skyrim Special Edition EPIC",  // not-prose: the game's own AppData folder name
+        (BethesdaGame.Fallout4, BethesdaStore.Microsoft) => "Fallout4 MS",  // not-prose: the game's own AppData folder name
+        (BethesdaGame.Fallout4, BethesdaStore.Epic) => "Fallout4 EPIC",  // not-prose: the game's own AppData folder name
         (BethesdaGame.Fallout4, _) => "Fallout4",
         (BethesdaGame.Starfield, _) => "Starfield",
         _ => throw new ArgumentOutOfRangeException(nameof(g)),

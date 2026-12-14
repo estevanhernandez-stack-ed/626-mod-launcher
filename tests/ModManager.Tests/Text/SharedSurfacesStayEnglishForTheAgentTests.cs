@@ -140,4 +140,64 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             CultureInfo.CurrentUICulture = was;
         }
     }
+
+    [Fact]
+    // A Plugins.txt refusal reaches the agent through set_mod_enabled and intake (ErrorRemedy.Describe, SkippedItem.Reason).
+    // Thrown by the production toggle path, then described under a pseudo table and a German UI culture with the pin on.
+    public async Task In_the_agent_tool_a_plugins_txt_refusal_through_ErrorRemedy_is_English()
+    {
+        using var rig = new FrameworksEnglishPinsTests.SkyrimRig("Caf\u00e9.esp");
+        using var env = ModManager.Core.Plugins.PluginsTxtEnvironment.Use(rig.LocalAppData);
+        await Scanner.DisableModAsync("Caf\u00e9", rig.Context);
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var e = await Assert.ThrowsAsync<ModManager.Core.Plugins.PluginsTxtException>(
+                () => Scanner.EnableModWithOutcomeAsync("Caf\u00e9", rig.Context));
+            const string sentence = "626 can't list \"Caf\u00e9.esp\" in Plugins.txt yet: its name has characters outside plain English letters and numbers.";
+
+            Assert.Equal(sentence, e.Message);
+            Assert.Equal(sentence, ErrorRemedy.Describe(e));
+            Assert.Equal(sentence, ErrorRemedy.DescribeEnglish(e));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
+    // list_mods hands the agent each row's DisplayName as displayTitle (ModTools). Today the proxy row's title and a UE4SS
+    // built-in's title are literals, so this holds trivially; it is here to stay green once the neighbouring sentences
+    // read the table.
+    public void In_the_agent_tool_a_proxy_row_and_a_ue4ss_builtin_title_are_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var unnamed = Assert.Single(ProxyLoaderRows.Build(new[] { "dinput8.dll" }, null, null));
+            var named = Assert.Single(ProxyLoaderRows.Build(new[] { "dinput8.dll" }, null, null, new[] { "reframework" }));
+
+            Assert.Equal("dinput8.dll \u2014 mod loader", unnamed.DisplayName);
+            Assert.Equal("REFramework (dinput8.dll)", named.DisplayName);
+            Assert.Equal("Console Enabler", Ue4ssBuiltins.Lookup("ConsoleEnablerMod")!.Title);
+            Assert.Equal("Shared (UE4SS internal)", Ue4ssBuiltins.Lookup("shared")!.Title);
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
 }

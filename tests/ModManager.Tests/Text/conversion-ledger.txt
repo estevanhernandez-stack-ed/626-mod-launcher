@@ -436,3 +436,101 @@ Cyberpunk_LevelStreetCred	Level {level}  ·  Street Cred {cred}
 Cyberpunk_IncompleteSave	Incomplete save
 # CyberpunkCharacters.cs
 Cyberpunk_IncompleteTail	incomplete
+# FrameworkDeps.cs
+FrameworkDeps_Note_Ue4ss	Required for Lua mods and Blueprint LogicMods paks. Plain content paks don't need it.
+# FrameworkDeps.cs
+FrameworkDeps_Note_BepInEx	Unity plugin loader. Required for any .dll mod under BepInEx/plugins/.
+# FrameworkDeps.cs
+FrameworkDeps_Note_Smapi	Stardew Valley mod loader. Required for any folder mod under Mods/ with a manifest.json.
+# FrameworkDeps.cs
+FrameworkDeps_Note_ModEngine2	FromSoft folder-based mod loader. Required for /mod folder mods; not needed for direct-inject loose files.
+# FrameworkDeps.cs
+FrameworkDeps_Note_EldenModLoader	Elden Mod Loader — DLL proxy that direct-inject ER mods chain through (dinput8.dll). Only needed if you run a direct-inject mod that doesn't bring its own proxy; Seamless Co-op and ReShade do.
+# FrameworkDeps.cs
+FrameworkDeps_Note_ForgeOrFabric	Minecraft mod loader. Forge OR Fabric — install whichever matches your modpack.
+# FrameworkDeps.cs
+FrameworkDeps_ComponentPresent	{Label(c)} present
+# FrameworkDeps.cs
+FrameworkDeps_ComponentMissing	{Label(c)} missing
+# FrameworkUsage.cs
+FrameworkUsage_Ue4ssLaunch	UE4SS loads with the game — just launch it normally. There's no separate .exe to run.
+# FrameworkUsage.cs
+FrameworkUsage_Ue4ssHotReload	Hot-reload Lua mods in-game: Ctrl + {hotKey}.
+# FrameworkUsage.cs
+FrameworkUsage_Ue4ssConsoleOn	Debug console: on — it opens with the game.
+# FrameworkUsage.cs
+FrameworkUsage_Ue4ssConsoleOff	Debug console: off — enable ConsoleEnabled in ue4ss/UE4SS-settings.ini to turn it on.
+# FrameworkUsage.cs
+FrameworkUsage_Ue4ssModsPath	Mods go in: {modsPath}
+# FrameworkUsage.cs
+FrameworkUsage_InstalledAt	Installed at: {installPath}
+# FrameworkRegistry.cs
+FrameworkRegistry_NoManifest	No install manifest for framework '{frameworkId}'.
+# FrameworkRegistry.cs
+FrameworkRegistry_ParseFailed	Couldn't parse manifest for '{frameworkId}'.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_IsProduct	\"{fileName}\" is {p}.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_ReShade	ReShade and any addons that ride on it will not load.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_DlssEnabler	DLSS and frame generation will not be available.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_AsiPlugins	Every .asi plugin in the game folder will not load.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_NoGuess	Anything that rides on it will stop loading.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_Unidentified	\"{fileName}\" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone — anything depending on it will stop loading.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_Label_Unknown	{name} (loader)
+# ProxyLoaderRows.cs
+ProxyLoader_Headline	{name} — mod loader
+# ProxyLoaderRows.cs
+ProxyLoader_Description_Unknown	Loaded into the game by Windows on every start. 626 did not install this — several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.
+# ProxyLoaderRows.cs
+ProxyLoader_Description_Known	{known.Name} — loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.
+# BepInExPlugins.cs
+BepInEx_DisabledCopyExists	\"{name}\" already has a disabled copy — resolve it first.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_BpModLoader	Loads Blueprint (LogicMods) pak mods. Required for blueprint mods to load. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_BpmlGenericFunctions	Helper library used by the Blueprint Mod Loader. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ConsoleEnabler	Enables the in-game Unreal console. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ConsoleCommands	Adds extra UE4SS console commands. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_CheatManagerEnabler	Enables Unreal's CheatManager so cheat commands work. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_LineTrace	Debug tool: line-traces to identify the object under your crosshair. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_SplitScreen	Enables local split-screen support. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_Keybinds	UE4SS's built-in keybind registration. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ActorDumper	Debug tool: dumps actor data. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_LuaProfiler	Profiles Lua mod performance. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_Shared	Shared Lua library imported by other UE4SS mods — not a standalone mod.
+# LoadOrderSupport.cs
+LoadOrder_BethesdaReason	626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.
+# LoadOrderSupport.cs
+LoadOrder_IndependentReason	Load order doesn't apply to these mods — they load independently.
+# LoadOrderSupport.cs
+LoadOrder_NoPrefix	No files carry 626's load-order prefix.
+# LoadOrderSupport.cs
+LoadOrder_Applied	Load order applied.
+# LoadOrderSupport.cs
+LoadOrder_NotApplied	626 didn't apply the load order: {list}.
+# PluginOrderRules.cs
+PluginOrder_GroupRefusal	{plugin} is a regular plugin, so it loads after every master. 626 won't place it above {master}.
+# PluginOrderRules.cs
+PluginOrder_MasterRefusal	{plugin} needs {master}, so it has to load after it. 626 won't move it above {master}.
+# PluginsTxtFile.cs
+PluginsTxt_NoFile	Launch the game once first, so it creates its plugin list.
+# PluginsTxt.cs
+PluginsTxt_UnsafeName	626 can't list \"{name}\" in Plugins.txt yet: its name has characters outside plain English letters and numbers.
+# PluginsTxtSync.cs
+PluginsTxt_CloseGameNamed	Close {gameName} first. It rewrites its plugin list when it exits, and that would undo this change.
+# PluginsTxtSync.cs
+PluginsTxt_CloseGame	Close the game first. It rewrites its plugin list when it exits, and that would undo this change.

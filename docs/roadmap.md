@@ -72,6 +72,10 @@ L2. **Core stops writing sentences.** `L`
     PR 5, `docs/superpowers/plans/2026-12-13-l2-pr5-saves.md`: the Saves dialog and the save editor read the table, and
     the Safe Clear undo restore that failed silently now returns and shows its failure, and a finished recovery stops
     the "A reset didn't finish" prompt from returning. The fence stands at 486 lines in 79 files.
+    PR 6, `docs/superpowers/plans/2026-12-14-l2-pr6-frameworks.md`: framework chips and tooltips, loader rows and
+    confirms, the UE4SS built-in rows, the load-order statuses and the Plugins.txt refusals read the table; MpCompat
+    and ManifestValidator are marked as never-shown text, and PR 7 is re-cut into 7a/7b/7c. The fence stands at 334
+    lines in 59 files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

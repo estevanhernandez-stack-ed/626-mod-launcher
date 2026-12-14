@@ -558,4 +558,69 @@ Settings -&gt; Restore points.</value></data>
   <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} saves</value></data>
   <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} save ({1} incomplete)</value></data>
   <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} saves ({1} incomplete)</value></data>
+  <data name="FrameworkDeps_Note_Ue4ss" xml:space="preserve"><value>Required for Lua mods and Blueprint LogicMods paks. Plain content paks don't need it.</value></data>
+  <data name="FrameworkDeps_Note_BepInEx" xml:space="preserve"><value>Unity plugin loader. Required for any .dll mod under BepInEx/plugins/.</value></data>
+  <data name="FrameworkDeps_Note_Smapi" xml:space="preserve"><value>Stardew Valley mod loader. Required for any folder mod under Mods/ with a manifest.json.</value></data>
+  <data name="FrameworkDeps_Note_ModEngine2" xml:space="preserve"><value>FromSoft folder-based mod loader. Required for /mod folder mods; not needed for direct-inject loose files.</value></data>
+  <data name="FrameworkDeps_Note_EldenModLoader" xml:space="preserve"><value>Elden Mod Loader — DLL proxy that direct-inject ER mods chain through (dinput8.dll). Only needed if you run a direct-inject mod that doesn't bring its own proxy; Seamless Co-op and ReShade do.</value></data>
+  <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Minecraft mod loader. Forge OR Fabric — install whichever matches your modpack.</value></data>
+  <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0} present</value></data>
+  <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0} missing</value></data>
+  <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS loads with the game — just launch it normally. There's no separate .exe to run.</value></data>
+  <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>Hot-reload Lua mods in-game: Ctrl + {0}.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>Debug console: on — it opens with the game.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOff" xml:space="preserve"><value>Debug console: off — enable ConsoleEnabled in ue4ss/UE4SS-settings.ini to turn it on.</value></data>
+  <data name="FrameworkUsage_Ue4ssModsPath" xml:space="preserve"><value>Mods go in: {0}</value></data>
+  <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>Installed at: {0}</value></data>
+  <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>No install manifest for framework '{0}'.</value></data>
+  <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>Couldn't parse manifest for '{0}'.</value></data>
+  <data name="LoaderIdentity_IsProduct" xml:space="preserve"><value>"{0}" is {1}.</value></data>
+  <data name="LoaderIdentity_ReShade" xml:space="preserve"><value>ReShade and any addons that ride on it will not load.</value></data>
+  <data name="LoaderIdentity_DlssEnabler" xml:space="preserve"><value>DLSS and frame generation will not be available.</value></data>
+  <data name="LoaderIdentity_AsiPlugins" xml:space="preserve"><value>Every .asi plugin in the game folder will not load.</value></data>
+  <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>Anything that rides on it will stop loading.</value></data>
+  <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>"{0}" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone — anything depending on it will stop loading.</value></data>
+  <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0} (loader)</value></data>
+  <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — mod loader</value></data>
+  <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>Loaded into the game by Windows on every start. 626 did not install this — several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.</value></data>
+  <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.</value></data>
+  <data name="BepInEx_DisabledCopyExists" xml:space="preserve"><value>"{0}" already has a disabled copy — resolve it first.</value></data>
+  <data name="Ue4ss_Desc_BpModLoader" xml:space="preserve"><value>Loads Blueprint (LogicMods) pak mods. Required for blueprint mods to load. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_BpmlGenericFunctions" xml:space="preserve"><value>Helper library used by the Blueprint Mod Loader. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleEnabler" xml:space="preserve"><value>Enables the in-game Unreal console. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleCommands" xml:space="preserve"><value>Adds extra UE4SS console commands. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_CheatManagerEnabler" xml:space="preserve"><value>Enables Unreal's CheatManager so cheat commands work. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LineTrace" xml:space="preserve"><value>Debug tool: line-traces to identify the object under your crosshair. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_SplitScreen" xml:space="preserve"><value>Enables local split-screen support. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Keybinds" xml:space="preserve"><value>UE4SS's built-in keybind registration. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>Debug tool: dumps actor data. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>Profiles Lua mod performance. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>Shared Lua library imported by other UE4SS mods — not a standalone mod.</value></data>
+  <data name="LoadOrder_BethesdaReason" xml:space="preserve"><value>626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.</value></data>
+  <data name="LoadOrder_IndependentReason" xml:space="preserve"><value>Load order doesn't apply to these mods — they load independently.</value></data>
+  <data name="LoadOrder_StuckTaken_one" xml:space="preserve"><value>{0} file carries 626's load-order prefix, but its original name is taken; see the status for which.</value></data>
+  <data name="LoadOrder_StuckTaken_other" xml:space="preserve"><value>{0} files carry 626's load-order prefix, but their original names are taken; see the status for which.</value></data>
+  <data name="LoadOrder_StuckMirror_one" xml:space="preserve"><value>{0} file carries 626's load-order prefix, but 626 can't safely put its original name back; see the status for which.</value></data>
+  <data name="LoadOrder_StuckMirror_other" xml:space="preserve"><value>{0} files carry 626's load-order prefix, but 626 can't safely put their original names back; see the status for which.</value></data>
+  <data name="LoadOrder_PrefixPlugins_one" xml:space="preserve"><value>{0} plugin carries a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixPlugins_other" xml:space="preserve"><value>{0} plugins carry a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_one" xml:space="preserve"><value>{0} file carries a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_other" xml:space="preserve"><value>{0} files carry a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_one" xml:space="preserve"><value>Load order applied by renaming 1 file. Undo puts the original name back.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_other" xml:space="preserve"><value>Load order applied by renaming {0} files. Undo puts the original names back.</value></data>
+  <data name="LoadOrder_PrefixRemoved_one" xml:space="preserve"><value>Removed 626's prefix from {0} file.</value></data>
+  <data name="LoadOrder_PrefixRemoved_other" xml:space="preserve"><value>Removed 626's prefix from {0} files.</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 left this as it is:</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 left these as they are:</value></data>
+  <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>No files carry 626's load-order prefix.</value></data>
+  <data name="LoadOrder_Applied" xml:space="preserve"><value>Load order applied.</value></data>
+  <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 didn't apply the load order: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>Load order applied. 626 left this mod as it is: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>Load order applied. 626 left these mods as they are: {0}.</value></data>
+  <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} is a regular plugin, so it loads after every master. 626 won't place it above {1}.</value></data>
+  <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} needs {1}, so it has to load after it. 626 won't move it above {1}.</value></data>
+  <data name="PluginsTxt_NoFile" xml:space="preserve"><value>Launch the game once first, so it creates its plugin list.</value></data>
+  <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 can't list "{0}" in Plugins.txt yet: its name has characters outside plain English letters and numbers.</value></data>
+  <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>Close {0} first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
+  <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>Close the game first. It rewrites its plugin list when it exits, and that would undo this change.</value></data>
 </root>

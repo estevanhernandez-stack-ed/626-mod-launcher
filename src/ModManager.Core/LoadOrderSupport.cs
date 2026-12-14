@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>How a game's load order is applied, if at all.</summary>
@@ -28,10 +30,9 @@ public enum LoadOrderMechanism
 /// </summary>
 public sealed record LoadOrderSupport(LoadOrderMechanism Mechanism, string? Reason)
 {
-    public const string BethesdaReason =
-        "626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.";
+    public static string BethesdaReason => CoreText.Get("LoadOrder_BethesdaReason");
 
-    public const string IndependentReason = "Load order doesn't apply to these mods — they load independently.";
+    public static string IndependentReason => CoreText.Get("LoadOrder_IndependentReason");
 
     // Plugins, plus the archives that load only because their name matches a plugin's (bsa/ba2) and
     // OpenMW's content files. No other engine uses any of these extensions.
@@ -82,7 +83,7 @@ public sealed record LoadOrderUndoItem(string Location, string From, string To, 
     public bool Blocked => Collision || MirrorHeldBy is not null;
 
     /// <summary>Why it is left, in the words the status line uses.</summary>
-    public string WhyLeft => Collision ? $"{Taken ?? To} already exists" : $"a mirror folder is managed by {MirrorHeldBy}";
+    public string WhyLeft => Collision ? CoreText.Format("LoadOrder_AlreadyExists", Taken ?? To) : CoreText.Format("LoadOrder_MirrorManaged", MirrorHeldBy);
 }
 
 /// <summary>What undoing 626's load order would do, before anything moves.</summary>
@@ -98,24 +99,19 @@ public sealed record LoadOrderUndoPlan(IReadOnlyList<LoadOrderUndoItem> Items)
     public string Describe(bool pluginGame)
     {
         var n = Items.Count;
-        var one = n == 1;
         if (Stuck)
-        {
-            var why = Items.All(i => i.Collision)
-                ? (one ? "its original name is taken" : "their original names are taken")
-                : (one ? "626 can't safely put its original name back" : "626 can't safely put their original names back");
-            return $"{n} {(one ? "file carries" : "files carry")} 626's load-order prefix, but {why}; see the status for which.";
-        }
+            return Items.All(i => i.Collision)
+                ? CoreText.Plural("LoadOrder_StuckTaken", n)
+                : CoreText.Plural("LoadOrder_StuckMirror", n);
         if (pluginGame)
         {
             // "plugins" only when every one is a plugin: an archive or a sidecar is a file, not a plugin.
-            var noun = Items.All(i => LoadOrderSupport.IsPluginFile(i.From)) ? (one ? "plugin" : "plugins") : (one ? "file" : "files");
-            return $"{n} {noun} {(one ? "carries" : "carry")} a load-order prefix from 626.";
+            return Items.All(i => LoadOrderSupport.IsPluginFile(i.From))
+                ? CoreText.Plural("LoadOrder_PrefixPlugins", n)
+                : CoreText.Plural("LoadOrder_PrefixFiles", n);
         }
         // Where the prefix IS the order working as asked, the chip says that, not something that reads like damage.
-        return one
-            ? "Load order applied by renaming 1 file. Undo puts the original name back."
-            : $"Load order applied by renaming {n} files. Undo puts the original names back.";
+        return CoreText.Plural("LoadOrder_AppliedByRenaming", n);
     }
 }
 
@@ -132,16 +128,16 @@ public sealed record LoadOrderUndoResult(
     public string Describe()
     {
         var parts = new List<string>();
-        if (Renamed > 0) parts.Add($"Removed 626's prefix from {Renamed} file{(Renamed == 1 ? "" : "s")}.");
+        if (Renamed > 0) parts.Add(CoreText.Plural("LoadOrder_PrefixRemoved", Renamed));
         var left = LeftAlone.Select(i => $"{i.From} ({i.WhyLeft})")
             .Concat(Failures.Select(f => $"{f.File} ({f.Error.TrimEnd('.')})"))
             .ToList();
         if (left.Count > 0)
         {
-            var lead = left.Count == 1 ? "626 left this as it is: " : "626 left these as they are: ";
-            parts.Add(lead + string.Join(", ", left) + ".");
+            var lead = left.Count == 1 ? CoreText.Get("LoadOrder_LeftThis") : CoreText.Get("LoadOrder_LeftThese");
+            parts.Add(lead + " " + string.Join(", ", left) + ".");
         }
-        if (parts.Count == 0) parts.Add("No files carry 626's load-order prefix.");
+        if (parts.Count == 0) parts.Add(CoreText.Get("LoadOrder_NoPrefix"));
         return string.Join(" ", parts);
     }
 }
@@ -169,8 +165,10 @@ public sealed record LoadOrderApplyResult(
         if (Refusal is not null) return Refusal;
         if (!Supported) return Reason ?? LoadOrderSupport.IndependentReason;
         var list = string.Join(", ", LeftAlone.Select(x => $"{x.Mod} ({x.Why.TrimEnd('.')})"));
-        if (!Saved) return $"626 didn't apply the load order: {list}.";
-        if (LeftAlone.Count == 0) return "Load order applied.";
-        return $"Load order applied. 626 left {(LeftAlone.Count == 1 ? "this mod as it is" : "these mods as they are")}: {list}.";
+        if (!Saved) return CoreText.Format("LoadOrder_NotApplied", list);
+        if (LeftAlone.Count == 0) return CoreText.Get("LoadOrder_Applied");
+        return LeftAlone.Count == 1
+            ? CoreText.Format("LoadOrder_AppliedLeftOne", list)
+            : CoreText.Format("LoadOrder_AppliedLeftMany", list);
     }
 }

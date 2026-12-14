@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.LooseMods;
 
 /// <summary>
@@ -19,12 +21,20 @@ public static class LoaderIdentity
 {
     /// <summary>Known proxies whose consequence we can state exactly. Keyed on the product name the
     /// file reports, not on its filename — the filename is the thing that misled us.</summary>
-    private static readonly (string Product, string Consequence)[] Known =
+    private static readonly (string Product, Func<string> Consequence)[] Known =
     {
-        ("reshade", "ReShade and any addons that ride on it will not load."),
-        ("dlss enabler", "DLSS and frame generation will not be available."),
-        ("ultimate asi loader", "Every .asi plugin in the game folder will not load."),
-        ("asi loader", "Every .asi plugin in the game folder will not load."),
+        (
+            "reshade",  // not-prose: lowercase product matcher
+            () => CoreText.Get("LoaderIdentity_ReShade")),
+        (
+            "dlss enabler",  // not-prose: lowercase product matcher
+            () => CoreText.Get("LoaderIdentity_DlssEnabler")),
+        (
+            "ultimate asi loader",  // not-prose: lowercase product matcher
+            () => CoreText.Get("LoaderIdentity_AsiPlugins")),
+        (
+            "asi loader",  // not-prose: lowercase product matcher
+            () => CoreText.Get("LoaderIdentity_AsiPlugins")),
     };
 
     /// <summary>How to name the row's DISPLAY, given what the file says about itself. Never the row's
@@ -34,7 +44,7 @@ public static class LoaderIdentity
     {
         var name = (fileName ?? "").Trim();
         var p = Clean(product);
-        if (p.Length == 0) return $"{name} (loader)";
+        if (p.Length == 0) return CoreText.Format("LoaderIdentity_Label_Unknown", name);
         var v = Clean(version);
         return v.Length == 0 ? $"{name} — {p}" : $"{name} — {p} {v}";
     }
@@ -46,14 +56,13 @@ public static class LoaderIdentity
     {
         var p = Clean(product);
         if (p.Length == 0)
-            return $"\"{fileName}\" is a loader other mods ride on. Several different loaders ship under "
-                   + "this filename, so 626 can't tell which one this is from the file alone — anything "
-                   + "depending on it will stop loading.";
+            return CoreText.Format("LoaderIdentity_Unidentified", fileName);
 
         var match = Known.FirstOrDefault(k => p.Contains(k.Product, StringComparison.OrdinalIgnoreCase));
+        var head = CoreText.Format("LoaderIdentity_IsProduct", fileName, p);
         return match.Product is null
-            ? $"\"{fileName}\" is {p}. Anything that rides on it will stop loading."
-            : $"\"{fileName}\" is {p}. {match.Consequence}";
+            ? head + " " + CoreText.Get("LoaderIdentity_NoGuess")
+            : head + " " + match.Consequence();
     }
 
     /// <summary>What a DLL says about itself, from its version resource. Empty for a file that

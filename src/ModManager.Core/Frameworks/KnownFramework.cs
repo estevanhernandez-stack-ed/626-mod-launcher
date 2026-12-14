@@ -30,7 +30,7 @@ public sealed record KnownFramework(
     {
         new KnownFramework(
             FrameworkId: "elden-mod-loader",
-            DisplayName: "Elden Mod Loader",
+            DisplayName: "Elden Mod Loader",  // not-prose: catalog name, matched by value
             Engine: "fromsoft",
             SteamAppId: "1245620",
             GetUrl: "https://www.nexusmods.com/eldenring/mods/117",
@@ -56,7 +56,7 @@ public sealed record KnownFramework(
             // its app id. Null app id makes Classify match on engine alone.
             SteamAppId: null,
             GetUrl: "https://github.com/UE4SS-RE/RE-UE4SS/releases",
-            Author: "RE-UE4SS team",
+            Author: "RE-UE4SS team",  // not-prose: catalog name, matched by value
             // Proxy DLL is an advisory HINT, not a signature: UE4SS ships the loader as dwmapi.dll OR
             // xinput1_3.dll OR d3d11.dll depending on release/game, so requiring one would miss variants.
             ZipFilenameHints: new[] { "ue4ss", "zdev", "dwmapi", "xinput1_3", "d3d11" },

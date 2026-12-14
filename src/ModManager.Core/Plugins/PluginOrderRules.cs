@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Plugins;
 
 public enum PluginGroup { Masters, Plugins }
@@ -22,10 +24,10 @@ public static class PluginOrderRules
     }
 
     public static string GroupRefusal(string plugin, string master)
-        => $"{plugin} is a regular plugin, so it loads after every master. 626 won't place it above {master}.";
+        => CoreText.Format("PluginOrder_GroupRefusal", plugin, master);
 
     public static string MasterRefusal(string plugin, string master)
-        => $"{plugin} needs {master}, so it has to load after it. 626 won't move it above {master}.";
+        => CoreText.Format("PluginOrder_MasterRefusal", plugin, master);
 
     public static string? Validate(IReadOnlyList<PluginFacts> order)
     {
