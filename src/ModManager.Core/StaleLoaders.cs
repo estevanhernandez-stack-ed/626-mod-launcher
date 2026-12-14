@@ -1,4 +1,5 @@
 using System.Globalization;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -29,11 +30,11 @@ public sealed record StaleLoaderReport(string? GameExePath, DateTime GameExeUtc,
     /// a verdict, because a fresh install of the game after the loader's download looks exactly like a
     /// patch. Local dates, because people compare them with what Explorer shows; the invariant culture is
     /// explicit although every project already runs with InvariantGlobalization.</summary>
-    public IReadOnlyList<string> Sentences => Loaders.Select(l =>
-        $"{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable "
-        + $"({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after "
-        + "a game patch; if the game has been patched since you installed it, update it before launching"
-        + (l.Url is null ? "." : $" ({l.Url}).")).ToList();
+    public IReadOnlyList<string> Sentences => Loaders.Select(l => l.Url is null
+        ? CoreText.Format("StaleLoader_Sentence_NoUrl", l.Name, Path.GetFileName(l.LoaderPath), Day(l.LoaderUtc),
+            Path.GetFileName(GameExePath), Day(GameExeUtc), l.Name)
+        : CoreText.Format("StaleLoader_Sentence_WithUrl", l.Name, Path.GetFileName(l.LoaderPath), Day(l.LoaderUtc),
+            Path.GetFileName(GameExePath), Day(GameExeUtc), l.Name, l.Url)).ToList();
 
     /// <summary>The chip's text, or null when there is nothing to say: no stale loader, or already marked
     /// checked against this executable.</summary>
@@ -104,7 +105,7 @@ public static class StaleLoaders
             ue4ss.GetUrl));
 
         // The DLL is what hooks the game; the launcher exe is the fallback when it is laid out differently.
-        var me2 = FrameworkDeps.Catalog.Single(d => d.Name == "Mod Engine 2");
+        var me2 = FrameworkDeps.Catalog.Single(d => d.Name == "Mod Engine 2"); // not-prose: a catalog name matched, never shown
         list.Add(new VersionLocked(me2.Name, new[] { "modengine2/bin/modengine2.dll", ModEngine2.LauncherExe },
             Array.Empty<string>(), me2.GetUrl, InModEngineFolder: true));
         return list;

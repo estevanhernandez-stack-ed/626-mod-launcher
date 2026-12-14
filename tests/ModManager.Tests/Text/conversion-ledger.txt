@@ -265,3 +265,35 @@ RestorePoint_Journal_Message	626 was closed in the middle of restoring {r.GameNa
 RestorePoint_Journal_Acknowledge	Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.
 # VanillaLaunch.cs
 Vanilla_StuckAfterFailure	{ex.Message} These didn't go back and are still set aside: {string.Join(", ", stuck)}.
+# GameShape.cs
+Shape_MissingDeclared	Declared mod location '{d.Path}' does not exist on disk ({d.Absolute}).
+# GameShape.cs
+Shape_MissingDeclaredCorrected	The game's definition corrected it from '{was}'.
+# GameShape.cs
+Shape_MissingDerived	The launcher's own '{d.Name}' folder is not on disk ({d.Absolute}) — the registration does not declare it and does not need to.
+# GameShape.cs
+Shape_PlayFolder	Mods resolve under the play folder '{playFolder}', not the game root — paths reported relative to the root will look wrong.
+# GameShape.cs
+Shape_LoaderPresent	Loader present: {string.Join(", ", loaders)} — sibling mods load from its folder, which the registration does not need to declare.
+# GameShape.cs
+Shape_LoaderChecked	The user marked loaders as checked against this build.
+# GameShape.cs
+Shape_NoMods	No mods detected for this game.
+# GameShape.cs
+Shape_AllDisabled	{modCount} mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.
+# GameShape.cs
+Shape_Aligned	Mods are where the registration says they are.
+# GameShape.cs
+Shape_Partial	Some mods are outside every declared location.
+# GameShape.cs
+Shape_Drift_ModEngine2	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_DirectInject	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_LooseRoot	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# GameShape.cs
+Shape_Drift_Scanner	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+# StaleLoaders.cs
+StaleLoader_Sentence_NoUrl	{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable ({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.
+# StaleLoaders.cs
+StaleLoader_Sentence_WithUrl	{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable ({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching ({l.Url}).

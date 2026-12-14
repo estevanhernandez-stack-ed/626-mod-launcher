@@ -1,4 +1,5 @@
 using ModManager.Core.LooseMods;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Discovery;
 
@@ -296,56 +297,48 @@ public sealed record GameShape
         {
             var leftover = StoredFolderLeftovers(d, gameRoot);
             if (leftover > 0)
-                notes.Add($"The registration's own '{d.CorrectedFrom}' folder holds {leftover} "
-                          + $"file{(leftover == 1 ? "" : "s")} the launcher no longer reads.");
+                notes.Add(CoreText.Plural("Shape_Leftover", leftover, d.CorrectedFrom));
         }
 
         foreach (var d in declared.Where(d => !d.Exists))
             notes.Add(d.Declared
-                ? $"Declared mod location '{d.Path}' does not exist on disk ({d.Absolute})."
-                  + (d.CorrectedFrom is { } was ? $" The game's definition corrected it from '{was}'." : "")
-                : $"The launcher's own '{d.Name}' folder is not on disk ({d.Absolute}) — the "
-                  + "registration does not declare it and does not need to.");
+                ? CoreText.Format("Shape_MissingDeclared", d.Path, d.Absolute)
+                  + (d.CorrectedFrom is { } was ? " " + CoreText.Format("Shape_MissingDeclaredCorrected", was) : "")
+                : CoreText.Format("Shape_MissingDerived", d.Name, d.Absolute));
 
         if (playFolder is not null && !PathEquals(playFolder, gameRoot))
-            notes.Add($"Mods resolve under the play folder '{playFolder}', not the game root — paths "
-                      + "reported relative to the root will look wrong.");
+            notes.Add(CoreText.Format("Shape_PlayFolder", playFolder));
 
         if (loaders.Count > 0)
-            notes.Add($"Loader present: {string.Join(", ", loaders)} — sibling mods load from its folder, "
-                      + "which the registration does not need to declare.");
+            notes.Add(CoreText.Format("Shape_LoaderPresent", string.Join(", ", loaders))); // the names joined in code: L6
 
         // A17. The same sentence the OLD LOADER chip shows. An agent gets it whether or not the user has
         // marked it checked, with that fact attached, so it can tell "not looked at" from "looked at".
         var checkedNow = stale.CheckedAgainst(loaderCheckedExeUtc);
         foreach (var sentence in stale.Sentences)
-            notes.Add(sentence + (checkedNow ? " The user marked loaders as checked against this build." : ""));
+            notes.Add(sentence + (checkedNow ? " " + CoreText.Get("Shape_LoaderChecked") : ""));
 
         notes.Add(alignment switch
         {
-            LocationAlignment.NoMods  => "No mods detected for this game.",
+            LocationAlignment.NoMods  => CoreText.Get("Shape_NoMods"),
             // Without this case the switch fell through to the drift arm and reported "all 0 file(s)
             // were found by the scanner lane" - a sentence about drift, for a game with no drift.
-            LocationAlignment.AllDisabled =>
-                $"{modCount} mod(s) are registered and none is currently placed on disk — every one is "
-                + "switched off and held aside. Not the same as having no mods, and nothing here is "
-                + "missing: enabling any of them puts its files back.",
-            LocationAlignment.Aligned => "Mods are where the registration says they are.",
-            LocationAlignment.Partial => "Some mods are outside every declared location.",
-            _ => $"No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were "
-                 + $"found by the {Describe(mechanism)} lane instead. This is drift, not damage: the mods "
-                 + "load normally; the registration simply describes a mechanism this install does not use.",
+            LocationAlignment.AllDisabled => CoreText.Format("Shape_AllDisabled", modCount),
+            LocationAlignment.Aligned => CoreText.Get("Shape_Aligned"),
+            LocationAlignment.Partial => CoreText.Get("Shape_Partial"),
+            _ => CoreText.Format(DriftKey(mechanism), roots.Sum(r => r.FileCount)),
         });
 
         return notes;
     }
 
-    private static string Describe(ListingMechanism m) => m switch
+    // One whole-sentence key per mechanism, the lane's name inside each value.
+    private static string DriftKey(ListingMechanism m) => m switch
     {
-        ListingMechanism.ModEngine2   => "Mod Engine 2 config",
-        ListingMechanism.DirectInject => "direct-inject",
-        ListingMechanism.LooseRoot    => "loose-root",
-        _                             => "scanner",
+        ListingMechanism.ModEngine2   => "Shape_Drift_ModEngine2",
+        ListingMechanism.DirectInject => "Shape_Drift_DirectInject",
+        ListingMechanism.LooseRoot    => "Shape_Drift_LooseRoot",
+        _                             => "Shape_Drift_Scanner",
     };
 
     /// <summary>Which root a mod's file paths are relative to — the lane that found it decides.</summary>
