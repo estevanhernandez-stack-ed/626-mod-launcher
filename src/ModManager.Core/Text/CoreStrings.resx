@@ -765,4 +765,25 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModRow_Detected" xml:space="preserve"><value>Detected: {0}</value></data>
   <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't turn it off.</value></data>
   <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't remove it.</value></data>
+  <data name="ModBrowse_InAppLabel" xml:space="preserve"><value>Find mods (in-app)</value></data>
+  <data name="ModBrowse_BrowserLabel" xml:space="preserve"><value>Find mods in browser</value></data>
+  <data name="ModBrowse_SignIn" xml:space="preserve"><value>Sign in to Nexus to browse this game's mods without leaving the launcher.</value></data>
+  <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>In-app browsing needs the Nexus plugin. Install it from Settings.</value></data>
+  <data name="ModBrowse_Available" xml:space="preserve"><value>Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.</value></data>
+  <data name="ModList_NoModLane" xml:space="preserve"><value>The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.</value></data>
+  <data name="ModList_NoGame" xml:space="preserve"><value>No game registered yet. Add one with + Game.</value></data>
+  <data name="ModList_NoMods" xml:space="preserve"><value>No mods here yet. Drop a mod archive on this window, or use + Add mods.</value></data>
+  <data name="ModList_NoMatchInMode" xml:space="preserve"><value>No {0} mods match "{1}". Clear the search, or switch the loadout back to All.</value></data>
+  <data name="ModList_NoMatch" xml:space="preserve"><value>No mods match "{0}".</value></data>
+  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
+  <data name="ModList_NoneMarked_other" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
+  <data name="ModList_NothingToShow" xml:space="preserve"><value>Nothing to show here.</value></data>
+  <data name="FrameworkOffer_Title" xml:space="preserve"><value>{0} is not installed</value></data>
+  <data name="FrameworkOffer_MayNeed" xml:space="preserve"><value>This mod may need {0}. If it does, it will not load until {0} is installed.</value></data>
+  <data name="FrameworkOffer_Needs" xml:space="preserve"><value>Mods that need {0} will not load until it is installed.</value></data>
+  <data name="FrameworkOffer_TitleNameless" xml:space="preserve"><value>this framework is not installed</value></data>
+  <data name="FrameworkOffer_MayNeedNameless" xml:space="preserve"><value>This mod may need this framework. If it does, it will not load until this framework is installed.</value></data>
+  <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>Mods that need this framework will not load until it is installed.</value></data>
+  <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>I already have the file</value></data>
+  <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>Get it</value></data>
 </root>

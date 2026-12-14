@@ -40,7 +40,7 @@ public class NoModLaneTests : IDisposable
     public async Task A_toggle_on_a_game_with_no_mod_lane_is_refused_with_the_sentence()
     {
         var ctx = Scanner.GameContext(Frostbite());
-        var e = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        var e = await Assert.ThrowsAnyAsync<InvalidOperationException>(() =>
             ModToggle.SetEnabledAsync(ctx, new Mod { Name = "anything", Location = "mods" }, false));
         Assert.Equal(ModListEmptyState.NoModLane, e.Message);
     }

@@ -2487,7 +2487,7 @@ public sealed partial class MainWindow : Window
     // drag caption is a one-line tooltip — every other caption here is a short phrase (23-34 chars).
     // Only the first sentence fits that register; the rest is detail the empty state already carries
     // once the drop is refused and the user looks at the mod list itself (F9).
-    private static readonly string NoModLaneDragCaption =
+    private static string NoModLaneDragCaption =>
         ModManager.Core.ModListEmptyState.NoModLane.Split('.')[0] + ".";
 
     private void OnDragOver(object sender, DragEventArgs e)

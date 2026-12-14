@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 // Wave 8. Three rules that share one habit: the app went quiet exactly where it had something useful
@@ -49,11 +51,11 @@ public static class ModBrowseRules
 {
     /// <summary>The in-app door. Paired with <see cref="BrowserLabel"/> — the two are told apart by
     /// where they LAND, which is the thing a person actually needs to know before clicking.</summary>
-    public const string InAppLabel = "Find mods (in-app)";
+    public static string InAppLabel => CoreText.Get("ModBrowse_InAppLabel");
 
     /// <summary>The out-of-app door, unchanged in behaviour and finally distinguishable. It read
     /// "Find mods" next to a button reading "Browse Nexus", and neither said which one left the app.</summary>
-    public const string BrowserLabel = "Find mods in browser";
+    public static string BrowserLabel => CoreText.Get("ModBrowse_BrowserLabel");
 
     public static BrowseAffordance For(bool connected, bool catalogCapable, bool hasDomain)
     {
@@ -64,16 +66,16 @@ public static class ModBrowseRules
 
         if (!connected)
             return new BrowseAffordance(true, InAppLabel,
-                "Sign in to Nexus to browse this game's mods without leaving the launcher.",
+                CoreText.Get("ModBrowse_SignIn"),
                 CanBrowse: false, BrowseRemedy.ConnectNexus);
 
         if (!catalogCapable)
             return new BrowseAffordance(true, InAppLabel,
-                "In-app browsing needs the Nexus plugin. Install it from Settings.",
+                CoreText.Get("ModBrowse_NeedsPlugin"),
                 CanBrowse: false, BrowseRemedy.InstallPlugin);
 
         return new BrowseAffordance(true, InAppLabel,
-            "Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.",
+            CoreText.Get("ModBrowse_Available"),
             CanBrowse: true, BrowseRemedy.None);
     }
 }
@@ -99,13 +101,11 @@ public static class ModBrowseRules
 public static class ModListEmptyState
 {
     /// <summary>Said where the list would otherwise invite a drop: this game has no mod lane.</summary>
-    public const string NoModLane =
-        "The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. "
-        + "Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.";
+    public static string NoModLane => CoreText.Get("ModList_NoModLane");
 
     public static string? MessageFor(bool hasGame, int totalRows, int visibleRows, string? search, string? mode, bool noModLane = false)
     {
-        if (!hasGame) return "No game registered yet. Add one with + Game.";
+        if (!hasGame) return CoreText.Get("ModList_NoGame");
         if (visibleRows > 0) return null;
         if (noModLane && totalRows == 0) return NoModLane;
 
@@ -115,22 +115,22 @@ public static class ModListEmptyState
         // Nothing is installed. The most important empty state in the app, and the one that rendered
         // as nothing at all.
         if (totalRows == 0)
-            return "No mods here yet. Drop a mod archive on this window, or use + Add mods.";
+            return CoreText.Get("ModList_NoMods");
 
         // Mods exist; the view is hiding them. Say which control did it, and how to undo it — a person
         // who filtered by accident is looking at what appears to be an empty install.
         if (query.Length > 0 && m is not null)
-            return $"No {m} mods match \"{query}\". Clear the search, or switch the loadout back to All.";
+            return CoreText.Format("ModList_NoMatchInMode", m, query);
 
         if (query.Length > 0)
-            return $"No mods match \"{query}\".";
+            return CoreText.Format("ModList_NoMatch", query);
 
         if (m is not null)
-            return $"None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.";
+            return CoreText.Plural("ModList_NoneMarked", totalRows, m);
 
         // Rows exist and none are visible, with no filter to blame. Not reachable through the UI
         // today; still says something rather than nothing, because a blank list reads as broken.
-        return "Nothing to show here.";
+        return CoreText.Get("ModList_NothingToShow");
     }
 
     /// <summary>The segment label, or null for "all" / unset — the states that are not filtering.</summary>
@@ -177,23 +177,35 @@ public static class FrameworkOfferRules
     public static FrameworkOffer For(string frameworkName, string? getUrl, bool soft)
     {
         var name = (frameworkName ?? "").Trim();
-        if (name.Length == 0) name = "this framework";
+        var nameless = name.Length == 0;
 
         // "MAY NEED" on the row is a hint, not an assertion — the launcher is not certain this mod
         // needs it. Saying "will not load" there would be a lie, and the kind that makes someone
         // install something they did not need.
-        var consequence = soft
-            ? $"This mod may need {name}. If it does, it will not load until {name} is installed."
-            : $"Mods that need {name} will not load until it is installed.";
+        string title, consequence;
+        if (nameless)
+        {
+            title = CoreText.Get("FrameworkOffer_TitleNameless");
+            consequence = soft
+                ? CoreText.Get("FrameworkOffer_MayNeedNameless")
+                : CoreText.Get("FrameworkOffer_NeedsNameless");
+        }
+        else
+        {
+            title = CoreText.Format("FrameworkOffer_Title", name);
+            consequence = soft
+                ? CoreText.Format("FrameworkOffer_MayNeed", name)
+                : CoreText.Format("FrameworkOffer_Needs", name);
+        }
 
         return new FrameworkOffer(
-            Title: name + " is not installed",
+            Title: title,
             Consequence: consequence,
             // Always true: the install path is the same one a drop uses, and it exists for every
             // framework in the catalog. The dialog is not offering a new capability, it is pointing at
             // the one the window has had all along.
             CanInstallHere: true,
-            InstallLabel: "I already have the file",
-            GetLabel: SafeUrl.IsHttpUrl(getUrl) ? "Get it" : null);
+            InstallLabel: CoreText.Get("FrameworkOffer_InstallLabel"),
+            GetLabel: SafeUrl.IsHttpUrl(getUrl) ? CoreText.Get("FrameworkOffer_GetLabel") : null);
     }
 }

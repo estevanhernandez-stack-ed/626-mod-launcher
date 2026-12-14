@@ -687,3 +687,21 @@ LooseScan_EvidenceProxy	proxy loader DLL in game root
 # BaseGameFiles.cs
 BaseGameFiles_TurnOffRefused	{file} is part of the game, so 626 won't turn it off.
 BaseGameFiles_RemoveRefused	{file} is part of the game, so 626 won't remove it.
+# SayWhatYouCanDo.cs
+ModBrowse_InAppLabel	Find mods (in-app)
+ModBrowse_BrowserLabel	Find mods in browser
+ModBrowse_SignIn	Sign in to Nexus to browse this game's mods without leaving the launcher.
+ModBrowse_NeedsPlugin	In-app browsing needs the Nexus plugin. Install it from Settings.
+ModBrowse_Available	Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.
+ModList_NoModLane	The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.
+ModList_NoGame	No game registered yet. Add one with + Game.
+ModList_NoMods	No mods here yet. Drop a mod archive on this window, or use + Add mods.
+ModList_NoMatchInMode	No {m} mods match \"{query}\". Clear the search, or switch the loadout back to All.
+ModList_NoMatch	No mods match \"{query}\".
+ModList_NoneMarked_one	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
+ModList_NoneMarked_other	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
+ModList_NothingToShow	Nothing to show here.
+FrameworkOffer_MayNeed	This mod may need {name}. If it does, it will not load until {name} is installed.
+FrameworkOffer_Needs	Mods that need {name} will not load until it is installed.
+FrameworkOffer_InstallLabel	I already have the file
+FrameworkOffer_GetLabel	Get it
