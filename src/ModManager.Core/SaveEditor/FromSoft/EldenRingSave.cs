@@ -181,12 +181,12 @@ public static class EldenRingSave
     /// 1. The target slot's active flag must be 1 — refuses to edit an empty slot to avoid
     ///    creating a phantom character (active header / no real body).
     /// 2. The GA-items table is walked to discover the slot's magic anchor; if the walk
-    ///    produces an offset outside the slot body we throw <see cref="InvalidDataException"/>
+    ///    produces an offset outside the slot body we throw <see cref="CoreInvalidDataException"/> (an IOException)
     ///    rather than write garbage at a wrong anchor.
     /// 3. After the atomic write, the file is re-read and the touched fields are verified
     ///    against the edit, while every byte OUTSIDE the touched ranges (runes, 8 stats, name
     ///    region, slot MD5, save-header MD5) must be byte-identical to the pre-edit slot. Any
-    ///    drift throws <see cref="InvalidDataException"/> — the snapshot taken by the caller
+    ///    drift throws <see cref="CoreInvalidDataException"/> (an IOException) — the snapshot taken by the caller
     ///    is the user's line back.</summary>
     public static void WriteEdit(string savePath, int slotIndex, CharacterEdit edit)
     {
@@ -283,7 +283,7 @@ public static class EldenRingSave
     /// </list>
     ///
     /// If the resulting anchor would put VIG outside the slot body, throws
-    /// <see cref="InvalidDataException"/> — that's the "unknown handle type" failure mode and we
+    /// <see cref="CoreInvalidDataException"/> (an IOException) — that's the "unknown handle type" failure mode and we
     /// fail loud instead of writing garbage at a wrong anchor.
     ///
     /// Public so diagnostic tooling and tests can verify the walk against known fixtures.</summary>
@@ -330,7 +330,7 @@ public static class EldenRingSave
     /// <summary>Post-write validation. Re-reads the file, re-parses the touched slot, confirms
     /// every edited field landed, and byte-compares the slot body against <paramref name="preSlot"/>
     /// masking out the touched ranges (runes / 8 stats at the discovered anchor). Throws
-    /// <see cref="InvalidDataException"/> with a diff location on any drift.</summary>
+    /// <see cref="CoreInvalidDataException"/> (an IOException) with a diff location on any drift.</summary>
     private static void VerifyPostWrite(string savePath, int slotIndex, CharacterEdit edit, byte[] preSlot, int magicOffset)
     {
         var verifyBytes = File.ReadAllBytes(savePath);

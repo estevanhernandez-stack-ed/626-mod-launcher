@@ -18,7 +18,7 @@ public sealed record Bnd4Entry(string Name, long DataOffset, long DataSize);
 /// (e.g. <c>0x019003B0</c> for the save-header section). A future patch that adds an entry
 /// (the DLC already did this — <c>USER_DATA012</c>) would shift the layout and silently corrupt
 /// saves. Looking sections up by NAME instead survives layout shifts; a renamed save header
-/// fails loud with a clear <see cref="InvalidDataException"/> listing the names that WERE found.
+/// fails loud with a clear <see cref="CoreInvalidDataException"/> (an IOException) listing the names that WERE found.
 ///
 /// Two entry strides are supported:
 /// <list type="bullet">
@@ -69,7 +69,7 @@ public static class Bnd4Reader
 
     /// <summary>
     /// Walk the BND4 file table and return one <see cref="Bnd4Entry"/> per file, in file-table
-    /// order. Throws <see cref="InvalidDataException"/> on any malformed read: missing magic,
+    /// order. Throws <see cref="CoreInvalidDataException"/> (an IOException) on any malformed read: missing magic,
     /// truncated header, <c>file_count</c> too large for the buffer, entry offsets outside the
     /// buffer, or a name that runs past the end of the buffer without a UTF-16 null terminator.
     /// </summary>
@@ -164,7 +164,7 @@ public static class Bnd4Reader
     /// <summary>
     /// Return the entry whose <see cref="Bnd4Entry.Name"/> matches <paramref name="name"/>
     /// (ordinal, case-sensitive — BND4 names are stable identifiers like <c>USER_DATA011</c>).
-    /// Throws <see cref="InvalidDataException"/> with the list of names that WERE found when
+    /// Throws <see cref="CoreInvalidDataException"/> (an IOException) with the list of names that WERE found when
     /// no match exists, so callers can log exactly what shifted in a future patch.
     /// </summary>
     public static Bnd4Entry GetByName(IReadOnlyList<Bnd4Entry> entries, string name)
@@ -186,7 +186,7 @@ public static class Bnd4Reader
 
     /// <summary>
     /// Read a UTF-16LE null-terminated string starting at <paramref name="nameOffset"/>. The
-    /// terminator is the first 0x0000 16-bit code unit. Throws <see cref="InvalidDataException"/>
+    /// terminator is the first 0x0000 16-bit code unit. Throws <see cref="CoreInvalidDataException"/> (an IOException)
     /// if the offset is outside the buffer or the scan reaches the end without finding a
     /// terminator.
     /// </summary>
