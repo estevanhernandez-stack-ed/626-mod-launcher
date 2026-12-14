@@ -68,6 +68,17 @@ public class TransportEnglishPinsTests
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)).Headline);
     }
 
+    [Fact]
+    public void Headline_with_one_game_and_a_backup_date_is_singular_with_the_backed_up_clause()
+    {
+        // The machine's zone, as above: a clean-room stamp, never ProfileReportText.WhenMade.
+        var made = TimeZoneInfo.ConvertTimeFromUtc(new DateTime(2026, 8, 20, 12, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local)
+            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+
+        Assert.Equal($"1 game, 1 file (512 B), backed up {made}. You already have all of them.",
+            Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512)).Headline);
+    }
+
     [Theory]
     [InlineData(1, 1, "2 games, 2 files (1 KB). 1 of them is set up here; 1 is waiting on the game.")]
     [InlineData(1, 2, "3 games, 3 files (1.5 KB). 1 of them is set up here; 2 are waiting on the game.")]
