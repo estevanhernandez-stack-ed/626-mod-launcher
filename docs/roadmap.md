@@ -85,6 +85,9 @@ L2. **Core stops writing sentences.** `L`
     PR 7c, `docs/superpowers/plans/2026-12-14-l2-pr7c-profiles.md`: the profile report, the restore summary, save
     bundles, the held backup, the personal-data notice, the contrast warning, the bulk snapshot, the tool registry and
     the archive reader read the table. The fence stands at 147 lines in 31 files.
+    PR 8a, `docs/superpowers/plans/2026-12-14-l2-pr8a-mod-rows.md`: the tree text, the library and loose-root row
+    descriptions, the "Detected" line and the base-game-file refusal read the table. The fence stands at 101 lines in
+    26 files. PR 8b (browse door, empty states, hints, library check) follows.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`
