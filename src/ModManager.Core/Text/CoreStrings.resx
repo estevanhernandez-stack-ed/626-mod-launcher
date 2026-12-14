@@ -256,6 +256,43 @@
   <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the Program Files folder), so 626 didn't touch it</value></data>
   <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the ProgramData folder), so 626 didn't touch it</value></data>
   <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>it was still on after the turn-off</value></data>
+  <data name="Engine_UncopyableName" xml:space="preserve"><value>"{0}" has a name Windows can only reach exactly, so it can't be copied safely</value></data>
+  <data name="Engine_ChecksumIntoRestorePoint" xml:space="preserve"><value>checksum mismatch copying "{0}" into the restore point</value></data>
+  <data name="Engine_ChecksumAfterCopyBack" xml:space="preserve"><value>checksum mismatch after copying "{0}" back</value></data>
+  <data name="Engine_Reason_PathOutsideDataFolder" xml:space="preserve"><value>its copy in the restore point names a path outside the data folder ("{0}"); nothing was restored for it</value></data>
+  <data name="Engine_Reason_CopyMissing" xml:space="preserve"><value>its copy in the restore point is missing "{0}"; nothing was restored for it</value></data>
+  <data name="Engine_Reason_CopyDamaged" xml:space="preserve"><value>its copy in the restore point is damaged (checksum mismatch on "{0}"); nothing was restored for it</value></data>
+  <data name="Engine_Reason_CouldntPutBack" xml:space="preserve"><value>its copy couldn't be put back into the data folder ({0}); nothing was restored for it</value></data>
+  <data name="Engine_Reason_AlreadyOnDifferentCopy" xml:space="preserve"><value>already on (a different copy), so 626 left it as it is</value></data>
+  <data name="Engine_Reason_DifferentCopy" xml:space="preserve"><value>the data folder holds a different copy than the restore point, so 626 left it as it is</value></data>
+  <data name="Engine_Reason_BanRiskLeftOff" xml:space="preserve"><value>this game carries a ban risk, so 626 won't turn mods on without your say-so. Turn them on from the launcher, which asks first.</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_one" xml:space="preserve"><value>{0} file(s) no mod claims</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_other" xml:space="preserve"><value>{0} file(s) no mod claims</value></data>
+  <data name="Engine_Reason_SomeFilesDidntComeBack" xml:space="preserve"><value>some of its files didn't come back from the restore point, so 626 left it off</value></data>
+  <data name="Engine_Reason_DidntComeBackOn" xml:space="preserve"><value>it didn't come back on</value></data>
+  <data name="Engine_Reason_PluginsTxtCopyMissing" xml:space="preserve"><value>Plugins.txt: the restore point's copy is missing.</value></data>
+  <data name="Engine_Reason_PluginsTxtNotSupported" xml:space="preserve"><value>Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.</value></data>
+  <data name="Engine_Reason_PluginsTxtMismatch" xml:space="preserve"><value>Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.</value></data>
+  <data name="Engine_Reason_PluginsTxtError" xml:space="preserve"><value>Plugins.txt: {0}</value></data>
+  <data name="Engine_Reason_PluginsTxtNoAdd" xml:space="preserve"><value>Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({0})</value></data>
+  <data name="Remainder_Reason_KeptForBanRisk" xml:space="preserve"><value>kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment</value></data>
+  <data name="Remainder_Reason_PathOutside" xml:space="preserve"><value>its path is outside the game folder, so it was refused</value></data>
+  <data name="Remainder_Reason_NotModFolder" xml:space="preserve"><value>it isn't in a folder 626 knows holds only mods now, so it was left in your restore point at {0}</value></data>
+  <data name="Remainder_Reason_NowALink" xml:space="preserve"><value>"{0}" is now a link to somewhere else, so 626 won't write through it</value></data>
+  <data name="Remainder_Reason_DifferentFileInPlace" xml:space="preserve"><value>a different file is in its place now, so 626 left that file as it is</value></data>
+  <data name="Remainder_Reason_MissingFromRestorePoint" xml:space="preserve"><value>it is missing from the restore point</value></data>
+  <data name="Remainder_Reason_CopyDamaged" xml:space="preserve"><value>its copy in the restore point is damaged (checksum mismatch)</value></data>
+  <data name="Remainder_ChecksumAfterCopy" xml:space="preserve"><value>checksum mismatch after the copy</value></data>
+  <data name="Remainder_Reason_CouldntBePutBack" xml:space="preserve"><value>couldn't be put back ({0})</value></data>
+  <data name="Overlay_FrameworksKeptForBanRisk" xml:space="preserve"><value>this game carries a ban risk, so 626 left its mod loader files as they are. Put them back from the launcher, which asks first.</value></data>
+  <data name="Overlay_PlayVanillaOn" xml:space="preserve"><value>Play vanilla is on for this game (626 stepped some mod loader files aside), so 626 left its mod loader files as they are.</value></data>
+  <data name="Overlay_NotInstalledNow" xml:space="preserve"><value>{0} isn't installed now, so 626 didn't put it back.</value></data>
+  <data name="Overlay_UpdatedSince" xml:space="preserve"><value>{0} was installed or updated since the snapshot, so 626 left its files as they are.</value></data>
+  <data name="Overlay_LivesElsewhere" xml:space="preserve"><value>{0} now lives somewhere else, so 626 left its files as they are.</value></data>
+  <data name="Overlay_SwitchedOff" xml:space="preserve"><value>{0} is switched off, so 626 left its files as they are.</value></data>
+  <data name="Overlay_FileEscapesInstallRoot" xml:space="preserve"><value>Restore refused: framework file "{0}" escapes the install root.</value></data>
+  <data name="Overlay_ReplacedWhole" xml:space="preserve"><value>{0} couldn't be merged with the snapshot's copy, so 626 replaced it whole. Anything added to it since the snapshot is only in the copy saved before this restore.</value></data>
+  <data name="Overlay_VerifyFailed" xml:space="preserve"><value>Restore verify failed copying "{0}".</value></data>
   <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 didn't turn off any mods here.</value></data>
   <data name="OffBoarding_WhatHappened_NoneOff_Moved_one" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other file from the mod folders into your restore point.</value></data>
   <data name="OffBoarding_WhatHappened_NoneOff_Moved_other" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other files from the mod folders into your restore point.</value></data>

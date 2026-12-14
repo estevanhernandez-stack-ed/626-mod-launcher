@@ -219,3 +219,41 @@ RestorePoint_Kind_NoteFailed	Couldn't note the restore first, so nothing was res
 RestorePoint_Kind_FinishFailed	626 couldn't finish the restore: {e.Message} Your setup from before it is saved as {undo}; restore that to go back to where you were.
 RestorePoint_Kind_NoteLine	{ga.GameName}: {n}
 RestorePoint_Kind_UndoSaved	Your setup from before this restore is saved as {undo}. Restore it to go back.
+# RestorePointEngine.cs
+Engine_UncopyableName	\"{x.Rel}\" has a name Windows can only reach exactly, so it can't be copied safely
+Engine_ChecksumIntoRestorePoint	checksum mismatch copying \"{rel}\" into the restore point
+Engine_Reason_PathOutsideDataFolder	its copy in the restore point names a path outside the data folder (\"{f.Rel}\"); nothing was restored for it
+Engine_Reason_CopyMissing	its copy in the restore point is missing \"{f.Rel}\"; nothing was restored for it
+Engine_Reason_CopyDamaged	its copy in the restore point is damaged (checksum mismatch on \"{f.Rel}\"); nothing was restored for it
+Engine_ChecksumAfterCopyBack	checksum mismatch after copying \"{f.Rel}\" back
+Engine_Reason_CouldntPutBack	its copy couldn't be put back into the data folder ({e.Message}); nothing was restored for it
+Engine_Reason_AlreadyOnDifferentCopy	already on (a different copy), so 626 left it as it is
+Engine_Reason_DifferentCopy	the data folder holds a different copy than the restore point, so 626 left it as it is
+Engine_Reason_BanRiskLeftOff	this game carries a ban risk, so 626 won't turn mods on without your say-so. Turn them on from the launcher, which asks first.
+Engine_Reason_SomeFilesDidntComeBack	some of its files didn't come back from the restore point, so 626 left it off
+Engine_Reason_DidntComeBackOn	it didn't come back on
+Engine_Reason_PluginsTxtCopyMissing	Plugins.txt: the restore point's copy is missing.
+Engine_Reason_PluginsTxtNotSupported	Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.
+Engine_Reason_PluginsTxtMismatch	Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.
+Engine_Reason_PluginsTxtError	Plugins.txt: {e.Message}
+Engine_Reason_PluginsTxtNoAdd	Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({e.Message})
+# RestorePointRemainder.cs
+Remainder_Reason_KeptForBanRisk	kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment
+Remainder_Reason_PathOutside	its path is outside the game folder, so it was refused
+Remainder_Reason_NotModFolder	it isn't in a folder 626 knows holds only mods now, so it was left in your restore point at {Path.Combine(gameArchiveDir, RemainderDirName, f.Rel)}
+Remainder_Reason_NowALink	\"{Rel(gameRootNorm, link)}\" is now a link to somewhere else, so 626 won't write through it
+Remainder_Reason_DifferentFileInPlace	a different file is in its place now, so 626 left that file as it is
+Remainder_Reason_MissingFromRestorePoint	it is missing from the restore point
+Remainder_Reason_CopyDamaged	its copy in the restore point is damaged (checksum mismatch)
+Remainder_ChecksumAfterCopy	checksum mismatch after the copy
+Remainder_Reason_CouldntBePutBack	couldn't be put back ({e.Message})
+# RestorePointOverlay.cs
+Overlay_FrameworksKeptForBanRisk	this game carries a ban risk, so 626 left its mod loader files as they are. Put them back from the launcher, which asks first.
+Overlay_PlayVanillaOn	Play vanilla is on for this game (626 stepped some mod loader files aside), so 626 left its mod loader files as they are.
+Overlay_NotInstalledNow	{fw.DisplayName} isn't installed now, so 626 didn't put it back.
+Overlay_UpdatedSince	{fw.DisplayName} was installed or updated since the snapshot, so 626 left its files as they are.
+Overlay_LivesElsewhere	{fw.DisplayName} now lives somewhere else, so 626 left its files as they are.
+Overlay_SwitchedOff	{fw.DisplayName} is switched off, so 626 left its files as they are.
+Overlay_FileEscapesInstallRoot	Restore refused: framework file \"{rel}\" escapes the install root.
+Overlay_ReplacedWhole	{rel} couldn't be merged with the snapshot's copy, so 626 replaced it whole. Anything added to it since the snapshot is only in the copy saved before this restore.
+Overlay_VerifyFailed	Restore verify failed copying \"{Path.GetFileName(src)}\".

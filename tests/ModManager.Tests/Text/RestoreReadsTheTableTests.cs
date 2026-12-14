@@ -165,9 +165,9 @@ public class RestoreReadsTheTableTests : IDisposable
     }
 
     [Theory]
-    [InlineData(1, "[Loose Game: \"mods\\loose1.txt\" was not put back: it is missing from the restore point]")]
-    [InlineData(2, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\" were not put back: it is missing from the restore point]")]
-    [InlineData(6, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\", \"mods\\loose3.txt\", \"mods\\loose4.txt\", \"mods\\loose5.txt\" [and 1 more] were not put back: it is missing from the restore point]")]
+    [InlineData(1, "[Loose Game: \"mods\\loose1.txt\" was not put back: [it is missing from the restore point]]")]
+    [InlineData(2, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\" were not put back: [it is missing from the restore point]]")]
+    [InlineData(6, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\", \"mods\\loose3.txt\", \"mods\\loose4.txt\", \"mods\\loose5.txt\" [and 1 more] were not put back: [it is missing from the restore point]]")]
     public async Task The_grouped_not_put_back_line_reads_the_table_at_one_two_and_six_names(int count, string expected)
     {
         var g = LooseFilesGame(count);

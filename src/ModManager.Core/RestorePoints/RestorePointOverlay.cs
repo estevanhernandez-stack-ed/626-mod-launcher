@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using ModManager.Core.Frameworks;
@@ -11,9 +12,7 @@ public sealed record OverlayPlan(IReadOnlyList<string> Notes, IReadOnlyList<(str
 public static partial class RestorePointEngine
 {
     /// <summary>Why <see cref="PlanOverlay"/> plans no framework file on a ban-risk game.</summary>
-    public const string FrameworksKeptForBanRisk =
-        "this game carries a ban risk, so 626 left its mod loader files as they are. "
-        + "Put them back from the launcher, which asks first.";
+    public static string FrameworksKeptForBanRisk => CoreText.Get("Overlay_FrameworksKeptForBanRisk");
 
     // What an overlay restore puts back from a snapshot's data folder: an ALLOW-LIST, in the way Safe Clear's
     // turn-off scope is one (a list of exclusions is a list someone has to remember to extend). These are the
@@ -81,7 +80,7 @@ public static partial class RestorePointEngine
         { notes.Add(FrameworksKeptForBanRisk); return new OverlayPlan(notes, writes); }
         if (File.Exists(VanillaStashStore.PathFor(liveCtx.DataDir)))
         {
-            notes.Add("Play vanilla is on for this game (626 stepped some mod loader files aside), so 626 left its mod loader files as they are.");
+            notes.Add(CoreText.Get("Overlay_PlayVanillaOn"));
             return new OverlayPlan(notes, writes);
         }
 
@@ -93,19 +92,19 @@ public static partial class RestorePointEngine
             if (!Directory.Exists(capturedAbs)) continue;
             var now = live.FirstOrDefault(l => string.Equals(l.FrameworkId, fw.FrameworkId, StringComparison.OrdinalIgnoreCase));
             if (now is null)
-            { notes.Add($"{fw.DisplayName} isn't installed now, so 626 didn't put it back."); continue; }
+            { notes.Add(CoreText.Format("Overlay_NotInstalledNow", fw.DisplayName)); continue; }
             if (fw.InstalledUtc is null || now.InstalledUtc.ToUniversalTime() != fw.InstalledUtc.Value.ToUniversalTime())
-            { notes.Add($"{fw.DisplayName} was installed or updated since the snapshot, so 626 left its files as they are."); continue; }
+            { notes.Add(CoreText.Format("Overlay_UpdatedSince", fw.DisplayName)); continue; }
             if (!SameFolder(now.InstallPath, fw.InstallPath))
-            { notes.Add($"{fw.DisplayName} now lives somewhere else, so 626 left its files as they are."); continue; }
+            { notes.Add(CoreText.Format("Overlay_LivesElsewhere", fw.DisplayName)); continue; }
             if (FrameworkRegistry.AnyProxyHeld(liveCtx.DataDir, now))
-            { notes.Add($"{fw.DisplayName} is switched off, so 626 left its files as they are."); continue; }
+            { notes.Add(CoreText.Format("Overlay_SwitchedOff", fw.DisplayName)); continue; }
 
             // The snapshot is untrusted input: every path in it is checked, whether or not it is written.
             var installFull = Path.GetFullPath(now.InstallPath);
             foreach (var rel in fw.InstalledFiles)
                 if (IsRooted(rel) || !PathGate.IsContained(rel, installFull))
-                    throw new InvalidOperationException($"Restore refused: framework file \"{rel}\" escapes the install root.");
+                    throw new CoreInvalidOperationException("Overlay_FileEscapesInstallRoot", [rel]);
 
             var listedNow = new HashSet<string>(now.InstalledFiles.Select(NormRel), StringComparer.OrdinalIgnoreCase);
             var forbidden = KnownFramework.Catalog
@@ -145,8 +144,7 @@ public static partial class RestorePointEngine
                 else
                 {
                     if (File.Exists(dest))
-                        notes.Add($"{rel} couldn't be merged with the snapshot's copy, so 626 replaced it whole. "
-                            + "Anything added to it since the snapshot is only in the copy saved before this restore.");
+                        notes.Add(CoreText.Format("Overlay_ReplacedWhole", rel));
                     CopyFileAtomic(src, dest, verifyHash: false);
                 }
             }
@@ -223,7 +221,7 @@ public static partial class RestorePointEngine
             File.Copy(src, tmp, overwrite: true);
             if (new FileInfo(tmp).Length != new FileInfo(src).Length
                 || (verifyHash && !string.Equals(FileTally.Sha256(tmp), FileTally.Sha256(src), StringComparison.OrdinalIgnoreCase)))
-                throw new IOException($"Restore verify failed copying \"{Path.GetFileName(src)}\".");
+                throw new CoreIOException("Overlay_VerifyFailed", [Path.GetFileName(src)]);
             File.Move(tmp, dest, overwrite: true);
         }
         catch
