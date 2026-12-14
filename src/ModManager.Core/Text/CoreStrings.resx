@@ -732,4 +732,24 @@ Settings -&gt; Restore points.</value></data>
   <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json is malformed: {0}</value></data>
   <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>Archive entry not found: {0}</value></data>
   <data name="ArchiveReader_DestExists" xml:space="preserve"><value>The file '{0}' already exists.</value></data>
+  <data name="ModTrees_MovingTip" xml:space="preserve"><value>626 turns these on and off with the mod.</value></data>
+  <data name="ModTrees_OffTip" xml:space="preserve"><value>626 turned these off with the mod. Turning it on puts them back.</value></data>
+  <data name="ModTrees_RowNotMovedTip" xml:space="preserve"><value>626 doesn't move this mod's files in these folders. They stay where they are, on or off.</value></data>
+  <data name="ModTrees_StillOnTip" xml:space="preserve"><value>These files didn't move when the mod was turned off. Turn it on and off again to move them.</value></data>
+  <data name="ModTrees_UnknownHeldTip" xml:space="preserve"><value>626 can't tell which folders these came from.</value></data>
+  <data name="ModTrees_UnreadableHeldTip" xml:space="preserve"><value>626 couldn't check whether this mod's other files are held here.</value></data>
+  <data name="ModTrees_AlsoOff" xml:space="preserve"><value>Also turned off in {0}</value></data>
+  <data name="ModTrees_AlsoHas" xml:space="preserve"><value>Also has files in {0}</value></data>
+  <data name="ModTrees_HeldIn" xml:space="preserve"><value>Some files are held in {0}.</value></data>
+  <data name="ModTrees_CouldntRead" xml:space="preserve"><value>626 couldn't read {0}.</value></data>
+  <data name="ModTrees_StillOnLine" xml:space="preserve"><value>Files in {0} are still on.</value></data>
+  <data name="ModTrees_StillOnDetail" xml:space="preserve"><value>Files in {0} didn't move when the mod was turned off. Turn it on and off again to move them.</value></data>
+  <data name="ModTrees_LeftoverHeld" xml:space="preserve"><value>{0} is on, but some of its files are still held in {1}. 626 couldn't tell where they go.</value></data>
+  <data name="ModTrees_LeftoverUnreadable" xml:space="preserve"><value>{0} is on, but 626 couldn't read {1} to check for leftover files.</value></data>
+  <data name="ModTrees_CantTellAll" xml:space="preserve"><value>Files in {0} stay where they are: 626 can't tell they belong only to this mod.</value></data>
+  <data name="ModTrees_CantTellSome" xml:space="preserve"><value>Some files in {0} stay where they are: 626 can't tell they belong only to this mod.</value></data>
+  <data name="ModTrees_OwnedAll_one" xml:space="preserve"><value>Files in {1} stay where they are: another tool manages that folder.</value></data>
+  <data name="ModTrees_OwnedAll_other" xml:space="preserve"><value>Files in {1} stay where they are: another tool manages those folders.</value></data>
+  <data name="ModTrees_OwnedSome_one" xml:space="preserve"><value>Some files in {1} stay where they are: another tool manages that folder.</value></data>
+  <data name="ModTrees_OwnedSome_other" xml:space="preserve"><value>Some files in {1} stay where they are: another tool manages those folders.</value></data>
 </root>
