@@ -34,13 +34,16 @@ public static class SafeClearSummary
         return CoreText.Get("SafeClear_Summary_RestoredHeading") + "\n\n" + string.Join("\n", real.Select(w => CoreText.Format("SafeClear_Summary_Bullet", w)));
     }
 
+    private const string StampFormat = "yyyyMMdd-HHmmss"; // not-prose: date format
+    private const string ShownFormat = "yyyy-MM-dd HH:mm"; // not-prose: date format
+
     private static string RestoreLine(string? timestamp)
     {
         if (string.IsNullOrWhiteSpace(timestamp))
             return CoreText.Get("SafeClear_Summary_NoRestorePoint");
 
-        return DateTime.TryParseExact(timestamp, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt) // not-prose: date format
-            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)) // not-prose: date format
+        return DateTime.TryParseExact(timestamp, StampFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
+            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString(ShownFormat, CultureInfo.InvariantCulture))
             : CoreText.Get("SafeClear_Summary_Saved"); // junk stamp: confirm it exists, never surface the raw value
     }
 

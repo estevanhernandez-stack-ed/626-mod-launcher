@@ -176,7 +176,9 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      `_other` both read "file(s)" (kept byte-identical), the capture refusal nested inside "Couldn't save your
      current setup first" (`RefusedReason`, Orch:626), `VanillaLaunch`'s `RestoreAsync` paths (~147, ~170) embedding
      `ex.Message` in a list joined in code, `TurnBackOn` passing `e.Message` / `o.Reason` as an opaque clause, and
-     the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture.
+     the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture. The six `ReplayGame` throws marked LOG
+     are log-only only while a failed undo-reset restore stays uncaught (it escapes `RestoreAsync` to the App's
+     unhandled-exception logger); the PR that catches and shows that failure keys them in the same change.
 4. **Discovery, identify, adoption, game shape** (done, `docs/superpowers/plans/2026-12-13-l2-pr4-discovery.md`):
    `GameShape`, `StaleLoaders`, `AdoptionReviewText`, `DiscoveryNameSearch`, `DiscoverySweep` and `IdentifyRunReport`
    read the table and left the fence, which stands at 573 lines in 89 files. The inline `n == 1 ? "" : "s"` plurals
