@@ -216,12 +216,28 @@ public static partial class RestorePointEngine
         return false;
     }
 
+    /// <summary>One kind of system folder: the two
+    /// whole sentences the manifest keeps for it, one for the folder's own note and one for a row inside it. A
+    /// sentence per kind, never a clause passed into another key.</summary>
+    internal sealed record SystemFolderKind(string NoteKey, string LeftAloneKey);
+
+    private static readonly SystemFolderKind SysContainsGame = new("Remainder_SystemFolder_ContainsGame", "Remainder_LeftAlone_SystemFolder_ContainsGame");
+    private static readonly SystemFolderKind SysWholeDrive = new("Remainder_SystemFolder_WholeDrive", "Remainder_LeftAlone_SystemFolder_WholeDrive");
+    private static readonly SystemFolderKind SysUserProfile = new("Remainder_SystemFolder_UserProfile", "Remainder_LeftAlone_SystemFolder_UserProfile");
+    private static readonly SystemFolderKind SysAppData = new("Remainder_SystemFolder_AppData", "Remainder_LeftAlone_SystemFolder_AppData");
+    private static readonly SystemFolderKind SysDocuments = new("Remainder_SystemFolder_Documents", "Remainder_LeftAlone_SystemFolder_Documents");
+    private static readonly SystemFolderKind SysDesktop = new("Remainder_SystemFolder_Desktop", "Remainder_LeftAlone_SystemFolder_Desktop");
+    private static readonly SystemFolderKind SysWindows = new("Remainder_SystemFolder_Windows", "Remainder_LeftAlone_SystemFolder_Windows");
+    private static readonly SystemFolderKind SysWindowsSystem = new("Remainder_SystemFolder_WindowsSystem", "Remainder_LeftAlone_SystemFolder_WindowsSystem");
+    private static readonly SystemFolderKind SysProgramFiles = new("Remainder_SystemFolder_ProgramFiles", "Remainder_LeftAlone_SystemFolder_ProgramFiles");
+    private static readonly SystemFolderKind SysProgramData = new("Remainder_SystemFolder_ProgramData", "Remainder_LeftAlone_SystemFolder_ProgramData");
+
     /// <summary>
-    /// A note on a location that is a system folder (an ancestor of the game, a drive, the profile and its
-    /// well-known folders, Windows, Program Files, ProgramData), or null. Only ever a NOTE: nothing decides on
-    /// it, because a list can't be complete (round 7). Ancestors are compared on real paths.
+    /// What kind of system folder this is (an ancestor of the game, a drive, the profile and its well-known
+    /// folders, Windows, Program Files, ProgramData), or null. Only ever a NOTE: nothing decides on it, because a
+    /// list can't be complete (round 7). Ancestors are compared on real paths.
     /// </summary>
-    internal static string? SystemFolderReason(GameContext c, string folder)
+    internal static SystemFolderKind? SystemFolder(GameContext c, string folder)
     {
         var full = RealPath.Final(folder);
         var root = RealPath.Final(c.GameRoot);
@@ -229,38 +245,38 @@ public static partial class RestorePointEngine
         // The game folder itself is never a "system folder", even when it is a drive root (G:\): it is the game.
         if (root is not null && string.Equals(root, full, StringComparison.OrdinalIgnoreCase)) return null;
         if (root is not null && RealPath.IsAtOrUnder(root, full))
-            return "it contains the game folder itself";
-        try { if (string.Equals(Path.TrimEndingDirectorySeparator(Path.GetPathRoot(full) ?? ""), Path.TrimEndingDirectorySeparator(full), StringComparison.OrdinalIgnoreCase)) return "it is a whole drive"; }
+            return SysContainsGame;
+        try { if (string.Equals(Path.TrimEndingDirectorySeparator(Path.GetPathRoot(full) ?? ""), Path.TrimEndingDirectorySeparator(full), StringComparison.OrdinalIgnoreCase)) return SysWholeDrive; }
         catch { }
-        foreach (var (sf, what) in SystemFolders)
+        foreach (var (sf, kind) in SystemFolders)
         {
             string? p;
             try { p = Environment.GetFolderPath(sf); } catch { continue; }
             if (string.IsNullOrEmpty(p) || RealPath.Final(p) is not { } sys) continue;
-            if (string.Equals(sys, full, StringComparison.OrdinalIgnoreCase)) return $"it is {what}";
+            if (string.Equals(sys, full, StringComparison.OrdinalIgnoreCase)) return kind;
         }
         return null;
     }
 
-    private static readonly (Environment.SpecialFolder Folder, string What)[] SystemFolders =
+    private static readonly (Environment.SpecialFolder Folder, SystemFolderKind Kind)[] SystemFolders =
     {
-        (Environment.SpecialFolder.UserProfile, "your user profile folder"),
-        (Environment.SpecialFolder.ApplicationData, "your AppData folder"),
-        (Environment.SpecialFolder.LocalApplicationData, "your AppData folder"),
-        (Environment.SpecialFolder.MyDocuments, "your Documents folder"),
-        (Environment.SpecialFolder.DesktopDirectory, "your Desktop folder"),
-        (Environment.SpecialFolder.Desktop, "your Desktop folder"),
-        (Environment.SpecialFolder.Windows, "the Windows folder"),
-        (Environment.SpecialFolder.System, "the Windows system folder"),
-        (Environment.SpecialFolder.ProgramFiles, "the Program Files folder"),
-        (Environment.SpecialFolder.ProgramFilesX86, "the Program Files folder"),
-        (Environment.SpecialFolder.CommonApplicationData, "the ProgramData folder"),
+        (Environment.SpecialFolder.UserProfile, SysUserProfile),
+        (Environment.SpecialFolder.ApplicationData, SysAppData),
+        (Environment.SpecialFolder.LocalApplicationData, SysAppData),
+        (Environment.SpecialFolder.MyDocuments, SysDocuments),
+        (Environment.SpecialFolder.DesktopDirectory, SysDesktop),
+        (Environment.SpecialFolder.Desktop, SysDesktop),
+        (Environment.SpecialFolder.Windows, SysWindows),
+        (Environment.SpecialFolder.System, SysWindowsSystem),
+        (Environment.SpecialFolder.ProgramFiles, SysProgramFiles),
+        (Environment.SpecialFolder.ProgramFilesX86, SysProgramFiles),
+        (Environment.SpecialFolder.CommonApplicationData, SysProgramData),
     };
 
     /// <summary>The note for a row vanilla leaves on because installing it put aside a file that was already
     /// there. True for a game file 626 replaced and for an update over an earlier copy alike (review r6, m-1).</summary>
     public const string ReplacedGameFileNote =
-        "still active: 626 kept an earlier copy of a file here; turning this off could leave the game without it";
+        "still active: 626 kept an earlier copy of a file here; turning this off could leave the game without it"; // not-prose: matched against manifests on disk
 
     /// <summary>Every file 626 put aside when installing over it: by full path, and by path relative to the
     /// location it was written into (so a game folder moved to another library still matches, r6 m-2).</summary>
@@ -393,7 +409,8 @@ public static partial class RestorePointEngine
     }
 
     // The sheet's words for a row left on because it is the game's: the pak wording for a pak, else the file one.
-    private static string BaseRowNote(GameContext c, Mod m) => HasBasePakFile(c, m) ? BasePakRowNote : BaseFileRowNote;
+    private static StoredText BaseRowText(GameContext c, Mod m)
+        => StoredText.Of(HasBasePakFile(c, m) ? "Remainder_BasePakRow" : "Remainder_BaseFileRow");
 
     // A loader row: what other mods load through. Turned off last, turned back on first.
     private static bool IsLoaderRow(Mod m) => m.IsLoader || m.Location == ProxyLoaderRows.LocationTag;
@@ -429,8 +446,28 @@ public static partial class RestorePointEngine
            ?? rows.FirstOrDefault(m => string.Equals(m.Name, cm.Name, StringComparison.OrdinalIgnoreCase));
 
     // The skip lands in the manifest as turnOffSkipped, so its reason is written in English whatever language the
-    // refusal was read in. (Storing the kind and data instead, and composing when shown, is L2 PR 3.)
-    internal static ClearSkip TurnOffSkip(string name, Exception e) => new(name, CoreTextLog.English(e));
+    // refusal was read in. A refusal that came from the table also stores its key and arguments, so the sheet can
+    // read it in the person's language; any other refusal stores English only. The key is kept only when its
+    // English reproduces the stored reason exactly.
+    internal static ClearSkip TurnOffSkip(string name, Exception e)
+    {
+        var english = CoreTextLog.English(e);
+        StoredText? text = null;
+        if (e is ICoreText keyed)
+        {
+            var candidate = StoredText.Of(keyed.TextKey,
+                keyed.TextArgs.Select(a => string.Format(EnglishFormat.Instance, "{0}", a)).ToArray());
+            try { if (candidate.English() == english) text = candidate; } catch (Exception) { /* a key this table can't compose: English only */ }
+        }
+        return new ClearSkip(name, english, text);
+    }
+
+    /// <summary>A mod the one listing at the end of the turn-off still found on.</summary>
+    internal static ClearSkip StillOnAfterTurnOff(string name)
+    {
+        var t = StoredText.Of("Engine_StillOnAfterTurnOff");
+        return new ClearSkip(name, t.English(), t);
+    }
 
     // Turn the sealed set off through the one write path. A refusal is recorded and the rest go on: vanilla
     // is best-effort, and the toggle rolls back its own partial move, so a refused mod is left as it was.
@@ -455,7 +492,7 @@ public static partial class RestorePointEngine
         var now = ModListing.Resolve(c.Game);
         foreach (var cm in set)
             if (!skips.Any(s => s.Name == cm.Name) && FindRow(now, cm) is { Enabled: true })
-                skips.Add(new ClearSkip(cm.Name, "it was still on after the turn-off"));
+                skips.Add(StillOnAfterTurnOff(cm.Name));
         return skips;
     }
 
@@ -994,8 +1031,8 @@ public static partial class RestorePointEngine
         var c = input.Context;
 
         if (Directory.Exists(Path.Combine(gameArchiveDir, "data")))
-            throw new InvalidOperationException(
-                $"Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.");
+            // A guard on the caller's own bug, caught by nothing: a plain InvalidOperationException, its sentence from the table.
+            throw new CoreInvalidOperationException("RestorePoint_ArchiveDirPopulated", [gameArchiveDir]);
 
         Directory.CreateDirectory(gameArchiveDir);
 

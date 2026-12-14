@@ -28,6 +28,11 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   and a tail key joined in code: a keyed exception carries one key, and a translator needs the whole sentence. A
   thrown plural goes through `CoreInvalidOperationException.Plural` or `HeldCopyCollisionException.Plural`, count
   first in the arguments.
+- A sentence a record must keep is a `StoredText` (key, string args, optional count) beside the English it stores:
+  the record's text field is `English()`'s output, the key rides next to it, and display shows `ShowOr(english)`, which
+  falls back to the stored English for a key this build doesn't know. The key is the kind: code that classifies a
+  record reads the key, and keeps the old English matchers for records written before the key existed.
+  `InPlaceNote`, `ClearSkip` and `PatchDayRecord.RestorePointErrorText` are the reference.
 - Never persist a composed sentence. Store the kind and data; compose when shown. Until a record stores kind and data,
   anything written to disk or the agent audit takes `CoreTextLog.English(ex)`, never `ex.Message`, so a German Windows
   never leaves a German restore point. `EnglishOnDiskTests` is the reference.

@@ -207,12 +207,17 @@ public static class PatchDay
     public static bool NeedsRestorePoint(PatchDayRecord record) => record.RestorePointId is null;
 
     public static PatchDayRecord WithRestorePoint(PatchDayRecord record, string restorePointId)
-        => record with { RestorePointId = restorePointId, RestorePointError = null };
+        => record with { RestorePointId = restorePointId, RestorePointError = null, RestorePointErrorText = null };
 
     /// <summary>Records why the snapshot could not be taken. The warning never depends on it. A saved
     /// snapshot is left alone: an error beside a good id would contradict itself.</summary>
-    public static PatchDayRecord WithRestorePointError(PatchDayRecord record, string reason)
-        => record.RestorePointId is null ? record with { RestorePointError = reason } : record;
+    /// <summary>The reason recorded when a capture failed without saying why.</summary>
+    public static ModManager.Core.Text.StoredText SnapshotNotWritten { get; } = ModManager.Core.Text.StoredText.Of("PatchDay_SnapshotNotWritten");
+
+    /// <remarks><paramref name="english"/> is the sentence older builds and the agent read; <paramref name="text"/> is
+    /// the same sentence as a key and data, null when it has none.</remarks>
+    public static PatchDayRecord WithRestorePointError(PatchDayRecord record, string english, ModManager.Core.Text.StoredText? text)
+        => record.RestorePointId is null ? record with { RestorePointError = english, RestorePointErrorText = text } : record;
 
     /// <summary>Bring my mods back, once the files are restored: the baseline moves to the build the record
     /// holds and the record clears, so the game returns to Quiet.</summary>

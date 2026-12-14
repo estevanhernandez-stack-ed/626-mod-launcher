@@ -59,6 +59,10 @@ L2. **Core stops writing sentences.** `L`
     2b, `docs/superpowers/plans/2026-12-13-l2-pr2b-intake.md`: intake's refusals, toggle failures and outcome reasons
     read the table, embedded failures stay English on disk through `CoreTextArg.MessageOf`, and skip reasons became
     named constants. `Scanner.cs` is off the fence. The fence stands at 875 lines in 105 files.
+    PR 3 split into 3a (persisted) and 3b (display-only). 3a, `docs/superpowers/plans/2026-12-13-l2-pr3a-persisted.md`:
+    restore-point reasons and Patch Day's stored error keep a key beside their English (`StoredText`), old manifests
+    still read by their English, and the off-boarding sheet reads the table. The fence stands at 747 lines in 103
+    files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

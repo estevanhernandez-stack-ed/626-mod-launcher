@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using ModManager.Core;
 using ModManager.Core.RestorePoints;
+using ModManager.Core.Text;
 
 namespace ModManager.Tests.RestorePoints;
 
@@ -115,7 +116,7 @@ public class SafeClearRound11Tests : IDisposable
         Directory.CreateDirectory(dataDir);
         var c = Scanner.GameContext(new GameEntry { Id = "dr2", GameName = "DR2", GameRoot = driveRoot, DataDir = dataDir });
 
-        Assert.Null(RestorePointEngine.SystemFolderReason(c, driveRoot!));
+        Assert.Null(RestorePointEngine.SystemFolder(c, driveRoot!));
     }
 
     // A subst drive resolves (GetFinalPathNameByHandle) to its backing folder, so the two tests above prove the
@@ -138,7 +139,7 @@ public class SafeClearRound11Tests : IDisposable
         Directory.CreateDirectory(dataDir);
         var c = Scanner.GameContext(new GameEntry { Id = "c", GameName = "C", GameRoot = sysRoot, DataDir = dataDir });
 
-        Assert.Null(RestorePointEngine.SystemFolderReason(c, sysRoot));   // the game, not "a whole drive"
+        Assert.Null(RestorePointEngine.SystemFolder(c, sysRoot));   // the game, not "a whole drive"
     }
 
     [Fact]
@@ -148,8 +149,9 @@ public class SafeClearRound11Tests : IDisposable
         var game = Path.Combine(common, "TheGame");
         Directory.CreateDirectory(game);
         var c = Scanner.GameContext(new GameEntry { Id = "a", GameName = "A", GameRoot = game, DataDir = Path.Combine(_root, "d") });
-        Assert.Equal("it contains the game folder itself", RestorePointEngine.SystemFolderReason(c, common));
-        Assert.Null(RestorePointEngine.SystemFolderReason(c, game));
+        Assert.Equal("not a mod folder: it contains the game folder itself, so 626 left it alone",
+            CoreText.FormatInvariant(RestorePointEngine.SystemFolder(c, common)!.NoteKey));
+        Assert.Null(RestorePointEngine.SystemFolder(c, game));
     }
 
     // ---- 2. Acknowledging an interrupted reset from a newer 626 ----

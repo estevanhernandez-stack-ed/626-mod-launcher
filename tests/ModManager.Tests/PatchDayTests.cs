@@ -307,10 +307,10 @@ public class PatchDayTests
     [Fact]
     public void WithRestorePointError_records_the_reason_but_never_over_a_saved_snapshot()
     {
-        Assert.Equal("disk full", PatchDay.WithRestorePointError(Rec(restore: null), "disk full").RestorePointError);
+        Assert.Equal("disk full", PatchDay.WithRestorePointError(Rec(restore: null), "disk full", null).RestorePointError);
 
         var kept = Rec(restore: "rp-1");
-        Assert.Same(kept, PatchDay.WithRestorePointError(kept, "disk full"));
+        Assert.Same(kept, PatchDay.WithRestorePointError(kept, "disk full", null));
     }
 
     [Fact]

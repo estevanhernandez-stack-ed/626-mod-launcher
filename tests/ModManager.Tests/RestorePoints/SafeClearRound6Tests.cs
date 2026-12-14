@@ -3,6 +3,7 @@ using System.Text.Json;
 using ModManager.Core;
 using ModManager.Core.Manifest;
 using ModManager.Core.RestorePoints;
+using ModManager.Core.Text;
 
 namespace ModManager.Tests.RestorePoints;
 
@@ -205,7 +206,7 @@ public class SafeClearRound6Tests : IDisposable
         var plan = RestorePointEngine.PlanVanillaRemainder(c, Array.Empty<ClearSkip>());
         Assert.Empty(plan.Files);
         Assert.Contains(plan.LeftInPlace, n => n.Reason.StartsWith(RestorePointEngine.SystemFolderPrefix));
-        Assert.NotNull(RestorePointEngine.SystemFolderReason(c, folder));
+        Assert.NotNull(RestorePointEngine.SystemFolder(c, folder));
     }
 
     [WindowsFact]
@@ -214,7 +215,7 @@ public class SafeClearRound6Tests : IDisposable
         var docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
         Assert.False(string.IsNullOrEmpty(docs));
         var c = Scanner.GameContext(new GameEntry { Id = "x", GameName = "X", GameRoot = Path.Combine(_root, "g"), DataDir = DataDir("x") });
-        Assert.Null(RestorePointEngine.SystemFolderReason(c, Path.Combine(docs, "Electronic Arts", "The Sims 4", "Mods")));
+        Assert.Null(RestorePointEngine.SystemFolder(c, Path.Combine(docs, "Electronic Arts", "The Sims 4", "Mods")));
     }
 
     // ---- m-a: ownership hardening ----

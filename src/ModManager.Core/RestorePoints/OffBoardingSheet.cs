@@ -1,36 +1,38 @@
 using System.Linq;
 using System.Text;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.RestorePoints;
 
 /// <summary>Renders the plain-text "how to launch your game after a reset" sheet. Pure string
 /// building — no filesystem, no network, no platform types. Leads with "your mods are preserved"
-/// so a missing source URL never implies a missing mod.</summary>
+/// so a missing source URL never implies a missing mod. Written in the UI language at the time it is written;
+/// every sentence comes from CoreStrings.</summary>
 public static class OffBoardingSheet
 {
     public static string Render(OffBoardingReport r)
     {
         var sb = new StringBuilder();
-        var title = $"How to launch {r.GameName} after resetting 626 Mod Launcher";
+        var title = CoreText.Format("Sheet_Title", r.GameName);
         sb.AppendLine(title);
         sb.AppendLine(new string('=', title.Length));
-        sb.AppendLine("Your mods are preserved. The full setup is saved in your restore point:");
+        sb.AppendLine(CoreText.Get("Sheet_Preserved"));
         sb.AppendLine("  " + r.RestorePointPath);
         sb.AppendLine();
 
         // Saves first — they're irreplaceable, and a reset is exactly when a user fears for them.
         // Safe Clear NEVER touches the game's live save folder; say so plainly and name where it is.
-        sb.AppendLine("YOUR SAVES");
-        sb.AppendLine("  Your game saves were not touched by this reset — they stay exactly where the game keeps them.");
+        sb.AppendLine(CoreText.Get("Sheet_Saves_Heading"));
+        sb.AppendLine("  " + CoreText.Get("Sheet_Saves_NotTouched"));
         if (!string.IsNullOrEmpty(r.SaveLocation))
-            sb.AppendLine("  Location:  " + r.SaveLocation);
+            sb.AppendLine("  " + CoreText.Format("Sheet_Saves_Location", r.SaveLocation));
         if (r.SaveBackupCount > 0)
-            sb.AppendLine($"  Plus {r.SaveBackupCount} save backup{(r.SaveBackupCount == 1 ? "" : "s")} the launcher made are preserved in your restore point.");
+            sb.AppendLine("  " + CoreText.Plural("Sheet_Saves_Backups", r.SaveBackupCount));
         sb.AppendLine();
 
-        sb.AppendLine("HOW TO START THE GAME");
+        sb.AppendLine(CoreText.Get("Sheet_Launch_Heading"));
         if (r.LaunchLines.Count == 0)
-            sb.AppendLine("  Launch the game the way you normally do.");
+            sb.AppendLine("  " + CoreText.Get("Sheet_Launch_Normal"));
         else
             foreach (var line in r.LaunchLines) sb.AppendLine("  " + line);
         sb.AppendLine();
@@ -40,115 +42,115 @@ public static class OffBoardingSheet
         var skips = r.TurnOffSkips ?? Array.Empty<ClearSkip>();
         if (r.TurnedOffCount > 0 || skips.Count > 0)
         {
-            sb.AppendLine("MODS TURNED OFF");
+            sb.AppendLine(CoreText.Get("Sheet_TurnedOff_Heading"));
             if (r.TurnedOffCount > 0)
             {
-                var mods = r.TurnedOffCount == 1 ? "1 mod" : $"{r.TurnedOffCount} mods";
-                sb.AppendLine($"  626 turned off {mods}.");
+                sb.AppendLine("  " + CoreText.Plural("Sheet_TurnedOff_Count", r.TurnedOffCount));
                 // Where each lane's mods went. Without per-lane counts (an older report) all are data-folder held.
                 var inData = r.InDataFolder + r.Proxies + r.InConfig == 0 ? r.TurnedOffCount : r.InDataFolder;
                 if (inData > 0)
                 {
-                    sb.AppendLine($"  {inData} held in its data folder:");
+                    sb.AppendLine("  " + CoreText.Format("Sheet_TurnedOff_InData", inData));
                     if (!string.IsNullOrEmpty(r.HeldInDataDir)) sb.AppendLine("    " + r.HeldInDataDir);
                     var copied = Math.Min(r.CopiedToRestorePoint, inData);
-                    sb.AppendLine(copied == inData
-                        ? (inData == 1
-                            ? "  A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point."
-                            : "  A copy of each of them is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.")
+                    sb.AppendLine("  " + (copied == inData
+                        ? CoreText.Plural("Sheet_TurnedOff_CopiedAll", inData)
                         : copied > 0
-                            ? $"  A copy of {copied} of them is saved in your restore point. Keep that folder until you restore: it is the only copy of the other {inData - copied}."
-                            : "  Keep that folder until you restore: it is where they are.");
+                            ? CoreText.Format("Sheet_TurnedOff_CopiedSome", copied, inData - copied)
+                            : CoreText.Get("Sheet_TurnedOff_CopiedNone")));
                 }
                 if (r.Proxies > 0)
-                    sb.AppendLine($"  {r.Proxies} loader DLL{(r.Proxies == 1 ? "" : "s")} stepped aside into the game's _626\\vanilla-proxy folder.");
+                    sb.AppendLine("  " + CoreText.Plural("Sheet_TurnedOff_Proxies", r.Proxies));
                 if (r.InConfig > 0)
-                    sb.AppendLine($"  {r.InConfig} switched off in Mod Engine 2's config.");
-                sb.AppendLine("  Restoring this setup turns exactly "
-                    + (r.TurnedOffCount == 1 ? "that 1 back on." : $"those {r.TurnedOffCount} back on."));
+                    sb.AppendLine("  " + CoreText.Format("Sheet_TurnedOff_InConfig", r.InConfig));
+                sb.AppendLine("  " + CoreText.Plural("Sheet_TurnedOff_Restoring", r.TurnedOffCount));
             }
+            // A refusal carries its stored sentence when it has one: shown in the UI language, English otherwise.
             foreach (var s in skips)
-                sb.AppendLine($"  {s.Name} is still active: 626 couldn't turn it off. {s.Reason}");
+                sb.AppendLine("  " + CoreText.Format("Sheet_TurnedOff_Skip", s.Name, s.Text?.ShowOr(s.Reason) ?? s.Reason));
             sb.AppendLine();
         }
 
         // The files no mod row claims, swept out of the mod folders into the restore point.
         if (r.RemainderMoved > 0)
         {
-            sb.AppendLine("ALSO MOVED TO YOUR RESTORE POINT");
-            var files = r.RemainderMoved == 1 ? "1 other file" : $"{r.RemainderMoved} other files";
-            sb.AppendLine($"  {files} in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) "
-                + (r.RemainderMoved == 1 ? "was" : "were") + " moved into your restore point. Restoring puts "
-                + (r.RemainderMoved == 1 ? "it" : "them") + " back.");
+            sb.AppendLine(CoreText.Get("Sheet_Moved_Heading"));
+            sb.AppendLine("  " + CoreText.Plural("Sheet_Moved_Body", r.RemainderMoved));
             sb.AppendLine();
         }
         // What vanilla knowingly left, and why: the honest exception list behind "may not be fully vanilla".
         if (r.StillInPlace is { Count: > 0 } still)
         {
-            sb.AppendLine("STILL IN PLACE");
-            foreach (var n in still) sb.AppendLine($"  {n.Path} — {n.Reason}");
+            sb.AppendLine(CoreText.Get("Sheet_StillInPlace_Heading"));
+            foreach (var n in still)
+                sb.AppendLine("  " + CoreText.Format("Sheet_StillInPlace_Item", n.Path, n.Text?.ShowOr(n.Reason) ?? n.Reason));
             sb.AppendLine();
         }
 
         // Vanilla: the list is split by where each mod stands, so nothing still active ever sits under a
         // "turned off" heading (replica r7). Every other sheet keeps one plain list.
         var split = r.KeptTurnedOff && r.Mods.Any(m => m.State is not null);
-        sb.AppendLine(split ? "YOUR MODS" : r.KeptTurnedOff ? "YOUR MODS (KEPT, TURNED OFF)" : "WHAT'S STILL INSTALLED");
-        sb.AppendLine(r.Frameworks.Count == 0
-            ? "  Frameworks:  (none)"
-            : "  Frameworks:  " + string.Join(", ", r.Frameworks));
+        sb.AppendLine(CoreText.Get(split ? "Sheet_Mods_HeadingSplit"
+            : r.KeptTurnedOff ? "Sheet_Mods_HeadingKept" : "Sheet_Mods_HeadingInstalled"));
+        sb.AppendLine("  " + (r.Frameworks.Count == 0
+            ? CoreText.Get("Sheet_Frameworks_None")
+            : CoreText.Format("Sheet_Frameworks_List", string.Join(", ", r.Frameworks))));
         void Lines(IEnumerable<OffBoardingModLine> mods)
         {
             foreach (var m in mods)
             {
-                var date = m.InstalledDate is null ? "" : $"   (installed {m.InstalledDate})";
                 string line = m.SourceUrl switch
                 {
-                    null => $"    {m.Name} — source not recorded — sideloaded; you'll need to find it again",
-                    _ when string.Equals(m.SourceConfidence, "nameSearch", StringComparison.OrdinalIgnoreCase)
-                        => $"    {m.Name} — likely source: {m.SourceUrl}{date}",
-                    _ => $"    {m.Name} — source: {m.SourceUrl}{date}",
+                    null => CoreText.Format("Sheet_Mod_NoSource", m.Name),
+                    _ when string.Equals(m.SourceConfidence, "nameSearch", StringComparison.OrdinalIgnoreCase) // not-prose: SourceConfidence value matched on disk
+                        => m.InstalledDate is null
+                            ? CoreText.Format("Sheet_Mod_LikelySource", m.Name, m.SourceUrl)
+                            : CoreText.Format("Sheet_Mod_LikelySourceDated", m.Name, m.SourceUrl, m.InstalledDate),
+                    _ => m.InstalledDate is null
+                        ? CoreText.Format("Sheet_Mod_Source", m.Name, m.SourceUrl)
+                        : CoreText.Format("Sheet_Mod_SourceDated", m.Name, m.SourceUrl, m.InstalledDate),
                 };
-                sb.AppendLine(m.StateNote is null ? line : $"{line} — {m.StateNote}");
+                // The note shows in the UI language when the line carries its stored sentence; its English otherwise.
+                var note = m.StateNote is null ? null : m.StateNoteText?.ShowOr(m.StateNote) ?? m.StateNote;
+                sb.AppendLine("    " + (note is null ? line : CoreText.Format("Sheet_Mod_WithNote", line, note)));
             }
         }
         if (split)
         {
             var groups = new[]
             {
-                (OffBoardingModState.TurnedOff, "Turned off by 626 (restoring turns these back on)"),
-                (OffBoardingModState.StillActive, "Still active (626 left these on)"),
-                (OffBoardingModState.LeftAlone, "Left alone (626 didn't touch these)"),
-                (OffBoardingModState.AlreadyOff, "Already off before the reset"),
+                (OffBoardingModState.TurnedOff, "Sheet_Group_TurnedOff"),
+                (OffBoardingModState.StillActive, "Sheet_Group_StillActive"),
+                (OffBoardingModState.LeftAlone, "Sheet_Group_LeftAlone"),
+                (OffBoardingModState.AlreadyOff, "Sheet_Group_AlreadyOff"),
             };
-            foreach (var (state, label) in groups)
+            foreach (var (state, key) in groups)
             {
                 var these = r.Mods.Where(m => m.State == state).ToList();
                 if (these.Count == 0) continue;
-                sb.AppendLine($"  {label} ({these.Count}):");
+                sb.AppendLine("  " + CoreText.Format(key, these.Count));
                 Lines(these);
             }
             var rest = r.Mods.Where(m => m.State is null).ToList();
-            if (rest.Count > 0) { sb.AppendLine($"  Other mods ({rest.Count}):"); Lines(rest); }
+            if (rest.Count > 0) { sb.AppendLine("  " + CoreText.Format("Sheet_Group_Other", rest.Count)); Lines(rest); }
         }
         else
         {
-            sb.AppendLine(r.KeptTurnedOff
-                ? $"  Mods ({r.Mods.Count}), with where to find each again:"
-                : $"  Mods ({r.Mods.Count}):");
+            sb.AppendLine("  " + CoreText.Format(r.KeptTurnedOff ? "Sheet_Mods_ListKept" : "Sheet_Mods_List", r.Mods.Count));
             Lines(r.Mods);
         }
         if (r.OwnedMods.Count > 0)
             foreach (var grp in r.OwnedMods.GroupBy(o => o.ManagedBy, StringComparer.OrdinalIgnoreCase))
             {
                 var names = string.Join(", ", grp.Select(o => o.Name));
-                sb.AppendLine($"  Managed by {grp.Key} ({grp.Count()}): {names} — clean these up in {grp.Key}.");
+                sb.AppendLine("  " + CoreText.Format("Sheet_Owned", grp.Key, grp.Count(), names));
             }
         sb.AppendLine();
 
-        sb.AppendLine("TO RESTORE THIS SETUP");
-        sb.AppendLine("  Open 626 Mod Launcher and choose \"Restore a previous setup\", or");
-        sb.AppendLine("  Settings -> Restore points.");
+        sb.AppendLine(CoreText.Get("Sheet_Restore_Heading"));
+        // One sentence over two lines: the table holds it whole, the break is re-cut and indented here.
+        foreach (var row in CoreText.Get("Sheet_Restore_How").Split('\n'))
+            sb.AppendLine("  " + row.TrimEnd('\r'));
         return sb.ToString();
     }
 }

@@ -74,6 +74,7 @@
   <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Your mod loader is from before that update and probably won't load yet.</value></data>
   <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>If you launch from Steam, your mods load as they are.</value></data>
   <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Couldn't save a restore point: {0}.</value></data>
+  <data name="PatchDay_SnapshotNotWritten" xml:space="preserve"><value>the snapshot could not be written</value></data>
   <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Playing vanilla since the patch</value></data>
   <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Updated since your last modded launch</value></data>
   <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
@@ -212,4 +213,144 @@
   <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} already exists</value></data>
   <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>couldn't rename {0}: {1}</value></data>
   <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>couldn't rename {0}: {1}; and couldn't put back {2}</value></data>
+  <data name="Remainder_ReplacedGameFile" xml:space="preserve"><value>still active: 626 kept an earlier copy of a file here; turning this off could leave the game without it</value></data>
+  <data name="Remainder_BasePakRow" xml:space="preserve"><value>still active: it looks like the base game's own pak, so 626 left it on</value></data>
+  <data name="Remainder_BaseFileRow" xml:space="preserve"><value>still active: it is the game's own file, so 626 left it on</value></data>
+  <data name="Remainder_UnprovenGameFile" xml:space="preserve"><value>626 can't tell the game's {0} from a modded copy it didn't install. Verify the game's files in Steam before playing online.</value></data>
+  <data name="Remainder_CantTellRow" xml:space="preserve"><value>still active: it sits in {0}, where 626 can't tell the game's own files from mods</value></data>
+  <data name="Remainder_CantTellRowLink" xml:space="preserve"><value>still active: it sits in {0}, a link to somewhere else</value></data>
+  <data name="Remainder_CantTellFolderAny" xml:space="preserve"><value>626 can't tell the game's own files from mods in {0}; any files no mod claims are still in place</value></data>
+  <data name="Remainder_CantTellFolder_one" xml:space="preserve"><value>626 can't tell the game's own files from mods in {1}; {0} files no mod claims are still in place</value></data>
+  <data name="Remainder_CantTellFolder_other" xml:space="preserve"><value>626 can't tell the game's own files from mods in {1}; {0} files no mod claims are still in place</value></data>
+  <data name="Remainder_ExactNameOnly" xml:space="preserve"><value>its name can only be reached exactly, so 626 can't move it safely</value></data>
+  <data name="Remainder_CouldntBeRead" xml:space="preserve"><value>couldn't be read ({0})</value></data>
+  <data name="Remainder_LooksLikeBasePak" xml:space="preserve"><value>looks like the base game's own pak — 626 doesn't move it</value></data>
+  <data name="Remainder_ManagedBy" xml:space="preserve"><value>managed by {0} — clean it up there</value></data>
+  <data name="Remainder_LinkNotSwept" xml:space="preserve"><value>it is a link to somewhere else, so 626 doesn't sweep it</value></data>
+  <data name="Remainder_DriveNoFolder" xml:space="preserve"><value>this location names a drive but no folder (it would mean whatever folder is current), so 626 ignored it</value></data>
+  <data name="Remainder_LinkNotFollowed" xml:space="preserve"><value>it is a link to somewhere else, so 626 doesn't follow or move it</value></data>
+  <data name="Remainder_GoneBeforeMove" xml:space="preserve"><value>it was gone before 626 could move it</value></data>
+  <data name="Remainder_ChangedWhileMoving" xml:space="preserve"><value>it changed while 626 was moving it, so it was left in place</value></data>
+  <data name="Remainder_CouldntBeMoved" xml:space="preserve"><value>couldn't be moved ({0})</value></data>
+  <data name="Remainder_PlayFolderLeft" xml:space="preserve"><value>626 moved the mods it recognises there; it can't tell any other file there from the game's own, so it left them</value></data>
+  <data name="Remainder_LeftAlone_DriveNoFolder" xml:space="preserve"><value>its location names a drive but no folder, so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_ManagedBy" xml:space="preserve"><value>managed by {0} — 626 didn't touch it</value></data>
+  <data name="Remainder_SystemFolder_ContainsGame" xml:space="preserve"><value>not a mod folder: it contains the game folder itself, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_WholeDrive" xml:space="preserve"><value>not a mod folder: it is a whole drive, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_UserProfile" xml:space="preserve"><value>not a mod folder: it is your user profile folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_AppData" xml:space="preserve"><value>not a mod folder: it is your AppData folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_Documents" xml:space="preserve"><value>not a mod folder: it is your Documents folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_Desktop" xml:space="preserve"><value>not a mod folder: it is your Desktop folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_Windows" xml:space="preserve"><value>not a mod folder: it is the Windows folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_WindowsSystem" xml:space="preserve"><value>not a mod folder: it is the Windows system folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_ProgramFiles" xml:space="preserve"><value>not a mod folder: it is the Program Files folder, so 626 left it alone</value></data>
+  <data name="Remainder_SystemFolder_ProgramData" xml:space="preserve"><value>not a mod folder: it is the ProgramData folder, so 626 left it alone</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ContainsGame" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it contains the game folder itself), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WholeDrive" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is a whole drive), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_UserProfile" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is your user profile folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_AppData" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is your AppData folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Documents" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is your Documents folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Desktop" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is your Desktop folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Windows" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the Windows folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WindowsSystem" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the Windows system folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the Program Files folder), so 626 didn't touch it</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>it sits in {0}, which is not a mod folder (it is the ProgramData folder), so 626 didn't touch it</value></data>
+  <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>it was still on after the turn-off</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 didn't turn off any mods here.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_one" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_other" xml:space="preserve"><value>626 didn't turn off any mods here, and moved {0} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_one" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mod is still active, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_other" xml:space="preserve"><value>626 didn't turn off any mods here: {0} mods are still active, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_one" xml:space="preserve"><value>626 turned off all {0} mod it found.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_other" xml:space="preserve"><value>626 turned off all {0} mods it found.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_one" xml:space="preserve"><value>626 turned off all {0} mod it found, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_other" xml:space="preserve"><value>626 turned off all {0} mods it found, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_one" xml:space="preserve"><value>626 turned off all {0} mod it found, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_other" xml:space="preserve"><value>626 turned off all {0} mods it found, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods, and moved {1} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_one" xml:space="preserve"><value>626 turned off the {0} mod it could tell was a mod, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_other" xml:space="preserve"><value>626 turned off the {0} mods it could tell were mods, and moved {1} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active, and moved {3} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active, and moved {3} other file from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_one" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} is still active, and moved {3} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_other" xml:space="preserve"><value>626 turned off {1} of {2} mods; {0} are still active, and moved {3} other files from the mod folders into your restore point.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_one" xml:space="preserve"><value>{0} item 626 can't tell from the game's own files is still in place.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_other" xml:space="preserve"><value>{0} items 626 can't tell from the game's own files are still in place.</value></data>
+  <data name="OffBoarding_WhatHappened_Tail" xml:space="preserve"><value>Some files are still in place (listed under STILL IN PLACE), so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_Framework" xml:space="preserve"><value>{0} (by {1})</value></data>
+  <data name="OffBoarding_LaunchVanilla" xml:space="preserve"><value>Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_LaunchVanillaPartial" xml:space="preserve"><value>626 turned off the mods it manages. Files it doesn't manage may still be in the game's mod folders, so the game may not be fully vanilla. Launch it the way you normally would (e.g. from Steam).</value></data>
+  <data name="OffBoarding_LaunchModsActiveWith" xml:space="preserve"><value>Your mods are still active. Launch with: {0} — {1}</value></data>
+  <data name="OffBoarding_LaunchModsActive" xml:space="preserve"><value>Your mods are still active. Launch the game the way you normally do.</value></data>
+  <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>This game needs its mod launcher ({0}) while mods are installed — don't launch vanilla from Steam.</value></data>
+  <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>its loader was turned off</value></data>
+  <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>taken out with the game's mod files (in your restore point)</value></data>
+  <data name="Sheet_Title" xml:space="preserve"><value>How to launch {0} after resetting 626 Mod Launcher</value></data>
+  <data name="Sheet_Preserved" xml:space="preserve"><value>Your mods are preserved. The full setup is saved in your restore point:</value></data>
+  <data name="Sheet_Saves_Heading" xml:space="preserve"><value>YOUR SAVES</value></data>
+  <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>Your game saves were not touched by this reset — they stay exactly where the game keeps them.</value></data>
+  <data name="Sheet_Saves_Location" xml:space="preserve"><value>Location:  {0}</value></data>
+  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Plus {0} save backup the launcher made are preserved in your restore point.</value></data>
+  <data name="Sheet_Saves_Backups_other" xml:space="preserve"><value>Plus {0} save backups the launcher made are preserved in your restore point.</value></data>
+  <data name="Sheet_Launch_Heading" xml:space="preserve"><value>HOW TO START THE GAME</value></data>
+  <data name="Sheet_Launch_Normal" xml:space="preserve"><value>Launch the game the way you normally do.</value></data>
+  <data name="Sheet_TurnedOff_Heading" xml:space="preserve"><value>MODS TURNED OFF</value></data>
+  <data name="Sheet_TurnedOff_Count_one" xml:space="preserve"><value>626 turned off {0} mod.</value></data>
+  <data name="Sheet_TurnedOff_Count_other" xml:space="preserve"><value>626 turned off {0} mods.</value></data>
+  <data name="Sheet_TurnedOff_InData" xml:space="preserve"><value>{0} held in its data folder:</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_one" xml:space="preserve"><value>A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_other" xml:space="preserve"><value>A copy of each of them is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.</value></data>
+  <data name="Sheet_TurnedOff_CopiedSome" xml:space="preserve"><value>A copy of {0} of them is saved in your restore point. Keep that folder until you restore: it is the only copy of the other {1}.</value></data>
+  <data name="Sheet_TurnedOff_CopiedNone" xml:space="preserve"><value>Keep that folder until you restore: it is where they are.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_one" xml:space="preserve"><value>{0} loader DLL stepped aside into the game's _626\vanilla-proxy folder.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_other" xml:space="preserve"><value>{0} loader DLLs stepped aside into the game's _626\vanilla-proxy folder.</value></data>
+  <data name="Sheet_TurnedOff_InConfig" xml:space="preserve"><value>{0} switched off in Mod Engine 2's config.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_one" xml:space="preserve"><value>Restoring this setup turns exactly that {0} back on.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_other" xml:space="preserve"><value>Restoring this setup turns exactly those {0} back on.</value></data>
+  <data name="Sheet_TurnedOff_Skip" xml:space="preserve"><value>{0} is still active: 626 couldn't turn it off. {1}</value></data>
+  <data name="Sheet_Moved_Heading" xml:space="preserve"><value>ALSO MOVED TO YOUR RESTORE POINT</value></data>
+  <data name="Sheet_Moved_Body_one" xml:space="preserve"><value>{0} other file in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) was moved into your restore point. Restoring puts it back.</value></data>
+  <data name="Sheet_Moved_Body_other" xml:space="preserve"><value>{0} other files in the game's mod folders (loose scripts, plugins, sidecars no mod row claims) were moved into your restore point. Restoring puts them back.</value></data>
+  <data name="Sheet_StillInPlace_Heading" xml:space="preserve"><value>STILL IN PLACE</value></data>
+  <data name="Sheet_StillInPlace_Item" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Mods_HeadingSplit" xml:space="preserve"><value>YOUR MODS</value></data>
+  <data name="Sheet_Mods_HeadingKept" xml:space="preserve"><value>YOUR MODS (KEPT, TURNED OFF)</value></data>
+  <data name="Sheet_Mods_HeadingInstalled" xml:space="preserve"><value>WHAT'S STILL INSTALLED</value></data>
+  <data name="Sheet_Frameworks_None" xml:space="preserve"><value>Frameworks:  (none)</value></data>
+  <data name="Sheet_Frameworks_List" xml:space="preserve"><value>Frameworks:  {0}</value></data>
+  <data name="Sheet_Mod_NoSource" xml:space="preserve"><value>{0} — source not recorded — sideloaded; you'll need to find it again</value></data>
+  <data name="Sheet_Mod_LikelySource" xml:space="preserve"><value>{0} — likely source: {1}</value></data>
+  <data name="Sheet_Mod_LikelySourceDated" xml:space="preserve"><value>{0} — likely source: {1}   (installed {2})</value></data>
+  <data name="Sheet_Mod_Source" xml:space="preserve"><value>{0} — source: {1}</value></data>
+  <data name="Sheet_Mod_SourceDated" xml:space="preserve"><value>{0} — source: {1}   (installed {2})</value></data>
+  <data name="Sheet_Mod_WithNote" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Group_TurnedOff" xml:space="preserve"><value>Turned off by 626 (restoring turns these back on) ({0}):</value></data>
+  <data name="Sheet_Group_StillActive" xml:space="preserve"><value>Still active (626 left these on) ({0}):</value></data>
+  <data name="Sheet_Group_LeftAlone" xml:space="preserve"><value>Left alone (626 didn't touch these) ({0}):</value></data>
+  <data name="Sheet_Group_AlreadyOff" xml:space="preserve"><value>Already off before the reset ({0}):</value></data>
+  <data name="Sheet_Group_Other" xml:space="preserve"><value>Other mods ({0}):</value></data>
+  <data name="Sheet_Mods_ListKept" xml:space="preserve"><value>Mods ({0}), with where to find each again:</value></data>
+  <data name="Sheet_Mods_List" xml:space="preserve"><value>Mods ({0}):</value></data>
+  <data name="Sheet_Owned" xml:space="preserve"><value>Managed by {0} ({1}): {2} — clean these up in {0}.</value></data>
+  <data name="Sheet_Restore_Heading" xml:space="preserve"><value>TO RESTORE THIS SETUP</value></data>
+  <data name="Sheet_Restore_How" xml:space="preserve"><value>Open 626 Mod Launcher and choose "Restore a previous setup", or
+Settings -&gt; Restore points.</value></data>
+  <data name="RestorePoint_NameNotPlain" xml:space="preserve"><value>Couldn't save a restore point: the restore point's name isn't a plain name.</value></data>
+  <data name="RestorePoint_GameNotFound" xml:space="preserve"><value>Couldn't find the game "{0}" to save a restore point.</value></data>
+  <data name="RestorePoint_ResetUnfinished" xml:space="preserve"><value>A reset didn't finish. Deal with it first, then 626 can save a restore point.</value></data>
+  <data name="RestorePoint_DriveUnavailable" xml:space="preserve"><value>{0}'s drive is unavailable, so 626 couldn't save a restore point.</value></data>
+  <data name="RestorePoint_IdNotUsable" xml:space="preserve"><value>Couldn't save a restore point for {0}: its id can't be used in a name.</value></data>
+  <data name="RestorePoint_AlreadyExists" xml:space="preserve"><value>A restore point named {0} already exists, so 626 didn't save another.</value></data>
+  <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>Not enough free space: need ~{0} GB, have {1} GB on {2}.</value></data>
+  <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>Couldn't save a restore point for {0}: {1}</value></data>
+  <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>Restore-point archive dir already populated: "{0}". Capture requires a fresh directory.</value></data>
 </root>

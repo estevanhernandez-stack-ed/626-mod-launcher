@@ -20,22 +20,22 @@ public static partial class RestorePointEngine
     public const string RemainderDirName = "vanilla-remainder";
 
     /// <summary>The words for a folder the launcher can't sweep. {0} is the folder, {1} the file count.</summary>
-    public const string CantTellNote = "626 can't tell the game's own files from mods in {0}; {1} files no mod claims are still in place";
+    public const string CantTellNote = "626 can't tell the game's own files from mods in {0}; {1} files no mod claims are still in place"; // not-prose: the English the sheet golden and older notes carry
 
     /// <summary>How a row starts when vanilla never touched it because of WHERE it is (another tool's folder, a
     /// system folder, a drive-relative location). Read by the sheet as "left alone".</summary>
-    public const string LeftAlonePrefix = "left alone: ";
+    public const string LeftAlonePrefix = "left alone: "; // not-prose: matched against manifests on disk
 
     /// <summary>How a row left on in a folder 626 can't read starts: an item, not necessarily a mod.</summary>
-    public const string CantTellRowPrefix = "still active: it sits in ";
+    public const string CantTellRowPrefix = "still active: it sits in "; // not-prose: matched against manifests on disk
 
     /// <summary>How a row left on because it holds a base-game pak reads.</summary>
-    public const string BasePakRowNote = "still active: it looks like the base game's own pak, so 626 left it on";
+    public const string BasePakRowNote = "still active: it looks like the base game's own pak, so 626 left it on"; // not-prose: matched against manifests on disk
 
     /// <summary>How a row left on because it is the game's own file (a Bethesda master, Creation Club content,
     /// one of their archives) reads. The pak rows keep <see cref="BasePakRowNote"/>, which restore points
     /// already on disk carry.</summary>
-    public const string BaseFileRowNote = "still active: it is the game's own file, so 626 left it on";
+    public const string BaseFileRowNote = "still active: it is the game's own file, so 626 left it on"; // not-prose: matched against manifests on disk
 
     /// <summary>How a row left on because a mod signature matched a file by NAME that the game also ships
     /// (Elden Ring's regulation.bin), with no record that 626 placed it, starts. The reason says the file could be
@@ -46,15 +46,26 @@ public static partial class RestorePointEngine
     /// and the off-boarding sheet recognises the note by it. Editing it stops older restore points from counting
     /// the file as left in place. To reword, keep this constant and add the new ending as a second match in
     /// <see cref="OffBoardingHydrator"/>.</para></summary>
-    public const string UnprovenGameFileSuffix = " from a modded copy it didn't install. Verify the game's files in Steam before playing online.";
+    public const string UnprovenGameFileSuffix = " from a modded copy it didn't install. Verify the game's files in Steam before playing online."; // not-prose: matched against manifests on disk
 
     /// <summary>The reason for a file that is the game's by name and has no provenance: 626 left it, and says
     /// it could be a modded copy it didn't install.</summary>
-    public static string UnprovenGameFileNote(string file)
-        => $"626 can't tell the game's {file}{UnprovenGameFileSuffix}";
+    public static string UnprovenGameFileNote(string file) => UnprovenGameFileText(file).English();
+
+    /// <summary>The same note as a stored text: its key and the file name.</summary>
+    internal static StoredText UnprovenGameFileText(string file) => StoredText.Of("Remainder_UnprovenGameFile", file);
+
+    // A note with its sentence stored beside the English: the reason is always the key's English.
+    private static InPlaceNote Note(string path, StoredText t) => new(path, t.English(), t);
+
+    // A row vanilla left alone because of where it is: the reason is the frozen prefix plus the why's English, and
+    // the text is the why, so the sheet can print it without slicing the prefix off.
+    private static InPlaceNote LeftAloneNote(string path, StoredText why) => new(path, LeftAlonePrefix + why.English(), why);
+
+    private static StoredText Stored(string key, params string?[] args) => StoredText.Of(key, args.Select(a => a ?? "").ToArray());
 
     /// <summary>How a system folder location starts on the sheet.</summary>
-    public const string SystemFolderPrefix = "not a mod folder: ";
+    public const string SystemFolderPrefix = "not a mod folder: "; // not-prose: the start of every system-folder note, read by tests
 
     /// <summary>Tests only: called with each game-folder file the remainder sweep is about to move.
     /// Thread-static like the scanner's hooks: the sweep runs synchronously on the caller's thread.</summary>
@@ -110,8 +121,8 @@ public static partial class RestorePointEngine
             // anti-cheat title "vanilla" with a modded file in it is the one thing a user must be told.
             var unproven = ModListing.MechanismFor(c.Game, c) == ListingMechanism.DirectInject
                 ? m.Files.FirstOrDefault(f => BaseGameFiles.IsDirectInjectGameFile(f, placed!)) : null;
-            left.Add(new InPlaceNote(m.Name, unproven is not null ? UnprovenGameFileNote(Path.GetFileName(unproven))
-                : ReplacedAGameFile(c, m, replacedAtIntake) ? ReplacedGameFileNote : BaseRowNote(c, m)));
+            left.Add(Note(m.Name, unproven is not null ? UnprovenGameFileText(Path.GetFileName(unproven))
+                : ReplacedAGameFile(c, m, replacedAtIntake) ? Stored("Remainder_ReplacedGameFile") : BaseRowText(c, m)));
         }
         var basePakPaths = basePakRows.SelectMany(m => BaseDirFor(c, m) is { } bd
                 ? m.Files.Select(f => FullNorm(Path.Combine(bd, f))) : Enumerable.Empty<string?>())
@@ -143,19 +154,19 @@ public static partial class RestorePointEngine
                 if (ownedElsewhere.Any(p => string.Equals(p, full, StringComparison.OrdinalIgnoreCase) || IsUnder(full, p))) continue;
                 if (HasUncopyableSegment(rel))
                 {
-                    left.Add(new InPlaceNote(rel, "its name can only be reached exactly, so 626 can't move it safely"));
+                    left.Add(Note(rel, Stored("Remainder_ExactNameOnly")));
                     continue;
                 }
                 long size;
                 try { size = new FileInfo(full).Length; }
-                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({CoreTextLog.English(e)})")); continue; }
+                catch (Exception e) { left.Add(Note(rel, Stored("Remainder_CouldntBeRead", CoreTextLog.English(e)))); continue; }
                 if (BaseGameFiles.IsBaseGameArchive(Path.GetFileName(full), size))
                 {
-                    left.Add(new InPlaceNote(rel, "looks like the base game's own pak — 626 doesn't move it"));
+                    left.Add(Note(rel, Stored("Remainder_LooksLikeBasePak")));
                     continue;
                 }
                 try { files.Add(new MovedFile(rel, size, FileTally.Sha256(full))); }
-                catch (Exception e) { left.Add(new InPlaceNote(rel, $"couldn't be read ({CoreTextLog.English(e)})")); }
+                catch (Exception e) { left.Add(Note(rel, Stored("Remainder_CouldntBeRead", CoreTextLog.English(e)))); }
             }
         }
         return new RemainderPlan(files, left);
@@ -177,12 +188,12 @@ public static partial class RestorePointEngine
             var own = ToolOwnership.Resolve(full, c.TakenOver);
             if (own.State != OwnershipState.NotOwned)
             {
-                left?.Add(new InPlaceNote(Rel(gameRoot, full), $"managed by {own.Owner} — clean it up there"));
+                left?.Add(Note(Rel(gameRoot, full), Stored("Remainder_ManagedBy", own.Owner.ToString())));
                 return false;
             }
             if (IsLink(full))
             {
-                left?.Add(new InPlaceNote(Rel(gameRoot, full), "it is a link to somewhere else, so 626 doesn't sweep it"));
+                left?.Add(Note(Rel(gameRoot, full), Stored("Remainder_LinkNotSwept")));
                 return false;
             }
             if (roots.Any(r => string.Equals(r, full, StringComparison.OrdinalIgnoreCase) || IsUnder(full, r))) return true;
@@ -195,18 +206,17 @@ public static partial class RestorePointEngine
         {
             if (RealPath.IsDriveRelative(loc.DeclaredPath ?? loc.StoredPath))
             {
-                left?.Add(new InPlaceNote(loc.DeclaredPath ?? loc.StoredPath ?? loc.Name,
-                    "this location names a drive but no folder (it would mean whatever folder is current), so 626 ignored it"));
-                LeftAloneRows(left, rows, loc, "its location names a drive but no folder, so 626 didn't touch it");
+                left?.Add(Note(loc.DeclaredPath ?? loc.StoredPath ?? loc.Name, Stored("Remainder_DriveNoFolder")));
+                LeftAloneRows(left, rows, loc, Stored("Remainder_LeftAlone_DriveNoFolder"));
                 continue;
             }
             var full = FullNorm(loc.Abs);
             if (full is null || !Directory.Exists(full)) continue;   // nothing there to sweep or to name
             if (left is not null && IsLink(full))
             {
-                left.Add(new InPlaceNote(full, "it is a link to somewhere else, so 626 doesn't sweep it"));
+                left.Add(Note(full, Stored("Remainder_LinkNotSwept")));
                 foreach (var m in (rows ?? Array.Empty<Mod>()).Where(r => r.Enabled && r.Location == loc.Name && !HasBaseGamePak(c, r)))
-                    left.Add(new InPlaceNote(m.Name, $"{CantTellRowPrefix}{full}, a link to somewhere else"));
+                    left.Add(Note(m.Name, Stored("Remainder_CantTellRowLink", full)));
                 continue;
             }
             var inside = ModOnlyFolders.RelativeToRoot(gameRoot, full) is not null;
@@ -218,37 +228,41 @@ public static partial class RestorePointEngine
             if (left is null) continue;
             if (!string.IsNullOrEmpty(loc.Managed))
             {
-                left.Add(new InPlaceNote(Rel(gameRoot, full), $"managed by {loc.Managed} — clean it up there"));
-                LeftAloneRows(left, rows, loc, $"managed by {loc.Managed} — 626 didn't touch it");
+                left.Add(Note(Rel(gameRoot, full), Stored("Remainder_ManagedBy", loc.Managed)));
+                LeftAloneRows(left, rows, loc, Stored("Remainder_LeftAlone_ManagedBy", loc.Managed));
                 continue;
             }
             if (ToolOwnership.Resolve(full, c.TakenOver) is { State: not OwnershipState.NotOwned } owned)
             {
-                left.Add(new InPlaceNote(inside ? Rel(gameRoot, full) : full, $"managed by {owned.Owner} — clean it up there"));
-                LeftAloneRows(left, rows, loc, $"managed by {owned.Owner} — 626 didn't touch it");
+                left.Add(Note(inside ? Rel(gameRoot, full) : full, Stored("Remainder_ManagedBy", owned.Owner.ToString())));
+                LeftAloneRows(left, rows, loc, Stored("Remainder_LeftAlone_ManagedBy", owned.Owner.ToString()));
                 continue;
             }
             // A system folder (an ancestor of the game, a drive, the profile, Windows, Program Files): named
             // once, never walked, counted or listed row by row (review r5, I-C).
-            if (SystemFolderReason(c, full) is { } sysWhy)
+            if (SystemFolder(c, full) is { } sys)
             {
-                left.Add(new InPlaceNote(full, $"{SystemFolderPrefix}{sysWhy}, so 626 left it alone"));
-                LeftAloneRows(left, rows, loc, $"it sits in {full}, which is not a mod folder ({sysWhy}), so 626 didn't touch it");
+                left.Add(Note(full, Stored(sys.NoteKey)));
+                LeftAloneRows(left, rows, loc, Stored(sys.LeftAloneKey, full));
                 continue;
             }
             // Not a folder the launcher knows holds only mods: the game root, a base-content folder (Data,
             // data, Content/Paks), a user's own path, a folder outside the game. Named, never swept.
-            var where = !inside ? (string.Equals(full, gameRoot, StringComparison.OrdinalIgnoreCase) ? "the game folder itself" : full)
+            var where = !inside ? (string.Equals(full, gameRoot, StringComparison.OrdinalIgnoreCase) ? "the game folder itself" : full) // not-prose: stored as a path and compared
                                 : Rel(gameRoot, full);
             var active = (rows ?? Array.Empty<Mod>())
                 .Where(m => m.Enabled && string.Equals(m.Location, loc.Name, StringComparison.Ordinal))
                 .Where(m => !HasBaseGamePak(c, m))   // named once, by the base-pak note
                 .ToList();
             foreach (var m in active)
-                left.Add(new InPlaceNote(m.Name, ReplacedAGameFile(c, m, replaced)
-                    ? ReplacedGameFileNote
-                    : $"{CantTellRowPrefix}{where}, where 626 can't tell the game's own files from mods"));
-            left.Add(new InPlaceNote(where, string.Format(CantTellNote, where, inside ? UnclaimedCount(c, full, rows) : "any")));
+                left.Add(Note(m.Name, ReplacedAGameFile(c, m, replaced)
+                    ? Stored("Remainder_ReplacedGameFile")
+                    : Stored("Remainder_CantTellRow", where)));
+            // "any" when the folder is outside the game (nothing was counted); otherwise the real count, a plural
+            // family. Two whole sentences, never a count hole that sometimes holds a word.
+            left.Add(inside
+                ? Note(where, StoredText.PluralOf("Remainder_CantTellFolder", UnclaimedCount(c, full, rows), where))
+                : Note(where, Stored("Remainder_CantTellFolderAny", where)));
         }
         foreach (var tree in c.ExtraModTrees ?? Array.Empty<string>())
         {
@@ -263,34 +277,34 @@ public static partial class RestorePointEngine
         if (left is not null && ModListing.MechanismFor(c.Game, c) is ListingMechanism.DirectInject or ListingMechanism.LooseRoot)
         {
             var play = DirectInjectListing.PlayFolder(c.GameRoot) ?? c.GameRoot;
-            var where = string.Equals(FullNorm(play), gameRoot, StringComparison.OrdinalIgnoreCase) ? "the game folder itself" : Rel(gameRoot, FullNorm(play)!);
+            var where = string.Equals(FullNorm(play), gameRoot, StringComparison.OrdinalIgnoreCase) ? "the game folder itself" : Rel(gameRoot, FullNorm(play)!); // not-prose: stored as a path and compared
             if (!left.Any(n => n.Path == where))
-                left.Add(new InPlaceNote(where, "626 moved the mods it recognises there; it can't tell any other file there from the game's own, so it left them"));
+                left.Add(Note(where, Stored("Remainder_PlayFolderLeft")));
         }
         return roots;
     }
 
     // One note per enabled row of a location vanilla never touched because of where it is, so the sheet can
     // say "left alone" for that row instead of guessing "turned off" (code review on #385).
-    private static void LeftAloneRows(List<InPlaceNote>? left, IReadOnlyList<Mod>? rows, ModLocationCtx loc, string why)
+    private static void LeftAloneRows(List<InPlaceNote>? left, IReadOnlyList<Mod>? rows, ModLocationCtx loc, StoredText why)
     {
         if (left is null) return;
         foreach (var m in (rows ?? Array.Empty<Mod>()).Where(r => r.Enabled && string.Equals(r.Location, loc.Name, StringComparison.Ordinal)))
-            left.Add(new InPlaceNote(m.Name, LeftAlonePrefix + why));
+            left.Add(LeftAloneNote(m.Name, why));
     }
 
     // How many files under a not-swept folder no listed row owns. Counted (never hashed), links not followed.
-    private static string UnclaimedCount(GameContext c, string folder, IReadOnlyList<Mod>? rows)
+    private static long UnclaimedCount(GameContext c, string folder, IReadOnlyList<Mod>? rows)
     {
         var claimed = new List<string>();
         foreach (var m in rows ?? Array.Empty<Mod>())
             if (BaseDirFor(c, m) is { } baseDir)
                 foreach (var f in m.Files)
                     if (FullNorm(Path.Combine(baseDir, f)) is { } p) claimed.Add(p);
-        var n = 0;
+        long n = 0;
         foreach (var f in FilesNoLinks(folder, folder, null))
             if (!claimed.Any(p => string.Equals(p, f, StringComparison.OrdinalIgnoreCase) || IsUnder(f, p))) n++;
-        return n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return n;
     }
 
     // Every file under root, never following a link (junction or symlink): a link is named and skipped, so
@@ -306,14 +320,14 @@ public static partial class RestorePointEngine
             try { entries = dir.EnumerateFileSystemInfos().ToList(); }
             catch (Exception e)
             {
-                left?.Add(new InPlaceNote(Rel(gameRoot, dir.FullName), $"couldn't be read ({CoreTextLog.English(e)})"));
+                left?.Add(Note(Rel(gameRoot, dir.FullName), Stored("Remainder_CouldntBeRead", CoreTextLog.English(e))));
                 continue;
             }
             foreach (var entry in entries)
             {
                 if (entry.Attributes.HasFlag(FileAttributes.ReparsePoint))
                 {
-                    left?.Add(new InPlaceNote(Rel(gameRoot, entry.FullName), "it is a link to somewhere else, so 626 doesn't follow or move it"));
+                    left?.Add(Note(Rel(gameRoot, entry.FullName), Stored("Remainder_LinkNotFollowed")));
                     continue;
                 }
                 if (entry is DirectoryInfo d) pending.Push(d);
@@ -396,14 +410,14 @@ public static partial class RestorePointEngine
             BeforeRemainderMoveForTests?.Invoke(src);
             try
             {
-                if (!File.Exists(src)) { stayed.Add(new InPlaceNote(f.Rel, "it was gone before 626 could move it")); continue; }
+                if (!File.Exists(src)) { stayed.Add(Note(f.Rel, Stored("Remainder_GoneBeforeMove"))); continue; }
                 Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
                 SafeMove.Move(src, dest);
                 AfterRemainderMoveForTests?.Invoke(dest);
                 if (f.Sha256 is not null && !string.Equals(FileTally.Sha256(dest), f.Sha256, StringComparison.OrdinalIgnoreCase))
                 {
                     SafeMove.Move(dest, src);   // not what was recorded: back where it was
-                    stayed.Add(new InPlaceNote(f.Rel, "it changed while 626 was moving it, so it was left in place"));
+                    stayed.Add(Note(f.Rel, Stored("Remainder_ChangedWhileMoving")));
                 }
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -411,7 +425,7 @@ public static partial class RestorePointEngine
                 // Record where the file REALLY is. Archived (moved, then a check or a move-back failed): it
                 // keeps its record, so Restore brings it back. Only a file that is still live "stayed".
                 if (!File.Exists(src) && File.Exists(dest)) continue;
-                stayed.Add(new InPlaceNote(f.Rel, $"couldn't be moved ({CoreTextLog.English(e)})"));
+                stayed.Add(Note(f.Rel, Stored("Remainder_CouldntBeMoved", CoreTextLog.English(e))));
             }
         }
         return stayed;

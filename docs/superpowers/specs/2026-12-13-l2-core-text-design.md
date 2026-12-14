@@ -153,7 +153,23 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      "change(s)" built in code; no production caller yet), lists
      joined in code, two-count sentences whose second count picks its form in code, and a check that a translated
      value keeps its holes (or falls back to English on a `FormatException`).
-3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet).
+3. **Safe Clear and restore points** (~95, about 41 of them the off-boarding sheet; the PR 3 inventory,
+   `docs/superpowers/research/2026-12-13-l2-pr3-inventory.md`, counted 236 fence segments). Split in two:
+   - **3a. Persisted** (done, `docs/superpowers/plans/2026-12-13-l2-pr3a-persisted.md`): the manifest's `leftInPlace`
+     and `turnOffSkipped` reasons and Patch Day's `restorePointError` store a `StoredText` key beside their English,
+     the off-boarding hydrator and sheet read the table, and the capture refusals moved. Old manifests classify by
+     today's English matchers, kept frozen; a key this build doesn't know shows the stored English.
+     `OffBoardingHydrator.cs` and `OffBoardingSheet.cs` left the fence. Carried to L6: the phrase "the game folder
+     itself" stored in a path field, the strip's trim of a final ASCII period on the stored Patch Day error, the
+     summary's moved-file count whose one-or-many form is picked in code, a translated sheet that still prints an old
+     manifest's English reasons, and `Remainder_CantTellFolder_one` reading "1 files" (kept byte-identical), `Sheet_Saves_Backups_one`'s
+     "1 save backup … are preserved" (kept byte-identical), Patch Day's App catch path storing English with no key (the
+     strip shows English on a translated UI), the not-enough-space refusal's stored GB figures (English decimals when
+     shown translated), and `RestorePoint_CouldntSave`, `Remainder_CouldntBeRead` and `Remainder_CouldntBeMoved` holding
+     an inner message stored as English inside a translated sentence.
+   - **3b. Display-only refusals**: Safe Clear pre-flight and summary, restore, kind restore, prune, manifest
+     validation, replay and overlay reasons, `RestoreJournal`, `VanillaLaunch`, and the LOG and INTERNAL leftovers
+     (the inventory's §6 rows 6, 8, 9 and 10).
 4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
    `CoreText.Plural` gets its real workout.
 5. **Saves and save editor** (~35).

@@ -45,6 +45,10 @@ public sealed record PatchDayRecord
     public string? RestorePointId { get; init; }
     /// <summary>Why the snapshot could not be taken, when it failed.</summary>
     public string? RestorePointError { get; init; }
+    /// <summary>The same reason as a key and data, composed in the reader's language when shown. Beside
+    /// <see cref="RestorePointError"/>, which stays English for older builds; absent on older records.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public ModManager.Core.Text.StoredText? RestorePointErrorText { get; init; }
     public PatchDayChoice Choice { get; init; } = PatchDayChoice.None;
     /// <summary>The user asked not to be nagged until the build changes again.</summary>
     public bool SnoozedUntilChange { get; init; }
