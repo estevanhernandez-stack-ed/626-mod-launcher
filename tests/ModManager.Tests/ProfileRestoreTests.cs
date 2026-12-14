@@ -183,7 +183,7 @@ public class ProfileRestoreTests
             e.Write("nope");
         }
 
-        var ex = Assert.Throws<InvalidOperationException>(() => ProfileRestore.Restore(path, new[]
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => ProfileRestore.Restore(path, new[]
         {
             new RestoreRequest("palworld", RestoreParts.Saves, TestSupport.TempDir("res-evil-dest-")),
         }, NotRunning));
@@ -200,7 +200,7 @@ public class ProfileRestoreTests
         using (var w = new StreamWriter(zip.CreateEntry(ProfileArchive.ManifestEntry).Open()))
             w.Write("""{"archiveVersion":99,"games":[]}""");
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => ProfileRestore.Restore(path, Array.Empty<RestoreRequest>(), NotRunning));
         Assert.Contains("newer version", ex.Message);
     }
@@ -241,7 +241,7 @@ public class ProfileRestoreTests
         var path = Path.Combine(TestSupport.TempDir("res-junk-"), "junk" + ProfileArchive.Extension);
         File.WriteAllText(path, "not a zip");
 
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => ProfileRestore.Restore(path, Array.Empty<RestoreRequest>(), NotRunning));
     }
 

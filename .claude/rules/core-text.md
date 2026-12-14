@@ -47,6 +47,9 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   never leaves a German restore point. `EnglishOnDiskTests` is the reference.
 - A default written to disk (a window title, a fallback name or id) is never keyed: mark it, even when the fence can't see it.
 - A string persisted and compared by value (a launch-target label) is data: mark it, never key it, even where a person also reads it.
+- A sentence with two counts takes a plural family on the first and the second as a counted-phrase key (`Transport_FileCount`); record it as an L6 carry.
+- An English pin written before a conversion asserts the English, and the exception type at most as its base (`IsAssignableFrom`, `ThrowsAny`): a keyed stand-in is a subclass, and an exact-type pin goes red with the English unchanged.
+- `ErrorRemedy` sends a `CoreInvalidDataException` to its default arm, as the `InvalidDataException` it replaced always went; a new keyed stand-in whose base `ErrorRemedy` never matched before gets the same treatment.
 - Every literal a conversion moves gets a line in `tests/ModManager.Tests/Text/conversion-ledger.txt`:
   `Key<TAB>literal`, the C# string body as written in the source (escapes and holes as written), under a
   `# <file>` header, one header per key. `ConversionLedgerTests` proves the table's English reproduces it. A plural

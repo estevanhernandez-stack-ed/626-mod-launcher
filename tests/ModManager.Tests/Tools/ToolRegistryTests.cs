@@ -70,10 +70,11 @@ public class ToolRegistryTests
     }
 
     [Fact]
-    public void Load_throws_InvalidDataException_on_malformed_json()
+    public void Load_throws_CoreInvalidDataException_with_the_JsonException_kept_on_malformed_json()
     {
         var dir = TestSupport.TempDir("toolreg-");
         File.WriteAllText(Path.Combine(dir, "tools.json"), "not json");
-        Assert.Throws<InvalidDataException>(() => ToolRegistry.Load(dir));
+        var ex = Assert.ThrowsAny<ModManager.Core.Text.CoreInvalidDataException>(() => ToolRegistry.Load(dir));
+        Assert.IsAssignableFrom<System.Text.Json.JsonException>(ex.InnerException);
     }
 }

@@ -176,7 +176,7 @@ public static class Themes
     public static IReadOnlyDictionary<string, string> ThemeToCssVars(Theme t)
     {
         var bloom = t.AccentBloom.Alpha > 0
-            ? $"0 0 {t.AccentBloom.Blur}px {HexToRgba(t["accent"], t.AccentBloom.Alpha)}"
+            ? $"0 0 {t.AccentBloom.Blur}px {HexToRgba(t["accent"], t.AccentBloom.Alpha)}" // not-prose: a CSS box-shadow value
             : "none";
         return new Dictionary<string, string>
         {
@@ -210,7 +210,7 @@ public static class Themes
             // rgba strings) are skipped, never thrown, because the theme is already imported.
             if (!ColorContrast.TryRatio(t[fg], t[bg], out var ratio)) continue;
             if (ratio < 4.5)
-                warnings.Add($"{fg} on {bg} is {ratio.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)}:1 — below the 4.5:1 readability floor.");
+                warnings.Add(Text.CoreText.Format("Themes_ContrastBelowFloor", fg, bg, ratio.ToString("F1", System.Globalization.CultureInfo.InvariantCulture)));
         }
         return warnings;
     }
@@ -241,11 +241,11 @@ public static class Themes
         {
             RawTheme raw;
             try { raw = ParseRawTheme(File.ReadAllText(f)); }
-            catch { unusable.Add(new UnusableThemeFile(Path.GetFileName(f), "not theme JSON")); continue; }
+            catch { unusable.Add(new UnusableThemeFile(Path.GetFileName(f), "not theme JSON")); continue; } // not-prose: read only by the agent (list_themes, apply_theme), ruling D
             var missing = RequiredFields.Where(r => !raw.Tokens.ContainsKey(r)).ToList();
             if (missing.Count > 0)
             {
-                unusable.Add(new UnusableThemeFile(Path.GetFileName(f), "missing required colors: " + string.Join(", ", missing)));
+                unusable.Add(new UnusableThemeFile(Path.GetFileName(f), "missing required colors: " + string.Join(", ", missing))); // not-prose: read only by the agent (list_themes, apply_theme), ruling D
                 continue;
             }
             themes.Add((Path.GetFileNameWithoutExtension(f).ToLowerInvariant(), raw));

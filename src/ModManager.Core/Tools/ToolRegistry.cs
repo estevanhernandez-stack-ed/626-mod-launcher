@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Tools;
 
@@ -13,7 +14,7 @@ public sealed record ToolRegistryFile(IReadOnlyList<ToolEntry> Tools);
 /// Per-game tool registry persistence. Reads/writes <c>tools.json</c> under the supplied
 /// game data directory. Writes are atomic (temp + <see cref="File.Move(string, string, bool)"/>),
 /// reads return an empty registry when the file is missing, and throw
-/// <see cref="InvalidDataException"/> when the file is unreadable or malformed.
+/// <see cref="Text.CoreInvalidDataException"/> when the file is unreadable or malformed.
 /// </summary>
 public static class ToolRegistry
 {
@@ -31,7 +32,7 @@ public static class ToolRegistry
 
         string text;
         try { text = File.ReadAllText(path); }
-        catch (Exception e) { throw new InvalidDataException($"Couldn't read tools.json: {e.Message}", e); }
+        catch (Exception e) { throw new CoreInvalidDataException("ToolRegistry_ReadFailed", [CoreTextArg.MessageOf(e)], e); }
 
         try
         {
@@ -40,7 +41,7 @@ public static class ToolRegistry
         }
         catch (JsonException e)
         {
-            throw new InvalidDataException($"tools.json is malformed: {e.Message}", e);
+            throw new CoreInvalidDataException("ToolRegistry_Malformed", [CoreTextArg.MessageOf(e)], e);
         }
     }
 

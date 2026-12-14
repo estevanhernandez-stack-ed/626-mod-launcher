@@ -220,7 +220,7 @@ public class SaveBundleTests
         var target = SaveDir("bundle-wrong-dest-");
         var before = File.ReadAllText(Path.Combine(target, "W1", "Level.sav"));
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveBundle.Restore(path, target, TestSupport.TempDir("bundle-wrong-snaps-"), "elden-ring"));
 
         Assert.Contains("different game", ex.Message);
@@ -236,7 +236,7 @@ public class SaveBundleTests
         using (var w = new StreamWriter(zip.CreateEntry(SaveBundle.ManifestEntry).Open()))
             w.Write("{\"bundleVersion\":99,\"game\":{\"id\":\"palworld\"}}");
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveBundle.Restore(path, TestSupport.TempDir("bundle-future-dest-"),
                                      TestSupport.TempDir("bundle-future-snaps-"), "palworld"));
         Assert.Contains("newer version", ex.Message);
@@ -256,7 +256,7 @@ public class SaveBundleTests
             e.Write("nope");
         }
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveBundle.Restore(path, TestSupport.TempDir("bundle-evil-dest-"),
                                      TestSupport.TempDir("bundle-evil-snaps-"), "palworld"));
         Assert.Contains("outside the folder it was given", ex.Message);
@@ -301,7 +301,7 @@ public class SaveBundleTests
         File.WriteAllText(path, "not a zip");
 
         Assert.Null(SaveBundle.ReadManifest(path));
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => SaveBundle.Restore(path, TestSupport.TempDir("bundle-junk-dest-"),
                                      TestSupport.TempDir("bundle-junk-snaps-"), "palworld"));
     }
@@ -423,7 +423,7 @@ public class ComposableBundleTests
                 SaveBundle.Plan(pal, new BundleGame("palworld", "1623730", "Palworld"), Stamp),
                 "games/palworld/");
 
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveBundle.Restore(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveBundle.Restore(
             archive, TestSupport.TempDir("compose-guard-dest-"), TestSupport.TempDir("compose-guard-snaps-"),
             "elden-ring", "games/palworld/"));
 

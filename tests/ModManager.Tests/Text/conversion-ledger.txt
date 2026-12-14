@@ -606,3 +606,51 @@ LaunchVerification_WroteLog	{name} wrote its log during this launch.
 LaunchVerification_NotAmongOpen	{name} did not load — it is not among the files the game has open.
 # LaunchVerification.cs
 LaunchVerification_Unknown	Whether {name} loaded could not be determined.
+# ProfileReport.cs
+ProfileReport_NoGames	This archive has no games in it.
+# ProfileReport.cs
+ProfileReport_AllHere	You already have all of them.
+# ProfileReport.cs
+ProfileReport_NoneHere	None of them are set up on this machine yet.
+# ProfileReport.cs
+ProfileReport_DetailSaves	{g.Game.SaveFileCount:N0} save files ({Human(g.Game.SaveBytes)})
+# ProfileReport.cs
+ProfileReport_DetailSettings	settings
+# ProfileReport.cs
+ProfileReport_DetailNothing	nothing
+# ProfileReport.cs
+ProfileReport_DetailNotHere	not set up here yet
+# PersonalDataScan.cs
+PersonalData_SteamAccountId	It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.
+# ProfileRestore.cs
+ProfileRestore_NothingSelected	Nothing was selected, so nothing changed.
+# ProfileRestore.cs
+ProfileRestore_NothingRestored	Nothing was restored.
+# ProfileRestore.cs
+ProfileRestore_NotABackup	That file is not a 626 backup, or its description could not be read. Nothing was changed.
+# ProfileRestore.cs
+ProfileRestore_SkipNotInBackup	this backup does not contain that game
+# ProfileRestore.cs
+ProfileRestore_SkipGameRunning	the game is running
+# ProfileRestore.cs
+ProfileRestore_SkipNothingForParts	this backup holds nothing for the parts you chose
+# SaveBundle.cs
+SaveBundle_NotABundle	That file is not a save bundle, or its description could not be read. Nothing was changed.
+# PendingRestore.cs
+PendingRestore_NotABackup	That file is not a 626 backup, or its description could not be read. Nothing was held.
+# PendingRestore.cs
+PendingRestore_NotInBackup	This backup does not contain {gameId}, so there is nothing to hold.
+# PendingRestore.cs
+PendingRestore_Settings	Settings
+# SafeExtractPath.cs
+SafeExtract_Outside	This archive tries to write outside the folder it was given ({relativeEntry}). Refused.
+# BulkSnapshot.cs
+BulkSnapshot_Saved	Saved your current set as \"{profileName}\" — restore it from Profiles.
+# ToolRegistry.cs
+ToolRegistry_ReadFailed	Couldn't read tools.json: {e.Message}
+# ToolRegistry.cs
+ToolRegistry_Malformed	tools.json is malformed: {e.Message}
+# ArchiveReader.cs
+ArchiveReader_EntryNotFound	Archive entry not found: {entryName}
+# ArchiveReader.cs
+ArchiveReader_DestExists	The file '{destAbs}' already exists.

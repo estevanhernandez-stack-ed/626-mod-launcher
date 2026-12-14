@@ -679,4 +679,57 @@ Settings -&gt; Restore points.</value></data>
   <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} started, and its loader loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
+  <data name="Transport_FileCount_one" xml:space="preserve"><value>{0:N0} file</value></data>
+  <data name="Transport_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="ProfileReport_NoGames" xml:space="preserve"><value>This archive has no games in it.</value></data>
+  <data name="ProfileReport_Head_one" xml:space="preserve"><value>{0} game, {1} ({2}).</value></data>
+  <data name="ProfileReport_Head_other" xml:space="preserve"><value>{0} games, {1} ({2}).</value></data>
+  <data name="ProfileReport_HeadMade_one" xml:space="preserve"><value>{0} game, {1} ({2}), backed up {3}.</value></data>
+  <data name="ProfileReport_HeadMade_other" xml:space="preserve"><value>{0} games, {1} ({2}), backed up {3}.</value></data>
+  <data name="ProfileReport_AllHere" xml:space="preserve"><value>You already have all of them.</value></data>
+  <data name="ProfileReport_NoneHere" xml:space="preserve"><value>None of them are set up on this machine yet.</value></data>
+  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} of them is set up here;</value></data>
+  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} of them are set up here;</value></data>
+  <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} is waiting on the game.</value></data>
+  <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} are waiting on the game.</value></data>
+  <data name="ProfileReport_DetailSaves" xml:space="preserve"><value>{0:N0} save files ({1})</value></data>
+  <data name="ProfileReport_DetailMods_one" xml:space="preserve"><value>{0} mod</value></data>
+  <data name="ProfileReport_DetailMods_other" xml:space="preserve"><value>{0} mods</value></data>
+  <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>settings</value></data>
+  <data name="ProfileReport_DetailNothing" xml:space="preserve"><value>nothing</value></data>
+  <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>not set up here yet</value></data>
+  <data name="ProfileReport_DetailMissing_one" xml:space="preserve"><value>{0} mod not installed here</value></data>
+  <data name="ProfileReport_DetailMissing_other" xml:space="preserve"><value>{0} mods not installed here</value></data>
+  <data name="ProfileRestore_NothingSelected" xml:space="preserve"><value>Nothing was selected, so nothing changed.</value></data>
+  <data name="ProfileRestore_NothingRestored" xml:space="preserve"><value>Nothing was restored.</value></data>
+  <data name="ProfileRestore_Restored_one" xml:space="preserve"><value>Restored {0} game — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Restored_other" xml:space="preserve"><value>Restored {0} games — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Relocated_one" xml:space="preserve"><value>{0} mod file came from a different folder than this machine uses, and went to the main mod folder.</value></data>
+  <data name="ProfileRestore_Relocated_other" xml:space="preserve"><value>{0} mod files came from a different folder than this machine uses, and went to the main mod folder.</value></data>
+  <data name="ProfileRestore_Skipped" xml:space="preserve"><value>{0} skipped: {1}.</value></data>
+  <data name="ProfileRestore_SkippedItem" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ProfileRestore_SkipNotInBackup" xml:space="preserve"><value>this backup does not contain that game</value></data>
+  <data name="ProfileRestore_SkipGameRunning" xml:space="preserve"><value>the game is running</value></data>
+  <data name="ProfileRestore_SkipNothingForParts" xml:space="preserve"><value>this backup holds nothing for the parts you chose</value></data>
+  <data name="ProfileRestore_NotABackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read. Nothing was changed.</value></data>
+  <data name="ProfileRestore_NewerFormat" xml:space="preserve"><value>This backup was made by a newer version of the launcher (format {0}). Update, then try again — nothing was changed.</value></data>
+  <data name="SaveBundle_NotABundle" xml:space="preserve"><value>That file is not a save bundle, or its description could not be read. Nothing was changed.</value></data>
+  <data name="SaveBundle_NewerFormat" xml:space="preserve"><value>This bundle was made by a newer version of the launcher (format {0}). Update, then try again - nothing was changed.</value></data>
+  <data name="SaveBundle_WrongGame" xml:space="preserve"><value>That bundle is a save for {0}. Restoring it here would replace a different game's save.</value></data>
+  <data name="PendingRestore_NotABackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read. Nothing was held.</value></data>
+  <data name="PendingRestore_NotInBackup" xml:space="preserve"><value>This backup does not contain {0}, so there is nothing to hold.</value></data>
+  <data name="PendingRestore_ModFiles_one" xml:space="preserve"><value>{0:N0} mod file</value></data>
+  <data name="PendingRestore_ModFiles_other" xml:space="preserve"><value>{0:N0} mod files</value></data>
+  <data name="PendingRestore_SaveFiles_one" xml:space="preserve"><value>{0:N0} save file</value></data>
+  <data name="PendingRestore_SaveFiles_other" xml:space="preserve"><value>{0:N0} save files</value></data>
+  <data name="PendingRestore_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="PendingRestore_Both" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="SafeExtract_Outside" xml:space="preserve"><value>This archive tries to write outside the folder it was given ({0}). Refused.</value></data>
+  <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.</value></data>
+  <data name="Themes_ContrastBelowFloor" xml:space="preserve"><value>{0} on {1} is {2}:1 — below the 4.5:1 readability floor.</value></data>
+  <data name="BulkSnapshot_Saved" xml:space="preserve"><value>Saved your current set as "{0}" — restore it from Profiles.</value></data>
+  <data name="ToolRegistry_ReadFailed" xml:space="preserve"><value>Couldn't read tools.json: {0}</value></data>
+  <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json is malformed: {0}</value></data>
+  <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>Archive entry not found: {0}</value></data>
+  <data name="ArchiveReader_DestExists" xml:space="preserve"><value>The file '{0}' already exists.</value></data>
 </root>

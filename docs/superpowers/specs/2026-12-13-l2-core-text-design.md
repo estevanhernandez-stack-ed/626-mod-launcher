@@ -242,8 +242,24 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      showing the saved label instead of how the game started, the Xbox target's mechanism name, the unread
      `HomePlayVerdict.Reason`, MW:1784's promised label, and the unreachable fallbacks and never-shown Ran/Unknown
      details. The first five are filed as dashboard tasks.
-   - **7c. Profiles and transport** (~56): `Transport/ProfileReport`, `ProfileRestore`, `SaveBundle`, `PendingRestore`,
-     `PersonalDataScan`, `SafeExtractPath`, `Themes`, `Tools/ToolRegistry`, `BulkSnapshot`, `ArchiveReader`.
+   - **7c. Profiles and transport** (done, `docs/superpowers/plans/2026-12-14-l2-pr7c-profiles.md`): the profile
+     report, the restore summary, save bundles, the held backup, the personal-data notice, the contrast warning, the
+     bulk snapshot, the tool registry and the archive reader read the table. 11 thrown sentences use keyed stand-ins.
+     `ToolRegistry`'s `CoreInvalidDataException` changed one App `catch` (MVM:1301), pinned by
+     `AppCatchesTheKeyedToolRegistryExceptionTests`, which also walks repo files and so belongs with the tests left
+     out of a Release `--artifacts-path` run. `ErrorRemedy` sends every `CoreInvalidDataException` to its default arm,
+     as the sealed `InvalidDataException` it replaced always went: as an `IOException` stand-in, a message quoting
+     "being used by another process" could take the in-use arm. The theme reasons, the bulk-snapshot profile name, a
+     programming guard, an unread `DirectoryNotFoundException`, a date format and a CSS value are marked. The contrast
+     ratio stays invariant "1.0". The fence stands at 147 lines in 31 files. Carried to L6: the counted phrase
+     `Transport_FileCount` spliced into two heads (a sentence with two counts), the two clause keys for here and
+     waiting, the keyed lowercase skip reasons and the `"; "` join, `PendingRestore.Describe` as a noun phrase that
+     `StateStrip_BackupDetail` and App sentences finish, the contrast line after an App lead-in, `Human()`'s units, and
+     the `"  ·  "` separator. Carried to L3: "Profiles" inside `BulkSnapshot_Saved`, and smoke scripts that match the
+     English restore summary. Bugs found and left alone, each a behavior or copy change outside L2: "1 save files", the
+     "are"/"is" agreement after the held-backup phrase, the double "try again", the skipped list naming ids, `Hold`'s
+     unshown refusals, the unshown "Save folder not found", `ToolRegistry` hiding the in-use case, three spellings of
+     "not a 626 backup", and the unreachable "bulk change". All but the last two are filed as dashboard tasks.
 8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~97, against the ~50 first estimated):
    `ModTreesText`, `SayWhatYouCanDo`, `ModListing`, `ModOnlyFolders`, `LibraryCheck/*`, `FirstRunHints`,
    `LooseMods/LooseModScan`, `LooseRootListing`, `BaseGameFiles`, `CurseForgeClient`. The rest of the baseline

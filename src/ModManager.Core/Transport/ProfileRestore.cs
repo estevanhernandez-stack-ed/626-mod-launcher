@@ -1,4 +1,5 @@
 using System.IO.Compression;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Transport;
 
@@ -72,21 +73,20 @@ public sealed record RestoreResult
         get
         {
             var did = Games.Where(g => g.Skipped is null).ToList();
-            if (did.Count == 0 && Skipped.Count == 0) return "Nothing was selected, so nothing changed.";
+            if (did.Count == 0 && Skipped.Count == 0) return CoreText.Get("ProfileRestore_NothingSelected");
 
             var head = did.Count == 0
-                ? "Nothing was restored."
-                : $"Restored {did.Count} game{(did.Count == 1 ? "" : "s")} — "
-                  + $"{TotalFiles:N0} file{(TotalFiles == 1 ? "" : "s")} ({ProfileReportText.Human(TotalBytes)}).";
+                ? CoreText.Get("ProfileRestore_NothingRestored")
+                : CoreText.Plural("ProfileRestore_Restored", did.Count,
+                    CoreText.Plural("Transport_FileCount", TotalFiles), ProfileReportText.Human(TotalBytes));
 
             var moved = Games.Sum(g => g.RelocatedModFiles);
             if (moved > 0)
-                head += $" {moved} mod file{(moved == 1 ? "" : "s")} came from a different folder than"
-                      + " this machine uses, and went to the main mod folder.";
+                head += " " + CoreText.Plural("ProfileRestore_Relocated", moved);
 
             if (Skipped.Count == 0) return head;
-            return head + $" {Skipped.Count} skipped: "
-                 + string.Join("; ", Skipped.Select(s => $"{s.GameId} — {s.Skipped}")) + ".";
+            return head + " " + CoreText.Format("ProfileRestore_Skipped", Skipped.Count,
+                string.Join("; ", Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped))));
         }
     }
 }
@@ -122,13 +122,10 @@ public static class ProfileRestore
         Func<string, bool> isGameRunning)
     {
         var manifest = ProfileArchive.ReadManifest(archivePath)
-            ?? throw new InvalidOperationException(
-                "That file is not a 626 backup, or its description could not be read. Nothing was changed.");
+            ?? throw new CoreInvalidOperationException("ProfileRestore_NotABackup", []);
 
         if (manifest.ArchiveVersion > ProfileArchive.CurrentVersion)
-            throw new InvalidOperationException(
-                $"This backup was made by a newer version of the launcher (format {manifest.ArchiveVersion}). "
-                + "Update, then try again — nothing was changed.");
+            throw new CoreInvalidOperationException("ProfileRestore_NewerFormat", [manifest.ArchiveVersion]);
 
         var byId = manifest.Games.ToDictionary(g => g.Game.Id, StringComparer.OrdinalIgnoreCase);
         var outcomes = new List<RestoreOutcome>();
@@ -142,7 +139,7 @@ public static class ProfileRestore
             if (!byId.ContainsKey(req.GameId))
             {
                 outcomes.Add(new RestoreOutcome(req.GameId, RestoreParts.None, 0, 0, false,
-                    "this backup does not contain that game"));
+                    CoreText.Get("ProfileRestore_SkipNotInBackup")));
                 continue;
             }
 
@@ -154,7 +151,7 @@ public static class ProfileRestore
             if (running)
             {
                 outcomes.Add(new RestoreOutcome(req.GameId, RestoreParts.None, 0, 0, false,
-                    "the game is running"));
+                    CoreText.Get("ProfileRestore_SkipGameRunning")));
                 continue;
             }
 
@@ -194,7 +191,7 @@ public static class ProfileRestore
         }
 
         return done == RestoreParts.None
-            ? new RestoreOutcome(req.GameId, done, 0, 0, snapshotTaken, "this backup holds nothing for the parts you chose")
+            ? new RestoreOutcome(req.GameId, done, 0, 0, snapshotTaken, CoreText.Get("ProfileRestore_SkipNothingForParts"))
             : new RestoreOutcome(req.GameId, done, files, bytes, snapshotTaken) { RelocatedModFiles = relocated };
     }
 
