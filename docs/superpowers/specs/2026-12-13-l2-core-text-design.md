@@ -281,6 +281,29 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      dashboard tasks: "None of your 1 mods are marked MP.", the lowercase nameless-framework title, the "Find mods in
      browser" button ignoring `BrowserLabel`, and the App's "Wilds's" possessive. 8b follows: the browse door, the
      empty states, the hints and the library check.
+   - **8b. Browse, empty states, hints, library check** (done, `docs/superpowers/plans/2026-12-14-l2-pr8b-library-check.md`):
+     the browse door, the empty mod list, the needs-a-framework dialog, the first-run hints, the CurseForge failure and
+     the library check read the table. Item 8 is done. The fence stands at 50 lines in 20 files; what remains is the
+     closing sweep, which marks the one- and few-segment files. `CoreHttpRequestException` is a new keyed stand-in: it
+     is still an `HttpRequestException`, so every `catch` on the CurseForge path fires as before. `LibraryCopy.Possessive`
+     is gone: `LibraryCopy.EndsInS` picks `LibraryCheck_Moved` or `_MovedS`, and `LibraryCheck_Missing` or `_MissingS`.
+     The nameless framework has three branch keys. `ModListEmptyState.NoModLane` and the two browse labels are
+     properties that read the table when asked. The App's no-lane drag caption is a property too, so it reads the table
+     when the drag happens; `AppReadsTheNoModLaneCaptionWhenShown` walks repo files and so belongs with the tests left
+     out of a Release `--artifacts-path` run. Store-mismatch, relink and Undo sentences have no reader today and are
+     keyed anyway. Carried to L6: the blocker sentences joined after "626 can't point it there yet:", the moved problem
+     and the moved fix, each joined from two keys with `" "`, the two possessive keys per sentence that `EndsInS`
+     chooses between, and the unreachable "1 mods" form. Carried to L3: the App names inside Core keys ("+ Game", "+ Add
+     mods", "All", "Settings", "Re-scan", "Game setup", "Start managing", "Play vanilla"); `"MP"` and `"SP"`, to key
+     with the App's segment captions; the drag caption's `Split('.')`; and `BrowserLabel`, which has no App reader. Bugs
+     found and left alone, each a behavior or copy change outside L2: "None of your 1 mods are marked MP.", the
+     lowercase nameless-framework title, `BrowserLabel` with no reader and the App's "Wilds's" (filed as dashboard
+     tasks when 8a was planned); the library check's quiet sentences, which are composed and then dropped; the Undo
+     "Ok" and moved messages, which no screen shows; `WhyModOnly`, which returns a sentence that callers only test for
+     null. Latent risk carried (dashboard task `task-1797283909809-598z6mo6k`): `LaunchScan.cs:51` falls back to `opt.TargetLabel ?? opt.Title`. An `Internal` launch
+     option without a `TargetLabel` would put a localized title into games.json and into the fingerprint, so a language
+     switch would raise a launch-stale finding. No option does this today. A guard test was not taken: `LaunchOptions`
+     keeps its catalog in a private switch with no list to walk.
 
 Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
 

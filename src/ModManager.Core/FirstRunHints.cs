@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 // Onboarding, taught in place (docs/superpowers/specs/2026-12-07-onboarding-design.md). The copy lives
@@ -41,7 +43,7 @@ public static class HintPicker
     {
         if (ctx.FoundGames <= 0 || ctx.ManagedGames > 0 || seen.Contains(HintIds.LibraryFoundGames)) return null;
         return new FirstRunHint(HintIds.LibraryFoundGames,
-            "626 found these games on your PC. Press Start managing on one to manage its mods.", "adding-a-game.md");
+            CoreText.Get("Hint_LibraryFoundGames"), "adding-a-game.md");
     }
 
     /// <summary>The main-window slot. The first unseen hint that applies, in the order that matters
@@ -53,15 +55,15 @@ public static class HintPicker
         // anti-cheat (Palworld does not). And the ask is promised only where the gate asks (High).
         if (ctx.HasBanRiskChip && !seen.Contains(HintIds.BanRisk))
             return new FirstRunHint(HintIds.BanRisk, ctx.BanRiskAsksFirst
-                ? "Modding this game for online play can get your account banned. 626 asks before turning mods on here."
-                : "Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.",
+                ? CoreText.Get("Hint_BanRiskAsks")
+                : CoreText.Get("Hint_BanRiskOffline"),
                 "ban-risk.md");
         if (!string.IsNullOrWhiteSpace(ctx.LoaderName) && !seen.Contains(HintIds.Loader))
             return new FirstRunHint(HintIds.Loader,
-                $"{ctx.LoaderName} is the mod loader. Turning it off turns every mod for this game off at once.", "loaders.md");
+                CoreText.Format("Hint_Loader", ctx.LoaderName), "loaders.md");
         if (ctx.JustEnabled && !seen.Contains(HintIds.FirstEnable))
             return new FirstRunHint(HintIds.FirstEnable,
-                "Turned on. Turning it off sets it aside; nothing is deleted.", "turning-mods-off.md");
+                CoreText.Get("Hint_FirstEnable"), "turning-mods-off.md");
         return null;
     }
 }

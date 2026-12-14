@@ -52,8 +52,8 @@ public static class ModOnlyFolders
     {
         var rel = RelativeToRoot(c.GameRoot, loc.Abs);
         if (rel is null) return null;                                           // the root itself, or outside it
-        if (string.Equals(loc.Name, Ue4ssAutoLocationName, StringComparison.Ordinal)) return "the launcher's UE4SS mods folder";
-        if (IsShape(c.Game.Engine, rel) && FromSoftAgrees(c, rel)) return $"the {c.Game.Engine} mod folder";
+        if (string.Equals(loc.Name, Ue4ssAutoLocationName, StringComparison.Ordinal)) return "the launcher's UE4SS mods folder";   // not-prose: a reason callers only test for null (RestorePointEngine, RestorePointRemainder)
+        if (IsShape(c.Game.Engine, rel) && FromSoftAgrees(c, rel)) return $"the {c.Game.Engine} mod folder";   // not-prose: a reason callers only test for null (RestorePointEngine, RestorePointRemainder)
         var userSet = c.Game.UserSet?.Contains(GameEntry.UserSetModLocations, StringComparer.OrdinalIgnoreCase) == true;
         if (!userSet && loc.Primary && ManifestIdLookup.ConfirmedEntryFor(c.Game) is { ModPathModOnly: true, ModPath: { } mp }
             && string.Equals(Normalise(mp), rel, StringComparison.OrdinalIgnoreCase)
@@ -61,7 +61,7 @@ public static class ModOnlyFolders
             // and neither is one on a folder holding an executable (the game's own binaries; r6, m-4).
             && ModOnlyFlagProblem(mp) is null
             && !HoldsExecutable(loc.Abs))
-            return "marked mod-only by the game's definition";
+            return "marked mod-only by the game's definition";   // not-prose: a reason callers only test for null (RestorePointEngine, RestorePointRemainder)
         return null;
     }
 
@@ -94,7 +94,7 @@ public static class ModOnlyFolders
     /// </summary>
     public static readonly IReadOnlySet<string> BaseContentNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
     {
-        "Data", "Data Files", "Modules", "GameData", "ovldata", "nativePC", "natives", "Vampire",
+        "Data", "Data Files", "Modules", "GameData", "ovldata", "nativePC", "natives", "Vampire",   // not-prose: a folder name matched by value
         "CookedPC", "Resources", "flatlist", "Content",
         // Executable folders (review r5, m-d): a game's exe and engine DLLs live here.
         "bin", "Binaries", "x64", "Win64",
@@ -108,16 +108,16 @@ public static class ModOnlyFolders
     /// </summary>
     public static string? ModOnlyFlagProblem(string? modPath)
     {
-        if (string.IsNullOrWhiteSpace(modPath)) return "it names no modPath";
+        if (string.IsNullOrWhiteSpace(modPath)) return "it names no modPath";   // not-prose: read only by the manifest miner's curator report, which never ships
         // Each segment the way Windows opens it: "Data." and " Data " name Data.
         var rel = string.Join('/', Normalise(modPath).Split('/').Select(s => s.Trim(' ').TrimEnd('.', ' '))
             .Where(s => s.Length > 0 && s != "."));
-        if (rel.Length == 0) return "its modPath is the game root";
+        if (rel.Length == 0) return "its modPath is the game root";   // not-prose: read only by the manifest miner's curator report, which never ships
         var last = rel.Split('/')[^1];
         if (BaseContentNames.Contains(last) || BaseContentNames.Contains(rel))
-            return $"its modPath '{modPath}' is a folder where games keep their own content";
+            return $"its modPath '{modPath}' is a folder where games keep their own content";   // not-prose: read only by the manifest miner's curator report, which never ships
         if (rel.EndsWith("Content/Paks", StringComparison.OrdinalIgnoreCase))
-            return $"its modPath '{modPath}' is a Content/Paks folder, where the base paks live";
+            return $"its modPath '{modPath}' is a Content/Paks folder, where the base paks live";   // not-prose: read only by the manifest miner's curator report, which never ships
         return null;
     }
 

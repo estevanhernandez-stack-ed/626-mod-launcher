@@ -1,4 +1,5 @@
 using ModManager.Core.LooseMods;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -98,7 +99,7 @@ public static class ModToggle
         // A game with nowhere for mods to live has no lane to route to. Refuse in words, before any
         // lane could index an empty location list.
         if (ModListing.HasNoModLane(ctx))
-            throw new InvalidOperationException(ModListEmptyState.NoModLane);
+            throw new CoreInvalidOperationException("ModList_NoModLane", []);
 
         // The game's own files are never turned off, whatever lane would carry the row. One explicit toggle
         // (no scope) is refused in words; one change of a bulk operation (a profile load, Safe Clear) is skipped

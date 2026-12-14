@@ -7,11 +7,11 @@ namespace ModManager.Tests.LibraryCheck;
 public class LibraryCopyTests
 {
     [Theory]
-    [InlineData("ELDEN RING", "ELDEN RING's")]
-    [InlineData("Monster Hunter Wilds", "Monster Hunter Wilds'")]
-    [InlineData("Hades II", "Hades II's")]
-    public void Possessive_takes_a_bare_apostrophe_after_an_s(string name, string expected)
-        => Assert.Equal(expected, LibraryCopy.Possessive(name));
+    [InlineData("ELDEN RING", false)]
+    [InlineData("Monster Hunter Wilds", true)]
+    [InlineData("Hades II", false)]
+    public void EndsInS_is_true_only_for_a_name_ending_in_s(string name, bool expected)
+        => Assert.Equal(expected, LibraryCopy.EndsInS(name));
 
     [Fact]
     public void A_missing_finding_for_a_name_ending_in_s_has_no_double_s()

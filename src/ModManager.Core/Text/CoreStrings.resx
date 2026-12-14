@@ -765,4 +765,50 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModRow_Detected" xml:space="preserve"><value>Detected: {0}</value></data>
   <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't turn it off.</value></data>
   <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} is part of the game, so 626 won't remove it.</value></data>
+  <data name="ModBrowse_InAppLabel" xml:space="preserve"><value>Find mods (in-app)</value></data>
+  <data name="ModBrowse_BrowserLabel" xml:space="preserve"><value>Find mods in browser</value></data>
+  <data name="ModBrowse_SignIn" xml:space="preserve"><value>Sign in to Nexus to browse this game's mods without leaving the launcher.</value></data>
+  <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>In-app browsing needs the Nexus plugin. Install it from Settings.</value></data>
+  <data name="ModBrowse_Available" xml:space="preserve"><value>Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.</value></data>
+  <data name="ModList_NoModLane" xml:space="preserve"><value>The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.</value></data>
+  <data name="ModList_NoGame" xml:space="preserve"><value>No game registered yet. Add one with + Game.</value></data>
+  <data name="ModList_NoMods" xml:space="preserve"><value>No mods here yet. Drop a mod archive on this window, or use + Add mods.</value></data>
+  <data name="ModList_NoMatchInMode" xml:space="preserve"><value>No {0} mods match "{1}". Clear the search, or switch the loadout back to All.</value></data>
+  <data name="ModList_NoMatch" xml:space="preserve"><value>No mods match "{0}".</value></data>
+  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
+  <data name="ModList_NoneMarked_other" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
+  <data name="ModList_NothingToShow" xml:space="preserve"><value>Nothing to show here.</value></data>
+  <data name="FrameworkOffer_Title" xml:space="preserve"><value>{0} is not installed</value></data>
+  <data name="FrameworkOffer_MayNeed" xml:space="preserve"><value>This mod may need {0}. If it does, it will not load until {0} is installed.</value></data>
+  <data name="FrameworkOffer_Needs" xml:space="preserve"><value>Mods that need {0} will not load until it is installed.</value></data>
+  <data name="FrameworkOffer_TitleNameless" xml:space="preserve"><value>this framework is not installed</value></data>
+  <data name="FrameworkOffer_MayNeedNameless" xml:space="preserve"><value>This mod may need this framework. If it does, it will not load until this framework is installed.</value></data>
+  <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>Mods that need this framework will not load until it is installed.</value></data>
+  <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>I already have the file</value></data>
+  <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>Get it</value></data>
+  <data name="Hint_LibraryFoundGames" xml:space="preserve"><value>626 found these games on your PC. Press Start managing on one to manage its mods.</value></data>
+  <data name="Hint_BanRiskAsks" xml:space="preserve"><value>Modding this game for online play can get your account banned. 626 asks before turning mods on here.</value></data>
+  <data name="Hint_BanRiskOffline" xml:space="preserve"><value>Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.</value></data>
+  <data name="Hint_Loader" xml:space="preserve"><value>{0} is the mod loader. Turning it off turns every mod for this game off at once.</value></data>
+  <data name="Hint_FirstEnable" xml:space="preserve"><value>Turned on. Turning it off sets it aside; nothing is deleted.</value></data>
+  <data name="CurseForge_RequestFailed" xml:space="preserve"><value>CurseForge request failed ({0})</value></data>
+  <data name="LibraryCheck_StoreMismatch" xml:space="preserve"><value>{0} is a Game Pass copy, but 626 has it down as a Steam game.</value></data>
+  <data name="LibraryCheck_StoreMismatchFix" xml:space="preserve"><value>Launch it through the Xbox app and drop the Steam id.</value></data>
+  <data name="LibraryCheck_Relink" xml:space="preserve"><value>{0} points at a game definition ({1}) that no longer exists.</value></data>
+  <data name="LibraryCheck_RelinkFix" xml:space="preserve"><value>Link it to {0}, the definition that claims its store id.</value></data>
+  <data name="LibraryCheck_LaunchStale" xml:space="preserve"><value>626 found a different way to launch {0} than the one it has saved.</value></data>
+  <data name="LibraryCheck_LaunchStaleFix" xml:space="preserve"><value>Use what's on disk now, the same as Re-scan.</value></data>
+  <data name="LibraryCheck_Moved" xml:space="preserve"><value>{0}'s folder is gone from {1}, but it is installed at {2}.</value></data>
+  <data name="LibraryCheck_MovedS" xml:space="preserve"><value>{0}' folder is gone from {1}, but it is installed at {2}.</value></data>
+  <data name="LibraryCheck_MovedBlocked" xml:space="preserve"><value>626 can't point it there yet: {0}</value></data>
+  <data name="LibraryCheck_MovedFix" xml:space="preserve"><value>Point it at {0}.</value></data>
+  <data name="LibraryCheck_MovedData_one" xml:space="preserve"><value>Its launcher data ({0} file) moves with it.</value></data>
+  <data name="LibraryCheck_MovedData_other" xml:space="preserve"><value>Its launcher data ({0} files) moves with it.</value></data>
+  <data name="LibraryCheck_Missing" xml:space="preserve"><value>626 can't find {0}'s folder at {1}.</value></data>
+  <data name="LibraryCheck_MissingS" xml:space="preserve"><value>626 can't find {0}' folder at {1}.</value></data>
+  <data name="LibraryCheck_UndoNoRecord" xml:space="preserve"><value>626 has no record of that fix, so there is nothing to undo.</value></data>
+  <data name="LibraryCheck_UndoMovedRefused" xml:space="preserve"><value>That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.</value></data>
+  <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>That game isn't in the library any more, so there is nothing to undo.</value></data>
+  <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>Someone changed {0} after 626 fixed it, so 626 left it alone.</value></data>
+  <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>Put {0} back the way it was.</value></data>
 </root>

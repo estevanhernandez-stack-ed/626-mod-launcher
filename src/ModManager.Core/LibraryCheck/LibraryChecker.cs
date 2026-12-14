@@ -1,5 +1,6 @@
 using ModManager.Core.Manifest;
 using ModManager.Core.Stores;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.LibraryCheck;
 
@@ -78,8 +79,8 @@ public static class LibraryChecker
 
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.StoreMismatch,
-            $"{game.GameName} is a Game Pass copy, but 626 has it down as a Steam game.",
-            "Launch it through the Xbox app and drop the Steam id.",
+            CoreText.Format("LibraryCheck_StoreMismatch", game.GameName),
+            CoreText.Get("LibraryCheck_StoreMismatchFix"),
             LibraryFindingTier.Quiet, proposed,
             string.Join("|", LibraryFindingKinds.StoreMismatch, ms.PackageFamilyName, game.SteamAppId ?? "", game.LaunchUrl ?? ""));
     }
@@ -102,8 +103,8 @@ public static class LibraryChecker
         proposed.ManifestId = target.Id;
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.ManifestRelink,
-            $"{game.GameName} points at a game definition ({game.ManifestId}) that no longer exists.",
-            $"Link it to {target.Name}, the definition that claims its store id.",
+            CoreText.Format("LibraryCheck_Relink", game.GameName, game.ManifestId),
+            CoreText.Format("LibraryCheck_RelinkFix", target.Name),
             LibraryFindingTier.Quiet, proposed,
             string.Join("|", LibraryFindingKinds.ManifestRelink, game.ManifestId, target.Id));
     }
@@ -118,8 +119,8 @@ public static class LibraryChecker
             return null;
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.LaunchStale,
-            $"626 found a different way to launch {game.GameName} than the one it has saved.",
-            "Use what's on disk now, the same as Re-scan.",
+            CoreText.Format("LibraryCheck_LaunchStale", game.GameName),
+            CoreText.Get("LibraryCheck_LaunchStaleFix"),
             LibraryFindingTier.Offered, proposed,
             string.Join("|", LibraryFindingKinds.LaunchStale,
                 string.Join(";", proposed.LaunchTargets.Select(t => $"{t.Label}>{t.Kind}>{t.Target}>{t.Args}")),
@@ -149,24 +150,28 @@ public static class LibraryChecker
         var proposed = game.CloneShallow();
         proposed.GameRoot = hit.InstallDir;
         var plan = RegistrationChange.Plan(game, proposed);
-        var problem = $"{LibraryCopy.Possessive(game.GameName)} folder is gone from {game.GameRoot}, but it is installed at {hit.InstallDir}.";
+        var problem = LibraryCopy.EndsInS(game.GameName)
+            ? CoreText.Format("LibraryCheck_MovedS", game.GameName, game.GameRoot, hit.InstallDir)
+            : CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
         var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
 
         if (!plan.CanSave)
             return new LibraryFinding(game.Id, LibraryFindingKinds.Moved,
-                $"{problem} 626 can't point it there yet: {string.Join(" ", plan.Blockers)}",
+                problem + " " + CoreText.Format("LibraryCheck_MovedBlocked", string.Join(" ", plan.Blockers)), // two whole sentences joined with a space, an L6 carry
                 null, LibraryFindingTier.Offered, null, fingerprint);
 
-        var fix = $"Point it at {hit.InstallDir}.";
+        var fix = CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir);
         if (plan.DataDir is { } move)
-            fix += $" Its launcher data ({move.FileCount} {(move.FileCount == 1 ? "file" : "files")}) moves with it.";
+            fix += " " + CoreText.Plural("LibraryCheck_MovedData", move.FileCount); // two whole sentences joined with a space, an L6 carry
         return new LibraryFinding(game.Id, LibraryFindingKinds.Moved, problem, fix,
             LibraryFindingTier.Offered, proposed, fingerprint);
     }
 
     private static LibraryFinding Missing(GameEntry game)
         => new(game.Id, LibraryFindingKinds.Missing,
-            $"626 can't find {LibraryCopy.Possessive(game.GameName)} folder at {game.GameRoot}.",
+            LibraryCopy.EndsInS(game.GameName)
+                ? CoreText.Format("LibraryCheck_MissingS", game.GameName, game.GameRoot)
+                : CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
             null, LibraryFindingTier.Offered, null,
             string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 

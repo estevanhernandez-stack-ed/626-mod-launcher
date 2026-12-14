@@ -687,3 +687,43 @@ LooseScan_EvidenceProxy	proxy loader DLL in game root
 # BaseGameFiles.cs
 BaseGameFiles_TurnOffRefused	{file} is part of the game, so 626 won't turn it off.
 BaseGameFiles_RemoveRefused	{file} is part of the game, so 626 won't remove it.
+# SayWhatYouCanDo.cs
+ModBrowse_InAppLabel	Find mods (in-app)
+ModBrowse_BrowserLabel	Find mods in browser
+ModBrowse_SignIn	Sign in to Nexus to browse this game's mods without leaving the launcher.
+ModBrowse_NeedsPlugin	In-app browsing needs the Nexus plugin. Install it from Settings.
+ModBrowse_Available	Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.
+ModList_NoModLane	The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.
+ModList_NoGame	No game registered yet. Add one with + Game.
+ModList_NoMods	No mods here yet. Drop a mod archive on this window, or use + Add mods.
+ModList_NoMatchInMode	No {m} mods match \"{query}\". Clear the search, or switch the loadout back to All.
+ModList_NoMatch	No mods match \"{query}\".
+ModList_NoneMarked_one	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
+ModList_NoneMarked_other	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
+ModList_NothingToShow	Nothing to show here.
+FrameworkOffer_MayNeed	This mod may need {name}. If it does, it will not load until {name} is installed.
+FrameworkOffer_Needs	Mods that need {name} will not load until it is installed.
+FrameworkOffer_InstallLabel	I already have the file
+FrameworkOffer_GetLabel	Get it
+# FirstRunHints.cs
+Hint_LibraryFoundGames	626 found these games on your PC. Press Start managing on one to manage its mods.
+Hint_BanRiskAsks	Modding this game for online play can get your account banned. 626 asks before turning mods on here.
+Hint_BanRiskOffline	Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.
+Hint_Loader	{ctx.LoaderName} is the mod loader. Turning it off turns every mod for this game off at once.
+Hint_FirstEnable	Turned on. Turning it off sets it aside; nothing is deleted.
+# CurseForgeClient.cs
+CurseForge_RequestFailed	CurseForge request failed ({(int)res.StatusCode})
+# LibraryChecker.cs
+LibraryCheck_StoreMismatch	{game.GameName} is a Game Pass copy, but 626 has it down as a Steam game.
+LibraryCheck_StoreMismatchFix	Launch it through the Xbox app and drop the Steam id.
+LibraryCheck_Relink	{game.GameName} points at a game definition ({game.ManifestId}) that no longer exists.
+LibraryCheck_RelinkFix	Link it to {target.Name}, the definition that claims its store id.
+LibraryCheck_LaunchStale	626 found a different way to launch {game.GameName} than the one it has saved.
+LibraryCheck_LaunchStaleFix	Use what's on disk now, the same as Re-scan.
+LibraryCheck_MovedFix	Point it at {hit.InstallDir}.
+# LibraryCheckApply.cs
+LibraryCheck_UndoNoRecord	626 has no record of that fix, so there is nothing to undo.
+LibraryCheck_UndoMovedRefused	That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.
+LibraryCheck_UndoGameGone	That game isn't in the library any more, so there is nothing to undo.
+LibraryCheck_UndoChangedSince	Someone changed {entry.GameName} after 626 fixed it, so 626 left it alone.
+LibraryCheck_UndoDone	Put {entry.GameName} back the way it was.

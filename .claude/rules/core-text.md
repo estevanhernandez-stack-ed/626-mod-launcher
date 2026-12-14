@@ -15,8 +15,8 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   key, through wrappers, and never throws.
 - A typed exception that code catches by its type keeps that type and implements `ICoreText` (`TextKey`, `TextArgs`,
   `EnglishMessage`, from a `CoreTextParts` or its own stored key and args), passing the localized text to its base
-  constructor. The keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException` and
-  `CoreFileNotFoundException`: each is still its base type, so an existing `catch` keeps firing. A test that asserted
+  constructor. The keyed stand-ins for the common bases are `CoreInvalidOperationException`, `CoreIOException`,
+  `CoreHttpRequestException` and `CoreFileNotFoundException`: each is still its base type, so an existing `catch` keeps firing. A test that asserted
   the exact base type moves to `Assert.ThrowsAny<Base>`, never to a different base. The one exception is
   `CoreInvalidDataException`: `InvalidDataException` is sealed, so the stand-in is an `IOException`, caught by its own
   name where the old type was caught, and its asserts move to `Assert.ThrowsAny<CoreInvalidDataException>`. Check a

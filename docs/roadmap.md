@@ -87,7 +87,10 @@ L2. **Core stops writing sentences.** `L`
     the archive reader read the table. The fence stands at 147 lines in 31 files.
     PR 8a, `docs/superpowers/plans/2026-12-14-l2-pr8a-mod-rows.md`: the tree text, the library and loose-root row
     descriptions, the "Detected" line and the base-game-file refusal read the table. The fence stands at 101 lines in
-    26 files. PR 8b (browse door, empty states, hints, library check) follows.
+    26 files.
+    PR 8b, `docs/superpowers/plans/2026-12-14-l2-pr8b-library-check.md`: the browse door, the empty mod list, the
+    needs-a-framework dialog, the first-run hints, the CurseForge failure and the library check read the table. The
+    fence stands at 50 lines in 20 files. The closing sweep follows.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`
