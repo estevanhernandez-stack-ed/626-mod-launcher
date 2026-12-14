@@ -713,3 +713,17 @@ Hint_Loader	{ctx.LoaderName} is the mod loader. Turning it off turns every mod f
 Hint_FirstEnable	Turned on. Turning it off sets it aside; nothing is deleted.
 # CurseForgeClient.cs
 CurseForge_RequestFailed	CurseForge request failed ({(int)res.StatusCode})
+# LibraryChecker.cs
+LibraryCheck_StoreMismatch	{game.GameName} is a Game Pass copy, but 626 has it down as a Steam game.
+LibraryCheck_StoreMismatchFix	Launch it through the Xbox app and drop the Steam id.
+LibraryCheck_Relink	{game.GameName} points at a game definition ({game.ManifestId}) that no longer exists.
+LibraryCheck_RelinkFix	Link it to {target.Name}, the definition that claims its store id.
+LibraryCheck_LaunchStale	626 found a different way to launch {game.GameName} than the one it has saved.
+LibraryCheck_LaunchStaleFix	Use what's on disk now, the same as Re-scan.
+LibraryCheck_MovedFix	Point it at {hit.InstallDir}.
+# LibraryCheckApply.cs
+LibraryCheck_UndoNoRecord	626 has no record of that fix, so there is nothing to undo.
+LibraryCheck_UndoMovedRefused	That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.
+LibraryCheck_UndoGameGone	That game isn't in the library any more, so there is nothing to undo.
+LibraryCheck_UndoChangedSince	Someone changed {entry.GameName} after 626 fixed it, so 626 left it alone.
+LibraryCheck_UndoDone	Put {entry.GameName} back the way it was.

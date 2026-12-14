@@ -792,4 +792,23 @@ Settings -&gt; Restore points.</value></data>
   <data name="Hint_Loader" xml:space="preserve"><value>{0} is the mod loader. Turning it off turns every mod for this game off at once.</value></data>
   <data name="Hint_FirstEnable" xml:space="preserve"><value>Turned on. Turning it off sets it aside; nothing is deleted.</value></data>
   <data name="CurseForge_RequestFailed" xml:space="preserve"><value>CurseForge request failed ({0})</value></data>
+  <data name="LibraryCheck_StoreMismatch" xml:space="preserve"><value>{0} is a Game Pass copy, but 626 has it down as a Steam game.</value></data>
+  <data name="LibraryCheck_StoreMismatchFix" xml:space="preserve"><value>Launch it through the Xbox app and drop the Steam id.</value></data>
+  <data name="LibraryCheck_Relink" xml:space="preserve"><value>{0} points at a game definition ({1}) that no longer exists.</value></data>
+  <data name="LibraryCheck_RelinkFix" xml:space="preserve"><value>Link it to {0}, the definition that claims its store id.</value></data>
+  <data name="LibraryCheck_LaunchStale" xml:space="preserve"><value>626 found a different way to launch {0} than the one it has saved.</value></data>
+  <data name="LibraryCheck_LaunchStaleFix" xml:space="preserve"><value>Use what's on disk now, the same as Re-scan.</value></data>
+  <data name="LibraryCheck_Moved" xml:space="preserve"><value>{0}'s folder is gone from {1}, but it is installed at {2}.</value></data>
+  <data name="LibraryCheck_MovedS" xml:space="preserve"><value>{0}' folder is gone from {1}, but it is installed at {2}.</value></data>
+  <data name="LibraryCheck_MovedBlocked" xml:space="preserve"><value>626 can't point it there yet: {0}</value></data>
+  <data name="LibraryCheck_MovedFix" xml:space="preserve"><value>Point it at {0}.</value></data>
+  <data name="LibraryCheck_MovedData_one" xml:space="preserve"><value>Its launcher data ({0} file) moves with it.</value></data>
+  <data name="LibraryCheck_MovedData_other" xml:space="preserve"><value>Its launcher data ({0} files) moves with it.</value></data>
+  <data name="LibraryCheck_Missing" xml:space="preserve"><value>626 can't find {0}'s folder at {1}.</value></data>
+  <data name="LibraryCheck_MissingS" xml:space="preserve"><value>626 can't find {0}' folder at {1}.</value></data>
+  <data name="LibraryCheck_UndoNoRecord" xml:space="preserve"><value>626 has no record of that fix, so there is nothing to undo.</value></data>
+  <data name="LibraryCheck_UndoMovedRefused" xml:space="preserve"><value>That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.</value></data>
+  <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>That game isn't in the library any more, so there is nothing to undo.</value></data>
+  <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>Someone changed {0} after 626 fixed it, so 626 left it alone.</value></data>
+  <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>Put {0} back the way it was.</value></data>
 </root>

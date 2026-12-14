@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text.Json;
 using ModManager.Core.Persistence;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.LibraryCheck;
 
@@ -87,9 +88,9 @@ public static class LibraryCheckApply
     public static AppliedFix? Apply(string dataRoot, LibraryFinding finding, DateTime nowUtc, LibraryCheckPass? pass = null)
     {
         if (finding.Kind == LibraryFindingKinds.Moved)
-            throw new ArgumentException("A move is applied through the registration repair, not here.", nameof(finding));
+            throw new ArgumentException("A move is applied through the registration repair, not here.", nameof(finding)); // not-prose: programmer-error guard
         if (finding.Proposed is null)
-            throw new ArgumentException("This finding has no fix to apply.", nameof(finding));
+            throw new ArgumentException("This finding has no fix to apply.", nameof(finding)); // not-prose: programmer-error guard
 
         var proposed = finding.Proposed;
         pass?.EnsureBackup(); // before the registry lock: the backup takes that lock itself
@@ -145,28 +146,28 @@ public static class LibraryCheckApply
     {
         var rec = LibraryCheckLog.Read(dataRoot).Applied.FirstOrDefault(a => a.Id == appliedId);
         if (rec is null)
-            return new(LibraryCheckUndoStatus.NotFound, "626 has no record of that fix, so there is nothing to undo.");
+            return new(LibraryCheckUndoStatus.NotFound, CoreText.Get("LibraryCheck_UndoNoRecord"));
         if (rec.Kind == LibraryFindingKinds.Moved)
-            return new(LibraryCheckUndoStatus.Refused, "That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.");
+            return new(LibraryCheckUndoStatus.Refused, CoreText.Get("LibraryCheck_UndoMovedRefused"));
 
         var outcome = RegistryStore.Update(dataRoot, reg =>
         {
             var entry = reg.Games.FirstOrDefault(g => g.Id == rec.GameId);
             if (entry is null)
-                return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.NotFound, "That game isn't in the library any more, so there is nothing to undo."));
+                return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.NotFound, CoreText.Get("LibraryCheck_UndoGameGone")));
             foreach (var c in rec.Changes)
             {
                 var p = Props.FirstOrDefault(x => Name(x) == c.Field);
                 if (p is null || Canon(ValueOf(p, entry)) != Canon(c.After))
                     return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.Refused,
-                        $"Someone changed {entry.GameName} after 626 fixed it, so 626 left it alone."));
+                        CoreText.Format("LibraryCheck_UndoChangedSince", entry.GameName)));
             }
             foreach (var c in rec.Changes)
             {
                 var p = Props.First(x => Name(x) == c.Field);
                 p.SetValue(entry, c.Before.Deserialize(p.PropertyType, LibraryCheckLog.Opts));
             }
-            return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.Ok, $"Put {entry.GameName} back the way it was."));
+            return (reg, new LibraryCheckUndoOutcome(LibraryCheckUndoStatus.Ok, CoreText.Format("LibraryCheck_UndoDone", entry.GameName)));
         });
         if (outcome.Status == LibraryCheckUndoStatus.Ok)
             LibraryCheckLog.Mutate(dataRoot, log =>

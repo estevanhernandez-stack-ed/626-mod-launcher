@@ -162,7 +162,7 @@ public class RegistrationReadsTheTableTests
     }
 
     [Fact]
-    public void The_blocker_survives_inside_the_library_checks_English_head()
+    public void The_blocker_survives_inside_the_library_checks_head()
     {
         var oldRoot = Path.Combine(TestSupport.TempDir("regtbl-lc-old-"), "ELDEN RING");
         var newRoot = Path.Combine(TestSupport.TempDir("regtbl-lc-lib-"), "ELDEN RING");
@@ -179,11 +179,11 @@ public class RegistrationReadsTheTableTests
             new GameRegistry { Games = new List<GameEntry> { stored } }, Array.Empty<GameManifestEntry>(),
             new[] { new InstalledGame("steam", "1245620", "ELDEN RING", newRoot) }));
 
-        // LibraryChecker's own head and join stay English until PR 8; only the blocker reads the table.
+        // The head and the blocked sentence read the table too: the blocker sits bracketed inside the bracketed sentence.
         Assert.Equal(
-            $"ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}. "
-            + "626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
-            + Dash + " merging two data folders would leave no way to tell the two games' files apart.]",
+            $"[ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}.] "
+            + "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
+            + Dash + " merging two data folders would leave no way to tell the two games' files apart.]]",
             f.Problem);
     }
 

@@ -1,4 +1,6 @@
 using ModManager.Core;
+using ModManager.Core.LibraryCheck;
+using ModManager.Core.Manifest;
 using ModManager.Core.Persistence;
 using ModManager.Core.Stores;
 using ModManager.Core.Text;
@@ -191,5 +193,218 @@ public class LibraryHomeReadsTheTableTests : IDisposable
 
         Assert.Contains("private static string NoModLaneDragCaption =>", cs);
         Assert.DoesNotContain("static readonly string NoModLaneDragCaption", cs);
+    }
+
+    // ---------- LibraryChecker ----------
+
+    private const string MsConfig =
+        "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<Game configVersion=\"1\">\n"
+        + "  <Identity Name=\"BethesdaSoftworks.SkyrimSE-PC\" Publisher=\"CN=21E520D9-F467-4438-A16E-79ADDBE4ECB1\" Version=\"1.7.104.0\" />\n"
+        + "  <StoreId>9P03JGQ4S1GC</StoreId>\n"
+        + "  <ExecutableList>\n    <Executable Name=\"SkyrimSELauncher.exe\" Id=\"Game\" />\n  </ExecutableList>\n</Game>\n";
+
+    private string Dir(params string[] parts)
+    {
+        var p = Path.Combine(new[] { _root }.Concat(parts).ToArray());
+        Directory.CreateDirectory(p);
+        return p;
+    }
+
+    private static GameRegistry Reg(params GameEntry[] games) => new() { Games = games.ToList() };
+
+    private static LibraryFinding Only(GameRegistry r, IReadOnlyList<GameManifestEntry>? manifest = null, params InstalledGame[] installed)
+        => Assert.Single(LibraryChecker.Find(r, manifest ?? Array.Empty<GameManifestEntry>(), installed));
+
+    [Fact]
+    public void LibraryCheck_store_mismatch_relink_and_launch_stale_read_the_table()
+    {
+        var gp = Dir("gp");
+        File.WriteAllText(Path.Combine(gp, "SkyrimSE.exe"), "exe");
+        File.WriteAllText(Path.Combine(gp, "MicrosoftGame.config"), MsConfig);
+        var mismatch = new GameEntry
+        {
+            Id = "skyrim-se", GameName = "Skyrim Special Edition", Engine = "bethesda", GameRoot = gp,
+            SteamAppId = "489830", LaunchUrl = "steam://rungameid/489830",
+            LaunchTargets = new[] { new LaunchTarget("Play", "steam", "steam://rungameid/489830") { IsDefault = true } },
+        };
+        var relink = new GameEntry
+        {
+            Id = "skyrim-se", GameName = "Skyrim Special Edition", Engine = "bethesda", GameRoot = Dir("plain"),
+            SteamAppId = "489830", ManifestId = "old-skyrim",
+        };
+        var manifest = new[] { new GameManifestEntry { Id = "skyrim-se", Name = "SKYRIM-SE", Stores = new StoreIds { SteamAppId = "489830" } } };
+        var staleRoot = Dir("stale");
+        var stale = GameRegistration.Redetected(new GameEntry { Id = "elden-ring", GameName = "ELDEN RING", Engine = "custom", GameRoot = staleRoot });
+        File.WriteAllText(Path.Combine(Dir("stale", "ModEngine"), ModEngine2.LauncherExe), "exe");
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var a = Only(Reg(mismatch));
+        Assert.Equal("[Skyrim Special Edition is a Game Pass copy, but 626 has it down as a Steam game.]", a.Problem);
+        Assert.Equal("[Launch it through the Xbox app and drop the Steam id.]", a.Fix);
+
+        var b = Assert.Single(LibraryChecker.Find(Reg(relink), manifest, Array.Empty<InstalledGame>()),
+            x => x.Kind == LibraryFindingKinds.ManifestRelink);
+        Assert.Equal("[Skyrim Special Edition points at a game definition (old-skyrim) that no longer exists.]", b.Problem);
+        Assert.Equal("[Link it to SKYRIM-SE, the definition that claims its store id.]", b.Fix);
+
+        var c = Only(Reg(stale));
+        Assert.Equal("[626 found a different way to launch ELDEN RING than the one it has saved.]", c.Problem);
+        Assert.Equal("[Use what's on disk now, the same as Re-scan.]", c.Fix);
+    }
+
+    private LibraryFinding Moved(string name, string steamId, int dataFiles, bool blocked = false)
+    {
+        var slug = name.Replace(' ', '-') + "-" + dataFiles + (blocked ? "b" : "");
+        var oldRoot = Path.Combine(Dir("old-" + slug), name);
+        var newRoot = Dir("lib-" + slug, name);
+        var stored = new GameEntry { Id = slug, GameName = name, Engine = "custom", GameRoot = oldRoot, SteamAppId = steamId };
+        for (var i = 0; i < dataFiles; i++)
+            TestSupport.Write(Path.Combine(Scanner.DataDirForGame(stored), "disabled", $"Held{i}.dll"), "held");
+        if (blocked)
+        {
+            var proposed = stored.CloneShallow();
+            proposed.GameRoot = newRoot;
+            TestSupport.Write(Path.Combine(Scanner.DataDirForGame(proposed), "occupied.txt"), "x");
+        }
+        return Only(Reg(stored), null, new InstalledGame("steam", steamId, name, newRoot));
+    }
+
+    [Theory]
+    [InlineData("ELDEN RING", "1245620", 0, "ELDEN RING's", "")]
+    [InlineData("ELDEN RING", "1245620", 1, "ELDEN RING's", " [Its launcher data (1 file) moves with it.]")]
+    [InlineData("ELDEN RING", "1245620", 2, "ELDEN RING's", " [Its launcher data (2 files) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 0, "Monster Hunter Wilds'", "")]
+    [InlineData("Monster Hunter Wilds", "2246340", 1, "Monster Hunter Wilds'", " [Its launcher data (1 file) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 2, "Monster Hunter Wilds'", " [Its launcher data (2 files) moves with it.]")]
+    public void LibraryCheck_moved_reads_the_table_for_each_name_and_count(string name, string steamId, int files, string possessive, string dataTail)
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var f = Moved(name, steamId, files);
+        var slug = name.Replace(' ', '-') + "-" + files;
+        var oldRoot = Path.Combine(_root, "old-" + slug, name);
+        var newRoot = Path.Combine(_root, "lib-" + slug, name);
+        Assert.Equal($"[{possessive} folder is gone from {oldRoot}, but it is installed at {newRoot}.]", f.Problem);
+        Assert.Equal($"[Point it at {newRoot}.]" + dataTail, f.Fix);
+    }
+
+    [Theory]
+    [InlineData("ELDEN RING", "1245620", "ELDEN RING's")]
+    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds'")]
+    public void LibraryCheck_blocked_move_brackets_the_blocker_inside_the_blocked_sentence(string name, string steamId, string possessive)
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var f = Moved(name, steamId, 1, blocked: true);
+        var slug = name.Replace(' ', '-') + "-1b";
+        var oldRoot = Path.Combine(_root, "old-" + slug, name);
+        var newRoot = Path.Combine(_root, "lib-" + slug, name);
+        Assert.Equal(
+            $"[{possessive} folder is gone from {oldRoot}, but it is installed at {newRoot}.] "
+            + "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
+            + "\u2014 merging two data folders would leave no way to tell the two games' files apart.]]",
+            f.Problem);
+        Assert.Null(f.Fix);
+    }
+
+    [Theory]
+    [InlineData("Hades II", "1145350", "Hades II's")]
+    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds'")]
+    public void LibraryCheck_missing_reads_the_table_for_each_name(string name, string steamId, string possessive)
+    {
+        var root = Path.Combine(Dir("gone-" + steamId), name);
+        var game = new GameEntry { Id = "g" + steamId, GameName = name, Engine = "custom", GameRoot = root, SteamAppId = steamId };
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var f = Only(Reg(game));
+
+        Assert.Equal($"[626 can't find {possessive} folder at {root}.]", f.Problem);
+        Assert.Null(f.Fix);
+    }
+
+    [Fact]
+    public void LibraryCheck_fingerprint_is_the_same_under_the_pseudo_table()
+    {
+        var gp = Dir("fp-gp");
+        File.WriteAllText(Path.Combine(gp, "SkyrimSE.exe"), "exe");
+        File.WriteAllText(Path.Combine(gp, "MicrosoftGame.config"), MsConfig);
+        GameRegistry Make() => Reg(new GameEntry
+        {
+            Id = "skyrim-se", GameName = "Skyrim Special Edition", Engine = "bethesda", GameRoot = gp,
+            SteamAppId = "489830", LaunchUrl = "steam://rungameid/489830",
+            LaunchTargets = new[] { new LaunchTarget("Play", "steam", "steam://rungameid/489830") { IsDefault = true } },
+        });
+        var gone = new GameEntry { Id = "gone", GameName = "Hades II", Engine = "custom", GameRoot = Path.Combine(Dir("fp-gone"), "Hades II"), SteamAppId = "1145350" };
+
+        var plain = Only(Make());
+        var plainGone = Only(Reg(gone));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var pseudo = Only(Make());
+        var pseudoGone = Only(Reg(gone));
+
+        Assert.NotEqual(plain.Problem, pseudo.Problem);
+        Assert.Equal(plain.Fingerprint, pseudo.Fingerprint);
+        Assert.Equal(plain.Kind, pseudo.Kind);
+        Assert.NotEqual(plainGone.Problem, pseudoGone.Problem);
+        Assert.Equal(plainGone.Fingerprint, pseudoGone.Fingerprint);
+    }
+
+    // ---------- LibraryCheckApply.Undo ----------
+
+    private static readonly DateTime T0 = new(2026, 12, 10, 12, 0, 0, DateTimeKind.Utc);
+
+    private static GameEntry Elden() => new()
+    {
+        Id = "elden-ring", GameName = "ELDEN RING", Engine = "custom", GameRoot = @"C:\Games\ER", SteamAppId = "1245620",
+    };
+
+    private static LibraryFinding Mismatch(GameEntry stored)
+    {
+        var p = stored.CloneShallow();
+        p.SteamAppId = null;
+        p.StoreSource = "ea";
+        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, "p", "f", LibraryFindingTier.Quiet, p, "fp1");
+    }
+
+    private string DataRoot() => Dir("appdata-" + Guid.NewGuid().ToString("N"));
+
+    private static void Seed(string dataRoot, params GameEntry[] games)
+        => RegistryStore.Save(dataRoot, new GameRegistry { Games = games.ToList() });
+
+    [Fact]
+    public void LibraryCheck_every_undo_message_reads_the_table()
+    {
+        var dr = DataRoot();
+        var e = Elden(); Seed(dr, e);
+        var rec = LibraryCheckApply.Apply(dr, Mismatch(e), T0)!;
+        var movedFrom = Elden();
+        var moved = movedFrom.CloneShallow();
+        moved.GameRoot = @"D:\Games\ER";
+        var movedRec = LibraryCheckApply.RecordMoved(dr, movedFrom, moved, T0);
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal("[626 has no record of that fix, so there is nothing to undo.]", LibraryCheckApply.Undo(dr, "no-such-id").Message);
+        Assert.Equal("[That fix moved the game's data on disk, so it can't be undone here. Game setup can point the game back.]",
+            LibraryCheckApply.Undo(dr, movedRec.Id).Message);
+
+        RegistryStore.Update(dr, r => r.Games[0].StoreSource = "gog");
+        Assert.Equal("[Someone changed ELDEN RING after 626 fixed it, so 626 left it alone.]", LibraryCheckApply.Undo(dr, rec.Id).Message);
+
+        RegistryStore.Update(dr, r => r.Games[0].StoreSource = "ea");
+        Assert.Equal("[Put ELDEN RING back the way it was.]", LibraryCheckApply.Undo(dr, rec.Id).Message);
+
+        var dr2 = DataRoot();
+        var e2 = Elden(); Seed(dr2, e2);
+        var rec2 = LibraryCheckApply.Apply(dr2, Mismatch(e2), T0)!;
+        Seed(dr2);
+        Assert.Equal("[That game isn't in the library any more, so there is nothing to undo.]", LibraryCheckApply.Undo(dr2, rec2.Id).Message);
     }
 }
