@@ -2,6 +2,7 @@ using ModManager.Core;
 using ModManager.Core.Discovery;
 using ModManager.Core.Manifest;
 using ModManager.Core.Text;
+using ModManager.Plugins.Abstractions;
 
 namespace ModManager.Tests.Text;
 
@@ -234,6 +235,104 @@ public class DiscoveryReadsTheTableTests
             "[Mod Engine 2 (modengine2_launcher.exe, 2025-03-10) is older than the game's executable (Pin.exe, 2026-08-17). "
             + "Mod Engine 2 usually needs a new release after a game patch; if the game has been patched since you installed it, "
             + "update it before launching.]", Assert.Single(report.Sentences));
+    }
+}
+
+/// <summary>Every converted branch of the adoption review lines and the name search note comes back wrapped under the
+/// pseudo table. The English of each is pinned in DiscoveryEnglishPinsTests.</summary>
+public class AdoptionAndNameSearchReadTheTableTests
+{
+    private static IDisposable Pseudo() => new Both(CoreText.UseTable(new PseudoTable()), new UiCultureScope("de-DE"));
+
+    private sealed class Both(IDisposable a, IDisposable b) : IDisposable
+    {
+        public void Dispose() { b.Dispose(); a.Dispose(); }
+    }
+
+    private static AdoptionProposal Proposal(
+        DiscoveryKind kind = DiscoveryKind.Signature, AdoptionEvidence evidence = AdoptionEvidence.None,
+        string? title = null, string? author = null, AdoptionReach? reach = null,
+        string file = "thing.dll", string rel = "mods/thing.dll")
+        => new(new DiscoveryCandidate(rel, file, kind), evidence, null, title, author, null) { Reach = reach };
+
+    [Fact]
+    public void Every_headline_reads_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[version.dll — mod loader]", AdoptionReviewText.Headline(Proposal(DiscoveryKind.ProxyLoader, file: "version.dll")));
+        Assert.Equal("[a.zip — Cool Mod (downloaded, not installed)]",
+            AdoptionReviewText.Headline(Proposal(DiscoveryKind.Archive, AdoptionEvidence.Md5, "Cool Mod", reach: AdoptionReach.NothingToNameYet, file: "a.zip")));
+        Assert.Equal("[a.zip — downloaded, not installed]",
+            AdoptionReviewText.Headline(Proposal(DiscoveryKind.Archive, reach: AdoptionReach.NothingToNameYet, file: "a.zip")));
+        Assert.Equal("[a.pak — Cool Mod]", AdoptionReviewText.Headline(Proposal(evidence: AdoptionEvidence.NameIndex, title: "Cool Mod", file: "a.pak")));
+        Assert.Equal("[a.pak — not identified]", AdoptionReviewText.Headline(Proposal(file: "a.pak")));
+    }
+
+    [Fact]
+    public void Every_detail_reads_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.StartsWith("[Found at mods/version.dll. This is the loader other mods ride on", AdoptionReviewText.Detail(Proposal(DiscoveryKind.ProxyLoader, rel: "mods/version.dll")));
+        Assert.StartsWith("[Found at dl/a.zip. This is the download, not an installed mod", AdoptionReviewText.Detail(Proposal(DiscoveryKind.Archive, reach: AdoptionReach.NothingToNameYet, rel: "dl/a.zip")));
+        Assert.Equal("[Found at mods/a.pak. Already named — nothing to add.]",
+            AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.Md5, reach: AdoptionReach.AlreadyNamed, rel: "mods/a.pak")));
+        Assert.Equal("[Matched exactly by file hash. mods/a.pak]", AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.Md5, rel: "mods/a.pak")));
+        Assert.Equal("[Matched by name · by Yui. mods/a.pak]", AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.NameIndex, author: "Yui", rel: "mods/a.pak")));
+        Assert.Equal("[Matched by name. mods/a.pak]", AdoptionReviewText.Detail(Proposal(evidence: AdoptionEvidence.NameSearch, rel: "mods/a.pak")));
+        Assert.Equal("[Found at mods/a.pak. Adopt it to manage it anyway.]", AdoptionReviewText.Detail(Proposal(rel: "mods/a.pak")));
+    }
+
+    [Fact]
+    public void The_name_search_also_line_reads_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal(" [The name search agrees.]", AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "alpha" }));
+        Assert.Equal(" [The name search suggested Beta, Gamma instead; it is listed below if you'd rather use it.]",
+            AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta", "Gamma" }));
+    }
+
+    [Fact]
+    public void The_covered_line_reads_the_table_in_both_forms()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[Already named by the file-hash match above (a.zip). This applies only if you untick that one.]",
+            AdoptionReviewText.CoveredNameMatch(Proposal(evidence: AdoptionEvidence.Md5, file: "a.zip")));
+        Assert.Equal("[Already named by the match above (a.pak). This applies only if you untick that one.]",
+            AdoptionReviewText.CoveredNameMatch(Proposal(evidence: AdoptionEvidence.NameSearch, file: "a.pak")));
+    }
+
+    private static DiscoveryNameSearchResult Result(
+        int worth, int searched, int leftByCap = 0, int failed = 0, bool rateLimited = false)
+        => new(Array.Empty<AdoptionProposal>(), worth, searched, 0, leftByCap, failed, rateLimited, Array.Empty<SourceSearchHit>());
+
+    [Fact]
+    public void Every_name_search_note_reads_the_table()
+    {
+        using var _ = Pseudo();
+        Assert.Equal("[Nexus rate-limited the name search after 3 of 10 unnamed finds, so the rest are listed as not identified. Try Identify my mods again later.]",
+            DiscoveryNameSearch.Note(Result(10, 3, rateLimited: true), auto: false));
+        Assert.Equal("[The name search stopped after 4 of 10 unnamed finds; the rest are listed as not identified.]",
+            DiscoveryNameSearch.Note(Result(10, 4), auto: false));
+        Assert.Equal("[Searched Nexus by name for 50 of 60 unnamed finds; Identify my mods searches more.]",
+            DiscoveryNameSearch.Note(Result(60, 50, leftByCap: 10), auto: true));
+        Assert.Equal("[Searched Nexus by name for the first 200 of 250 unnamed finds; the rest are listed as not identified.]",
+            DiscoveryNameSearch.Note(Result(250, 200, leftByCap: 50), auto: false));
+        Assert.Equal("[1 couldn't be searched because Nexus didn't answer in time.]", DiscoveryNameSearch.Note(Result(5, 5, failed: 1), auto: false));
+        Assert.Equal("[2 couldn't be searched because Nexus didn't answer in time.]", DiscoveryNameSearch.Note(Result(5, 5, failed: 2), auto: false));
+    }
+
+    [Fact]
+    public void The_app_shape_twin_reads_the_table_without_the_agent_pin()
+    {
+        using var _ = Pseudo();
+        var root = TestSupport.TempDir("rt-adopt-shape-");
+        var game = new GameEntry
+        {
+            Id = "rt-adopt", GameName = "Read Table", GameRoot = root, Engine = "custom",
+            FileExtensions = new[] { "pak" }, GroupingRule = "filename_no_ext",
+            ModLocations = new[] { new ModLocation("mods", "Mods", "mods") }, DataDir = Path.Combine(root, "_data"),
+        };
+        Assert.All(GameShape.Of(game).Notes, n => Assert.StartsWith("[", n));
     }
 }
 

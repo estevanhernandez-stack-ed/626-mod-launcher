@@ -462,4 +462,26 @@ Settings -&gt; Restore points.</value></data>
   <data name="Shape_Drift_Scanner" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
   <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching ({6}).</value></data>
   <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.</value></data>
+  <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — mod loader</value></data>
+  <data name="Adoption_Headline_InertTitled" xml:space="preserve"><value>{0} — {1} (downloaded, not installed)</value></data>
+  <data name="Adoption_Headline_Inert" xml:space="preserve"><value>{0} — downloaded, not installed</value></data>
+  <data name="Adoption_Headline_Titled" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Adoption_Headline_Unidentified" xml:space="preserve"><value>{0} — not identified</value></data>
+  <data name="Adoption_Detail_Loader" xml:space="preserve"><value>Found at {0}. This is the loader other mods ride on, not a mod itself. Several different loaders ship under this filename, so it can't be named from the file alone.</value></data>
+  <data name="Adoption_Detail_Inert" xml:space="preserve"><value>Found at {0}. This is the download, not an installed mod — nothing from it is in the game folder. Adopting names mods that are already installed, so it can't help here. Drop the file on the window to install it, and it'll be listed.</value></data>
+  <data name="Adoption_Detail_AlreadyNamed" xml:space="preserve"><value>Found at {0}. Already named — nothing to add.</value></data>
+  <data name="Adoption_Detail_Md5" xml:space="preserve"><value>Matched exactly by file hash. {0}</value></data>
+  <data name="Adoption_Detail_NameByAuthor" xml:space="preserve"><value>Matched by name · by {0}. {1}</value></data>
+  <data name="Adoption_Detail_Name" xml:space="preserve"><value>Matched by name. {0}</value></data>
+  <data name="Adoption_Detail_Default" xml:space="preserve"><value>Found at {0}. Adopt it to manage it anyway.</value></data>
+  <data name="Adoption_NameSearchAgrees" xml:space="preserve"><value>The name search agrees.</value></data>
+  <data name="Adoption_NameSearchDisagrees" xml:space="preserve"><value>The name search suggested {0} instead; it is listed below if you'd rather use it.</value></data>
+  <data name="Adoption_Covered_Md5" xml:space="preserve"><value>Already named by the file-hash match above ({0}). This applies only if you untick that one.</value></data>
+  <data name="Adoption_Covered_Match" xml:space="preserve"><value>Already named by the match above ({0}). This applies only if you untick that one.</value></data>
+  <data name="NameSearch_RateLimited" xml:space="preserve"><value>Nexus rate-limited the name search after {0} of {1} unnamed finds, so the rest are listed as not identified. Try Identify my mods again later.</value></data>
+  <data name="NameSearch_Stopped" xml:space="preserve"><value>The name search stopped after {0} of {1} unnamed finds; the rest are listed as not identified.</value></data>
+  <data name="NameSearch_SearchedAuto" xml:space="preserve"><value>Searched Nexus by name for {0} of {1} unnamed finds; Identify my mods searches more.</value></data>
+  <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>Searched Nexus by name for the first {0} of {1} unnamed finds; the rest are listed as not identified.</value></data>
+  <data name="NameSearch_Failed_one" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
+  <data name="NameSearch_Failed_other" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
 </root>

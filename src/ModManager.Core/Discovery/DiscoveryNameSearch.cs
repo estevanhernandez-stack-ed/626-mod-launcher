@@ -1,4 +1,5 @@
 using ModManager.Core.LooseMods;
+using ModManager.Core.Text;
 using ModManager.Plugins.Abstractions;
 
 namespace ModManager.Core.Discovery;
@@ -108,20 +109,16 @@ public static class DiscoveryNameSearch
         // Counts are what was ASKED, never what the cap allowed: a stopped or throttled run that
         // reported the cap would claim searches it never made.
         if (r.RateLimited)
-            parts.Add($"Nexus rate-limited the name search after {r.Searched} of {r.Worth} unnamed finds, "
-                      + "so the rest are listed as not identified. Try Identify my mods again later.");
+            parts.Add(CoreText.Format("NameSearch_RateLimited", r.Searched, r.Worth));
         else if (r.Searched < underCap)
-            parts.Add($"The name search stopped after {r.Searched} of {r.Worth} unnamed finds; "
-                      + "the rest are listed as not identified.");
+            parts.Add(CoreText.Format("NameSearch_Stopped", r.Searched, r.Worth));
         else if (r.LeftByCap > 0)
             parts.Add(auto
-                ? $"Searched Nexus by name for {r.Searched} of {r.Worth} unnamed finds; Identify my mods searches more."
-                : $"Searched Nexus by name for the first {r.Searched} of {r.Worth} unnamed finds; the rest are listed as not identified.");
+                ? CoreText.Format("NameSearch_SearchedAuto", r.Searched, r.Worth)
+                : CoreText.Format("NameSearch_SearchedRequested", r.Searched, r.Worth));
 
         if (r.Failed > 0)
-            parts.Add(r.Failed == 1
-                ? "1 couldn't be searched because Nexus didn't answer in time."
-                : $"{r.Failed} couldn't be searched because Nexus didn't answer in time.");
+            parts.Add(CoreText.Plural("NameSearch_Failed", r.Failed));
 
         return parts.Count == 0 ? null : string.Join(" ", parts);
     }

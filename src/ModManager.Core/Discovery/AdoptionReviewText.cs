@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Discovery;
 
 /// <summary>
@@ -13,32 +15,33 @@ public static class AdoptionReviewText
         var name = p.Candidate.FileName;
         return (IsLoader(p), IsInert(p), IsIdentified(p)) switch
         {
-            (true, _, _) => $"{name} — mod loader",
-            (_, true, true) => $"{name} — {p.Title} (downloaded, not installed)",
-            (_, true, false) => $"{name} — downloaded, not installed",
-            (_, _, true) => $"{name} — {p.Title}",
-            _ => $"{name} — not identified",
+            (true, _, _) => CoreText.Format("Adoption_Headline_Loader", name),
+            (_, true, true) => CoreText.Format("Adoption_Headline_InertTitled", name, p.Title),
+            (_, true, false) => CoreText.Format("Adoption_Headline_Inert", name),
+            (_, _, true) => CoreText.Format("Adoption_Headline_Titled", name, p.Title),
+            _ => CoreText.Format("Adoption_Headline_Unidentified", name),
         };
     }
 
     public static string Detail(AdoptionProposal p)
     {
         var at = p.Candidate.RelativePath;
-        var by = p.Author is null ? "" : $" · by {p.Author}";
         return (IsLoader(p), IsInert(p), p.Reach == AdoptionReach.AlreadyNamed, p.Evidence) switch
         {
             // A loader is described as what it is rather than as an unidentified mod. Saying "not
             // identified" about a version.dll implies we failed to name something nameable; we didn't.
-            (true, _, _, _) => $"Found at {at}. This is the loader other mods ride on, not a mod itself. Several different loaders ship under this filename, so it can't be named from the file alone.",
+            (true, _, _, _) => CoreText.Format("Adoption_Detail_Loader", at),
             // Adoption attaches metadata to mods that ARE installed; a download never deployed has
             // nothing to attach to (A14).
-            (_, true, _, _) => $"Found at {at}. This is the download, not an installed mod — nothing from it is in the game folder. Adopting names mods that are already installed, so it can't help here. Drop the file on the window to install it, and it'll be listed.",
-            (_, _, true, _) => $"Found at {at}. Already named — nothing to add.",
-            (_, _, _, AdoptionEvidence.Md5) => $"Matched exactly by file hash. {at}",
+            (_, true, _, _) => CoreText.Format("Adoption_Detail_Inert", at),
+            (_, _, true, _) => CoreText.Format("Adoption_Detail_AlreadyNamed", at),
+            (_, _, _, AdoptionEvidence.Md5) => CoreText.Format("Adoption_Detail_Md5", at),
             // A live search is a name match too. It used to fall through to the unidentified line
             // ("Adopt it to manage it anyway") on a row that was pre-checked as identified.
-            (_, _, _, AdoptionEvidence.NameIndex or AdoptionEvidence.NameSearch) => $"Matched by name{by}. {at}",
-            _ => $"Found at {at}. Adopt it to manage it anyway.",
+            (_, _, _, AdoptionEvidence.NameIndex or AdoptionEvidence.NameSearch) => p.Author is null
+                ? CoreText.Format("Adoption_Detail_Name", at)
+                : CoreText.Format("Adoption_Detail_NameByAuthor", p.Author, at),
+            _ => CoreText.Format("Adoption_Detail_Default", at),
         };
     }
 
@@ -59,15 +62,15 @@ public static class AdoptionReviewText
         if (distinct.Count == 0) return "";
         var disagreeing = distinct.Where(n => !string.Equals(n, p.Title, StringComparison.OrdinalIgnoreCase)).ToList();
         return disagreeing.Count == 0
-            ? " The name search agrees."
-            : $" The name search suggested {string.Join(", ", disagreeing)} instead; it is listed below if you'd rather use it.";
+            ? " " + CoreText.Get("Adoption_NameSearchAgrees")
+            : " " + CoreText.Format("Adoption_NameSearchDisagrees", string.Join(", ", disagreeing)); // the joined titles are a list built in code, carried to L6
     }
 
     /// <summary>The detail for a name match whose mod an adoption above already names (C5).</summary>
     public static string CoveredNameMatch(AdoptionProposal coverer)
-        => $"Already named by the {EvidenceNoun(coverer.Evidence)} above ({coverer.Candidate.FileName}). This applies only if you untick that one.";
-
-    private static string EvidenceNoun(AdoptionEvidence e) => e == AdoptionEvidence.Md5 ? "file-hash match" : "match";
+        => coverer.Evidence == AdoptionEvidence.Md5
+            ? CoreText.Format("Adoption_Covered_Md5", coverer.Candidate.FileName)
+            : CoreText.Format("Adoption_Covered_Match", coverer.Candidate.FileName);
 
     private static bool IsIdentified(AdoptionProposal p) => p.Evidence != AdoptionEvidence.None;
     private static bool IsLoader(AdoptionProposal p) => p.Candidate.Kind == DiscoveryKind.ProxyLoader;
