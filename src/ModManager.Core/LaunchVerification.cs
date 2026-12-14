@@ -1,3 +1,6 @@
+using System.Globalization;
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>What we can say about one loader after a launch.</summary>
@@ -70,33 +73,33 @@ public static class LaunchVerification
 
     public static LoaderOutcome For(DateTime launchedUtc, LoaderEvidence evidence)
     {
-        var name = string.IsNullOrWhiteSpace(evidence.Name) ? "This loader" : evidence.Name;
+        var name = string.IsNullOrWhiteSpace(evidence.Name) ? CoreText.Get("LaunchVerification_ThisLoader") : evidence.Name;
 
         // Strongest first: loaded in the process. A module that is mapped has run.
         var loaded = evidence.LoadedModules ?? Array.Empty<string>();
         var wanted = evidence.ModuleFileNames ?? Array.Empty<string>();
         var hit = wanted.FirstOrDefault(w => loaded.Any(l => SameFile(l, w) && !Inside(l, evidence.SystemRoot)));
         if (hit is not null)
-            return new LoaderOutcome(name, LoadVerdict.Ran, $"{name} is loaded in the game ({hit}).");
+            return new LoaderOutcome(name, LoadVerdict.Ran, CoreText.Format("LaunchVerification_Loaded", name, hit));
 
         // Its own log, second. Written since the launch means it ran this time.
         if (evidence.LogWrittenUtc is { } written)
         {
             if (written >= launchedUtc - Tolerance)
-                return new LoaderOutcome(name, LoadVerdict.Ran, $"{name} wrote its log during this launch.");
+                return new LoaderOutcome(name, LoadVerdict.Ran, CoreText.Format("LaunchVerification_WroteLog", name));
 
             // A stale log is only evidence when we know it writes one every run. It does.
             return new LoaderOutcome(name, LoadVerdict.DidNotRun,
-                $"{name} did not load — the last time it ran was {written.ToLocalTime():d MMMM}.");
+                CoreText.Format("LaunchVerification_StaleLog", name, written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture)));
         }
 
         // No log to read. If we DID read the process and it is not there, that is an answer.
         if (loaded.Count > 0 && wanted.Count > 0)
             return new LoaderOutcome(name, LoadVerdict.DidNotRun,
-                $"{name} did not load — it is not among the files the game has open.");
+                CoreText.Format("LaunchVerification_NotAmongOpen", name));
 
         return new LoaderOutcome(name, LoadVerdict.Unknown,
-            $"Whether {name} loaded could not be determined.");
+            CoreText.Format("LaunchVerification_Unknown", name));
     }
 
     public static IReadOnlyList<LoaderOutcome> ForAll(DateTime launchedUtc, IEnumerable<LoaderEvidence>? evidence)
@@ -107,7 +110,7 @@ public static class LaunchVerification
     /// they are. The App applies this only in a DEBUG build; nothing here reads the environment.</summary>
     public static IReadOnlyList<LoaderOutcome> Forced(IReadOnlyList<LoaderOutcome> outcomes, string? value)
         => string.Equals(value?.Trim(), "didnotrun", StringComparison.OrdinalIgnoreCase)
-            ? outcomes.Select(o => new LoaderOutcome(o.Name, LoadVerdict.DidNotRun, $"{o.Name} did not load (forced by a debug test switch).")).ToList()
+            ? outcomes.Select(o => new LoaderOutcome(o.Name, LoadVerdict.DidNotRun, $"{o.Name} did not load (forced by a debug test switch).")).ToList() // not-prose: DEBUG-build smoke switch, never in a shipped build (LaunchVerifier.cs:55-59)
             : outcomes;
 
     /// <summary>One line for the status bar. Leads with the bad news, because that is the only part
@@ -118,11 +121,13 @@ public static class LaunchVerification
         var all = outcomes ?? Array.Empty<LoaderOutcome>();
         var failed = all.Where(o => o.Verdict == LoadVerdict.DidNotRun).ToList();
         if (failed.Count > 0)
-            return $"{gameName} started. " + string.Join(" ", failed.Select(f => f.Detail));
+            return CoreText.Format("LaunchVerification_Started", gameName) + " " + string.Join(" ", failed.Select(f => f.Detail));
 
         var ran = all.Count(o => o.Verdict == LoadVerdict.Ran);
         if (ran > 0 && all.All(o => o.Verdict == LoadVerdict.Ran))
-            return $"{gameName} started, and {(ran == 1 ? "its loader" : $"all {ran} loaders")} loaded.";
+            return ran == 1
+                ? CoreText.Format("LaunchVerification_OneLoaded", gameName)
+                : CoreText.Plural("LaunchVerification_AllLoaded", ran, gameName);
 
         return "";   // nothing certain to report, so nothing said
     }

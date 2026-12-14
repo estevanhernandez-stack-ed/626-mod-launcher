@@ -28,23 +28,23 @@ public static class HomePlay
     {
         // The game view's required-launcher enforcement depends on which mods are on, which the home doesn't load.
         if (mode == LaunchMode.Modded && !string.IsNullOrEmpty(game.RequiredLauncher))
-            return Hand("it needs its own launcher");
+            return Hand("it needs its own launcher"); // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
 
         var target = LaunchTargetPicker.Pick(game, mode, seamlessFullyInstalled);
         if (target is null)
             return mode == LaunchMode.Vanilla
-                ? Hand("there's no way to start it without a mod launcher")
-                : new HomePlayVerdict(HomePlayKind.LaunchLegacy, null, "no launch targets");
+                ? Hand("there's no way to start it without a mod launcher") // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
+                : new HomePlayVerdict(HomePlayKind.LaunchLegacy, null, "no launch targets"); // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
 
         if (LaunchGuard.NeedsSteamRunning(game, target) && !steamRunning)
-            return Hand("Steam needs to start first");
+            return Hand("Steam needs to start first"); // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
 
         bool asks;
         try { asks = saveOfferWouldAsk(target, mode); }
         catch { asks = true; }   // can't tell: let the game view ask rather than launch unasked
-        if (asks) return Hand("a save from another mode could be copied over");
+        if (asks) return Hand("a save from another mode could be copied over"); // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
 
-        return new HomePlayVerdict(HomePlayKind.Launch, target, "plain launch");
+        return new HomePlayVerdict(HomePlayKind.Launch, target, "plain launch"); // not-prose: HomePlayVerdict.Reason is a diagnostic no surface reads
     }
 
     private static HomePlayVerdict Hand(string reason) => new(HomePlayKind.OpenGameView, null, reason);

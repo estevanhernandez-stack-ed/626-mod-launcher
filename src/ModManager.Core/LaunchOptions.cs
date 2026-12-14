@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>How a launch option is applied: the app runs it, the user pastes it into Steam, or the
@@ -12,13 +14,14 @@ public enum LaunchOptionKind { Internal, External, AntiCheatToggle }
 /// </summary>
 public sealed record LaunchOption(string Title, string Detail, LaunchOptionKind Kind)
 {
+    public string? TargetLabel { get; init; }   // internal: the label the saved launch target carries (data, never prose)
     public string? Exe { get; init; }           // internal: exe to run, relative to the game root
     public string? Args { get; init; }          // internal: process arguments
     public string? WorkingSubdir { get; init; } // working dir / play subfolder relative to the game root (e.g. "Game")
     public string? SteamOptions { get; init; }  // external: the exact string to paste into Steam
     public string? Bootstrapper { get; init; }  // anti-cheat toggle: the EAC bootstrapper exe (start_protected_game.exe)
     public string? RealExe { get; init; }        // anti-cheat toggle: the real game exe to swap in
-    public bool Recommended { get; init; }      // surface a "needs a launch option" highlight
+    public bool Recommended { get; init; }      // surface a 'needs a launch option' highlight
     public IReadOnlyDictionary<string, string>? Env { get; init; } // internal: environment the process needs
     public bool SkipsAntiCheat { get; init; }   // internal: starts the game without its anti-cheat (never picked for vanilla)
 }
@@ -56,12 +59,8 @@ public static class LaunchOptions
         "1245620" => new[]
         {
             new LaunchOption(
-                "Online vs offline mode (anti-cheat)",
-                "EasyAntiCheat blocks file-based Elden Ring mods. The trade: anti-cheat ON means "
-                + "official online multiplayer works but mods don't load; anti-cheat OFF means Play "
-                + "launches in offline mode with mods loaded. Seamless Co-op is its own path — it "
-                + "ships a bypass and runs its own multiplayer, so Seamless works either way. "
-                + "Fully reversible.",
+                CoreText.Get("LaunchOptions_EldenRing_Title"),
+                CoreText.Get("LaunchOptions_EldenRing_Detail"),
                 LaunchOptionKind.AntiCheatToggle)
             {
                 Bootstrapper = "start_protected_game.exe",
@@ -79,15 +78,14 @@ public static class LaunchOptions
         "2288340" => new[]
         {
             new LaunchOption(
-                "Play modded (offline, no anti-cheat)",
-                "Starts ACE COMBAT 8 directly, offline, so UE4SS mods load. EasyAntiCheat doesn't run, so stay "
-                + "out of online modes while modded. Play vanilla sets the mod loader aside and "
-                + "starts the game through Steam with anti-cheat, for online play.",
+                CoreText.Get("LaunchOptions_Ac8_Title"),
+                CoreText.Get("LaunchOptions_Ac8_Detail"),
                 LaunchOptionKind.Internal)
             {
-                Exe = @"Game\Binaries\Win64\AceCombat8.exe",
+                TargetLabel = "Play modded (offline, no anti-cheat)", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                Exe = @"Game\Binaries\Win64\AceCombat8.exe", // not-prose: a path relative to the game root
                 Args = "-SaveToUserDir",
-                WorkingSubdir = @"Game\Binaries\Win64",
+                WorkingSubdir = @"Game\Binaries\Win64", // not-prose: a path relative to the game root
                 Env = new Dictionary<string, string> { ["SteamAppId"] = "2288340", ["SteamGameId"] = "2288340" },
                 SkipsAntiCheat = true,
             },

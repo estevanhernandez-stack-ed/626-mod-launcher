@@ -32,7 +32,9 @@ public static class LaunchScan
                 var configName = ResolveConfigName(me2Dir, target);
                 var configPath = Path.Combine(me2Dir, configName);
                 if (File.Exists(configPath)) me2Config = configPath;
-                targets.Add(new LaunchTarget("Play with mods (Mod Engine 2)", "exe", me2)
+                targets.Add(new LaunchTarget(
+                    "Play with mods (Mod Engine 2)", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                    "exe", me2)
                 {
                     Args = ModEngine2.LaunchArgs(target, configName),
                     WorkingDir = me2Dir,
@@ -46,7 +48,7 @@ public static class LaunchScan
             {
                 var exeAbs = Path.Combine(gameRoot, opt.Exe!);
                 if (!File.Exists(exeAbs)) continue;
-                targets.Add(new LaunchTarget(opt.Title, "exe", exeAbs)
+                targets.Add(new LaunchTarget(opt.TargetLabel ?? opt.Title, "exe", exeAbs)
                 {
                     Args = opt.Args,
                     WorkingDir = opt.WorkingSubdir is null ? gameRoot : Path.Combine(gameRoot, opt.WorkingSubdir),
@@ -59,7 +61,9 @@ public static class LaunchScan
             // Seamless Co-op (Elden Ring) ships its own launcher — vanilla play won't run it.
             var seamless = FindSeamless(gameRoot);
             if (seamless is not null)
-                targets.Add(new LaunchTarget("Play (Seamless Co-op)", "exe", seamless)
+                targets.Add(new LaunchTarget(
+                    "Play (Seamless Co-op)", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                    "exe", seamless)
                 {
                     WorkingDir = Path.GetDirectoryName(seamless),
                     IsDefault = targets.Count == 0,
@@ -75,7 +79,10 @@ public static class LaunchScan
         }
         // Vanilla Steam launch is always offered as the fallback / "play unmodded" choice.
         else if (!string.IsNullOrEmpty(steamAppId))
-            targets.Add(new LaunchTarget("Play vanilla (Steam)", "steam", $"steam://rungameid/{steamAppId}")
+            targets.Add(new LaunchTarget(
+                "Play vanilla (Steam)", // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
+                "steam",
+                $"steam://rungameid/{steamAppId}") // not-prose: a launch URI
             {
                 IsDefault = targets.Count == 0,
             });

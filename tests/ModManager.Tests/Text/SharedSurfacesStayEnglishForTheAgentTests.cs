@@ -288,4 +288,42 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             try { Directory.Delete(root, recursive: true); } catch { }
         }
     }
+
+    [Fact]
+    // register_game returns launchTargets[].label to the agent and persists the same labels to games.json. They are data
+    // (the library check compares them by value), so they stay English whatever the table and the UI culture are.
+    public void In_the_agent_tool_register_game_returns_and_persists_English_launch_labels()
+    {
+        var root = TestSupport.TempDir("mmb-agent-launchlabels-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var gameRoot = Path.Combine(root, "ELDEN RING");
+        Directory.CreateDirectory(Path.Combine(gameRoot, "ModEngine"));
+        File.WriteAllText(Path.Combine(gameRoot, "ModEngine", ModEngine2.LauncherExe), "exe");
+        Directory.CreateDirectory(Path.Combine(gameRoot, "Game"));
+        File.WriteAllText(Path.Combine(gameRoot, "Game", "ersc_launcher.exe"), "exe");
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var expected = new[] { "Play with mods (Mod Engine 2)", "Play (Seamless Co-op)", "Play vanilla (Steam)" };
+            var r = JsonSerializer.SerializeToElement(GameWriteTools.RegisterGame("ELDEN RING", gameRoot, "fromsoft", "1245620"));
+            Assert.True(r.GetProperty("ok").GetBoolean(), r.GetRawText());
+
+            Assert.Equal(expected, r.GetProperty("launchTargets").EnumerateArray().Select(t => t.GetProperty("label").GetString()));
+            var entry = Assert.Single(RegistryStore.Load(McpConfig.DataRoot).Games);
+            Assert.Equal(expected, entry.LaunchTargets.Select(t => t.Label));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
 }

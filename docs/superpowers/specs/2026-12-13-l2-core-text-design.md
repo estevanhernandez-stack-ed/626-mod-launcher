@@ -230,8 +230,18 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      tail, the lowercase extra-files fragment, and the write-only `WindowTitle`. All but `WindowTitle` are filed as dashboard
      tasks, with `Mb()`'s rounding. `RegistryLockTests` also walks repo files, so it belongs with the tests left out of a Release
      `--artifacts-path` run.
-   - **7b. Launch** (~40): `LaunchOptions`, `LaunchVerification`, `HomePlay`, `LaunchScan`, `LaunchTargetPicker`,
-     `LaunchStatus`, `LongOperationSlot`, `Stores/MicrosoftStoreInstall`.
+   - **7b. Launch** (done, `docs/superpowers/plans/2026-12-14-l2-pr7b-launch.md`): the Launch options dialog, the
+     launch status line, the launch check's summary and the busy-operation refusal read the table. Launch-target labels
+     are persisted in games.json and compared by value, so they are marked, never keyed; AC8's option carries its label
+     in a marked `TargetLabel` apart from its keyed `Title`. `HomePlayVerdict.Reason`, the debug `Forced` detail and
+     `ReforgedLaunch`'s regex are marked. The fence stands at 203 lines in 41 files. Carried to L6: the English label
+     inside `LaunchStatus`'s Through keys, "This loader" as a sentence subject, and the stale-log date, kept as
+     "d MMMM" in the Windows culture (Este, 2026-12-14). Carried to L3: "Play", "Play vanilla" and "Stop" named inside
+     Core sentences, and the App's long-operation holder names inside `LongOperation_Running`. Bugs found and left
+     alone, each a behavior or copy change outside L2: "Play this" starting AC8 without its `Env`, the status line
+     showing the saved label instead of how the game started, the Xbox target's mechanism name, the unread
+     `HomePlayVerdict.Reason`, MW:1784's promised label, and the unreachable fallbacks and never-shown Ran/Unknown
+     details. The first five are filed as dashboard tasks.
    - **7c. Profiles and transport** (~56): `Transport/ProfileReport`, `ProfileRestore`, `SaveBundle`, `PendingRestore`,
      `PersonalDataScan`, `SafeExtractPath`, `Themes`, `Tools/ToolRegistry`, `BulkSnapshot`, `ArchiveReader`.
 8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~97, against the ~50 first estimated):

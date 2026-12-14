@@ -584,3 +584,25 @@ RegistryStore_Unreadable	Couldn't read the game list (games.json), so nothing wa
 DamagedFiles_SetAside	626 found a damaged {name} and set it aside as {System.IO.Path.GetFileName(aside)}. It starts fresh; the old copy is kept.
 # DamagedFiles.cs
 DamagedFiles_CouldNotRead	626 couldn't read {name}, so it won't save over it until it can.
+# LaunchOptions.cs
+LaunchOptions_EldenRing_Title	Online vs offline mode (anti-cheat)
+# LaunchOptions.cs
+LaunchOptions_EldenRing_Detail	EasyAntiCheat blocks file-based Elden Ring mods. The trade: anti-cheat ON means official online multiplayer works but mods don't load; anti-cheat OFF means Play launches in offline mode with mods loaded. Seamless Co-op is its own path — it ships a bypass and runs its own multiplayer, so Seamless works either way. Fully reversible.
+# LaunchOptions.cs
+LaunchOptions_Ac8_Title	Play modded (offline, no anti-cheat)
+# LaunchOptions.cs
+LaunchOptions_Ac8_Detail	Starts ACE COMBAT 8 directly, offline, so UE4SS mods load. EasyAntiCheat doesn't run, so stay out of online modes while modded. Play vanilla sets the mod loader aside and starts the game through Steam with anti-cheat, for online play.
+# LongOperationSlot.cs
+LongOperation_Running	{HolderName} is already running — let it finish, or press Stop.
+# LongOperationSlot.cs
+LongOperation_AnotherRunning	Another operation is already running — let it finish, or press Stop.
+# LaunchVerification.cs
+LaunchVerification_ThisLoader	This loader
+# LaunchVerification.cs
+LaunchVerification_Loaded	{name} is loaded in the game ({hit}).
+# LaunchVerification.cs
+LaunchVerification_WroteLog	{name} wrote its log during this launch.
+# LaunchVerification.cs
+LaunchVerification_NotAmongOpen	{name} did not load — it is not among the files the game has open.
+# LaunchVerification.cs
+LaunchVerification_Unknown	Whether {name} loaded could not be determined.

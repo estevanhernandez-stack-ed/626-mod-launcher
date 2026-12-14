@@ -659,4 +659,24 @@ Settings -&gt; Restore points.</value></data>
   <data name="GameDefinition_UnknownSaveRoot" xml:space="preserve"><value>Unknown saveRoot '{0}'. Allowed: {1}.</value></data>
   <data name="GameDefinition_PathMustBeRelative" xml:space="preserve"><value>The {0} path must be relative (no absolute path, drive root, or '..'): {1}</value></data>
   <data name="GameDefinition_SteamAppIdDigits" xml:space="preserve"><value>{0} must be digits only: {1}</value></data>
+  <data name="LaunchOptions_EldenRing_Title" xml:space="preserve"><value>Online vs offline mode (anti-cheat)</value></data>
+  <data name="LaunchOptions_EldenRing_Detail" xml:space="preserve"><value>EasyAntiCheat blocks file-based Elden Ring mods. The trade: anti-cheat ON means official online multiplayer works but mods don't load; anti-cheat OFF means Play launches in offline mode with mods loaded. Seamless Co-op is its own path — it ships a bypass and runs its own multiplayer, so Seamless works either way. Fully reversible.</value></data>
+  <data name="LaunchOptions_Ac8_Title" xml:space="preserve"><value>Play modded (offline, no anti-cheat)</value></data>
+  <data name="LaunchOptions_Ac8_Detail" xml:space="preserve"><value>Starts ACE COMBAT 8 directly, offline, so UE4SS mods load. EasyAntiCheat doesn't run, so stay out of online modes while modded. Play vanilla sets the mod loader aside and starts the game through Steam with anti-cheat, for online play.</value></data>
+  <data name="LaunchStatus_LaunchedWithMods" xml:space="preserve"><value>Launched {0} with mods.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutMods" xml:space="preserve"><value>Launched {0} without mods.</value></data>
+  <data name="LaunchStatus_LaunchedWithModsThrough" xml:space="preserve"><value>Launched {0} with mods, through {1}.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutModsThrough" xml:space="preserve"><value>Launched {0} without mods, through {1}.</value></data>
+  <data name="LongOperation_Running" xml:space="preserve"><value>{0} is already running — let it finish, or press Stop.</value></data>
+  <data name="LongOperation_AnotherRunning" xml:space="preserve"><value>Another operation is already running — let it finish, or press Stop.</value></data>
+  <data name="LaunchVerification_ThisLoader" xml:space="preserve"><value>This loader</value></data>
+  <data name="LaunchVerification_Loaded" xml:space="preserve"><value>{0} is loaded in the game ({1}).</value></data>
+  <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>{0} wrote its log during this launch.</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} did not load — the last time it ran was {1}.</value></data>
+  <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>{0} did not load — it is not among the files the game has open.</value></data>
+  <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Whether {0} loaded could not be determined.</value></data>
+  <data name="LaunchVerification_Started" xml:space="preserve"><value>{0} started.</value></data>
+  <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} started, and its loader loaded.</value></data>
+  <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
+  <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
 </root>

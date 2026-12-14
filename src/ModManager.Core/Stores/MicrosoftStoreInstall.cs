@@ -14,7 +14,7 @@ namespace ModManager.Core.Stores;
 public sealed record MicrosoftStoreInstall(string PackageFamilyName, string? StoreId, string? AppId)
 {
     public const string StoreSource = "xbox";
-    public const string LaunchLabel = "Play (Xbox app)";
+    public const string LaunchLabel = "Play (Xbox app)"; // not-prose: a launch-target label, persisted in games.json and compared by value (LibraryChecker.SameTargets)
 
     private const string ConfigName = "MicrosoftGame.config";
     private const string Crockford = "0123456789abcdefghjkmnpqrstvwxyz";
@@ -25,7 +25,7 @@ public sealed record MicrosoftStoreInstall(string PackageFamilyName, string? Sto
     private static readonly Regex StoreIdShape = new("^[0-9A-Z]{12}$", RegexOptions.CultureInvariant);
 
     /// <summary>The link Windows starts this game with, or null when the config names no executable id.</summary>
-    public string? LaunchUri => AppId is null ? null : $@"shell:AppsFolder\{PackageFamilyName}!{AppId}";
+    public string? LaunchUri => AppId is null ? null : $@"shell:AppsFolder\{PackageFamilyName}!{AppId}"; // not-prose: a launch URI
 
     public static MicrosoftStoreInstall? Read(string? gameRoot)
     {
