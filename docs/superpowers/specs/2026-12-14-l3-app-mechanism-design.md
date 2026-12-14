@@ -193,7 +193,7 @@ their answers:
 
 Three PRs. Each one is shippable alone, and the first two change nothing a person sees in English.
 
-1. **L3a. ICU on, comparisons pinned.**
+1. **L3a. ICU on, comparisons pinned.** Done (plan `docs/superpowers/plans/2026-12-14-l3a-icu-on.md`).
    - Turn `InvariantGlobalization` off for the App.
    - Pin both .NET cultures to `en-US` at the top of `Program.Main`, inside a `try`. Without that pin, L3a alone would
      hand every App thread the Windows region's formats until L3b lands. L3b replaces the pin with the resolved
@@ -203,6 +203,14 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    - Before the flip, search for every other date or number a person reads that is formatted implicitly. Each one
      either renders the same in `en-US` or is listed in the PR (see *Exit criteria*).
    - Verify on Neb that the unpackaged, Velopack and Store builds start.
+   L3a's result: the App runs ICU, `Program.PinCultures` sets both cultures to `en-US` right after Velopack, and
+   `GlobalizationModeTests` guards the agent tool's invariant mode, the App's ICU flag and the pin's place in startup.
+   ICU did change a gate: a linguistic `EndsWith("/")` read a zip entry ending in U+200B as a folder, so
+   `PathGate` and `SaveModInstaller` dropped it. Both use `Ordinal` now, with tests. The final count is 12 comparisons
+   and 6 sorts. Two more file-name dates than counted here took `InvariantCulture` (`BulkSnapshot` profile names,
+   Palworld backup names), 12 in all, and a fifth `"MMM d"` site (`KnownGood.cs:132`) moved to `CurrentCulture`. Three
+   `"g"` stamps turn 12-hour: `RestoreJournal.cs:91`, `SavesDialog.xaml.cs:197` and `:353`. A Debug build started
+   and closed cleanly on Neb; the Velopack and Store builds are a pending smoke.
 2. **L3b. The mechanism and the fences.**
    - Add the `language` key, `UiLanguage.Resolve`, the bootstrap, `Loc`, and an empty-but-real `Strings/en-US/Resources.resw`.
    - Pin the manifest and the trim list, and add the three-list test, the built-manifest workflow check and the
@@ -264,6 +272,6 @@ are translated.
 - Settings holds no English literal. Its XAML baseline line is zero, and a UIA walk shows the same English as before
   L3c.
 - English is byte-identical everywhere, except date and time strings that now follow `en-US` where they followed the
-  invariant culture. Each such site is listed in L3a's PR. L3a's search found one so far: `RestoreJournal.cs:91`'s
-  `"g"` format turns 24-hour time into `en-US` 12-hour time.
+  invariant culture. Each such site is listed in L3a's PR. L3a's search found three: `RestoreJournal.cs:91`,
+  `SavesDialog.xaml.cs:197` and `:353`, whose `"g"` format turns 24-hour time into `en-US` 12-hour time.
 - The suite passes, `CorePurityTests` included.

@@ -113,6 +113,10 @@ L3. **The mechanism and its fences, on one surface.** `M`
     linguistic where they are ordinal today (`PopularGames` CurrentCultureIgnoreCase, `StartsWith`/`EndsWith` with a
     string and no comparer in `ModSiteUrl`, `PathGate`, `SaveModInstaller`, `Scanner`, `ToolDetector`, `Ue4ssManifest`):
     make them `Ordinal` in the same PR.
+    L3a, `docs/superpowers/plans/2026-12-14-l3a-icu-on.md`: the App runs ICU with both cultures pinned to `en-US`, and
+    the agent tool stays invariant (`GlobalizationModeTests`). 12 comparisons and 6 sorts are `Ordinal`, a zero-width
+    file name no longer reads as a folder, and 12 file-name dates are `InvariantCulture`. Three `"g"` time stamps now
+    read in 12-hour form. The Velopack and Store builds wait on a smoke.
 L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI
