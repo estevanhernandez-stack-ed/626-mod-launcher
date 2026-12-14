@@ -17,6 +17,6 @@ public static class NexusModPage
         if (string.IsNullOrWhiteSpace(nexusDomain) || modId is not > 0) return null;
         foreach (var c in nexusDomain)
             if (!char.IsAsciiLetterOrDigit(c) && c != '-') return null;
-        return $"https://www.nexusmods.com/{nexusDomain}/mods/{modId}";
+        return $"https://www.nexusmods.com/{nexusDomain}/mods/{modId}";   // not-prose: a Nexus page URL
     }
 }

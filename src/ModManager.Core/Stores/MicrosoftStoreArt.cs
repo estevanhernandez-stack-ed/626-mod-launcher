@@ -65,7 +65,7 @@ public static class MicrosoftStoreArt
     }
 
     public static string CatalogUrl(string storeId)
-        => $"https://displaycatalog.mp.microsoft.com/v7.0/products/{storeId}?market=US&languages=en-US";
+        => $"https://displaycatalog.mp.microsoft.com/v7.0/products/{storeId}?market=US&languages=en-US";   // not-prose: a Microsoft Store catalog URL; market and languages are the API's parameters
 
     /// <summary>The Poster image from a catalog answer, as an https URL on Microsoft's image host. No poster, a
     /// different host, or an answer that doesn't parse: null. A square BoxArt or a screenshot would sit wrong in a

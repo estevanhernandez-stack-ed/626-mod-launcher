@@ -14,7 +14,7 @@ public static class PakClassifier
     // UE packaged-game convention. UE4: pakchunk<N>[optional]-WindowsNoEditor.pak.
     // UE5: pakchunk<N>[optional]-Windows.pak (and -WindowsClient/-WindowsServer). Case-insensitive.
     private static readonly Regex ShippingPakName =
-        new(@"^pakchunk\d+.*-Windows[A-Za-z]*\.pak$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        new(@"^pakchunk\d+.*-Windows[A-Za-z]*\.pak$", RegexOptions.IgnoreCase | RegexOptions.Compiled);   // not-prose: a regex over a file name
 
     /// <summary>A pak no real mod reaches — above this it's treated as base game even if the name doesn't
     /// match the shipping convention. Well above any real mod pak, below the multi-GB base chunks.</summary>

@@ -14,6 +14,11 @@ namespace ModManager.Core;
 /// </summary>
 internal static class FolderNames
 {
+    // Windows extended-length path prefixes. Consts, because a not-prose marker is ignored on a line that holds a
+    // verbatim string ending in a backslash (CoreProseScanner counts quotes for parity).
+    private const string ExtendedPrefix = @"\\?\";
+    private const string ExtendedUncPrefix = @"\\?\UNC\";
+
     /// <summary>One path segment that Windows keeps exactly as written: no separators or other invalid
     /// characters (':' included, so no alternate stream), not "." or "..", and no trailing dot or space.</summary>
     public static bool NamesOneFolder(string name)
@@ -74,7 +79,7 @@ internal static class FolderNames
         // Resolve the base only (it has no odd segments) and append the relative part untouched.
         var full = Path.GetFullPath(baseDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar
                    + relative.Replace('/', Path.DirectorySeparatorChar);
-        if (full.StartsWith(@"\\?\", StringComparison.Ordinal)) return full;
-        return full.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + full[2..] : @"\\?\" + full;
+        if (full.StartsWith(ExtendedPrefix, StringComparison.Ordinal)) return full;
+        return full.StartsWith(@"\\", StringComparison.Ordinal) ? ExtendedUncPrefix + full[2..] : ExtendedPrefix + full;
     }
 }

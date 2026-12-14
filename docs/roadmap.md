@@ -90,7 +90,10 @@ L2. **Core stops writing sentences.** `L`
     26 files.
     PR 8b, `docs/superpowers/plans/2026-12-14-l2-pr8b-library-check.md`: the browse door, the empty mod list, the
     needs-a-framework dialog, the first-run hints, the CurseForge failure and the library check read the table. The
-    fence stands at 50 lines in 20 files. The closing sweep follows.
+    fence stands at 50 lines in 20 files.
+    Closing sweep, `docs/superpowers/plans/2026-12-14-l2-closing-sweep.md`: the last 50 segments were data and got
+    markers. The fence stands at 0 lines in 0 files, so a new English sentence in Core fails the day it is written.
+    L2's Core work is done; L3 is next.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

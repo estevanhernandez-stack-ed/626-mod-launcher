@@ -51,7 +51,7 @@ public static class EngineScan
             HasMelonLoader = RootDir("MelonLoader"),
             HasContentPaks = contentPaks,
             HasDataPlugins = dataPlugins,
-            HasStardew = RootFile("Stardew Valley.exe") || RootFile("StardewValley.exe"),
+            HasStardew = RootFile("Stardew Valley.exe") || RootFile("StardewValley.exe"),   // not-prose: the game's executable name
             HasSourceAddons = source,
             HasUnityData = unity,
         };

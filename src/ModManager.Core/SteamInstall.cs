@@ -21,7 +21,7 @@ public static class SteamInstall
 
             if (!string.IsNullOrEmpty(appId))
             {
-                var direct = Path.Combine(steamapps, $"appmanifest_{appId}.acf");
+                var direct = Path.Combine(steamapps, $"appmanifest_{appId}.acf");   // not-prose: a Steam manifest file name
                 if (File.Exists(direct)
                     && SteamParse.ParseAppManifest(File.ReadAllText(direct)) is { } m
                     && string.Equals(m.InstallDir, installDir, StringComparison.OrdinalIgnoreCase))

@@ -14,16 +14,16 @@ public static class GameRequestUrl
     // Exact dropdown option strings from game-request.yml (em-dash = U+2014). Keep in sync.
     private static string EngineOption(string? engineKey) => engineKey switch
     {
-        "ue-pak"      => "ue-pak (Unreal .pak)",
-        "bethesda"    => "bethesda (Creation Engine — esp/esl/bsa)",
-        "bepinex"     => "bepinex (Unity — BepInEx)",
-        "melonloader" => "melonloader (Unity — MelonLoader)",
-        "smapi"       => "smapi (Stardew)",
-        "source"      => "source (Source engine — vpk)",
-        "fromsoft"    => "fromsoft (Souls / Mod Engine)",
-        "minecraft"   => "minecraft (jar mods)",
-        "custom"      => "custom / other",
-        _             => "Not sure",
+        "ue-pak"      => "ue-pak (Unreal .pak)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "bethesda"    => "bethesda (Creation Engine — esp/esl/bsa)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "bepinex"     => "bepinex (Unity — BepInEx)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "melonloader" => "melonloader (Unity — MelonLoader)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "smapi"       => "smapi (Stardew)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "source"      => "source (Source engine — vpk)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "fromsoft"    => "fromsoft (Souls / Mod Engine)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "minecraft"   => "minecraft (jar mods)",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        "custom"      => "custom / other",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
+        _             => "Not sure",   // not-prose: an exact option string of game-request.yml in 626-game-manifest, data for GitHub's form
     };
 
     public static string Build(string name, string? steamAppId, string? engineKey, string? notes)

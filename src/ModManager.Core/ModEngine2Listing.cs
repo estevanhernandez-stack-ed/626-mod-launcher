@@ -28,7 +28,7 @@ public static class ModEngine2Listing
                 Class = "both",
                 Enabled = m.Enabled,
                 IsFolder = true,
-                Location = "mod engine 2",
+                Location = "mod engine 2",   // not-prose: a location tag matched against listing rows
                 // ME2 path token (relative, from the config) — not a filesystem path. Enable/disable
                 // for these rows goes through ModEngineService's config rewrite, not Scanner file moves.
                 Files = new List<string> { m.Path },

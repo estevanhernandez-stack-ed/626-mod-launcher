@@ -38,7 +38,7 @@ public static class ToolCatalog
     {
         new KnownTool(
             ToolId: "wse-save-editor",
-            DisplayName: "WSE Save Editor",
+            DisplayName: "WSE Save Editor",   // not-prose: catalog title, a third-party product name, matched by value and persisted in the tool registry
             Engine: "ue-pak",
             SteamAppId: "3041230",
             EditsSaves: true,
@@ -48,7 +48,7 @@ public static class ToolCatalog
                 "windrose-save-editor",
                 "wse-save-editor",
                 "wse_save_editor",
-                "save editor",
+                "save editor",   // not-prose: matched against a zip file name
             },
             ExpectedRunnableHints: new[]
             {
@@ -56,11 +56,11 @@ public static class ToolCatalog
                 "Windrose_Save_Editor.exe",
                 "Save_Editor.exe",
             },
-            Author: "RimmyCode (WSE Project)"),
+            Author: "RimmyCode (WSE Project)"),   // not-prose: attribution, the author's own name for their project
 
         new KnownTool(
             ToolId: "wse-save-fix",
-            DisplayName: "WSE Save Fix",
+            DisplayName: "WSE Save Fix",   // not-prose: catalog title, a third-party product name, matched by value and persisted in the tool registry
             Engine: "ue-pak",
             SteamAppId: "3041230",
             EditsSaves: true,
@@ -70,7 +70,7 @@ public static class ToolCatalog
             {
                 "wse-save-fix",
                 "wse_save_fix",
-                "save fix",
+                "save fix",   // not-prose: matched against a zip file name
                 "save-fix",
                 "save-fixer",
                 "save_fixer",
@@ -82,6 +82,6 @@ public static class ToolCatalog
                 "Save_Fix.exe",
                 "Save_Fixer.exe",
             },
-            Author: "RimmyCode (WSE Project)"),
+            Author: "RimmyCode (WSE Project)"),   // not-prose: attribution, the author's own name for their project
     };
 }
