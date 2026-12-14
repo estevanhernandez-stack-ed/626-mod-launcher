@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Persistence;
 
@@ -97,12 +98,11 @@ public static class RegistryStore
         try
         {
             return JsonSerializer.Deserialize<GameRegistry>(File.ReadAllText(path), ReadOpts)
-                   ?? throw new JsonException("games.json is empty.");
+                   ?? throw new JsonException("games.json is empty."); // not-prose: inner of a wrapped refusal, never shown
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
-            throw new IOException("Couldn't read the game list (games.json), so nothing was changed. "
-                                  + "If you edited it by hand, check it is valid JSON.", e);
+            throw new CoreIOException("RegistryStore_Unreadable", [], e);
         }
     }
 
@@ -110,5 +110,5 @@ public static class RegistryStore
         new(StringComparer.OrdinalIgnoreCase);
 
     private static IOException Busy(Exception? inner)
-        => new("Another launcher window is saving its game list. Nothing was changed; try again.", inner);
+        => new CoreIOException("RegistryStore_Busy", [], inner);
 }

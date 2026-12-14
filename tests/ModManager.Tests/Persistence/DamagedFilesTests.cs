@@ -123,7 +123,7 @@ public class DamagedFilesTests
             Assert.Empty(Scanner.LoadMetadata(c));
             Assert.True(DamagedFiles.IsHeld(c.MetadataPath));
         }
-        Assert.Throws<IOException>(() => Scanner.SaveMetadata(c, new Dictionary<string, ModMeta>()));
+        Assert.ThrowsAny<IOException>(() => Scanner.SaveMetadata(c, new Dictionary<string, ModMeta>()));
         Assert.Equal(before, File.ReadAllText(c.MetadataPath));
         Assert.Empty(AsideCopies(c.MetadataPath)); // a locked file isn't damaged
 
@@ -156,7 +156,7 @@ public class DamagedFilesTests
         await Task.Run(() => Assert.Equal("A", Scanner.LoadMetadata(c)["modA"].Title));
         otherReadDone.SetResult();
 
-        await Assert.ThrowsAsync<IOException>(() => x);
+        await Assert.ThrowsAnyAsync<IOException>(() => x);
         Assert.Equal("A", Scanner.LoadMetadata(c)["modA"].Title);
         await Task.Run(() => Scanner.SaveMetadata(c, Scanner.LoadMetadata(c))); // a fresh flow saves fine
     }

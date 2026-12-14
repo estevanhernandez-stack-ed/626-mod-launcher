@@ -76,6 +76,9 @@ L2. **Core stops writing sentences.** `L`
     confirms, the UE4SS built-in rows, the load-order statuses and the Plugins.txt refusals read the table; MpCompat
     and ManifestValidator are marked as never-shown text, and PR 7 is re-cut into 7a/7b/7c. The fence stands at 334
     lines in 59 files.
+    PR 7a, `docs/superpowers/plans/2026-12-14-l2-pr7a-registration.md`: registration changes, the repair-save outcome,
+    engine labels, pasted game definitions, the data-folder move and its journal, the persistence refusals and the
+    damaged-file notice read the table. The fence stands at 244 lines in 50 files.
 L3. **The mechanism and its fences, on one surface.** `M`
     `x:Uid` + `Strings/en-US/Resources.resw`, a `Loc` helper over `ResourceLoader` for code, CLDR plurals (port
     RoRoRo's `Plurals.cs`), and the culture bootstrap from L1: 626 stores the language in `app-settings.json`

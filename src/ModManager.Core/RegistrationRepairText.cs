@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -17,7 +19,7 @@ namespace ModManager.Core;
 public static class RegistrationRepairText
 {
     /// <summary>The save landed and nothing needs saying beyond that.</summary>
-    public const string Saved = "Saved.";
+    public static string Saved => CoreText.Get("RegistrationRepair_Saved");
 
     /// <summary>
     /// The move succeeded and the save landed, but the old folder could not be removed — a file held
@@ -26,9 +28,7 @@ public static class RegistrationRepairText
     /// user's disabled mods on the old volume with no hint it is there.
     /// </summary>
     public static string SavedOldFolderRemains(string movedFrom, string movedTo)
-        => $"Saved. The old launcher data folder at {movedFrom} could not be removed and may be "
-           + $"partly deleted; this game now reads its data from {movedTo}, which was verified "
-           + "complete, so check the old folder before you remove it.";
+        => CoreText.Format("RegistrationRepair_SavedOldFolderRemains", movedFrom, movedTo);
 
     /// <summary>
     /// The data moved, the save then failed, and the move back did not complete. Two very different
@@ -45,12 +45,8 @@ public static class RegistrationRepairText
     /// </summary>
     public static string SaveFailedAfterMove(string movedFrom, string movedTo, bool sourceSurvived)
         => sourceSurvived
-            ? "Your settings could not be saved, so nothing about this game changed, and its "
-              + $"launcher data is still at {movedFrom} where this game expects to find it. The "
-              + $"copy at {movedTo} is the one that was verified complete, so compare the two "
-              + "before you remove either."
-            : "Your settings could not be saved, and the launcher data could not be moved back. "
-              + $"It is at {movedTo}; this game still expects it at {movedFrom}.";
+            ? CoreText.Format("RegistrationRepair_SaveFailedSourceSurvived", movedFrom, movedTo)
+            : CoreText.Format("RegistrationRepair_SaveFailedMovedAway", movedTo, movedFrom);
 
     /// <summary>
     /// The save landed and was then overwritten by another writer holding a stale snapshot of
@@ -70,18 +66,18 @@ public static class RegistrationRepairText
         string? writtenGameRoot, string? writtenDataDir,
         string? proposedGameRoot, string? proposedDataDir,
         string? movedFrom, string? movedTo, bool sourceSurvived)
-        => "Your settings were saved and then changed back by something else running at the "
-           + $"same time. This game now reads as being at {Describe(writtenGameRoot)} with its "
-           + $"launcher data at {Describe(writtenDataDir)}; you asked for "
-           + $"{Describe(proposedGameRoot)} and {Describe(proposedDataDir)}. "
-           + (movedTo is null
-               ? "Nothing was moved. Open the setup again and re-apply the change."
-               : $"This game's launcher data has already been moved to {movedTo}, so open the "
-                 + "setup again and re-apply the change before using this game."
-                 + (sourceSurvived && movedFrom is not null
-                     ? $" The old folder at {movedFrom} could not be removed and may be partly "
-                       + $"deleted; the copy at {movedTo} is the one that was verified complete."
-                     : ""));
+    {
+        var wg = Describe(writtenGameRoot);
+        var wd = Describe(writtenDataDir);
+        var pg = Describe(proposedGameRoot);
+        var pd = Describe(proposedDataDir);
+        if (movedTo is null)
+            return CoreText.Format("RegistrationRepair_Clobbered_NothingMoved", wg, wd, pg, pd);
+        if (sourceSurvived && movedFrom is not null)
+            return CoreText.Format("RegistrationRepair_Clobbered_MovedSourceRemains", wg, wd, pg, pd, movedTo, movedFrom);
+        return CoreText.Format("RegistrationRepair_Clobbered_Moved", wg, wd, pg, pd, movedTo);
+    }
 
-    private static string Describe(string? path) => string.IsNullOrWhiteSpace(path) ? "not set" : path;
+    private static string Describe(string? path)
+        => string.IsNullOrWhiteSpace(path) ? CoreText.Get("RegistrationRepair_NotSet") : path;
 }

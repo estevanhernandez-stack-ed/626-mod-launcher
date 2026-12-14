@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -37,13 +38,13 @@ public static class GameDefinitionImport
         {
             using var doc = JsonDocument.Parse(json);
             if (doc.RootElement.ValueKind != JsonValueKind.Array)
-                return new[] { new GameDefinitionImportResult(null, new[] { "Expected a JSON array of profiles." }) };
+                return new[] { new GameDefinitionImportResult(null, new[] { CoreText.Get("GameDefinition_ExpectedArray") }) };
             // Clone each element to its own owned JSON string before the doc is disposed.
             elements = doc.RootElement.EnumerateArray().Select(e => e.GetRawText()).ToList();
         }
         catch (JsonException e)
         {
-            return new[] { new GameDefinitionImportResult(null, new[] { "Not valid JSON: " + e.Message }) };
+            return new[] { new GameDefinitionImportResult(null, new[] { CoreText.Format("GameDefinition_NotValidJson", e.Message) }) };
         }
         return elements.Select(Load).ToList();
     }
@@ -52,25 +53,25 @@ public static class GameDefinitionImport
     {
         GameDefinitionDraft? d;
         try { d = JsonSerializer.Deserialize<GameDefinitionDraft>(json, Opts); }
-        catch (JsonException e) { return new GameDefinitionImportResult(null, new[] { "Not valid JSON: " + e.Message }); }
-        if (d is null) return new GameDefinitionImportResult(null, new[] { "Empty profile." });
+        catch (JsonException e) { return new GameDefinitionImportResult(null, new[] { CoreText.Format("GameDefinition_NotValidJson", e.Message) }); }
+        if (d is null) return new GameDefinitionImportResult(null, new[] { CoreText.Get("GameDefinition_Empty") });
 
         var errors = new List<string>();
-        if (string.IsNullOrWhiteSpace(d.Name)) errors.Add("Missing required field: name.");
-        if (string.IsNullOrWhiteSpace(d.Engine)) errors.Add("Missing required field: engine.");
+        if (string.IsNullOrWhiteSpace(d.Name)) errors.Add(CoreText.Format("GameDefinition_MissingField", "name"));
+        if (string.IsNullOrWhiteSpace(d.Engine)) errors.Add(CoreText.Format("GameDefinition_MissingField", "engine"));
         else if (!EnginePresets.Presets.ContainsKey(d.Engine))
-            errors.Add($"Unknown engine '{d.Engine}'. Allowed: {string.Join(", ", EnginePresets.Presets.Keys)}.");
-        if (string.IsNullOrWhiteSpace(d.SaveRoot)) errors.Add("Missing required field: saveRoot.");
+            errors.Add(CoreText.Format("GameDefinition_UnknownEngine", d.Engine, string.Join(", ", EnginePresets.Presets.Keys)));
+        if (string.IsNullOrWhiteSpace(d.SaveRoot)) errors.Add(CoreText.Format("GameDefinition_MissingField", "saveRoot"));
         else if (!SaveRoots.Contains(d.SaveRoot))
-            errors.Add($"Unknown saveRoot '{d.SaveRoot}'. Allowed: {string.Join(", ", SaveRoots)}.");
-        if (string.IsNullOrWhiteSpace(d.SaveSubPath)) errors.Add("Missing required field: saveSubPath.");
+            errors.Add(CoreText.Format("GameDefinition_UnknownSaveRoot", d.SaveRoot, string.Join(", ", SaveRoots)));
+        if (string.IsNullOrWhiteSpace(d.SaveSubPath)) errors.Add(CoreText.Format("GameDefinition_MissingField", "saveSubPath"));
 
         foreach (var (label, path) in new[] { ("modPath", d.ModPath), ("saveSubPath", d.SaveSubPath), ("requiredLauncher", d.RequiredLauncher) })
             if (!string.IsNullOrEmpty(path) && !IsSafeRelative(path!))
-                errors.Add($"The {label} path must be relative (no absolute path, drive root, or '..'): {path}");
+                errors.Add(CoreText.Format("GameDefinition_PathMustBeRelative", label, path));
 
         if (!string.IsNullOrEmpty(d.SteamAppId) && !d.SteamAppId.All(char.IsDigit))
-            errors.Add($"steamAppId must be digits only: {d.SteamAppId}");
+            errors.Add(CoreText.Format("GameDefinition_SteamAppIdDigits", "steamAppId", d.SteamAppId));
 
         return new GameDefinitionImportResult(errors.Count == 0 ? d : null, errors);
     }

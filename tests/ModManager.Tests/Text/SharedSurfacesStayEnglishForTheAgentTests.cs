@@ -1,12 +1,17 @@
 using System.Globalization;
+using System.Text.Json;
 using ModManager.Core;
+using ModManager.Core.Persistence;
 using ModManager.Core.Text;
+using ModManager.Mcp;
+using ModManager.Mcp.Tools;
 
 namespace ModManager.Tests.Text;
 
 /// <summary>KnownGood and BrokenModLogs feed both the App's strip and the agent tool's get_what_changed. In the App's
 /// process they follow the UI language; once the agent tool pins its culture they are plain English, from the same
 /// table, even with the pseudo table in place.</summary>
+[Collection("McpDataRoot")]   // register_game below writes through McpConfig.DataRoot
 public class SharedSurfacesStayEnglishForTheAgentTests
 {
     private static readonly DateTime Noon = new(2026, 11, 8, 12, 0, 0, DateTimeKind.Utc);
@@ -198,6 +203,89 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
             CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
             CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
+    // A busy games.json reaches the agent through register_game (ErrorRemedy.Describe at GameWriteTools, the add's catch).
+    public void In_the_agent_tool_a_registry_busy_refusal_through_ErrorRemedy_is_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var e = RegistrationEnglishPinsTests.RegistryBusy();
+            const string english = "Another launcher window is saving its game list. Nothing was changed; try again. If it keeps happening, try again after a Refresh.";
+
+            Assert.Equal(english, ErrorRemedy.Describe(e));
+            Assert.Equal(english, ErrorRemedy.DescribeEnglish(e));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
+    // A held per-game state file refuses any agent write that saves it (set_mod_enabled, apply_loadout, intake).
+    public void In_the_agent_tool_an_ensure_writable_refusal_through_ErrorRemedy_is_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var e = RegistrationEnglishPinsTests.HeldFileRefusal();
+            const string english = "626 couldn't read metadata.json, so it won't save over it until it can. If it keeps happening, try again after a Refresh.";
+
+            Assert.Equal(english, ErrorRemedy.Describe(e));
+            Assert.Equal(english, ErrorRemedy.DescribeEnglish(e));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
+    // register_game persists the entry's windowTitle. It is data in games.json, so it never follows the table or a German UI.
+    public void In_the_agent_tool_register_game_persists_the_English_window_title()
+    {
+        var root = TestSupport.TempDir("mmb-agent-regtitle-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var gameRoot = Path.Combine(root, "Valheim");
+        Directory.CreateDirectory(Path.Combine(gameRoot, "BepInEx", "plugins"));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            var r = JsonSerializer.SerializeToElement(GameWriteTools.RegisterGame("Valheim", gameRoot));
+            Assert.True(r.GetProperty("ok").GetBoolean(), r.GetRawText());
+
+            var entry = Assert.Single(RegistryStore.Load(McpConfig.DataRoot).Games);
+            Assert.Equal("Valheim", entry.GameName);
+            Assert.Equal("Valheim Mod Launcher", entry.WindowTitle);
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
         }
     }
 }
