@@ -447,4 +447,45 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             try { Directory.Delete(root, recursive: true); } catch { }
         }
     }
+
+    [Fact]
+    // The no-mod-lane sentence reaches the agent twice: the intake refusal's detail and the dry run's blocked. Both stay
+    // English under the pseudo table and a German UI, once the sentence reads the table.
+    public void In_the_agent_tool_the_no_mod_lane_refusal_and_dry_run_blocked_are_English()
+    {
+        var root = TestSupport.TempDir("mmb-agent-nolane-");
+        var savedDataRoot = McpConfig.DataRoot;
+        McpConfig.DataRoot = Path.Combine(root, "appdata");
+        var e = EnginePresets.BuildGameEntry(new GameInput { Id = "madden-nfl-27", Name = "Madden NFL 27", Engine = "frostbite", GameRoot = root }, null);
+        e.DataDir = Path.Combine(root, "data-madden");
+        RegistryStore.Save(McpConfig.DataRoot, Registry.UpsertGame(Registry.EmptyRegistry(), e));
+        var drop = Path.Combine(root, "a.pak");
+        File.WriteAllText(drop, "pak");
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            const string sentence =
+                "The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. "
+                + "Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.";
+
+            var refused = JsonSerializer.SerializeToElement(IntakeTools.Intake("madden-nfl-27", new[] { drop }));
+            Assert.Equal("refused", refused.GetProperty("refusal").GetString());
+            Assert.Equal(sentence, refused.GetProperty("detail").GetString());
+
+            var dry = JsonSerializer.SerializeToElement(IntakeTools.DryRunIntake("madden-nfl-27", new[] { drop }));
+            Assert.Equal(sentence, dry.GetProperty("blocked").GetString());
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+            McpConfig.DataRoot = savedDataRoot;
+            try { Directory.Delete(root, recursive: true); } catch { }
+        }
+    }
 }
