@@ -236,6 +236,8 @@ Engine_Reason_PluginsTxtCopyMissing	Plugins.txt: the restore point's copy is mis
 Engine_Reason_PluginsTxtNotSupported	Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.
 Engine_Reason_PluginsTxtMismatch	Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.
 Engine_Reason_PluginsTxtError	Plugins.txt: {e.Message}
+Engine_Reason_FilesNoModClaims_one	{rem.Count} file(s) no mod claims
+Engine_Reason_FilesNoModClaims_other	{rem.Count} file(s) no mod claims
 Engine_Reason_PluginsTxtNoAdd	Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({e.Message})
 # RestorePointRemainder.cs
 Remainder_Reason_KeptForBanRisk	kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment
@@ -257,3 +259,9 @@ Overlay_SwitchedOff	{fw.DisplayName} is switched off, so 626 left its files as t
 Overlay_FileEscapesInstallRoot	Restore refused: framework file \"{rel}\" escapes the install root.
 Overlay_ReplacedWhole	{rel} couldn't be merged with the snapshot's copy, so 626 replaced it whole. Anything added to it since the snapshot is only in the copy saved before this restore.
 Overlay_VerifyFailed	Restore verify failed copying \"{Path.GetFileName(src)}\".
+# RestoreJournal.cs
+RestorePoint_Journal_Message	626 was closed in the middle of restoring {r.GameName}'s snapshot from {when}. Some files may be from the snapshot and some from before. To undo it, restore \"{r.UndoSnapshot}\" in Settings, under Restore points.
+# RestoreJournal.cs
+RestorePoint_Journal_Acknowledge	Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.
+# VanillaLaunch.cs
+Vanilla_StuckAfterFailure	{ex.Message} These didn't go back and are still set aside: {string.Join(", ", stuck)}.

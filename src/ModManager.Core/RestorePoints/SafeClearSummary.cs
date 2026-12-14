@@ -39,8 +39,8 @@ public static class SafeClearSummary
         if (string.IsNullOrWhiteSpace(timestamp))
             return CoreText.Get("SafeClear_Summary_NoRestorePoint");
 
-        return DateTime.TryParseExact(timestamp, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
-            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture))
+        return DateTime.TryParseExact(timestamp, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt) // not-prose: date format
+            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)) // not-prose: date format
             : CoreText.Get("SafeClear_Summary_Saved"); // junk stamp: confirm it exists, never surface the raw value
     }
 

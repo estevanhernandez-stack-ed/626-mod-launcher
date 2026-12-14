@@ -441,4 +441,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>A reset made by a newer version of 626 didn't finish. Its restore point is complete, but this version can't read it. Update 626 to restore it. Nothing has been discarded.</value></data>
   <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>Choose Got it to stop this reminder. Only the reminder goes: the restore point stays where it is, and the newer version of 626 can still restore it.</value></data>
   <data name="RestorePoint_Kind_NameNotPlain" xml:space="preserve"><value>Couldn't restore: the restore point's name isn't a plain name.</value></data>
+  <data name="RestorePoint_Journal_Message" xml:space="preserve"><value>626 was closed in the middle of restoring {0}'s snapshot from {1}. Some files may be from the snapshot and some from before. To undo it, restore "{2}" in Settings, under Restore points.</value></data>
+  <data name="RestorePoint_Journal_Acknowledge" xml:space="preserve"><value>Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.</value></data>
+  <data name="Vanilla_StuckAfterFailure" xml:space="preserve"><value>{0} These didn't go back and are still set aside: {1}.</value></data>
 </root>

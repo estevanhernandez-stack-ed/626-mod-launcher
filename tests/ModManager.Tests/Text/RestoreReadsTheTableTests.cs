@@ -511,4 +511,42 @@ public class RestoreReadsTheTableTests : IDisposable
 
         Assert.Contains($"[Couldn't fully remove 1 older undo snapshot for Palworld: {stuck}. 626 will try again later.]", r.Warnings);
     }
+
+    [Fact]
+    public void The_interrupted_restore_message_and_acknowledge_note_read_the_table()
+    {
+        var started = new DateTime(2026, 10, 16, 13, 0, 0, DateTimeKind.Utc);
+        var r = new InterruptedRestore(Cap, Snap1 + "-palworld", "palworld", "Palworld", started);
+        var (table, culture) = Pseudo();
+        string message, note;
+        try { message = RestoreJournal.Message(r); note = RestoreJournal.AcknowledgeNote; }
+        finally { culture.Dispose(); table.Dispose(); }
+
+        var when = started.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture);
+        Assert.Equal($"[626 was closed in the middle of restoring Palworld's snapshot from {when}. Some files may be from the snapshot and some from before. "
+            + $"To undo it, restore \"{Snap1}-palworld\" in Settings, under Restore points.]", message);
+        Assert.Equal("[Choose Got it to stop this reminder. Only the reminder goes: the snapshot stays where it is, and nothing is restored for you.]", note);
+    }
+
+    [Fact]
+    public async Task A_vanilla_switch_that_cannot_put_everything_back_reads_the_table_with_the_failure_embedded()
+    {
+        var ops = new VanillaLaunchOps
+        {
+            ActiveModRows = () => [new StashedModRow { Name = "A", Location = "mods" }, new StashedModRow { Name = "B", Location = "mods" }],
+            ActiveFrameworks = () => ["ue4ss"],
+            ActiveDirectInjectProxies = () => [],
+            DisableModRow = (_, _) => Task.FromResult(true),
+            EnableModRow = (_, _) => throw new IOException("injected: cannot move back"),
+            DisableFramework = _ => throw new IOException("injected: loader locked"),
+            EnableFramework = _ => { },
+            DisableDirectInjectProxy = _ => { },
+            EnableDirectInjectProxy = _ => { },
+        };
+
+        var r = await Under(() => VanillaLaunch.StepAsideAsync(DataDir("vl"), ops));
+
+        Assert.False(r.Success);
+        Assert.Equal("[injected: loader locked These didn't go back and are still set aside: B, A.]", r.Error);
+    }
 }
