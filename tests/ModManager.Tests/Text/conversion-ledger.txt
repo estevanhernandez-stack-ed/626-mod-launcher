@@ -512,3 +512,17 @@ Ue4ss_Desc_ActorDumper	Debug tool: dumps actor data. Ships with UE4SS.
 Ue4ss_Desc_LuaProfiler	Profiles Lua mod performance. Ships with UE4SS.
 # Ue4ssBuiltins.cs
 Ue4ss_Desc_Shared	Shared Lua library imported by other UE4SS mods — not a standalone mod.
+# LoadOrderSupport.cs
+LoadOrder_BethesdaReason	626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.
+# LoadOrderSupport.cs
+LoadOrder_IndependentReason	Load order doesn't apply to these mods — they load independently.
+# LoadOrderSupport.cs
+LoadOrder_NoPrefix	No files carry 626's load-order prefix.
+# LoadOrderSupport.cs
+LoadOrder_Applied	Load order applied.
+# LoadOrderSupport.cs
+LoadOrder_NotApplied	626 didn't apply the load order: {list}.
+# PluginOrderRules.cs
+PluginOrder_GroupRefusal	{plugin} is a regular plugin, so it loads after every master. 626 won't place it above {master}.
+# PluginOrderRules.cs
+PluginOrder_MasterRefusal	{plugin} needs {master}, so it has to load after it. 626 won't move it above {master}.

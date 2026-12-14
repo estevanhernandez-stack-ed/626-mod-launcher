@@ -1627,7 +1627,7 @@ public static class Scanner
 
     private static IReadOnlyList<PluginOrderRow> GetPluginLoadOrder(GameContext c)
     {
-        var sync = Plugins.PluginsTxtSync.For(c) ?? throw new InvalidOperationException(LoadOrderSupport.BethesdaReason);
+        var sync = Plugins.PluginsTxtSync.For(c) ?? throw new CoreInvalidOperationException("LoadOrder_BethesdaReason", []);
         var txt = Plugins.PluginsTxtFile.Read(sync.Path);
         var light = Plugins.BethesdaPluginsPath.LightFlag(sync.Game);
         var pos = txt.ActiveInOrder.Select((n, i) => (n, i))

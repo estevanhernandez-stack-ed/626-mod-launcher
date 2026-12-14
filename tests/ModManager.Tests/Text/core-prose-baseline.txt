@@ -22,7 +22,6 @@ src/ModManager.Core/LaunchVerification.cs	8
 src/ModManager.Core/Library/LibraryList.cs	1
 src/ModManager.Core/LibraryCheck/LibraryCheckApply.cs	5
 src/ModManager.Core/LibraryCheck/LibraryChecker.cs	13
-src/ModManager.Core/LoadOrderSupport.cs	19
 src/ModManager.Core/LongOperationSlot.cs	2
 src/ModManager.Core/LooseMods/LooseModScan.cs	4
 src/ModManager.Core/LooseMods/LooseRootListing.cs	3
@@ -39,7 +38,6 @@ src/ModManager.Core/PakClassifier.cs	1
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/Persistence/DamagedFiles.cs	3
 src/ModManager.Core/Persistence/RegistryStore.cs	4
-src/ModManager.Core/Plugins/PluginOrderRules.cs	2
 src/ModManager.Core/Plugins/PluginsTxt.cs	1
 src/ModManager.Core/Plugins/PluginsTxtFile.cs	1
 src/ModManager.Core/Plugins/PluginsTxtSync.cs	2

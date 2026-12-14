@@ -238,4 +238,108 @@ public class FrameworksReadTheTableTests
         Assert.Equal("[\"A\" already has a disabled copy " + Dash + " resolve it first.]", e.Message);
         Assert.Equal("\"A\" already has a disabled copy " + Dash + " resolve it first.", CoreTextLog.English(e));
     }
+
+    // ---- LoadOrderSupport and PluginOrderRules ---------------------------------------------------
+
+    private static LoadOrderUndoItem Free(string from, string to) => new("mods", from, to, new[] { "d" }, Collision: false);
+    private static LoadOrderUndoItem Collides(string from, string to) => new("mods", from, to, new[] { "d" }, Collision: true, Taken: to);
+    private static LoadOrderUndoItem Mirrored(string from, string to) => new("mods", from, to, new[] { "d" }, Collision: false, MirrorHeldBy: "Vortex");
+    private static readonly LoadOrderSupport PrefixSupport = new(LoadOrderMechanism.PrefixRename, null);
+    private static readonly (string, string)[] NoLeft = Array.Empty<(string, string)>();
+
+    [Fact]
+    public void LoadOrder_the_two_reasons_read_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.StartsWith("[626 arranges plugins through Plugins.txt", LoadOrderSupport.BethesdaReason);
+        Assert.EndsWith("finding them.]", LoadOrderSupport.BethesdaReason);
+        Assert.Equal("[Load order doesn't apply to these mods " + Dash + " they load independently.]", LoadOrderSupport.IndependentReason);
+        Assert.Equal(LoadOrderSupport.IndependentReason,
+            new LoadOrderApplyResult(new LoadOrderSupport(LoadOrderMechanism.NotSupported, null), 0, NoLeft, false).Describe());
+    }
+
+    [Fact]
+    public void LoadOrder_the_scanner_throw_is_keyed_and_reads_the_table()
+    {
+        var e = new CoreInvalidOperationException("LoadOrder_BethesdaReason", []);
+        Assert.Equal(LoadOrderSupport.BethesdaReason, CoreTextLog.English(e));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal(LoadOrderSupport.BethesdaReason,
+            new CoreInvalidOperationException("LoadOrder_BethesdaReason", []).Message);
+    }
+
+    [Fact]
+    public void LoadOrder_the_stuck_sentence_reads_the_table_per_branch()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[1 file carries 626's load-order prefix, but its original name is taken; see the status for which.]",
+            new LoadOrderUndoPlan(new[] { Collides("0010__A.esp", "A.esp") }).Describe(true));
+        Assert.Equal("[2 files carry 626's load-order prefix, but their original names are taken; see the status for which.]",
+            new LoadOrderUndoPlan(new[] { Collides("0010__A.esp", "A.esp"), Collides("0020__B.esp", "B.esp") }).Describe(true));
+        Assert.Equal("[1 file carries 626's load-order prefix, but 626 can't safely put its original name back; see the status for which.]",
+            new LoadOrderUndoPlan(new[] { Mirrored("0010__A.pak", "A.pak") }).Describe(false));
+        Assert.Equal("[2 files carry 626's load-order prefix, but 626 can't safely put their original names back; see the status for which.]",
+            new LoadOrderUndoPlan(new[] { Mirrored("0010__A.pak", "A.pak"), Mirrored("0020__B.pak", "B.pak") }).Describe(false));
+    }
+
+    [Fact]
+    public void LoadOrder_the_prefix_and_applied_lines_read_the_table_per_branch()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[1 plugin carries a load-order prefix from 626.]", new LoadOrderUndoPlan(new[] { Free("0010__A.esp", "A.esp") }).Describe(true));
+        Assert.Equal("[2 plugins carry a load-order prefix from 626.]",
+            new LoadOrderUndoPlan(new[] { Free("0010__A.esp", "A.esp"), Free("0020__B.esm", "B.esm") }).Describe(true));
+        Assert.Equal("[1 file carries a load-order prefix from 626.]", new LoadOrderUndoPlan(new[] { Free("0010__A.bsa", "A.bsa") }).Describe(true));
+        Assert.Equal("[2 files carry a load-order prefix from 626.]",
+            new LoadOrderUndoPlan(new[] { Free("0010__A.esp", "A.esp"), Free("0020__A.bsa", "A.bsa") }).Describe(true));
+        Assert.Equal("[Load order applied by renaming 1 file. Undo puts the original name back.]",
+            new LoadOrderUndoPlan(new[] { Free("0010__A.pak", "A.pak") }).Describe(false));
+        Assert.Equal("[Load order applied by renaming 2 files. Undo puts the original names back.]",
+            new LoadOrderUndoPlan(new[] { Free("0010__A.pak", "A.pak"), Free("0020__B.pak", "B.pak") }).Describe(false));
+    }
+
+    [Fact]
+    public void LoadOrder_the_undo_result_reads_the_table_per_branch()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var none = Array.Empty<LoadOrderUndoItem>();
+        var noFail = Array.Empty<(string File, string Error)>();
+        Assert.Equal("[No files carry 626's load-order prefix.]", new LoadOrderUndoResult(0, none, noFail, false).Describe());
+        Assert.Equal("[Removed 626's prefix from 1 file.]", new LoadOrderUndoResult(1, none, noFail, false).Describe());
+        Assert.Equal("[Removed 626's prefix from 4 files.]", new LoadOrderUndoResult(4, none, noFail, false).Describe());
+        Assert.Equal("[626 left this as it is:] 0010__A.esp ([A.esp already exists]).",
+            new LoadOrderUndoResult(0, new[] { Collides("0010__A.esp", "A.esp") }, noFail, false).Describe());
+        Assert.Equal("[626 left these as they are:] 0010__A.esp ([A.esp already exists]), 0020__B.pak ([a mirror folder is managed by Vortex]).",
+            new LoadOrderUndoResult(0, new[] { Collides("0010__A.esp", "A.esp"), Mirrored("0020__B.pak", "B.pak") }, noFail, false).Describe());
+    }
+
+    [Fact]
+    public void LoadOrder_the_apply_result_reads_the_table_per_branch()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[626 didn't apply the load order: A (x), B (y).]",
+            new LoadOrderApplyResult(PrefixSupport, 0, new[] { ("A", "x."), ("B", "y") }, false).Describe());
+        Assert.Equal("[Load order applied.]", new LoadOrderApplyResult(PrefixSupport, 3, NoLeft, true).Describe());
+        Assert.Equal("[Load order applied. 626 left this mod as it is: A (x).]",
+            new LoadOrderApplyResult(PrefixSupport, 1, new[] { ("A", "x") }, true).Describe());
+        Assert.Equal("[Load order applied. 626 left these mods as they are: A (x), B (y).]",
+            new LoadOrderApplyResult(PrefixSupport, 1, new[] { ("A", "x"), ("B", "y") }, true).Describe());
+    }
+
+    [Fact]
+    public void PluginOrder_the_two_refusals_read_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[Mod.esp is a regular plugin, so it loads after every master. 626 won't place it above Base.esm.]",
+            ModManager.Core.Plugins.PluginOrderRules.GroupRefusal("Mod.esp", "Base.esm"));
+        Assert.Equal("[Mod.esp needs Base.esm, so it has to load after it. 626 won't move it above Base.esm.]",
+            ModManager.Core.Plugins.PluginOrderRules.MasterRefusal("Mod.esp", "Base.esm"));
+    }
 }

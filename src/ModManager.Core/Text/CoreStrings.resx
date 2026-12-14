@@ -596,4 +596,27 @@ Settings -&gt; Restore points.</value></data>
   <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>Debug tool: dumps actor data. Ships with UE4SS.</value></data>
   <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>Profiles Lua mod performance. Ships with UE4SS.</value></data>
   <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>Shared Lua library imported by other UE4SS mods — not a standalone mod.</value></data>
+  <data name="LoadOrder_BethesdaReason" xml:space="preserve"><value>626 arranges plugins through Plugins.txt on Skyrim Special Edition, Fallout 4 and Starfield. On this game it won't rename them, because the game would stop finding them.</value></data>
+  <data name="LoadOrder_IndependentReason" xml:space="preserve"><value>Load order doesn't apply to these mods — they load independently.</value></data>
+  <data name="LoadOrder_StuckTaken_one" xml:space="preserve"><value>{0} file carries 626's load-order prefix, but its original name is taken; see the status for which.</value></data>
+  <data name="LoadOrder_StuckTaken_other" xml:space="preserve"><value>{0} files carry 626's load-order prefix, but their original names are taken; see the status for which.</value></data>
+  <data name="LoadOrder_StuckMirror_one" xml:space="preserve"><value>{0} file carries 626's load-order prefix, but 626 can't safely put its original name back; see the status for which.</value></data>
+  <data name="LoadOrder_StuckMirror_other" xml:space="preserve"><value>{0} files carry 626's load-order prefix, but 626 can't safely put their original names back; see the status for which.</value></data>
+  <data name="LoadOrder_PrefixPlugins_one" xml:space="preserve"><value>{0} plugin carries a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixPlugins_other" xml:space="preserve"><value>{0} plugins carry a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_one" xml:space="preserve"><value>{0} file carries a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_other" xml:space="preserve"><value>{0} files carry a load-order prefix from 626.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_one" xml:space="preserve"><value>Load order applied by renaming 1 file. Undo puts the original name back.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_other" xml:space="preserve"><value>Load order applied by renaming {0} files. Undo puts the original names back.</value></data>
+  <data name="LoadOrder_PrefixRemoved_one" xml:space="preserve"><value>Removed 626's prefix from {0} file.</value></data>
+  <data name="LoadOrder_PrefixRemoved_other" xml:space="preserve"><value>Removed 626's prefix from {0} files.</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 left this as it is:</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 left these as they are:</value></data>
+  <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>No files carry 626's load-order prefix.</value></data>
+  <data name="LoadOrder_Applied" xml:space="preserve"><value>Load order applied.</value></data>
+  <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 didn't apply the load order: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>Load order applied. 626 left this mod as it is: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>Load order applied. 626 left these mods as they are: {0}.</value></data>
+  <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} is a regular plugin, so it loads after every master. 626 won't place it above {1}.</value></data>
+  <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} needs {1}, so it has to load after it. 626 won't move it above {1}.</value></data>
 </root>
