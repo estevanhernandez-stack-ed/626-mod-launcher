@@ -705,3 +705,11 @@ FrameworkOffer_MayNeed	This mod may need {name}. If it does, it will not load un
 FrameworkOffer_Needs	Mods that need {name} will not load until it is installed.
 FrameworkOffer_InstallLabel	I already have the file
 FrameworkOffer_GetLabel	Get it
+# FirstRunHints.cs
+Hint_LibraryFoundGames	626 found these games on your PC. Press Start managing on one to manage its mods.
+Hint_BanRiskAsks	Modding this game for online play can get your account banned. 626 asks before turning mods on here.
+Hint_BanRiskOffline	Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.
+Hint_Loader	{ctx.LoaderName} is the mod loader. Turning it off turns every mod for this game off at once.
+Hint_FirstEnable	Turned on. Turning it off sets it aside; nothing is deleted.
+# CurseForgeClient.cs
+CurseForge_RequestFailed	CurseForge request failed ({(int)res.StatusCode})

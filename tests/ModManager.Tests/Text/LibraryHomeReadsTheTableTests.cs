@@ -119,6 +119,66 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         Assert.Equal("[This mod may need this framework. If it does, it will not load until this framework is installed.]", soft.Consequence);
     }
 
+    // ---------- hints ----------
+
+    private static HintContext HintCtx(bool banRisk = false, bool asks = false, string? loader = null, bool justEnabled = false) => new()
+    {
+        ManagedGames = 1, HasBanRiskChip = banRisk, BanRiskAsksFirst = asks, LoaderName = loader, JustEnabled = justEnabled,
+    };
+
+    [Fact]
+    public void Hints_every_sentence_reads_the_table_and_ids_and_pages_stay_put()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var none = new HashSet<string>();
+
+        var lib = HintPicker.ForLibrary(new HintContext { ManagedGames = 0, FoundGames = 3 }, none)!;
+        Assert.Equal("[626 found these games on your PC. Press Start managing on one to manage its mods.]", lib.Text);
+        Assert.Equal(("library-found-games", "adding-a-game.md"), (lib.Id, lib.GuidePage));
+
+        var asks = HintPicker.ForMain(HintCtx(banRisk: true, asks: true), none)!;
+        Assert.Equal("[Modding this game for online play can get your account banned. 626 asks before turning mods on here.]", asks.Text);
+        Assert.Equal(("ban-risk", "ban-risk.md"), (asks.Id, asks.GuidePage));
+
+        var offline = HintPicker.ForMain(HintCtx(banRisk: true, asks: false), none)!;
+        Assert.Equal("[Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.]", offline.Text);
+        Assert.Equal(("ban-risk", "ban-risk.md"), (offline.Id, offline.GuidePage));
+
+        var loader = HintPicker.ForMain(HintCtx(loader: "dinput8.dll"), none)!;
+        Assert.Equal("[dinput8.dll is the mod loader. Turning it off turns every mod for this game off at once.]", loader.Text);
+        Assert.Equal(("loader", "loaders.md"), (loader.Id, loader.GuidePage));
+
+        var first = HintPicker.ForMain(HintCtx(justEnabled: true), none)!;
+        Assert.Equal("[Turned on. Turning it off sets it aside; nothing is deleted.]", first.Text);
+        Assert.Equal(("first-enable", "turning-mods-off.md"), (first.Id, first.GuidePage));
+    }
+
+    // ---------- CurseForge ----------
+
+    [Fact]
+    public async Task CurseForge_a_403_reads_the_table_and_logs_English()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var http = new HttpClient(new StatusHandler(System.Net.HttpStatusCode.Forbidden));
+        var e = await Assert.ThrowsAnyAsync<HttpRequestException>(() =>
+            new CurseForgeClient(http, new CurseForgeOptions { ApiKey = "K" }).GetModAsync(1));
+
+        Assert.Equal("[CurseForge request failed (403)]", e.Message);
+        Assert.Equal("CurseForge_RequestFailed", Assert.IsAssignableFrom<ICoreText>(e).TextKey);
+        Assert.Equal(System.Net.HttpStatusCode.Forbidden, e.StatusCode);
+        Assert.Equal("[CurseForge request failed (403)]. [If it keeps happening, try again after a Refresh.]", ErrorRemedy.Describe(e));
+        Assert.Equal("CurseForge request failed (403). If it keeps happening, try again after a Refresh.", ErrorRemedy.DescribeEnglish(e));
+        Assert.Equal("CurseForge request failed (403)", CoreTextLog.English(e));
+    }
+
+    private sealed class StatusHandler(System.Net.HttpStatusCode status) : HttpMessageHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+            => Task.FromResult(new HttpResponseMessage(status) { Content = new StringContent("{}") });
+    }
+
     // ---------- the App's drag caption ----------
 
     [Fact]

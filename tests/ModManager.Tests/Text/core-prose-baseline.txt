@@ -1,8 +1,6 @@
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
-src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/EngineScan.cs	1
-src/ModManager.Core/FirstRunHints.cs	5
 src/ModManager.Core/FolderNames.cs	1
 src/ModManager.Core/GameRequestUrl.cs	10
 src/ModManager.Core/Library/LibraryList.cs	1

@@ -76,7 +76,7 @@ public class CurseForgeClientTests
         var h = new StubHandler(_ => (HttpStatusCode.Forbidden, "{}"));
         var client = Client(h, new CurseForgeOptions { ApiKey = "K" });
 
-        var ex = await Assert.ThrowsAsync<HttpRequestException>(() => client.GetModAsync(1));
+        var ex = await Assert.ThrowsAnyAsync<HttpRequestException>(() => client.GetModAsync(1));
         Assert.Contains("403", ex.Message);
     }
 }

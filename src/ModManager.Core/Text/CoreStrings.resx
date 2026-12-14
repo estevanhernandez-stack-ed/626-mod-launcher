@@ -786,4 +786,10 @@ Settings -&gt; Restore points.</value></data>
   <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>Mods that need this framework will not load until it is installed.</value></data>
   <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>I already have the file</value></data>
   <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>Get it</value></data>
+  <data name="Hint_LibraryFoundGames" xml:space="preserve"><value>626 found these games on your PC. Press Start managing on one to manage its mods.</value></data>
+  <data name="Hint_BanRiskAsks" xml:space="preserve"><value>Modding this game for online play can get your account banned. 626 asks before turning mods on here.</value></data>
+  <data name="Hint_BanRiskOffline" xml:space="preserve"><value>Modding this game for online play can get your account banned. Play offline, or use Play vanilla before you go online.</value></data>
+  <data name="Hint_Loader" xml:space="preserve"><value>{0} is the mod loader. Turning it off turns every mod for this game off at once.</value></data>
+  <data name="Hint_FirstEnable" xml:space="preserve"><value>Turned on. Turning it off sets it aside; nothing is deleted.</value></data>
+  <data name="CurseForge_RequestFailed" xml:space="preserve"><value>CurseForge request failed ({0})</value></data>
 </root>

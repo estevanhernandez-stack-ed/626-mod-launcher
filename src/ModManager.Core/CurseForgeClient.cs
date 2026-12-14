@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Text;
 using System.Text.Json;
 
@@ -49,7 +50,7 @@ public sealed class CurseForgeClient : ICurseForgeClient
 
         using var res = await _http.SendAsync(msg);
         if (!res.IsSuccessStatusCode)
-            throw new HttpRequestException($"CurseForge request failed ({(int)res.StatusCode})");
+            throw new CoreHttpRequestException("CurseForge_RequestFailed", [(int)res.StatusCode], statusCode: res.StatusCode);
 
         await using var stream = await res.Content.ReadAsStreamAsync();
         using var doc = await JsonDocument.ParseAsync(stream);
