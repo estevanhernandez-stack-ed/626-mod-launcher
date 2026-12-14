@@ -266,12 +266,12 @@ public class TransportEnglishPinsTests
         var dir = TestSupport.TempDir("pin-tr-bad-");
         File.WriteAllText(Path.Combine(dir, "tools.json"), "not json");
 
-        var ex = Assert.ThrowsAny<InvalidDataException>(() => ToolRegistry.Load(dir));
+        // Any type: the exception type is Task 5's to change (a keyed stand-in); this pin holds the English only.
+        var ex = Assert.ThrowsAny<Exception>(() => ToolRegistry.Load(dir));
         var inner = Assert.IsAssignableFrom<JsonException>(ex.InnerException);
 
+        // The tail is the runtime's own wording, so it is compared through `inner`, never pinned as text.
         Assert.Equal("tools.json is malformed: " + inner.Message, ex.Message);
-        // The inner text is the runtime's own wording, so the tail is compared through `inner` above; the lead is pinned here.
-        Assert.StartsWith("tools.json is malformed: 'not json' is an invalid JSON literal.", ex.Message);
         Assert.Equal(ex.Message + Suffix, ErrorRemedy.Describe(ex));
     }
 
@@ -283,9 +283,11 @@ public class TransportEnglishPinsTests
         File.WriteAllText(path, "{}");
         using var hold = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None);
 
-        var ex = Assert.ThrowsAny<InvalidDataException>(() => ToolRegistry.Load(dir));
+        var ex = Assert.ThrowsAny<Exception>(() => ToolRegistry.Load(dir));   // any type, as above
+        var inner = Assert.IsAssignableFrom<IOException>(ex.InnerException);
 
-        Assert.Equal($"Couldn't read tools.json: The process cannot access the file '{path}' because it is being used by another process.", ex.Message);
+        Assert.Equal("Couldn't read tools.json: " + inner.Message, ex.Message);
+        Assert.Contains(path, ex.Message);
         Assert.Equal(ex.Message + Suffix, ErrorRemedy.Describe(ex));   // the inner in-use case is hidden by the wrap: a known bug
     }
 
