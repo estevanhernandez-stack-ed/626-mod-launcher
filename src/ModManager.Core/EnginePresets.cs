@@ -1,4 +1,5 @@
 using System.Text.RegularExpressions;
+using ModManager.Core.Text;
 
 namespace ModManager.Core;
 
@@ -9,7 +10,10 @@ namespace ModManager.Core;
 /// </summary>
 public static partial class EnginePresets
 {
-    public static IReadOnlyDictionary<string, EnginePreset> Presets { get; } = new Dictionary<string, EnginePreset>
+    /// <summary>Rebuilt on each read so the two keyed labels resolve in the language current at the read.</summary>
+    public static IReadOnlyDictionary<string, EnginePreset> Presets => Build();
+
+    private static Dictionary<string, EnginePreset> Build() => new()
     {
         ["ue-pak"] = new(
             "Unreal Engine 4/5 (.pak)", // not-prose: engine product name, selected by key
@@ -36,10 +40,10 @@ public static partial class EnginePresets
             "FromSoftware (Mod Engine 2)", // not-prose: engine product name, selected by key
             Array.Empty<string>(), "by_folder", "mod"),
         ["decima"] = new(
-            "Decima (loose-root)",
+            CoreText.Get("EnginePresets_Label_Decima"),
             Array.Empty<string>(), "filename_no_ext", "."),
         ["custom"] = new(
-            "Custom (set manually)",
+            CoreText.Get("EnginePresets_Label_Custom"),
             new[] { "pak" }, "filename_no_ext", "mods"),
         ["frostbite"] = new(
             "Frostbite (EA)", // not-prose: engine product name, selected by key

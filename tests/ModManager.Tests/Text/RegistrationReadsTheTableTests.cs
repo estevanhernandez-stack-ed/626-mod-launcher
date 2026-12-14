@@ -394,4 +394,129 @@ public class RegistrationReadsTheTableTests
             + @"This game's launcher data has already been moved to E:\new, so open the setup again and re-apply the change before using this game.]",
             RegistrationRepairText.Clobbered(@"C:\g\old", @"C:\d\old", @"C:\g\new", @"C:\d\new", null, @"E:\new", sourceSurvived: true));
     }
+
+    // ---- EnginePresets and GameDefinitionImport -------------------------------------------------
+
+    [Fact]
+    public void The_engine_labels_resolve_on_each_read_and_the_product_names_do_not_move()
+    {
+        Assert.Equal("Custom (set manually)", EnginePresets.Presets["custom"].Label);
+        Assert.Equal("Decima (loose-root)", EnginePresets.Presets["decima"].Label);
+        var product = EnginePresets.Presets["ue-pak"].Label;
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal("[Custom (set manually)]", EnginePresets.Presets["custom"].Label);
+        Assert.Equal("[Decima (loose-root)]", EnginePresets.Presets["decima"].Label);
+        Assert.Equal(product, EnginePresets.Presets["ue-pak"].Label);
+        Assert.Equal("Unreal Engine 4/5 (.pak)", EnginePresets.Presets["ue-pak"].Label);
+    }
+
+    [Fact]
+    public void The_engine_presets_keep_their_eleven_keys_in_order()
+        => Assert.Equal(new[] { "ue-pak", "bethesda", "minecraft", "bepinex", "smapi", "source", "melonloader",
+            "fromsoft", "decima", "custom", "frostbite" }, EnginePresets.Presets.Keys);
+
+    [Fact]
+    public void A_game_added_under_the_pseudo_table_persists_the_English_defaults()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var blank = EnginePresets.BuildGameEntry(new GameInput { Name = "", Engine = "custom" }, null);
+        Assert.Equal("Game", blank.GameName);
+        Assert.Equal("game", blank.Id);
+        Assert.Equal("Game Mod Launcher", blank.WindowTitle);
+
+        var named = EnginePresets.BuildGameEntry(new GameInput { Name = "Valheim", Engine = "bepinex" }, null);
+        Assert.Equal("Valheim Mod Launcher", named.WindowTitle);
+        Assert.Equal("valheim", named.Id);
+
+        var noLetters = EnginePresets.BuildGameEntry(new GameInput { Name = "\u65e5\u672c\u8a9e", Engine = "custom" }, null);
+        Assert.Equal("game", noLetters.Id);
+    }
+
+    private const string Good = "\"name\":\"G\",\"engine\":\"custom\",\"saveRoot\":\"AppData\",\"saveSubPath\":\"G\"";
+
+    private static string OnlyError(GameDefinitionImportResult r) => Assert.Single(r.Errors);
+
+    [Fact]
+    public void A_pasted_definition_that_is_not_an_array_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[Expected a JSON array of profiles.]", OnlyError(Assert.Single(GameDefinitionImport.LoadMany("{}"))));
+    }
+
+    [Fact]
+    public void Invalid_json_reads_the_table_and_keeps_the_runtime_message_as_data()
+    {
+        var many = OnlyError(Assert.Single(GameDefinitionImport.LoadMany("[1,")));
+        var one = OnlyError(GameDefinitionImport.Load("{not json"));
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        Assert.Equal("[" + many + "]", OnlyError(Assert.Single(GameDefinitionImport.LoadMany("[1,"))));
+        Assert.Equal("[" + one + "]", OnlyError(GameDefinitionImport.Load("{not json")));
+    }
+
+    [Fact]
+    public void An_empty_profile_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[Empty profile.]", OnlyError(GameDefinitionImport.Load("null")));
+    }
+
+    [Fact]
+    public void Each_missing_field_reads_the_table_with_the_field_name_as_data()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal(new[]
+        {
+            "[Missing required field: name.]", "[Missing required field: engine.]",
+            "[Missing required field: saveRoot.]", "[Missing required field: saveSubPath.]",
+        }, GameDefinitionImport.Load("{}").Errors);
+    }
+
+    [Fact]
+    public void An_unknown_engine_reads_the_table_with_the_ids_as_data()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal(
+            "[Unknown engine 'quake'. Allowed: ue-pak, bethesda, minecraft, bepinex, smapi, source, melonloader, fromsoft, decima, custom, frostbite.]",
+            OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"quake\",\"saveRoot\":\"AppData\",\"saveSubPath\":\"G\"}")));
+    }
+
+    [Fact]
+    public void An_unknown_save_root_reads_the_table_with_the_roots_as_data()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal(
+            "[Unknown saveRoot 'Desktop'. Allowed: DocumentsMyGames, AppData, LocalAppData, SteamUserData, GameInstall.]",
+            OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"custom\",\"saveRoot\":\"Desktop\",\"saveSubPath\":\"G\"}")));
+    }
+
+    [Fact]
+    public void A_path_that_is_not_relative_reads_the_table_with_the_field_and_path_as_data()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal(
+            "[The modPath path must be relative (no absolute path, drive root, or '..'): C:\\Mods]",
+            OnlyError(GameDefinitionImport.Load("{" + Good + ",\"modPath\":\"C:\\\\Mods\"}")));
+    }
+
+    [Fact]
+    public void A_steam_app_id_that_is_not_digits_reads_the_table_with_the_value_as_data()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[steamAppId must be digits only: 12ab]",
+            OnlyError(GameDefinitionImport.Load("{" + Good + ",\"steamAppId\":\"12ab\"}")));
+    }
 }

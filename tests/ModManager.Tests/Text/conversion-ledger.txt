@@ -560,3 +560,20 @@ RegistrationRepair_Clobbered_NothingMoved	Your settings were saved and then chan
 RegistrationRepair_Clobbered_Moved	Your settings were saved and then changed back by something else running at the same time. This game now reads as being at {Describe(writtenGameRoot)} with its launcher data at {Describe(writtenDataDir)}; you asked for {Describe(proposedGameRoot)} and {Describe(proposedDataDir)}. This game's launcher data has already been moved to {movedTo}, so open the setup again and re-apply the change before using this game.
 RegistrationRepair_Clobbered_MovedSourceRemains	Your settings were saved and then changed back by something else running at the same time. This game now reads as being at {Describe(writtenGameRoot)} with its launcher data at {Describe(writtenDataDir)}; you asked for {Describe(proposedGameRoot)} and {Describe(proposedDataDir)}. This game's launcher data has already been moved to {movedTo}, so open the setup again and re-apply the change before using this game. The old folder at {movedFrom} could not be removed and may be partly deleted; the copy at {movedTo} is the one that was verified complete.
 RegistrationRepair_NotSet	not set
+# EnginePresets.cs
+EnginePresets_Label_Decima	Decima (loose-root)
+# EnginePresets.cs
+EnginePresets_Label_Custom	Custom (set manually)
+# GameDefinitionImport.cs
+GameDefinition_ExpectedArray	Expected a JSON array of profiles.
+# GameDefinitionImport.cs
+GameDefinition_NotValidJson	Not valid JSON: {e.Message}
+GameDefinition_NotValidJson	Not valid JSON: {e.Message}
+# GameDefinitionImport.cs
+GameDefinition_Empty	Empty profile.
+# GameDefinitionImport.cs
+GameDefinition_UnknownEngine	Unknown engine '{d.Engine}'. Allowed: {string.Join(", ", EnginePresets.Presets.Keys)}.
+# GameDefinitionImport.cs
+GameDefinition_UnknownSaveRoot	Unknown saveRoot '{d.SaveRoot}'. Allowed: {string.Join(", ", SaveRoots)}.
+# GameDefinitionImport.cs
+GameDefinition_PathMustBeRelative	The {label} path must be relative (no absolute path, drive root, or '..'): {path}

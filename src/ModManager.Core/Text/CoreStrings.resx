@@ -645,4 +645,14 @@ Settings -&gt; Restore points.</value></data>
   <data name="RegistrationRepair_Clobbered_NothingMoved" xml:space="preserve"><value>Your settings were saved and then changed back by something else running at the same time. This game now reads as being at {0} with its launcher data at {1}; you asked for {2} and {3}. Nothing was moved. Open the setup again and re-apply the change.</value></data>
   <data name="RegistrationRepair_Clobbered_Moved" xml:space="preserve"><value>Your settings were saved and then changed back by something else running at the same time. This game now reads as being at {0} with its launcher data at {1}; you asked for {2} and {3}. This game's launcher data has already been moved to {4}, so open the setup again and re-apply the change before using this game.</value></data>
   <data name="RegistrationRepair_Clobbered_MovedSourceRemains" xml:space="preserve"><value>Your settings were saved and then changed back by something else running at the same time. This game now reads as being at {0} with its launcher data at {1}; you asked for {2} and {3}. This game's launcher data has already been moved to {4}, so open the setup again and re-apply the change before using this game. The old folder at {5} could not be removed and may be partly deleted; the copy at {4} is the one that was verified complete.</value></data>
+  <data name="EnginePresets_Label_Decima" xml:space="preserve"><value>Decima (loose-root)</value></data>
+  <data name="EnginePresets_Label_Custom" xml:space="preserve"><value>Custom (set manually)</value></data>
+  <data name="GameDefinition_ExpectedArray" xml:space="preserve"><value>Expected a JSON array of profiles.</value></data>
+  <data name="GameDefinition_NotValidJson" xml:space="preserve"><value>Not valid JSON: {0}</value></data>
+  <data name="GameDefinition_Empty" xml:space="preserve"><value>Empty profile.</value></data>
+  <data name="GameDefinition_MissingField" xml:space="preserve"><value>Missing required field: {0}.</value></data>
+  <data name="GameDefinition_UnknownEngine" xml:space="preserve"><value>Unknown engine '{0}'. Allowed: {1}.</value></data>
+  <data name="GameDefinition_UnknownSaveRoot" xml:space="preserve"><value>Unknown saveRoot '{0}'. Allowed: {1}.</value></data>
+  <data name="GameDefinition_PathMustBeRelative" xml:space="preserve"><value>The {0} path must be relative (no absolute path, drive root, or '..'): {1}</value></data>
+  <data name="GameDefinition_SteamAppIdDigits" xml:space="preserve"><value>{0} must be digits only: {1}</value></data>
 </root>
