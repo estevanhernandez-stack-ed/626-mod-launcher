@@ -29,9 +29,9 @@ public static class ErrorRemedy
     {
         HeldCopyCollisionException or HeldFolderLeftException or Plugins.PluginsTxtException
             or BaseGameFileException or OlderBuildOriginalException => CoreTextLog.English(e),
-        // A malformed or unreadable file wrapped in a keyed diagnostic (tools.json). Its message may quote an inner
-        // IOException's text, which is not a verdict on this failure, so it takes the default arm like the
-        // InvalidDataException it replaced.
+        // Every keyed invalid-data failure (tools.json, the framework registry, the save editor's BND4 and Elden Ring
+        // reads) takes the default arm, as the sealed InvalidDataException it replaced always did. As an IOException
+        // stand-in its message could quote an inner "being used by another process" and take the in-use arm.
         Text.CoreInvalidDataException => string.Join(" ", Sentence(CoreTextLog.English(e)), CoreText.FormatInvariant("ErrorRemedy_TryAgainSuffix")),
         IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
             CoreText.FormatInvariant("ErrorRemedy_InUse"),

@@ -365,6 +365,10 @@ public class TransportReadsTheTableTests
 
         Assert.Equal("[Couldn't read tools.json: " + inner.Message + "]", ex.Message);
         Assert.Equal("Couldn't read tools.json: " + inner.Message, CoreTextLog.English(ex));
+        // The English for the error log takes the default arm too: the inner "being used by another process" must not
+        // turn it into the in-use sentence while the screen says try again.
+        Assert.Equal("Couldn't read tools.json: " + inner.Message + " If it keeps happening, try again after a Refresh.",
+            ErrorRemedy.DescribeEnglish(ex));
     }
 
     [Fact]
