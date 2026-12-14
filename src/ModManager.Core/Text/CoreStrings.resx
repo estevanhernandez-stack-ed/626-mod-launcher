@@ -558,4 +558,20 @@ Settings -&gt; Restore points.</value></data>
   <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} saves</value></data>
   <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} save ({1} incomplete)</value></data>
   <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} saves ({1} incomplete)</value></data>
+  <data name="FrameworkDeps_Note_Ue4ss" xml:space="preserve"><value>Required for Lua mods and Blueprint LogicMods paks. Plain content paks don't need it.</value></data>
+  <data name="FrameworkDeps_Note_BepInEx" xml:space="preserve"><value>Unity plugin loader. Required for any .dll mod under BepInEx/plugins/.</value></data>
+  <data name="FrameworkDeps_Note_Smapi" xml:space="preserve"><value>Stardew Valley mod loader. Required for any folder mod under Mods/ with a manifest.json.</value></data>
+  <data name="FrameworkDeps_Note_ModEngine2" xml:space="preserve"><value>FromSoft folder-based mod loader. Required for /mod folder mods; not needed for direct-inject loose files.</value></data>
+  <data name="FrameworkDeps_Note_EldenModLoader" xml:space="preserve"><value>Elden Mod Loader — DLL proxy that direct-inject ER mods chain through (dinput8.dll). Only needed if you run a direct-inject mod that doesn't bring its own proxy; Seamless Co-op and ReShade do.</value></data>
+  <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Minecraft mod loader. Forge OR Fabric — install whichever matches your modpack.</value></data>
+  <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0} present</value></data>
+  <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0} missing</value></data>
+  <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS loads with the game — just launch it normally. There's no separate .exe to run.</value></data>
+  <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>Hot-reload Lua mods in-game: Ctrl + {0}.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>Debug console: on — it opens with the game.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOff" xml:space="preserve"><value>Debug console: off — enable ConsoleEnabled in ue4ss/UE4SS-settings.ini to turn it on.</value></data>
+  <data name="FrameworkUsage_Ue4ssModsPath" xml:space="preserve"><value>Mods go in: {0}</value></data>
+  <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>Installed at: {0}</value></data>
+  <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>No install manifest for framework '{0}'.</value></data>
+  <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>Couldn't parse manifest for '{0}'.</value></data>
 </root>

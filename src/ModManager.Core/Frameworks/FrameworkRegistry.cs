@@ -1,4 +1,5 @@
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Frameworks;
 
@@ -46,11 +47,10 @@ public static class FrameworkRegistry
         var fwDir = Path.Combine(gameDataDir, "frameworks", frameworkId);
         var manifestPath = Path.Combine(fwDir, "install.json");
         if (!File.Exists(manifestPath))
-            throw new FileNotFoundException(
-                $"No install manifest for framework '{frameworkId}'.", manifestPath);
+            throw new CoreFileNotFoundException("FrameworkRegistry_NoManifest", [frameworkId], manifestPath);
 
         var m = JsonSerializer.Deserialize<FrameworkInstallManifest>(File.ReadAllText(manifestPath), Json)
-                ?? throw new InvalidDataException($"Couldn't parse manifest for '{frameworkId}'.");
+                ?? throw new CoreInvalidDataException("FrameworkRegistry_ParseFailed", [frameworkId]);
 
         // Resolve against the manifest's recorded install root, not gameRoot. Old manifests that
         // predate a reliable InstallPath fall back to gameRoot (the historic behavior).
@@ -90,9 +90,9 @@ public static class FrameworkRegistry
     {
         var manifestPath = Path.Combine(gameDataDir, "frameworks", frameworkId, "install.json");
         if (!File.Exists(manifestPath))
-            throw new FileNotFoundException($"No install manifest for framework '{frameworkId}'.", manifestPath);
+            throw new CoreFileNotFoundException("FrameworkRegistry_NoManifest", [frameworkId], manifestPath);
         return JsonSerializer.Deserialize<FrameworkInstallManifest>(File.ReadAllText(manifestPath), Json)
-               ?? throw new InvalidDataException($"Couldn't parse manifest for '{frameworkId}'.");
+               ?? throw new CoreInvalidDataException("FrameworkRegistry_ParseFailed", [frameworkId]);
     }
 
     /// <summary>Reversibly disable an installed framework WITHOUT uninstalling it: move its loader proxy

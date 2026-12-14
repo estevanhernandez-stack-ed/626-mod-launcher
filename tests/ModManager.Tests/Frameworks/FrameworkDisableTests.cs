@@ -75,7 +75,7 @@ public class FrameworkDisableTests : IDisposable
     {
         var gameData = Path.Combine(_tmp, "empty");
         Directory.CreateDirectory(gameData);
-        Assert.Throws<FileNotFoundException>(() => FrameworkRegistry.Disable(gameData, "ue4ss"));
+        Assert.ThrowsAny<FileNotFoundException>(() => FrameworkRegistry.Disable(gameData, "ue4ss"));
     }
 
     [Fact]

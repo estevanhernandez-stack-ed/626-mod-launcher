@@ -1,6 +1,7 @@
 using System.Text;
 using ModManager.Core;
 using ModManager.Core.Frameworks;
+using ModManager.Core.Text;
 using ModManager.Core.LooseMods;
 using ModManager.Core.Plugins;
 using ModManager.Tests.Plugins;
@@ -460,7 +461,7 @@ public class FrameworksEnglishPinsTests
     {
         var data = GameData(out var fwDir, "ghost");
         WriteNullManifest(fwDir);
-        var e = Assert.ThrowsAny<Exception>(() => FrameworkRegistry.Uninstall(data, "ghost", data));
+        var e = Assert.ThrowsAny<CoreInvalidDataException>(() => FrameworkRegistry.Uninstall(data, "ghost", data));
         Assert.Equal("Couldn't parse manifest for 'ghost'.", e.Message);
     }
 
@@ -480,9 +481,9 @@ public class FrameworksEnglishPinsTests
         var data = GameData(out var fwDir, "ghost");
         WriteNullManifest(fwDir);
         Assert.Equal("Couldn't parse manifest for 'ghost'.",
-            Assert.ThrowsAny<Exception>(() => FrameworkRegistry.Disable(data, "ghost")).Message);
+            Assert.ThrowsAny<CoreInvalidDataException>(() => FrameworkRegistry.Disable(data, "ghost")).Message);
         Assert.Equal("Couldn't parse manifest for 'ghost'.",
-            Assert.ThrowsAny<Exception>(() => FrameworkRegistry.Enable(data, "ghost")).Message);
+            Assert.ThrowsAny<CoreInvalidDataException>(() => FrameworkRegistry.Enable(data, "ghost")).Message);
     }
 
     // ---------------------------------------------------------------------------------------------
