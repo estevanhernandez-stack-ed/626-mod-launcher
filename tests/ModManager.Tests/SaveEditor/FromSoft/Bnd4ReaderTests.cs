@@ -1,5 +1,6 @@
 using System.Text;
 using ModManager.Core.SaveEditor.FromSoft;
+using ModManager.Core.Text;
 
 namespace ModManager.Tests.SaveEditor.FromSoft;
 
@@ -46,7 +47,7 @@ public class Bnd4ReaderTests
         bytes[2] = (byte)'X';
         bytes[3] = (byte)'X';
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
         Assert.Contains("BND4", ex.Message);
     }
 
@@ -57,7 +58,7 @@ public class Bnd4ReaderTests
         var bytes = new byte[8];
         Encoding.ASCII.GetBytes("BND4").CopyTo(bytes, 0);
 
-        Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
     }
 
     [Fact]
@@ -67,7 +68,7 @@ public class Bnd4ReaderTests
         // Set file_count to something huge — entries can't possibly fit.
         BitConverter.TryWriteBytes(bytes.AsSpan(0x0C, 4), 1_000_000);
 
-        Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
     }
 
     [Fact]
@@ -77,7 +78,7 @@ public class Bnd4ReaderTests
         // The single entry sits at 0x40. name_offset is at entry+0x24.
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x24, 4), int.MaxValue);
 
-        Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
     }
 
     [Fact]
@@ -90,7 +91,7 @@ public class Bnd4ReaderTests
         // one remains (and even that has no terminator).
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x24, 4), bytes.Length - 1);
 
-        Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
     }
 
     [Fact]
@@ -103,7 +104,7 @@ public class Bnd4ReaderTests
         // The single entry sits at 0x40. data_offset is at entry+0x18.
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x18, 8), long.MaxValue);
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
         Assert.Contains("entry 0", ex.Message);
         Assert.Contains("data", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
@@ -118,7 +119,7 @@ public class Bnd4ReaderTests
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x18, 8), 0L);
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x10, 8), long.MaxValue);
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
         Assert.Contains("entry 0", ex.Message);
     }
 
@@ -130,7 +131,7 @@ public class Bnd4ReaderTests
         var bytes = BuildTinyBnd4(new TinyEntry("A", 0x1000, 0x100));
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x18, 8), -1L);
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
         Assert.Contains("entry 0", ex.Message);
     }
 
@@ -142,7 +143,7 @@ public class Bnd4ReaderTests
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x18, 8), 0L);
         BitConverter.TryWriteBytes(bytes.AsSpan(0x40 + 0x10, 8), -1L);
 
-        var ex = Assert.Throws<InvalidDataException>(() => Bnd4Reader.Parse(bytes));
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.Parse(bytes));
         Assert.Contains("entry 0", ex.Message);
     }
 
@@ -171,7 +172,7 @@ public class Bnd4ReaderTests
             new TinyEntry("CCC", 0x3000, 0x300));
         var entries = Bnd4Reader.Parse(bytes);
 
-        var ex = Assert.Throws<InvalidDataException>(
+        var ex = Assert.ThrowsAny<CoreInvalidDataException>(
             () => Bnd4Reader.GetByName(entries, "USER_DATA011"));
 
         // The exception message must surface what WAS found so a future resilience test

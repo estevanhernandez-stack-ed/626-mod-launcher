@@ -784,7 +784,7 @@ public static partial class RestorePointEngine
         {
             // Law B: gate every destination against the game root.
             if (IsRooted(mf.Rel) || !PathGate.IsContained(mf.Rel, gameRootFull))
-                throw new InvalidOperationException($"Restore refused: \"{mf.Rel}\" escapes the game folder."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+                throw new CoreInvalidOperationException("Engine_Replay_EscapesGameFolder", [mf.Rel]);
 
             var srcAbs = Path.Combine(gameArchiveDir, "vanilla-moved", mf.Rel);
             var destAbs = Path.Combine(liveCtx.GameRoot, mf.Rel);
@@ -796,13 +796,13 @@ public static partial class RestorePointEngine
                 var tmp = destAbs + ".rp-tmp";
                 File.Copy(srcAbs, tmp, overwrite: true);
                 if (new FileInfo(tmp).Length != new FileInfo(srcAbs).Length)
-                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{mf.Rel}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+                { try { File.Delete(tmp); } catch { } throw new CoreIOException("Engine_Replay_VerifyFailed", [mf.Rel]); }
                 if (File.Exists(destAbs)) File.Delete(destAbs);
                 File.Move(tmp, destAbs);
 
                 // Law C: sha-verify after write.
                 if (mf.Sha256 is not null && !string.Equals(FileTally.Sha256(destAbs), mf.Sha256, StringComparison.OrdinalIgnoreCase))
-                    throw new InvalidOperationException($"Restore checksum mismatch on \"{mf.Rel}\"."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+                    throw new CoreInvalidOperationException("Engine_Replay_ChecksumMismatch", [mf.Rel]);
             }
             else if (Directory.Exists(srcAbs))
             {
@@ -820,7 +820,7 @@ public static partial class RestorePointEngine
             foreach (var rel in fw.InstalledFiles)
             {
                 if (IsRooted(rel) || !PathGate.IsContained(rel, installFull))
-                    throw new InvalidOperationException($"Restore refused: framework file \"{rel}\" escapes the install root."); // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+                    throw new CoreInvalidOperationException("Engine_Replay_FrameworkEscapesRoot", [rel]);
                 var srcAbs = Path.Combine(capturedAbs, rel);
                 if (!File.Exists(srcAbs)) continue;
                 var destAbs = Path.Combine(fw.InstallPath, rel);
@@ -828,7 +828,7 @@ public static partial class RestorePointEngine
                 var tmp = destAbs + ".rp-tmp";
                 File.Copy(srcAbs, tmp, overwrite: true);
                 if (new FileInfo(tmp).Length != new FileInfo(srcAbs).Length)
-                { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying framework file \"{rel}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+                { try { File.Delete(tmp); } catch { } throw new CoreIOException("Engine_Replay_FrameworkVerifyFailed", [rel]); }
                 if (File.Exists(destAbs)) File.Delete(destAbs);
                 File.Move(tmp, destAbs);
             }
@@ -1007,7 +1007,7 @@ public static partial class RestorePointEngine
             var tmp = target + ".rp-tmp";
             File.Copy(f, tmp, overwrite: true);
             if (new FileInfo(tmp).Length != new FileInfo(f).Length)
-            { try { File.Delete(tmp); } catch { } throw new IOException($"Restore verify failed copying \"{f}\"."); } // not-prose: escapes RestoreAsync to app-errors.log; no person reads it
+            { try { File.Delete(tmp); } catch { } throw new CoreIOException("Engine_Replay_VerifyFailed", [f]); }
             if (File.Exists(target)) File.Delete(target);
             File.Move(tmp, target);
         }

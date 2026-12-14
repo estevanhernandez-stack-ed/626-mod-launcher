@@ -4,8 +4,6 @@ src/ModManager.Core/BaseGameFiles.cs	3
 src/ModManager.Core/BepInExPlugins.cs	1
 src/ModManager.Core/BulkSnapshot.cs	2
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
-src/ModManager.Core/Characters/CyberpunkCharacters.cs	4
-src/ModManager.Core/Characters/SaveCharacter.cs	1
 src/ModManager.Core/CurseForgeClient.cs	1
 src/ModManager.Core/CurseForgeRequests.cs	3
 src/ModManager.Core/DataDirMove.cs	10
@@ -21,7 +19,6 @@ src/ModManager.Core/Frameworks/FrameworkUsage.cs	6
 src/ModManager.Core/Frameworks/KnownFramework.cs	2
 src/ModManager.Core/GameDefinitionImport.cs	13
 src/ModManager.Core/GameRequestUrl.cs	10
-src/ModManager.Core/GameSaveTypes.cs	8
 src/ModManager.Core/HomePlay.cs	6
 src/ModManager.Core/LaunchOptions.cs	13
 src/ModManager.Core/LaunchScan.cs	4
@@ -50,7 +47,6 @@ src/ModManager.Core/Nexus/NexusModPage.cs	1
 src/ModManager.Core/Nexus/NexusTokenSet.cs	1
 src/ModManager.Core/NexusRefresh.cs	1
 src/ModManager.Core/PakClassifier.cs	1
-src/ModManager.Core/PalworldWorldName.cs	9
 src/ModManager.Core/PendingUpdateGroups.cs	2
 src/ModManager.Core/Persistence/DamagedFiles.cs	3
 src/ModManager.Core/Persistence/RegistryStore.cs	4
@@ -64,12 +60,6 @@ src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/RegistrationChange.cs	13
 src/ModManager.Core/RegistrationRepairText.cs	18
-src/ModManager.Core/SaveEditor/FromSoft/Bnd4Reader.cs	12
-src/ModManager.Core/SaveEditor/FromSoft/EldenRingSave.cs	26
-src/ModManager.Core/SaveFolderSummary.cs	2
-src/ModManager.Core/SaveLocations.cs	3
-src/ModManager.Core/SaveManager.cs	20
-src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1

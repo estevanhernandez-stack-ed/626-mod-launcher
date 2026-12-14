@@ -20,6 +20,8 @@ namespace ModManager.Core.Characters;
 /// <param name="MadeWithMods">Whether the game itself recorded that mods were loaded. Null when the
 /// game does not say — which is not the same as "no", and must never be shown as one.</param>
 /// <param name="Editable">Whether a writer exists for this format. Reading is the common case.</param>
+/// <param name="Incomplete">Whether the save cannot be loaded as it stands (Cyberpunk: no payload). A fact the
+/// reader sets, so grouping never has to match the words <see cref="Progress"/> displays.</param>
 public sealed record SaveCharacter(
     string Id,
     string Name,
@@ -28,7 +30,8 @@ public sealed record SaveCharacter(
     DateTime? LastPlayed,
     string? ThumbnailPath = null,
     bool? MadeWithMods = null,
-    bool Editable = false)
+    bool Editable = false,
+    bool Incomplete = false)
 {
     /// <summary>The identity line: who they are, and what kind. Never blank.</summary>
     public string Headline => string.IsNullOrWhiteSpace(Kind) ? Name : $"{Name}  ·  {Kind}";
@@ -38,7 +41,7 @@ public sealed record SaveCharacter(
     {
         get
         {
-            var when = LastPlayed is { } t ? t.ToString("yyyy-MM-dd HH:mm") : "";
+            var when = LastPlayed is { } t ? t.ToString("yyyy-MM-dd HH:mm") : ""; // not-prose: date format string
             if (Progress.Length == 0) return when;
             return when.Length == 0 ? Progress : $"{Progress}  ·  {when}";
         }

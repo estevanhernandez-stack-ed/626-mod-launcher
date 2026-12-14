@@ -176,9 +176,8 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      `_other` both read "file(s)" (kept byte-identical), the capture refusal nested inside "Couldn't save your
      current setup first" (`RefusedReason`, Orch:626), `VanillaLaunch`'s `RestoreAsync` paths (~147, ~170) embedding
      `ex.Message` in a list joined in code, `TurnBackOn` passing `e.Message` / `o.Reason` as an opaque clause, and
-     the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture. The six `ReplayGame` throws marked LOG
-     are log-only only while a failed undo-reset restore stays uncaught (it escapes `RestoreAsync` to the App's
-     unhandled-exception logger); the PR that catches and shows that failure keys them in the same change.
+     the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture. The six `ReplayGame` throws that were marked LOG
+     were keyed in PR 5, which made the failed undo-reset restore return and show its failure.
 4. **Discovery, identify, adoption, game shape** (done, `docs/superpowers/plans/2026-12-13-l2-pr4-discovery.md`):
    `GameShape`, `StaleLoaders`, `AdoptionReviewText`, `DiscoveryNameSearch`, `DiscoverySweep` and `IdentifyRunReport`
    read the table and left the fence, which stands at 573 lines in 89 files. The inline `n == 1 ? "" : "s"` plurals
@@ -188,7 +187,21 @@ their English pinned in a test **before** their strings move (Restore, Registrat
    by `Identify_Did_Two` / `_Three` with the capital and final period added in code, the loader names and the name
    search's disagreeing titles joined in code, the separator spaces joined in code before the name-search lines and
    between note parts, and `Shape_Drift_*` and `Shape_AllDisabled` keeping "file(s)" and "mod(s)" byte-identical.
-5. **Saves and save editor** (~35).
+5. **Saves and save editor** (done, `docs/superpowers/plans/2026-12-13-l2-pr5-saves.md`, inventory
+   `docs/superpowers/research/2026-12-13-l2-pr5-inventory.md`): `SaveManager`, `SaveWritePolicy` (its constants became
+   properties; the agent stays English), `PalworldWorldName`, `SaveFolderSummary`, the save-listing empty states,
+   `Bnd4Reader`, `EldenRingSave` (a new `CoreInvalidDataException`, an `IOException` because `InvalidDataException` is
+   sealed) and `CyberpunkCharacters` read the table, and the save editor's App wrappers embed `CoreTextArg.MessageOf`.
+   Cyberpunk now carries an `Incomplete` flag instead of matching its displayed word, which also counts a level-less
+   orphaned save as incomplete. The same PR fixed the Safe Clear undo restore: a failure returns
+   `RestorePoint_Restore_FinishFailed` and is shown from Settings and from the startup recovery (which can no longer skip
+   loading the library), and a successful recovery removes the `safe-clear.lock` that names it. The fence stands at
+   486 lines in 79 files. Carried to L6: the save-type catalog labels kept as data like the feed's, the save editor's
+   diagnostics keyed as written ("Bisect against a real save"), the Elden Ring stat abbreviations passed untranslated,
+   "an empty save folder" spliced into an App sentence, the size units, `Palworld_NameTooLong_one` reading "1 bytes"
+   (kept byte-identical), the separators joined in code, and `ErrorRemedy`'s English-text match on an `IOException`
+   message that can now carry a save's own entry names. `Transport/SaveBundle.cs` moves to PR 7. Follow-up outside L2:
+   putting back a file that fails its checksum during replay.
 6. **Frameworks, UE4SS, load order** (~35).
 7. **Registration, setup, launch, profiles, transport** (~65).
 8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~50).

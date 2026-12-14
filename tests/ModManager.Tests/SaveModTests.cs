@@ -425,7 +425,7 @@ public class SaveModTests : IDisposable
         Assert.Equal(worldDir, SaveManager.SourceOf(kept.Path));
         using (var zip = ZipFile.OpenRead(kept.Path))
             Assert.Equal(new[] { "level.db" }, zip.Entries.Select(e => e.FullName));   // the one world, not every world
-        Assert.Throws<InvalidOperationException>(() => SaveManager.Restore(kept.Path, registered, Snaps));
+        Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.Restore(kept.Path, registered, Snaps));
     }
 
     [Fact]

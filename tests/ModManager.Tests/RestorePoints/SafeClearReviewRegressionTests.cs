@@ -246,7 +246,7 @@ public class SafeClearReviewRegressionTests : IDisposable
         Assert.True((await Make(p).SafeClearAsync(new SafeClearOptions { DefaultEndState = "vanilla" }, Ts, default)).Ok);
         var ga = RestorePointManifestStore.Read(RpDir)!.Games[0] with { MovedFiles = new[] { new MovedFile(rel, 1, null) } };
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             RestorePointEngine.ReplayGame(ga, Path.Combine(RpDir, "games", ga.Id), p.ContextFor(g)));
     }
 
@@ -263,7 +263,7 @@ public class SafeClearReviewRegressionTests : IDisposable
             Frameworks = new[] { new FrameworkArchive("fw", "fw", "a", g.GameRoot, new[] { @"\evil.dll" }, Path.Combine("frameworks-state", "fw")) },
         };
 
-        Assert.Throws<InvalidOperationException>(() => RestorePointEngine.ReplayGame(ga, dir, p.ContextFor(g)));
+        Assert.ThrowsAny<InvalidOperationException>(() => RestorePointEngine.ReplayGame(ga, dir, p.ContextFor(g)));
     }
 
     [Fact]

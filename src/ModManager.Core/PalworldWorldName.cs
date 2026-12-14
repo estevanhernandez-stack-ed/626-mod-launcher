@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Text;
 
 namespace ModManager.Core;
@@ -101,27 +102,21 @@ public static class PalworldWorldName
     {
         var path = Path.Combine(worldDir, MetaFileName);
         if (!File.Exists(path))
-            throw new InvalidOperationException(
-                "This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal " +
-                "for a world somebody else hosts.");
+            throw new CoreInvalidOperationException("Palworld_NoMetaFile", []);
 
         var raw = File.ReadAllBytes(path);
         var site = Locate(raw)
-            ?? throw new InvalidOperationException(
-                "Could not find the world name in this save. Palworld may have changed its format — " +
-                "nothing was written.");
+            ?? throw new CoreInvalidOperationException("Palworld_NoNameFound", []);
 
         var clean = (newName ?? "").Trim();
         if (clean.Length == 0)
-            throw new InvalidOperationException("A world name cannot be blank.");
+            throw new CoreInvalidOperationException("Palworld_NameBlank", []);
         if (clean.Any(char.IsControl))
-            throw new InvalidOperationException("A world name cannot contain control characters.");
+            throw new CoreInvalidOperationException("Palworld_NameControlChars", []);
 
         var bytes = Encoding.UTF8.GetBytes(clean);
         if (bytes.Length > site.BudgetBytes)
-            throw new InvalidOperationException(
-                $"That name is {bytes.Length} bytes and this world has room for {site.BudgetBytes}. " +
-                "Palworld stores the name in a fixed space inside the save, so a new one has to fit it.");
+            throw CoreInvalidOperationException.Plural("Palworld_NameTooLong", bytes.Length, [site.BudgetBytes]);
 
         var next = (byte[])raw.Clone();
         for (var i = 0; i < site.BudgetBytes; i++) next[site.Offset + i] = (byte)' ';
@@ -131,7 +126,7 @@ public static class PalworldWorldName
         {
             Directory.CreateDirectory(snapshotDir);
             File.Copy(path, Path.Combine(snapshotDir,
-                $"before-rename-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.{MetaFileName}"), overwrite: false);
+                $"before-rename-{DateTime.UtcNow:yyyyMMdd-HHmmss-fff}.{MetaFileName}"), overwrite: false); // not-prose: backup file name, not a sentence
         }
 
         var tmp = path + ".tmp";

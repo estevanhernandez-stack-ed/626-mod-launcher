@@ -142,7 +142,7 @@ public class PalworldWorldNameTests
         var path = Path.Combine(dir, PalworldWorldName.MetaFileName);
         var before = File.ReadAllBytes(path);
 
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Much too long"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Much too long"));
 
         Assert.Contains("room for 5", ex.Message);
         Assert.Equal(before, File.ReadAllBytes(path));
@@ -161,7 +161,7 @@ public class PalworldWorldNameTests
         Assert.False(PalworldWorldName.Fits("ééééé", 5));   // five characters, ten bytes
 
         var dir = PalworldMetaFixture.World("pwn-utf8-", "0123456789", 10);
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => PalworldWorldName.Write(dir, "éééééé"));
     }
 
@@ -170,7 +170,7 @@ public class PalworldWorldNameTests
     {
         var dir = PalworldMetaFixture.World("pwn-blank-", "Named", 5);
 
-        Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "   "));
+        Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "   "));
         Assert.Equal("Named", PalworldWorldName.Read(dir)!.Name);
     }
 
@@ -181,7 +181,7 @@ public class PalworldWorldNameTests
         File.WriteAllBytes(Path.Combine(dir, PalworldWorldName.MetaFileName), new byte[] { 1, 2, 3, 4, 5 });
 
         Assert.Null(PalworldWorldName.Read(dir));
-        Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Anything"));
+        Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Anything"));
     }
 
     [Fact]
@@ -226,7 +226,7 @@ public class PalworldWorldNameTests
 
         Assert.Null(PalworldWorldName.Read(dir));
         Assert.False(PalworldWorldName.HasOwnSave(dir));
-        var ex = Assert.Throws<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Nope"));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "Nope"));
         Assert.Contains("somebody else hosts", ex.Message);
     }
 

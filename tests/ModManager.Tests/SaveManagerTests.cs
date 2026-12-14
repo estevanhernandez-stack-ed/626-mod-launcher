@@ -122,8 +122,8 @@ public class SaveManagerTests
         var ofProfiles = SaveManager.Backup(profiles, snaps, "old folder");
         File.WriteAllText(Path.Combine(saveDir, "live.db"), "LIVE");
 
-        var e = Assert.Throws<InvalidOperationException>(() => SaveManager.Restore(ofProfiles.Path, saveDir, snaps));
-        Assert.Throws<InvalidOperationException>(() => SaveManager.RestoreType(ofProfiles.Path, saveDir, snaps, ".db"));
+        var e = Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.Restore(ofProfiles.Path, saveDir, snaps));
+        Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.RestoreType(ofProfiles.Path, saveDir, snaps, ".db"));
 
         Assert.Contains("taken from", e.Message);
         Assert.Equal("LIVE", File.ReadAllText(Path.Combine(saveDir, "live.db")));
@@ -163,7 +163,7 @@ public class SaveManagerTests
         using (var zip = ZipFile.Open(legacy, ZipArchiveMode.Create))
             zip.CreateEntry(entry);
 
-        var e = Assert.Throws<InvalidOperationException>(() => SaveManager.Restore(legacy, saveDir, snaps));
+        var e = Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.Restore(legacy, saveDir, snaps));
 
         Assert.Contains("folder above", e.Message);
         Assert.Equal("LIVE", File.ReadAllText(Path.Combine(saveDir, "live.db")));

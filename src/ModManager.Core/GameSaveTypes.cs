@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>One save kind a game uses: file extension + plain-English label, and its <see cref="SaveTypeKind"/>
@@ -71,14 +73,14 @@ public static class SaveFileKindsCatalog
     // owner's machine 2026-10-02). Careers first, then the league, then the profile that indexes them.
     private static readonly SaveFileKind[] CollegeFootball27 =
     {
-        new("RTG-", "Road to Glory career"),
+        new("RTG-", "Road to Glory career"), // not-prose: save-type label, catalog data like the feed's
         new("ROSTER-", "Roster"),
         new("PROFILE-", "Profile"),
     };
 
     private static readonly SaveFileKind[] Madden27 =
     {
-        new("CAREER-", "Franchise career"),
+        new("CAREER-", "Franchise career"), // not-prose: save-type label, catalog data like the feed's
         new("ROSTER-", "Roster"),
         new("PROFILE-", "Profile"),
     };
@@ -142,7 +144,7 @@ public static class GameSaveTypesCatalog
             "fromsoft" => new[]
             {
                 new SaveType(".sl2", "Vanilla", SaveTypeKind.Vanilla),
-                new SaveType(".co2", "Seamless Co-op", SaveTypeKind.Coop),
+                new SaveType(".co2", "Seamless Co-op", SaveTypeKind.Coop), // not-prose: save-type label, catalog data like the feed's
                 new SaveType(".err", "Reforged", SaveTypeKind.Overhaul),
             },
             _ => Array.Empty<SaveType>(),
@@ -170,16 +172,14 @@ public static class SaveListingEmptyState
     public static string MessageFor(bool folderSet, bool declaresTypes)
     {
         if (!folderSet)
-            return "No save folder set for this game yet. Set one above and snapshots can start covering it.";
+            return CoreText.Get("Saves_Empty_NoFolder");
 
         // The app's own gap, not the user's. Say so, and say what still protects them - the snapshot
         // is a whole-folder zip and it recurses, which is exactly what this case needs them to trust.
         if (!declaresTypes)
-            return "This game's save format isn't itemized yet, so there's nothing to list here. "
-                 + "Snapshots still back up the whole folder, subfolders and all.";
+            return CoreText.Get("Saves_Empty_NotItemized");
 
         // Types ARE declared and none were found. Here the folder genuinely is the thing to look at.
-        return "No save files of this game's known types in this folder. Check the folder above — "
-             + "snapshots still cover everything in it.";
+        return CoreText.Get("Saves_Empty_NoneFound");
     }
 }

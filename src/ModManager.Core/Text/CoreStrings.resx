@@ -413,6 +413,12 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>Restore point is incomplete (the Safe Clear didn't finish sealing it).</value></data>
   <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>Restore point uses a newer format (schema {0} &gt; supported {1}) — update the launcher.</value></data>
   <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>Some games have moved since this restore point — resolve the conflicts first.</value></data>
+  <data name="RestorePoint_Restore_FinishFailed" xml:space="preserve"><value>626 couldn't finish restoring your setup: {0} Some of it may already be back. Nothing in the restore point was changed, so you can try restoring it again.</value></data>
+  <data name="Engine_Replay_EscapesGameFolder" xml:space="preserve"><value>Restore refused: "{0}" escapes the game folder.</value></data>
+  <data name="Engine_Replay_FrameworkEscapesRoot" xml:space="preserve"><value>Restore refused: framework file "{0}" escapes the install root.</value></data>
+  <data name="Engine_Replay_ChecksumMismatch" xml:space="preserve"><value>Restore checksum mismatch on "{0}".</value></data>
+  <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>Restore verify failed copying "{0}".</value></data>
+  <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>Restore verify failed copying framework file "{0}".</value></data>
   <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: not in the restored registry — skipped.</value></data>
   <data name="RestorePoint_Restore_AndMore_one" xml:space="preserve"><value>and {0} more</value></data>
   <data name="RestorePoint_Restore_AndMore_other" xml:space="preserve"><value>and {0} more</value></data>
@@ -501,4 +507,55 @@ Settings -&gt; Restore points.</value></data>
   <data name="Identify_Downloads_Capped" xml:space="preserve"><value>Checked the first {0} of {1} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
   <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>None of those matched Nexus.</value></data>
   <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.</value></data>
+  <data name="Saves_WorldFolderExists" xml:space="preserve"><value>A world folder called {0} already exists.</value></data>
+  <data name="Saves_SnapshotOtherWorld" xml:space="preserve"><value>That snapshot belongs to a different world ({0}). Restoring it here would replace {1} with somebody else's world.</value></data>
+  <data name="Saves_Role_Joined" xml:space="preserve"><value>Someone else's world - your character only</value></data>
+  <data name="Saves_Role_Started_one" xml:space="preserve"><value>You started this - {0} character has played here</value></data>
+  <data name="Saves_Role_Started_other" xml:space="preserve"><value>You started this - {0} characters have played here</value></data>
+  <data name="Saves_Role_StartedOne" xml:space="preserve"><value>You started this - 1 character has played here</value></data>
+  <data name="Saves_Role_Caveat" xml:space="preserve"><value>Palworld does not list this one - you reach it by joining the host.</value></data>
+  <data name="Saves_CloneExists" xml:space="preserve"><value>A {0} save already exists ({1}). Snapshot it first if you want to replace it.</value></data>
+  <data name="Saves_SnapshotOtherFolder" xml:space="preserve"><value>That snapshot was taken from {0}, not {1}. Restoring it here would empty this folder and fill it with another folder's contents. Nothing was changed.</value></data>
+  <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>That snapshot looks like it was taken from a folder above {0}: it holds {1} inside it. Restoring it here would empty this folder and unpack it one level too deep. Nothing was changed.</value></data>
+  <data name="SaveWrite_EaNotice" xml:space="preserve"><value>Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
+  <data name="Palworld_NoMetaFile" xml:space="preserve"><value>This world has no LevelMeta.sav, so Palworld has no name to show for it. That is normal for a world somebody else hosts.</value></data>
+  <data name="Palworld_NoNameFound" xml:space="preserve"><value>Could not find the world name in this save. Palworld may have changed its format — nothing was written.</value></data>
+  <data name="Palworld_NameBlank" xml:space="preserve"><value>A world name cannot be blank.</value></data>
+  <data name="Palworld_NameControlChars" xml:space="preserve"><value>A world name cannot contain control characters.</value></data>
+  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
+  <data name="Palworld_NameTooLong_other" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
+  <data name="Saves_Summary_Worlds_one" xml:space="preserve"><value>{0} world, {1}</value></data>
+  <data name="Saves_Summary_Worlds_other" xml:space="preserve"><value>{0} worlds, {1}</value></data>
+  <data name="Saves_Summary_Files_one" xml:space="preserve"><value>{0} save file, {1}</value></data>
+  <data name="Saves_Summary_Files_other" xml:space="preserve"><value>{0} save files, {1}</value></data>
+  <data name="Saves_Summary_Empty" xml:space="preserve"><value>an empty save folder</value></data>
+  <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>No save folder set for this game yet. Set one above and snapshots can start covering it.</value></data>
+  <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.</value></data>
+  <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.</value></data>
+  <data name="Bnd4_BufferTooSmall" xml:space="preserve"><value>BND4 buffer is too small to contain a header (got {0} bytes, need at least {1}).</value></data>
+  <data name="Bnd4_NotAContainer" xml:space="preserve"><value>Not a BND4 container — expected magic 'BND4', got '{0}'.</value></data>
+  <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 file_count is negative: {0}.</value></data>
+  <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 file_header_offset 0x{0:X} is outside the buffer (length {1}).</value></data>
+  <data name="Bnd4_EntryTableDoesNotFit" xml:space="preserve"><value>BND4 file_count {0} at stride 0x{1:X} requires entry table through 0x{2:X}, but buffer is only {3} bytes.</value></data>
+  <data name="Bnd4_EntryDataOutside" xml:space="preserve"><value>BND4 entry {0} data range (offset 0x{1:X}, size 0x{2:X}) is outside the buffer (length {3}, stride 0x{4:X}).</value></data>
+  <data name="Bnd4_EntryNotFound" xml:space="preserve"><value>BND4 entry '{0}' not found. Found entries: {1}</value></data>
+  <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4 entry {0} name_offset 0x{1:X} is outside the buffer (length {2}).</value></data>
+  <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>BND4 entry {0} name at 0x{1:X} is not null-terminated within the buffer (length {2}).</value></data>
+  <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>BND4 entry for the save-header section not found. Tried '{0}' (current ER) and '{1}' (pre-DLC / fixture). Found entries: {2}</value></data>
+  <data name="EldenRing_FileTooSmall" xml:space="preserve"><value>Save file is too small ({0} bytes) to be a valid Elden Ring .sl2 — expected at least {1}.</value></data>
+  <data name="EldenRing_SlotInactive" xml:space="preserve"><value>Slot {0} is inactive — cannot edit an empty slot. Create a character in-game first.</value></data>
+  <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>Discovered magic offset 0x{0:X} is outside the slot body (slot size 0x{1:X}). The GA-items walk likely hit an unknown handle type. Bisect against a real save.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall" xml:space="preserve"><value>Post-write verify: file is too small ({0} bytes) — expected at least {1}.</value></data>
+  <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Post-write verify: slot {0} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.</value></data>
+  <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Post-write verify: {0} mismatch — wrote {1}, read back {2}.</value></data>
+  <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Post-write verify: unexpected byte drift in slot {0} body at offset 0x{1:X} (pre=0x{2:X2}, post=0x{3:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.</value></data>
+  <data name="Cyberpunk_Level" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>Level {0}  ·  Street Cred {1}</value></data>
+  <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>Incomplete save</value></data>
+  <data name="Cyberpunk_IncompleteTail" xml:space="preserve"><value>incomplete</value></data>
+  <data name="Cyberpunk_Saves_one" xml:space="preserve"><value>{0} save</value></data>
+  <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} saves</value></data>
+  <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} save ({1} incomplete)</value></data>
+  <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} saves ({1} incomplete)</value></data>
 </root>

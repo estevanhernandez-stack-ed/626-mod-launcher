@@ -28,8 +28,8 @@ public static class SaveLocations
         {
             if (engine == "bethesda" || unknown)
             {
-                Add(roots.Documents, "My Games", name, "Saves");
-                Add(roots.Documents, "My Games", name);
+                Add(roots.Documents, "My Games", name, "Saves"); // not-prose: OS folder name segment
+                Add(roots.Documents, "My Games", name); // not-prose: OS folder name segment
             }
             if (engine == "ue-pak" || unknown)
             {
@@ -43,7 +43,7 @@ public static class SaveLocations
             }
 
             // Generic fallbacks that catch most other games.
-            Add(roots.Documents, "My Games", name);
+            Add(roots.Documents, "My Games", name); // not-prose: OS folder name segment
             Add(roots.Documents, name);
             Add(roots.AppData, name);
             Add(roots.LocalAppData, name);

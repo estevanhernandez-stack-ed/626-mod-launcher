@@ -1,5 +1,6 @@
 using System.IO;
 using ModManager.Core.SaveEditor.FromSoft;
+using ModManager.Core.Text;
 
 namespace ModManager.Tests.SaveEditor.FromSoft;
 
@@ -165,7 +166,7 @@ public class EldenRingSaveTests : IDisposable
         var savePath = Path.Combine(_tmp, "tiny.sl2");
         File.WriteAllBytes(savePath, new byte[100]);
         // File too small to even contain the BND4 envelope + 10 slots — should report clearly.
-        Assert.Throws<InvalidDataException>(() => EldenRingSave.ReadCharacters(savePath));
+        Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ReadCharacters(savePath));
     }
 
     [Fact]
@@ -177,7 +178,7 @@ public class EldenRingSaveTests : IDisposable
         var savePath = Path.Combine(_tmp, "ER0000.sl2");
         File.WriteAllBytes(savePath, EldenRingFixture.BuildEmptySave());
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.ThrowsAny<InvalidOperationException>(() =>
             EldenRingSave.WriteEdit(savePath, slotIndex: 0,
                 new CharacterEdit("X", 0u, 1, 1, 1, 1, 1, 1, 1, 1)));
     }

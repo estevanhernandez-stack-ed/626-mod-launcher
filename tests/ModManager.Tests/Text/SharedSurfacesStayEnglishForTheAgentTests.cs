@@ -78,6 +78,36 @@ public class SharedSurfacesStayEnglishForTheAgentTests
     }
 
     [Fact]
+    // The EA write refusal reaches the agent through SaveModTools (installBlocked, detail) and IntakeTools (writeRefusal).
+    // Pinned as literal text first: today every test compares the constant to itself, which would stay green if the
+    // sentence started reading the table under a German culture.
+    public void In_the_agent_tool_the_ea_save_refusal_is_English()
+    {
+        var ea = new GameEntry { Id = "college-football-27", GameName = "college-football-27", Engine = "frostbite", EaContentId = "16425899" };
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var wasDefault = CultureInfo.DefaultThreadCurrentUICulture;
+        var was = CultureInfo.CurrentUICulture;
+        ModManager.Mcp.McpCulture.Pin();
+        try
+        {
+            const string notice = "Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.";
+            const string refusal = notice + " Nothing was changed.";
+
+            Assert.Equal(refusal, SaveWritePolicy.EaRefusal);
+            Assert.Equal(refusal, SaveWritePolicy.Refusal(ea));
+            Assert.Equal(notice, SaveWritePolicy.EaNotice);
+            Assert.Equal(notice, SaveWritePolicy.Notice(ea));
+        }
+        finally
+        {
+            // DefaultThreadCurrentUICulture is process-wide: put it back so parallel tests never see the pin.
+            CultureInfo.DefaultThreadCurrentUICulture = wasDefault;
+            CultureInfo.CurrentUICulture = was;
+        }
+    }
+
+    [Fact]
     // The stale-loader sentence reaches the agent through get_game_shape too, with the "checked" suffix only when the user
     // marked loaders checked against this build. Same pin as above, both branches.
     public void In_the_agent_tool_the_stale_loader_note_is_English_checked_and_unchecked()

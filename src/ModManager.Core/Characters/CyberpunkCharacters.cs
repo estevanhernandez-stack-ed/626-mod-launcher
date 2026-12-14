@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Characters;
 
@@ -44,12 +45,9 @@ public static class CyberpunkCharacters
     public const string PayloadName = "sav.dat";
     public const string ThumbnailName = "screenshot.png";
 
-    /// <summary>What a save with no payload is tagged with. Two of ninety-three real folders.</summary>
-    internal const string IncompleteMark = "incomplete";
-
     /// <summary>Cyberpunk's own format. Explicit, invariant, and day-first — never
     /// <c>DateTime.Parse</c>, which reads <c>8.07.2025</c> as 7 August in a US locale.</summary>
-    private const string TimestampFormat = "HH:mm:ss, d.MM.yyyy";
+    private const string TimestampFormat = "HH:mm:ss, d.MM.yyyy"; // not-prose: the game's own timestamp parse format
 
     /// <summary>
     /// Every save in the folder, newest first. Never throws — an unreadable save is skipped, because
@@ -74,7 +72,13 @@ public static class CyberpunkCharacters
     }
 
     /// <summary>One save folder, or null when it holds no readable metadata.</summary>
-    public static SaveCharacter? ReadOne(string saveFolder)
+    public static SaveCharacter? ReadOne(string saveFolder) => ReadParts(saveFolder)?.Save;
+
+    /// <summary>A save, plus its level and street cred line without the incomplete tag, so the group
+    /// line can show a character's stats from a broken save without matching any displayed word.</summary>
+    private sealed record Parts(SaveCharacter Save, string Stats);
+
+    private static Parts? ReadParts(string saveFolder)
     {
         try
         {
@@ -94,18 +98,24 @@ public static class CyberpunkCharacters
 
             var level = Num(m, "level");
             var cred = Num(m, "streetCred");
-            var progress = level is null
+            var stats = level is null
                 ? ""
-                : $"Level {level}" + (cred is null ? "" : $"  ·  Street Cred {cred}");
+                : cred is null
+                    ? CoreText.Format("Cyberpunk_Level", level)
+                    : CoreText.Format("Cyberpunk_LevelStreetCred", level, cred);
+            var progress = stats;
 
             // A save whose payload is missing is a real thing on a real machine - two of ninety-three.
             // Say so rather than offering it as if it could be loaded.
             var orphaned = !File.Exists(Path.Combine(saveFolder, PayloadName));
-            if (orphaned) progress = progress.Length == 0 ? "Incomplete save" : progress + "  ·  incomplete";
+            if (orphaned)
+                progress = progress.Length == 0
+                    ? CoreText.Get("Cyberpunk_IncompleteSave")
+                    : progress + "  ·  " + CoreText.Get("Cyberpunk_IncompleteTail");
 
             var shot = Path.Combine(saveFolder, ThumbnailName);
 
-            return new SaveCharacter(
+            var save = new SaveCharacter(
                 Id: folder,
                 Name: name,
                 Kind: Str(m, "lifePath"),
@@ -113,7 +123,9 @@ public static class CyberpunkCharacters
                 LastPlayed: ParseTimestamp(Str(m, "timestampString")),
                 ThumbnailPath: File.Exists(shot) ? shot : null,
                 MadeWithMods: Bool(m, "isModded"),
-                Editable: false);      // sav.dat is chunked LZ4 and we have no business writing it
+                Editable: false,       // sav.dat is chunked LZ4 and we have no business writing it
+                Incomplete: orphaned);
+            return new Parts(save, stats);
         }
         catch { return null; }
     }
@@ -137,36 +149,37 @@ public static class CyberpunkCharacters
         string[] dirs;
         try { dirs = Directory.GetDirectories(saveDir); } catch { return Array.Empty<SaveCharacter>(); }
 
-        var byPlaythrough = new Dictionary<string, List<SaveCharacter>>(StringComparer.Ordinal);
+        var byPlaythrough = new Dictionary<string, List<Parts>>(StringComparer.Ordinal);
         foreach (var dir in dirs)
         {
-            var one = ReadOne(dir);
+            var one = ReadParts(dir);
             if (one is null) continue;
             // A save with no playthrough id stands alone rather than being lumped with the others -
             // guessing that two unidentified saves are the same person is exactly the mistake that
             // makes a list untrustworthy.
-            var key = PlaythroughIdOf(dir) ?? "save:" + one.Id;
+            var key = PlaythroughIdOf(dir) ?? "save:" + one.Save.Id;
             if (!byPlaythrough.TryGetValue(key, out var list))
-                byPlaythrough[key] = list = new List<SaveCharacter>();
+                byPlaythrough[key] = list = new List<Parts>();
             list.Add(one);
         }
 
         var characters = new List<SaveCharacter>();
         foreach (var (key, saves) in byPlaythrough)
         {
-            var ordered = saves.OrderByDescending(s => s.LastPlayed ?? DateTime.MinValue).ToList();
-            var broken = ordered.Count(s => s.Progress.Contains(IncompleteMark, StringComparison.Ordinal));
+            var ordered = saves.OrderByDescending(s => s.Save.LastPlayed ?? DateTime.MinValue).ToList();
+            var broken = ordered.Count(s => s.Save.Incomplete);
 
             // The character's level and date should come from a save that would actually LOAD. One
             // real playthrough here has an orphaned newest save, and reading its stats made the whole
             // character row say "incomplete" - describing a file while appearing to describe a person.
-            var newest = ordered.FirstOrDefault(s => !s.Progress.Contains(IncompleteMark, StringComparison.Ordinal))
-                         ?? ordered[0];
+            var newestParts = ordered.FirstOrDefault(s => !s.Save.Incomplete) ?? ordered[0];
+            var newest = newestParts.Save;
 
             var count = ordered.Count;
-            var tally = $"{count} save{(count == 1 ? "" : "s")}"
-                      + (broken == 0 ? "" : $" ({broken} incomplete)");
-            var progress = newest.Progress.Replace("  ·  " + IncompleteMark, "").Replace(IncompleteMark, "").Trim();
+            string tally;
+            if (broken == 0) tally = CoreText.Plural("Cyberpunk_Saves", count);
+            else tally = CoreText.Plural("Cyberpunk_SavesIncomplete", count, broken);
+            var progress = newestParts.Stats;
 
             characters.Add(newest with
             {
