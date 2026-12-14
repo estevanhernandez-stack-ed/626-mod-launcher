@@ -92,7 +92,7 @@ public static class StaleLoaders
     private static IReadOnlyList<VersionLocked> BuildCatalog()
     {
         var list = new List<VersionLocked>();
-        foreach (var name in new[] { "REFramework", "Elden Mod Loader" })
+        foreach (var name in new[] { "REFramework", "Elden Mod Loader" }) // not-prose: catalog names matched, never shown
         {
             var known = ProxyLoaderRows.Known.Single(k => k.Name == name);
             list.Add(new VersionLocked(known.Name, new[] { known.Proxy }, new[] { known.Sibling }, known.Url));
