@@ -353,4 +353,23 @@ Settings -&gt; Restore points.</value></data>
   <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>Not enough free space: need ~{0} GB, have {1} GB on {2}.</value></data>
   <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>Couldn't save a restore point for {0}: {1}</value></data>
   <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>Restore-point archive dir already populated: "{0}". Capture requires a fresh directory.</value></data>
+  <data name="SafeClear_VerifyRunningFailed" xml:space="preserve"><value>Couldn't verify whether {0} is running — close it and try again.</value></data>
+  <data name="SafeClear_CloseGame" xml:space="preserve"><value>Close {0} before resetting the launcher.</value></data>
+  <data name="SafeClear_DriveUnavailable" xml:space="preserve"><value>{0}'s drive is unavailable — reconnect it and try again.</value></data>
+  <data name="SafeClear_StillActive" xml:space="preserve"><value>{0}: "{1}" is still active: {2}</value></data>
+  <data name="SafeClear_CopyFailed" xml:space="preserve"><value>{0}: the turned-off mods couldn't be copied into the restore point ({1}).</value></data>
+  <data name="SafeClear_StillHeld" xml:space="preserve"><value>They are still held in {0}; keep that folder until you restore.</value></data>
+  <data name="SafeClear_CopiedRecordNotSaved" xml:space="preserve"><value>{0}: the restore point's record of the copied mods couldn't be saved ({1}).</value></data>
+  <data name="SafeClear_RecordNotUpdated" xml:space="preserve"><value>{0}: the restore point's record couldn't be updated ({1}).</value></data>
+  <data name="SafeClear_RemainderUnreadable" xml:space="preserve"><value>{0}: 626 couldn't read the mod folders to clear what's left in them ({1}). Nothing more was moved.</value></data>
+  <data name="SafeClear_RemainderRecordNotSaved" xml:space="preserve"><value>{0}: the restore point's record of the files left in the mod folders couldn't be saved ({1}), so 626 left them in place.</value></data>
+  <data name="SafeClear_FilesStayed_one" xml:space="preserve"><value>{1}: {0} file(s) in the mod folders couldn't be moved and are still in place, e.g. {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_other" xml:space="preserve"><value>{1}: {0} file(s) in the mod folders couldn't be moved and are still in place, e.g. {2} ({3}).</value></data>
+  <data name="SafeClear_Summary_ResetComplete" xml:space="preserve"><value>Reset complete.</value></data>
+  <data name="SafeClear_Summary_NoRestorePoint" xml:space="preserve"><value>No restore point was created.</value></data>
+  <data name="SafeClear_Summary_SavedAt" xml:space="preserve"><value>Saved a restore point from {0}. Find it in Settings → Restore points.</value></data>
+  <data name="SafeClear_Summary_Saved" xml:space="preserve"><value>Saved a restore point. Find it in Settings → Restore points.</value></data>
+  <data name="SafeClear_Summary_Note" xml:space="preserve"><value>Note: {0}</value></data>
+  <data name="SafeClear_Summary_RestoredHeading" xml:space="preserve"><value>Your setup is restored. A few things need a look:</value></data>
+  <data name="SafeClear_Summary_Bullet" xml:space="preserve"><value>- {0}</value></data>
 </root>

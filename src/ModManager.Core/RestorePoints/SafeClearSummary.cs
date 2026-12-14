@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.RestorePoints;
 
@@ -18,7 +19,7 @@ public static class SafeClearSummary
     /// <summary>Render the success confirmation for a completed clear.</summary>
     public static string SuccessMessage(SafeClearResult result)
     {
-        var parts = new[] { "Reset complete.", RestoreLine(result.RestorePointTimestamp), WarningLine(result.Warnings) };
+        var parts = new[] { CoreText.Get("SafeClear_Summary_ResetComplete"), RestoreLine(result.RestorePointTimestamp), WarningLine(result.Warnings) };
         return string.Join(" ", parts.Where(p => !string.IsNullOrEmpty(p)));
     }
 
@@ -30,22 +31,22 @@ public static class SafeClearSummary
         if (!result.Ok) return null;
         var real = (result.Warnings ?? Array.Empty<string>()).Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
         if (real.Count == 0) return null;
-        return "Your setup is restored. A few things need a look:\n\n" + string.Join("\n", real.Select(w => "- " + w));
+        return CoreText.Get("SafeClear_Summary_RestoredHeading") + "\n\n" + string.Join("\n", real.Select(w => CoreText.Format("SafeClear_Summary_Bullet", w)));
     }
 
     private static string RestoreLine(string? timestamp)
     {
         if (string.IsNullOrWhiteSpace(timestamp))
-            return "No restore point was created.";
+            return CoreText.Get("SafeClear_Summary_NoRestorePoint");
 
         return DateTime.TryParseExact(timestamp, "yyyyMMdd-HHmmss", CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
-            ? $"Saved a restore point from {dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)}. Find it in Settings → Restore points."
-            : "Saved a restore point. Find it in Settings → Restore points."; // junk stamp: confirm it exists, never surface the raw value
+            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture))
+            : CoreText.Get("SafeClear_Summary_Saved"); // junk stamp: confirm it exists, never surface the raw value
     }
 
     private static string WarningLine(IReadOnlyList<string>? warnings)
     {
         var real = (warnings ?? Array.Empty<string>()).Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
-        return real.Count == 0 ? "" : "Note: " + string.Join(" ", real);
+        return real.Count == 0 ? "" : CoreText.Format("SafeClear_Summary_Note", string.Join(" ", real));
     }
 }

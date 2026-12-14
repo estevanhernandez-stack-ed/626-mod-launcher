@@ -60,18 +60,18 @@ public sealed class RestorePointOrchestrator
                     // Law E fails CLOSED on a destructive op: if the probe can't verify whether the
                     // game is running, refuse rather than risk resetting over possibly-live files.
                     return new SafeClearResult(false,
-                        $"Couldn't verify whether {g.GameName} is running — close it and try again.", null,
+                        CoreText.Format("SafeClear_VerifyRunningFailed", g.GameName), null,
                         Array.Empty<string>(), Array.Empty<string>());
                 }
                 if (running)
-                    return new SafeClearResult(false, $"Close {g.GameName} before resetting the launcher.", null,
+                    return new SafeClearResult(false, CoreText.Format("SafeClear_CloseGame", g.GameName), null,
                         Array.Empty<string>(), Array.Empty<string>());
             }
             foreach (var g in games)
             {
                 var ctx = _provider.ContextFor(g);
                 if (!DriveReachable(ctx.GameRoot) || !DriveReachable(ctx.DataDir))
-                    return new SafeClearResult(false, $"{g.GameName}'s drive is unavailable — reconnect it and try again.",
+                    return new SafeClearResult(false, CoreText.Format("SafeClear_DriveUnavailable", g.GameName),
                         null, Array.Empty<string>(), Array.Empty<string>());
             }
             if (opts.CreateRestorePoint)
@@ -91,7 +91,7 @@ public sealed class RestorePointOrchestrator
                 var space = SpaceCheck.Require(_restorePointsRoot, payload);
                 if (!space.Ok)
                     return new SafeClearResult(false,
-                        $"Not enough free space: need ~{Gb(space.RequiredBytes)} GB, have {Gb(space.AvailableBytes)} GB on {space.VolumeRoot}.",
+                        CoreText.Format("RestorePoint_NotEnoughSpace", Gb(space.RequiredBytes), Gb(space.AvailableBytes), space.VolumeRoot),
                         null, Array.Empty<string>(), Array.Empty<string>());
             }
 
@@ -182,7 +182,7 @@ public sealed class RestorePointOrchestrator
                     plannedByGame.TryGetValue(g.Id, out var pm) ? pm : null,
                     turnOffsByGame.TryGetValue(g.Id, out var to) ? to : null);
                 foreach (var s in end.TurnOffSkips)
-                    warnings.Add($"{g.GameName}: \"{s.Name}\" is still active: {s.Reason}");
+                    warnings.Add(CoreText.Format("SafeClear_StillActive", g.GameName, s.Name, s.Text?.ShowOr(s.Reason) ?? s.Reason));
 
                 if (current is not null && to is { Count: > 0 })
                 {
@@ -193,8 +193,8 @@ public sealed class RestorePointOrchestrator
                         // The half-made copy is the launcher's own, inside its own archive: it goes, so the
                         // restore point holds only what its manifest describes.
                         try { var held = Path.Combine(gameArchiveDir, RestorePointEngine.HeldDirName); if (Directory.Exists(held)) Directory.Delete(held, recursive: true); } catch { }
-                        warnings.Add($"{g.GameName}: the turned-off mods couldn't be copied into the restore point ({e.Message}). "
-                            + $"They are still held in {ctx.DataDir}; keep that folder until you restore.");
+                        warnings.Add(CoreText.Format("SafeClear_CopyFailed", g.GameName, CoreTextArg.MessageOf(e)) + " "
+                            + CoreText.Format("SafeClear_StillHeld", ctx.DataDir));
                     }
                     var heldFiles = copies?.SelectMany(h => h.Files).ToList() ?? new List<MovedFile>();
                     var next = current with
@@ -219,10 +219,10 @@ public sealed class RestorePointOrchestrator
                         // so the restore point holds only what its manifest says.
                         try { var held = Path.Combine(gameArchiveDir, RestorePointEngine.HeldDirName); if (Directory.Exists(held)) Directory.Delete(held, recursive: true); } catch { }
                         if (copies is { Count: > 0 })
-                            warnings.Add($"{g.GameName}: the restore point's record of the copied mods couldn't be saved ({e.Message}). "
-                                + $"They are still held in {ctx.DataDir}; keep that folder until you restore.");
+                            warnings.Add(CoreText.Format("SafeClear_CopiedRecordNotSaved", g.GameName, CoreTextArg.MessageOf(e)) + " "
+                                + CoreText.Format("SafeClear_StillHeld", ctx.DataDir));
                         else
-                            warnings.Add($"{g.GameName}: the restore point's record couldn't be updated ({e.Message}).");
+                            warnings.Add(CoreText.Format("SafeClear_RecordNotUpdated", g.GameName, CoreTextArg.MessageOf(e)));
                     }
                 }
                 // Vanilla means vanilla: whatever is still in the game's mod-only folders (files no mod row
@@ -239,7 +239,7 @@ public sealed class RestorePointOrchestrator
                     try { plan = RestorePointEngine.PlanVanillaRemainder(ctx, end.TurnOffSkips, sealedFrameworks); }
                     catch (Exception e)
                     {
-                        warnings.Add($"{g.GameName}: 626 couldn't read the mod folders to clear what's left in them ({e.Message}). Nothing more was moved.");
+                        warnings.Add(CoreText.Format("SafeClear_RemainderUnreadable", g.GameName, CoreTextArg.MessageOf(e)));
                     }
                     if (plan is not null)
                     {
@@ -263,7 +263,7 @@ public sealed class RestorePointOrchestrator
                         }
                         catch (Exception e)
                         {
-                            warnings.Add($"{g.GameName}: the restore point's record of the files left in the mod folders couldn't be saved ({e.Message}), so 626 left them in place.");
+                            warnings.Add(CoreText.Format("SafeClear_RemainderRecordNotSaved", g.GameName, CoreTextArg.MessageOf(e)));
                         }
 
                         if (isRecorded && plan.Files.Count > 0)
@@ -289,10 +289,10 @@ public sealed class RestorePointOrchestrator
                                 {
                                     // The record still lists them; Restore finds each live with its recorded
                                     // content and leaves it. Only the sheet's "still in place" list is short.
-                                    warnings.Add($"{g.GameName}: the restore point's record couldn't be updated ({e.Message}).");
+                                    warnings.Add(CoreText.Format("SafeClear_RecordNotUpdated", g.GameName, CoreTextArg.MessageOf(e)));
                                 }
-                                warnings.Add($"{g.GameName}: {stayed.Count} file(s) in the mod folders couldn't be moved and are still in place, "
-                                    + $"e.g. {stayed[0].Path} ({stayed[0].Reason}).");
+                                warnings.Add(CoreText.Plural("SafeClear_FilesStayed", stayed.Count, g.GameName, stayed[0].Path,
+                                    stayed[0].Text?.ShowOr(stayed[0].Reason) ?? stayed[0].Reason));
                             }
                         }
                     }

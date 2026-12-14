@@ -177,6 +177,22 @@ RestorePoint_IdNotUsable	Couldn't save a restore point for {game.GameName}: its 
 RestorePoint_AlreadyExists	A restore point named {name} already exists, so 626 didn't save another.
 RestorePoint_NotEnoughSpace	Not enough free space: need ~{Gb(space.RequiredBytes)} GB, have {Gb(space.AvailableBytes)} GB on {space.VolumeRoot}.
 RestorePoint_CouldntSave	Couldn't save a restore point for {game.GameName}: {e.Message}
+SafeClear_VerifyRunningFailed	Couldn't verify whether {g.GameName} is running — close it and try again.
+SafeClear_CloseGame	Close {g.GameName} before resetting the launcher.
+SafeClear_DriveUnavailable	{g.GameName}'s drive is unavailable — reconnect it and try again.
+SafeClear_StillActive	{g.GameName}: \"{s.Name}\" is still active: {s.Reason}
+SafeClear_CopyFailed	{g.GameName}: the turned-off mods couldn't be copied into the restore point ({e.Message}).
+SafeClear_StillHeld	They are still held in {ctx.DataDir}; keep that folder until you restore.
+SafeClear_CopiedRecordNotSaved	{g.GameName}: the restore point's record of the copied mods couldn't be saved ({e.Message}).
+SafeClear_RecordNotUpdated	{g.GameName}: the restore point's record couldn't be updated ({e.Message}).
+SafeClear_RemainderUnreadable	{g.GameName}: 626 couldn't read the mod folders to clear what's left in them ({e.Message}). Nothing more was moved.
+SafeClear_RemainderRecordNotSaved	{g.GameName}: the restore point's record of the files left in the mod folders couldn't be saved ({e.Message}), so 626 left them in place.
+# SafeClearSummary.cs
+SafeClear_Summary_ResetComplete	Reset complete.
+SafeClear_Summary_NoRestorePoint	No restore point was created.
+SafeClear_Summary_SavedAt	Saved a restore point from {dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)}. Find it in Settings → Restore points.
+SafeClear_Summary_Saved	Saved a restore point. Find it in Settings → Restore points.
+SafeClear_Summary_RestoredHeading	Your setup is restored. A few things need a look:
 # RestorePointEngine.cs
 RestorePoint_ArchiveDirPopulated	Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.
 # PatchDayDetector.cs
