@@ -21,7 +21,12 @@ public sealed record StoredText(string Key,
     /// arguments don't fit the value. Never throws.</summary>
     public string ShowOr(string storedEnglish)
     {
-        if (!CoreText.Has(Count is null ? Key : Key + "_other")) return storedEnglish;
+        // Release builds return a missing key's NAME rather than throwing, so check the English form this count
+        // falls back to (the one Plural reads when the UI language's own form is absent) before formatting.
+        var needed = Count is { } c
+            ? Key + "_" + Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, c)
+            : Key;
+        if (!CoreText.Has(needed)) return storedEnglish;
         try { return Count is { } n ? CoreText.Plural(Key, n, Objects()) : CoreText.Format(Key, Objects()); }
         catch (Exception e) when (e is FormatException or KeyNotFoundException) { return storedEnglish; }
     }
