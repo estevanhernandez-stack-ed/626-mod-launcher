@@ -48,8 +48,6 @@ public static class Program
         });
     }
 
-    /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
-    /// (which shows its window), so this process should exit.</summary>
     // L3a: ICU is on for the App, so CurrentCulture would follow the Windows region. Pin both cultures to English
     // until L3b resolves the language setting (spec 2026-12-14-l3-app-mechanism-design). Never stops startup.
     private static void PinCultures()
@@ -68,6 +66,8 @@ public static class Program
         }
     }
 
+    /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
+    /// (which shows its window), so this process should exit.</summary>
     private static bool RedirectedToRunningInstance()
     {
         AppInstance main;

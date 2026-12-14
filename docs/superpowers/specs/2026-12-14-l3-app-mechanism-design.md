@@ -211,6 +211,12 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    Palworld backup names), 12 in all, and a fifth `"MMM d"` site (`KnownGood.cs:132`) moved to `CurrentCulture`. Three
    `"g"` stamps turn 12-hour: `RestoreJournal.cs:91`, `SavesDialog.xaml.cs:197` and `:353`. A Debug build started
    and closed cleanly on Neb; the Velopack and Store builds are a pending smoke.
+   Carries to L3b, from L3a's final review: under ICU, `CultureInfo.GetCultureInfo("xx-YY")` returns a made-up
+   culture instead of throwing, so the resolver needs its own test for an unknown tag; the pin's `try` does not
+   cover it. The pin test checks where `PinCultures()` sits, not what it does; L3b's bootstrap test should assert the
+   cultures it sets. About 8 display dates still format with the implicit culture (`SavesDialog.xaml.cs:270`, `:896`,
+   `:1360`, `OffBoardingHydrator.cs:208` and others). They render the same under `en-US`; name the culture when L3b
+   or L5 touches them.
 2. **L3b. The mechanism and the fences.**
    - Add the `language` key, `UiLanguage.Resolve`, the bootstrap, `Loc`, and an empty-but-real `Strings/en-US/Resources.resw`.
    - Pin the manifest and the trim list, and add the three-list test, the built-manifest workflow check and the
