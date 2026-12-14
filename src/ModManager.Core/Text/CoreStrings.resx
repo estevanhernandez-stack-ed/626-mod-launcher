@@ -574,4 +574,26 @@ Settings -&gt; Restore points.</value></data>
   <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>Installed at: {0}</value></data>
   <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>No install manifest for framework '{0}'.</value></data>
   <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>Couldn't parse manifest for '{0}'.</value></data>
+  <data name="LoaderIdentity_IsProduct" xml:space="preserve"><value>"{0}" is {1}.</value></data>
+  <data name="LoaderIdentity_ReShade" xml:space="preserve"><value>ReShade and any addons that ride on it will not load.</value></data>
+  <data name="LoaderIdentity_DlssEnabler" xml:space="preserve"><value>DLSS and frame generation will not be available.</value></data>
+  <data name="LoaderIdentity_AsiPlugins" xml:space="preserve"><value>Every .asi plugin in the game folder will not load.</value></data>
+  <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>Anything that rides on it will stop loading.</value></data>
+  <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>"{0}" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone — anything depending on it will stop loading.</value></data>
+  <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0} (loader)</value></data>
+  <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — mod loader</value></data>
+  <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>Loaded into the game by Windows on every start. 626 did not install this — several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.</value></data>
+  <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.</value></data>
+  <data name="BepInEx_DisabledCopyExists" xml:space="preserve"><value>"{0}" already has a disabled copy — resolve it first.</value></data>
+  <data name="Ue4ss_Desc_BpModLoader" xml:space="preserve"><value>Loads Blueprint (LogicMods) pak mods. Required for blueprint mods to load. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_BpmlGenericFunctions" xml:space="preserve"><value>Helper library used by the Blueprint Mod Loader. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleEnabler" xml:space="preserve"><value>Enables the in-game Unreal console. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleCommands" xml:space="preserve"><value>Adds extra UE4SS console commands. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_CheatManagerEnabler" xml:space="preserve"><value>Enables Unreal's CheatManager so cheat commands work. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LineTrace" xml:space="preserve"><value>Debug tool: line-traces to identify the object under your crosshair. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_SplitScreen" xml:space="preserve"><value>Enables local split-screen support. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Keybinds" xml:space="preserve"><value>UE4SS's built-in keybind registration. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>Debug tool: dumps actor data. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>Profiles Lua mod performance. Ships with UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>Shared Lua library imported by other UE4SS mods — not a standalone mod.</value></data>
 </root>

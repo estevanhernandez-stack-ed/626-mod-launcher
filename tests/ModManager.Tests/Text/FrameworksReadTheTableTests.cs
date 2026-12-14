@@ -1,5 +1,6 @@
 using ModManager.Core;
 using ModManager.Core.Frameworks;
+using ModManager.Core.LooseMods;
 using ModManager.Core.Persistence;
 using ModManager.Core.Text;
 
@@ -160,5 +161,81 @@ public class FrameworksReadTheTableTests
             Assert.ThrowsAny<CoreInvalidDataException>(() => FrameworkRegistry.Disable(data, "ghost")).Message);
         Assert.Equal("[Couldn't parse manifest for 'ghost'.]",
             Assert.ThrowsAny<CoreInvalidDataException>(() => FrameworkRegistry.Enable(data, "ghost")).Message);
+    }
+
+    // ---- LoaderIdentity, ProxyLoaderRows, Ue4ssBuiltins, BepInExPlugins -------------------------
+
+    [Fact]
+    public void LoaderIdentity_reads_the_table_on_every_branch()
+    {
+        // Review Focus 1: read once under invariant, then under a translated table. Not frozen at first touch.
+        var first = LoaderIdentity.Consequence("dxgi.dll", "ReShade");
+        Assert.DoesNotContain("[", first);
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        Assert.Equal("[\"dxgi.dll\" is ReShade.] [ReShade and any addons that ride on it will not load.]",
+            LoaderIdentity.Consequence("dxgi.dll", "ReShade"));
+        Assert.Equal("[\"version.dll\" is DLSS Enabler.] [DLSS and frame generation will not be available.]",
+            LoaderIdentity.Consequence("version.dll", "DLSS Enabler"));
+        Assert.Equal("[\"a.dll\" is Ultimate ASI Loader.] [Every .asi plugin in the game folder will not load.]",
+            LoaderIdentity.Consequence("a.dll", "Ultimate ASI Loader"));
+        Assert.Equal("[\"b.dll\" is ASI Loader.] [Every .asi plugin in the game folder will not load.]",
+            LoaderIdentity.Consequence("b.dll", "ASI Loader"));
+        Assert.Equal("[\"c.dll\" is REFramework.] [Anything that rides on it will stop loading.]",
+            LoaderIdentity.Consequence("c.dll", "REFramework"));
+        Assert.Equal("[\"version.dll\" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone " + Dash + " anything depending on it will stop loading.]",
+            LoaderIdentity.Consequence("version.dll", null));
+        Assert.Equal("[version.dll (loader)]", LoaderIdentity.Label("version.dll", null, null));
+        Assert.Equal("dxgi.dll " + Dash + " ReShade", LoaderIdentity.Label("dxgi.dll", "ReShade", null));
+    }
+
+    [Fact]
+    public void Proxy_loader_rows_read_the_table_and_known_names_survive()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var unknown = Assert.Single(ProxyLoaderRows.Build(new[] { "dinput8.dll" }, null, null));
+        Assert.Equal("[dinput8.dll " + Dash + " mod loader]", unknown.DisplayName);
+        Assert.Equal("[Loaded into the game by Windows on every start. 626 did not install this " + Dash + " several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.]",
+            unknown.Description);
+        var eml = Assert.Single(ProxyLoaderRows.Build(new[] { "dinput8.dll" }, null, null, new[] { "mod_loader_config.ini" }));
+        Assert.Equal("Elden Mod Loader (dinput8.dll)", eml.DisplayName);
+        Assert.Equal("[Elden Mod Loader " + Dash + " loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.]",
+            eml.Description);
+    }
+
+    [Fact]
+    public void Ue4ss_builtin_descriptions_read_the_table_and_a_later_language_applies()
+    {
+        // Review Focus 1.
+        var first = Ue4ssBuiltins.Lookup("ConsoleEnablerMod")!;
+        Assert.Equal("Enables the in-game Unreal console. Ships with UE4SS.", first.Description);
+
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var second = Ue4ssBuiltins.Lookup("ConsoleEnablerMod")!;
+        Assert.Equal("Console Enabler", second.Title);
+        Assert.Equal("[Enables the in-game Unreal console. Ships with UE4SS.]", second.Description);
+        foreach (var folder in new[] { "BPModLoaderMod", "BPML_GenericFunctions", "ConsoleCommandsMod", "CheatManagerEnablerMod",
+                     "LineTraceMod", "SplitScreenMod", "Keybinds", "ActorDumperMod", "jsbLuaProfilerMod", "shared" })
+        {
+            var d = Ue4ssBuiltins.Lookup(folder)!.Description;
+            Assert.StartsWith("[", d);
+            Assert.EndsWith("]", d);
+        }
+    }
+
+    [Fact]
+    public void BepInEx_the_disabled_copy_refusal_reads_the_table()
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        var d = TestSupport.TempDir("mmb-fw-bep-pseudo-");
+        File.WriteAllText(Path.Combine(d, "A.dll"), "NEW");
+        File.WriteAllText(Path.Combine(d, "A.dll.disabled"), "OLD");
+        var e = Assert.ThrowsAny<IOException>(() => BepInExPlugins.SetEnabled(d, "A", false));
+        Assert.Equal("[\"A\" already has a disabled copy " + Dash + " resolve it first.]", e.Message);
+        Assert.Equal("\"A\" already has a disabled copy " + Dash + " resolve it first.", CoreTextLog.English(e));
     }
 }

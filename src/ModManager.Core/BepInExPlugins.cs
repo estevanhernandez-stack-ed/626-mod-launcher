@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -47,7 +49,7 @@ public static class BepInExPlugins
         {
             if (File.Exists(dll))
             {
-                if (File.Exists(off)) throw new IOException($"\"{name}\" already has a disabled copy — resolve it first.");
+                if (File.Exists(off)) throw new CoreIOException("BepInEx_DisabledCopyExists", [name]);
                 File.Move(dll, off);
             }
         }

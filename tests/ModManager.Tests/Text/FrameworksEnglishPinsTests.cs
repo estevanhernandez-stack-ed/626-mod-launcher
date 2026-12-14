@@ -558,7 +558,7 @@ public class FrameworksEnglishPinsTests
     {
         var eml = Assert.Single(ProxyLoaderRows.Build(new[] { "dinput8.dll" }, null, null, new[] { "mod_loader_config.ini" }));
         Assert.Equal("Elden Mod Loader (dinput8.dll)", eml.DisplayName);
-        Assert.StartsWith("Elden Mod Loader " + Dash + " loaded into the game by Windows on every start, and what the mods here ride on.", eml.Description);
+        Assert.Equal("Elden Mod Loader " + Dash + " loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.", eml.Description);
         var reshade = Assert.Single(ProxyLoaderRows.Build(new[] { "dxgi.dll" }, null, null, new[] { "reshade-shaders" }));
         Assert.Equal("ReShade (dxgi.dll)", reshade.DisplayName);
     }

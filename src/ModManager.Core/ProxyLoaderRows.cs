@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core;
 
 /// <summary>
@@ -78,7 +80,7 @@ public static class ProxyLoaderRows
             {
                 Name = name,
                 Base = name,
-                DisplayName = known is null ? $"{name} — mod loader" : $"{known.Name} ({name})",
+                DisplayName = known is null ? CoreText.Format("ProxyLoader_Headline", name) : $"{known.Name} ({name})",
                 Class = "dll",
                 Location = LocationTag,
                 Files = new List<string> { name },
@@ -88,12 +90,8 @@ public static class ProxyLoaderRows
                 // Active means physically at the root, where the OS will load it. A held copy is off.
                 Enabled = active.Contains(name, StringComparer.OrdinalIgnoreCase),
                 Description = known is null
-                    ? "Loaded into the game by Windows on every start. 626 did not install this — several "
-                      + "different loaders ship under this filename, so it can't be named from the file "
-                      + "alone. Turning it off steps the file aside; mods that ride on it will stop loading."
-                    : $"{known.Name} — loaded into the game by Windows on every start, and what the mods "
-                      + "here ride on. 626 did not install this, so it isn't tracked for updates. Turning "
-                      + "it off steps the file aside; every mod that needs it will stop loading.",
+                    ? CoreText.Get("ProxyLoader_Description_Unknown")
+                    : CoreText.Format("ProxyLoader_Description_Known", known.Name),
             });
         }
         return rows;

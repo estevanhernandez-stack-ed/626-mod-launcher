@@ -1,7 +1,6 @@
 src/ModManager.Core/AppSettingsFile.cs	2
 src/ModManager.Core/ArchiveReader.cs	2
 src/ModManager.Core/BaseGameFiles.cs	3
-src/ModManager.Core/BepInExPlugins.cs	1
 src/ModManager.Core/BulkSnapshot.cs	2
 src/ModManager.Core/Catalog/KnownDirectInjectMod.cs	5
 src/ModManager.Core/CurseForgeClient.cs	1
@@ -25,7 +24,6 @@ src/ModManager.Core/LibraryCheck/LibraryCheckApply.cs	5
 src/ModManager.Core/LibraryCheck/LibraryChecker.cs	13
 src/ModManager.Core/LoadOrderSupport.cs	19
 src/ModManager.Core/LongOperationSlot.cs	2
-src/ModManager.Core/LooseMods/LoaderIdentity.cs	11
 src/ModManager.Core/LooseMods/LooseModScan.cs	4
 src/ModManager.Core/LooseMods/LooseRootListing.cs	3
 src/ModManager.Core/Manifest/EmbeddedGameManifest.cs	2
@@ -45,7 +43,6 @@ src/ModManager.Core/Plugins/PluginOrderRules.cs	2
 src/ModManager.Core/Plugins/PluginsTxt.cs	1
 src/ModManager.Core/Plugins/PluginsTxtFile.cs	1
 src/ModManager.Core/Plugins/PluginsTxtSync.cs	2
-src/ModManager.Core/ProxyLoaderRows.cs	7
 src/ModManager.Core/RealPath.cs	2
 src/ModManager.Core/ReforgedLaunch.cs	1
 src/ModManager.Core/RegistrationChange.cs	13
@@ -65,4 +62,3 @@ src/ModManager.Core/Transport/ProfileReport.cs	16
 src/ModManager.Core/Transport/ProfileRestore.cs	13
 src/ModManager.Core/Transport/SafeExtractPath.cs	1
 src/ModManager.Core/Transport/SaveBundle.cs	7
-src/ModManager.Core/Ue4ssBuiltins.cs	11

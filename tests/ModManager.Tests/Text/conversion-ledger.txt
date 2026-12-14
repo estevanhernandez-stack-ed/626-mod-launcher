@@ -468,3 +468,47 @@ FrameworkUsage_InstalledAt	Installed at: {installPath}
 FrameworkRegistry_NoManifest	No install manifest for framework '{frameworkId}'.
 # FrameworkRegistry.cs
 FrameworkRegistry_ParseFailed	Couldn't parse manifest for '{frameworkId}'.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_IsProduct	\"{fileName}\" is {p}.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_ReShade	ReShade and any addons that ride on it will not load.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_DlssEnabler	DLSS and frame generation will not be available.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_AsiPlugins	Every .asi plugin in the game folder will not load.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_NoGuess	Anything that rides on it will stop loading.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_Unidentified	\"{fileName}\" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone — anything depending on it will stop loading.
+# LooseMods/LoaderIdentity.cs
+LoaderIdentity_Label_Unknown	{name} (loader)
+# ProxyLoaderRows.cs
+ProxyLoader_Headline	{name} — mod loader
+# ProxyLoaderRows.cs
+ProxyLoader_Description_Unknown	Loaded into the game by Windows on every start. 626 did not install this — several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.
+# ProxyLoaderRows.cs
+ProxyLoader_Description_Known	{known.Name} — loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.
+# BepInExPlugins.cs
+BepInEx_DisabledCopyExists	\"{name}\" already has a disabled copy — resolve it first.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_BpModLoader	Loads Blueprint (LogicMods) pak mods. Required for blueprint mods to load. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_BpmlGenericFunctions	Helper library used by the Blueprint Mod Loader. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ConsoleEnabler	Enables the in-game Unreal console. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ConsoleCommands	Adds extra UE4SS console commands. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_CheatManagerEnabler	Enables Unreal's CheatManager so cheat commands work. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_LineTrace	Debug tool: line-traces to identify the object under your crosshair. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_SplitScreen	Enables local split-screen support. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_Keybinds	UE4SS's built-in keybind registration. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_ActorDumper	Debug tool: dumps actor data. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_LuaProfiler	Profiles Lua mod performance. Ships with UE4SS.
+# Ue4ssBuiltins.cs
+Ue4ss_Desc_Shared	Shared Lua library imported by other UE4SS mods — not a standalone mod.
