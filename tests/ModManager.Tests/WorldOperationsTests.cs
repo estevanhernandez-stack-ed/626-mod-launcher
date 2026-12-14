@@ -70,7 +70,7 @@ public class WorldOperationsTests
         var snaps = TestSupport.TempDir("wops-mix-snaps-");
         var fromW2 = SaveManager.BackupWorld(save, "w2", snaps, "w2s");
 
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SaveManager.RestoreWorld(fromW2.Path, save, "w1", snaps));
 
         Assert.Contains("different world", ex.Message);

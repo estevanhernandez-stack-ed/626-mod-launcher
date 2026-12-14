@@ -356,3 +356,25 @@ Identify_Downloads_Capped	Checked the first {checkedCount} of {archivesFound} ar
 Identify_Downloads_NoneMatchedCapped	None of those matched Nexus.
 # IdentifyRunReport.cs
 Identify_Downloads_NoneMatched	Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.
+# SaveManager.cs
+Saves_WorldFolderExists	A world folder called {id} already exists.
+# SaveManager.cs
+Saves_SnapshotOtherWorld	That snapshot belongs to a different world ({owner}). Restoring it here would replace {worldId} with somebody else's world.
+# SaveManager.cs
+Saves_Role_Joined	Someone else's world - your character only
+# SaveManager.cs
+Saves_Role_Started_other	You started this - {PlayerCount} characters have played here
+# SaveManager.cs
+Saves_Role_StartedOne	You started this - 1 character has played here
+# SaveManager.cs
+Saves_Role_Caveat	Palworld does not list this one - you reach it by joining the host.
+# SaveManager.cs
+Saves_CloneExists	A {targetExt} save already exists ({destName}). Snapshot it first if you want to replace it.
+# SaveManager.cs
+Saves_SnapshotOtherFolder	That snapshot was taken from {source}, not {intoDir}. Restoring it here would empty this folder and fill it with another folder's contents. Nothing was changed.
+# SaveManager.cs
+Saves_SnapshotOfAncestor	That snapshot looks like it was taken from a folder above {intoDir}: it holds {held} inside it. Restoring it here would empty this folder and unpack it one level too deep. Nothing was changed.
+# SaveWritePolicy.cs
+SaveWrite_EaNotice	Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+# SaveWritePolicy.cs
+SaveWrite_NothingChanged	Nothing was changed.

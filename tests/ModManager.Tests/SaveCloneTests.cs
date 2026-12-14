@@ -43,7 +43,7 @@ public class SaveCloneTests : IDisposable
     {
         File.WriteAllText(Path.Combine(_dir, "ER0000.co2"), "COOP-PROGRESS");
 
-        Assert.Throws<IOException>(() => SaveManager.CloneToType(_dir, "ER0000.sl2", ".co2"));
+        Assert.ThrowsAny<IOException>(() => SaveManager.CloneToType(_dir, "ER0000.sl2", ".co2"));
         Assert.Equal("COOP-PROGRESS", File.ReadAllText(Path.Combine(_dir, "ER0000.co2"))); // untouched
     }
 

@@ -133,7 +133,7 @@ public class SavesEnglishPinsTests
         var snaps = TestSupport.TempDir("pin-world-snaps-");
         var fromW2 = SaveManager.BackupWorld(save, "w2", snaps, "w2s");
 
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveManager.RestoreWorld(fromW2.Path, save, "w1", snaps));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.RestoreWorld(fromW2.Path, save, "w1", snaps));
 
         Assert.Equal("That snapshot belongs to a different world (w2). Restoring it here would replace w1 with somebody else's world.", ex.Message);
     }
@@ -145,7 +145,7 @@ public class SavesEnglishPinsTests
         File.WriteAllText(Path.Combine(dir, "ER0000.sl2"), "VANILLA");
         File.WriteAllText(Path.Combine(dir, "ER0000.co2"), "COOP");
 
-        var ex = Assert.Throws<IOException>(() => SaveManager.CloneToType(dir, "ER0000.sl2", ".co2"));
+        var ex = Assert.ThrowsAny<IOException>(() => SaveManager.CloneToType(dir, "ER0000.sl2", ".co2"));
 
         Assert.Equal("A .co2 save already exists (ER0000.co2). Snapshot it first if you want to replace it.", ex.Message);
     }
@@ -161,7 +161,7 @@ public class SavesEnglishPinsTests
         Directory.CreateDirectory(Path.Combine(profiles, "123", "RocksDB"));
         var ofProfiles = SaveManager.Backup(profiles, snaps, "old folder");
 
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveManager.Restore(ofProfiles.Path, saveDir, snaps));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.Restore(ofProfiles.Path, saveDir, snaps));
 
         Assert.Equal($"That snapshot was taken from {profiles}, not {saveDir}. Restoring it here would empty this folder and "
             + "fill it with another folder's contents. Nothing was changed.", ex.Message);
@@ -181,7 +181,7 @@ public class SavesEnglishPinsTests
         using (var zip = ZipFile.Open(legacy, ZipArchiveMode.Create))
             zip.CreateEntry(entry);
 
-        var ex = Assert.Throws<InvalidOperationException>(() => SaveManager.Restore(legacy, saveDir, snaps));
+        var ex = Assert.ThrowsAny<InvalidOperationException>(() => SaveManager.Restore(legacy, saveDir, snaps));
 
         Assert.Equal($"That snapshot looks like it was taken from a folder above {saveDir}: it holds {held} inside it. "
             + "Restoring it here would empty this folder and unpack it one level too deep. Nothing was changed.", ex.Message);

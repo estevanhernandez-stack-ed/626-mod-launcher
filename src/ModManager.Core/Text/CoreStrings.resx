@@ -507,4 +507,16 @@ Settings -&gt; Restore points.</value></data>
   <data name="Identify_Downloads_Capped" xml:space="preserve"><value>Checked the first {0} of {1} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
   <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>None of those matched Nexus.</value></data>
   <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.</value></data>
+  <data name="Saves_WorldFolderExists" xml:space="preserve"><value>A world folder called {0} already exists.</value></data>
+  <data name="Saves_SnapshotOtherWorld" xml:space="preserve"><value>That snapshot belongs to a different world ({0}). Restoring it here would replace {1} with somebody else's world.</value></data>
+  <data name="Saves_Role_Joined" xml:space="preserve"><value>Someone else's world - your character only</value></data>
+  <data name="Saves_Role_Started_one" xml:space="preserve"><value>You started this - {0} character has played here</value></data>
+  <data name="Saves_Role_Started_other" xml:space="preserve"><value>You started this - {0} characters have played here</value></data>
+  <data name="Saves_Role_StartedOne" xml:space="preserve"><value>You started this - 1 character has played here</value></data>
+  <data name="Saves_Role_Caveat" xml:space="preserve"><value>Palworld does not list this one - you reach it by joining the host.</value></data>
+  <data name="Saves_CloneExists" xml:space="preserve"><value>A {0} save already exists ({1}). Snapshot it first if you want to replace it.</value></data>
+  <data name="Saves_SnapshotOtherFolder" xml:space="preserve"><value>That snapshot was taken from {0}, not {1}. Restoring it here would empty this folder and fill it with another folder's contents. Nothing was changed.</value></data>
+  <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>That snapshot looks like it was taken from a folder above {0}: it holds {1} inside it. Restoring it here would empty this folder and unpack it one level too deep. Nothing was changed.</value></data>
+  <data name="SaveWrite_EaNotice" xml:space="preserve"><value>Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
 </root>

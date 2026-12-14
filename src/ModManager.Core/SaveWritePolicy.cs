@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using ModManager.Core.Transport;
 
 namespace ModManager.Core;
@@ -32,11 +33,10 @@ namespace ModManager.Core;
 public static class SaveWritePolicy
 {
     /// <summary>What the saves panel says up front for such a game, before anyone reaches for a write.</summary>
-    public const string EaNotice =
-        "Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.";
+    public static string EaNotice => CoreText.Get("SaveWrite_EaNotice");
 
     /// <summary>What a refused write says. Same sentence, plus the fact the player needs most.</summary>
-    public const string EaRefusal = EaNotice + " Nothing was changed.";
+    public static string EaRefusal => EaNotice + " " + CoreText.Get("SaveWrite_NothingChanged");
 
     /// <summary>Whether a new save write for this game must ask first: it is high ban-risk and the
     /// write-saves acknowledgment has not been given. The one check every save-write path consults (the

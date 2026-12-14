@@ -66,8 +66,6 @@ src/ModManager.Core/RegistrationRepairText.cs	18
 src/ModManager.Core/SaveEditor/FromSoft/Bnd4Reader.cs	12
 src/ModManager.Core/SaveEditor/FromSoft/EldenRingSave.cs	21
 src/ModManager.Core/SaveFolderSummary.cs	2
-src/ModManager.Core/SaveManager.cs	13
-src/ModManager.Core/SaveWritePolicy.cs	2
 src/ModManager.Core/SayWhatYouCanDo.cs	19
 src/ModManager.Core/SteamCdn.cs	4
 src/ModManager.Core/SteamInstall.cs	1

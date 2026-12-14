@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Globalization;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
@@ -104,7 +105,7 @@ public static partial class SaveManager
         var id = Guid.NewGuid().ToString("N").ToUpperInvariant();
         var dst = Path.Combine(saveDir, id);
         if (Directory.Exists(dst))
-            throw new InvalidOperationException($"A world folder called {id} already exists.");
+            throw new CoreInvalidOperationException("Saves_WorldFolderExists", [id]);
 
         Directory.CreateDirectory(dst);
         foreach (var dir in Directory.GetDirectories(src))
@@ -149,9 +150,7 @@ public static partial class SaveManager
 
         var owner = Path.GetFileName(Path.GetDirectoryName(snapshotZip) ?? "");
         if (!string.Equals(owner, worldId, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException(
-                $"That snapshot belongs to a different world ({owner}). Restoring it here would replace " +
-                $"{worldId} with somebody else's world.");
+            throw new CoreInvalidOperationException("Saves_SnapshotOtherWorld", [owner, worldId]);
 
         var worldDir = Path.Combine(saveDir, worldId);
         RequireSameSource(snapshotZip, worldDir);
@@ -208,9 +207,9 @@ public static partial class SaveManager
         /// </summary>
         public string RoleLabel => Role switch
         {
-            WorldRole.Joined => "Someone else's world - your character only",
-            _ when PlayerCount > 1 => $"You started this - {PlayerCount} characters have played here",
-            _ => "You started this - 1 character has played here",
+            WorldRole.Joined => CoreText.Get("Saves_Role_Joined"),
+            _ when PlayerCount > 1 => CoreText.Plural("Saves_Role_Started", PlayerCount),
+            _ => CoreText.Get("Saves_Role_StartedOne"),
         };
 
         /// <summary>
@@ -219,7 +218,7 @@ public static partial class SaveManager
         /// join the host's session. Empty for worlds the list does show.
         /// </summary>
         public string RoleCaveat => Role == WorldRole.Joined
-            ? "Palworld does not list this one - you reach it by joining the host."
+            ? CoreText.Get("Saves_Role_Caveat")
             : "";
     }
 
@@ -308,7 +307,7 @@ public static partial class SaveManager
         var destName = System.IO.Path.GetFileNameWithoutExtension(sourceFileName) + targetExt;
         var dest = System.IO.Path.Combine(saveDir, destName);
         if (File.Exists(dest) && !overwrite)
-            throw new IOException($"A {targetExt} save already exists ({destName}). Snapshot it first if you want to replace it.");
+            throw new CoreIOException("Saves_CloneExists", [targetExt, destName]);
         // Copy to a temp beside it, then rename over: the target is the old file or the new one, never a torn
         // 28 MB half of each when the disk fills or Steam Cloud holds the file mid-copy (same shape as AtomicJson).
         var tmp = dest + ".tmp-" + Environment.ProcessId;
@@ -400,9 +399,7 @@ public static partial class SaveManager
         if (!Directory.Exists(source)
             && string.Equals(Path.GetFileName(Normalize(source)), Path.GetFileName(Normalize(intoDir)), StringComparison.OrdinalIgnoreCase))
             return;
-        throw new InvalidOperationException(
-            $"That snapshot was taken from {source}, not {intoDir}. Restoring it here would empty this folder and "
-            + "fill it with another folder's contents. Nothing was changed.");
+        throw new CoreInvalidOperationException("Saves_SnapshotOtherFolder", [source, intoDir]);
     }
 
     /// <summary>A snapshot with no recorded folder can't be checked by name, but a snapshot of a folder ABOVE
@@ -430,10 +427,10 @@ public static partial class SaveManager
                     for (var k = 0; k < i && above; k++)
                         above = string.Equals(segs[k], path[path.Length - 1 - i + k], StringComparison.OrdinalIgnoreCase);
                     if (above)
-                        throw new InvalidOperationException(
-                            $"That snapshot looks like it was taken from a folder above {intoDir}: it holds "
-                            + $"{string.Join('/', segs.Take(i + 1))} inside it. Restoring it here would empty this folder and "
-                            + "unpack it one level too deep. Nothing was changed.");
+                    {
+                        var held = string.Join('/', segs.Take(i + 1));
+                        throw new CoreInvalidOperationException("Saves_SnapshotOfAncestor", [intoDir, held]);
+                    }
                 }
             }
         }
