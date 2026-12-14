@@ -227,8 +227,8 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      separators, the `", "` allowed lists, and `AppSettingsFile`'s marked Busy. Carried to L3: the "Re-detect" menu
      label named inside a Core sentence. Bugs found and left alone, each a behavior or copy change outside L2: the
      double "try again", raw `e.Message` on a failed data-folder move, `''` for an unset engine, the dropped Clobbered
-     tail, the lowercase extra-files fragment, and the write-only `WindowTitle`. The first six are filed as dashboard
-     tasks. `RegistryLockTests` also walks repo files, so it belongs with the tests left out of a Release
+     tail, the lowercase extra-files fragment, and the write-only `WindowTitle`. All but `WindowTitle` are filed as dashboard
+     tasks, with `Mb()`'s rounding. `RegistryLockTests` also walks repo files, so it belongs with the tests left out of a Release
      `--artifacts-path` run.
    - **7b. Launch** (~40): `LaunchOptions`, `LaunchVerification`, `HomePlay`, `LaunchScan`, `LaunchTargetPicker`,
      `LaunchStatus`, `LongOperationSlot`, `Stores/MicrosoftStoreInstall`.
