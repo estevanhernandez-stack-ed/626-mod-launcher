@@ -394,9 +394,7 @@ public class RestoreReadsTheTableTests : IDisposable
 
         var reason = await Refusal(fx, ts);
 
-        Assert.StartsWith("[This snapshot can't be restored safely: ", reason);
-        Assert.EndsWith(" Nothing was changed.]", reason);
-        Assert.Contains("../evil.dll", reason);
+        Assert.Equal("[This snapshot can't be restored safely: [Restore refused: framework file \"../evil.dll\" escapes the install root.] Nothing was changed.]", reason);
     }
 
     [Fact]

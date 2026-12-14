@@ -539,6 +539,16 @@ public class DiscoveryEnglishPinsTests
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Named = 1, DroppedNameMatches = 2 }));
 
     [Fact]
+    public void Identify_the_identify_note_alone_follows_the_count()
+        => Assert.Equal("Named 1 mod. I-note",
+            IdentifyRunReport.Summarize(new IdentifyRunOutcome { Named = 1, IdentifyNote = "I-note" }));
+
+    [Fact]
+    public void Identify_the_downloads_note_alone_follows_the_count()
+        => Assert.Equal("Named 1 mod. D-note",
+            IdentifyRunReport.Summarize(new IdentifyRunOutcome { Named = 1, DownloadsNote = "D-note" }));
+
+    [Fact]
     public void Identify_the_notes_are_appended_in_order()
         => Assert.Equal(
             "Adopted 1 mod. Your files were not moved. A-note 1 name match was skipped — that mod was already named earlier in this run. I-note D-note N-note Stopped early — run it again for the rest.",
