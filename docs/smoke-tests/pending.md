@@ -3291,5 +3291,5 @@ Core tests cover the returned failure and the lock (`RestoreFailureTests`); the 
 
 1. Safe Clear the game to vanilla, then tamper with the restore point: change one byte of a file under `restore-points\<timestamp>\games\<id>\vanilla-moved\` (same size).
 2. Settings > restore points > Restore, confirm. Expected: a "Restore failed" dialog reading "626 couldn't finish restoring your setup: Restore checksum mismatch on ... Some of it may already be back. Nothing in the restore point was changed, so you can try restoring it again." The window does not just freeze and thaw.
-3. Make a second throwaway clear, leave `safe-clear.lock` naming it (or kill 626 mid-reset), tamper the same way, and relaunch. Expected: the "A reset didn't finish" prompt, Restore, then the same "Restore failed" dialog, and the library still loads behind it.
+3. Make a second throwaway clear, leave `safe-clear.lock` naming it (or kill 626 mid-reset), tamper the same way, and relaunch. Expected: the "A reset didn't finish" prompt, Restore, then the same "Restore failed" dialog, and after OK the library loads.
 4. Repair the tampered file (or make a clean interrupted reset), relaunch, Restore. Expected: the restore succeeds and `safe-clear.lock` is gone. Relaunch again: no prompt.
