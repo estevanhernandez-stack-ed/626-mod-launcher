@@ -167,9 +167,16 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      strip shows English on a translated UI), the not-enough-space refusal's stored GB figures (English decimals when
      shown translated), and `RestorePoint_CouldntSave`, `Remainder_CouldntBeRead` and `Remainder_CouldntBeMoved` holding
      an inner message stored as English inside a translated sentence.
-   - **3b. Display-only refusals**: Safe Clear pre-flight and summary, restore, kind restore, prune, manifest
-     validation, replay and overlay reasons, `RestoreJournal`, `VanillaLaunch`, and the LOG and INTERNAL leftovers
-     (the inventory's §6 rows 6, 8, 9 and 10).
+   - **3b. Display-only refusals** (done, `docs/superpowers/plans/2026-12-13-l2-pr3b-display.md`): Safe Clear
+     pre-flight and summary, restore, kind restore, prune, manifest validation, replay and overlay reasons,
+     `RestoreJournal`, `VanillaLaunch`, and the LOG and INTERNAL leftovers (the inventory's §6 rows 6, 8, 9 and 10).
+     The fence stands at 639 lines in 95 files. Carried to L6: the "is not back on: " and "not back on: {reason}"
+     splices of a clause into a sentence (`RestorePoint_Kind_NoteLine` "{0}: {1}" included), names lists joined in
+     code in the grouped lines, `SafeClear_FilesStayed` and `Engine_Reason_FilesNoModClaims` whose `_one` and
+     `_other` both read "file(s)" (kept byte-identical), the capture refusal nested inside "Couldn't save your
+     current setup first" (`RefusedReason`, Orch:626), `VanillaLaunch`'s `RestoreAsync` paths (~147, ~170) embedding
+     `ex.Message` in a list joined in code, `TurnBackOn` passing `e.Message` / `o.Reason` as an opaque clause, and
+     the Safe Clear summary's date, still `yyyy-MM-dd HH:mm` in the invariant culture.
 4. **Discovery, identify, adoption, game shape** (~40), where the inline `n == 1 ? "" : "s"` plurals are, so
    `CoreText.Plural` gets its real workout.
 5. **Saves and save editor** (~35).
