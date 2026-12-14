@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Transport;
 
@@ -62,13 +63,11 @@ public static class PendingRestore
     public static string Hold(string archivePath, string gameId, string holdingDir)
     {
         var manifest = ProfileArchive.ReadManifest(archivePath)
-            ?? throw new InvalidOperationException(
-                "That file is not a 626 backup, or its description could not be read. Nothing was held.");
+            ?? throw new CoreInvalidOperationException("PendingRestore_NotABackup", []);
 
         var game = manifest.Games.FirstOrDefault(
             g => string.Equals(g.Game.Id, gameId, StringComparison.OrdinalIgnoreCase))
-            ?? throw new InvalidOperationException(
-                $"This backup does not contain {gameId}, so there is nothing to hold.");
+            ?? throw new CoreInvalidOperationException("PendingRestore_NotInBackup", [gameId]);
 
         Directory.CreateDirectory(holdingDir);
         var dest = PathFor(game.Game.Id, holdingDir);
@@ -206,15 +205,15 @@ public static class PendingRestore
     {
         var bits = new List<string>();
         if (held.ModFileCount > 0)
-            bits.Add($"{held.ModFileCount:N0} mod file{(held.ModFileCount == 1 ? "" : "s")}");
+            bits.Add(CoreText.Plural("PendingRestore_ModFiles", held.ModFileCount));
         if (held.SaveFileCount > 0)
-            bits.Add($"{held.SaveFileCount:N0} save file{(held.SaveFileCount == 1 ? "" : "s")}");
+            bits.Add(CoreText.Plural("PendingRestore_SaveFiles", held.SaveFileCount));
 
         return bits.Count switch
         {
-            0 => "Settings",                       // nothing but the launcher's own per-game data
+            0 => CoreText.Get("PendingRestore_Settings"),   // nothing but the launcher's own per-game data
             1 => bits[0],
-            _ => string.Join(" and ", bits),
+            _ => CoreText.Format("PendingRestore_Both", bits[0], bits[1]),
         };
     }
 }

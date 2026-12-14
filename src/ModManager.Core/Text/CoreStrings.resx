@@ -700,5 +700,30 @@ Settings -&gt; Restore points.</value></data>
   <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>not set up here yet</value></data>
   <data name="ProfileReport_DetailMissing_one" xml:space="preserve"><value>{0} mod not installed here</value></data>
   <data name="ProfileReport_DetailMissing_other" xml:space="preserve"><value>{0} mods not installed here</value></data>
+  <data name="ProfileRestore_NothingSelected" xml:space="preserve"><value>Nothing was selected, so nothing changed.</value></data>
+  <data name="ProfileRestore_NothingRestored" xml:space="preserve"><value>Nothing was restored.</value></data>
+  <data name="ProfileRestore_Restored_one" xml:space="preserve"><value>Restored {0} game — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Restored_other" xml:space="preserve"><value>Restored {0} games — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Relocated_one" xml:space="preserve"><value>{0} mod file came from a different folder than this machine uses, and went to the main mod folder.</value></data>
+  <data name="ProfileRestore_Relocated_other" xml:space="preserve"><value>{0} mod files came from a different folder than this machine uses, and went to the main mod folder.</value></data>
+  <data name="ProfileRestore_Skipped" xml:space="preserve"><value>{0} skipped: {1}.</value></data>
+  <data name="ProfileRestore_SkippedItem" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ProfileRestore_SkipNotInBackup" xml:space="preserve"><value>this backup does not contain that game</value></data>
+  <data name="ProfileRestore_SkipGameRunning" xml:space="preserve"><value>the game is running</value></data>
+  <data name="ProfileRestore_SkipNothingForParts" xml:space="preserve"><value>this backup holds nothing for the parts you chose</value></data>
+  <data name="ProfileRestore_NotABackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read. Nothing was changed.</value></data>
+  <data name="ProfileRestore_NewerFormat" xml:space="preserve"><value>This backup was made by a newer version of the launcher (format {0}). Update, then try again — nothing was changed.</value></data>
+  <data name="SaveBundle_NotABundle" xml:space="preserve"><value>That file is not a save bundle, or its description could not be read. Nothing was changed.</value></data>
+  <data name="SaveBundle_NewerFormat" xml:space="preserve"><value>This bundle was made by a newer version of the launcher (format {0}). Update, then try again - nothing was changed.</value></data>
+  <data name="SaveBundle_WrongGame" xml:space="preserve"><value>That bundle is a save for {0}. Restoring it here would replace a different game's save.</value></data>
+  <data name="PendingRestore_NotABackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read. Nothing was held.</value></data>
+  <data name="PendingRestore_NotInBackup" xml:space="preserve"><value>This backup does not contain {0}, so there is nothing to hold.</value></data>
+  <data name="PendingRestore_ModFiles_one" xml:space="preserve"><value>{0:N0} mod file</value></data>
+  <data name="PendingRestore_ModFiles_other" xml:space="preserve"><value>{0:N0} mod files</value></data>
+  <data name="PendingRestore_SaveFiles_one" xml:space="preserve"><value>{0:N0} save file</value></data>
+  <data name="PendingRestore_SaveFiles_other" xml:space="preserve"><value>{0:N0} save files</value></data>
+  <data name="PendingRestore_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="PendingRestore_Both" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="SafeExtract_Outside" xml:space="preserve"><value>This archive tries to write outside the folder it was given ({0}). Refused.</value></data>
   <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.</value></data>
 </root>

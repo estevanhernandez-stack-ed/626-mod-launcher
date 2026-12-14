@@ -118,7 +118,7 @@ public class PendingRestoreTests
     public void A_game_the_backup_does_not_hold_is_refused_rather_than_held_empty()
     {
         var held = TestSupport.TempDir("hold-absent-");
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => PendingRestore.Hold(Archive("hold-absent"), "elden-ring", held));
         Assert.Empty(PendingRestore.List(held));
     }

@@ -353,6 +353,20 @@ public class TransportEnglishPinsTests
             CoreText.Format("StateStrip_BackupDetail", PendingRestore.Describe(held)));
     }
 
+    [Fact]
+    public void PendingRestore_describe_is_pinned_for_each_part_singular_plural_settings_and_both()
+    {
+        static string D(int mods, int saves) => PendingRestore.Describe(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
+
+        Assert.Equal("Settings", D(0, 0));
+        Assert.Equal("1 mod file", D(1, 0));
+        Assert.Equal("1,000 mod files", D(1000, 0));
+        Assert.Equal("1 save file", D(0, 1));
+        Assert.Equal("79 save files", D(0, 79));
+        Assert.Equal("12 mod files and 79 save files", D(12, 79));
+        Assert.Equal("1 mod file and 1 save file", D(1, 1));
+    }
+
     // --- Themes.ContrastReport ------------------------------------------------------------------------
 
     private static Theme Murk()

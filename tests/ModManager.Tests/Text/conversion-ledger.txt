@@ -622,3 +622,25 @@ ProfileReport_DetailNothing	nothing
 ProfileReport_DetailNotHere	not set up here yet
 # PersonalDataScan.cs
 PersonalData_SteamAccountId	It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.
+# ProfileRestore.cs
+ProfileRestore_NothingSelected	Nothing was selected, so nothing changed.
+# ProfileRestore.cs
+ProfileRestore_NothingRestored	Nothing was restored.
+# ProfileRestore.cs
+ProfileRestore_NotABackup	That file is not a 626 backup, or its description could not be read. Nothing was changed.
+# ProfileRestore.cs
+ProfileRestore_SkipNotInBackup	this backup does not contain that game
+# ProfileRestore.cs
+ProfileRestore_SkipGameRunning	the game is running
+# ProfileRestore.cs
+ProfileRestore_SkipNothingForParts	this backup holds nothing for the parts you chose
+# SaveBundle.cs
+SaveBundle_NotABundle	That file is not a save bundle, or its description could not be read. Nothing was changed.
+# PendingRestore.cs
+PendingRestore_NotABackup	That file is not a 626 backup, or its description could not be read. Nothing was held.
+# PendingRestore.cs
+PendingRestore_NotInBackup	This backup does not contain {gameId}, so there is nothing to hold.
+# PendingRestore.cs
+PendingRestore_Settings	Settings
+# SafeExtractPath.cs
+SafeExtract_Outside	This archive tries to write outside the folder it was given ({relativeEntry}). Refused.

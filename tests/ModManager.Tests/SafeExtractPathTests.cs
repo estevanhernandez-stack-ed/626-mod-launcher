@@ -28,17 +28,17 @@ public class SafeExtractPathTests
     [Fact]
     public void The_ordinary_traversal_shapes_are_refused()
     {
-        Assert.Throws<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "../escaped.txt"));
-        Assert.Throws<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "../../../escaped.txt"));
-        Assert.Throws<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "W1/../../escaped.txt"));
+        Assert.ThrowsAny<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "../escaped.txt"));
+        Assert.ThrowsAny<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "../../../escaped.txt"));
+        Assert.ThrowsAny<InvalidOperationException>(() => SafeExtractPath.ResolveOrThrow(Root, "W1/../../escaped.txt"));
     }
 
     [Fact]
     public void An_absolute_entry_cannot_choose_its_own_destination()
     {
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => SafeExtractPath.ResolveOrThrow(Root, @"C:\Windows\System32\evil.dll"));
-        Assert.Throws<InvalidOperationException>(
+        Assert.ThrowsAny<InvalidOperationException>(
             () => SafeExtractPath.ResolveOrThrow(Root, @"\server\share\evil.dll"));
     }
 
@@ -57,7 +57,7 @@ public class SafeExtractPathTests
     public void The_refusal_names_the_ENTRY_not_the_resolved_path()
     {
         // The resolved path is the attacker's choice; echoing it into a UI is its own small gift.
-        var ex = Assert.Throws<InvalidOperationException>(
+        var ex = Assert.ThrowsAny<InvalidOperationException>(
             () => SafeExtractPath.ResolveOrThrow(Root, "../../escaped.txt"));
 
         Assert.Contains("../../escaped.txt", ex.Message);

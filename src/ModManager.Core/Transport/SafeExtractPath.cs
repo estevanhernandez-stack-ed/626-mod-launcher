@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+
 namespace ModManager.Core.Transport;
 
 /// <summary>
@@ -46,8 +48,7 @@ public static class SafeExtractPath
     {
         var dest = Path.GetFullPath(Path.Combine(Path.GetFullPath(root), relativeEntry));
         if (!IsInside(root, dest))
-            throw new InvalidOperationException(
-                $"This archive tries to write outside the folder it was given ({relativeEntry}). Refused.");
+            throw new CoreInvalidOperationException("SafeExtract_Outside", [relativeEntry]);
         return dest;
     }
 }

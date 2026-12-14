@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO.Compression;
 using ModManager.Core;
 using ModManager.Core.Text;
 using ModManager.Core.Transport;
@@ -119,5 +120,183 @@ public class TransportReadsTheTableTests
             "[It also carries your Steam account id (steam_autocloud.vdf), which is how Steam tracks cloud saves. "
             + "That is fine for moving between your own machines - but it does identify you, so this is not a file to post publicly.]",
             PersonalDataScan.MessageFor([new BundleNotice("Saves/steam_autocloud.vdf", "steam-account-id")]));
+    }
+
+    // --- RestoreResult.Summary -------------------------------------------------------------------------
+
+    private const string Dash = "\u2014";
+
+    private static RestoreOutcome Did(string id, int files, long bytes, int relocated = 0)
+        => new(id, RestoreParts.Saves, files, bytes, false) { RelocatedModFiles = relocated };
+
+    private static string SummaryPseudo(params RestoreOutcome[] games)
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        return new RestoreResult { Games = games }.Summary;
+    }
+
+    private static RestoreOutcome SkipOf(string id, RestoreParts parts, int files, string? reason)
+        => new(id, parts, files, 0, false, reason);
+
+    [Fact]
+    public void Summary_nothing_selected_and_nothing_restored_read_whole_keys()
+    {
+        Assert.Equal("[Nothing was selected, so nothing changed.]", SummaryPseudo());
+        Assert.Equal($"[Nothing was restored.] [1 skipped: [elden-ring {Dash} the game is running].]",
+            SummaryPseudo(SkipOf("elden-ring", RestoreParts.None, 0, "the game is running")));
+    }
+
+    [Fact]
+    public void Summary_restored_one_and_two_games_bracket_the_head_with_the_file_phrase_inside()
+    {
+        Assert.Equal($"[Restored 1 game {Dash} [1 file] (512 B).]", SummaryPseudo(Did("palworld", 1, 512)));
+        Assert.Equal($"[Restored 2 games {Dash} [1,000 files] (2 KB).]", SummaryPseudo(Did("a", 500, 1024), Did("b", 500, 1024)));
+    }
+
+    [Fact]
+    public void Summary_relocated_reads_the_plural_family_joined_with_a_space_in_code()
+    {
+        Assert.Equal($"[Restored 1 game {Dash} [3 files] (1.5 KB).] [1 mod file came from a different folder than this machine uses, and went to the main mod folder.]",
+            SummaryPseudo(Did("a", 3, 1536, relocated: 1)));
+        Assert.Equal($"[Restored 1 game {Dash} [3 files] (1.5 KB).] [2 mod files came from a different folder than this machine uses, and went to the main mod folder.]",
+            SummaryPseudo(Did("a", 3, 1536, relocated: 2)));
+    }
+
+    [Fact]
+    public void Summary_skipped_list_brackets_the_list_and_each_item_and_joins_with_a_semicolon_in_code()
+        => Assert.Equal(
+            $"[Restored 1 game {Dash} [1 file] (512 B).] [3 skipped: [elden-ring {Dash} this backup does not contain that game]; "
+            + $"[windrose {Dash} this backup holds nothing for the parts you chose]; [palworld2 {Dash} the game is running].]",
+            SummaryPseudo(Did("palworld", 1, 512),
+                SkipOf("elden-ring", RestoreParts.None, 0, "this backup does not contain that game"),
+                SkipOf("windrose", RestoreParts.None, 0, "this backup holds nothing for the parts you chose"),
+                SkipOf("palworld2", RestoreParts.None, 0, "the game is running")));
+
+    // The reasons are resolved when the outcome is built: a real Restore run under the pseudo table.
+    private static string ZipWith(string ext, string manifestJson)
+    {
+        var path = Path.Combine(TestSupport.TempDir("trt-zip-"), "x" + ext);
+        using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
+        using var w = new StreamWriter(zip.CreateEntry(ext == SaveBundle.Extension ? SaveBundle.ManifestEntry : ProfileArchive.ManifestEntry).Open());
+        w.Write(manifestJson);
+        return path;
+    }
+
+    private static string Junk(string ext)
+    {
+        var path = Path.Combine(TestSupport.TempDir("trt-junk-"), "junk" + ext);
+        File.WriteAllText(path, "not a zip");
+        return path;
+    }
+
+    [Fact]
+    public void Restore_resolves_the_skip_reasons_through_the_table_when_the_outcome_is_built()
+    {
+        var archive = ZipWith(ProfileArchive.Extension,
+            """{"archiveVersion":2,"games":[{"game":{"id":"palworld"}},{"game":{"id":"windrose"}}]}""");
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+
+        var result = ProfileRestore.Restore(archive,
+        [
+            new RestoreRequest("elden-ring", RestoreParts.Saves),
+            new RestoreRequest("palworld", RestoreParts.Saves),
+            new RestoreRequest("windrose", RestoreParts.Saves, SaveDir: TestSupport.TempDir("trt-save-")),
+        ], id => id == "palworld");
+
+        Assert.Equal("[this backup does not contain that game]", result.Games[0].Skipped);
+        Assert.Equal("[the game is running]", result.Games[1].Skipped);
+        Assert.Equal("[this backup holds nothing for the parts you chose]", result.Games[2].Skipped);
+        Assert.Equal(
+            $"[Nothing was restored.] [3 skipped: [elden-ring {Dash} [this backup does not contain that game]]; "
+            + $"[palworld {Dash} [the game is running]]; [windrose {Dash} [this backup holds nothing for the parts you chose]].]",
+            result.Summary);
+    }
+
+    // --- Thrown sentences ---------------------------------------------------------------------------------
+
+    private const string Suffix = "[If it keeps happening, try again after a Refresh.]";
+
+    private static void AssertThrownPseudo(Func<object?> act, string english)
+    {
+        InvalidOperationException ex;
+        using (var table = CoreText.UseTable(new PseudoTable()))
+        using (var _ = new UiCultureScope("de-DE"))
+        {
+            ex = Assert.ThrowsAny<InvalidOperationException>(act);
+            Assert.IsAssignableFrom<ICoreText>(ex);
+            Assert.Equal("[" + english + "]", ex.Message);
+            Assert.Equal("[" + english + "]. " + Suffix, ErrorRemedy.Describe(ex));
+            Assert.Equal(english, CoreTextLog.English(ex));
+        }
+        // Back in plain English: the stored parts still read English.
+        Assert.Equal(english, ((ICoreText)ex).EnglishMessage);
+    }
+
+    [Fact]
+    public void ProfileRestore_refusals_read_the_table()
+    {
+        AssertThrownPseudo(
+            () => ProfileRestore.Restore(Junk(ProfileArchive.Extension), [], _ => false),
+            "That file is not a 626 backup, or its description could not be read. Nothing was changed.");
+        AssertThrownPseudo(
+            () => ProfileRestore.Restore(ZipWith(ProfileArchive.Extension, """{"archiveVersion":99,"games":[]}"""), [], _ => false),
+            $"This backup was made by a newer version of the launcher (format 99). Update, then try again {Dash} nothing was changed.");
+    }
+
+    [Fact]
+    public void SaveBundle_refusals_read_the_table()
+    {
+        AssertThrownPseudo(
+            () => SaveBundle.Restore(Junk(SaveBundle.Extension), TestSupport.TempDir("trt-d1-"), TestSupport.TempDir("trt-s1-"), "palworld"),
+            "That file is not a save bundle, or its description could not be read. Nothing was changed.");
+        AssertThrownPseudo(
+            () => SaveBundle.Restore(ZipWith(SaveBundle.Extension, """{"bundleVersion":99,"game":{"id":"palworld"}}"""),
+                TestSupport.TempDir("trt-d2-"), TestSupport.TempDir("trt-s2-"), "palworld"),
+            "This bundle was made by a newer version of the launcher (format 99). Update, then try again - nothing was changed.");
+        AssertThrownPseudo(
+            () => SaveBundle.Restore(ZipWith(SaveBundle.Extension, """{"bundleVersion":1,"game":{"id":"palworld","name":"Palworld"}}"""),
+                TestSupport.TempDir("trt-d3-"), TestSupport.TempDir("trt-s3-"), "elden-ring"),
+            "That bundle is a save for Palworld. Restoring it here would replace a different game's save.");
+    }
+
+    [Fact]
+    public void PendingRestore_hold_refusals_read_the_table()
+    {
+        AssertThrownPseudo(
+            () => PendingRestore.Hold(Junk(ProfileArchive.Extension), "palworld", TestSupport.TempDir("trt-h1-")),
+            "That file is not a 626 backup, or its description could not be read. Nothing was held.");
+        AssertThrownPseudo(
+            () => PendingRestore.Hold(
+                ZipWith(ProfileArchive.Extension, """{"archiveVersion":1,"games":[{"game":{"id":"palworld"}}]}"""),
+                "elden-ring", TestSupport.TempDir("trt-h2-")),
+            "This backup does not contain elden-ring, so there is nothing to hold.");
+    }
+
+    [Fact]
+    public void SafeExtractPath_refusal_reads_the_table()
+        => AssertThrownPseudo(
+            () => SafeExtractPath.ResolveOrThrow(TestSupport.TempDir("trt-sep-"), "../../escaped.txt"),
+            "This archive tries to write outside the folder it was given (../../escaped.txt). Refused.");
+
+    // --- PendingRestore.Describe ----------------------------------------------------------------------------
+
+    private static string DescribePseudo(int mods, int saves)
+    {
+        using var table = CoreText.UseTable(new PseudoTable());
+        using var _ = new UiCultureScope("de-DE");
+        return PendingRestore.Describe(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
+    }
+
+    [Fact]
+    public void PendingRestore_describe_reads_each_part_and_joins_two_with_the_both_key()
+    {
+        Assert.Equal("[Settings]", DescribePseudo(0, 0));
+        Assert.Equal("[1 mod file]", DescribePseudo(1, 0));
+        Assert.Equal("[1,000 mod files]", DescribePseudo(1000, 0));
+        Assert.Equal("[1 save file]", DescribePseudo(0, 1));
+        Assert.Equal("[79 save files]", DescribePseudo(0, 79));
+        Assert.Equal("[[12 mod files] and [79 save files]]", DescribePseudo(12, 79));
     }
 }

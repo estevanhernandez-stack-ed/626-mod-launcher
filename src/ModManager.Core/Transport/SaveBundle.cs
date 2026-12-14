@@ -1,6 +1,7 @@
 using System.IO.Compression;
 using System.Text.Json;
 using ModManager.Core.Nexus;
+using ModManager.Core.Text;
 
 namespace ModManager.Core.Transport;
 
@@ -266,19 +267,14 @@ public static class SaveBundle
                                             string gameId, string prefix = "")
     {
         var manifest = ReadManifest(bundlePath, prefix)
-            ?? throw new InvalidOperationException(
-                "That file is not a save bundle, or its description could not be read. Nothing was changed.");
+            ?? throw new CoreInvalidOperationException("SaveBundle_NotABundle", []);
 
         if (manifest.BundleVersion > CurrentVersion)
-            throw new InvalidOperationException(
-                $"This bundle was made by a newer version of the launcher (format {manifest.BundleVersion}). " +
-                "Update, then try again - nothing was changed.");
+            throw new CoreInvalidOperationException("SaveBundle_NewerFormat", [manifest.BundleVersion]);
 
         if (!string.IsNullOrEmpty(manifest.Game.Id)
             && !string.Equals(manifest.Game.Id, gameId, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException(
-                $"That bundle is a save for {manifest.Game.Name ?? manifest.Game.Id}. Restoring it here " +
-                "would replace a different game's save.");
+            throw new CoreInvalidOperationException("SaveBundle_WrongGame", [manifest.Game.Name ?? manifest.Game.Id]);
 
         Directory.CreateDirectory(saveDir);
         if (Directory.EnumerateFileSystemEntries(saveDir).Any())
