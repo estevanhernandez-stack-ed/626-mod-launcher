@@ -166,4 +166,11 @@ The string-contains assertion is what protects you — without it, the round-tri
   `StoredTextTests.ClearSkip_text_round_trips_as_camelCase_and_is_omitted_when_null` and
   `StoredTextTests.RestorePointErrorText_round_trips_as_camelCase_and_is_omitted_when_null`
 
+- `SaveBundleManifest` bundle.json inside a `.626save` (`src/ModManager.Core/Transport/SaveBundle.cs`; covered by
+  `SaveBundleTests.The_manifest_is_camelCase_on_disk`)
+- `ProfileArchiveManifest`, the profile archive's manifest (`src/ModManager.Core/Transport/ProfileArchive.cs`; covered by
+  `ProfileArchiveTests.The_manifest_is_readable_without_extracting_and_is_camelCase_on_disk`)
+- `held.json`, a held backup's stamp `{ heldUtc }` (`src/ModManager.Core/Transport/PendingRestore.cs`, camelCase options;
+  no test asserts its key case yet)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
