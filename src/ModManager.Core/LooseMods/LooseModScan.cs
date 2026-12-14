@@ -58,7 +58,7 @@ public static class LooseModScan
             var evidence = LoaderIdentity.Identified(product)
                 ? $"{LoaderIdentity.Label(hit, product, version)} — a loader in the game root"
                 : "proxy loader DLL in game root";
-            mods.Add(new DirectInjectMod(Path.GetFileNameWithoutExtension(hit) + " (ASI loader)",
+            mods.Add(new DirectInjectMod(Path.GetFileNameWithoutExtension(hit) + " (ASI loader)", // not-prose: part of the row name, persisted as the holding folder and matched by the agent
                 "loader", evidence, new List<string> { hit }));
         }
 

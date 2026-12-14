@@ -43,7 +43,7 @@ public static class BaseGameFiles
     };
 
     // Starfield's own update masters (SFBGS003.esm, SFBGS004.esm, ...).
-    private static readonly Regex StarfieldUpdateMaster = new(@"^SFBGS[^.\\/]*\.esm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+    private static readonly Regex StarfieldUpdateMaster = new(@"^SFBGS[^.\\/]*\.esm$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant); // not-prose: a regex
 
     // Fallout 3 and New Vegas name their base archives "Fallout - Meshes.bsa", after no master at all. Only
     // honoured in a folder that holds one of those games' masters (FalloutArchivesApply).
