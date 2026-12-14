@@ -19,7 +19,7 @@ public static class Intake
     public static string ClassifyDrop(string filePath, IEnumerable<string>? exts)
     {
         var lower = filePath.ToLowerInvariant();
-        if (ArchiveExtensions.Any(a => lower.EndsWith(a))) return "zip";
+        if (ArchiveExtensions.Any(a => lower.EndsWith(a, StringComparison.Ordinal))) return "zip";
         var dot = lower.LastIndexOf('.');
         var ext = dot >= 0 ? lower[(dot + 1)..] : lower;
         var set = (exts ?? Enumerable.Empty<string>()).Select(e => e.ToLowerInvariant());

@@ -68,7 +68,7 @@ public static class Ue4ssLuaInstaller
                 // SafeRelative returns null for a directory entry OR an unsafe (traversal/absolute) path.
                 // An unsafe entry that IS inside the mod's wrapper must abort the whole install; an entry
                 // outside the wrapper (a stray sibling) is simply not part of the mod, so skip it.
-                if (insideWrapper && !norm.EndsWith("/"))
+                if (insideWrapper && !norm.EndsWith('/'))
                     throw new CoreInvalidOperationException("Ue4ssLua_EntryUnsafe", [name]);
                 continue;
             }

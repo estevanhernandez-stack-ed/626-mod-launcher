@@ -1981,7 +1981,7 @@ public static class Scanner
     public static Task DeleteProfileAsync(string name, GameContext c) { DeleteProfile(name, c); return Task.CompletedTask; }
 
     private static IReadOnlyList<string> ListProfiles(GameContext c)
-        => SafeReadFiles(c.ProfilesDir).Where(n => n.EndsWith(".json")).Select(n => n[..^".json".Length]).ToList();
+        => SafeReadFiles(c.ProfilesDir).Where(n => n.EndsWith(".json", StringComparison.Ordinal)).Select(n => n[..^".json".Length]).ToList();
 
     private static void SaveProfile(string name, GameContext c)
     {

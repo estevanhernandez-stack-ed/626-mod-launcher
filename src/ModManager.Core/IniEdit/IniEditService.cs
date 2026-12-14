@@ -44,7 +44,7 @@ public static class IniEditService
         // Prune older backups for THIS INI. OrderByDescending on the path puts the
         // newest timestamp first; Skip(10) selects the older ones to delete.
         var stale = Directory.GetFiles(bakDir, $"{iniName}.*.bak")
-            .OrderByDescending(f => f)
+            .OrderByDescending(f => f, StringComparer.Ordinal)
             .Skip(MaxBackupsPerFile)
             .ToList();
         foreach (var path in stale)
@@ -60,7 +60,7 @@ public static class IniEditService
 
         var iniName = Path.GetFileName(iniPath);
         var mostRecent = Directory.GetFiles(bakDir, $"{iniName}.*.bak")
-            .OrderByDescending(f => f)
+            .OrderByDescending(f => f, StringComparer.Ordinal)
             .FirstOrDefault();
 
         return mostRecent is null ? null : File.ReadAllText(mostRecent);

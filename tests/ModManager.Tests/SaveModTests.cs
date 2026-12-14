@@ -208,6 +208,20 @@ public class SaveModTests : IDisposable
         Assert.Equal("GAME-OWNED", File.ReadAllText(Path.Combine(prof, "RocksDB_v2", "sacred.db")));
     }
 
+    // L3a: under ICU a linguistic EndsWith("/") ignores a zero-width tail and would drop this entry as a directory.
+    // It is a file, and it lands like any other.
+    [Fact]
+    public void Install_does_not_read_a_zero_width_tail_as_a_directory_entry()
+    {
+        var prof = MakeSaveTree(version: "0.10.0");
+        var zip = MakeZip("zw.zip", ($"Worlds/{Guid32}/level.db", "WORLD-DATA"), ($"Worlds/{Guid32}/\u200B", "ZW"));
+
+        SaveModInstaller.InstallWorld(Profiles, Snaps, Store, zip, Guid32, null, null);
+
+        var worldDir = Path.Combine(prof, "RocksDB", "0.10.0", "Worlds", Guid32);
+        Assert.Equal("ZW", File.ReadAllText(Path.Combine(worldDir, "\u200B")));
+    }
+
     [Fact]
     public void Install_refuses_zip_slip_entries_but_lands_safe_ones()
     {

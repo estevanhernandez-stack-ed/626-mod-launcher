@@ -64,14 +64,14 @@ public static class LuaScan
         // toKey is slot-injected as raw Lua — refuse anything that isn't a plain identifier so a
         // fat-fingered or pasted value (e.g. "F3); evil()") can't corrupt the script.
         if (string.IsNullOrEmpty(toKey) || !KeyIdentRe.IsMatch(toKey)) return lua;
-        var want = fromMods.Select(m => m.ToUpperInvariant()).OrderBy(x => x).ToList();
+        var want = fromMods.Select(m => m.ToUpperInvariant()).OrderBy(x => x, StringComparer.Ordinal).ToList();
         foreach (Match m in KeyBindRe.Matches(lua))
         {
             if (!string.Equals(m.Groups[1].Value, fromKey, StringComparison.OrdinalIgnoreCase)) continue;
             var mods = new List<string>();
             if (m.Groups[2].Success)
                 foreach (Match mm in ModRe.Matches(m.Groups[2].Value)) mods.Add(mm.Groups[1].Value.ToUpperInvariant());
-            if (!want.SequenceEqual(mods.OrderBy(x => x))) continue;
+            if (!want.SequenceEqual(mods.OrderBy(x => x, StringComparer.Ordinal))) continue;
             // Replace the "Key.{from}" inside this match only.
             var keyTokenStart = m.Index + m.Value.IndexOf("Key." + m.Groups[1].Value, StringComparison.Ordinal);
             var keyToken = "Key." + m.Groups[1].Value;
