@@ -1,4 +1,5 @@
 using ModManager.Core;
+using ModManager.Core.LooseMods;
 using ModManager.Core.Text;
 
 namespace ModManager.Tests.Text;
@@ -6,7 +7,7 @@ namespace ModManager.Tests.Text;
 /// <summary>Under the pseudo table every sentence a mod row says comes back wrapped: proof it reads CoreStrings, not a
 /// literal. Data the caller passes in (a folder, a mod name, a path) is never wrapped on its own, only the sentence
 /// around it. Organised by surface: the "also in" line and its tooltip first.</summary>
-public class ModRowsReadTheTableTests
+public class ModRowsReadTheTableTests : IDisposable
 {
     private static readonly string[] None = [];
     private static readonly HeldTree[] NoHeld = [];
@@ -148,5 +149,177 @@ public class ModRowsReadTheTableTests
         var unreadable = Pseudo(() => ModTreesText.LeftoverStatus("Cool Mod", new TreeLeftover("disabled-trees/Cool", false)));
         Assert.Equal("[Cool Mod is on, but 626 couldn't read disabled-trees/Cool to check for leftover files.]",
             unreadable);
+    }
+
+    // ---- library rows, loose rows and "Detected:" (fixtures follow ModRowsEnglishPinsTests) ----
+
+    private const string Dash = "—";   // em-dash
+
+    private readonly string _sandbox = Path.Combine(Path.GetTempPath(), "mmb-rowtable-" + Guid.NewGuid().ToString("N"));
+    private string GameRootDir => Path.Combine(_sandbox, "game");
+    private string DataDirPath => Path.Combine(_sandbox, "data");
+    private string ModsDir => Path.Combine(GameRootDir, "scripts");
+
+    public ModRowsReadTheTableTests()
+    {
+        Directory.CreateDirectory(Path.Combine(_sandbox, "game", "scripts"));
+        Directory.CreateDirectory(Path.Combine(_sandbox, "data", "disabled"));
+    }
+
+    public void Dispose() { try { Directory.Delete(_sandbox, true); } catch { } }
+
+    private GameEntry LibGame() => new()
+    {
+        Id = "rowtable",
+        Engine = "custom",
+        GameRoot = GameRootDir,
+        DataDir = DataDirPath,
+        FileExtensions = new[] { "lua" },
+        ModLocations = new[] { new ModLocation("mods", "Mods", "scripts") },
+    };
+
+    private void Library(string name)
+    {
+        Directory.CreateDirectory(Path.Combine(ModsDir, name));
+        File.WriteAllText(Path.Combine(ModsDir, name, "init.lua"), "-- library");
+    }
+
+    private void EnabledDependent(string name, string library)
+        => File.WriteAllText(Path.Combine(ModsDir, name + ".lua"), $@"local c = require(""{library}"")");
+
+    private void DisabledDependent(string name, string library)
+    {
+        var dir = Path.Combine(DataDirPath, "disabled", name);
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, name + ".lua"), $@"local c = require(""{library}"")");
+    }
+
+    private string LibraryDescription(string name)
+        => Pseudo(() => Assert.Single(ModListing.Resolve(LibGame()), m => m.Name == name && m.Class == "library").Description!);
+
+    private const string HeadP = "[A shared library other mods load. 626 did not install this.]";
+    private const string PlayVanilla = "To play without mods for a session, use Play vanilla";
+
+    [Fact]
+    public void A_library_in_use_by_one_mod_reads_the_table_with_the_name_unbracketed()
+    {
+        Library("_CatLib");
+        EnabledDependent("overlay", "_CatLib");
+
+        Assert.Equal(
+            HeadP + " [overlay is on and needs it " + Dash + " turning it off would stop that mod loading. "
+            + PlayVanilla + ", which steps everything aside together and puts it back afterwards.]",
+            LibraryDescription("_CatLib"));
+    }
+
+    [Fact]
+    public void A_library_in_use_by_three_mods_reads_the_table_with_the_list_unbracketed()
+    {
+        Library("_CatLib");
+        EnabledDependent("alpha", "_CatLib");
+        EnabledDependent("bravo", "_CatLib");
+        EnabledDependent("charlie", "_CatLib");
+
+        Assert.Equal(
+            HeadP + " [3 mods that are on need it (alpha, bravo, charlie) " + Dash + " turning it off would stop all of them loading. "
+            + PlayVanilla + ", which steps everything aside together and puts it back afterwards.]",
+            LibraryDescription("_CatLib"));
+    }
+
+    [Fact]
+    public void A_library_idle_reads_the_table_at_one_and_two_dependents()
+    {
+        Library("_CatLib");
+        DisabledDependent("overlay", "_CatLib");
+        Assert.Equal(
+            HeadP + " [Nothing that needs it is on right now " + Dash + " overlay would need it again when turned back on. Safe to switch off until then.]",
+            LibraryDescription("_CatLib"));
+
+        DisabledDependent("bravo", "_CatLib");
+        Assert.Equal(
+            HeadP + " [Nothing that needs it is on right now " + Dash + " bravo, overlay would need it again when turned back on. Safe to switch off until then.]",
+            LibraryDescription("_CatLib"));
+    }
+
+    [Fact]
+    public void A_library_nothing_declares_reads_the_table()
+    {
+        Library("mystery");
+
+        Assert.Equal(
+            HeadP + " [Nothing readable declares that it needs it, which is not the same as nothing needing it " + Dash
+            + " a mod may load it in a way we can't see from its files. Left switched on for that reason. "
+            + PlayVanilla + ".]",
+            LibraryDescription("mystery"));
+    }
+
+    [Fact]
+    public void Loose_row_evidence_reads_the_table()
+    {
+        var asi = Pseudo(() => Assert.Single(LooseModScan.Detect(new[] { "Zipliner.asi" }, Array.Empty<string>())));
+        Assert.Equal("[loose .asi in game root]", asi.Evidence);
+
+        var anon = Pseudo(() => Assert.Single(LooseModScan.Detect(new[] { "version.dll" }, Array.Empty<string>())));
+        Assert.Equal("[proxy loader DLL in game root]", anon.Evidence);
+        Assert.Equal("version (ASI loader)", anon.Name);
+    }
+
+    [Fact]
+    public void An_identified_loader_evidence_reads_the_table_around_its_own_bracketed_label()
+    {
+        var (label, evidence) = Pseudo(() => (
+            LoaderIdentity.Label("dxgi.dll", "ReShade", "6.7.3.2148"),
+            Assert.Single(LooseModScan.Detect(
+                new[] { "dxgi.dll" }, Array.Empty<string>(), null, _ => ("ReShade", "6.7.3.2148"))).Evidence));
+
+        Assert.Equal("[" + label + " " + Dash + " a loader in the game root]", evidence);
+    }
+
+    private GameEntry LooseGame(string id) => new()
+    {
+        Id = id, GameName = "Loose", Engine = "decima", GameRoot = GameRootDir,
+        ModLocations = new[] { new ModLocation("mods", "mods", ".") },
+        DataDir = DataDirPath,
+    };
+
+    [Fact]
+    public void Detected_reads_the_table_on_a_loose_root_row_around_each_evidence_phrase()
+    {
+        File.WriteAllText(Path.Combine(GameRootDir, "Zipliner.asi"), "ZIP");
+        File.WriteAllText(Path.Combine(GameRootDir, "version.dll"), "PROXY");
+
+        var rows = Pseudo(() => LooseRootListing.List(LooseGame("rowtable-loose")));
+
+        Assert.Equal("[Detected: [loose .asi in game root]]", Assert.Single(rows, r => r.Name == "Zipliner").Description);
+        Assert.Equal("[Detected: [proxy loader DLL in game root]]",
+            Assert.Single(rows, r => r.Name == "version (ASI loader)").Description);
+    }
+
+    [Fact]
+    public void Detected_reads_the_table_on_a_direct_inject_row_with_the_data_unbracketed()
+    {
+        var rows = Pseudo(() => DirectInjectListing.List(FromSoftFixture.Build()));
+
+        Assert.Equal("[Detected: dinput8.dll]", Assert.Single(rows, r => r.Name == DirectInject.LoaderName).Description);
+        Assert.Equal("[Detected: " + Path.Combine("mods", "AdjustTheFov.dll") + "]",
+            Assert.Single(rows, r => r.Name == "Adjust The Fov").Description);
+    }
+
+    [Fact]
+    public void The_unrestorable_row_reads_the_table_with_the_holding_folder_unbracketed()
+    {
+        var game = LooseGame("rowtable-unrest");
+        var corruptDir = Path.Combine(LooseRootListing.Holding(game), "brokenmod");
+        Directory.CreateDirectory(corruptDir);
+        File.WriteAllText(Path.Combine(corruptDir, "brokenmod.asi"), "held");
+        File.WriteAllText(Path.Combine(corruptDir, "__626mod.json"), "{ this is not valid json");
+
+        var broken = Pseudo(() => Assert.Single(LooseRootListing.List(game), r => LooseRootListing.IsUnrestorable(r)));
+
+        Assert.Equal(
+            "[Disabled, but its manifest (__626mod.json) is missing or unreadable " + Dash
+            + " the launcher won't guess which files to restore. Move them back by hand from "
+            + corruptDir + ", or re-disable a fresh copy.]",
+            broken.Description);
     }
 }

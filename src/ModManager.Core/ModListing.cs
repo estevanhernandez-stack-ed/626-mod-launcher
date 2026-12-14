@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using ModManager.Core.LooseMods;
 
 namespace ModManager.Core;
@@ -207,28 +208,15 @@ public static class ModListing
     private static string DescribeLibrary(
         LibraryState state, IReadOnlyList<string> dependents, IReadOnlyList<string> enabled)
     {
-        const string head = "A shared library other mods load. 626 did not install this.";
-        return state switch
+        var head = CoreText.Get("ModListing_LibraryHead");
+        var tail = state switch
         {
-            LibraryState.InUse when enabled.Count == 1 =>
-                $"{head} {enabled[0]} is on and needs it — turning it off would stop that mod loading. "
-                + "To play without mods for a session, use Play vanilla, which steps everything aside "
-                + "together and puts it back afterwards.",
-
-            LibraryState.InUse =>
-                $"{head} {enabled.Count} mods that are on need it ({string.Join(", ", enabled)}) — "
-                + "turning it off would stop all of them loading. To play without mods for a session, "
-                + "use Play vanilla, which steps everything aside together and puts it back afterwards.",
-
-            LibraryState.Idle =>
-                $"{head} Nothing that needs it is on right now — {Names(dependents)} would need it "
-                + "again when turned back on. Safe to switch off until then.",
-
-            _ =>
-                $"{head} Nothing readable declares that it needs it, which is not the same as nothing "
-                + "needing it — a mod may load it in a way we can't see from its files. Left switched "
-                + "on for that reason. To play without mods for a session, use Play vanilla.",
+            LibraryState.InUse when enabled.Count == 1 => CoreText.Format("ModListing_LibraryInUseOne", enabled[0]),
+            LibraryState.InUse => CoreText.Plural("ModListing_LibraryInUse", enabled.Count, string.Join(", ", enabled)),
+            LibraryState.Idle => CoreText.Format("ModListing_LibraryIdle", Names(dependents)),
+            _ => CoreText.Get("ModListing_LibraryUnknown"),
         };
+        return head + " " + tail;
     }
 
     private static string Names(IReadOnlyList<string> xs)

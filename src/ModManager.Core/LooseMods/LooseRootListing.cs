@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.IO;
 using System.Text.Json;
 
@@ -116,9 +117,7 @@ public static class LooseRootListing
                     Class = "unrestorable",
                     Location = UnrestorableLocation,
                     Enabled = false,
-                    Description = "Disabled, but its manifest (__626mod.json) is missing or unreadable — "
-                        + "the launcher won't guess which files to restore. Move them back by hand from "
-                        + dir + ", or re-disable a fresh copy.",
+                    Description = CoreText.Format("LooseRoot_Unrestorable", dir),
                     Files = new List<string>(),
                 });
             }
@@ -133,7 +132,7 @@ public static class LooseRootListing
         Class = d.Kind,                 // chip: plugin / shaders / loader / graphics / co-op / ...
         Location = LooseRootLocation,     // chip: loose-file mod in the game root
         Enabled = enabled,
-        Description = "Detected: " + d.Evidence,
+        Description = CoreText.Format("ModRow_Detected", d.Evidence),
         Files = d.Entries.ToList(),
         // ASI-loader proxies (dinput8 et al.) are flagged loader by the by-nature detector; render distinguished.
         IsLoader = d.Kind == "loader",

@@ -676,3 +676,11 @@ ModTrees_StillOnLine	Files in {string.Join(", ", still)} are still on.
 ModTrees_LeftoverHeld	{modName} is on, but some of its files are still held in {leftover.Path}. 626 couldn't tell where they go.
 # ModTreesText.cs
 ModTrees_LeftoverUnreadable	{modName} is on, but 626 couldn't read {leftover.Path} to check for leftover files.
+# ModListing.cs
+ModListing_LibraryHead	A shared library other mods load. 626 did not install this.
+# LooseModScan.cs
+LooseScan_EvidenceLoose	loose {ext} in game root
+# LooseModScan.cs
+LooseScan_EvidenceIdentified	{LoaderIdentity.Label(hit, product, version)} — a loader in the game root
+# LooseModScan.cs
+LooseScan_EvidenceProxy	proxy loader DLL in game root
