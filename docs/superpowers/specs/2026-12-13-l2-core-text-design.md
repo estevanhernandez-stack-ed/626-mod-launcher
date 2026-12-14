@@ -260,6 +260,11 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      "are"/"is" agreement after the held-backup phrase, the double "try again", the skipped list naming ids, `Hold`'s
      unshown refusals, the unshown "Save folder not found", `ToolRegistry` hiding the in-use case, three spellings of
      "not a 626 backup", and the unreachable "bulk change". All but the last two are filed as dashboard tasks.
+8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~97, against the ~50 first estimated):
+   `ModTreesText`, `SayWhatYouCanDo`, `ModListing`, `ModOnlyFolders`, `LibraryCheck/*`, `FirstRunHints`,
+   `LooseMods/LooseModScan`, `LooseRootListing`, `BaseGameFiles`, `CurseForgeClient`. The rest of the baseline
+   (about 50 segments in one- and few-segment files: URLs, regexes, file names, catalog identities, an external form's
+   option strings) needs only a marker, given by whichever PR touches the file or by a closing sweep.
    - **8a. Mod rows** (done, `docs/superpowers/plans/2026-12-14-l2-pr8a-mod-rows.md`): `ModTreesText`, `ModListing`,
      `LooseModScan`, `LooseRootListing`, the direct-inject "Detected" line and `BaseGameFiles` read the table. The
      fence stands at 101 lines in 26 files. `ModTreesText.Lead()` is gone: "Files in X" and "Some files in X" are branch
@@ -276,11 +281,6 @@ their English pinned in a test **before** their strings move (Restore, Registrat
      dashboard tasks: "None of your 1 mods are marked MP.", the lowercase nameless-framework title, the "Find mods in
      browser" button ignoring `BrowserLabel`, and the App's "Wilds's" possessive. 8b follows: the browse door, the
      empty states, the hints and the library check.
-8. **Mod rows, tree text, browse offers, empty states, hints, library check** (~97, against the ~50 first estimated):
-   `ModTreesText`, `SayWhatYouCanDo`, `ModListing`, `ModOnlyFolders`, `LibraryCheck/*`, `FirstRunHints`,
-   `LooseMods/LooseModScan`, `LooseRootListing`, `BaseGameFiles`, `CurseForgeClient`. The rest of the baseline
-   (about 50 segments in one- and few-segment files: URLs, regexes, file names, catalog identities, an external form's
-   option strings) needs only a marker, given by whichever PR touches the file or by a closing sweep.
 
 Next's `S` items interleave between these (ruling E). Order after PR 1 can bend to whatever L3 needs first.
 
