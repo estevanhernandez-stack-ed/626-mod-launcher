@@ -35,6 +35,7 @@
     <Compile Include="..\..\src\ModManager.App\Services\ModNameIndexSource.cs" Link="Services\ModNameIndexSource.cs" />
     <Compile Include="..\..\src\ModManager.App\Text\Resettable.cs" Link="App\Resettable.cs" />
     <Compile Include="..\..\src\ModManager.App\Text\HeldText.cs" Link="App\HeldText.cs" />
+    <Compile Include="..\..\src\ModManager.App\Services\Subscriptions.cs" Link="App\Subscriptions.cs" />
   </ItemGroup>
 
   <ItemGroup>

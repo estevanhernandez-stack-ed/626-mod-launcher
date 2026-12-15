@@ -21,6 +21,12 @@ public sealed partial class MainWindow : Window
     private readonly LibraryViewModel _libraryVm;
     private readonly LibraryView _libraryView;
 
+    /// <summary>This window's own DI scope (L8a): its view models resolve from it and are disposed with it, so a
+    /// retired window gives back every handler they hung on the root's singletons. Task 9 disposes it.</summary>
+    private readonly IServiceScope _scope = App.AppHost.Services.CreateScope();
+    /// <summary>The handlers this window hung on singletons, taken back when the window retires (L8a).</summary>
+    private readonly Services.Subscriptions _hooks = new();
+
     private bool _loaded;
     // The bundled icon: the window's, the taskbar's fallback, and the tray's.
     private static readonly string BundledIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "icon.ico"); // not-prose: file path
@@ -35,7 +41,7 @@ public sealed partial class MainWindow : Window
     {
         InitializeComponent();
         ModManager.App.Services.A11y.WireLiveRegion(AppStatusText); // vibe-glow wave 5: announce status writes
-        ViewModel = App.AppHost.Services.GetRequiredService<MainViewModel>();
+        ViewModel = _scope.ServiceProvider.GetRequiredService<MainViewModel>();
         // Hand the same VM instance to the tools row. The control reads installed tools + catalog
         // gaps off MainViewModel directly — no separate data context for this slim strip.
         ToolsRow.ViewModel = ViewModel;
@@ -74,7 +80,7 @@ public sealed partial class MainWindow : Window
         // Library home: build the VM + view, mount into the overlay host, wire its navigation events.
         // Open (card/Manage) collapses the overlay onto the game's mod view; Add routes the discovered
         // game through the existing + Game flow, then reloads the home.
-        _libraryVm = App.AppHost.Services.GetRequiredService<LibraryViewModel>();
+        _libraryVm = _scope.ServiceProvider.GetRequiredService<LibraryViewModel>();
         _libraryVm.GameOpened += OnLibraryGameOpened;
         // Play found a patch waiting on a choice: open the game, and ask once its verdict is computed.
         _libraryVm.GameOpenedToAskPatchDay += gameId =>
@@ -177,12 +183,12 @@ public sealed partial class MainWindow : Window
         // Solid clears it back to null so the Grid's Background ThemeBg fully fills the window.
         var appSettings = App.AppHost.Services.GetRequiredService<Services.AppSettingsService>();
         ApplyBackdrop(appSettings.Backdrop);
-        appSettings.BackdropChanged += (_, _) => ApplyBackdrop(appSettings.Backdrop);
+        _hooks.Add(_hooks.Guard((_, _) => ApplyBackdrop(appSettings.Backdrop)), h => appSettings.BackdropChanged += h, h => appSettings.BackdropChanged -= h);
 
         // Close to tray (B1). The icon lives exactly as long as the setting is on; a close with it on
         // hides the window instead, and the tray's Quit is the real exit.
         ApplyCloseToTray(appSettings.CloseToTray);
-        appSettings.CloseToTrayChanged += (_, _) => ApplyCloseToTray(appSettings.CloseToTray);
+        _hooks.Add(_hooks.Guard((_, _) => ApplyCloseToTray(appSettings.CloseToTray)), h => appSettings.CloseToTrayChanged += h, h => appSettings.CloseToTrayChanged -= h);
         AppWindow.Closing += (_, e) =>
         {
             // Only with the icon actually showing: a hidden window with no icon has no way back.
@@ -370,11 +376,15 @@ public sealed partial class MainWindow : Window
             await legacy.ShowAsync();
         }
 
+        HookRegistryChanged();
+    }
 
-        // After load: wire registry-changed so Safe Clear / Restore cause the mod list to repaint.
+    // After load: wire registry-changed so Safe Clear / Restore cause the mod list to repaint.
+    private void HookRegistryChanged()
+    {
         var launcherService = App.AppHost.Services.GetRequiredService<Services.LauncherService>();
-        launcherService.RegistryChanged += () =>
-            DispatcherQueue.TryEnqueue(async () => await ViewModel.RefreshAsync());
+        _hooks.Add(_hooks.Guard(() => DispatcherQueue.TryEnqueue(async () => await ViewModel.RefreshAsync())),
+            h => launcherService.RegistryChanged += h, h => launcherService.RegistryChanged -= h);
     }
 
     // The "Restore failed" dialog, for a restore that returned a refusal: a game folder that moved, or the

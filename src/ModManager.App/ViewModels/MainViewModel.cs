@@ -51,7 +51,7 @@ public sealed record BanSafeLoaderOption(string DisplayName, string? LauncherPat
 /// reversibly, applies MP/SP loadouts, fetches metadata, intakes drops, and launches. All
 /// filesystem work delegates to Scanner; this VM only sequences and surfaces state.
 /// </summary>
-public sealed partial class MainViewModel : ObservableObject
+public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly LauncherService _svc;
     private readonly ModEngineService _me2;
@@ -746,11 +746,17 @@ public sealed partial class MainViewModel : ObservableObject
     public Visibility LoadOrderVisibility => IsLoadOrderMode ? Visibility.Visible : Visibility.Collapsed;
     public Visibility NormalBarVisibility => IsLoadOrderMode ? Visibility.Collapsed : Visibility.Visible;
 
+    /// <summary>The handlers this view model hung on singletons, taken back by <see cref="Dispose"/> (L8a).</summary>
+    private readonly Subscriptions _hooks = new();
+
+    /// <summary>Take back every handler this view model hung on a singleton (L8a). Late callbacks land on nothing.</summary>
+    public void Dispose() => _hooks.Dispose();
+
     public MainViewModel(LauncherService svc, ModEngineService me2, DirectInjectService direct, ThemeService themes, LudusaviService ludu, NexusService nexus, NexusOAuthService oauth, AvatarService avatars, SteamService steam, AppSettingsService appSettings, NexusUpdatePoll nexusPoll, ModSourceRegistry sources, Services.DiscoveryScanService discovery, Services.ModNameIndexSource nameIndex, Services.PatchDayDetector patchDay, HintsService hints)
     {
         _svc = svc;
         _hints = hints;
-        _hints.Changed += (_, _) => RefreshHint();
+        _hooks.Add(_hooks.Guard((_, _) => RefreshHint()), h => _hints.Changed += h, h => _hints.Changed -= h);
         _me2 = me2;
         _direct = direct;
         _themes = themes;
@@ -766,7 +772,8 @@ public sealed partial class MainViewModel : ObservableObject
         _discovery = discovery;
         _nameIndex = nameIndex;
         _patchDay = patchDay;
-        _patchDay.RestorePointSettled += OnPatchDayRestorePointSettled;
+        _hooks.Add(_hooks.Guard<string, PatchDayRecord?>(OnPatchDayRestorePointSettled),
+            h => _patchDay.RestorePointSettled += h, h => _patchDay.RestorePointSettled -= h);
         ThemeOptions = themes.Themes;
         // Restore the user's saved pick (F-080); Default (the flagship) covers first-run, a
         // cleared setting, and a saved id whose theme has since been deleted.
@@ -774,7 +781,8 @@ public sealed partial class MainViewModel : ObservableObject
 
         // A theme saved outside this window (an agent's apply_theme, another launcher window) shows
         // here as it happens, not at the next start (agent-access law 10).
-        appSettings.ThemeSavedElsewhere += (_, _) => _dispatcherQueue?.TryEnqueue(OnThemeSavedElsewhere);
+        _hooks.Add(_hooks.Guard((_, _) => _dispatcherQueue?.TryEnqueue(() => { if (!_hooks.IsDisposed) OnThemeSavedElsewhere(); })),
+            h => appSettings.ThemeSavedElsewhere += h, h => appSettings.ThemeSavedElsewhere -= h);
         appSettings.WatchForOutsideChanges();
     }
 
@@ -3451,7 +3459,7 @@ public sealed partial class MainViewModel : ObservableObject
     public void WirePluginFeed(PluginFeedSource feed)
     {
         _feed = feed;
-        feed.PluginLoaded += (_, _) =>
+        _hooks.Add(_hooks.Guard((_, _) =>
         {
             async void Apply()
             {
@@ -3496,7 +3504,7 @@ public sealed partial class MainViewModel : ObservableObject
             }
             if (_dispatcherQueue is { } dq) dq.TryEnqueue(Apply);
             else Apply();
-        };
+        }), h => feed.PluginLoaded += h, h => feed.PluginLoaded -= h);
     }
 #endif
 

@@ -246,7 +246,7 @@ public sealed partial class UnmanagedGameRowViewModel : LibraryCoverRowViewModel
 /// state; the vanilla/modded toggle lives in the game view. The launch command reuses the exact same
 /// reversible launch path the game view uses — no new mechanism, no scope creep.
 /// </summary>
-public sealed partial class LibraryViewModel : ObservableObject
+public sealed partial class LibraryViewModel : ObservableObject, IDisposable
 {
     private const int RecentCount = 6;
 
@@ -555,7 +555,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         _svc = svc;
         _check = check;
         _hints = hints;
-        _hints.Changed += (_, _) => RefreshHint();
+        _hooks.Add(_hooks.Guard((_, _) => RefreshHint()), h => _hints.Changed += h, h => _hints.Changed -= h);
         _store = store;
         _patchDay = patchDay;
         _direct = direct;
@@ -563,10 +563,27 @@ public sealed partial class LibraryViewModel : ObservableObject
         _covers = new CoverCache(store);
         _dispatcher = Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread();
         // The check raises Changed on a worker thread; everything below touches bound state.
-        _check.Changed += (_, _) =>
+        _hooks.Add(_hooks.Guard((_, _) =>
         {
-            if (_dispatcher is null) RefreshCheck(); else _dispatcher.TryEnqueue(OnCheckChanged);
-        };
+            if (_dispatcher is null) RefreshCheck();
+            else _dispatcher.TryEnqueue(() => { if (!_hooks.IsDisposed) OnCheckChanged(); });
+        }), h => _check.Changed += h, h => _check.Changed -= h);
+    }
+
+    /// <summary>The handlers this view model hung on singletons, taken back by <see cref="Dispose"/> (L8a).</summary>
+    private readonly Subscriptions _hooks = new();
+
+    /// <summary>Take back the singleton handlers and drop the window's handlers on this view model's own events (L8a).</summary>
+    public void Dispose()
+    {
+        _hooks.Dispose();
+        GameOpened = null;
+        GameOpenedToAskPatchDay = null;
+        GameOpenedToLaunch = null;
+        AddGameRequested = null;
+        UpdatesRequested = null;
+        LibraryRefreshRequested = null;
+        LibraryCheckReloadRequested = null;
     }
 
     /// <summary>Read the registry, build every row via the Core builder wired to the real lookups,
