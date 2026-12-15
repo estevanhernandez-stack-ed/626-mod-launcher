@@ -31,6 +31,7 @@ public class XUidKeyPropertyTests
         ["RadioButton"] = ["Content"],
         ["ToggleButton"] = ["Content"],
         ["HyperlinkButton"] = ["Content"],
+        ["DropDownButton"] = ["Content"],
         ["ComboBoxItem"] = ["Content"],
         ["ListViewItem"] = ["Content"],
         ["TextBox"] = ["Header", "PlaceholderText", "Text"],

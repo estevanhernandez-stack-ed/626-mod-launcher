@@ -1368,4 +1368,508 @@
   <data name="AddGame_Adding" xml:space="preserve"><value>Adding: {0}</value></data>
   <data name="AddGame_AddGames_one" xml:space="preserve"><value>Add {0} game</value></data>
   <data name="AddGame_AddGames_other" xml:space="preserve"><value>Add {0} games</value></data>
+  <data name="AutoBackupCheck.Content" xml:space="preserve">
+    <value>Auto-backup before launch</value>
+  </data>
+  <data name="AutoBackupCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Snapshot the save automatically each time you press Play (older auto snapshots are pruned; your named backups are kept).</value>
+  </data>
+  <data name="BackupNowButton.Content" xml:space="preserve">
+    <value>Back up now</value>
+  </data>
+  <data name="ChangeSaveFolderButton.Content" xml:space="preserve">
+    <value>Change…</value>
+  </data>
+  <data name="CharacterList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Characters</value>
+  </data>
+  <data name="KeepCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Snapshots to keep</value>
+  </data>
+  <data name="KeepCountBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>How many auto snapshots to keep before pruning the oldest. Your named backups are never pruned.</value>
+  </data>
+  <data name="OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open save folder</value>
+  </data>
+  <data name="OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open save folder in Explorer</value>
+  </data>
+  <data name="SaveBundleExportButton.Content" xml:space="preserve">
+    <value>Move to another PC…</value>
+  </data>
+  <data name="SaveBundleExportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pack this save, and the list of mods it was made with, into one file</value>
+  </data>
+  <data name="SaveBundleImportButton.Content" xml:space="preserve">
+    <value>Bring a save in…</value>
+  </data>
+  <data name="SaveBundleImportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Restore a save packed on another machine</value>
+  </data>
+  <data name="SaveFileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save files</value>
+  </data>
+  <data name="SaveModList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Installed save mods</value>
+  </data>
+  <data name="SavesBackUp.Content" xml:space="preserve">
+    <value>Back up</value>
+  </data>
+  <data name="SavesBackUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Snapshot just this world</value>
+  </data>
+  <data name="SavesCharacters.Text" xml:space="preserve">
+    <value>Characters</value>
+  </data>
+  <data name="SavesCharactersEmpty.Text" xml:space="preserve">
+    <value>No editable characters here. If the folder is right, this game's save format isn't itemized yet.</value>
+  </data>
+  <data name="SavesCloneTo.Content" xml:space="preserve">
+    <value>Clone to…</value>
+  </data>
+  <data name="SavesCloneTo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copy this save to another type — safe, never overwrites</value>
+  </data>
+  <data name="SavesDialog.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="SavesDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Save snapshots</value>
+  </data>
+  <data name="SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Delete snapshot</value>
+  </data>
+  <data name="SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete snapshot</value>
+  </data>
+  <data name="SavesDuplicate.Content" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="SavesDuplicate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Copy this world so you can experiment on the copy</value>
+  </data>
+  <data name="SavesEdit.Content" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="SavesEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit stats, runes, name — snapshots before applying</value>
+  </data>
+  <data name="SavesEmptyText.Text" xml:space="preserve">
+    <value>No snapshots yet. Hit Back up now to make one.</value>
+  </data>
+  <data name="SavesFolderBox.Header" xml:space="preserve">
+    <value>Save folder</value>
+  </data>
+  <data name="SavesFolderBox.PlaceholderText" xml:space="preserve">
+    <value>Set the game's save folder to enable snapshots</value>
+  </data>
+  <data name="SavesInstalledSaveMods.Text" xml:space="preserve">
+    <value>Installed save mods</value>
+  </data>
+  <data name="SavesKeep.Text" xml:space="preserve">
+    <value>keep</value>
+  </data>
+  <data name="SavesMADEWITHMODS.Text" xml:space="preserve">
+    <value>MADE WITH MODS</value>
+  </data>
+  <data name="SavesRemoveSaveMod.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove from the save tree — snapshots first</value>
+  </data>
+  <data name="SavesRename.Content" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="SavesReset.Content" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="SavesReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Re-install from the kept source zip — snapshots first</value>
+  </data>
+  <data name="SavesRestore.Content" xml:space="preserve">
+    <value>Restore…</value>
+  </data>
+  <data name="SavesRestore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Put this world back from one of its own snapshots</value>
+  </data>
+  <data name="SavesRestoreOneType.Content" xml:space="preserve">
+    <value>Restore one type</value>
+  </data>
+  <data name="SavesRestoreOneType.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Restore just one save type from this snapshot</value>
+  </data>
+  <data name="SavesRestoreTakesA.Text" xml:space="preserve">
+    <value>Restore takes a snapshot of your current save first, labeled 'before-restore'.</value>
+  </data>
+  <data name="SavesSAVESSNAPSHOTGUARDED.Text" xml:space="preserve">
+    <value>SAVES // SNAPSHOT-GUARDED</value>
+  </data>
+  <data name="SavesSaveFilesHeading.Text" xml:space="preserve">
+    <value>Save files</value>
+  </data>
+  <data name="SavesSaveModEmpty.Text" xml:space="preserve">
+    <value>No save mods installed. Drop a world zip to install.</value>
+  </data>
+  <data name="SavesSaveOfferAskAgain.Content" xml:space="preserve">
+    <value>Offer again</value>
+  </data>
+  <data name="SavesSaveOfferAskAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Offer again</value>
+  </data>
+  <data name="SavesSaveSnapshots.Text" xml:space="preserve">
+    <value>Save snapshots</value>
+  </data>
+  <data name="SavesShare.Content" xml:space="preserve">
+    <value>Share…</value>
+  </data>
+  <data name="SavesShare.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pack this world without your character, to give to someone else</value>
+  </data>
+  <data name="SavesSnapshots.Text" xml:space="preserve">
+    <value>Snapshots</value>
+  </data>
+  <data name="SavesWorldsHeading.Text" xml:space="preserve">
+    <value>Worlds</value>
+  </data>
+  <data name="SnapshotLabelBox.Header" xml:space="preserve">
+    <value>Label (optional)</value>
+  </data>
+  <data name="SnapshotLabelBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. before raid</value>
+  </data>
+  <data name="SnapshotList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Snapshots</value>
+  </data>
+  <data name="WorldList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Worlds</value>
+  </data>
+  <data name="SavesRestoreSnapshot.Content" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Saves_WhyNotInGameOwnSave" xml:space="preserve">
+    <value>Palworld has re-saved this world since it was last named, and its own copy of the name is no longer in a form the launcher can change. It still shows correctly in-game. The name you type here is the launcher's.</value>
+  </data>
+  <data name="Saves_WhyNotInGameHosted" xml:space="preserve">
+    <value>This world has no save of its own - it is hosted on someone else's machine. The name you type here is the launcher's, and Palworld will not see it.</value>
+  </data>
+  <data name="Saves_ShareWorldName" xml:space="preserve">
+    <value>Share world {0}</value>
+  </data>
+  <data name="Saves_RenameWorldName" xml:space="preserve">
+    <value>Rename world {0}</value>
+  </data>
+  <data name="Saves_DuplicateWorldName" xml:space="preserve">
+    <value>Duplicate world {0}</value>
+  </data>
+  <data name="Saves_BackUpWorldName" xml:space="preserve">
+    <value>Back up world {0}</value>
+  </data>
+  <data name="Saves_RestoreWorldName" xml:space="preserve">
+    <value>Restore world {0}</value>
+  </data>
+  <data name="Saves_CloneName" xml:space="preserve">
+    <value>Clone {0} to another type</value>
+  </data>
+  <data name="Saves_ResetName" xml:space="preserve">
+    <value>Reset {0}</value>
+  </data>
+  <data name="Saves_RemoveName" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="Saves_SaveModSubjectWorld" xml:space="preserve">
+    <value>{0} (world {1})</value>
+  </data>
+  <data name="Saves_EditName" xml:space="preserve">
+    <value>Edit {0}</value>
+  </data>
+  <data name="Saves_SaveFolderReady" xml:space="preserve">
+    <value>Save folder ready.</value>
+  </data>
+  <data name="Saves_Unlabeled" xml:space="preserve">
+    <value>(unlabeled)</value>
+  </data>
+  <data name="Saves_SnapshotAuto" xml:space="preserve">
+    <value>auto · {0}</value>
+  </data>
+  <data name="Saves_SnapshotDetail" xml:space="preserve">
+    <value>{0:g}  ·  {1}</value>
+  </data>
+  <data name="Saves_LabelsOr" xml:space="preserve">
+    <value>{0} or {1}</value>
+  </data>
+  <data name="Saves_SaveOfferDismissed" xml:space="preserve">
+    <value>626 won't offer to copy a save over when your {0} save is empty. You said not to ask.</value>
+  </data>
+  <data name="Saves_OfferAgain" xml:space="preserve">
+    <value>626 will offer again the next time a save you launch is empty.</value>
+  </data>
+  <data name="Saves_FileCount_one" xml:space="preserve">
+    <value>{0} file</value>
+  </data>
+  <data name="Saves_FileCount_other" xml:space="preserve">
+    <value>{0} files</value>
+  </data>
+  <data name="Saves_ModCount_one" xml:space="preserve">
+    <value>{0} mod</value>
+  </data>
+  <data name="Saves_ModCount_other" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
+  <data name="Saves_WorldDetail" xml:space="preserve">
+    <value>Last played {0:yyyy-MM-dd HH:mm}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_CloneReplace" xml:space="preserve">
+    <value>Replace {0} (snapshots first)</value>
+  </data>
+  <data name="Saves_CloneTo" xml:space="preserve">
+    <value>Clone to {0}</value>
+  </data>
+  <data name="Saves_NoOtherTypes" xml:space="preserve">
+    <value>No other save types</value>
+  </data>
+  <data name="Saves_SetFolderFirst" xml:space="preserve">
+    <value>Set a save folder first.</value>
+  </data>
+  <data name="Saves_SnapshottedReplaced" xml:space="preserve">
+    <value>Snapshotted, then replaced → {0}.</value>
+  </data>
+  <data name="Saves_Cloned" xml:space="preserve">
+    <value>Cloned {0} → {1}. Your original is untouched.</value>
+  </data>
+  <data name="Saves_SaveModDetail" xml:space="preserve">
+    <value>{0:g}  ·  world {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_NoCharacters" xml:space="preserve">
+    <value>No saved characters found in this folder.</value>
+  </data>
+  <data name="Saves_ReadFromMetadata" xml:space="preserve">
+    <value>Read from the game's own save metadata. Nothing here is written.</value>
+  </data>
+  <data name="Saves_CharacterHeadline" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Saves_CharacterDetail" xml:space="preserve">
+    <value>Lv {0}  ·  {1:N0} runes  ·  {2}</value>
+  </data>
+  <data name="Saves_ReadFailed" xml:space="preserve">
+    <value>Couldn't read {0} — {1}</value>
+  </data>
+  <data name="Saves_ReadNone" xml:space="preserve">
+    <value>Couldn't read any saves — first error: {0}</value>
+  </data>
+  <data name="Saves_ScannedNoSlots" xml:space="preserve">
+    <value>Scanned {0} save file(s) — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.</value>
+  </data>
+  <data name="Saves_CharactersNotItemized" xml:space="preserve">
+    <value>No editable characters here. If the folder is right, this game's save format isn't itemized yet.</value>
+  </data>
+  <data name="Saves_ReadError" xml:space="preserve">
+    <value>Save read error: {0}</value>
+  </data>
+  <data name="Saves_EditorCredit" xml:space="preserve">
+    <value>Save format support based on community reverse-engineering — see Settings → About for credits.</value>
+  </data>
+  <data name="Saves_PromptFailed" xml:space="preserve">
+    <value>Couldn't open the anti-cheat prompt — {0}. Nothing was written.</value>
+  </data>
+  <data name="Saves_NothingWritten" xml:space="preserve">
+    <value>Nothing was written.</value>
+  </data>
+  <data name="Saves_EditorOpenFailed" xml:space="preserve">
+    <value>Couldn't open the editor — {0}</value>
+  </data>
+  <data name="Saves_NameLength" xml:space="preserve">
+    <value>Name must be 1–16 characters. Edit was NOT applied.</value>
+  </data>
+  <data name="Saves_Edited" xml:space="preserve">
+    <value>Edited "{0}" → "{1}". Snapshot taken: {2}.</value>
+  </data>
+  <data name="Saves_ZipGone" xml:space="preserve">
+    <value>{0} can't be reset: the zip it was installed from is gone. Nothing was changed.</value>
+  </data>
+  <data name="Saves_SaveModReset" xml:space="preserve">
+    <value>Reset {0}. {1}</value>
+  </data>
+  <data name="Saves_SaveModRemoved" xml:space="preserve">
+    <value>Removed {0}. {1}</value>
+  </data>
+  <data name="Saves_SnapshottedFirst" xml:space="preserve">
+    <value>Previous state snapshotted first.</value>
+  </data>
+  <data name="Saves_GameHoldsWorld" xml:space="preserve">
+    <value>The game also holds this world ({0}); if the reset doesn't show in-game, delete the world in-game too.</value>
+  </data>
+  <data name="Saves_RestoringOff" xml:space="preserve">
+    <value>Restoring is off for this game</value>
+  </data>
+  <data name="Saves_RestoreOnly" xml:space="preserve">
+    <value>Restore only {0}</value>
+  </data>
+  <data name="Saves_NoTypedSaves" xml:space="preserve">
+    <value>No typed saves in this snapshot</value>
+  </data>
+  <data name="Saves_RestoredType" xml:space="preserve">
+    <value>Restored that save type. Your previous state was snapshotted first.</value>
+  </data>
+  <data name="Saves_SnapshotSaved" xml:space="preserve">
+    <value>Snapshot saved: {0}</value>
+  </data>
+  <data name="Saves_RestoreConfirmTitle" xml:space="preserve">
+    <value>Replace your saves with this snapshot?</value>
+  </data>
+  <data name="Saves_RestoreConfirmHead" xml:space="preserve">
+    <value>Everything in the save folder is replaced - {0}.</value>
+  </data>
+  <data name="Saves_RestoreConfirmBody" xml:space="preserve">
+    <value>Your current saves are snapshotted as 'before-restore' first, so this is undoable.</value>
+  </data>
+  <data name="Saves_Replace" xml:space="preserve">
+    <value>Replace</value>
+  </data>
+  <data name="Saves_Restored" xml:space="preserve">
+    <value>Restored. Your previous save was snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Saves_EmptySaveFolder" xml:space="preserve">
+    <value>an empty save folder</value>
+  </data>
+  <data name="Saves_BundleTypeName" xml:space="preserve">
+    <value>626 save bundle</value>
+  </data>
+  <data name="Saves_Packing" xml:space="preserve">
+    <value>Packing…</value>
+  </data>
+  <data name="Saves_SignInLeftOut_one" xml:space="preserve">
+    <value>{0} sign-in file was left out - those are account tokens, not save data.</value>
+  </data>
+  <data name="Saves_SignInLeftOut_other" xml:space="preserve">
+    <value>{0} sign-in files were left out - those are account tokens, not save data.</value>
+  </data>
+  <data name="Saves_Packed" xml:space="preserve">
+    <value>Packed {0} ({1}) and {2}.</value>
+  </data>
+  <data name="Saves_NotABundle" xml:space="preserve">
+    <value>That file is not a save bundle. Nothing was changed.</value>
+  </data>
+  <data name="Saves_ImportTitle" xml:space="preserve">
+    <value>Replace this game's saves?</value>
+  </data>
+  <data name="Saves_ImportDetail" xml:space="preserve">
+    <value>{0} ({1}). Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_ImportDetailPacked" xml:space="preserve">
+    <value>{0} ({1}), packed {2:yyyy-MM-dd HH:mm}. Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_ReplaceMySaves" xml:space="preserve">
+    <value>Replace my saves</value>
+  </data>
+  <data name="Saves_CloseFirstOverwrite" xml:space="preserve">
+    <value>Close {0} first - it would overwrite this on exit.</value>
+  </data>
+  <data name="Saves_BroughtIn" xml:space="preserve">
+    <value>Save brought in. Your previous save was snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_ModsAllInstalled" xml:space="preserve">
+    <value>Built with {0}, and you have all of them.</value>
+  </data>
+  <data name="Saves_ModsBuiltWith" xml:space="preserve">
+    <value>Built with {0}.</value>
+  </data>
+  <data name="Saves_ModsNotInstalled_one" xml:space="preserve">
+    <value>{0} is not installed here - the save will still load, but parts of it may not behave until you add them.</value>
+  </data>
+  <data name="Saves_ModsNotInstalled_other" xml:space="preserve">
+    <value>{0} are not installed here - the save will still load, but parts of it may not behave until you add them.</value>
+  </data>
+  <data name="Saves_AndMore" xml:space="preserve">
+    <value>and {0} more.</value>
+  </data>
+  <data name="Saves_GetOnNexus" xml:space="preserve">
+    <value>Get {0} on Nexus</value>
+  </data>
+  <data name="Saves_SharePacked" xml:space="preserve">
+    <value>Packed {0} to share - {1} ({2}). Your character was left out ({3}), so whoever loads this starts in your world as themselves.</value>
+  </data>
+  <data name="Saves_NameThisWorld" xml:space="preserve">
+    <value>Name this world</value>
+  </data>
+  <data name="Saves_RenamePlaceholder" xml:space="preserve">
+    <value>e.g. Ridgeline Base</value>
+  </data>
+  <data name="Saves_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Saves_RenameBlurb" xml:space="preserve">
+    <value>This is the name Palworld shows. The save keeps it in a fixed space, so a new one has to fit - and Palworld's own settings screen will not let you change it at all. A name that fills the space exactly is the one that stays changeable.</value>
+  </data>
+  <data name="Saves_BudgetUsed" xml:space="preserve">
+    <value>{0} of {1} bytes</value>
+  </data>
+  <data name="Saves_BudgetOver" xml:space="preserve">
+    <value>{0} of {1} bytes - too long for the save</value>
+  </data>
+  <data name="Saves_ClosePalworldRename" xml:space="preserve">
+    <value>Close Palworld first - it holds the world open and would undo this on exit.</value>
+  </data>
+  <data name="Saves_Renamed" xml:space="preserve">
+    <value>Renamed to "{0}". Palworld shows this too.</value>
+  </data>
+  <data name="Saves_Named" xml:space="preserve">
+    <value>Named it "{0}" here. Palworld will not see this one.</value>
+  </data>
+  <data name="Saves_CopyOf" xml:space="preserve">
+    <value>Copy of {0}</value>
+  </data>
+  <data name="Saves_Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="Saves_DuplicateTitle" xml:space="preserve">
+    <value>Duplicate {0}</value>
+  </data>
+  <data name="Saves_DuplicateBlurb" xml:space="preserve">
+    <value>The copy is a whole separate world you can play or wreck without touching this one. Give it a different name now - Palworld shows both, and two worlds under one name is how people delete the wrong thing.</value>
+  </data>
+  <data name="Saves_DuplicateBlurbHosted" xml:space="preserve">
+    <value>The copy is a separate world. {0}</value>
+  </data>
+  <data name="Saves_ClosePalworldDuplicate" xml:space="preserve">
+    <value>Close Palworld first - it would undo the new world on exit.</value>
+  </data>
+  <data name="Saves_Duplicated" xml:space="preserve">
+    <value>Duplicated. "{0}" is a separate world now - {1} is untouched.</value>
+  </data>
+  <data name="Saves_BackedUp" xml:space="preserve">
+    <value>Backed up {0} — {1}.</value>
+  </data>
+  <data name="Saves_ReplaceWorldTitle" xml:space="preserve">
+    <value>Replace {0}?</value>
+  </data>
+  <data name="Saves_ReplaceWorldBody" xml:space="preserve">
+    <value>Everything in this world is replaced. Your other worlds are not touched, and this world is snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_WorldSnapshotLabeled" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_WorldSnapshot" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm}  ·  {1}</value>
+  </data>
+  <data name="Saves_WorldRestored" xml:space="preserve">
+    <value>Restored {0}. Its previous state was snapshotted as 'before-restore' first.</value>
+  </data>
+  <data name="Saves_DeleteConfirmTitle" xml:space="preserve">
+    <value>Delete this snapshot?</value>
+  </data>
+  <data name="Saves_DeleteConfirmHead" xml:space="preserve">
+    <value>{0}  -  {1}</value>
+  </data>
+  <data name="Saves_DeleteConfirmBody" xml:space="preserve">
+    <value>This one is gone for good; snapshots are the only copy the launcher keeps.</value>
+  </data>
+  <data name="Saves_DeleteIt" xml:space="preserve">
+    <value>Delete it</value>
+  </data>
+  <data name="Saves_Deleted" xml:space="preserve">
+    <value>Deleted {0}.</value>
+  </data>
 </root>
