@@ -147,4 +147,87 @@ public class PluralFamilyPinsTests
     }
 
     // ---- Core ----
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_all_disabled_note_counts_its_mods(int n)
+        => Assert.Equal(n == 1
+            ? "1 mod is registered and is not currently placed on disk — it is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling it puts its files back."
+            : $"{n} mods are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.",
+            C("Shape_AllDisabled", n));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_drift_note_counts_its_files_in_every_lane(int n)
+    {
+        foreach (var (key, lane) in new[]
+        {
+            ("Shape_Drift_ModEngine2", "Mod Engine 2 config"), ("Shape_Drift_DirectInject", "direct-inject"),
+            ("Shape_Drift_LooseRoot", "loose-root"), ("Shape_Drift_Scanner", "scanner"),
+        })
+        {
+            Assert.Equal(n == 1
+                ? $"No mod is inside a declared location — the 1 file was found by the {lane} lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use."
+                : $"No mod is inside a declared location — all {n} files were found by the {lane} lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+                C(key, n));
+        }
+    }
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_downloads_cap_counts_its_archives(int n)
+        => Assert.Equal($"Checked the first 1 of {n} archive{S(n)} in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.",
+            C("Identify_Downloads_Capped", n, 1));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_all_loaded_line_counts_its_loaders(int n)
+        => Assert.Equal(n == 1 ? "Game started, and its loader loaded." : $"Game started, and all {n} loaders loaded.", C("LaunchVerification_AllLoaded", n, "Game"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_library_in_use_note_counts_the_mods_that_need_it(int n)
+        => Assert.Equal(n == 1
+            ? "Mod A is on and needs it — turning it off would stop that mod loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards."
+            : $"{n} mods that are on need it (A and B) — turning it off would stop all of them loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.",
+            C("ModListing_LibraryInUse", n, n == 1 ? "Mod A" : "A and B"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_palworld_name_limit_counts_its_bytes(int n)
+        => Assert.Equal($"That name is {n} byte{S(n)} and this world has room for 0. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.",
+            C("Palworld_NameTooLong", n, 0));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_sheet_counts_its_save_backups(int n)
+        => Assert.Equal($"Plus {n} save backup{S(n)} the launcher made {(n == 1 ? "is" : "are")} preserved in your restore point.", C("Sheet_Saves_Backups", n));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_remainder_reason_counts_its_files(int n)
+        => Assert.Equal($"{n} file{S(n)} no mod claims", C("Engine_Reason_FilesNoModClaims", n));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_safe_clear_warning_counts_the_files_that_stayed(int n)
+        => Assert.Equal($"Game: {n} file{S(n)} in the mod folders couldn't be moved and {(n == 1 ? "is" : "are")} still in place, e.g. x.dll (locked).",
+            C("SafeClear_FilesStayed", n, "Game", "x.dll", "locked"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_cant_tell_note_counts_its_files(int n)
+        => Assert.Equal($"626 can't tell the game's own files from mods in Data; {n} file{S(n)} no mod claims {(n == 1 ? "is" : "are")} still in place", C("Remainder_CantTellFolder", n, "Data"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_none_marked_line_counts_its_mods(int n)
+        => Assert.Equal(n == 1
+            ? "None of your 1 mod is marked Updated. Switch the loadout back to All to see it."
+            : $"None of your {n} mods are marked Updated. Switch the loadout back to All to see them.", C("ModList_NoneMarked", n, "Updated"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_profile_apply_failure_counts_its_changes(int n)
+        => Assert.Equal($"Couldn't apply {n} change{S(n)}: x", C("Scanner_ProfileApplyFailed", n, "x"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_profile_report_counts_its_save_files(int n)
+        => Assert.Equal($"{n} save file{S(n)} (1.0 KB)", C("ProfileReport_DetailSaves", n, "1.0 KB"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_save_diagnostics_count_their_bytes(int n)
+    {
+        Assert.Equal($"BND4 buffer is too small to contain a header (got {n} byte{S(n)}, need at least 64).", C("Bnd4_BufferTooSmall", n, 64));
+        Assert.Equal($"Save file is too small ({n} byte{S(n)}) to be a valid Elden Ring .sl2 — expected at least 99.", C("EldenRing_FileTooSmall", n, 99));
+        Assert.Equal($"Post-write verify: file is too small ({n} byte{S(n)}) — expected at least 99.", C("EldenRing_VerifyFileTooSmall", n, 99));
+    }
 }

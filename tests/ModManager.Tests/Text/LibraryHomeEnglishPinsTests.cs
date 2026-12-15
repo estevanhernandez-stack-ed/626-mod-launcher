@@ -113,10 +113,10 @@ public class LibraryHomeEnglishPinsTests : IDisposable
         => Assert.Equal("None of your 27 mods are marked MP. Switch the loadout back to All to see them.",
             ModListEmptyState.MessageFor(true, 27, 0, null, "mp"));
 
-    // The bug is kept on purpose: the count's plural is fixed, so one mod reads "1 mods are".
+    // One mod reads in the singular (L6 Task 5): "1 mod is", "see it".
     [Fact]
-    public void ModList_none_marked_with_1_mod_keeps_its_plural_bug()
-        => Assert.Equal("None of your 1 mods are marked MP. Switch the loadout back to All to see them.",
+    public void ModList_none_marked_with_1_mod_reads_in_the_singular()
+        => Assert.Equal("None of your 1 mod is marked MP. Switch the loadout back to All to see it.",
             ModListEmptyState.MessageFor(true, 1, 0, null, "mp"));
 
     [Fact]

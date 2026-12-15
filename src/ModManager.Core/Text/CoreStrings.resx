@@ -164,7 +164,8 @@
   <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>"{0}" is managed by another tool — uninstall it there.</value></data>
   <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}" is a file at "{2}", where a folder belongs — conflict.)</value></data>
   <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>Couldn't enable "{0}" ("{1}/{2}" already exists at "{3}" — conflict.)</value></data>
-  <data name="Scanner_ProfileApplyFailed" xml:space="preserve"><value>Couldn't apply {0} change(s): {1}</value></data>
+  <data name="Scanner_ProfileApplyFailed_one" xml:space="preserve"><value>Couldn't apply {0} change: {1}</value></data>
+  <data name="Scanner_ProfileApplyFailed_other" xml:space="preserve"><value>Couldn't apply {0} changes: {1}</value></data>
   <data name="Scanner_NoModLocation" xml:space="preserve"><value>No mod location configured for this game.</value></data>
   <data name="LoadOrder_AnotherTool" xml:space="preserve"><value>another tool</value></data>
   <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 isn't holding "{0}" with {1}, so it left the game folder as it is. Nothing was moved.</value></data>
@@ -217,7 +218,7 @@
   <data name="Remainder_CantTellRow" xml:space="preserve"><value>still active: it sits in {0}, where 626 can't tell the game's own files from mods</value></data>
   <data name="Remainder_CantTellRowLink" xml:space="preserve"><value>still active: it sits in {0}, a link to somewhere else</value></data>
   <data name="Remainder_CantTellFolderAny" xml:space="preserve"><value>626 can't tell the game's own files from mods in {0}; any files no mod claims are still in place</value></data>
-  <data name="Remainder_CantTellFolder_one" xml:space="preserve"><value>626 can't tell the game's own files from mods in {1}; {0} files no mod claims are still in place</value></data>
+  <data name="Remainder_CantTellFolder_one" xml:space="preserve"><value>626 can't tell the game's own files from mods in {1}; {0} file no mod claims is still in place</value></data>
   <data name="Remainder_CantTellFolder_other" xml:space="preserve"><value>626 can't tell the game's own files from mods in {1}; {0} files no mod claims are still in place</value></data>
   <data name="Remainder_ExactNameOnly" xml:space="preserve"><value>its name can only be reached exactly, so 626 can't move it safely</value></data>
   <data name="Remainder_CouldntBeRead" xml:space="preserve"><value>couldn't be read ({0})</value></data>
@@ -263,8 +264,8 @@
   <data name="Engine_Reason_AlreadyOnDifferentCopy" xml:space="preserve"><value>already on (a different copy), so 626 left it as it is</value></data>
   <data name="Engine_Reason_DifferentCopy" xml:space="preserve"><value>the data folder holds a different copy than the restore point, so 626 left it as it is</value></data>
   <data name="Engine_Reason_BanRiskLeftOff" xml:space="preserve"><value>this game carries a ban risk, so 626 won't turn mods on without your say-so. Turn them on from the launcher, which asks first.</value></data>
-  <data name="Engine_Reason_FilesNoModClaims_one" xml:space="preserve"><value>{0} file(s) no mod claims</value></data>
-  <data name="Engine_Reason_FilesNoModClaims_other" xml:space="preserve"><value>{0} file(s) no mod claims</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_one" xml:space="preserve"><value>{0} file no mod claims</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_other" xml:space="preserve"><value>{0} files no mod claims</value></data>
   <data name="Engine_Reason_SomeFilesDidntComeBack" xml:space="preserve"><value>some of its files didn't come back from the restore point, so 626 left it off</value></data>
   <data name="Engine_Reason_DidntComeBackOn" xml:space="preserve"><value>it didn't come back on</value></data>
   <data name="Engine_Reason_PluginsTxtCopyMissing" xml:space="preserve"><value>Plugins.txt: the restore point's copy is missing.</value></data>
@@ -333,7 +334,7 @@
   <data name="Sheet_Saves_Heading" xml:space="preserve"><value>YOUR SAVES</value></data>
   <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>Your game saves were not touched by this reset — they stay exactly where the game keeps them.</value></data>
   <data name="Sheet_Saves_Location" xml:space="preserve"><value>Location:  {0}</value></data>
-  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Plus {0} save backup the launcher made are preserved in your restore point.</value></data>
+  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Plus {0} save backup the launcher made is preserved in your restore point.</value></data>
   <data name="Sheet_Saves_Backups_other" xml:space="preserve"><value>Plus {0} save backups the launcher made are preserved in your restore point.</value></data>
   <data name="Sheet_Launch_Heading" xml:space="preserve"><value>HOW TO START THE GAME</value></data>
   <data name="Sheet_Launch_Normal" xml:space="preserve"><value>Launch the game the way you normally do.</value></data>
@@ -397,8 +398,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="SafeClear_RecordNotUpdated" xml:space="preserve"><value>{0}: the restore point's record couldn't be updated ({1}).</value></data>
   <data name="SafeClear_RemainderUnreadable" xml:space="preserve"><value>{0}: 626 couldn't read the mod folders to clear what's left in them ({1}). Nothing more was moved.</value></data>
   <data name="SafeClear_RemainderRecordNotSaved" xml:space="preserve"><value>{0}: the restore point's record of the files left in the mod folders couldn't be saved ({1}), so 626 left them in place.</value></data>
-  <data name="SafeClear_FilesStayed_one" xml:space="preserve"><value>{1}: {0} file(s) in the mod folders couldn't be moved and are still in place, e.g. {2} ({3}).</value></data>
-  <data name="SafeClear_FilesStayed_other" xml:space="preserve"><value>{1}: {0} file(s) in the mod folders couldn't be moved and are still in place, e.g. {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_one" xml:space="preserve"><value>{1}: {0} file in the mod folders couldn't be moved and is still in place, e.g. {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_other" xml:space="preserve"><value>{1}: {0} files in the mod folders couldn't be moved and are still in place, e.g. {2} ({3}).</value></data>
   <data name="SafeClear_Summary_ResetComplete" xml:space="preserve"><value>Reset complete.</value></data>
   <data name="SafeClear_Summary_NoRestorePoint" xml:space="preserve"><value>No restore point was created.</value></data>
   <data name="SafeClear_Summary_SavedAt" xml:space="preserve"><value>Saved a restore point from {0}. Find it in Settings → Restore points.</value></data>
@@ -456,13 +457,18 @@ Settings -&gt; Restore points.</value></data>
   <data name="Shape_LoaderPresent" xml:space="preserve"><value>Loader present: {0} — sibling mods load from its folder, which the registration does not need to declare.</value></data>
   <data name="Shape_LoaderChecked" xml:space="preserve"><value>The user marked loaders as checked against this build.</value></data>
   <data name="Shape_NoMods" xml:space="preserve"><value>No mods detected for this game.</value></data>
-  <data name="Shape_AllDisabled" xml:space="preserve"><value>{0} mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.</value></data>
+  <data name="Shape_AllDisabled_one" xml:space="preserve"><value>{0} mod is registered and is not currently placed on disk — it is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling it puts its files back.</value></data>
+  <data name="Shape_AllDisabled_other" xml:space="preserve"><value>{0} mods are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.</value></data>
   <data name="Shape_Aligned" xml:space="preserve"><value>Mods are where the registration says they are.</value></data>
   <data name="Shape_Partial" xml:space="preserve"><value>Some mods are outside every declared location.</value></data>
-  <data name="Shape_Drift_ModEngine2" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
-  <data name="Shape_Drift_DirectInject" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
-  <data name="Shape_Drift_LooseRoot" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
-  <data name="Shape_Drift_Scanner" xml:space="preserve"><value>No mod is inside a declared location — all {0} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_ModEngine2_one" xml:space="preserve"><value>No mod is inside a declared location — the {0} file was found by the Mod Engine 2 config lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_ModEngine2_other" xml:space="preserve"><value>No mod is inside a declared location — all {0} files were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_DirectInject_one" xml:space="preserve"><value>No mod is inside a declared location — the {0} file was found by the direct-inject lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_DirectInject_other" xml:space="preserve"><value>No mod is inside a declared location — all {0} files were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_LooseRoot_one" xml:space="preserve"><value>No mod is inside a declared location — the {0} file was found by the loose-root lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_LooseRoot_other" xml:space="preserve"><value>No mod is inside a declared location — all {0} files were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_Scanner_one" xml:space="preserve"><value>No mod is inside a declared location — the {0} file was found by the scanner lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.</value></data>
+  <data name="Shape_Drift_Scanner_other" xml:space="preserve"><value>No mod is inside a declared location — all {0} files were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.</value></data>
   <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching ({6}).</value></data>
   <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0} ({1}, {2}) is older than the game's executable ({3}, {4}). {5} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.</value></data>
   <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — mod loader</value></data>
@@ -501,7 +507,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="Identify_StoppedEarly" xml:space="preserve"><value>Stopped early — run it again for the rest.</value></data>
   <data name="Identify_DroppedNameMatches_one" xml:space="preserve"><value>{0} name match was skipped — that mod was already named earlier in this run.</value></data>
   <data name="Identify_DroppedNameMatches_other" xml:space="preserve"><value>{0} name matches were skipped — those mods were already named earlier in this run.</value></data>
-  <data name="Identify_Downloads_Capped" xml:space="preserve"><value>Checked the first {0} of {1} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
+  <data name="Identify_Downloads_Capped_one" xml:space="preserve"><value>Checked the first {1} of {0} archive in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
+  <data name="Identify_Downloads_Capped_other" xml:space="preserve"><value>Checked the first {1} of {0} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.</value></data>
   <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>None of those matched Nexus.</value></data>
   <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Nothing in that downloads folder matched Nexus — it has to be the ORIGINAL downloaded archives for this game.</value></data>
   <data name="Saves_WorldFolderExists" xml:space="preserve"><value>A world folder called {0} already exists.</value></data>
@@ -520,7 +527,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="Palworld_NoNameFound" xml:space="preserve"><value>Could not find the world name in this save. Palworld may have changed its format — nothing was written.</value></data>
   <data name="Palworld_NameBlank" xml:space="preserve"><value>A world name cannot be blank.</value></data>
   <data name="Palworld_NameControlChars" xml:space="preserve"><value>A world name cannot contain control characters.</value></data>
-  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
+  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>That name is {0} byte and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
   <data name="Palworld_NameTooLong_other" xml:space="preserve"><value>That name is {0} bytes and this world has room for {1}. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.</value></data>
   <data name="Saves_Summary_Worlds_one" xml:space="preserve"><value>{0} world, {1}</value></data>
   <data name="Saves_Summary_Worlds_other" xml:space="preserve"><value>{0} worlds, {1}</value></data>
@@ -530,7 +537,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>No save folder set for this game yet. Set one above and snapshots can start covering it.</value></data>
   <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>This game's save format isn't itemized yet, so there's nothing to list here. Snapshots still back up the whole folder, subfolders and all.</value></data>
   <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.</value></data>
-  <data name="Bnd4_BufferTooSmall" xml:space="preserve"><value>BND4 buffer is too small to contain a header (got {0} bytes, need at least {1}).</value></data>
+  <data name="Bnd4_BufferTooSmall_one" xml:space="preserve"><value>BND4 buffer is too small to contain a header (got {0} byte, need at least {1}).</value></data>
+  <data name="Bnd4_BufferTooSmall_other" xml:space="preserve"><value>BND4 buffer is too small to contain a header (got {0} bytes, need at least {1}).</value></data>
   <data name="Bnd4_NotAContainer" xml:space="preserve"><value>Not a BND4 container — expected magic 'BND4', got '{0}'.</value></data>
   <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 file_count is negative: {0}.</value></data>
   <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 file_header_offset 0x{0:X} is outside the buffer (length {1}).</value></data>
@@ -540,10 +548,12 @@ Settings -&gt; Restore points.</value></data>
   <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4 entry {0} name_offset 0x{1:X} is outside the buffer (length {2}).</value></data>
   <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>BND4 entry {0} name at 0x{1:X} is not null-terminated within the buffer (length {2}).</value></data>
   <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>BND4 entry for the save-header section not found. Tried '{0}' (current ER) and '{1}' (pre-DLC / fixture). Found entries: {2}</value></data>
-  <data name="EldenRing_FileTooSmall" xml:space="preserve"><value>Save file is too small ({0} bytes) to be a valid Elden Ring .sl2 — expected at least {1}.</value></data>
+  <data name="EldenRing_FileTooSmall_one" xml:space="preserve"><value>Save file is too small ({0} byte) to be a valid Elden Ring .sl2 — expected at least {1}.</value></data>
+  <data name="EldenRing_FileTooSmall_other" xml:space="preserve"><value>Save file is too small ({0} bytes) to be a valid Elden Ring .sl2 — expected at least {1}.</value></data>
   <data name="EldenRing_SlotInactive" xml:space="preserve"><value>Slot {0} is inactive — cannot edit an empty slot. Create a character in-game first.</value></data>
   <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>Discovered magic offset 0x{0:X} is outside the slot body (slot size 0x{1:X}). The GA-items walk likely hit an unknown handle type. Bisect against a real save.</value></data>
-  <data name="EldenRing_VerifyFileTooSmall" xml:space="preserve"><value>Post-write verify: file is too small ({0} bytes) — expected at least {1}.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_one" xml:space="preserve"><value>Post-write verify: file is too small ({0} byte) — expected at least {1}.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_other" xml:space="preserve"><value>Post-write verify: file is too small ({0} bytes) — expected at least {1}.</value></data>
   <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Post-write verify: slot {0} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.</value></data>
   <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Post-write verify: {0} mismatch — wrote {1}, read back {2}.</value></data>
   <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Post-write verify: unexpected byte drift in slot {0} body at offset 0x{1:X} (pre=0x{2:X2}, post=0x{3:X2}). The write touched bytes outside the edit's mask — the file may be corrupt.</value></data>
@@ -674,7 +684,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Whether {0} loaded could not be determined.</value></data>
   <data name="LaunchVerification_Started" xml:space="preserve"><value>{0} started.</value></data>
   <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} started, and its loader loaded.</value></data>
-  <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
+  <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and its loader loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} started, and all {0} loaders loaded.</value></data>
   <data name="Transport_FileCount_one" xml:space="preserve"><value>{0:N0} file</value></data>
   <data name="Transport_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
@@ -689,7 +699,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} of them are set up here;</value></data>
   <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} is waiting on the game.</value></data>
   <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} are waiting on the game.</value></data>
-  <data name="ProfileReport_DetailSaves" xml:space="preserve"><value>{0:N0} save files ({1})</value></data>
+  <data name="ProfileReport_DetailSaves_one" xml:space="preserve"><value>{0:N0} save file ({1})</value></data>
+  <data name="ProfileReport_DetailSaves_other" xml:space="preserve"><value>{0:N0} save files ({1})</value></data>
   <data name="ProfileReport_DetailMods_one" xml:space="preserve"><value>{0} mod</value></data>
   <data name="ProfileReport_DetailMods_other" xml:space="preserve"><value>{0} mods</value></data>
   <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>settings</value></data>
@@ -751,8 +762,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModTrees_OwnedSome_one" xml:space="preserve"><value>Some files in {1} stay where they are: another tool manages that folder.</value></data>
   <data name="ModTrees_OwnedSome_other" xml:space="preserve"><value>Some files in {1} stay where they are: another tool manages those folders.</value></data>
   <data name="ModListing_LibraryHead" xml:space="preserve"><value>A shared library other mods load. 626 did not install this.</value></data>
-  <data name="ModListing_LibraryInUseOne" xml:space="preserve"><value>{0} is on and needs it — turning it off would stop that mod loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.</value></data>
-  <data name="ModListing_LibraryInUse_one" xml:space="preserve"><value>{0} mods that are on need it ({1}) — turning it off would stop all of them loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.</value></data>
+  <data name="ModListing_LibraryInUse_one" xml:space="preserve"><value>{1} is on and needs it — turning it off would stop that mod loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.</value></data>
   <data name="ModListing_LibraryInUse_other" xml:space="preserve"><value>{0} mods that are on need it ({1}) — turning it off would stop all of them loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.</value></data>
   <data name="ModListing_LibraryIdle" xml:space="preserve"><value>Nothing that needs it is on right now — {0} would need it again when turned back on. Safe to switch off until then.</value></data>
   <data name="ModListing_LibraryUnknown" xml:space="preserve"><value>Nothing readable declares that it needs it, which is not the same as nothing needing it — a mod may load it in a way we can't see from its files. Left switched on for that reason. To play without mods for a session, use Play vanilla.</value></data>
@@ -773,7 +783,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModList_NoMods" xml:space="preserve"><value>No mods here yet. Drop a mod archive on this window, or use + Add mods.</value></data>
   <data name="ModList_NoMatchInMode" xml:space="preserve"><value>No {0} mods match "{1}". Clear the search, or switch the loadout back to All.</value></data>
   <data name="ModList_NoMatch" xml:space="preserve"><value>No mods match "{0}".</value></data>
-  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
+  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>None of your {0} mod is marked {1}. Switch the loadout back to All to see it.</value></data>
   <data name="ModList_NoneMarked_other" xml:space="preserve"><value>None of your {0} mods are marked {1}. Switch the loadout back to All to see them.</value></data>
   <data name="ModList_NothingToShow" xml:space="preserve"><value>Nothing to show here.</value></data>
   <data name="FrameworkOffer_Title" xml:space="preserve"><value>{0} is not installed</value></data>

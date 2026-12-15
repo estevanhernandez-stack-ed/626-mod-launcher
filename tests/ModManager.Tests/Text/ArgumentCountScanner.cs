@@ -16,7 +16,7 @@ internal static class ArgumentCountScanner
         @"\G\b(?<api>Loc|CoreText)\s*\.\s*(?<m>Format|Plural|FormatInvariant|PluralInvariant)\s*\(",
         RegexOptions.Compiled);
     private static readonly Regex ExceptionPlural = new(
-        @"\G\b(?<t>CoreInvalidOperationException|HeldCopyCollisionException)\s*\.\s*Plural\s*\(",
+        @"\G\b(?<t>CoreInvalidOperationException|HeldCopyCollisionException|CoreIOException|CoreInvalidDataException)\s*\.\s*Plural\s*\(",
         RegexOptions.Compiled);
     private static readonly Regex Thrown = new(
         @"\G\bnew\s+(?<t>Core\w*Exception)\s*\(\s*""(?<key>[A-Za-z0-9_.]+)""\s*,\s*\[",

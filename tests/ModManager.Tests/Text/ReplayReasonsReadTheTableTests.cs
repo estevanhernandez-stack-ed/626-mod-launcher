@@ -200,14 +200,14 @@ public class ReplayReasonsReadTheTableTests : IDisposable
     [Fact]
     public void The_files_no_mod_claims_family_picks_its_form_from_the_real_count()
     {
-        Assert.Equal("1 file(s) no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 1));
-        Assert.Equal("2 file(s) no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 2));
-        Assert.Equal("21 file(s) no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 21));
+        Assert.Equal("1 file no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 1));
+        Assert.Equal("2 files no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 2));
+        Assert.Equal("21 files no mod claims", CoreText.Plural("Engine_Reason_FilesNoModClaims", 21));
         var (table, culture) = Pseudo();
         try
         {
-            Assert.Equal("[1 file(s) no mod claims]", CoreText.Plural("Engine_Reason_FilesNoModClaims", 1));
-            Assert.Equal("[21 file(s) no mod claims]", CoreText.Plural("Engine_Reason_FilesNoModClaims", 21));
+            Assert.Equal("[1 file no mod claims]", CoreText.Plural("Engine_Reason_FilesNoModClaims", 1));
+            Assert.Equal("[21 files no mod claims]", CoreText.Plural("Engine_Reason_FilesNoModClaims", 21));
         }
         finally { culture.Dispose(); table.Dispose(); }
     }
@@ -351,7 +351,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal("[Ban Game: \"[2 file(s) no mod claims]\" was not put back: [kept in your restore point because of ban risk; "
+        Assert.Equal("[Ban Game: \"[2 files no mod claims]\" was not put back: [kept in your restore point because of ban risk; "
             + "restore it after turning mods on with the acknowledgment]]", r.Warnings[0]);
     }
 

@@ -99,7 +99,7 @@ public class GameShapeOnDiskTests : IDisposable
         var notes = string.Join(" | ", GameShape.Of(Game()).Notes);
 
         Assert.DoesNotContain("Mods are where the registration says they are", notes);
-        Assert.Contains("none is currently placed on disk", notes);
+        Assert.Contains("is not currently placed on disk", notes);
     }
 
     [Fact]

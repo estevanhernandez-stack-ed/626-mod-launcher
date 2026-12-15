@@ -154,7 +154,7 @@ public class SavesReadTheTableTests
         Assert.Equal("[That name is 13 bytes and this world has room for 5." + tail,
             Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(two, "Much too long")).Message);
         var one = PalworldMetaFixture.World("rt-pal-one-", "", 0);
-        Assert.Equal("[That name is 1 bytes and this world has room for 0." + tail,
+        Assert.Equal("[That name is 1 byte and this world has room for 0." + tail,
             Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(one, "A")).Message);
     }
 
@@ -264,7 +264,7 @@ public class SavesReadTheTableTests
     {
         using var _ = Pseudo();
         Assert.Equal("[Post-write verify: file is too small (100 bytes) " + Dash + " expected at least 26608560.]",
-            CoreText.Format("EldenRing_VerifyFileTooSmall", 100, 26608560));
+            CoreText.Plural("EldenRing_VerifyFileTooSmall", 100, 26608560));
         foreach (var field in new[] { "Runes", "Vig", "Mnd", "End", "Str", "Dex", "Int", "Fai", "Arc" })
             Assert.Equal($"[Post-write verify: {field} mismatch " + Dash + " wrote 5, read back 6.]",
                 CoreText.Format("EldenRing_VerifyMismatch", field, 5, 6));

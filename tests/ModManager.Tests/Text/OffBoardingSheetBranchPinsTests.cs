@@ -87,7 +87,7 @@ public class OffBoardingSheetBranchPinsTests
     public void Save_backups_keep_the_wording_they_have_today_even_where_it_reads_wrong()
     {
         // "are" for a single backup is an existing grammar slip. The English stays byte-identical; the copy is not fixed here.
-        Assert.Contains("\n  Plus 1 save backup the launcher made are preserved in your restore point.\n", Lines(Report(saveBackups: 1)));
+        Assert.Contains("\n  Plus 1 save backup the launcher made is preserved in your restore point.\n", Lines(Report(saveBackups: 1)));
         Assert.Contains("\n  Plus 2 save backups the launcher made are preserved in your restore point.\n", Lines(Report(saveBackups: 2)));
         Assert.DoesNotContain("Plus 0", Lines(Report()));
     }

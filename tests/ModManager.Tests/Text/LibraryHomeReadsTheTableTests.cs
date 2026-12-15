@@ -62,7 +62,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         Assert.Equal("[No mods match \"zzz\".]", ModListEmptyState.MessageFor(true, 4, 0, "zzz", null));
         Assert.Equal("[None of your 27 mods are marked SP. Switch the loadout back to All to see them.]",
             ModListEmptyState.MessageFor(true, 27, 0, null, "sp"));
-        Assert.Equal("[None of your 1 mods are marked MP. Switch the loadout back to All to see them.]",
+        Assert.Equal("[None of your 1 mod is marked MP. Switch the loadout back to All to see it.]",
             ModListEmptyState.MessageFor(true, 1, 0, null, "mp"));
         Assert.Equal("[Nothing to show here.]", ModListEmptyState.MessageFor(true, 3, 0, null, "all"));
     }

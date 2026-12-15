@@ -93,7 +93,7 @@ public class TransportReadsTheTableTests
     [Fact]
     public void Detail_one_save_file_and_one_mod_and_a_thousand_saves()
     {
-        Assert.Equal($"[1 save files (512 B)]  {Dot}  [1 mod]", DetailPseudo(Detail(WithMods(G("a", saves: 1, saveBytes: 512), 1))));
+        Assert.Equal($"[1 save file (512 B)]  {Dot}  [1 mod]", DetailPseudo(Detail(WithMods(G("a", saves: 1, saveBytes: 512), 1))));
         Assert.Equal("[1,000 save files (2 KB)]", DetailPseudo(Detail(G("a", saves: 1000, saveBytes: 2048))));
     }
 

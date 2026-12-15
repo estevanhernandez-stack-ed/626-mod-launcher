@@ -292,8 +292,8 @@ public class IntakeRefusalTextTests : IDisposable
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        var ex = new CoreIOException("Scanner_ProfileApplyFailed", [2, "A: x; B: y"]);
-        Assert.Equal("[Couldn't apply 2 change(s): A: x; B: y]", ex.Message);
-        Assert.Equal("Couldn't apply 2 change(s): A: x; B: y", CoreTextLog.English(ex));
+        var ex = CoreIOException.Plural("Scanner_ProfileApplyFailed", 2, ["A: x; B: y"]);
+        Assert.Equal("[Couldn't apply 2 changes: A: x; B: y]", ex.Message);
+        Assert.Equal("Couldn't apply 2 changes: A: x; B: y", CoreTextLog.English(ex));
     }
 }

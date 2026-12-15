@@ -206,16 +206,16 @@ public class SafeClearReadsTheTableTests : IDisposable
         Put(Path.Combine(g.GameRoot, "mods", "loose.txt"), "LOOSE");
         RestorePointEngine.BeforeRemainderMoveForTests = src => { if (src.EndsWith("loose.txt")) File.Delete(src); };
         var r = await Clear(Make(new Provider([g])));
-        Assert.Contains(r.Warnings, w => w.StartsWith("[Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, e.g. mods\\loose.txt (")
+        Assert.Contains(r.Warnings, w => w.StartsWith("[Pak Game: 1 file in the mod folders couldn't be moved and is still in place, e.g. mods\\loose.txt (")
             && w.EndsWith(").]"));
     }
 
     [Fact]
     public void The_files_stayed_family_picks_its_form_from_the_real_count()
     {
-        Assert.Equal("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
+        Assert.Equal("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, e.g. a.lua (why).",
             CoreText.Plural("SafeClear_FilesStayed", 1, "Pak Game", "a.lua", "why"));
-        Assert.Equal("Pak Game: 3 file(s) in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
+        Assert.Equal("Pak Game: 3 files in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
             CoreText.Plural("SafeClear_FilesStayed", 3, "Pak Game", "a.lua", "why"));
     }
 

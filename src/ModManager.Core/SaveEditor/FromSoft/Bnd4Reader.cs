@@ -79,7 +79,7 @@ public static class Bnd4Reader
 
         if (bytes.Length < MinHeaderBytes)
         {
-            throw new CoreInvalidDataException("Bnd4_BufferTooSmall", [bytes.Length, MinHeaderBytes]);
+            throw CoreInvalidDataException.Plural("Bnd4_BufferTooSmall", bytes.Length, [MinHeaderBytes]);
         }
 
         // Magic check.

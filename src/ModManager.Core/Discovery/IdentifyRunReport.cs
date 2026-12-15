@@ -147,7 +147,7 @@ public static class IdentifyRunReport
         var parts = new List<string>();
 
         if (truncated && !stopped)
-            parts.Add(CoreText.Format("Identify_Downloads_Capped", checkedCount, archivesFound));
+            parts.Add(CoreText.Plural("Identify_Downloads_Capped", archivesFound, checkedCount));
 
         // "Nothing matched, so these must not be the original archives" is a diagnosis. It is only
         // honest about archives that were actually read, so a stopped pass makes no claim at all.

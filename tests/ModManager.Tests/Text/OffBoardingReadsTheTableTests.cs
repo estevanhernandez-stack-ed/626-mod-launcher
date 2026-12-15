@@ -190,7 +190,7 @@ public class OffBoardingReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var one = Sheet(Bare() with { SaveBackupCount = 1, TurnedOffCount = 1, CopiedToRestorePoint = 1, RemainderMoved = 1 });
-        Assert.Contains("  [Plus 1 save backup the launcher made are preserved in your restore point.]\n", one);
+        Assert.Contains("  [Plus 1 save backup the launcher made is preserved in your restore point.]\n", one);
         Assert.Contains("  [626 turned off 1 mod.]\n  [1 held in its data folder:]\n", one);
         Assert.Contains("  [A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.]\n", one);
         Assert.Contains("  [Restoring this setup turns exactly that 1 back on.]\n", one);

@@ -83,7 +83,7 @@ TreeHolding_ShadowedByAnotherMod	626 has no holding folder for \"{mod}\": the on
 Scanner_UninstallManagedElsewhere	\"{name}\" is managed by another tool — uninstall it there.
 Scanner_EnableTreeFileInTheWay	Couldn't enable \"{name}\" (\"{string.Join('/', segments[..i])}\" is a file at \"{segPath}\", where a folder belongs — conflict.)
 Scanner_EnableTreeEntryExists	Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)
-Scanner_ProfileApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
+Scanner_ProfileApplyFailed_other	Couldn't apply {failed.Count} changes: {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
 Scanner_NoModLocation	No mod location configured for this game.
 LoadOrder_AnotherTool	another tool
 Scanner_HoldingFolderShadowed	Couldn't turn \"{m.Name}\" off: its holding folder would be {Path.Combine(root, other!)}, which 626 holds for \"{HoldingName.ModName(other!)}\". Nothing was moved. Turn that mod on first.
@@ -241,8 +241,8 @@ Engine_Reason_PluginsTxtCopyMissing	Plugins.txt: the restore point's copy is mis
 Engine_Reason_PluginsTxtNotSupported	Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.
 Engine_Reason_PluginsTxtMismatch	Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.
 Engine_Reason_PluginsTxtError	Plugins.txt: {e.Message}
-Engine_Reason_FilesNoModClaims_one	{rem.Count} file(s) no mod claims
-Engine_Reason_FilesNoModClaims_other	{rem.Count} file(s) no mod claims
+Engine_Reason_FilesNoModClaims_one	{rem.Count} file no mod claims
+Engine_Reason_FilesNoModClaims_other	{rem.Count} files no mod claims
 Engine_Reason_PluginsTxtNoAdd	Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since ({e.Message})
 # RestorePointRemainder.cs
 Remainder_Reason_KeptForBanRisk	kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment
@@ -285,19 +285,19 @@ Shape_LoaderChecked	The user marked loaders as checked against this build.
 # GameShape.cs
 Shape_NoMods	No mods detected for this game.
 # GameShape.cs
-Shape_AllDisabled	{modCount} mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.
+Shape_AllDisabled_other	{modCount} mods are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.
 # GameShape.cs
 Shape_Aligned	Mods are where the registration says they are.
 # GameShape.cs
 Shape_Partial	Some mods are outside every declared location.
 # GameShape.cs
-Shape_Drift_ModEngine2	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+Shape_Drift_ModEngine2_other	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} files were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
 # GameShape.cs
-Shape_Drift_DirectInject	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+Shape_Drift_DirectInject_other	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} files were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
 # GameShape.cs
-Shape_Drift_LooseRoot	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+Shape_Drift_LooseRoot_other	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} files were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
 # GameShape.cs
-Shape_Drift_Scanner	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
+Shape_Drift_Scanner_other	No mod is inside a declared location — all {roots.Sum(r => r.FileCount)} files were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.
 # StaleLoaders.cs
 StaleLoader_Sentence_NoUrl	{l.Name} ({Path.GetFileName(l.LoaderPath)}, {Day(l.LoaderUtc)}) is older than the game's executable ({Path.GetFileName(GameExePath)}, {Day(GameExeUtc)}). {l.Name} usually needs a new release after a game patch; if the game has been patched since you installed it, update it before launching.
 # StaleLoaders.cs
@@ -351,7 +351,6 @@ Identify_FilesNotMoved	Your files were not moved.
 # IdentifyRunReport.cs
 Identify_StoppedEarly	Stopped early — run it again for the rest.
 # IdentifyRunReport.cs
-Identify_Downloads_Capped	Checked the first {checkedCount} of {archivesFound} archives in that downloads folder — that's the per-run limit on Nexus hash lookups. Point at a smaller folder to check the rest.
 # IdentifyRunReport.cs
 Identify_Downloads_NoneMatchedCapped	None of those matched Nexus.
 # IdentifyRunReport.cs
@@ -397,7 +396,7 @@ Saves_Empty_NotItemized	This game's save format isn't itemized yet, so there's n
 # GameSaveTypes.cs
 Saves_Empty_NoneFound	No save files of this game's known types in this folder. Check the folder above — snapshots still cover everything in it.
 # Bnd4Reader.cs
-Bnd4_BufferTooSmall	BND4 buffer is too small to contain a header (got {bytes.Length} bytes, need at least {MinHeaderBytes}).
+Bnd4_BufferTooSmall_other	BND4 buffer is too small to contain a header (got {bytes.Length} bytes, need at least {MinHeaderBytes}).
 # Bnd4Reader.cs
 Bnd4_NotAContainer	Not a BND4 container — expected magic 'BND4', got '{actual}'.
 # Bnd4Reader.cs
@@ -417,13 +416,13 @@ Bnd4_NameNotTerminated	BND4 entry {entryIndex} name at 0x{nameOffset:X} is not n
 # EldenRingSave.cs
 EldenRing_NoSaveHeaderEntry	BND4 entry for the save-header section not found. Tried '{SaveHeaderEntryNameCurrent}' (current ER) and '{SaveHeaderEntryNameLegacy}' (pre-DLC / fixture). Found entries: {foundNames}
 # EldenRingSave.cs
-EldenRing_FileTooSmall	Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.
+EldenRing_FileTooSmall_other	Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.
 # EldenRingSave.cs
 EldenRing_SlotInactive	Slot {slotIndex} is inactive — cannot edit an empty slot. Create a character in-game first.
 # EldenRingSave.cs
 EldenRing_MagicOffsetOutside	Discovered magic offset 0x{magicOffset:X} is outside the slot body (slot size 0x{slotBody.Length:X}). The GA-items walk likely hit an unknown handle type. Bisect against a real save.
 # EldenRingSave.cs
-EldenRing_VerifyFileTooSmall	Post-write verify: file is too small ({verifyBytes.Length} bytes) — expected at least {MinimumFileSize}.
+EldenRing_VerifyFileTooSmall_other	Post-write verify: file is too small ({verifyBytes.Length} bytes) — expected at least {MinimumFileSize}.
 # EldenRingSave.cs
 EldenRing_VerifyReReadFailed	Post-write verify: slot {slotIndex} failed to re-read (MD5 mismatch or all-zero stats). The edit did not land cleanly.
 # EldenRingSave.cs
@@ -613,7 +612,7 @@ ProfileReport_AllHere	You already have all of them.
 # ProfileReport.cs
 ProfileReport_NoneHere	None of them are set up on this machine yet.
 # ProfileReport.cs
-ProfileReport_DetailSaves	{g.Game.SaveFileCount:N0} save files ({Human(g.Game.SaveBytes)})
+ProfileReport_DetailSaves_other	{g.Game.SaveFileCount:N0} save files ({Human(g.Game.SaveBytes)})
 # ProfileReport.cs
 ProfileReport_DetailSettings	settings
 # ProfileReport.cs
@@ -698,7 +697,6 @@ ModList_NoGame	No game registered yet. Add one with + Game.
 ModList_NoMods	No mods here yet. Drop a mod archive on this window, or use + Add mods.
 ModList_NoMatchInMode	No {m} mods match \"{query}\". Clear the search, or switch the loadout back to All.
 ModList_NoMatch	No mods match \"{query}\".
-ModList_NoneMarked_one	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
 ModList_NoneMarked_other	None of your {totalRows} mods are marked {m}. Switch the loadout back to All to see them.
 ModList_NothingToShow	Nothing to show here.
 FrameworkOffer_MayNeed	This mod may need {name}. If it does, it will not load until {name} is installed.

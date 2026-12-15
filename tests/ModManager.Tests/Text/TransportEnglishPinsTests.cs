@@ -106,7 +106,7 @@ public class TransportEnglishPinsTests
 
     [Fact]
     public void Detail_with_one_save_file_still_says_save_files_a_known_bug_kept_byte_identical()
-        => Assert.Equal("1 save files (512 B)", ProfileReportText.DetailFor(Detail(G("a", saves: 1, saveBytes: 512))));
+        => Assert.Equal("1 save file (512 B)", ProfileReportText.DetailFor(Detail(G("a", saves: 1, saveBytes: 512))));
 
     [Fact]
     public void Detail_with_a_thousand_save_files_uses_a_thousands_separator()

@@ -280,7 +280,7 @@ public class RestoreEnglishPinsTests : IDisposable
         finally { RestorePointEngine.BeforeRemainderMoveForTests = null; }
 
         Assert.True(r.Ok);
-        Assert.Contains("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, "
+        Assert.Contains("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, "
             + "e.g. mods\\loose.txt (it was gone before 626 could move it).", r.Warnings);
     }
 
@@ -295,7 +295,7 @@ public class RestoreEnglishPinsTests : IDisposable
         finally { RestorePointEngine.AfterRemainderMoveForTests = null; }
 
         Assert.True(r.Ok);
-        Assert.Contains("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, "
+        Assert.Contains("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, "
             + "e.g. mods\\loose.txt (it changed while 626 was moving it, so it was left in place).", r.Warnings);
     }
 
@@ -1148,7 +1148,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Equal(["Ban Game: \"2 file(s) no mod claims\" was not put back: kept in your restore point because of ban risk; "
+        Assert.Equal(["Ban Game: \"2 files no mod claims\" was not put back: kept in your restore point because of ban risk; "
                 + "restore it after turning mods on with the acknowledgment",
             $"Ban Game: \"m1\" is not back on: {BanRiskReason}"], r.Warnings);
     }

@@ -211,7 +211,6 @@ public static class ModListing
         var head = CoreText.Get("ModListing_LibraryHead");
         var tail = state switch
         {
-            LibraryState.InUse when enabled.Count == 1 => CoreText.Format("ModListing_LibraryInUseOne", enabled[0]),
             LibraryState.InUse => CoreText.Plural("ModListing_LibraryInUse", enabled.Count, CoreText.List(enabled, ListKind.Plain)),
             LibraryState.Idle => CoreText.Format("ModListing_LibraryIdle", Names(dependents)),
             _ => CoreText.Get("ModListing_LibraryUnknown"),

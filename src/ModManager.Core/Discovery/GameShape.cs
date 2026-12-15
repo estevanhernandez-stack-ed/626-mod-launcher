@@ -323,10 +323,10 @@ public sealed record GameShape
             LocationAlignment.NoMods  => CoreText.Get("Shape_NoMods"),
             // Without this case the switch fell through to the drift arm and reported "all 0 file(s)
             // were found by the scanner lane" - a sentence about drift, for a game with no drift.
-            LocationAlignment.AllDisabled => CoreText.Format("Shape_AllDisabled", modCount),
+            LocationAlignment.AllDisabled => CoreText.Plural("Shape_AllDisabled", modCount),
             LocationAlignment.Aligned => CoreText.Get("Shape_Aligned"),
             LocationAlignment.Partial => CoreText.Get("Shape_Partial"),
-            _ => CoreText.Format(DriftKey(mechanism), roots.Sum(r => r.FileCount)),
+            _ => CoreText.Plural(DriftKey(mechanism), roots.Sum(r => r.FileCount)),
         });
 
         return notes;

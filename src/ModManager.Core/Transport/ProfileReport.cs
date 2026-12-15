@@ -124,7 +124,7 @@ public static class ProfileReportText
     public static string DetailFor(ProfileGameReport g)
     {
         var parts = new List<string>();
-        if (g.Game.SaveIncluded) parts.Add(CoreText.Format("ProfileReport_DetailSaves", g.Game.SaveFileCount, Human(g.Game.SaveBytes)));
+        if (g.Game.SaveIncluded) parts.Add(CoreText.Plural("ProfileReport_DetailSaves", g.Game.SaveFileCount, Human(g.Game.SaveBytes)));
         if (g.Game.Mods.Count > 0) parts.Add(CoreText.Plural("ProfileReport_DetailMods", g.Game.Mods.Count));
         if (g.Game.DataFileCount > 0) parts.Add(CoreText.Get("ProfileReport_DetailSettings"));
         if (parts.Count == 0) parts.Add(CoreText.Get("ProfileReport_DetailNothing"));

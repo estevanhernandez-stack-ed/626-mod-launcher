@@ -40,6 +40,7 @@ public class DiscoveryReadsTheTableTests
         if (utc is { } t) File.SetLastWriteTimeUtc(p, t);
     }
 
+    private const string DriftTailOne = " This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.";
     private const string DriftTail = " This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.";
 
     [Fact]
@@ -87,7 +88,7 @@ public class DiscoveryReadsTheTableTests
         Put(heldGame.DataDir!, "disabled/i/i.pak");
         Assert.Equal(new[]
         {
-            "[2 mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.]",
+            "[2 mods are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.]",
         }, GameShape.Of(heldGame).Notes);
 
         var aligned = TestSupport.TempDir("rt-shape-aligned-");
@@ -120,7 +121,7 @@ public class DiscoveryReadsTheTableTests
 
         var notes = GameShape.Of(game).Notes;
 
-        Assert.Equal("[No mod is inside a declared location — all 1 file(s) were found by the scanner lane instead." + DriftTail + "]", notes[1]);
+        Assert.Equal("[No mod is inside a declared location — the 1 file was found by the scanner lane instead." + DriftTailOne + "]", notes[1]);
     }
 
     [Fact]
@@ -153,7 +154,7 @@ public class DiscoveryReadsTheTableTests
         Assert.Equal($"[Declared mod location 'mod' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "mod"))}).]", shape.Notes[0]);
         Assert.Equal($"[Mods resolve under the play folder '{shape.PlayFolder}', not the game root — paths reported relative to the root will look wrong.]", shape.Notes[1]);
         Assert.Equal("[Loader present: DLL mod loader — sibling mods load from its folder, which the registration does not need to declare.]", shape.Notes[2]);
-        Assert.Equal("[No mod is inside a declared location — all 2 file(s) were found by the direct-inject lane instead." + DriftTail + "]", shape.Notes[3]);
+        Assert.Equal("[No mod is inside a declared location — all 2 files were found by the direct-inject lane instead." + DriftTail + "]", shape.Notes[3]);
     }
 
     [Fact]
@@ -180,7 +181,7 @@ public class DiscoveryReadsTheTableTests
 
         var notes = GameShape.Of(game).Notes;
 
-        Assert.Equal(new[] { "[No mod is inside a declared location — all 1 file(s) were found by the Mod Engine 2 config lane instead." + DriftTail + "]" }, notes);
+        Assert.Equal(new[] { "[No mod is inside a declared location — the 1 file was found by the Mod Engine 2 config lane instead." + DriftTailOne + "]" }, notes);
     }
 
     [Fact]
@@ -203,7 +204,7 @@ public class DiscoveryReadsTheTableTests
 
         var notes = GameShape.Of(game).Notes;
 
-        Assert.Equal(new[] { "[No mod is inside a declared location — all 1 file(s) were found by the loose-root lane instead." + DriftTail + "]" }, notes);
+        Assert.Equal(new[] { "[No mod is inside a declared location — the 1 file was found by the loose-root lane instead." + DriftTailOne + "]" }, notes);
     }
 
     [Fact]
