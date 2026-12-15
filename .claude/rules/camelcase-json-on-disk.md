@@ -177,4 +177,6 @@ The string-contains assertion is what protects you — without it, the round-tri
 
 - The L10n work file (`tools/L10n/Todo.cs`: `{ items: [{ catalog, key, english, en, context, forms: { required, english }, text }] }`, a scratch hand-off between `todo` and `merge`, written atomically, `forms` omitted for a plain key; covered by `TodoMergeTests.The_work_file_round_trips_as_camelCase`)
 
+- `Reviewed` reviewed.json (`tools/L10n/Reviewed.cs` — per culture at `docs/l10n/<culture>/reviewed.json`: `{ schemaVersion, fields: { "app:Key": "sha256:<hash of en-hash + newline + text>" } }`, what the translation reviewer passed, written atomically; tool-only, never shipped; covered by `ExportApplyTests.Reviewed_round_trips_as_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
