@@ -1,17 +1,8 @@
 src/ModManager.App/AddGameDialog.xaml	42
-src/ModManager.App/CharacterEditDialog.xaml	6
-src/ModManager.App/DiscoveryReviewDialog.xaml	4
-src/ModManager.App/Frameworks/FrameworkInstallDialog.xaml	5
-src/ModManager.App/Frameworks/FrameworkUnrecognizedNudgeDialog.xaml	7
 src/ModManager.App/GameSetupDialog.xaml	23
 src/ModManager.App/HintBar.xaml	2
-src/ModManager.App/IdentifyReviewDialog.xaml	6
-src/ModManager.App/IniEdit/IniEditorDialog.xaml	5
-src/ModManager.App/LibraryCheckDialog.xaml	7
 src/ModManager.App/LibraryView.xaml	22
 src/ModManager.App/MainWindow.xaml	76
-src/ModManager.App/ManualMatchDialog.xaml	6
-src/ModManager.App/NewThemeDialog.xaml	8
 src/ModManager.App/NexusCatalogDialog.xaml	6
 src/ModManager.App/NexusCatalogView.xaml	19
 src/ModManager.App/NexusModDetailDialog.xaml	10

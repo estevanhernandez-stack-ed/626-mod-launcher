@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core.IniEdit;
 
 namespace ModManager.App.IniEdit;
@@ -41,13 +42,13 @@ public sealed partial class IniEditorDialog : ContentDialog
         try
         {
             IniEditService.SaveWithBackup(_iniPath, ContentsBox.Text, _gameDataDir, _modId);
-            StatusMessage = $"Saved {Path.GetFileName(_iniPath)}. Previous version kept in INI history.";
+            StatusMessage = Loc.Format("IniEditor_Saved", Path.GetFileName(_iniPath));
         }
         catch (Exception ex)
         {
             // Don't dismiss the dialog on failure — the user keeps their typed-in edits.
             args.Cancel = true;
-            StatusMessage = $"Couldn't save {Path.GetFileName(_iniPath)}: {ex.Message}";
+            StatusMessage = Loc.Format("IniEditor_SaveFailed", Path.GetFileName(_iniPath), ex.Message);
         }
     }
 
@@ -59,12 +60,12 @@ public sealed partial class IniEditorDialog : ContentDialog
         var previous = IniEditService.RestorePrevious(_iniPath, _gameDataDir, _modId);
         if (previous is null)
         {
-            StatusMessage = $"No previous version of {Path.GetFileName(_iniPath)} to restore.";
+            StatusMessage = Loc.Format("IniEditor_NoPrevious", Path.GetFileName(_iniPath));
         }
         else
         {
             ContentsBox.Text = previous;
-            StatusMessage = $"Loaded previous version of {Path.GetFileName(_iniPath)} — hit Save to commit.";
+            StatusMessage = Loc.Format("IniEditor_LoadedPrevious", Path.GetFileName(_iniPath));
         }
     }
 }

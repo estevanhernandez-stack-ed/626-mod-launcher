@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentDialog
+<ContentDialog x:Uid="DiscoveryReviewAdopt"
     x:Class="ModManager.App.DiscoveryReviewDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:ModManager.App"
-    PrimaryButtonText="Adopt"
-    CloseButtonText="Cancel"
     DefaultButton="Close"
-    AutomationProperties.Name="Mods already installed"
     PrimaryButtonClick="OnApply"
     SecondaryButtonClick="OnInstall">
 
@@ -15,20 +12,19 @@
         <StackPanel Spacing="6">
             <Border Height="3" Background="{StaticResource ThemeAccent}" Margin="-24,0,-24,4"
                     AutomationProperties.AccessibilityView="Raw" />
-            <TextBlock Text="LIBRARY // ALREADY INSTALLED" FontFamily="{StaticResource MonoFontFamily}"
+            <TextBlock x:Uid="DiscoveryReviewLIBRARYALREADYINSTALLED" FontFamily="{StaticResource MonoFontFamily}"
                        FontSize="{StaticResource TagFontSize}" CharacterSpacing="80"
                        AutomationProperties.AccessibilityView="Raw"
                        Foreground="{StaticResource ThemeInkDim}" />
-            <TextBlock x:Name="HeadingText" Text="Mods already installed" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
+            <TextBlock x:Uid="DiscoveryReviewHeadingText" x:Name="HeadingText" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
         </StackPanel>
     </ContentDialog.Title>
 
     <ScrollViewer MaxHeight="480" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Spacing="{StaticResource SpaceM}" Width="460">
             <!-- Text is re-set in the code-behind when the whole set is loaders (see Blurb). -->
-            <TextBlock x:Name="Blurb" TextWrapping="Wrap" Foreground="{StaticResource ThemeInkSoft}"
-                       FontSize="{StaticResource BodyFontSize}"
-                       Text="These look like mods you already installed by hand. Adopting them lists them here so you can turn them on and off — your files are not moved." />
+            <TextBlock x:Uid="DiscoveryReviewBlurb" x:Name="Blurb" TextWrapping="Wrap" Foreground="{StaticResource ThemeInkSoft}"
+                       FontSize="{StaticResource BodyFontSize}" />
             <ItemsControl x:Name="RowList">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate x:DataType="local:DiscoveryReviewRow">

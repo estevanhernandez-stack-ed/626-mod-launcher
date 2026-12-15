@@ -169,3 +169,140 @@ Settings_LeftoverRemoving	Removing {name}…
 Settings_LeftoverNotLeftOver	{name} isn't left over any more — nothing was removed.
 Settings_LeftoverRemoved	Removed {name}.
 Settings_LeftoverRemoveFailed	Could not remove {name}
+# src/ModManager.App/CharacterEditDialog.xaml
+CharacterEditSaveEdit.PrimaryButtonText	Save edit
+CharacterEditSaveEdit.CloseButtonText	Cancel
+CharacterEditSaveEdit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Edit character
+CharacterEditSAVEEDITORSNAPSHOT.Text	SAVE EDITOR // SNAPSHOT FIRST
+CharacterEditEditCharacter.Text	Edit character
+CharacterNameBox.Header	Name
+CharacterNameBox.PlaceholderText	Character name (max 16)
+RunesBox.Header	Runes
+CharacterEditAttributes.Text	Attributes
+VigBox.Header	VIG
+MndBox.Header	MND
+EndBox.Header	END
+StrBox.Header	STR
+DexBox.Header	DEX
+IntBox.Header	INT
+FaiBox.Header	FAI
+ArcBox.Header	ARC
+CharacterEditSavingCreatesA.Text	Saving creates a snapshot first. The previous state stays restorable from the Snapshots list — even if something goes wrong.
+# src/ModManager.App/DiscoveryReviewDialog.xaml
+DiscoveryReviewAdopt.PrimaryButtonText	Adopt
+DiscoveryReviewAdopt.CloseButtonText	Cancel
+DiscoveryReviewAdopt.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mods already installed
+DiscoveryReviewLIBRARYALREADYINSTALLED.Text	LIBRARY // ALREADY INSTALLED
+DiscoveryReviewHeadingText.Text	Mods already installed
+DiscoveryReviewBlurb.Text	These look like mods you already installed by hand. Adopting them lists them here so you can turn them on and off — your files are not moved.
+# src/ModManager.App/Frameworks/FrameworkInstallDialog.xaml
+FrameworkInstallInstall.PrimaryButtonText	Install
+FrameworkInstallInstall.CloseButtonText	Cancel
+FrameworkInstallInstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Install framework
+FrameworkInstallFRAMEWORKVALIDATETHEN.Text	FRAMEWORK // VALIDATE THEN EXTRACT
+FrameworkInstallInstallFramework.Text	Install framework
+FrameworkInstallFilesThatWill.Text	Files that will be installed:
+FrameworkInstallReversibleRemoveIt.Text	Reversible — remove it from its chip in the tools row. The launcher snapshots replaced files before extraction and puts them back.
+# src/ModManager.App/Frameworks/FrameworkUnrecognizedNudgeDialog.xaml
+FrameworkUnrecognizedNudgeContinueAsMod.PrimaryButtonText	Continue as mod
+FrameworkUnrecognizedNudgeContinueAsMod.SecondaryButtonText	Open feedback link
+FrameworkUnrecognizedNudgeContinueAsMod.CloseButtonText	Cancel
+FrameworkUnrecognizedNudgeContinueAsMod.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Looks like a framework
+FrameworkUnrecognizedNudgeFRAMEWORKUNRECOGNIZED.Text	FRAMEWORK // UNRECOGNIZED
+FrameworkUnrecognizedNudgeLooksLikeA.Text	Looks like a framework
+FrameworkUnrecognizedNudgeThisZipLooks.Text	This zip looks like a game framework or loader (it has a proxy DLL at its root), but it isn't in our catalog yet. We can't safely auto-install frameworks we don't recognize — but if you've used this one before, we'd love to add it.
+FrameworkUnrecognizedNudgeIfYouWant.Text	If you want to install it anyway, the launcher will route it through regular mod intake (extracts to your mods folder). This usually doesn't work for frameworks but is sometimes correct.
+# src/ModManager.App/IdentifyReviewDialog.xaml
+IdentifyReviewApply.PrimaryButtonText	Apply
+IdentifyReviewApply.CloseButtonText	Cancel
+IdentifyReviewApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Identify my mods
+IdentifyReviewLIBRARYIDENTIFY.Text	LIBRARY // IDENTIFY
+IdentifyReviewIdentifyMyMods.Text	Identify my mods
+IdentifyReviewBlurb.Text	Here's what we found. No identity is saved until you apply, and no file is moved either way.
+IdentifyReviewNewHeader.Text	NEW TO YOUR LIST
+IdentifyReviewIdentifiedHeader.Text	NOW IDENTIFIED
+# src/ModManager.App/IniEdit/IniEditorDialog.xaml
+IniEditorSave.PrimaryButtonText	Save
+IniEditorSave.SecondaryButtonText	Restore previous
+IniEditorSave.CloseButtonText	Cancel
+IniEditorSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Edit INI
+IniEditorINISNAPSHOTFIRST.Text	INI // SNAPSHOT FIRST
+IniEditorEditINI.Text	Edit INI
+IniEditorSavingTakesA.Text	Saving takes a snapshot of this file first. Restore previous puts back the last snapshot.
+# src/ModManager.App/LibraryCheckDialog.xaml
+LibraryCheckLibraryCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Library check
+LibraryCheckLIBRARYCHECK.Text	LIBRARY // CHECK
+LibraryCheckHeadingText.Text	Fix your library
+LibraryCheckYourModFiles.Text	Your mod files stay on disk. This only stops 626 managing the game, and any disabled mods stay in the launcher's data folder.
+LibraryCheckApply.Content	Apply
+LibraryCheckRemoveFrom626.Content	Remove from 626
+LibraryCheckRemove.Content	Remove
+LibraryCheckSkip.Content	Skip
+LibraryCheckApplyAll.Content	Apply all
+LibraryCheckApplyAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Apply all fixes
+LibraryCheckClose.Content	Close
+LibraryCheckClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Close
+# src/ModManager.App/ManualMatchDialog.xaml
+ManualMatchApply.PrimaryButtonText	Apply
+ManualMatchApply.CloseButtonText	Close
+ManualMatchApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Match to a mod
+ManualMatchNEXUSMANUALMATCH.Text	NEXUS // MANUAL MATCH
+ManualMatchMatchToA.Text	Match to a mod
+ManualMatchUrlBox.Header	Mod page URL
+ManualMatchUrlBox.PlaceholderText	https://www.nexusmods.com/eldenring/mods/510 or https://www.curseforge.com/.../mods/...
+ManualMatchPasteTheURL.Text	Paste the URL from the mod's Nexus or CurseForge page. We'll pull the title, author, downloads, and icon. The match locks — future rescans won't override it.
+# src/ModManager.App/NewThemeDialog.xaml
+NewThemeImport.PrimaryButtonText	Import
+NewThemeImport.CloseButtonText	Close
+NewThemeImport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	New theme
+NewThemeTHEMEAIASSISTED.Text	THEME // AI-ASSISTED
+NewThemeNewTheme.Text	New theme
+NewThemeDescribeAVibe.Text	Describe a vibe, copy the prompt into any AI chat, paste the JSON it returns below, then Import.
+ThemeVibeBox.Header	Vibe
+ThemeVibeBox.PlaceholderText	e.g. deep ocean bioluminescence
+CopyThemePromptButton.Content	Copy prompt
+ThemeJsonBox.Header	Pasted JSON
+ThemeJsonBox.PlaceholderText	Paste the JSON the AI returned
+# src/ModManager.App/CharacterEditDialog.xaml.cs
+CharacterEdit_Intro	Editing \"{slot.Name}\", currently Lv {slot.Level}.
+CharacterEdit_IntroWithClass	Editing \"{slot.Name}\" — {slot.Class}, currently Lv {slot.Level}.
+CharacterEdit_LevelRecomputed	→ Level {sum - 79} (recomputed from stats)
+# src/ModManager.App/DiscoveryReviewDialog.xaml.cs
+DiscoveryReview_LoadersBlurb	These are mod loaders — the piece other mods ride on. Adopting one tracks it here; your files are not moved.
+DiscoveryReview_DownloadedHeading	Mods you've downloaded
+DiscoveryReview_DownloadedBlurb	These are downloads sitting in this game's folders — none of them is installed, so there's nothing for 626 to name yet. Drop them on the window and it'll install them, and they'll show up in the list.
+DiscoveryReview_AdoptMods_one	Adopt {n} mod
+DiscoveryReview_AdoptMods_other	Adopt {n} mods
+DiscoveryReview_AdoptLoaders_one	Adopt {n} loader
+DiscoveryReview_AdoptLoaders_other	Adopt {n} loaders
+DiscoveryReview_InstallDownloads_one	Install {installable} download
+DiscoveryReview_InstallDownloads_other	Install {installable} downloads
+DiscoveryReview_ApproveName	Approve {Headline}
+# src/ModManager.App/Frameworks/FrameworkInstallDialog.xaml.cs
+FrameworkInstall_Headline	{framework.DisplayName} — install at game root?
+FrameworkInstall_Author	by {framework.Author}  ·  {framework.GetUrl}
+FrameworkInstall_Location	Install location: {installLocation}
+FrameworkInstall_OverwriteWarning	{filesThatWillBeReplaced.Count} existing file(s) will be replaced and backed up to _626mods/<game>/frameworks/{framework.FrameworkId}/backup/. Replaced: {string.Join(", ", filesThatWillBeReplaced)}
+# src/ModManager.App/IdentifyReviewDialog.xaml.cs
+IdentifyReview_NoConfidentMatch	{p.CleanQuery} — no confident match
+IdentifyReview_Match	{p.CleanQuery} → {p.Match.Name}
+IdentifyReview_MatchBy	{p.CleanQuery} → {p.Match.Name} · by {p.Match.Author}
+IdentifyReview_Apply_one	Apply {n} change
+IdentifyReview_Apply_other	Apply {n} changes
+IdentifyReview_ApproveName	Approve the match for {Headline}
+# src/ModManager.App/IniEdit/IniEditorDialog.xaml.cs
+IniEditor_Saved	Saved {Path.GetFileName(_iniPath)}. Previous version kept in INI history.
+IniEditor_SaveFailed	Couldn't save {Path.GetFileName(_iniPath)}: {ex.Message}
+IniEditor_NoPrevious	No previous version of {Path.GetFileName(_iniPath)} to restore.
+IniEditor_LoadedPrevious	Loaded previous version of {Path.GetFileName(_iniPath)} — hit Save to commit.
+# src/ModManager.App/LibraryCheckDialog.xaml.cs
+LibraryCheck_ApplyName	Apply {GameName}
+LibraryCheck_SkipName	Skip {GameName}
+LibraryCheck_RemoveName	Remove {GameName}
+LibraryCheck_ConfirmRemoveName	Confirm remove {GameName}
+LibraryCheck_RemoveConfirm	Remove {GameName} from 626? Your mod files stay on disk.
+# src/ModManager.App/ManualMatchDialog.xaml.cs
+ManualMatch_Intro	Pick a Nexus or CurseForge mod page for \"{displayName}\".
+# src/ModManager.App/NewThemeDialog.xaml.cs
+NewTheme_PromptCopied	Prompt copied — paste it into any AI chat, then bring the JSON back here.
+NewTheme_ImportedWarning	Theme imported. Readability heads-up: {warnings[0]}
