@@ -100,10 +100,12 @@
   <data name="Settings_ArchiveNothingKept" xml:space="preserve"><value>Nothing could be kept from this backup.</value></data>
   <data name="Settings_ArchiveNothingTicked" xml:space="preserve"><value>Nothing is ticked, so there is nothing to put back.</value></data>
   <data name="Settings_ArchivePacking" xml:space="preserve"><value>Packing {0}…</value></data>
-  <data name="Settings_ArchivePartFor" xml:space="preserve"><value>{0} for {1}</value></data>
+  <data name="Settings_ArchivePartModsFor" xml:space="preserve"><value>Mods for {0}</value></data>
   <data name="Settings_ArchivePartMods" xml:space="preserve"><value>Mods</value></data>
   <data name="Settings_ArchivePartSaves" xml:space="preserve"><value>Saves</value></data>
+  <data name="Settings_ArchivePartSavesFor" xml:space="preserve"><value>Saves for {0}</value></data>
   <data name="Settings_ArchivePartSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_ArchivePartSettingsFor" xml:space="preserve"><value>Settings for {0}</value></data>
   <data name="Settings_ArchivePutBack" xml:space="preserve"><value>Put chosen parts back…</value></data>
   <data name="Settings_ArchivePuttingBack" xml:space="preserve"><value>Putting things back…</value></data>
   <data name="Settings_ArchiveReading" xml:space="preserve"><value>Reading…</value></data>
@@ -117,7 +119,8 @@
   <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>Save a copy of {0}</value></data>
   <data name="Settings_Credits" xml:space="preserve"><value>Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.</value></data>
   <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>Delete the restore point from {0}</value></data>
-  <data name="Settings_FileCount" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_FileCount_one" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
   <data name="Settings_RemoveFolderAutomationName" xml:space="preserve"><value>Remove {0}</value></data>
   <data name="Settings_RestoreAutomationName" xml:space="preserve"><value>Restore the point from {0}</value></data>
   <data name="Settings_ShowFilesAutomationName" xml:space="preserve"><value>Show files for {0}</value></data>

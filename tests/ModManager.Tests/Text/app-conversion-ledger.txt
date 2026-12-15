@@ -86,7 +86,8 @@ Settings_RemoveFolderAutomationName	Remove {FolderName}
 Settings_ArchiveFileType	626 profile archive
 Settings_ArchiveLooking	Looking at what you have…
 Settings_ArchivePacking	Packing {name}…
-Settings_FileCount	{manifest.TotalFiles:N0} files
+Settings_FileCount_one	{manifest.TotalFiles:N0} files
+Settings_FileCount_other	{manifest.TotalFiles:N0} files
 Settings_ArchiveHistoryLeftOut	Snapshot history was left out.
 Settings_ArchiveReading	Reading…
 Settings_ArchiveNotBackup	That file is not a 626 backup, or its description could not be read.
@@ -94,7 +95,9 @@ Settings_ArchiveReportTitle	What is in this backup
 Settings_ArchivePartSaves	Saves
 Settings_ArchivePartMods	Mods
 Settings_ArchivePartSettings	Settings
-Settings_ArchivePartFor	{label} for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchivePartSavesFor	Saves for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchivePartModsFor	Mods for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchivePartSettingsFor	Settings for {g.Game.Game.Name ?? g.Game.Game.Id}
 Settings_ArchiveSavesKept	Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
 Settings_ArchiveHoldBox	Hold for later
 Settings_ArchiveHoldBoxName	Hold {g.Game.Game.Name ?? g.Game.Game.Id} for later

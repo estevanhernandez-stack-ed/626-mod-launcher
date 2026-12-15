@@ -152,7 +152,7 @@ public sealed partial class SettingsDialog : ContentDialog
             var sentences = new List<string>
             {
                 Loc.Plural("Settings_ArchiveBackedUp", manifest.Games.Count,
-                    Loc.Format("Settings_FileCount", manifest.TotalFiles), Human(manifest.TotalBytes)),
+                    Loc.Plural("Settings_FileCount", manifest.TotalFiles), Human(manifest.TotalBytes)),
             };
             if (!withHistory) sentences.Add(Loc.Get("Settings_ArchiveHistoryLeftOut"));
             if (manifest.Excluded.Count > 0)
@@ -299,14 +299,14 @@ public sealed partial class SettingsDialog : ContentDialog
 
                     // A part is only offered when the backup HOLDS it. A ticked box for something the
                     // file does not carry reads as a promise, and the run would quietly do nothing.
-                    void Part(string label, RestoreParts part, bool present)
+                    void Part(string label, Func<string, string> name, RestoreParts part, bool present)
                     {
                         if (!present) return;
                         var box = new CheckBox { Content = label, IsChecked = true, MinWidth = 0 };
                         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(
                             box, $"ArchiveRestorePart.{g.Game.Game.Id}.{part.ToString().ToLowerInvariant()}"); // not-prose: AutomationId
                         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(
-                            box, Loc.Format("Settings_ArchivePartFor", label, g.Game.Game.Name ?? g.Game.Game.Id));
+                            box, name(g.Game.Game.Name ?? g.Game.Game.Id));
                         parts.Children.Add(box);
                         picks.Add((g.Game.Game.Id, part, box));
                     }
@@ -314,9 +314,9 @@ public sealed partial class SettingsDialog : ContentDialog
                     var savesRefused = g.Game.SaveIncluded
                         && registered.TryGetValue(g.Game.Game.Id, out var local)
                         && SaveWritePolicy.Refusal(local) is not null;
-                    Part(Loc.Get("Settings_ArchivePartSaves"), RestoreParts.Saves, g.Game.SaveIncluded && !savesRefused);
-                    Part(Loc.Get("Settings_ArchivePartMods"), RestoreParts.Mods, g.Game.ModFileCount > 0);
-                    Part(Loc.Get("Settings_ArchivePartSettings"), RestoreParts.Settings, g.Game.DataFileCount > 0);
+                    Part(Loc.Get("Settings_ArchivePartSaves"), n => Loc.Format("Settings_ArchivePartSavesFor", n), RestoreParts.Saves, g.Game.SaveIncluded && !savesRefused);
+                    Part(Loc.Get("Settings_ArchivePartMods"), n => Loc.Format("Settings_ArchivePartModsFor", n), RestoreParts.Mods, g.Game.ModFileCount > 0);
+                    Part(Loc.Get("Settings_ArchivePartSettings"), n => Loc.Format("Settings_ArchivePartSettingsFor", n), RestoreParts.Settings, g.Game.DataFileCount > 0);
 
                     if (parts.Children.Count > 0) row.Children.Add(parts);
                     if (savesRefused)
