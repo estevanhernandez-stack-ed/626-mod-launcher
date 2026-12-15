@@ -7,12 +7,14 @@ namespace L10n;
 public sealed record GenerateResult(bool Written, IReadOnlyList<string> Refusals);
 
 /// <summary>What <see cref="Generator.Render"/> produced: the result, and the XML per catalog (empty when refused). Nothing is on disk.</summary>
+/// <remarks><c>Result.Written</c> is always false from <see cref="Generator.Render"/>, because Render writes nothing. Judge success by <c>Result.Refusals</c> being empty.</remarks>
 public sealed record RenderResult(GenerateResult Result, IReadOnlyDictionary<Catalog, string> Xml);
 
 public static class Generator
 {
     private static readonly Catalog[] All = [Catalog.App, Catalog.Core];
 
+    /// <summary>Checks and renders every table without touching the disk. <c>Result.Written</c> is always false here; success means no refusals.</summary>
     public static RenderResult Render(string root, string culture)
     {
         var refusals = new List<string>();
@@ -86,9 +88,15 @@ public static class Generator
 
     private static string Serialize(XDocument doc, string newline)
     {
+        // The XML reader folds every CRLF to LF, and Entitize would write a CR as &#xD;. So the line endings between elements go in as a marker
+        // and become the English file's own ending after the write. A line feed inside a <value> stays as it is.
+        const char Marker = '\uE000'; // private use, never in a sentence
+        if (doc.DescendantNodes().OfType<XText>().Any(t => t.Value.Contains(Marker))) throw new InvalidOperationException("A table holds U+E000.");
+        foreach (var t in doc.DescendantNodes().OfType<XText>().Where(t => t.Parent?.Name.LocalName != "value" && string.IsNullOrWhiteSpace(t.Value)).ToList())
+            t.Value = t.Value.Replace("\n", Marker.ToString());
         var sb = new StringBuilder();
         var settings = new XmlWriterSettings { Indent = false, NewLineHandling = NewLineHandling.Entitize, OmitXmlDeclaration = true };
         using (var w = XmlWriter.Create(sb, settings)) doc.Root!.WriteTo(w);
-        return "<?xml version=\"1.0\" encoding=\"utf-8\"?>" + newline + sb + newline;
+        return ("<?xml version=\"1.0\" encoding=\"utf-8\"?>" + Marker + sb + Marker).Replace(Marker.ToString(), newline);
     }
 }

@@ -19,19 +19,19 @@ public class GeneratorTests
         $"  <data name=\"{key}\" xml:space=\"preserve\"><value>{System.Security.SecurityElement.Escape(value)}</value>"
         + (comment is null ? "" : $"<comment>{comment}</comment>") + "</data>\r\n";
 
-    private static void WriteTable(string path, (string Key, string En)[] rows, bool comments)
+    private static void WriteTable(string path, (string Key, string En)[] rows, bool comments, bool bom = false, string nl = "\r\n")
     {
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        var body = string.Concat(rows.Select(r => Data(r.Key, r.En, comments ? "note for translators" : null)));
-        File.WriteAllText(path, "<?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<root>\r\n" + body + "</root>\r\n", new System.Text.UTF8Encoding(false));
+        var body = string.Concat(rows.Select(r => Data(r.Key, r.En, comments ? "note for translators" : null).Replace("\r\n", nl)));
+        File.WriteAllText(path, "<?xml version=\"1.0\" encoding=\"utf-8\"?>" + nl + "<root>" + nl + body + "</root>" + nl, new System.Text.UTF8Encoding(bom));
     }
 
-    private static string Fake(Action<string>? tweak = null, bool comments = false)
+    private static string Fake(Action<string>? tweak = null, bool comments = false, bool bom = false, string nl = "\r\n")
     {
         var root = Path.Combine(Path.GetTempPath(), "l10n-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path.Combine(root, "src", "ModManager.Core"));
-        WriteTable(Paths.English(root, Cat.App), App, comments);
-        WriteTable(Paths.English(root, Cat.Core), Core, comments);
+        WriteTable(Paths.English(root, Cat.App), App, comments, bom, nl);
+        WriteTable(Paths.English(root, Cat.Core), Core, comments, bom, nl);
         Complete(root, Cat.App, App);
         Complete(root, Cat.Core, Core);
         tweak?.Invoke(root);
@@ -77,14 +77,82 @@ public class GeneratorTests
     [Fact]
     public void Special_characters_round_trip_exactly()
     {
-        var root = Fake(r => Edit(r, Cat.App, f => f.Entries["Beta.Text"] = new Entry("x < y & z\nZeile \"zwei\" \u00e4\u0416", Hash.Of(Tricky), null)));
+        const string text = "x < y & z\nZeile \"zwei\" \u00e4\u0416 bare\rcr and\r\ncrlf";
+        var root = Fake(r => Edit(r, Cat.App, f => f.Entries["Beta.Text"] = new Entry(text, Hash.Of(Tricky), null)));
         try
         {
             Assert.True(Generator.Generate(root, Culture).Written);
-            var app = Catalogs.ReadTable(Paths.CultureTable(root, Cat.App, Culture));
-            Assert.Equal("x < y & z\nZeile \"zwei\" \u00e4\u0416", app["Beta.Text"]);
+            var path = Paths.CultureTable(root, Cat.App, Culture);
+            var app = Catalogs.ReadTable(path);
+            Assert.Equal(text, app["Beta.Text"]);
+            var raw = File.ReadAllText(path);
+            Assert.Contains("&#xD;", raw);
+            // A line feed in text is not entitized: the English writer leaves it raw, and the reader keeps it.
+            Assert.Contains("z\nZeile", raw);
+            Assert.DoesNotContain("z\r\nZeile", raw);
         }
         finally { Clean(root); }
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void The_BOM_follows_the_English_file(bool bom)
+    {
+        var root = Fake(bom: bom);
+        try
+        {
+            Assert.True(Generator.Generate(root, Culture).Written);
+            foreach (var c in new[] { Cat.App, Cat.Core })
+            {
+                Assert.Equal(HasBom(Paths.English(root, c)), bom);
+                Assert.Equal(bom, HasBom(Paths.CultureTable(root, c, Culture)));
+            }
+        }
+        finally { Clean(root); }
+    }
+
+    [Theory]
+    [InlineData("\r\n")]
+    [InlineData("\n")]
+    public void The_line_endings_follow_the_English_file(string nl)
+    {
+        var root = Fake(nl: nl);
+        try
+        {
+            Assert.True(Generator.Generate(root, Culture).Written);
+            foreach (var c in new[] { Cat.App, Cat.Core })
+            {
+                var raw = File.ReadAllText(Paths.CultureTable(root, c, Culture));
+                var crlf = raw.Split("\r\n").Length - 1;
+                var lf = raw.Split('\n').Length - 1;
+                // Core's values hold no newline, so every line feed there is a line ending. App's Beta value holds two raw LFs of its own.
+                if (nl == "\r\n") { Assert.True(crlf > 0); if (c == Cat.Core) Assert.Equal(lf, crlf); }
+                else Assert.Equal(0, crlf);
+                Assert.True(lf > 0);
+            }
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void No_temp_file_is_left_after_Generate()
+    {
+        var root = Fake();
+        try
+        {
+            Assert.True(Generator.Generate(root, Culture).Written);
+            foreach (var c in new[] { Cat.App, Cat.Core })
+                Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(Paths.CultureTable(root, c, Culture))!, "*.tmp"));
+            Assert.Empty(Directory.GetFiles(Path.Combine(root, "docs"), "*.tmp", SearchOption.AllDirectories));
+        }
+        finally { Clean(root); }
+    }
+
+    private static bool HasBom(string path)
+    {
+        var b = File.ReadAllBytes(path);
+        return b.Length >= 3 && b[0] == 0xEF && b[1] == 0xBB && b[2] == 0xBF;
     }
 
     [Fact]
