@@ -410,7 +410,6 @@ VortexTakeoverVortexManagesThis.Text	Vortex manages this folder
 VortexTakeoverAfterThisManage.Text	After this, manage these mods in the launcher — re-deploying in Vortex may undo your changes.
 # src/ModManager.App/NexusCatalogDialog.xaml.cs
 NexusCatalog_Endorsements	♥ {n:N0}
-NexusCatalog_ThisGame	this game
 NexusCatalog_NoMods	No Nexus mods found for {_gameName}.
 NexusCatalog_NoResults	No results for '{query}'.
 NexusCatalog_Initial	Search Nexus for {_gameName} mods.
@@ -542,7 +541,6 @@ NexusCatalogView_Endorsements	♥ {n:N0}
 NexusCatalogView_Downloads	↓ {n:N0}
 NexusCatalogView_Version	v{Hit.Version!.TrimStart('v', 'V')}
 NexusCatalogView_Updated	Updated {u.ToLocalTime():MMM d, yyyy}
-NexusCatalogView_ThisGame	this game
 NexusCatalogView_Title	BROWSE NEXUS — {_gameName.ToUpperInvariant()}
 NexusCatalogView_LoadingMore	Loading…
 NexusCatalogView_Loading	Loading {_gameName} mods…
@@ -667,14 +665,14 @@ GameSetup_LocationItem	{l.Label} ({l.Name})
 GameSetup_LockIn	lock in your {Human(f)}, so future definition updates leave it alone
 GameSetup_Update	update the {Human(f)}
 GameSetup_MoveData_other	ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}
-GameSetup_FieldFileExtensions	file extensions
-GameSetup_FieldGroupingRule	grouping rule
-GameSetup_FieldModFolder	mod folder
-GameSetup_FieldGameFolder	game folder
-GameSetup_FieldGameName	game name
-GameSetup_FieldEngine	engine
-GameSetup_FieldSteamAppId	Steam App ID
-GameSetup_FieldRequiredLauncher	required launcher
+GameSetup_UpdateFileExtensions	update the file extensions
+GameSetup_UpdateGroupingRule	update the grouping rule
+GameSetup_UpdateModFolder	update the mod folder
+GameSetup_UpdateGameFolder	update the game folder
+GameSetup_UpdateGameName	update the game name
+GameSetup_UpdateEngine	update the engine
+GameSetup_UpdateSteamAppId	update the Steam App ID
+GameSetup_UpdateRequiredLauncher	update the required launcher
 # src/ModManager.App/AddGameDialog.xaml
 AddGameDialog.PrimaryButtonText	Add
 AddGameDialog.CloseButtonText	Cancel
@@ -1117,7 +1115,6 @@ Main_RestoreSetupOverlay	626 saves your current setup first, then puts this snap
 Main_DeleteRestorePointTitle	Delete this restore point?
 Main_DeleteRestorePointBody	The archived setup will be permanently removed.
 Main_Delete	Delete
-Main_ThisGame	this game
 Main_DownloadsFolderTitle	Also check a downloads folder?
 Main_DownloadsFolderBody	If you have a folder of downloaded mod archives, we can match them exactly by file hash. Otherwise we'll match by name, which is a good guess but still a guess.
 Main_ChooseFolder	Choose folder
@@ -1224,8 +1221,8 @@ MainVm_NoGame	No game registered.
 MainVm_MissingList	Missing: {string.Join(", ", parts)}
 MainVm_BusyWait	Something else is still running. Give it a moment, then try again.
 MainVm_Stopping	Stopping…
-MainVm_MpWarning_one	{n} enabled mod may not be co-op-safe
-MainVm_MpWarning_other	{n} enabled mods may not be co-op-safe
+MainVm_MpWarning_one	{n} enabled mod may not be co-op-safe.
+MainVm_MpWarning_other	{n} enabled mods may not be co-op-safe.
 MainVm_BanRiskWarning	Modding this game for online play can get your account banned.
 MainVm_ThemeSwitched	Theme switched to {showing.Name}. It was changed outside this window.
 MainVm_ThemeUnknown	The theme was changed outside this window to \"{savedId}\", which 626 can't open, so {showing.Name} is showing.
@@ -1325,8 +1322,8 @@ MainVm_AcOnline	Switched to ONLINE mode (anti-cheat on) — official multiplayer
 MainVm_AcOffline	Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.
 MainVm_FilledVortex_other	Filled {vtx} Vortex mods from Nexus.
 MainVm_CfNotResolved	Couldn't resolve this game on CurseForge.
-MainVm_CfMatched	Matched {r.Matched} of {r.Total} on CurseForge
-MainVm_CfVortexTail	, +{vtx} from Vortex/Nexus.
+MainVm_CfMatched	Matched {r.Matched} of {r.Total} on CurseForge.
+MainVm_CfMatchedVortex	Matched {r.Matched} of {r.Total} on CurseForge, +{vtx} from Vortex/Nexus.
 MainVm_NexusNotConnected	Nexus isn't connected. Connect your account in Settings → Nexus Mods.
 MainVm_NexusFinalizing	Secure sign-in is being finalized with Nexus.
 MainVm_NexusConnectFirst	Connect your Nexus account first (Settings → Nexus Mods).
@@ -1431,9 +1428,10 @@ MainVm_FrameworkInstallError	Couldn't install {fw.DisplayName}: {ex.Message}
 MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework)
 MainVm_AlreadyInLibrary	{entry.GameName} is already in your library — switched to it.
 MainVm_GameAdded	Added {entry.GameName}.
-MainVm_Rescan_one	Re-scan done — {found} launch option found
-MainVm_Rescan_other	Re-scan done — {found} launch options found
-MainVm_RescanMe2	, Mod Engine 2 config linked.
+MainVm_Rescan_one	Re-scan done — {found} launch option found.
+MainVm_Rescan_other	Re-scan done — {found} launch options found.
+MainVm_RescanMe2_one	Re-scan done — {found} launch option found, Mod Engine 2 config linked.
+MainVm_RescanMe2_other	Re-scan done — {found} launch options found, Mod Engine 2 config linked.
 MainVm_RescanNone	Re-scan done — no mod launchers found.
 MainVm_GameRemoved	Removed game from the launcher.
 MainVm_ModUninstalled	Uninstalled {row.DisplayName}.

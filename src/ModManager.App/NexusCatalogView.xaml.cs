@@ -133,7 +133,8 @@ public sealed partial class NexusCatalogView : UserControl
     private const int PageSize = 20;
 
     private readonly MainViewModel _vm;
-    private readonly string _gameName;
+    // Null when the game has no name: each sentence then has its own whole key, never "this game" spliced in.
+    private readonly string? _gameName;
 
     /// <summary>The loaded cards, in server order. Public so the GridView can x:Bind it.</summary>
     public ObservableCollection<NexusCatalogCard> Cards { get; } = new();
@@ -177,14 +178,14 @@ public sealed partial class NexusCatalogView : UserControl
     /// <summary>Raised by the Back affordance — the shell collapses the host and returns to the game view.</summary>
     public event EventHandler? BackRequested;
 
-    public NexusCatalogView(MainViewModel vm, string gameName)
+    public NexusCatalogView(MainViewModel vm, string? gameName)
     {
         _vm = vm;
-        _gameName = string.IsNullOrWhiteSpace(gameName) ? Loc.Get("NexusCatalogView_ThisGame") : gameName;
+        _gameName = string.IsNullOrWhiteSpace(gameName) ? null : gameName;
         InitializeComponent();
 
         // View-title role is stencil caps (design language type ramp); game name rides along.
-        TitleLabel.Text = Loc.Format("NexusCatalogView_Title", _gameName.ToUpperInvariant());
+        TitleLabel.Text = _gameName is null ? Loc.Get("NexusCatalogView_TitleThisGame") : Loc.Format("NexusCatalogView_Title", _gameName.ToUpperInvariant());
         ResetCategories();
 
         // Cards are clickable only when the loaded plugin carries the Phase 2 detail capability. A 0.13.x
@@ -401,7 +402,8 @@ public sealed partial class NexusCatalogView : UserControl
         _total = 0;
         LoadMoreButton.Visibility = Visibility.Collapsed;
         CountLabel.Text = "";
-        StatusLabel.Text = _query.Length == 0 ? Loc.Format("NexusCatalogView_Loading", _gameName) : Loc.Get("NexusCatalogView_Searching");
+        StatusLabel.Text = _query.Length > 0 ? Loc.Get("NexusCatalogView_Searching")
+            : _gameName is null ? Loc.Get("NexusCatalogView_LoadingThisGame") : Loc.Format("NexusCatalogView_Loading", _gameName);
         StatusLabel.Visibility = Visibility.Visible;
     }
 
@@ -427,8 +429,8 @@ public sealed partial class NexusCatalogView : UserControl
         StatusLabel.Text = _query.Length > 0
             ? Loc.Format("NexusCatalogView_NoResults", _query)
             : SelectedCategory() is { } c
-                ? Loc.Format("NexusCatalogView_NoCategoryMods", c, _gameName)
-                : Loc.Format("NexusCatalogView_NoMods", _gameName);
+                ? (_gameName is null ? Loc.Format("NexusCatalogView_NoCategoryModsThisGame", c) : Loc.Format("NexusCatalogView_NoCategoryMods", c, _gameName))
+                : (_gameName is null ? Loc.Get("NexusCatalogView_NoModsThisGame") : Loc.Format("NexusCatalogView_NoMods", _gameName));
         StatusLabel.Visibility = Visibility.Visible;
     }
 

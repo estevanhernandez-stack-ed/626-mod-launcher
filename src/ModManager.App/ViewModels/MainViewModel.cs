@@ -612,7 +612,7 @@ public sealed partial class MainViewModel : ObservableObject
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
         CoopLauncherMissing = CoopLauncherMissing,
-        MpWarning = MpRiskyEnabledCount > 0 ? MpWarningText + "." : null,
+        MpWarning = MpRiskyEnabledCount > 0 ? MpWarningText : null,
         VortexReDeployed = HasReDeployedLocations,
         VortexManaged = HasOwnedLocations,
         // Step 4. A backup was opened on a machine that did not have this game yet, so its contents
@@ -3048,7 +3048,8 @@ public sealed partial class MainViewModel : ObservableObject
             await ReloadModsAsync();
             StatusText = r.GameId is null
                 ? (vtx > 0 ? Loc.Plural("MainVm_FilledVortex", vtx) : Loc.Get("MainVm_CfNotResolved"))
-                : Loc.Format("MainVm_CfMatched", r.Matched, r.Total) + (vtx > 0 ? Loc.Format("MainVm_CfVortexTail", vtx) : ".");
+                : vtx > 0 ? Loc.Format("MainVm_CfMatchedVortex", r.Matched, r.Total, vtx)
+                : Loc.Format("MainVm_CfMatched", r.Matched, r.Total);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -5161,10 +5162,9 @@ public sealed partial class MainViewModel : ObservableObject
             var g = _svc.Redetect(ActiveGame.Id);
             await ReloadModsAsync();
             var found = g?.LaunchTargets.Count ?? 0;
-            StatusText = found > 0
-                ? Loc.Plural("MainVm_Rescan", found)
-                + (g!.ModEngineConfig is not null ? Loc.Get("MainVm_RescanMe2") : ".")
-                : Loc.Get("MainVm_RescanNone");
+            StatusText = found == 0 ? Loc.Get("MainVm_RescanNone")
+                : g!.ModEngineConfig is not null ? Loc.Plural("MainVm_RescanMe2", found)
+                : Loc.Plural("MainVm_Rescan", found);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }

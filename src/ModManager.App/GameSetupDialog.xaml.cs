@@ -283,13 +283,13 @@ public sealed partial class GameSetupDialog : ContentDialog
 
         foreach (var f in plan.FieldsChanged)
             lines.Add(pinning.Contains(f) && !alreadyPinned.Contains(f)
-                ? Loc.Format("GameSetup_LockIn", Human(f))
-                : Loc.Format("GameSetup_Update", Human(f)));
+                ? LockInLine(f)
+                : UpdateLine(f));
 
         // Kept a separate loop over a separate list on purpose: OtherChanges is what merely saves,
         // FieldsChanged is what can get locked in. Merging them would lose that distinction.
         foreach (var f in plan.OtherChanges)
-            lines.Add(Loc.Format("GameSetup_Update", Human(f)));
+            lines.Add(UpdateLine(f));
 
         if (plan.DataDir is { } move)
             lines.Add(Loc.Plural("GameSetup_MoveData", move.FileCount, move.From));
@@ -317,17 +317,32 @@ public sealed partial class GameSetupDialog : ContentDialog
             && (plan.FieldsChanged.Count > 0 || plan.OtherChanges.Count > 0 || plan.DataDir is not null);
     }
 
-    private static string Human(string field) => field switch
+    // One whole sentence per field: the field's name is written into each, never spliced, so a language that
+    // inflects "the mod folder" can. A field with no name of its own reads as its identifier.
+    private static string UpdateLine(string field) => field switch
     {
-        GameEntry.UserSetFileExtensions => Loc.Get("GameSetup_FieldFileExtensions"),
-        GameEntry.UserSetGroupingRule => Loc.Get("GameSetup_FieldGroupingRule"),
-        GameEntry.UserSetModLocations => Loc.Get("GameSetup_FieldModFolder"),
-        GameEntry.UserSetGameRoot => Loc.Get("GameSetup_FieldGameFolder"),
-        GameEntry.FieldGameName => Loc.Get("GameSetup_FieldGameName"),
-        GameEntry.FieldEngine => Loc.Get("GameSetup_FieldEngine"),
-        GameEntry.FieldSteamAppId => Loc.Get("GameSetup_FieldSteamAppId"),
-        GameEntry.FieldRequiredLauncher => Loc.Get("GameSetup_FieldRequiredLauncher"),
-        _ => field,
+        GameEntry.UserSetFileExtensions => Loc.Get("GameSetup_UpdateFileExtensions"),
+        GameEntry.UserSetGroupingRule => Loc.Get("GameSetup_UpdateGroupingRule"),
+        GameEntry.UserSetModLocations => Loc.Get("GameSetup_UpdateModFolder"),
+        GameEntry.UserSetGameRoot => Loc.Get("GameSetup_UpdateGameFolder"),
+        GameEntry.FieldGameName => Loc.Get("GameSetup_UpdateGameName"),
+        GameEntry.FieldEngine => Loc.Get("GameSetup_UpdateEngine"),
+        GameEntry.FieldSteamAppId => Loc.Get("GameSetup_UpdateSteamAppId"),
+        GameEntry.FieldRequiredLauncher => Loc.Get("GameSetup_UpdateRequiredLauncher"),
+        _ => Loc.Format("GameSetup_Update", field),
+    };
+
+    private static string LockInLine(string field) => field switch
+    {
+        GameEntry.UserSetFileExtensions => Loc.Get("GameSetup_LockInFileExtensions"),
+        GameEntry.UserSetGroupingRule => Loc.Get("GameSetup_LockInGroupingRule"),
+        GameEntry.UserSetModLocations => Loc.Get("GameSetup_LockInModFolder"),
+        GameEntry.UserSetGameRoot => Loc.Get("GameSetup_LockInGameFolder"),
+        GameEntry.FieldGameName => Loc.Get("GameSetup_LockInGameName"),
+        GameEntry.FieldEngine => Loc.Get("GameSetup_LockInEngine"),
+        GameEntry.FieldSteamAppId => Loc.Get("GameSetup_LockInSteamAppId"),
+        GameEntry.FieldRequiredLauncher => Loc.Get("GameSetup_LockInRequiredLauncher"),
+        _ => Loc.Format("GameSetup_LockIn", field),
     };
 
     // Set the outputs and let the dialog close. The move-or-pin confirm and the save itself happen in

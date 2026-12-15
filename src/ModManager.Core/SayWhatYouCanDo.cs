@@ -103,6 +103,9 @@ public static class ModListEmptyState
     /// <summary>Said where the list would otherwise invite a drop: this game has no mod lane.</summary>
     public static string NoModLane => CoreText.Get("ModList_NoModLane");
 
+    /// <summary>The first sentence of <see cref="NoModLane"/> alone, for a one-line drag caption.</summary>
+    public static string NoModLaneCaption => CoreText.Get("ModList_NoModLaneCaption");
+
     public static string? MessageFor(bool hasGame, int totalRows, int visibleRows, string? search, string? mode, bool noModLane = false)
     {
         if (!hasGame) return CoreText.Get("ModList_NoGame");

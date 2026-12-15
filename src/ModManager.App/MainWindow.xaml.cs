@@ -1683,7 +1683,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"))
+        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name)
         {
             XamlRoot = Content.XamlRoot,
         };
@@ -1694,7 +1694,7 @@ public sealed partial class MainWindow : Window
     // carry over from a previous game or session; Back empties the host again, releasing the thumbnails.
     private void ShowCatalog()
     {
-        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"));
+        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name);
         view.BackRequested += (_, _) => HideCatalog();
         CatalogHost.Children.Clear();
         CatalogHost.Children.Add(view);
@@ -1892,11 +1892,11 @@ public sealed partial class MainWindow : Window
 
     private async void OnRemoveGame(object sender, RoutedEventArgs e)
     {
-        var name = ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame");
+        var name = ViewModel.ActiveGame?.Name;
         var dialog = new ContentDialog
         {
             Title = Loc.Get("Main_RemoveGameTitle"),
-            Content = Loc.Format("Main_RemoveGameBody", name),
+            Content = name is null ? Loc.Get("Main_RemoveGameBodyThisGame") : Loc.Format("Main_RemoveGameBody", name),
             PrimaryButtonText = Loc.Get("Main_Remove"),
             CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
@@ -2473,7 +2473,7 @@ public sealed partial class MainWindow : Window
     // Only the first sentence fits that register; the rest is detail the empty state already carries
     // once the drop is refused and the user looks at the mod list itself (F9).
     private static string NoModLaneDragCaption =>
-        ModManager.Core.ModListEmptyState.NoModLane.Split('.')[0] + ".";
+        ModManager.Core.ModListEmptyState.NoModLaneCaption;
 
     private void OnDragOver(object sender, DragEventArgs e)
     {

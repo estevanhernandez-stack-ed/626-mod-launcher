@@ -753,27 +753,32 @@
     <value>Vortex manages this folder</value>
   </data>
   <data name="NexusCatalog_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
-  <data name="NexusCatalog_ThisGame" xml:space="preserve"><value>this game</value></data>
   <data name="NexusCatalog_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalog_NoModsThisGame" xml:space="preserve"><value>No Nexus mods found for this game.</value></data>
   <data name="NexusCatalog_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
   <data name="NexusCatalog_Initial" xml:space="preserve"><value>Search Nexus for {0} mods.</value></data>
+  <data name="NexusCatalog_InitialThisGame" xml:space="preserve"><value>Search Nexus for this game's mods.</value></data>
   <data name="NexusCatalog_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalog_LoadingThisGame" xml:space="preserve"><value>Loading this game's mods…</value></data>
   <data name="NexusCatalog_Searching" xml:space="preserve"><value>searching…</value></data>
   <data name="NexusCatalogView_By" xml:space="preserve"><value>by {0}</value></data>
   <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
   <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
   <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
   <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Updated {0:MMM d, yyyy}</value></data>
-  <data name="NexusCatalogView_ThisGame" xml:space="preserve"><value>this game</value></data>
   <data name="NexusCatalogView_Title" xml:space="preserve"><value>BROWSE NEXUS — {0}</value></data>
+  <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>BROWSE NEXUS — THIS GAME</value></data>
   <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>Loading…</value></data>
   <data name="NexusCatalogView_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalogView_LoadingThisGame" xml:space="preserve"><value>Loading this game's mods…</value></data>
   <data name="NexusCatalogView_Searching" xml:space="preserve"><value>Searching…</value></data>
   <data name="NexusCatalogView_LoadMore" xml:space="preserve"><value>Load more</value></data>
   <data name="NexusCatalogView_Count" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
   <data name="NexusCatalogView_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
   <data name="NexusCatalogView_NoCategoryMods" xml:space="preserve"><value>No {0} mods found for {1}.</value></data>
+  <data name="NexusCatalogView_NoCategoryModsThisGame" xml:space="preserve"><value>No {0} mods found for this game.</value></data>
   <data name="NexusCatalogView_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalogView_NoModsThisGame" xml:space="preserve"><value>No Nexus mods found for this game.</value></data>
   <data name="NexusCatalogView_AllCategories" xml:space="preserve"><value>All categories</value></data>
   <data name="NexusCatalogView_CategoryLabel" xml:space="preserve"><value>{0} ({1:N0})</value></data>
   <data name="NexusModDetail_LoadFailed" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again.</value></data>
@@ -1204,16 +1209,24 @@
   <data name="GameSetup_LocationItem" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="GameSetup_LockIn" xml:space="preserve"><value>lock in your {0}, so future definition updates leave it alone</value></data>
   <data name="GameSetup_Update" xml:space="preserve"><value>update the {0}</value></data>
+  <data name="GameSetup_UpdateFileExtensions" xml:space="preserve"><value>update the file extensions</value></data>
+  <data name="GameSetup_UpdateGroupingRule" xml:space="preserve"><value>update the grouping rule</value></data>
+  <data name="GameSetup_UpdateModFolder" xml:space="preserve"><value>update the mod folder</value></data>
+  <data name="GameSetup_UpdateGameFolder" xml:space="preserve"><value>update the game folder</value></data>
+  <data name="GameSetup_UpdateGameName" xml:space="preserve"><value>update the game name</value></data>
+  <data name="GameSetup_UpdateEngine" xml:space="preserve"><value>update the engine</value></data>
+  <data name="GameSetup_UpdateSteamAppId" xml:space="preserve"><value>update the Steam App ID</value></data>
+  <data name="GameSetup_UpdateRequiredLauncher" xml:space="preserve"><value>update the required launcher</value></data>
+  <data name="GameSetup_LockInFileExtensions" xml:space="preserve"><value>lock in your file extensions, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGroupingRule" xml:space="preserve"><value>lock in your grouping rule, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInModFolder" xml:space="preserve"><value>lock in your mod folder, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGameFolder" xml:space="preserve"><value>lock in your game folder, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGameName" xml:space="preserve"><value>lock in your game name, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInEngine" xml:space="preserve"><value>lock in your engine, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInSteamAppId" xml:space="preserve"><value>lock in your Steam App ID, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInRequiredLauncher" xml:space="preserve"><value>lock in your required launcher, so future definition updates leave it alone</value></data>
   <data name="GameSetup_MoveData_one" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} file) from {1}</value></data>
   <data name="GameSetup_MoveData_other" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} files) from {1}</value></data>
-  <data name="GameSetup_FieldFileExtensions" xml:space="preserve"><value>file extensions</value></data>
-  <data name="GameSetup_FieldGroupingRule" xml:space="preserve"><value>grouping rule</value></data>
-  <data name="GameSetup_FieldModFolder" xml:space="preserve"><value>mod folder</value></data>
-  <data name="GameSetup_FieldGameFolder" xml:space="preserve"><value>game folder</value></data>
-  <data name="GameSetup_FieldGameName" xml:space="preserve"><value>game name</value></data>
-  <data name="GameSetup_FieldEngine" xml:space="preserve"><value>engine</value></data>
-  <data name="GameSetup_FieldSteamAppId" xml:space="preserve"><value>Steam App ID</value></data>
-  <data name="GameSetup_FieldRequiredLauncher" xml:space="preserve"><value>required launcher</value></data>
   <data name="AddGameDialog.CloseButtonText" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -2517,9 +2530,6 @@
   <data name="Main_Delete" xml:space="preserve">
     <value>Delete</value>
   </data>
-  <data name="Main_ThisGame" xml:space="preserve">
-    <value>this game</value>
-  </data>
   <data name="Main_DownloadsFolderTitle" xml:space="preserve">
     <value>Also check a downloads folder?</value>
   </data>
@@ -2580,6 +2590,7 @@
   <data name="Main_RemoveGameBody" xml:space="preserve">
     <value>Remove "{0}" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value>
   </data>
+  <data name="Main_RemoveGameBodyThisGame" xml:space="preserve"><value>Remove "this game" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value></data>
   <data name="Main_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>
@@ -2839,10 +2850,10 @@
     <value>Stopping…</value>
   </data>
   <data name="MainVm_MpWarning_one" xml:space="preserve">
-    <value>{0} enabled mod may not be co-op-safe</value>
+    <value>{0} enabled mod may not be co-op-safe.</value>
   </data>
   <data name="MainVm_MpWarning_other" xml:space="preserve">
-    <value>{0} enabled mods may not be co-op-safe</value>
+    <value>{0} enabled mods may not be co-op-safe.</value>
   </data>
   <data name="MainVm_BanRiskWarning" xml:space="preserve">
     <value>Modding this game for online play can get your account banned.</value>
@@ -3154,10 +3165,10 @@
     <value>Couldn't resolve this game on CurseForge.</value>
   </data>
   <data name="MainVm_CfMatched" xml:space="preserve">
-    <value>Matched {0} of {1} on CurseForge</value>
+    <value>Matched {0} of {1} on CurseForge.</value>
   </data>
-  <data name="MainVm_CfVortexTail" xml:space="preserve">
-    <value>, +{0} from Vortex/Nexus.</value>
+  <data name="MainVm_CfMatchedVortex" xml:space="preserve">
+    <value>Matched {0} of {1} on CurseForge, +{2} from Vortex/Nexus.</value>
   </data>
   <data name="MainVm_NexusNotConnected" xml:space="preserve">
     <value>Nexus isn't connected. Connect your account in Settings → Nexus Mods.</value>
@@ -3493,13 +3504,16 @@
     <value>Added {0}.</value>
   </data>
   <data name="MainVm_Rescan_one" xml:space="preserve">
-    <value>Re-scan done — {0} launch option found</value>
+    <value>Re-scan done — {0} launch option found.</value>
   </data>
   <data name="MainVm_Rescan_other" xml:space="preserve">
-    <value>Re-scan done — {0} launch options found</value>
+    <value>Re-scan done — {0} launch options found.</value>
   </data>
-  <data name="MainVm_RescanMe2" xml:space="preserve">
-    <value>, Mod Engine 2 config linked.</value>
+  <data name="MainVm_RescanMe2_one" xml:space="preserve">
+    <value>Re-scan done — {0} launch option found, Mod Engine 2 config linked.</value>
+  </data>
+  <data name="MainVm_RescanMe2_other" xml:space="preserve">
+    <value>Re-scan done — {0} launch options found, Mod Engine 2 config linked.</value>
   </data>
   <data name="MainVm_RescanNone" xml:space="preserve">
     <value>Re-scan done — no mod launchers found.</value>

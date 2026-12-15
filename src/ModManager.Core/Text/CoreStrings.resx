@@ -788,6 +788,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>In-app browsing needs the Nexus plugin. Install it from Settings.</value></data>
   <data name="ModBrowse_Available" xml:space="preserve"><value>Browse this game's Nexus mods in the launcher — sorted, filterable, and marked with what you already have.</value></data>
   <data name="ModList_NoModLane" xml:space="preserve"><value>The launcher doesn't turn mods on or off for this game yet. It tracks the game and warns about its anti-cheat. Mod tools for this game replace EA's anti-cheat launcher, which the launcher won't do.</value></data>
+  <data name="ModList_NoModLaneCaption" xml:space="preserve"><value>The launcher doesn't turn mods on or off for this game yet.</value></data>
   <data name="ModList_NoGame" xml:space="preserve"><value>No game registered yet. Add one with + Game.</value></data>
   <data name="ModList_NoMods" xml:space="preserve"><value>No mods here yet. Drop a mod archive on this window, or use + Add mods.</value></data>
   <data name="ModList_NoMatchInMode" xml:space="preserve"><value>No {0} mods match "{1}". Clear the search, or switch the loadout back to All.</value></data>
