@@ -9,7 +9,7 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - A sentence lives in the layer that composes it: Core's in `CoreStrings.resx`, the App's in `Resources.resw`.
 - Plurals are a family, `<Key>_one` / `<Key>_other` and the rest. Fence 5 checks every category in `Plurals.Required`, per culture.
 - A new language goes into `UiLanguage.Shipped`, the manifest and `ShippedUiLanguage` together, with its tables.
-- Code keys are `Settings_<Thing>` (a surface prefix, no dot). An `x:Uid` is dot-free and equals the dot-free `AutomationId` of
+- Settings' code keys are `Settings_<Thing>` (a surface prefix, no dot). An `x:Uid` is dot-free and equals the dot-free `AutomationId` of
   its control, so the key `<Uid>.Content` and the id name one thing.
 - `Loc` fails loudly: if the resource table cannot load, Debug throws and Release logs once and returns keys.
 - `AutomationId`s are identity and never move to a table.

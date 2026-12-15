@@ -27,7 +27,8 @@ public class AppConversionLedgerTests
         string expected, shown;
         if (key.Contains('.'))
         {
-            expected = (string)XElement.Parse($"<a v=\"{literal}\"/>").Attribute("v")!;
+            try { expected = (string)XElement.Parse($"<a v=\"{literal}\"/>").Attribute("v")!; }
+            catch (System.Xml.XmlException) { return $"{key}: literal is not valid XML attribute text."; }
             shown = value;
         }
         else
@@ -55,6 +56,7 @@ public class AppConversionLedgerTests
     {
         ["SettingsFoo.Content"] = "Save & close",
         ["Settings_Moved"] = "{0} of {1}",
+        ["Settings_Swapped"] = "{1} of {0}",
     };
 
     [Fact]
@@ -65,8 +67,17 @@ public class AppConversionLedgerTests
     public void A_code_row_whose_hole_order_differs_fails()
     {
         Assert.Empty(Problems(["Settings_Moved\t{done} of {total}"], Fixture));
-        Assert.Single(Problems(["Settings_Moved\t{total} of {done:N0}"], Fixture));
+        Assert.Single(Problems(["Settings_Swapped\t{done} of {total}"], Fixture));
     }
+
+    [Fact]
+    public void A_code_row_whose_format_spec_differs_fails()
+        => Assert.Single(Problems(["Settings_Moved\t{total} of {done:N0}"], Fixture));
+
+    [Fact]
+    public void A_literal_that_is_not_valid_XML_attribute_text_names_its_row()
+        => Assert.Contains(Problems(["SettingsFoo.Content\tSay \"hi\""], Fixture),
+            p => p.Contains("SettingsFoo.Content") && p.Contains("not valid XML attribute text"));
 
     [Fact]
     public void An_ampersand_entity_in_XAML_matches_the_plain_character_in_the_table()

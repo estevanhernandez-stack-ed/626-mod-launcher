@@ -20,8 +20,6 @@ public class AppLocKeysTests
         return dir!.FullName;
     }
 
-    private static readonly string[] PluralCategories = ["zero", "one", "two", "few", "many", "other"];
-
     /// <summary>Problems in the Loc calls of <paramref name="files"/> (path, source) against the English table keys.</summary>
     internal static List<string> Problems(IEnumerable<(string Path, string Source)> files, IReadOnlyCollection<string> tableKeys)
     {
@@ -35,9 +33,10 @@ public class AppLocKeysTests
             foreach (Match m in Call.Matches(source))
             {
                 var line = source.Take(m.Index).Count(c => c == '\n') + 1;
-                // A call on a comment line is prose about Loc, not a call.
+                // A call on a comment line, or after a trailing //, is prose about Loc, not a call.
                 var lineStart = source.LastIndexOf('\n', Math.Max(m.Index - 1, 0)) + 1;
-                if (source[lineStart..m.Index].TrimStart().StartsWith("//")) continue;
+                var before = source[lineStart..m.Index];
+                if (before.TrimStart().StartsWith("//") || AppCodeScanner.CutTrailingComment(before).Length != before.Length) continue;
                 var kind = m.Groups[1].Value;
                 var opening = m.Groups[2].Value;
                 if (opening != "\"" || !m.Groups[3].Success)
@@ -64,9 +63,7 @@ public class AppLocKeysTests
 
         foreach (var key in table.Where(k => !k.Contains('.')).OrderBy(k => k, StringComparer.Ordinal))
         {
-            var i = key.LastIndexOf('_');
-            var family = i > 0 && PluralCategories.Contains(key[(i + 1)..], StringComparer.Ordinal) ? key[..i] : null;
-            if (plain.Contains(key) || (family is not null && plural.Contains(family))) continue;
+            if (plain.Contains(key) || plural.Contains(CatalogFences.Unit(key))) continue;
             problems.Add($"The table key {key} is used by no Loc call.");
         }
         return problems;
@@ -111,6 +108,18 @@ public class AppLocKeysTests
             .Select(f => (Path.GetRelativePath(root, f).Replace('\\', '/'), File.ReadAllText(f)));
         var problems = Problems(files, cultures["en-US"].Keys.ToList());
         Assert.True(problems.Count == 0, string.Join("; ", problems));
+    }
+
+    [Fact]
+    public void A_Loc_mention_in_a_trailing_comment_is_not_a_call()
+        => Assert.Empty(One("var a = 1; // see Loc.Get(key) for the lookup"));
+
+    [Fact]
+    public void The_unkeyed_scanner_ignores_escapes_and_trailing_comments()
+    {
+        Assert.Empty(AppCodeScanner.Unkeyed("var a = \"\\n\"; var b = \"\\t\"; x(); // the \"Apply\" button"));
+        Assert.Equal([(1, "Line\\n")], AppCodeScanner.Unkeyed("var a = \"Line\\n\";"));
+        Assert.Equal([(1, "Apply")], AppCodeScanner.Unkeyed("var a = \"Apply\"; // fine"));
     }
 
     [Fact]
