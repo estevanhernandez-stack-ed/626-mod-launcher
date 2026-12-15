@@ -256,6 +256,24 @@ public class TodoMergeTests
     }
 
     [Fact]
+    public void A_ru_few_and_many_item_carries_its_familys_context()
+    {
+        var root = Root();
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "src", "ModManager.Core"));
+            File.WriteAllText(Path.Combine(root, "src", "ModManager.Core", "Thing.cs"),
+                "class T {\n  var a = CoreText.Plural(\"Mods\", n);\n}\n");
+            var items = Todo.For(root, "ru-RU");
+            var one = items.Single(i => i.Key == "Mods_one").Context;
+            Assert.NotEmpty(one);
+            Assert.Equal(one, items.Single(i => i.Key == "Mods_few").Context);
+            Assert.Equal(one, items.Single(i => i.Key == "Mods_many").Context);
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
     public void Merge_keeps_existing_entries()
     {
         var root = Root();

@@ -46,11 +46,20 @@ public sealed class Context
         return found;
     }
 
+    private static readonly string[] Categories = ["zero", "one", "two", "few", "many", "other"];
+
+    /// <summary>The family of a plural key in any CLDR category, so a ru <c>_few</c> reads where its <c>_one</c> does.</summary>
+    private static string? PluralFamily(string key)
+    {
+        var i = key.LastIndexOf('_');
+        return i > 0 && Array.IndexOf(Categories, key[(i + 1)..]) >= 0 ? key[..i] : null;
+    }
+
     private List<string> ForCode(string key)
     {
         var found = new List<string>();
         var needles = new List<string> { $"\"{key}\"" };
-        var family = Families.FamilyOf(key);
+        var family = PluralFamily(key);
         if (family is not null) needles.Add($"\"{family}\"");
         foreach (var needle in needles)
             foreach (var (rel, lines) in _cs.Value)
