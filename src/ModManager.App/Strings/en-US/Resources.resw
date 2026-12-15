@@ -1209,4 +1209,163 @@
   <data name="GameSetup_FieldEngine" xml:space="preserve"><value>engine</value></data>
   <data name="GameSetup_FieldSteamAppId" xml:space="preserve"><value>Steam App ID</value></data>
   <data name="GameSetup_FieldRequiredLauncher" xml:space="preserve"><value>required launcher</value></data>
+  <data name="AddGameDialog.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="AddGameDialog.PrimaryButtonText" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddGameDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Add a game</value>
+  </data>
+  <data name="AddGameAddAGame.Text" xml:space="preserve">
+    <value>Add a game</value>
+  </data>
+  <data name="AddGameAiExpander.Header" xml:space="preserve">
+    <value>Add with AI</value>
+  </data>
+  <data name="AddGameBatchExpander.Header" xml:space="preserve">
+    <value>Batch from Steam (multiple games)</value>
+  </data>
+  <data name="AddGameCheckTheGames.Text" xml:space="preserve">
+    <value>Check the games to add — engine, folder, and saves are detected for you. Then click Add.</value>
+  </data>
+  <data name="AddGameEngineHint.Text" xml:space="preserve">
+    <value>Auto-detected from the game folder — change if it's wrong.</value>
+  </data>
+  <data name="AddGameErrorText.Text" xml:space="preserve">
+    <value>Name, game folder, and engine are required.</value>
+  </data>
+  <data name="AddGameLIBRARYADDGAME.Text" xml:space="preserve">
+    <value>LIBRARY // ADD GAME</value>
+  </data>
+  <data name="AddGameOrAddOne.Text" xml:space="preserve">
+    <value>Or add one manually</value>
+  </data>
+  <data name="AddGamePickTheSteam.Text" xml:space="preserve">
+    <value>Pick the Steam games you want to onboard, copy the batch prompt into your agent, paste the JSON array back, then Apply all. Definitions that pass register on Add; the rest are skipped.</value>
+  </data>
+  <data name="AddGameQuickAddFrom.Text" xml:space="preserve">
+    <value>Quick add from Steam</value>
+  </data>
+  <data name="AddGameSteamEmptyNote.Text" xml:space="preserve">
+    <value>No installed Steam games detected.</value>
+  </data>
+  <data name="AddGameSteamSetupHeader.Text" xml:space="preserve">
+    <value>Set up (engine not detected)</value>
+  </data>
+  <data name="AddGameTypeTheGame.Text" xml:space="preserve">
+    <value>Type the game name, copy the prompt into any AI chat, paste the JSON it returns, then Apply to pre-fill the wizard.</value>
+  </data>
+  <data name="AiGameNameBox.Header" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="AiGameNameBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. Elden Ring</value>
+  </data>
+  <data name="AiJsonBox.Header" xml:space="preserve">
+    <value>Pasted JSON</value>
+  </data>
+  <data name="AiJsonBox.PlaceholderText" xml:space="preserve">
+    <value>Paste the JSON the agent returned</value>
+  </data>
+  <data name="ApplyBatchButton.Content" xml:space="preserve">
+    <value>Apply all</value>
+  </data>
+  <data name="ApplyProfileButton.Content" xml:space="preserve">
+    <value>Apply definition</value>
+  </data>
+  <data name="BatchJsonBox.Header" xml:space="preserve">
+    <value>Pasted JSON array</value>
+  </data>
+  <data name="BatchJsonBox.PlaceholderText" xml:space="preserve">
+    <value>Paste the JSON array the agent returned</value>
+  </data>
+  <data name="BrowseButton.Content" xml:space="preserve">
+    <value>Browse</value>
+  </data>
+  <data name="CopyBatchPromptButton.Content" xml:space="preserve">
+    <value>Copy batch prompt</value>
+  </data>
+  <data name="CopyProfilePromptButton.Content" xml:space="preserve">
+    <value>Copy prompt</value>
+  </data>
+  <data name="EngineBox.Header" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="EngineBox.PlaceholderText" xml:space="preserve">
+    <value>Select engine…</value>
+  </data>
+  <data name="FolderBox.Header" xml:space="preserve">
+    <value>Game folder</value>
+  </data>
+  <data name="FolderBox.PlaceholderText" xml:space="preserve">
+    <value>C:\...\steamapps\common\YourGame</value>
+  </data>
+  <data name="GameNameBox.Header" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="GameNameBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. Windrose</value>
+  </data>
+  <data name="ModPathBox.Header" xml:space="preserve">
+    <value>Mod folder (relative to the game folder)</value>
+  </data>
+  <data name="PopularGamesBox.Header" xml:space="preserve">
+    <value>Curated game (optional)</value>
+  </data>
+  <data name="PopularGamesBox.PlaceholderText" xml:space="preserve">
+    <value>Pick one to fill in what we know</value>
+  </data>
+  <data name="RequestGameLink.Content" xml:space="preserve">
+    <value>Can't find the engine? Request this game</value>
+  </data>
+  <data name="RequiredLauncherBox.Header" xml:space="preserve">
+    <value>Required launcher (relative exe, optional)</value>
+  </data>
+  <data name="SaveRootBox.Header" xml:space="preserve">
+    <value>Save root (optional)</value>
+  </data>
+  <data name="SaveRootBox.PlaceholderText" xml:space="preserve">
+    <value>Where saves live</value>
+  </data>
+  <data name="SaveSubPathBox.Header" xml:space="preserve">
+    <value>Save subfolder (relative to the save root, optional)</value>
+  </data>
+  <data name="SteamAppIdBox.Header" xml:space="preserve">
+    <value>Steam App ID (optional — enables Launch)</value>
+  </data>
+  <data name="SteamFilterBox.PlaceholderText" xml:space="preserve">
+    <value>Filter detected games…</value>
+  </data>
+  <data name="SteamFilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Filter detected games</value>
+  </data>
+  <data name="SteamFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Narrow the detected list — checked games stay checked while you filter</value>
+  </data>
+  <data name="SteamGamesList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Detected games</value>
+  </data>
+  <data name="SteamSetupButton.Content" xml:space="preserve">
+    <value>Set up</value>
+  </data>
+  <data name="AddGame_SteamRowDisplay" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="AddGame_PromptCopied" xml:space="preserve"><value>Prompt copied — run it in your agent, then paste the JSON back here.</value></data>
+  <data name="AddGame_ProfileApplied" xml:space="preserve"><value>Profile applied. {0}</value></data>
+  <data name="AddGame_PickOneFirst" xml:space="preserve"><value>Pick at least one Steam game first.</value></data>
+  <data name="AddGame_BatchPromptCopied" xml:space="preserve"><value>Batch prompt copied for {0} games — run it, paste the array back, then Apply all.</value></data>
+  <data name="AddGame_EmptyArray" xml:space="preserve"><value>Empty array — nothing to apply.</value></data>
+  <data name="AddGame_BatchRowNumber" xml:space="preserve"><value>#{0}</value></data>
+  <data name="AddGame_BatchSkipped" xml:space="preserve"><value>SKIPPED  {0}</value></data>
+  <data name="AddGame_BatchNeedsFolder" xml:space="preserve"><value>NEEDS FOLDER  {0}</value></data>
+  <data name="AddGame_BatchNoFolder" xml:space="preserve"><value>Could not resolve install folder. {0}</value></data>
+  <data name="AddGame_BatchReady" xml:space="preserve"><value>READY  {0}</value></data>
+  <data name="AddGame_BatchSummary" xml:space="preserve"><value>{0} of {1} ready to register. Click Add to commit; cancel to abandon.</value></data>
+  <data name="AddGame_CheckPass" xml:space="preserve"><value>OK {0}</value></data>
+  <data name="AddGame_CheckWarn" xml:space="preserve"><value>! {0}</value></data>
+  <data name="AddGame_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="AddGame_Adding" xml:space="preserve"><value>Adding: {0}</value></data>
+  <data name="AddGame_AddGames_one" xml:space="preserve"><value>Add {0} game</value></data>
+  <data name="AddGame_AddGames_other" xml:space="preserve"><value>Add {0} games</value></data>
 </root>

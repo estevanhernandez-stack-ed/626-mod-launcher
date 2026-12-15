@@ -677,3 +677,68 @@ GameSetup_FieldGameName	game name
 GameSetup_FieldEngine	engine
 GameSetup_FieldSteamAppId	Steam App ID
 GameSetup_FieldRequiredLauncher	required launcher
+# src/ModManager.App/AddGameDialog.xaml
+AddGameDialog.PrimaryButtonText	Add
+AddGameDialog.CloseButtonText	Cancel
+AddGameDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Add a game
+AddGameLIBRARYADDGAME.Text	LIBRARY // ADD GAME
+AddGameAddAGame.Text	Add a game
+AddGameQuickAddFrom.Text	Quick add from Steam
+AddGameCheckTheGames.Text	Check the games to add — engine, folder, and saves are detected for you. Then click Add.
+SteamFilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Filter detected games
+SteamFilterBox.PlaceholderText	Filter detected games…
+SteamFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the detected list — checked games stay checked while you filter
+SteamGamesList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Detected games
+AddGameSteamEmptyNote.Text	No installed Steam games detected.
+AddGameSteamSetupHeader.Text	Set up (engine not detected)
+SteamSetupButton.Content	Set up
+PopularGamesBox.Header	Curated game (optional)
+PopularGamesBox.PlaceholderText	Pick one to fill in what we know
+AddGameAiExpander.Header	Add with AI
+AddGameTypeTheGame.Text	Type the game name, copy the prompt into any AI chat, paste the JSON it returns, then Apply to pre-fill the wizard.
+AiGameNameBox.Header	Game name
+AiGameNameBox.PlaceholderText	e.g. Elden Ring
+CopyProfilePromptButton.Content	Copy prompt
+AiJsonBox.Header	Pasted JSON
+AiJsonBox.PlaceholderText	Paste the JSON the agent returned
+ApplyProfileButton.Content	Apply definition
+AddGameBatchExpander.Header	Batch from Steam (multiple games)
+AddGamePickTheSteam.Text	Pick the Steam games you want to onboard, copy the batch prompt into your agent, paste the JSON array back, then Apply all. Definitions that pass register on Add; the rest are skipped.
+CopyBatchPromptButton.Content	Copy batch prompt
+BatchJsonBox.Header	Pasted JSON array
+BatchJsonBox.PlaceholderText	Paste the JSON array the agent returned
+ApplyBatchButton.Content	Apply all
+AddGameOrAddOne.Text	Or add one manually
+GameNameBox.Header	Game name
+GameNameBox.PlaceholderText	e.g. Windrose
+EngineBox.Header	Engine
+EngineBox.PlaceholderText	Select engine…
+AddGameEngineHint.Text	Auto-detected from the game folder — change if it's wrong.
+RequestGameLink.Content	Can't find the engine? Request this game
+FolderBox.Header	Game folder
+FolderBox.PlaceholderText	C:\...\steamapps\common\YourGame
+BrowseButton.Content	Browse
+ModPathBox.Header	Mod folder (relative to the game folder)
+SteamAppIdBox.Header	Steam App ID (optional — enables Launch)
+SaveRootBox.Header	Save root (optional)
+SaveRootBox.PlaceholderText	Where saves live
+SaveSubPathBox.Header	Save subfolder (relative to the save root, optional)
+RequiredLauncherBox.Header	Required launcher (relative exe, optional)
+AddGameErrorText.Text	Name, game folder, and engine are required.
+# src/ModManager.App/AddGameDialog.xaml.cs
+AddGame_SteamRowDisplay	{g.Name}  ·  {label}
+AddGame_PromptCopied	Prompt copied — run it in your agent, then paste the JSON back here.
+AddGame_ProfileApplied	Profile applied. {summary}
+AddGame_PickOneFirst	Pick at least one Steam game first.
+AddGame_BatchPromptCopied	Batch prompt copied for {picked.Count} games — run it, paste the array back, then Apply all.
+AddGame_EmptyArray	Empty array — nothing to apply.
+AddGame_BatchRowNumber	#{i + 1}
+AddGame_BatchSkipped	SKIPPED  {name}
+AddGame_BatchNeedsFolder	NEEDS FOLDER  {name}
+AddGame_BatchNoFolder	Could not resolve install folder. {summary}
+AddGame_BatchReady	READY  {name}
+AddGame_BatchSummary	{ok} of {results.Count} ready to register. Click Add to commit; cancel to abandon.
+AddGame_CheckPass	OK {c.Label}
+AddGame_CheckWarn	! {c.Label}
+AddGame_Add	Add
+AddGame_Adding	Adding: {names}
