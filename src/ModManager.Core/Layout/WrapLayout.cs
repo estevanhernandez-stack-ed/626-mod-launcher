@@ -1,0 +1,56 @@
+namespace ModManager.Core.Layout;
+
+/// <summary>Where one item goes: its line's top, and the line's height, so the item can align inside its line.</summary>
+public readonly record struct WrapPlace(double X, double Y, double Width, double Height);
+
+public sealed record WrapResult(IReadOnlyList<WrapPlace> Places, double Width, double Height);
+
+/// <summary>
+/// The arithmetic behind the App's wrap panel: items left to right, and an item that would cross the edge starts the
+/// next line. On one line it matches a horizontal StackPanel with the same spacing, so a row that fits in English looks
+/// the same, and a longer translation wraps instead of running out of its parent.
+/// </summary>
+public static class WrapLayout
+{
+    public static WrapResult Arrange(IReadOnlyList<(double Width, double Height)> sizes, double available,
+        double horizontalSpacing, double verticalSpacing)
+    {
+        var x = new double[sizes.Count];
+        var line = new int[sizes.Count];
+        var lineHeights = new List<double>();
+        double cursor = 0, lineHeight = 0, widest = 0;
+        var itemsOnLine = 0;
+
+        for (var i = 0; i < sizes.Count; i++)
+        {
+            var (w, h) = sizes[i];
+            if (w <= 0 && h <= 0) { x[i] = cursor; line[i] = lineHeights.Count; continue; }
+            var start = itemsOnLine == 0 ? 0 : cursor + horizontalSpacing;
+            if (itemsOnLine > 0 && start + w > available)
+            {
+                lineHeights.Add(lineHeight);
+                start = 0; lineHeight = 0; itemsOnLine = 0;
+            }
+            x[i] = start;
+            line[i] = lineHeights.Count;
+            cursor = start + w;
+            lineHeight = Math.Max(lineHeight, h);
+            widest = Math.Max(widest, cursor);
+            itemsOnLine++;
+        }
+        if (itemsOnLine > 0) lineHeights.Add(lineHeight);
+
+        var tops = new double[lineHeights.Count + 1];
+        for (var l = 1; l <= lineHeights.Count; l++) tops[l] = tops[l - 1] + lineHeights[l - 1] + verticalSpacing;
+
+        var places = new WrapPlace[sizes.Count];
+        for (var i = 0; i < sizes.Count; i++)
+        {
+            var l = Math.Min(line[i], Math.Max(lineHeights.Count - 1, 0));
+            var height = lineHeights.Count == 0 ? 0 : lineHeights[l];
+            places[i] = new WrapPlace(x[i], tops[l], sizes[i].Width, height);
+        }
+        var total = lineHeights.Count == 0 ? 0 : tops[lineHeights.Count] - verticalSpacing;
+        return new WrapResult(places, widest, total);
+    }
+}
