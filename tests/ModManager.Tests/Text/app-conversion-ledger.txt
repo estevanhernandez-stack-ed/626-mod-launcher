@@ -912,3 +912,268 @@ Saves_DeleteConfirmHead	{row.Title}  -  {row.Detail}
 Saves_DeleteConfirmBody	This one is gone for good; snapshots are the only copy the launcher keeps.
 Saves_DeleteIt	Delete it
 Saves_Deleted	Deleted {row.Snap.FileName}.
+# src/ModManager.App/MainWindow.xaml
+Main626ModLauncher.Text	626 Mod Launcher
+HomeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Home
+HomeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to your library
+GamePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Active game
+GamePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Switch game
+GameOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game options
+GameOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Game options — find mods, fetch metadata, generate a theme, more
+MainMore.Text	More
+MenuIdentifyMods.Text	Identify my mods…
+MenuIdentifyMods.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Locate mods already installed that this launcher isn't tracking yet, and name the ones it can't identify. Nothing is moved.
+MenuRedetect.Text	Re-detect launchers &amp; frameworks
+MenuRedetect.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-check which mod loaders and launch options this game has
+MainAdvanced.Text	Advanced
+MenuNexusBackfill.Text	Match against my downloads folder…
+MenuNexusBackfill.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Match installed mods against a folder of downloaded archives, by file hash.
+MenuEnrichMetadata.Text	Refresh details from Nexus
+MenuEnrichMetadata.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-fetch descriptions and cover art for mods we've already identified.
+MenuCheckCurseForge.Text	Check CurseForge
+MenuCheckCurseForge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Name-search CurseForge for every mod (best-effort).
+MenuCheckSetup.Text	Check setup…
+MenuCheckSetup.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	See what this game's setup says, next to what the launcher actually found.
+MenuHelpGuide.Text	Help and guide
+MenuHelpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open the getting-started guide in your browser.
+MenuRemoveGame.Text	Remove this game…
+SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	App settings — avatar / theme / window transparency / Nexus account
+AddGameButton.Content	+ Game
+LaunchSplitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Click to run the target shown — open the menu to switch between modded / vanilla / alt launchers
+MainMODS.Text	MODS
+EnableAllButton.Content	Enable all
+DisableAllButton.Content	Disable all
+FindModsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Find mods in browser
+FindModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open Nexus Mods or CurseForge in your browser, searched for this game
+MainFindModsIn.Text	Find mods in browser
+MenuFindOnNexus.Text	Find mods on Nexus Mods
+MenuFindOnCurseForge.Text	Find mods on CurseForge
+AddModsButton.Content	+ Add mods
+AddModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Add mod archives or folders (Ctrl+O)
+ModFilterBox.PlaceholderText	Filter mods…
+ModFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the list by mod name, author, or file key
+MainSHOW.Text	SHOW
+LoadoutAllSegment.Content	All
+LoadoutAllSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show every mod (Ctrl+1)
+LoadoutMpSegment.Content	MP
+LoadoutMpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show only mods marked multiplayer-safe (Ctrl+2)
+LoadoutSpSegment.Content	SP
+LoadoutSpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show only single-player mods (Ctrl+3)
+MainMANAGE.Text	MANAGE
+RefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Refresh
+RefreshButton.Content	↻ Refresh
+RefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-scan the game folder for mod changes, and refresh Nexus stats (endorsements, downloads, update flags) when connected
+ReorderButton.Content	Reorder
+ReorderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Drag rows to set the load order
+ProfilesButton.Content	Profiles
+ProfilesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Saved profiles - sets of mods you can switch between (Ctrl+P)
+SavesButton.Content	Saves
+SavesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Save snapshots + installed save mods
+StopButton.Content	Stop
+StopButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Stop searching. Anything already found is kept for review.
+MainLoadOrderDrag.Text	Load order — drag rows or type a position.
+ApplyOrderButton.Content	Apply order
+CancelOrderButton.Content	Cancel
+MainGROUPBY.Text	GROUP BY
+GroupModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Group the mod list
+GroupModeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Group the mod list
+MainTHEME.Text	THEME
+ThemePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pick a theme or generate a new one
+StatusBarSettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+GameStateStrip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	What is true about this game
+StateChipDismiss.Content	Dismiss
+ModListView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mods
+MainWhatDoThe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	What do the chips and icons mean?
+MainMatchToA.Text	Match to a mod…
+MainSource.Content	Source
+MainDonate.Content	Donate
+MainRemovedFromNexus.Text	Removed from Nexus
+MainSameModDifferent.Text	Same mod, different levels — pick one (turning one on turns the others off). Drop in more anytime; they won't collide.
+MainManagedByAnother.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Managed by another mod tool — shown read-only here
+MainShipsWithUE4SS.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Ships with UE4SS — framework mod, not a downloaded mod
+MainGAMEFILE.Text	GAME FILE
+MainTheModLoader.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on
+MainUPDATE.Text	UPDATE
+MainOneOfSeveral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	One of several variants of the same mod — toggle whichever you want
+MainActiveVariantOf.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Active variant of this mod. Click another in the family to switch.
+MainMarkMPSafe.Text	Mark MP-safe
+MainMarkMPRisky.Text	Mark MP-risky
+MainMarkSPOnly.Text	Mark SP-only
+MainAutoClear.Text	Auto (clear)
+MainEndorse.Text	endorse
+MainReadme.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Readme
+MainConfigCockpitEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Config cockpit — edit settings, view keybinds &amp; commands
+MainConfig.Text	config
+MainEditINIFiles.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit INI files in this mod (snapshots before save)
+MainINI.Text	INI
+MainPointTheLauncher.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Point the launcher at this mod's config file, if it isn't where the catalog expects
+MainPath.Text	path
+MainUninstallPermanent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Uninstall (permanent)
+MainUninstall.Text	uninstall
+ModListEmptyGuide.Content	Where do mods come from?
+OpenGameFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Open game folder
+OpenGameFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open game folder in Explorer
+MainManagedByAnotherChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Managed by another mod tool — shown read-only here
+MainUE4SSBuiltIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Ships with UE4SS — framework mod, not a downloaded mod
+MainUE4SSBuiltIn.Text	UE4SS BUILT-IN
+MainLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on
+MainLoaderChip.Text	LOADER
+MainVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	One of several variants of the same mod — toggle whichever you want
+MainVariantChip.Text	VARIANT
+MainActiveVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Active variant of this mod. Click another in the family to switch.
+MainReadmeLabel.Text	readme
+# src/ModManager.App/MainWindow.xaml.cs
+Main_TrayTooltip	626 Mod Launcher
+Main_RecoveryFailed	Couldn't finish the recovery from the last session
+Main_InterruptedMoveCheckFailed	Couldn't check for an interrupted folder change
+Main_InterruptedMoveTitle	An interrupted folder change
+Main_Ok	OK
+Main_NexusReconnectTitle	Reconnect your Nexus account
+Main_NexusReconnectBody	Nexus now uses secure sign-in. Your old API key was removed — open Settings and click Connect Nexus account to reconnect.
+Main_RestoreFoldersMoved	Some game folders have moved since this restore point was created ({ids}). Update those game registrations and try again.
+Main_RestoreFailedBody	Restore failed.
+Main_RestoreFailedTitle	Restore failed
+Main_RestoredWithNotes	Restored, with notes
+Main_InterruptedRestoreName	Interrupted restore
+Main_GotIt	Got it
+Main_InterruptedRestoreGotItName	Got it, stop reminding me
+Main_InterruptedRestoreTitle	A restore didn't finish
+Main_RemindNextTime	Remind me next time
+Main_ResetUnfinishedTitle	A reset didn't finish
+Main_ResetSealedBody	A previous reset was interrupted, but your setup was safely archived. Restore your saved setup now?
+Main_Restore	Restore
+Main_NotNow	Not now
+Main_ResetPartialBody	A previous reset was interrupted before it could be saved. Your setup is intact. Discard the incomplete archive?
+Main_Discard	Discard
+Main_Keep	Keep
+Main_AnotherTool	ANOTHER TOOL
+Main_OwnedToggleBepInExOn	\"{row.DisplayName}\" is managed by {owner}. Turning it on here renames the plugin's .dll, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleBepInExOff	\"{row.DisplayName}\" is managed by {owner}. Turning it off here renames the plugin's .dll, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleUe4ssOn	\"{row.DisplayName}\" is managed by {owner}. Turning it on here changes the UE4SS manifest, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleUe4ssOff	\"{row.DisplayName}\" is managed by {owner}. Turning it off here changes the UE4SS manifest, but {owner} may overwrite that on its next deploy.
+Main_OwnedRestoreBepInEx	BepInEx plugins (.dll files) are typically tracked, so the rename is the most likely thing to be undone.
+Main_OwnedRestoreUe4ss	Mods enabled via an enabled.txt file are the most likely to be restored.
+Main_DontWarnSession	Don't warn me again this session
+Main_ManagedByOwner	Managed by {owner}
+Main_TurnOnAnyway	Turn on anyway
+Main_TurnOffAnyway	Turn off anyway
+Main_Cancel	Cancel
+Main_LooseLoaderTitle	This mod is a loader
+Main_DisableAnyway	Disable anyway
+Main_DontWarnGame	Don't warn me again for this game
+Main_BanRiskBody	Modding this game for online play can get your account banned. Disabling is always reversible.
+Main_SafeWayToMod	The safe way to mod this game:
+Main_LaunchLoader	Launch {opt.DisplayName}
+Main_GetLoader	Get {opt.DisplayName}
+Main_EnableModsOn	Enable mods on {gameName}?
+Main_EnableAnyway	Enable anyway
+Main_ConnectNexusTitle	Connect Nexus and install the Nexus add-on?
+Main_ConnectNexusBody	To use Nexus features, 626 needs to (1) sign you in to Nexus in your browser, and (2) download a small signed add-on (the Nexus plugin) from the 626 plugin feed. Nothing is installed until you agree.
+Main_ConnectAndInstall	Connect and install
+Main_OpenSettings	Open settings
+Main_WhichConfigFile	Which config file for {row.DisplayName}?
+Main_ChooseFile	Choose file…
+Main_BatchAdded	Added {dialog.BatchApproved.Count} games. Use More -> Find existing mods on each to sweep for hand-installed mods.
+Main_PlayVanilla	Play vanilla (no mods)
+Main_PlayModded	Play modded (restore mods)
+Main_BringModsBack	Bring my mods back (don't launch)
+Main_NoLaunchOptions	No launch options for this game
+Main_VanillaWontLoadTitle	Mods won't load this way
+Main_VanillaWontLoadBody	Your enabled mods/co-op won't load through a vanilla launch.
+Main_UseLauncherNamed	Use {launcher.Label}
+Main_UseLauncher	Use launcher
+Main_LaunchVanillaAnyway	Launch vanilla anyway
+Main_DllCrashTitle	This will crash — DLL mods are loaded
+Main_DllCrashBody	Your enabled DLL mods (dinput8 / Seamless Co-op / ReShade) load into any program started from the game folder, including a plain Steam launch — and they crash a vanilla start. Disable them to run vanilla.
+Main_LaunchAnyway	Launch anyway
+Main_ChipBoth	BOTH
+Main_ChipBothExplain	Safe in both single-player and multiplayer.
+Main_ChipSp	SP
+Main_ChipSpExplain	Active only in your single-player loadout.
+Main_ChipMp	MP
+Main_ChipMpExplain	Active only in your multiplayer loadout.
+Main_ChipMpSafe	MP-SAFE
+Main_ChipMpSafeExplain	Author or verified-safe list says this works in MP.
+Main_ChipMpRisky	MP-RISKY
+Main_ChipMpRiskyExplain	Flagged risky in MP (anti-cheat / desync). Use with care.
+Main_ChipMpUnknown	MP?
+Main_ChipMpUnknownExplain	No MP stance claimed. Right-click the badge to set one.
+Main_ChipLevel	[N]x
+Main_ChipLevelExplain	Active level of a variant family (the number is the level — e.g. 5x, 10x, 20x). Click another in the family to switch.
+Main_ChipVariant	VARIANT
+Main_ChipVariantExplain	One of several variants of the same mod — pick whichever fits.
+Main_ChipPlugin	PLUGIN
+Main_ChipPluginExplain	Loose ASI plugin in the game root — loads through the ASI loader.
+Main_ChipShaders	SHADERS
+Main_ChipShadersExplain	Shader/addon package (ReShade addons and presets).
+Main_ChipLoader	LOADER
+Main_ChipLoaderExplain	The DLL other mods load through — turning it off turns off every mod that injects through it.
+Main_ChipReadme	readme
+Main_ChipReadmeExplain	Open the mod's bundled readme.
+Main_ChipConfig	config
+Main_ChipConfigExplain	Open the config cockpit (UE4SS keybinds + settings).
+Main_ChipUninstall	uninstall
+Main_ChipUninstallExplain	Permanently remove the mod from disk.
+Main_ChipGlossaryTitle	What do these mean?
+Main_NewTheme	+ New theme…
+Main_RestoreSetupTitle	Restore this setup?
+Main_RestoreSetupReset	Your current launcher state will be replaced with the archived setup.
+Main_RestoreSetupOverlay	626 saves your current setup first, then puts this snapshot's mod loader files and launcher data back. Which mods are switched on stays as it is, and you can restore the saved setup to go back.
+Main_DeleteRestorePointTitle	Delete this restore point?
+Main_DeleteRestorePointBody	The archived setup will be permanently removed.
+Main_Delete	Delete
+Main_ThisGame	this game
+Main_DownloadsFolderTitle	Also check a downloads folder?
+Main_DownloadsFolderBody	If you have a folder of downloaded mod archives, we can match them exactly by file hash. Otherwise we'll match by name, which is a good guess but still a guess.
+Main_ChooseFolder	Choose folder
+Main_Skip	Skip
+Main_CoopLauncherMissingTitle	Seamless Co-op — launcher missing
+Main_CoopLauncherMissingWhat	Seamless Co-op's mod files are installed, but its launcher (launch_elden_ring_seamlesscoop.exe / ersc_launcher.exe) isn't here — and co-op only starts through that launcher, not the bare DLL.
+Main_CoopLauncherMissingFix	Download the full Seamless Co-op mod, drop it on this window (or into the game folder), then Re-scan. A \"Play (Seamless Co-op)\" option will appear, and everyone in your group sets the same password in ersc_settings.ini.
+Main_LaunchOptionsTitle	Launch options
+Main_Close	Close
+Main_NoResearchedOptions	No researched launch options for this game yet.
+Main_PlayThis	Play this
+Main_SteamOptionsHow	Add this in Steam → right-click the game → Properties → General → Launch Options:
+Main_Copy	Copy
+Main_AntiCheatFilesMissing	Couldn't find the game files to toggle anti-cheat.
+Main_AntiCheatOnline	Currently in ONLINE mode (anti-cheat on) — official multiplayer works, file-based mods are blocked.
+Main_AntiCheatOffline	Currently in OFFLINE mode (anti-cheat off) — Play loads mods. No official online until you switch back.
+Main_SwitchToOffline	Switch to offline mode (anti-cheat off)
+Main_SwitchToOnline	Switch to online mode (anti-cheat on)
+Main_RemoveGameTitle	Remove game?
+Main_RemoveGameBody	Remove \"{name}\" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.
+Main_Remove	Remove
+Main_PutBackTitle	Put back {held.GameName}?
+Main_PutBackSavesHeld	{ModManager.Core.Transport.PendingRestore.Describe(held)} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Main_PutBackAll	{ModManager.Core.Transport.PendingRestore.Describe(held)} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.
+Main_PutItBack	Put it back
+Main_PutBackSummarySavesHeld	{result.Summary} Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Main_MoveDataTitle	Move this game's launcher data?
+Main_MoveDataHead	You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {plan.FileCount} files at {plan.From}.
+Main_MoveDataChoice	Move it next to the new folder, or leave it where it is. Leaving it works fine; nothing is lost either way — it records this folder in the game's setup, so the launcher keeps using it from here on.
+Main_MoveDataCancel	Cancel abandons the whole edit, including the other fields you changed.
+Main_MoveIt	Move it
+Main_LeaveIt	Leave it
+Main_UninstallFamilyTitle	Uninstall family?
+Main_UninstallFamilyBody	Permanently delete \"{row.DisplayName}\" and all {row.VariantOptions.Count} variants? This removes every variant's files and can't be undone.
+Main_UninstallModTitle	Uninstall mod?
+Main_UninstallModBody	Permanently delete \"{row.DisplayName}\"? This removes the mod's files and can't be undone.
+Main_Uninstall	Uninstall
+Main_EditWhichIni	Edit which INI in {row.DisplayName}?
+Main_Open	Open
+Main_NoGameDataDir	No game data dir available — can't snapshot INI history.
+Main_NoConfigFiles	No config files or Lua registrations found in this mod folder.
+Main_NoParseableEntries	No parseable entries.
+Main_Save	Save
+Main_ConfigSaveFailed	Config save failed: {ex.Message}
+Main_Keybinds	Keybinds
+Main_KeybindConflict	Conflict: another bind uses the same key combo.
+Main_Set	Set
+Main_ConsoleCommands	Console commands
+Main_CockpitTitle	{row.DisplayName} — Config
+Main_DropCloseStore	Close the store to install mods
+Main_DropOpenGame	Open a game first to install mods
+Main_InstallToActive	Install to active game
+Main_InstallToGame	Install to {game}

@@ -64,29 +64,28 @@
             </Grid.ColumnDefinitions>
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                 <Image Width="20" Height="20" Source="{x:Bind ViewModel.AppIconSource, Mode=OneWay}" />
-                <TextBlock Text="626 Mod Launcher" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock x:Uid="Main626ModLauncher" FontWeight="SemiBold" VerticalAlignment="Center" />
             </StackPanel>
             <StackPanel x:Name="GameTitleControls" Grid.Column="1" Orientation="Horizontal" Spacing="4"
                         VerticalAlignment="Center" Visibility="Collapsed">
                 <!-- Game-context title controls — shown only in a game's mod view, hidden on the Library
                      home (MainWindow toggles this in ShowLibrary / HideLibraryForGame). Home returns to
                      the library (which IS the game switcher); the label shows the game you're managing. -->
-                <Button AutomationProperties.AutomationId="HomeButton" AutomationProperties.Name="Home" x:Name="HomeButton" Click="OnGoHome" Background="Transparent" BorderThickness="0"
-                        VerticalAlignment="Center" ToolTipService.ToolTip="Back to your library">
+                <Button x:Uid="HomeButton" AutomationProperties.AutomationId="HomeButton" x:Name="HomeButton" Click="OnGoHome" Background="Transparent" BorderThickness="0"
+                        VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE80F;" FontSize="{StaticResource RowTitleFontSize}" />
                 </Button>
                 <!-- Game switcher: pick another game without a Home round-trip. Selecting sets ActiveGame
                      (TwoWay) -> OnActiveGameChanged -> reload; the Home button still opens the full library. -->
-                <ComboBox AutomationProperties.AutomationId="GamePicker" AutomationProperties.Name="Active game" ItemsSource="{x:Bind ViewModel.Games, Mode=OneWay}"
+                <ComboBox x:Uid="GamePicker" AutomationProperties.AutomationId="GamePicker" ItemsSource="{x:Bind ViewModel.Games, Mode=OneWay}"
                           SelectedItem="{x:Bind ViewModel.ActiveGame, Mode=TwoWay}"
                           DisplayMemberPath="Name"
-                          VerticalAlignment="Center" Margin="4,0,8,0" MinWidth="180" MaxWidth="320"
-                          ToolTipService.ToolTip="Switch game" />
-                <Button AutomationProperties.AutomationId="GameOptionsButton" AutomationProperties.Name="Game options" ToolTipService.ToolTip="Game options — find mods, fetch metadata, generate a theme, more"
+                          VerticalAlignment="Center" Margin="4,0,8,0" MinWidth="180" MaxWidth="320" />
+                <Button x:Uid="GameOptionsButton" AutomationProperties.AutomationId="GameOptionsButton"
                         Background="Transparent" BorderThickness="0">
                     <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                         <FontIcon Glyph="&#xE712;" FontSize="{StaticResource RowTitleFontSize}" />
-                        <TextBlock Text="More" Foreground="{StaticResource ThemeInkSoft}" />
+                        <TextBlock x:Uid="MainMore" Foreground="{StaticResource ThemeInkSoft}" />
                     </StackPanel>
                     <Button.Flyout>
                         <MenuFlyout>
@@ -95,43 +94,36 @@
                                  Find mods on Nexus / CurseForge moved out of this menu into the MODS
                                  toolbar section (Find mods dropdown) — they're discovery actions, not
                                  game-options. The handler OnFindMods reads Tag and is reused there. -->
-                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuIdentifyMods" Text="Identify my mods…" Click="OnIdentifyMyMods"
-                                            ToolTipService.ToolTip="Locate mods already installed that this launcher isn't tracking yet, and name the ones it can't identify. Nothing is moved.">
+                            <MenuFlyoutItem x:Uid="MenuIdentifyMods" AutomationProperties.AutomationId="MenuIdentifyMods" Click="OnIdentifyMyMods">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE721;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuRedetect" Text="Re-detect launchers &amp; frameworks" Click="OnRedetect"
-                                            ToolTipService.ToolTip="Re-check which mod loaders and launch options this game has">
+                            <MenuFlyoutItem x:Uid="MenuRedetect" AutomationProperties.AutomationId="MenuRedetect" Click="OnRedetect">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE72C;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
                             <MenuFlyoutSeparator />
-                            <MenuFlyoutSubItem Text="Advanced">
-                                <MenuFlyoutItem AutomationProperties.AutomationId="MenuNexusBackfill" Text="Match against my downloads folder…" Click="OnNexusBackfill"
-                                                ToolTipService.ToolTip="Match installed mods against a folder of downloaded archives, by file hash." />
-                                <MenuFlyoutItem AutomationProperties.AutomationId="MenuEnrichMetadata" Text="Refresh details from Nexus" Click="OnEnrichMetadata"
-                                                ToolTipService.ToolTip="Re-fetch descriptions and cover art for mods we've already identified." />
-                                <MenuFlyoutItem AutomationProperties.AutomationId="MenuCheckCurseForge" Text="Check CurseForge" Command="{x:Bind ViewModel.FetchMetadataCommand}"
-                                                ToolTipService.ToolTip="Name-search CurseForge for every mod (best-effort)." />
+                            <MenuFlyoutSubItem x:Uid="MainAdvanced">
+                                <MenuFlyoutItem x:Uid="MenuNexusBackfill" AutomationProperties.AutomationId="MenuNexusBackfill" Click="OnNexusBackfill" />
+                                <MenuFlyoutItem x:Uid="MenuEnrichMetadata" AutomationProperties.AutomationId="MenuEnrichMetadata" Click="OnEnrichMetadata" />
+                                <MenuFlyoutItem x:Uid="MenuCheckCurseForge" AutomationProperties.AutomationId="MenuCheckCurseForge" Command="{x:Bind ViewModel.FetchMetadataCommand}" />
                             </MenuFlyoutSubItem>
                             <!-- 'Generate a theme with AI' moved into the THEME dropdown ("+ New theme…")
                                  so theme-related actions live in one place. -->
                             <MenuFlyoutSeparator />
-                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuCheckSetup" Text="Check setup…" Click="OnCheckSetup"
-                                            ToolTipService.ToolTip="See what this game's setup says, next to what the launcher actually found.">
+                            <MenuFlyoutItem x:Uid="MenuCheckSetup" AutomationProperties.AutomationId="MenuCheckSetup" Click="OnCheckSetup">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE713;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuHelpGuide" Text="Help and guide" Click="OnHelpGuide"
-                                            ToolTipService.ToolTip="Open the getting-started guide in your browser.">
+                            <MenuFlyoutItem x:Uid="MenuHelpGuide" AutomationProperties.AutomationId="MenuHelpGuide" Click="OnHelpGuide">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE897;" />
                                 </MenuFlyoutItem.Icon>
                             </MenuFlyoutItem>
-                            <MenuFlyoutItem AutomationProperties.AutomationId="MenuRemoveGame" Text="Remove this game…" Click="OnRemoveGame">
+                            <MenuFlyoutItem x:Uid="MenuRemoveGame" AutomationProperties.AutomationId="MenuRemoveGame" Click="OnRemoveGame">
                                 <MenuFlyoutItem.Icon>
                                     <FontIcon Glyph="&#xE74D;" />
                                 </MenuFlyoutItem.Icon>
@@ -143,20 +135,18 @@
             <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
                 <!-- App-level Settings — always visible (home + game view), since it's app-global, not
                      game-scoped. Pulled out of the game "More" flyout so the home can reach it too. -->
-                <Button AutomationProperties.AutomationId="SettingsButton" AutomationProperties.Name="Settings" Click="OnSettings" Background="Transparent" BorderThickness="0"
-                        ToolTipService.ToolTip="App settings — avatar / theme / window transparency / Nexus account">
+                <Button x:Uid="SettingsButton" AutomationProperties.AutomationId="SettingsButton" Click="OnSettings" Background="Transparent" BorderThickness="0">
                     <FontIcon Glyph="&#xE713;" FontSize="{StaticResource RowTitleFontSize}" />
                 </Button>
-                <Button AutomationProperties.AutomationId="AddGameButton" Content="+ Game" Click="OnAddGame" />
+                <Button x:Uid="AddGameButton" AutomationProperties.AutomationId="AddGameButton" Click="OnAddGame" />
             </StackPanel>
             <!-- The primary action is a sanctioned glow surface (F-002): the empty Border hosts the
                  composition bloom BEHIND the button — see Bloom.Attach in the code-behind. -->
             <Grid Grid.Column="4" VerticalAlignment="Center">
                 <Border x:Name="LaunchBloomHost" />
-                <SplitButton AutomationProperties.AutomationId="LaunchSplitButton" x:Name="LaunchSplitButton" Visibility="Collapsed"
+                <SplitButton x:Uid="LaunchSplitButton" AutomationProperties.AutomationId="LaunchSplitButton" x:Name="LaunchSplitButton" Visibility="Collapsed"
                              Content="{x:Bind ViewModel.LaunchButtonLabel, Mode=OneWay}"
                              Command="{x:Bind ViewModel.LaunchCommand}"
-                             ToolTipService.ToolTip="Click to run the target shown — open the menu to switch between modded / vanilla / alt launchers"
                              Foreground="{StaticResource ThemeBg}" Background="{StaticResource ThemeAccent}">
                     <SplitButton.Flyout>
                         <MenuFlyout Placement="Bottom" Opening="OnLaunchMenuOpening" />
@@ -183,10 +173,10 @@
                      (discovery action — the user goes OUT to find mods, then comes back to drop or
                      + Add them locally). -->
                 <StackPanel Orientation="Vertical" Spacing="2">
-                    <TextBlock Text="MODS" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
+                    <TextBlock x:Uid="MainMODS" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Button AutomationProperties.AutomationId="EnableAllButton" Content="Enable all" Command="{x:Bind ViewModel.AllOnCommand}" />
-                        <Button AutomationProperties.AutomationId="DisableAllButton" Content="Disable all" Command="{x:Bind ViewModel.AllOffCommand}" />
+                        <Button x:Uid="EnableAllButton" AutomationProperties.AutomationId="EnableAllButton" Command="{x:Bind ViewModel.AllOnCommand}" />
+                        <Button x:Uid="DisableAllButton" AutomationProperties.AutomationId="DisableAllButton" Command="{x:Bind ViewModel.AllOffCommand}" />
                         <!-- The in-app storefront is a first-class action, not a menu entry: it is the primary
                              way to discover mods now, so it gets its own accent button (same primary treatment
                              as Apply order / Launch options). It was buried in the Find mods flyout, which is
@@ -216,21 +206,21 @@
                              place that said so was the tooltip. Kept as its own DropDownButton: merging the
                              two would reverse the decision above and cost the power user a click on his
                              most-used path. -->
-                        <DropDownButton AutomationProperties.AutomationId="FindModsButton" AutomationProperties.Name="Find mods in browser" ToolTipService.ToolTip="Open Nexus Mods or CurseForge in your browser, searched for this game">
+                        <DropDownButton x:Uid="FindModsButton" AutomationProperties.AutomationId="FindModsButton">
                             <DropDownButton.Content>
                                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                                     <FontIcon Glyph="&#xE8A7;" FontSize="{StaticResource BodyFontSize}" />
-                                    <TextBlock Text="Find mods in browser" />
+                                    <TextBlock x:Uid="MainFindModsIn" />
                                 </StackPanel>
                             </DropDownButton.Content>
                             <DropDownButton.Flyout>
                                 <MenuFlyout>
-                                    <MenuFlyoutItem AutomationProperties.AutomationId="MenuFindOnNexus" Text="Find mods on Nexus Mods" Tag="nexus" Click="OnFindMods">
+                                    <MenuFlyoutItem x:Uid="MenuFindOnNexus" AutomationProperties.AutomationId="MenuFindOnNexus" Tag="nexus" Click="OnFindMods">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE721;" />
                                         </MenuFlyoutItem.Icon>
                                     </MenuFlyoutItem>
-                                    <MenuFlyoutItem AutomationProperties.AutomationId="MenuFindOnCurseForge" Text="Find mods on CurseForge" Tag="curseforge" Click="OnFindMods">
+                                    <MenuFlyoutItem x:Uid="MenuFindOnCurseForge" AutomationProperties.AutomationId="MenuFindOnCurseForge" Tag="curseforge" Click="OnFindMods">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE721;" />
                                         </MenuFlyoutItem.Icon>
@@ -238,15 +228,13 @@
                                 </MenuFlyout>
                             </DropDownButton.Flyout>
                         </DropDownButton>
-                        <Button AutomationProperties.AutomationId="AddModsButton" Content="+ Add mods" Click="OnAddMods"
-                                ToolTipService.ToolTip="Add mod archives or folders (Ctrl+O)" />
+                        <Button x:Uid="AddModsButton" AutomationProperties.AutomationId="AddModsButton" Click="OnAddMods" />
                         <!-- TwoWay so a VM-side clear (game switch, no-game reset) empties the BOX
                              too — a one-way box->VM flow left stale text stating a filter that
                              wasn't applied (B4.5 review catch). -->
-                        <TextBox AutomationProperties.AutomationId="ModFilterBox" x:Name="ModFilterBox" Width="170" PlaceholderText="Filter mods…"
+                        <TextBox x:Uid="ModFilterBox" AutomationProperties.AutomationId="ModFilterBox" x:Name="ModFilterBox" Width="170"
                                  Text="{x:Bind ViewModel.ModFilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                 VerticalAlignment="Center"
-                                 ToolTipService.ToolTip="Narrow the list by mod name, author, or file key" />
+                                 VerticalAlignment="Center" />
                     </StackPanel>
                 </StackPanel>
                 <shapes:Rectangle Width="1" Height="32" Fill="{StaticResource ThemeBorder}"
@@ -255,7 +243,7 @@
                      when these became a filter - they change what is listed and move no files. A heading
                      reading LOADOUT over a view control tells the same lie the control used to. -->
                 <StackPanel Orientation="Vertical" Spacing="2">
-                    <TextBlock Text="SHOW" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
+                    <TextBlock x:Uid="MainSHOW" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
                     <Border CornerRadius="0" BorderThickness="1" BorderBrush="{StaticResource ThemeBorder}"
                             Background="{StaticResource ThemePanel}">
                         <StackPanel Orientation="Horizontal">
@@ -264,7 +252,7 @@
                                  (wired in the ctor via Bloom.AttachStateGlow on BackgroundProperty). -->
                             <Grid>
                                 <Border x:Name="ShowAllGlowHost" />
-                                <Button AutomationProperties.AutomationId="LoadoutAllSegment" x:Name="LoadoutAllSegment" Content="All" ToolTipService.ToolTip="Show every mod (Ctrl+1)" Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="all"
+                                <Button x:Uid="LoadoutAllSegment" AutomationProperties.AutomationId="LoadoutAllSegment" x:Name="LoadoutAllSegment" Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="all"
                                         BorderThickness="0" CornerRadius="0" MinWidth="44"
                                         Background="{x:Bind ViewModel.ShowAllBrush, Mode=OneWay}"
                                         Foreground="{x:Bind ViewModel.ShowAllForeground, Mode=OneWay}" />
@@ -272,7 +260,7 @@
                             <shapes:Rectangle Width="1" Fill="{StaticResource ThemeBorder}" />
                             <Grid>
                                 <Border x:Name="ShowMpGlowHost" />
-                                <Button AutomationProperties.AutomationId="LoadoutMpSegment" x:Name="LoadoutMpSegment" Content="MP" ToolTipService.ToolTip="Show only mods marked multiplayer-safe (Ctrl+2)"  Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="mp"
+                                <Button x:Uid="LoadoutMpSegment" AutomationProperties.AutomationId="LoadoutMpSegment" x:Name="LoadoutMpSegment"  Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="mp"
                                         BorderThickness="0" CornerRadius="0" MinWidth="44"
                                         Background="{x:Bind ViewModel.ShowMpBrush, Mode=OneWay}"
                                         Foreground="{x:Bind ViewModel.ShowMpForeground, Mode=OneWay}" />
@@ -280,7 +268,7 @@
                             <shapes:Rectangle Width="1" Fill="{StaticResource ThemeBorder}" />
                             <Grid>
                                 <Border x:Name="ShowSpGlowHost" />
-                                <Button AutomationProperties.AutomationId="LoadoutSpSegment" x:Name="LoadoutSpSegment" Content="SP" ToolTipService.ToolTip="Show only single-player mods (Ctrl+3)"  Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="sp"
+                                <Button x:Uid="LoadoutSpSegment" AutomationProperties.AutomationId="LoadoutSpSegment" x:Name="LoadoutSpSegment"  Command="{x:Bind ViewModel.SetModeCommand}" CommandParameter="sp"
                                         BorderThickness="0" CornerRadius="0" MinWidth="44"
                                         Background="{x:Bind ViewModel.ShowSpBrush, Mode=OneWay}"
                                         Foreground="{x:Bind ViewModel.ShowSpForeground, Mode=OneWay}" />
@@ -292,32 +280,30 @@
                                   VerticalAlignment="Bottom" Margin="10,0,10,0" />
                 <!-- LIBRARY: rescan + reorder + saved-state surfaces -->
                 <StackPanel Orientation="Vertical" Spacing="2">
-                    <TextBlock Text="MANAGE" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
+                    <TextBlock x:Uid="MainMANAGE" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
                     <StackPanel Orientation="Horizontal" Spacing="6">
-                        <Button AutomationProperties.AutomationId="RefreshButton" AutomationProperties.Name="Refresh" Content="↻ Refresh" Command="{x:Bind ViewModel.RefreshCommand}"
-                                ToolTipService.ToolTip="Re-scan the game folder for mod changes, and refresh Nexus stats (endorsements, downloads, update flags) when connected" />
-                        <Button AutomationProperties.AutomationId="ReorderButton" Content="Reorder" Click="OnUnlockLoadOrder" ToolTipService.ToolTip="Drag rows to set the load order" />
-                        <Button AutomationProperties.AutomationId="ProfilesButton" Content="Profiles" Click="OnProfiles" ToolTipService.ToolTip="Saved profiles - sets of mods you can switch between (Ctrl+P)" />
-                        <Button AutomationProperties.AutomationId="SavesButton" Content="Saves" Click="OnSaves" ToolTipService.ToolTip="Save snapshots + installed save mods" />
+                        <Button x:Uid="RefreshButton" AutomationProperties.AutomationId="RefreshButton" Command="{x:Bind ViewModel.RefreshCommand}" />
+                        <Button x:Uid="ReorderButton" AutomationProperties.AutomationId="ReorderButton" Click="OnUnlockLoadOrder" />
+                        <Button x:Uid="ProfilesButton" AutomationProperties.AutomationId="ProfilesButton" Click="OnProfiles" />
+                        <Button x:Uid="SavesButton" AutomationProperties.AutomationId="SavesButton" Click="OnSaves" />
                     </StackPanel>
                 </StackPanel>
                 <ProgressRing IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" Width="18" Height="18" Foreground="{StaticResource ThemeAccent}"
                               VerticalAlignment="Bottom" Margin="10,0,0,6" />
                 <!-- Only appears for a long, stoppable run (the Nexus name-search sweep). Quick
                      atomic file ops stay uninterruptible — see MainViewModel.IsCancellable. -->
-                <Button AutomationProperties.AutomationId="StopButton" Content="Stop" Click="OnCancelLongOperation"
+                <Button x:Uid="StopButton" AutomationProperties.AutomationId="StopButton" Click="OnCancelLongOperation"
                         Visibility="{x:Bind ViewModel.CancelVisibility, Mode=OneWay}"
-                        VerticalAlignment="Bottom" Margin="8,0,0,2" Padding="10,2"
-                        ToolTipService.ToolTip="Stop searching. Anything already found is kept for review." />
+                        VerticalAlignment="Bottom" Margin="8,0,0,2" Padding="10,2" />
             </StackPanel>
 
             <!-- Load-order mode: reorder controls replace the normal bar -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                         Visibility="{x:Bind ViewModel.LoadOrderVisibility, Mode=OneWay}">
                 <FontIcon Glyph="&#xE8CB;" FontSize="{StaticResource RowTitleFontSize}" Foreground="{StaticResource ThemeAccent}" />
-                <TextBlock Text="Load order — drag rows or type a position." VerticalAlignment="Center" />
-                <Button AutomationProperties.AutomationId="ApplyOrderButton" Content="Apply order" Click="OnApplyOrder" Foreground="{StaticResource ThemeAccent}" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1" />
-                <Button AutomationProperties.AutomationId="CancelOrderButton" Content="Cancel" Click="OnCancelOrder" />
+                <TextBlock x:Uid="MainLoadOrderDrag" VerticalAlignment="Center" />
+                <Button x:Uid="ApplyOrderButton" AutomationProperties.AutomationId="ApplyOrderButton" Click="OnApplyOrder" Foreground="{StaticResource ThemeAccent}" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1" />
+                <Button x:Uid="CancelOrderButton" AutomationProperties.AutomationId="CancelOrderButton" Click="OnCancelOrder" />
             </StackPanel>
             <!-- Right cluster: VIEW (group-by) · SETTINGS (theme picker) · standalone Nexus indicator.
                  Every control here belongs to a labeled section. The four status widgets that used to
@@ -328,8 +314,8 @@
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="0" VerticalAlignment="Bottom">
                 <!-- VIEW: how the mod list is grouped -->
                 <StackPanel Orientation="Vertical" Spacing="2" Margin="10,0,0,0">
-                    <TextBlock Text="GROUP BY" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
-                    <ComboBox AutomationProperties.AutomationId="GroupModeCombo" AutomationProperties.Name="Group the mod list" MinWidth="120" ToolTipService.ToolTip="Group the mod list"
+                    <TextBlock x:Uid="MainGROUPBY" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
+                    <ComboBox x:Uid="GroupModeCombo" AutomationProperties.AutomationId="GroupModeCombo" MinWidth="120"
                               ItemsSource="{x:Bind ViewModel.GroupModes}"
                               SelectedItem="{x:Bind ViewModel.GroupMode, Mode=TwoWay}" />
                 </StackPanel>
@@ -338,8 +324,8 @@
                 <!-- THEME: picker + generator in one dropdown. Selecting a theme applies it; the
                      "+ New theme…" item at the bottom of the flyout opens the AI theme generator. -->
                 <StackPanel Orientation="Vertical" Spacing="2">
-                    <TextBlock Text="THEME" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
-                    <DropDownButton AutomationProperties.AutomationId="ThemePicker" MinWidth="140" ToolTipService.ToolTip="Pick a theme or generate a new one">
+                    <TextBlock x:Uid="MainTHEME" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
+                    <DropDownButton x:Uid="ThemePicker" AutomationProperties.AutomationId="ThemePicker" MinWidth="140">
                         <DropDownButton.Content>
                             <TextBlock Text="{x:Bind ViewModel.SelectedThemeName, Mode=OneWay}" />
                         </DropDownButton.Content>
@@ -358,7 +344,7 @@
                      the Browse Nexus action button in the MODS group. Connected it shows the account name
                      (this chip is about WHO you are, not the brand); disconnected it reads "Connect Nexus",
                      and the Browse button is hidden in that state, so the two never collide. -->
-                <Button AutomationProperties.AutomationId="StatusBarSettingsButton" AutomationProperties.Name="Settings" Click="OnSettings" VerticalAlignment="Bottom"
+                <Button x:Uid="StatusBarSettingsButton" AutomationProperties.AutomationId="StatusBarSettingsButton" Click="OnSettings" VerticalAlignment="Bottom"
                         ToolTipService.ToolTip="{x:Bind ViewModel.NexusChipTooltip, Mode=OneWay}">
                     <StackPanel Orientation="Horizontal" Spacing="6">
                         <Ellipse Width="6" Height="6" Fill="{x:Bind ViewModel.NexusStatusBrush, Mode=OneWay}" />
@@ -414,8 +400,7 @@
                     <!-- Bound ids, not static ones: a static AutomationId inside a DataTemplate
                          repeats on every chip and the walker picks whichever it reached first.
                          See .claude/rules/automation-ids.md. -->
-                    <ItemsControl AutomationProperties.AutomationId="GameStateStrip"
-                                  AutomationProperties.Name="What is true about this game"
+                    <ItemsControl x:Uid="GameStateStrip" AutomationProperties.AutomationId="GameStateStrip"
                                   ItemsSource="{x:Bind ViewModel.StateChips, Mode=OneWay}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
@@ -476,8 +461,7 @@
                                 Command="{x:Bind ViewModel.RunPatchDayTertiaryActionCommand}"
                                 Visibility="{x:Bind ViewModel.StateDetailTertiaryActionVisibility, Mode=OneWay}"
                                 VerticalAlignment="Center" />
-                        <Button AutomationProperties.AutomationId="StateChipDismiss" Grid.Column="4"
-                                Content="Dismiss"
+                        <Button x:Uid="StateChipDismiss" AutomationProperties.AutomationId="StateChipDismiss" Grid.Column="4"
                                 Command="{x:Bind ViewModel.DismissStateChipCommand}"
                                 Visibility="{x:Bind ViewModel.StateDetailDismissVisibility, Mode=OneWay}"
                                 VerticalAlignment="Center" />
@@ -486,7 +470,7 @@
             </Border>
 
             <!-- Mod list -->
-            <ListView AutomationProperties.AutomationId="ModListView" AutomationProperties.Name="Mods" x:Name="ModListView" Grid.Row="2" Padding="8,4" KeyDown="OnModListKeyDown"
+            <ListView x:Uid="ModListView" AutomationProperties.AutomationId="ModListView" x:Name="ModListView" Grid.Row="2" Padding="8,4" KeyDown="OnModListKeyDown"
                   ItemsSource="{x:Bind ViewModel.Mods, Mode=OneWay}" SelectionMode="None"
                   CanReorderItems="{x:Bind ViewModel.IsLoadOrderMode, Mode=OneWay}"
                   CanDragItems="{x:Bind ViewModel.IsLoadOrderMode, Mode=OneWay}"
@@ -506,9 +490,8 @@
                         <TextBlock Grid.Column="0" Text="{x:Bind SectionHeader, Mode=OneWay}" AutomationProperties.AutomationId="{x:Bind SectionAutomationId, Mode=OneWay}"
                                    FontWeight="SemiBold" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" CharacterSpacing="80"
                                    Foreground="{StaticResource ThemeAccent}" />
-                        <Button AutomationProperties.Name="{x:Bind ChipGlossaryAutomationName}" Grid.Column="1" Click="OnShowChipGlossary" Padding="6,0" MinWidth="24" MinHeight="24"
+                        <Button x:Uid="MainWhatDoThe" AutomationProperties.Name="{x:Bind ChipGlossaryAutomationName}" Grid.Column="1" Click="OnShowChipGlossary" Padding="6,0" MinWidth="24" MinHeight="24"
                                 Background="{StaticResource ThemePanel}" CornerRadius="0" BorderThickness="0"
-                                ToolTipService.ToolTip="What do the chips and icons mean?"
                                 Visibility="{x:Bind FirstSectionHelpVisibility, Mode=OneWay}">
                             <TextBlock Text="?" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
                         </Button>
@@ -526,7 +509,7 @@
 
                         <Grid.ContextFlyout>
                             <MenuFlyout>
-                                <MenuFlyoutItem Text="Match to a mod…" Click="OnManualMatch" />
+                                <MenuFlyoutItem x:Uid="MainMatchToA" Click="OnManualMatch" />
                             </MenuFlyout>
                         </Grid.ContextFlyout>
 
@@ -580,15 +563,15 @@
                                            Visibility="{x:Bind AuthorVisibility}" />
                                 <HyperlinkButton AutomationProperties.Name="{x:Bind ModUrlAutomationName}" Content="{x:Bind ModUrlLabel}" NavigateUri="{x:Bind ModUri}" Padding="6,0" FontSize="{StaticResource BodyFontSize}"
                                                  Visibility="{x:Bind ModUrlVisibility}" />
-                                <HyperlinkButton AutomationProperties.Name="{x:Bind SourceAutomationName}" Content="Source" NavigateUri="{x:Bind SourceUri}" Padding="6,0" FontSize="{StaticResource BodyFontSize}"
+                                <HyperlinkButton x:Uid="MainSource" AutomationProperties.Name="{x:Bind SourceAutomationName}" NavigateUri="{x:Bind SourceUri}" Padding="6,0" FontSize="{StaticResource BodyFontSize}"
                                                  Visibility="{x:Bind SourceVisibility}" />
-                                <HyperlinkButton AutomationProperties.Name="{x:Bind DonateAutomationName}" Content="Donate" NavigateUri="{x:Bind DonateUri}" Padding="6,0" FontSize="{StaticResource BodyFontSize}"
+                                <HyperlinkButton x:Uid="MainDonate" AutomationProperties.Name="{x:Bind DonateAutomationName}" NavigateUri="{x:Bind DonateUri}" Padding="6,0" FontSize="{StaticResource BodyFontSize}"
                                                  Foreground="{StaticResource ThemeDanger}" Visibility="{x:Bind DonateVisibility}" />
                                 <TextBlock Text="{x:Bind DownloadsText}" Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Center"
                                            Visibility="{x:Bind DownloadsVisibility}" />
                                 <TextBlock Text="{x:Bind EndorsementsText}" Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Center"
                                            Visibility="{x:Bind EndorsementsVisibility}" />
-                                <TextBlock Text="Removed from Nexus" Foreground="{StaticResource ThemeDanger}" FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Center"
+                                <TextBlock x:Uid="MainRemovedFromNexus" Foreground="{StaticResource ThemeDanger}" FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Center"
                                            Visibility="{x:Bind RemovedFromNexusVisibility}" />
                             </StackPanel>
                             <!-- B4, see first: the game's other mod folders that also hold this mod's files.
@@ -614,7 +597,7 @@
                                     </DataTemplate>
                                 </ItemsControl.ItemTemplate>
                             </ItemsControl>
-                            <TextBlock Text="Same mod, different levels — pick one (turning one on turns the others off). Drop in more anytime; they won't collide."
+                            <TextBlock x:Uid="MainSameModDifferent"
                                        Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource MetaFontSize}" TextWrapping="Wrap" Margin="0,2,0,0"
                                        Visibility="{x:Bind VariantOptionsVisibility, Mode=OneWay}" />
                         </StackPanel>
@@ -637,17 +620,15 @@
                                                Foreground="{x:Bind MissingFrameworkBrush, Mode=OneWay}" />
                                 </Border>
                             </Button>
-                            <Border CornerRadius="0" Padding="6,2" Background="{StaticResource ThemePanel}"
+                            <Border x:Uid="MainManagedByAnother" CornerRadius="0" Padding="6,2" Background="{StaticResource ThemePanel}"
                                     BorderThickness="1" BorderBrush="{StaticResource ThemeInkSoft}"
-                                    ToolTipService.ToolTip="Managed by another mod tool — shown read-only here"
                                     Visibility="{x:Bind ManagedVisibility, Mode=OneWay}">
-                                <TextBlock AutomationProperties.HelpText="Managed by another mod tool — shown read-only here" Text="{x:Bind ManagedBadge}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
+                                <TextBlock x:Uid="MainManagedByAnotherChip" Text="{x:Bind ManagedBadge}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
                             </Border>
-                            <Border CornerRadius="0" Padding="6,2" Background="{StaticResource ThemePanel}"
+                            <Border x:Uid="MainShipsWithUE4SS" CornerRadius="0" Padding="6,2" Background="{StaticResource ThemePanel}"
                                     BorderThickness="1" BorderBrush="{StaticResource ThemeInkSoft}"
-                                    ToolTipService.ToolTip="Ships with UE4SS — framework mod, not a downloaded mod"
                                     Visibility="{x:Bind BuiltinVisibility, Mode=OneWay}">
-                                <TextBlock AutomationProperties.HelpText="Ships with UE4SS — framework mod, not a downloaded mod" Text="UE4SS BUILT-IN" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
+                                <TextBlock x:Uid="MainUE4SSBuiltIn" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
                             </Border>
                             <!-- The game's own file (Mod.IsBase): a Bethesda master, a base pak. Its switch is
                                  disabled while it is on; a held one can still be turned back on. -->
@@ -655,34 +636,30 @@
                                     BorderThickness="1" BorderBrush="{StaticResource ThemeInkSoft}"
                                     ToolTipService.ToolTip="{x:Bind GameFileTooltip, Mode=OneWay}"
                                     Visibility="{x:Bind GameFileChipVisibility}">
-                                <TextBlock AutomationProperties.AutomationId="{x:Bind GameFileChipAutomationId}"
+                                <TextBlock x:Uid="MainGAMEFILE" AutomationProperties.AutomationId="{x:Bind GameFileChipAutomationId}"
                                            AutomationProperties.Name="{x:Bind GameFileChipAutomationName}"
-                                           AutomationProperties.HelpText="{x:Bind GameFileTooltip, Mode=OneWay}"
-                                           Text="GAME FILE" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
+                                           AutomationProperties.HelpText="{x:Bind GameFileTooltip, Mode=OneWay}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
                             </Border>
-                            <Border CornerRadius="0" Padding="6,2" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
-                                    ToolTipService.ToolTip="The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on"
+                            <Border x:Uid="MainTheModLoader" CornerRadius="0" Padding="6,2" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
                                     Visibility="{x:Bind LoaderChipVisibility, Mode=OneWay}">
-                                <TextBlock AutomationProperties.HelpText="The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on" Text="LOADER" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
+                                <TextBlock x:Uid="MainLoaderChip" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
                             </Border>
                             <Border CornerRadius="0" Padding="6,2" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
                                     ToolTipService.ToolTip="{x:Bind UpdateTooltip}"
                                     Visibility="{x:Bind UpdateAvailableVisibility}">
-                                <TextBlock AutomationProperties.HelpText="{x:Bind UpdateTooltip}" Text="UPDATE" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
+                                <TextBlock x:Uid="MainUPDATE" AutomationProperties.HelpText="{x:Bind UpdateTooltip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
                             </Border>
-                            <Border CornerRadius="0" Padding="6,2" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
-                                    ToolTipService.ToolTip="One of several variants of the same mod — toggle whichever you want"
+                            <Border x:Uid="MainOneOfSeveral" CornerRadius="0" Padding="6,2" Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
                                     Visibility="{x:Bind VariantGroupVisibility, Mode=OneWay}">
-                                <TextBlock AutomationProperties.HelpText="One of several variants of the same mod — toggle whichever you want" Text="VARIANT" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
+                                <TextBlock x:Uid="MainVariantChip" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeAccent}" />
                             </Border>
                             <Border Background="{StaticResource ThemePanel}" CornerRadius="0" Padding="6,2"
                                     ToolTipService.ToolTip="{x:Bind ClassChipTooltip}">
                                 <TextBlock AutomationProperties.HelpText="{x:Bind ClassChipTooltip}" Foreground="{StaticResource ThemeInk}" Text="{x:Bind ClassChip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" />
                             </Border>
-                            <Border Background="{StaticResource ThemePanel}" CornerRadius="0" Padding="6,2"
-                                    Visibility="{x:Bind VariantVisibility}"
-                                    ToolTipService.ToolTip="Active variant of this mod. Click another in the family to switch.">
-                                <TextBlock AutomationProperties.HelpText="Active variant of this mod. Click another in the family to switch." Foreground="{StaticResource ThemeInk}" Text="{x:Bind VariantChip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" />
+                            <Border x:Uid="MainActiveVariantOf" Background="{StaticResource ThemePanel}" CornerRadius="0" Padding="6,2"
+                                    Visibility="{x:Bind VariantVisibility}">
+                                <TextBlock x:Uid="MainActiveVariantChip" Foreground="{StaticResource ThemeInk}" Text="{x:Bind VariantChip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}" />
                             </Border>
                             <!-- MP-safety badge doubles as the set-override affordance (faint "MP?" = no claim) -->
                             <Button Padding="6,2" CornerRadius="0" BorderThickness="0" MinHeight="24" MinWidth="24"
@@ -693,10 +670,10 @@
                                            Foreground="{x:Bind MpBadgeBrush, Mode=OneWay}" />
                                 <Button.Flyout>
                                     <MenuFlyout>
-                                        <MenuFlyoutItem Text="Mark MP-safe" Click="OnSetMpCompat" Tag="Safe" />
-                                        <MenuFlyoutItem Text="Mark MP-risky" Click="OnSetMpCompat" Tag="Risky" />
-                                        <MenuFlyoutItem Text="Mark SP-only" Click="OnSetMpCompat" Tag="SpOnly" />
-                                        <MenuFlyoutItem Text="Auto (clear)" Click="OnSetMpCompat" Tag="Auto" />
+                                        <MenuFlyoutItem x:Uid="MainMarkMPSafe" Click="OnSetMpCompat" Tag="Safe" />
+                                        <MenuFlyoutItem x:Uid="MainMarkMPRisky" Click="OnSetMpCompat" Tag="Risky" />
+                                        <MenuFlyoutItem x:Uid="MainMarkSPOnly" Click="OnSetMpCompat" Tag="SpOnly" />
+                                        <MenuFlyoutItem x:Uid="MainAutoClear" Click="OnSetMpCompat" Tag="Auto" />
                                     </MenuFlyout>
                                 </Button.Flyout>
                             </Button>
@@ -712,35 +689,32 @@
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                     <FontIcon Glyph="{x:Bind EndorseGlyph, Mode=OneWay}" FontSize="{StaticResource RowTitleFontSize}"
                                               HorizontalAlignment="Center" Foreground="{StaticResource ThemeAccent}" />
-                                    <TextBlock Text="endorse" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                    <TextBlock x:Uid="MainEndorse" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Button>
-                            <Button AutomationProperties.Name="{x:Bind ReadmeAutomationName}" Click="OnShowReadme" VerticalAlignment="Center"
+                            <Button x:Uid="MainReadme" AutomationProperties.Name="{x:Bind ReadmeAutomationName}" Click="OnShowReadme" VerticalAlignment="Center"
                                     Background="Transparent" BorderThickness="0"
-                                    ToolTipService.ToolTip="Readme"
                                     Visibility="{x:Bind ReadmeVisibility, Mode=OneWay}">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                     <FontIcon Glyph="&#xE8A5;" FontSize="{StaticResource RowTitleFontSize}" HorizontalAlignment="Center" />
-                                    <TextBlock Text="readme" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                    <TextBlock x:Uid="MainReadmeLabel" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Button>
-                            <Button AutomationProperties.Name="{x:Bind ConfigAutomationName}" Click="OnShowCockpit" VerticalAlignment="Center"
+                            <Button x:Uid="MainConfigCockpitEdit" AutomationProperties.Name="{x:Bind ConfigAutomationName}" Click="OnShowCockpit" VerticalAlignment="Center"
                                     Background="Transparent" BorderThickness="0"
-                                    ToolTipService.ToolTip="Config cockpit — edit settings, view keybinds &amp; commands"
                                     Visibility="{x:Bind CockpitVisibility, Mode=OneWay}">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                     <FontIcon Glyph="&#xE713;" FontSize="{StaticResource RowTitleFontSize}" HorizontalAlignment="Center" />
-                                    <TextBlock Text="config" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                    <TextBlock x:Uid="MainConfig" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Button>
-                            <Button AutomationProperties.Name="{x:Bind IniAutomationName}" Click="OnEditIniClick" VerticalAlignment="Center"
+                            <Button x:Uid="MainEditINIFiles" AutomationProperties.Name="{x:Bind IniAutomationName}" Click="OnEditIniClick" VerticalAlignment="Center"
                                     Background="Transparent" BorderThickness="0"
-                                    ToolTipService.ToolTip="Edit INI files in this mod (snapshots before save)"
                                     Visibility="{x:Bind IniIconVisibility, Mode=OneWay}"
                                     Tag="{x:Bind}">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                     <SymbolIcon Symbol="Edit" />
-                                    <TextBlock Text="INI" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                    <TextBlock x:Uid="MainINI" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                             <!-- Where this mod's config file actually is, when it is not where the catalog
@@ -748,27 +722,25 @@
                                  whether or not you had it — a catalog browser filed under settings. It is
                                  per-mod configuration, so it lives on the mod, and now appears only for mods
                                  that are installed. Wave 9. -->
-                            <Button AutomationProperties.AutomationId="{x:Bind ConfigOverrideAutomationId}"
+                            <Button x:Uid="MainPointTheLauncher" AutomationProperties.AutomationId="{x:Bind ConfigOverrideAutomationId}"
                                     AutomationProperties.Name="{x:Bind ConfigOverrideAutomationName}"
                                     Click="OnOverrideConfigPath" VerticalAlignment="Center"
                                     Background="Transparent" BorderThickness="0"
-                                    ToolTipService.ToolTip="Point the launcher at this mod's config file, if it isn't where the catalog expects"
                                     Visibility="{x:Bind ConfigOverrideVisibility, Mode=OneWay}"
                                     Tag="{x:Bind}">
                                 <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                     <FontIcon Glyph="&#xE8DA;" FontSize="{StaticResource RowTitleFontSize}" HorizontalAlignment="Center" />
-                                    <TextBlock Text="path" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                    <TextBlock x:Uid="MainPath" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                                 </StackPanel>
                             </Button>
                         </StackPanel>
 
-                        <Button AutomationProperties.Name="{x:Bind UninstallAutomationName}" Grid.Column="5" Click="OnUninstall" VerticalAlignment="Center"
+                        <Button x:Uid="MainUninstallPermanent" AutomationProperties.Name="{x:Bind UninstallAutomationName}" Grid.Column="5" Click="OnUninstall" VerticalAlignment="Center"
                                 Background="Transparent" BorderThickness="0"
-                                ToolTipService.ToolTip="Uninstall (permanent)"
                                 Visibility="{x:Bind ManageVisibility, Mode=OneWay}">
                             <StackPanel Orientation="Vertical" HorizontalAlignment="Center" Spacing="0">
                                 <FontIcon Glyph="&#xE74D;" FontSize="{StaticResource RowTitleFontSize}" Foreground="{StaticResource ThemeDanger}" HorizontalAlignment="Center" />
-                                <TextBlock Text="uninstall" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
+                                <TextBlock x:Uid="MainUninstall" FontSize="{StaticResource TagFontSize}" Foreground="{StaticResource ThemeInkSoft}" HorizontalAlignment="Center" />
                             </StackPanel>
                         </Button>
                     </Grid>
@@ -792,7 +764,7 @@
                        TextWrapping="Wrap" TextAlignment="Center" MaxWidth="480"
                        Text="{x:Bind ViewModel.FilterEmptyText, Mode=OneWay}"
                        Visibility="{x:Bind ViewModel.FilterEmptyVisibility, Mode=OneWay}" />
-            <HyperlinkButton AutomationProperties.AutomationId="ModListEmptyGuide" Content="Where do mods come from?"
+            <HyperlinkButton x:Uid="ModListEmptyGuide" AutomationProperties.AutomationId="ModListEmptyGuide"
                              HorizontalAlignment="Center" Click="OnModListEmptyGuide"
                              Visibility="{x:Bind ViewModel.ModListEmptyGuideVisibility, Mode=OneWay}" />
         </StackPanel>
@@ -807,9 +779,8 @@
             </Grid.ColumnDefinitions>
             <!-- Open-in-Explorer affordance — a quiet folder glyph that fires the game-root path
                  through the shell. Hidden when no game is active so the empty footer stays clean. -->
-            <Button AutomationProperties.AutomationId="OpenGameFolderButton" Grid.Column="0" AutomationProperties.Name="Open game folder" Click="OnOpenGameFolder"
+            <Button x:Uid="OpenGameFolderButton" AutomationProperties.AutomationId="OpenGameFolderButton" Grid.Column="0" Click="OnOpenGameFolder"
                     Background="Transparent" BorderThickness="0" Padding="0,0,8,0" MinWidth="0"
-                    ToolTipService.ToolTip="Open game folder in Explorer"
                     Visibility="{x:Bind ViewModel.GameVisibility, Mode=OneWay}">
                 <FontIcon Glyph="&#xE838;" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
             </Button>
