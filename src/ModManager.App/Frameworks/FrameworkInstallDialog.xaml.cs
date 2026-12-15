@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core.Frameworks;
 
 namespace ModManager.App.Frameworks;
@@ -13,16 +14,14 @@ public sealed partial class FrameworkInstallDialog : ContentDialog
     {
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
-        HeadlineText.Text = $"{framework.DisplayName} — install at game root?";
-        AuthorText.Text = $"by {framework.Author}  ·  {framework.GetUrl}";
+        HeadlineText.Text = Loc.Format("FrameworkInstall_Headline", framework.DisplayName);
+        AuthorText.Text = Loc.Format("FrameworkInstall_Author", framework.Author, framework.GetUrl);
         FilesList.ItemsSource = filesToInstall;
-        LocationText.Text = $"Install location: {installLocation}";
+        LocationText.Text = Loc.Format("FrameworkInstall_Location", installLocation);
         if (filesThatWillBeReplaced.Count > 0)
         {
-            OverwriteWarning.Text =
-                $"{filesThatWillBeReplaced.Count} existing file(s) will be replaced and " +
-                $"backed up to _626mods/<game>/frameworks/{framework.FrameworkId}/backup/. " +
-                $"Replaced: {string.Join(", ", filesThatWillBeReplaced)}";
+            OverwriteWarning.Text = Loc.Format("FrameworkInstall_OverwriteWarning",
+                filesThatWillBeReplaced.Count, framework.FrameworkId, string.Join(", ", filesThatWillBeReplaced));
             OverwriteWarning.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
         }
     }

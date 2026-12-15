@@ -2,6 +2,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core;
 using Windows.ApplicationModel.DataTransfer;
 
@@ -27,7 +28,7 @@ public sealed partial class NewThemeDialog : ContentDialog
         var pkg = new DataPackage();
         pkg.SetText(ThemePrompt.Build(VibeBox.Text));
         Clipboard.SetContent(pkg);
-        Show("Prompt copied — paste it into any AI chat, then bring the JSON back here.", "ThemeAccent");
+        Show(Loc.Get("NewTheme_PromptCopied"), "ThemeAccent"); // not-prose: theme brush key
     }
 
     private bool _warned; // second Import click after a readability warning proceeds to close
@@ -47,9 +48,10 @@ public sealed partial class NewThemeDialog : ContentDialog
             var warnings = ModManager.Core.Themes.ContrastReport(Imported);
             if (warnings.Count > 0)
             {
-                Show($"Theme imported. Readability heads-up: {warnings[0]}"
-                     + (warnings.Count > 1 ? $" (+{warnings.Count - 1} more pair{(warnings.Count > 2 ? "s" : "")})" : ""),
-                     "ThemeWarning");
+                Show(warnings.Count > 1
+                         ? Loc.Plural("NewTheme_ImportedWarningMore", warnings.Count - 1, warnings[0])
+                         : Loc.Format("NewTheme_ImportedWarning", warnings[0]),
+                     "ThemeWarning"); // not-prose: theme brush key
                 args.Cancel = true; // stays open to show the note; Close (or Import again) proceeds
                 _warned = true;
             }
@@ -57,7 +59,7 @@ public sealed partial class NewThemeDialog : ContentDialog
         catch (Exception ex)
         {
             Imported = null; // never let a stale earlier import survive a failed retry
-            Show(ex.Message, "ThemeDanger");
+            Show(ex.Message, "ThemeDanger"); // not-prose: theme brush key
             args.Cancel = true; // keep the dialog open so they can fix the JSON
         }
     }

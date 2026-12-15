@@ -3335,3 +3335,25 @@ single spaces between the names, and the `CreditsText` AutomationId. The package
    backed-up file count, below), never
    "1 games" and never a raw key such as `Settings_...`. `Settings_FileCount` reads "files" in both forms by design (it is a counted phrase,
    not a sentence).
+
+## Nine small dialogs in Loc (L5, item 5)
+
+None of these nine opens read-only, so the proof is the conversion ledger plus the English pins, and no walk was run. When you next
+open each one, read it against the words below. Expected: the same words as before, never a raw key such as `CharacterEdit_...`.
+
+- Character edit (save editor, Edit on a character): the intro line reads `Editing "<name>", currently Lv <n>.` (with `— <class>` after the
+  name when a class is set), and the level line under the stats reads `→ Level <n> (recomputed from stats)` and follows the stat boxes.
+- Discovery review (adopt what's already installed): the Adopt button counts live ("Adopt 1 mod", "Adopt 2 mods", "Adopt 1 loader");
+  a download-only sweep reads "Mods you've downloaded" with its blurb and shows "Install N download(s)". Each row's checkbox name reads "Approve <headline>".
+- Framework install: the headline reads `<framework> — install at game root?`, the byline `by <author>  ·  <url>`, and a replace warning reads
+  `N existing file(s) will be replaced and backed up to ...`.
+- Framework unrecognized nudge: title, both paragraphs and the three buttons (Continue as mod, Open feedback link, Cancel) read as before.
+- Identify review: "Apply N change(s)" counts live; rows read `<query> → <name> · by <author>` or `<query> — no confident match`; a loaders-only
+  run shows the loaders blurb, the same one Discovery review shows.
+- INI editor: Save, then Restore previous, then Save on a throwaway INI. The status bar reads "Saved <file>. Previous version kept in INI history.",
+  "Loaded previous version of <file> — hit Save to commit." and, with no history, "No previous version of <file> to restore."
+- Library check: each finding row keeps its Apply, Skip and Remove from 626 buttons and their per-game names (`Apply <game>` and so on); the
+  Remove confirmation reads "Remove <game> from 626? Your mod files stay on disk."; Apply all and Close keep their names.
+- Manual match: the intro line reads `Pick a Nexus or CurseForge mod page for "<name>".`; the URL box shows its header and placeholder.
+- New theme: Copy prompt reads "Prompt copied — paste it into any AI chat, then bring the JSON back here."; importing a low-contrast theme reads
+  "Theme imported. Readability heads-up: ..." with " (+N more pair(s))" when more than one pair warns, and "pair" for exactly 1 more.

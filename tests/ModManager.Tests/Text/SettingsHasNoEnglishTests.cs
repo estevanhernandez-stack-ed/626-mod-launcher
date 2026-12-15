@@ -1,8 +1,10 @@
 namespace ModManager.Tests.Text;
 
 /// <summary>
-/// The zero for the Settings dialog (L3c). Neither half of SettingsDialog.xaml.cs holds a letter-bearing literal that is
-/// not a Loc key or marked not-prose, and the XAML holds no prose literal. A failure lists each line and literal.
+/// The per-surface zero (L3c for Settings, L5 for each surface after). A surface is a XAML file and its code-behind. Neither
+/// half holds a letter-bearing literal that is not a Loc key or marked not-prose, and the XAML holds no prose literal beyond
+/// the kept ones. A failure lists each line and literal. To add a surface, add a row to <see cref="Surfaces"/>: the file
+/// stem under src/ModManager.App and the count of XAML literals it keeps on purpose (0 for most).
 /// </summary>
 public class SettingsHasNoEnglishTests
 {
@@ -17,16 +19,31 @@ public class SettingsHasNoEnglishTests
 
     private static string App(string file) => Path.Combine(RepoRoot(), "src", "ModManager.App", file);
 
-    [Fact]
-    public void The_dialogs_C_sharp_holds_no_unkeyed_literal()
+    public static IEnumerable<object[]> Surfaces() =>
+    [
+        ["SettingsDialog", 0],
+        ["CharacterEditDialog", 0],
+        ["DiscoveryReviewDialog", 0],
+        ["Frameworks/FrameworkInstallDialog", 0],
+        ["Frameworks/FrameworkUnrecognizedNudgeDialog", 0],
+        ["IdentifyReviewDialog", 0],
+        ["IniEdit/IniEditorDialog", 0],
+        ["LibraryCheckDialog", 0],
+        ["ManualMatchDialog", 0],
+        ["NewThemeDialog", 0],
+    ];
+
+    [Theory, MemberData(nameof(Surfaces))]
+    public void The_surfaces_C_sharp_holds_no_unkeyed_literal(string surface, int keptXaml)
     {
-        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App("SettingsDialog.xaml.cs")));
+        _ = keptXaml;
+        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App(surface + ".xaml.cs")));
         Assert.True(left.Count == 0,
-            $"{left.Count} unkeyed literal(s) in SettingsDialog.xaml.cs:\n"
+            $"{left.Count} unkeyed literal(s) in {surface}.xaml.cs:\n"
             + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
     }
 
-    [Fact]
-    public void The_dialogs_XAML_holds_no_prose_literal()
-        => Assert.Equal(0, XamlProseScanner.CountAll(File.ReadAllText(App("SettingsDialog.xaml"))));
+    [Theory, MemberData(nameof(Surfaces))]
+    public void The_surfaces_XAML_holds_only_its_kept_prose_literals(string surface, int keptXaml)
+        => Assert.Equal(keptXaml, XamlProseScanner.CountAll(File.ReadAllText(App(surface + ".xaml"))));
 }

@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core.SaveEditor.FromSoft;
 
 namespace ModManager.App;
@@ -12,8 +13,8 @@ public sealed partial class CharacterEditDialog : ContentDialog
         // Class is empty for every ER save today (detection deferred) — never render a dangling
         // em-dash on the dialog's first line (vibe-glow F-030).
         IntroText.Text = string.IsNullOrWhiteSpace(slot.Class)
-            ? $"Editing \"{slot.Name}\", currently Lv {slot.Level}."
-            : $"Editing \"{slot.Name}\" — {slot.Class}, currently Lv {slot.Level}.";
+            ? Loc.Format("CharacterEdit_Intro", slot.Name, slot.Level)
+            : Loc.Format("CharacterEdit_IntroWithClass", slot.Name, slot.Class, slot.Level);
         NameBox.Text = slot.Name;
         RunesBox.Value = slot.Runes;
         VigBox.Value = slot.Vig; MndBox.Value = slot.Mnd;
@@ -46,7 +47,7 @@ public sealed partial class CharacterEditDialog : ContentDialog
     {
         var sum = ToByte(VigBox.Value) + ToByte(MndBox.Value) + ToByte(EndBox.Value) + ToByte(StrBox.Value)
                 + ToByte(DexBox.Value) + ToByte(IntBox.Value) + ToByte(FaiBox.Value) + ToByte(ArcBox.Value);
-        LevelText.Text = $"→ Level {sum - 79} (recomputed from stats)";
+        LevelText.Text = Loc.Format("CharacterEdit_LevelRecomputed", sum - 79);
     }
 
     private static uint ToUInt32(double v) => double.IsNaN(v) ? 0u : (uint)Math.Clamp(v, 0, 999_999_999);

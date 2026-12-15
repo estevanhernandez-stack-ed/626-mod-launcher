@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core.LibraryCheck;
 
@@ -113,27 +114,27 @@ public sealed class LibraryCheckFindingRow : ObservableObject
     public LibraryFinding Finding { get; }
     public string GameName { get; }
 
-    private string Key => $"{Finding.GameId}.{Finding.Kind}";
+    private string Key => $"{Finding.GameId}.{Finding.Kind}"; // not-prose: automation key
 
     /// <summary>Problem, then the fix when there is one.</summary>
-    public string Label => Finding.Fix is { Length: > 0 } fix ? $"{Finding.Problem} {fix}" : Finding.Problem;
+    public string Label => Finding.Fix is { Length: > 0 } fix ? $"{Finding.Problem} {fix}" : Finding.Problem; // not-prose: joins two Core sentences
 
     public bool IsMissing => Finding.Kind == LibraryFindingKinds.Missing;
     public bool CanApplyFix => !IsMissing && Finding.Proposed is not null;
 
-    public string FindingAutomationId => $"LibraryCheckFinding.{Key}";
-    public string ApplyAutomationId => $"LibraryCheckApply.{Key}";
-    public string SkipAutomationId => $"LibraryCheckSkip.{Key}";
-    public string RemoveAutomationId => $"LibraryCheckRemove.{Key}";
-    public string ConfirmButtonAutomationId => $"LibraryCheckRemoveConfirm.{Key}";
-    public string ConfirmAutomationId => $"LibraryCheckRemoveNote.{Key}";
-    public string ErrorAutomationId => $"LibraryCheckError.{Key}";
+    public string FindingAutomationId => $"LibraryCheckFinding.{Key}"; // not-prose: automation id
+    public string ApplyAutomationId => $"LibraryCheckApply.{Key}"; // not-prose: automation id
+    public string SkipAutomationId => $"LibraryCheckSkip.{Key}"; // not-prose: automation id
+    public string RemoveAutomationId => $"LibraryCheckRemove.{Key}"; // not-prose: automation id
+    public string ConfirmButtonAutomationId => $"LibraryCheckRemoveConfirm.{Key}"; // not-prose: automation id
+    public string ConfirmAutomationId => $"LibraryCheckRemoveNote.{Key}"; // not-prose: automation id
+    public string ErrorAutomationId => $"LibraryCheckError.{Key}"; // not-prose: automation id
 
-    public string ApplyAutomationName => $"Apply {GameName}";
-    public string SkipAutomationName => $"Skip {GameName}";
-    public string RemoveAutomationName => $"Remove {GameName}";
-    public string ConfirmRemoveAutomationName => $"Confirm remove {GameName}";
-    public string RemoveConfirmText => $"Remove {GameName} from 626? Your mod files stay on disk.";
+    public string ApplyAutomationName => Loc.Format("LibraryCheck_ApplyName", GameName);
+    public string SkipAutomationName => Loc.Format("LibraryCheck_SkipName", GameName);
+    public string RemoveAutomationName => Loc.Format("LibraryCheck_RemoveName", GameName);
+    public string ConfirmRemoveAutomationName => Loc.Format("LibraryCheck_ConfirmRemoveName", GameName);
+    public string RemoveConfirmText => Loc.Format("LibraryCheck_RemoveConfirm", GameName);
 
     public Visibility ApplyVisibility => CanApplyFix ? Visibility.Visible : Visibility.Collapsed;
     public Visibility RemoveVisibility => IsMissing && !_confirming ? Visibility.Visible : Visibility.Collapsed;

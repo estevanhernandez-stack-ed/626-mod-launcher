@@ -41,4 +41,8 @@ Fences 3 to 6 run on both the App's tables and Core's.
 - `AppConversionLedgerTests`: `app-conversion-ledger.txt` holds `Key<TAB>literal` under a `# <file>` header, and the table reproduces it.
   A dotted key's literal is the XAML value, XML-decoded. A plural family ledgers each form by hand.
 - Done-test: a surface is done when `XamlProseScanner.CountAll` and `AppCodeScanner.Unkeyed` both reach its kept literals, 0 for
-  most. Fence 1 alone cannot see one-word labels. `SettingsHasNoEnglishTests` holds Settings at 0 (credits are built from `Settings_Credits`).
+  most. Fence 1 alone cannot see one-word labels. `SettingsHasNoEnglishTests` is the per-surface done-test: one row per surface in its
+  `Surfaces` table (Settings and the nine small dialogs so far). Settings credits are built from `Settings_Credits`.
+- Fence 7, `XUidKeyPropertyTests`: every `<Uid>.<Property>` key in the table (and the two bracketed attached forms) names a property the
+  element carrying that `x:Uid` has, from an explicit per-element table in the test. A property the element lacks throws when the XAML loads, and
+  no walk sees it. A new element type or property is added to the table only after checking the WinUI docs.

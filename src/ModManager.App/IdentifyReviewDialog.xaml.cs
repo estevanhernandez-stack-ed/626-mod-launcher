@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core.Discovery;
 using ModManager.Core.LooseMods;
 using ModManager.Plugins.Abstractions;
@@ -57,14 +58,15 @@ public sealed partial class IdentifyReviewDialog : ContentDialog
             // "No confident match" for a mod an adoption already names is not news; leave it out.
             if (p.Match is null && by is not null) continue;
             _identified.Add(p.Match is null
-                ? new IdentifyReviewRow { ModKey = p.ModKey, Headline = $"{p.CleanQuery} — no confident match" }
+                ? new IdentifyReviewRow { ModKey = p.ModKey, Headline = Loc.Format("IdentifyReview_NoConfidentMatch", p.CleanQuery) }
                 : new IdentifyReviewRow
                 {
                     ModKey = p.ModKey,
                     Hit = p.Match,
                     Approve = by is null,
-                    Headline = $"{p.CleanQuery} → {p.Match.Name}"
-                               + (string.IsNullOrWhiteSpace(p.Match.Author) ? "" : $" · by {p.Match.Author}"),
+                    Headline = string.IsNullOrWhiteSpace(p.Match.Author)
+                        ? Loc.Format("IdentifyReview_Match", p.CleanQuery, p.Match.Name)
+                        : Loc.Format("IdentifyReview_MatchBy", p.CleanQuery, p.Match.Name, p.Match.Author),
                     Detail = by is null ? TrimSummary(p.Match.Summary) : AdoptionReviewText.CoveredNameMatch(by),
                 });
         }
@@ -74,7 +76,7 @@ public sealed partial class IdentifyReviewDialog : ContentDialog
         // purpose — the two review surfaces say the same thing about the same finding.
         if (_identified.Count == 0 && _new.Count > 0
             && _new.All(r => r.Adoption!.Candidate.Kind == DiscoveryKind.ProxyLoader))
-            Blurb.Text = "These are mod loaders — the piece other mods ride on. Adopting one tracks it here; your files are not moved.";
+            Blurb.Text = Loc.Get("DiscoveryReview_LoadersBlurb");
 
         NewList.ItemsSource = _new;
         IdentifiedList.ItemsSource = _identified;
@@ -109,7 +111,7 @@ public sealed partial class IdentifyReviewDialog : ContentDialog
     private void SyncPrimary()
     {
         var n = ApprovedAdoptions().Count + ApprovedIdentifications().Count;
-        PrimaryButtonText = $"Apply {n} change{(n == 1 ? "" : "s")}";
+        PrimaryButtonText = Loc.Plural("IdentifyReview_Apply", n);
         IsPrimaryButtonEnabled = n > 0;
     }
 
@@ -130,12 +132,12 @@ public sealed class IdentifyReviewRow
 {
     // Keyed on ModKey, not Headline: the headline is the proposed match and changes as the
     // identify pass revises itself, which is the one thing a review row must not be pinned to.
-    public string RowAutomationId => $"IdentifyRow.{ModKey}";
-    public string ApproveAutomationName => "Approve the match for " + Headline;
+    public string RowAutomationId => $"IdentifyRow.{ModKey}"; // not-prose: automation id
+    public string ApproveAutomationName => Loc.Format("IdentifyReview_ApproveName", Headline);
 
-    public AdoptionProposal? Adoption { get; init; }   // set for "new to your list" rows
-    public string ModKey { get; init; } = "";          // set for "now identified" rows
-    public SourceSearchHit? Hit { get; init; }         // set for "now identified" rows
+    public AdoptionProposal? Adoption { get; init; }   // set for rows in the new-to-your-list section
+    public string ModKey { get; init; } = "";          // set for rows in the now-identified section
+    public SourceSearchHit? Hit { get; init; }         // set for rows in the now-identified section
     public string Headline { get; init; } = "";
     public string Detail { get; init; } = "";
     public bool Approve { get; set; }

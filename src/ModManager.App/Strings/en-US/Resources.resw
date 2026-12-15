@@ -183,4 +183,296 @@
   <data name="ThemeNameBox.Header" xml:space="preserve"><value>Theme name</value></data>
   <data name="ThemeNameBox.Text" xml:space="preserve"><value>From avatar</value></data>
   <data name="UseAsIconCheck.Content" xml:space="preserve"><value>Use this image as the launcher's icon</value></data>
+  <data name="ArcBox.Header" xml:space="preserve">
+    <value>ARC</value>
+  </data>
+  <data name="CharacterEditAttributes.Text" xml:space="preserve">
+    <value>Attributes</value>
+  </data>
+  <data name="CharacterEditEditCharacter.Text" xml:space="preserve">
+    <value>Edit character</value>
+  </data>
+  <data name="CharacterEditSAVEEDITORSNAPSHOT.Text" xml:space="preserve">
+    <value>SAVE EDITOR // SNAPSHOT FIRST</value>
+  </data>
+  <data name="CharacterEditSaveEdit.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CharacterEditSaveEdit.PrimaryButtonText" xml:space="preserve">
+    <value>Save edit</value>
+  </data>
+  <data name="CharacterEditSaveEdit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Edit character</value>
+  </data>
+  <data name="CharacterEditSavingCreatesA.Text" xml:space="preserve">
+    <value>Saving creates a snapshot first. The previous state stays restorable from the Snapshots list — even if something goes wrong.</value>
+  </data>
+  <data name="CharacterNameBox.Header" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="CharacterNameBox.PlaceholderText" xml:space="preserve">
+    <value>Character name (max 16)</value>
+  </data>
+  <data name="CopyThemePromptButton.Content" xml:space="preserve">
+    <value>Copy prompt</value>
+  </data>
+  <data name="DexBox.Header" xml:space="preserve">
+    <value>DEX</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.PrimaryButtonText" xml:space="preserve">
+    <value>Adopt</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mods already installed</value>
+  </data>
+  <data name="DiscoveryReviewBlurb.Text" xml:space="preserve">
+    <value>These look like mods you already installed by hand. Adopting them lists them here so you can turn them on and off — your files are not moved.</value>
+  </data>
+  <data name="DiscoveryReviewHeadingText.Text" xml:space="preserve">
+    <value>Mods already installed</value>
+  </data>
+  <data name="DiscoveryReviewLIBRARYALREADYINSTALLED.Text" xml:space="preserve">
+    <value>LIBRARY // ALREADY INSTALLED</value>
+  </data>
+  <data name="EndBox.Header" xml:space="preserve">
+    <value>END</value>
+  </data>
+  <data name="FaiBox.Header" xml:space="preserve">
+    <value>FAI</value>
+  </data>
+  <data name="FrameworkInstallFRAMEWORKVALIDATETHEN.Text" xml:space="preserve">
+    <value>FRAMEWORK // VALIDATE THEN EXTRACT</value>
+  </data>
+  <data name="FrameworkInstallFilesThatWill.Text" xml:space="preserve">
+    <value>Files that will be installed:</value>
+  </data>
+  <data name="FrameworkInstallInstall.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="FrameworkInstallInstall.PrimaryButtonText" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="FrameworkInstallInstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Install framework</value>
+  </data>
+  <data name="FrameworkInstallInstallFramework.Text" xml:space="preserve">
+    <value>Install framework</value>
+  </data>
+  <data name="FrameworkInstallReversibleRemoveIt.Text" xml:space="preserve">
+    <value>Reversible — remove it from its chip in the tools row. The launcher snapshots replaced files before extraction and puts them back.</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.PrimaryButtonText" xml:space="preserve">
+    <value>Continue as mod</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.SecondaryButtonText" xml:space="preserve">
+    <value>Open feedback link</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Looks like a framework</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeFRAMEWORKUNRECOGNIZED.Text" xml:space="preserve">
+    <value>FRAMEWORK // UNRECOGNIZED</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeIfYouWant.Text" xml:space="preserve">
+    <value>If you want to install it anyway, the launcher will route it through regular mod intake (extracts to your mods folder). This usually doesn't work for frameworks but is sometimes correct.</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeLooksLikeA.Text" xml:space="preserve">
+    <value>Looks like a framework</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeThisZipLooks.Text" xml:space="preserve">
+    <value>This zip looks like a game framework or loader (it has a proxy DLL at its root), but it isn't in our catalog yet. We can't safely auto-install frameworks we don't recognize — but if you've used this one before, we'd love to add it.</value>
+  </data>
+  <data name="IdentifyReviewApply.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="IdentifyReviewApply.PrimaryButtonText" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="IdentifyReviewApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Identify my mods</value>
+  </data>
+  <data name="IdentifyReviewBlurb.Text" xml:space="preserve">
+    <value>Here's what we found. No identity is saved until you apply, and no file is moved either way.</value>
+  </data>
+  <data name="IdentifyReviewIdentifiedHeader.Text" xml:space="preserve">
+    <value>NOW IDENTIFIED</value>
+  </data>
+  <data name="IdentifyReviewIdentifyMyMods.Text" xml:space="preserve">
+    <value>Identify my mods</value>
+  </data>
+  <data name="IdentifyReviewLIBRARYIDENTIFY.Text" xml:space="preserve">
+    <value>LIBRARY // IDENTIFY</value>
+  </data>
+  <data name="IdentifyReviewNewHeader.Text" xml:space="preserve">
+    <value>NEW TO YOUR LIST</value>
+  </data>
+  <data name="IniEditorEditINI.Text" xml:space="preserve">
+    <value>Edit INI</value>
+  </data>
+  <data name="IniEditorINISNAPSHOTFIRST.Text" xml:space="preserve">
+    <value>INI // SNAPSHOT FIRST</value>
+  </data>
+  <data name="IniEditorSave.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="IniEditorSave.PrimaryButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="IniEditorSave.SecondaryButtonText" xml:space="preserve">
+    <value>Restore previous</value>
+  </data>
+  <data name="IniEditorSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Edit INI</value>
+  </data>
+  <data name="IniEditorSavingTakesA.Text" xml:space="preserve">
+    <value>Saving takes a snapshot of this file first. Restore previous puts back the last snapshot.</value>
+  </data>
+  <data name="IntBox.Header" xml:space="preserve">
+    <value>INT</value>
+  </data>
+  <data name="LibraryCheckApply.Content" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="LibraryCheckApplyAll.Content" xml:space="preserve">
+    <value>Apply all</value>
+  </data>
+  <data name="LibraryCheckApplyAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Apply all fixes</value>
+  </data>
+  <data name="LibraryCheckClose.Content" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="LibraryCheckClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="LibraryCheckHeadingText.Text" xml:space="preserve">
+    <value>Fix your library</value>
+  </data>
+  <data name="LibraryCheckLIBRARYCHECK.Text" xml:space="preserve">
+    <value>LIBRARY // CHECK</value>
+  </data>
+  <data name="LibraryCheckLibraryCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Library check</value>
+  </data>
+  <data name="LibraryCheckRemove.Content" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="LibraryCheckRemoveFrom626.Content" xml:space="preserve">
+    <value>Remove from 626</value>
+  </data>
+  <data name="LibraryCheckSkip.Content" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="LibraryCheckYourModFiles.Text" xml:space="preserve">
+    <value>Your mod files stay on disk. This only stops 626 managing the game, and any disabled mods stay in the launcher's data folder.</value>
+  </data>
+  <data name="ManualMatchApply.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ManualMatchApply.PrimaryButtonText" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="ManualMatchApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Match to a mod</value>
+  </data>
+  <data name="ManualMatchMatchToA.Text" xml:space="preserve">
+    <value>Match to a mod</value>
+  </data>
+  <data name="ManualMatchNEXUSMANUALMATCH.Text" xml:space="preserve">
+    <value>NEXUS // MANUAL MATCH</value>
+  </data>
+  <data name="ManualMatchPasteTheURL.Text" xml:space="preserve">
+    <value>Paste the URL from the mod's Nexus or CurseForge page. We'll pull the title, author, downloads, and icon. The match locks — future rescans won't override it.</value>
+  </data>
+  <data name="ManualMatchUrlBox.Header" xml:space="preserve">
+    <value>Mod page URL</value>
+  </data>
+  <data name="ManualMatchUrlBox.PlaceholderText" xml:space="preserve">
+    <value>https://www.nexusmods.com/eldenring/mods/510 or https://www.curseforge.com/.../mods/...</value>
+  </data>
+  <data name="MndBox.Header" xml:space="preserve">
+    <value>MND</value>
+  </data>
+  <data name="NewThemeDescribeAVibe.Text" xml:space="preserve">
+    <value>Describe a vibe, copy the prompt into any AI chat, paste the JSON it returns below, then Import.</value>
+  </data>
+  <data name="NewThemeImport.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="NewThemeImport.PrimaryButtonText" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="NewThemeImport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>New theme</value>
+  </data>
+  <data name="NewThemeNewTheme.Text" xml:space="preserve">
+    <value>New theme</value>
+  </data>
+  <data name="NewThemeTHEMEAIASSISTED.Text" xml:space="preserve">
+    <value>THEME // AI-ASSISTED</value>
+  </data>
+  <data name="RunesBox.Header" xml:space="preserve">
+    <value>Runes</value>
+  </data>
+  <data name="StrBox.Header" xml:space="preserve">
+    <value>STR</value>
+  </data>
+  <data name="ThemeJsonBox.Header" xml:space="preserve">
+    <value>Pasted JSON</value>
+  </data>
+  <data name="ThemeJsonBox.PlaceholderText" xml:space="preserve">
+    <value>Paste the JSON the AI returned</value>
+  </data>
+  <data name="ThemeVibeBox.Header" xml:space="preserve">
+    <value>Vibe</value>
+  </data>
+  <data name="ThemeVibeBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. deep ocean bioluminescence</value>
+  </data>
+  <data name="VigBox.Header" xml:space="preserve">
+    <value>VIG</value>
+  </data>
+  <data name="CharacterEdit_Intro" xml:space="preserve"><value>Editing "{0}", currently Lv {1}.</value></data>
+  <data name="CharacterEdit_IntroWithClass" xml:space="preserve"><value>Editing "{0}" — {1}, currently Lv {2}.</value></data>
+  <data name="CharacterEdit_LevelRecomputed" xml:space="preserve"><value>→ Level {0} (recomputed from stats)</value></data>
+  <data name="DiscoveryReview_LoadersBlurb" xml:space="preserve"><value>These are mod loaders — the piece other mods ride on. Adopting one tracks it here; your files are not moved.</value></data>
+  <data name="DiscoveryReview_DownloadedHeading" xml:space="preserve"><value>Mods you've downloaded</value></data>
+  <data name="DiscoveryReview_DownloadedBlurb" xml:space="preserve"><value>These are downloads sitting in this game's folders — none of them is installed, so there's nothing for 626 to name yet. Drop them on the window and it'll install them, and they'll show up in the list.</value></data>
+  <data name="DiscoveryReview_AdoptMods_one" xml:space="preserve"><value>Adopt {0} mod</value></data>
+  <data name="DiscoveryReview_AdoptMods_other" xml:space="preserve"><value>Adopt {0} mods</value></data>
+  <data name="DiscoveryReview_AdoptLoaders_one" xml:space="preserve"><value>Adopt {0} loader</value></data>
+  <data name="DiscoveryReview_AdoptLoaders_other" xml:space="preserve"><value>Adopt {0} loaders</value></data>
+  <data name="DiscoveryReview_InstallDownloads_one" xml:space="preserve"><value>Install {0} download</value></data>
+  <data name="DiscoveryReview_InstallDownloads_other" xml:space="preserve"><value>Install {0} downloads</value></data>
+  <data name="DiscoveryReview_ApproveName" xml:space="preserve"><value>Approve {0}</value></data>
+  <data name="FrameworkInstall_Headline" xml:space="preserve"><value>{0} — install at game root?</value></data>
+  <data name="FrameworkInstall_Author" xml:space="preserve"><value>by {0}  ·  {1}</value></data>
+  <data name="FrameworkInstall_Location" xml:space="preserve"><value>Install location: {0}</value></data>
+  <data name="FrameworkInstall_OverwriteWarning" xml:space="preserve"><value>{0} existing file(s) will be replaced and backed up to _626mods/&lt;game&gt;/frameworks/{1}/backup/. Replaced: {2}</value></data>
+  <data name="IdentifyReview_NoConfidentMatch" xml:space="preserve"><value>{0} — no confident match</value></data>
+  <data name="IdentifyReview_Match" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="IdentifyReview_MatchBy" xml:space="preserve"><value>{0} → {1} · by {2}</value></data>
+  <data name="IdentifyReview_Apply_one" xml:space="preserve"><value>Apply {0} change</value></data>
+  <data name="IdentifyReview_Apply_other" xml:space="preserve"><value>Apply {0} changes</value></data>
+  <data name="IdentifyReview_ApproveName" xml:space="preserve"><value>Approve the match for {0}</value></data>
+  <data name="IniEditor_Saved" xml:space="preserve"><value>Saved {0}. Previous version kept in INI history.</value></data>
+  <data name="IniEditor_SaveFailed" xml:space="preserve"><value>Couldn't save {0}: {1}</value></data>
+  <data name="IniEditor_NoPrevious" xml:space="preserve"><value>No previous version of {0} to restore.</value></data>
+  <data name="IniEditor_LoadedPrevious" xml:space="preserve"><value>Loaded previous version of {0} — hit Save to commit.</value></data>
+  <data name="LibraryCheck_ApplyName" xml:space="preserve"><value>Apply {0}</value></data>
+  <data name="LibraryCheck_SkipName" xml:space="preserve"><value>Skip {0}</value></data>
+  <data name="LibraryCheck_RemoveName" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="LibraryCheck_ConfirmRemoveName" xml:space="preserve"><value>Confirm remove {0}</value></data>
+  <data name="LibraryCheck_RemoveConfirm" xml:space="preserve"><value>Remove {0} from 626? Your mod files stay on disk.</value></data>
+  <data name="ManualMatch_Intro" xml:space="preserve"><value>Pick a Nexus or CurseForge mod page for "{0}".</value></data>
+  <data name="NewTheme_PromptCopied" xml:space="preserve"><value>Prompt copied — paste it into any AI chat, then bring the JSON back here.</value></data>
+  <data name="NewTheme_ImportedWarning" xml:space="preserve"><value>Theme imported. Readability heads-up: {0}</value></data>
+  <data name="NewTheme_ImportedWarningMore_one" xml:space="preserve"><value>Theme imported. Readability heads-up: {1} (+{0} more pair)</value></data>
+  <data name="NewTheme_ImportedWarningMore_other" xml:space="preserve"><value>Theme imported. Readability heads-up: {1} (+{0} more pairs)</value></data>
 </root>

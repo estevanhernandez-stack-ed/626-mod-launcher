@@ -5,7 +5,7 @@ namespace ModManager.App.Frameworks;
 public sealed partial class FrameworkUnrecognizedNudgeDialog : ContentDialog
 {
     public const string FeedbackUrl =
-        "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/issues/new?labels=framework-request&title=Framework+request";
+        "https://github.com/estevanhernandez-stack-ed/626-mod-launcher/issues/new?labels=framework-request&title=Framework+request"; // not-prose: URL
 
     public FrameworkUnrecognizedNudgeDialog(string archiveFileName)
     {
