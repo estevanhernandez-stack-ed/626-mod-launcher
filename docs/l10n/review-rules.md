@@ -41,8 +41,8 @@ Output MUST be a single valid JSON object following this exact schema:
   "sourceCommit": "<echoed from input>",
   "results": [
     {
-      "language": "<language code>",
-      "field": "<field name>",
+      "language": "<the culture's tool code: de, ru or zh-hans. The culture tag, de-DE, ru-RU or zh-Hans, is also accepted. Any other value is refused.>",
+      "field": "<the field id exactly as the dataset has it: app:<key> or core:<key>, for example app:Settings_Backdrop>",
       "verdict": "approve" | "revise",
       "issues": [
         {

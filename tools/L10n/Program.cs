@@ -5,18 +5,26 @@ return Run(args);
 static int Run(string[] args)
 {
     const string Usage = "usage: L10n generate --culture <tag> [--root <dir>]\n"
-        + "       L10n todo --culture <tag> [--surface <s>] [--out <file>] [--root <dir>]\n"
+        + "       L10n todo --culture <tag> [--surface <prefix>] [--max <n>] [--skip <n>] [--out <file>] [--root <dir>]\n"
         + "       L10n merge --culture <tag> --in <file> [--root <dir>]\n"
-        + "       L10n export --culture <tag> [--surface <s>] [--all] [--root <dir>]\n"
+        + "       L10n export --culture <tag> [--surface <prefix>] [--max <n>] [--skip <n>] [--all] [--root <dir>]\n"
         + "       L10n apply --culture <tag> --verdicts <file> [--write] [--root <dir>]";
     if (args.Length == 0 || args[0] is not ("generate" or "todo" or "merge" or "export" or "apply")) { Console.Error.WriteLine(Usage); return 2; }
     string? culture = null, root = null, surface = null, outFile = null, inFile = null, verdicts = null;
     bool all = false, write = false;
+    int skip = 0;
+    int? max = null;
     for (var i = 1; i < args.Length; i++)
     {
         if (args[i] == "--culture" && i + 1 < args.Length) culture = args[++i];
         else if (args[i] == "--root" && i + 1 < args.Length) root = args[++i];
         else if (args[i] == "--surface" && i + 1 < args.Length && args[0] is "todo" or "export") surface = args[++i];
+        else if ((args[i] == "--max" || args[i] == "--skip") && i + 1 < args.Length && args[0] is "todo" or "export")
+        {
+            var flag = args[i];
+            if (!int.TryParse(args[++i], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out var n)) { Console.Error.WriteLine($"{flag} takes a whole number."); return 2; }
+            if (flag == "--max") max = n; else skip = n;
+        }
         else if (args[i] == "--out" && i + 1 < args.Length && args[0] == "todo") outFile = args[++i];
         else if (args[i] == "--in" && i + 1 < args.Length && args[0] == "merge") inFile = args[++i];
         else if (args[i] == "--verdicts" && i + 1 < args.Length && args[0] == "apply") verdicts = args[++i];
@@ -34,15 +42,17 @@ static int Run(string[] args)
     {
         case "todo":
         {
-            var items = Todo.For(root, culture, surface);
+            var picked = Todo.Select(root, culture, surface, skip, max);
+            if (picked.Problem is not null) { Console.Error.WriteLine(picked.Problem); return 1; }
+            var items = picked.Items;
             if (outFile is not null)
             {
                 Todo.WriteStub(items, outFile);
                 Console.WriteLine($"{items.Count} items written to {outFile}.");
                 return 0;
             }
-            foreach (var g in items.GroupBy(x => (x.Catalog, Surface: Todo.SurfaceOf(x.Key))).OrderBy(g => g.Key.Catalog).ThenBy(g => g.Key.Surface, StringComparer.Ordinal))
-                Console.WriteLine($"{g.Key.Catalog}\t{g.Key.Surface}\t{g.Count()}");
+            foreach (var (group, count) in Todo.Groups(items, surface))
+                Console.WriteLine($"{group}\t{count}");
             Console.WriteLine($"total\t{items.Count}");
             return 0;
         }
@@ -55,7 +65,8 @@ static int Run(string[] args)
         }
         case "export":
         {
-            var e = Export.Write(root, culture, surface, all);
+            var e = Export.Write(root, culture, surface, all, skip: skip, max: max);
+            if (e.Problem is not null) { Console.Error.WriteLine(e.Problem); return 1; }
             Console.WriteLine($"{e.Count} fields written to {e.Path}.");
             return 0;
         }

@@ -63,6 +63,75 @@ public class ExportApplyTests
     }
 
     [Fact]
+    public void Export_surface_is_a_prefix_and_chunks_by_skip_and_max()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var all = Export.Write(root, De, "Settings", all: false, sourceCommit: "x");
+            Assert.Equal(2, all.Count);
+            var first = Export.Write(root, De, "Set", all: false, sourceCommit: "x", skip: 0, max: 1);
+            Assert.Equal(1, first.Count);
+            Assert.Equal(Path.Combine(root, "dist", "l10n", "de-DE-Set-max1.json"), first.Path);
+            var second = Export.Write(root, De, "Set", all: false, sourceCommit: "x", skip: 1, max: 1);
+            Assert.Equal("app:Settings_Theme", Read(second.Path).GetProperty("fields")[0].GetProperty("field").GetString());
+            Assert.Equal("app:Settings_Backdrop", Read(first.Path).GetProperty("fields")[0].GetProperty("field").GetString());
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Export_with_a_prefix_that_selects_nothing_writes_nothing_and_says_why()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var r = Export.Write(root, De, "Nope", all: false, sourceCommit: "x");
+            Assert.Contains("Nope", r.Problem);
+            Assert.False(File.Exists(r.Path));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Theory]
+    [InlineData("de")]
+    [InlineData("de-DE")]
+    [InlineData("DE-de")]
+    public void Apply_takes_the_tool_code_or_the_culture_tag_as_the_language(string language)
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var json = Revise("app:Settings_Backdrop", "Hintergrund", "Fond").Replace("\"de\"", $"\"{language}\"");
+            var r = Apply.Run(root, De, Verdicts(root, json), write: true);
+            Assert.Empty(r.Refusals);
+            Assert.Equal(1, r.Applied);
+            Assert.Equal("Fond", AppText(root, "Settings_Backdrop"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_refuses_a_language_that_is_not_the_cultures_and_says_so()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var json = Revise("app:Settings_Backdrop", "Hintergrund", "Fond").Replace("\"de\"", "\"ru\"");
+            var r = Apply.Run(root, De, Verdicts(root, json), write: true);
+            var refusal = Assert.Single(r.Refusals);
+            Assert.Contains("ru", refusal);
+            Assert.Contains("de-DE", refusal);
+            Assert.Equal("Hintergrund", AppText(root, "Settings_Backdrop"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
     public void Export_uses_the_other_form_for_a_plural_category_english_lacks()
     {
         var root = Root();

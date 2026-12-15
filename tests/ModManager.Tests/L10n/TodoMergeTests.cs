@@ -67,7 +67,68 @@ public class TodoMergeTests
         {
             Assert.Equal(["Settings_Backdrop"], Todo.For(root, De, "Settings").Select(i => i.Key));
             Assert.Equal(["MainSearch.Header", "MainSearch.PlaceholderText"], Todo.For(root, De, "MainSearch").Select(i => i.Key).Order(StringComparer.Ordinal));
-            Assert.Empty(Todo.For(root, De, "Main"));
+            Assert.Empty(Todo.For(root, De, "Nothing"));
+        }
+        finally { Clean(root); }
+    }
+
+    private static readonly (string Key, string En)[] Wide =
+    [
+        ("Settings_A", "A"), ("Settings_B", "B"), ("SettingsAgentToolSetUp.Content", "Set up"), ("Saves_X", "X"),
+    ];
+
+    [Fact]
+    public void Surface_is_a_prefix_match_over_underscore_and_uid_keys()
+    {
+        var root = L10nFixture.NewRoot(Wide, Core);
+        try
+        {
+            Assert.Equal(["SettingsAgentToolSetUp.Content", "Settings_A", "Settings_B"], Todo.For(root, De, "Settings").Select(i => i.Key).Order(StringComparer.Ordinal));
+            Assert.Equal(["Settings_A", "Settings_B"], Todo.For(root, De, "Settings_").Select(i => i.Key).Order(StringComparer.Ordinal));
+            Assert.Empty(Todo.For(root, De, "settings"));   // ordinal, so case counts
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void Skip_and_max_cut_the_matches_in_ordinal_key_order()
+    {
+        var root = L10nFixture.NewRoot(Wide, Core);
+        try
+        {
+            var all = Todo.Select(root, De, "Settings", 0, null);
+            Assert.Null(all.Problem);
+            Assert.Equal(["SettingsAgentToolSetUp.Content", "Settings_A", "Settings_B"], all.Items.Select(i => i.Key));
+            Assert.Equal(["SettingsAgentToolSetUp.Content", "Settings_A"], Todo.Select(root, De, "Settings", 0, 2).Items.Select(i => i.Key));
+            Assert.Equal(["Settings_B"], Todo.Select(root, De, "Settings", 2, 2).Items.Select(i => i.Key));
+            Assert.Equal(["Settings_A"], Todo.Select(root, De, "Settings", 1, 1).Items.Select(i => i.Key));
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void A_filter_that_selects_nothing_is_a_problem()
+    {
+        var root = L10nFixture.NewRoot(Wide, Core);
+        try
+        {
+            Assert.Contains("Nope", Todo.Select(root, De, "Nope", 0, null).Problem);
+            Assert.Contains("--skip 9", Todo.Select(root, De, "Settings", 9, null).Problem);
+            Assert.Contains("--max", Todo.Select(root, De, "Settings", 0, 0).Problem);
+            Assert.Null(Todo.Select(root, De, null, 0, null).Problem);
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void Counts_group_by_the_surface_prefix_or_by_the_first_word()
+    {
+        var root = L10nFixture.NewRoot(Wide, Core);
+        try
+        {
+            var items = Todo.For(root, De);
+            Assert.Equal([("Saves", 1), ("Settings", 3)], Todo.Groups(items, null).Where(g => g.Group is "Saves" or "Settings").Select(g => (g.Group, g.Count)));
+            Assert.Equal([("Settings_", 2)], Todo.Groups(Todo.For(root, De, "Settings_"), "Settings_").Select(g => (g.Group, g.Count)));
         }
         finally { Clean(root); }
     }

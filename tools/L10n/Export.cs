@@ -5,7 +5,7 @@ using System.Text.Json;
 
 namespace L10n;
 
-public sealed record ExportResult(string Path, int Count);
+public sealed record ExportResult(string Path, int Count, string? Problem = null);
 
 /// <summary>Writes a review dataset in the Translation Verification tool's <c>fields</c> contract.</summary>
 public static class Export
@@ -38,11 +38,17 @@ public static class Export
             : null;
     }
 
-    public static ExportResult Write(string root, string culture, string? surface, bool all, string? sourceCommit = null)
+    public static ExportResult Write(string root, string culture, string? surface, bool all, string? sourceCommit = null, int skip = 0, int? max = null)
     {
+        var name = $"{culture}-{surface ?? "all"}" + (skip > 0 ? $"-skip{skip}" : "") + (max is { } mx ? $"-max{mx}" : "") + ".json";
+        var outPath = Path.Combine(root, "dist", "l10n", name);
+        if (max is < 1) return new(outPath, 0, $"--max {max} selects nothing: give 1 or more.");
+        if (skip < 0) return new(outPath, 0, $"--skip {skip} is below 0.");
+        if (surface is not null && !Todo.AnyEnglishKey(root, surface))
+            return new(outPath, 0, $"No English key starts with \"{surface}\" (a prefix match, case counts).");
         var reviewed = Reviewed.Load(Reviewed.PathFor(root, culture));
         var lang = ToolLanguage(culture);
-        var fields = new List<Row>();
+        var rows = new List<(string Key, Catalog Catalog, Row Row)>();
         foreach (var catalog in new[] { Catalog.App, Catalog.Core })
         {
             var path = Paths.Json(root, culture, catalog);
@@ -51,18 +57,23 @@ public static class Export
             foreach (var (key, entry) in CatalogFile.Load(path).Entries)
             {
                 if (string.IsNullOrWhiteSpace(entry.Text)) continue;
-                if (surface is not null && Todo.SurfaceOf(key) != surface) continue;
+                if (!Todo.Matches(key, surface)) continue;
                 var en = EnglishOf(english, key);
                 if (en is null) continue;
                 var id = Reviewed.FieldId(catalog, key);
                 if (!all && reviewed.IsReviewed(id, entry)) continue;
-                fields.Add(new Row(id, en, new SortedDictionary<string, string>(StringComparer.Ordinal) { [lang] = entry.Text }));
+                rows.Add((key, catalog, new Row(id, en, new SortedDictionary<string, string>(StringComparer.Ordinal) { [lang] = entry.Text })));
             }
         }
 
+        var chunk = rows.OrderBy(r => r.Key, StringComparer.Ordinal).ThenBy(r => r.Catalog).Select(r => r.Row).Skip(skip);
+        if (max is { } m) chunk = chunk.Take(m);
+        var fields = chunk.ToList();
+        if (skip > 0 && fields.Count == 0)
+            return new(outPath, 0, $"--skip {skip} is past the end: {rows.Count} fields match.");
+
         var dataset = new Dataset("626 Mod Launcher", "app-ui-strings", "626-ui", "en", [lang],
             sourceCommit ?? GitShortSha(root), DateTime.UtcNow.ToString("O"), fields);
-        var outPath = Path.Combine(root, "dist", "l10n", $"{culture}-{surface ?? "all"}.json");
         Directory.CreateDirectory(Path.GetDirectoryName(outPath)!);
         var tmp = outPath + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try

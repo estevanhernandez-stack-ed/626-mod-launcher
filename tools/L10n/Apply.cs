@@ -7,7 +7,7 @@ public sealed record ApplyResult(int Applied, IReadOnlyList<string> Refusals, IR
 
 /// <summary>
 /// Takes the reviewer's verdicts back. Shape, as the RoRoRo verdicts file has it:
-/// <c>{ "results": [ { "language", "field", "verdict": "approve"|"revise", "issues": [ { "quote", "suggestedFix", "applicable" } ] } ] }</c>.
+/// <c>{ "results": [ { "language" (the tool code or the culture tag), "field" (<c>app:&lt;key&gt;</c> or <c>core:&lt;key&gt;</c>), "verdict": "approve"|"revise", "issues": [ { "quote", "suggestedFix", "applicable" } ] } ] }</c>.
 /// </summary>
 public static class Apply
 {
@@ -28,8 +28,14 @@ public static class Apply
 
         foreach (var r in verdicts.Results ?? [])
         {
-            if (r.Language is not null && !string.Equals(r.Language, lang, StringComparison.OrdinalIgnoreCase)) continue;
             var field = r.Field ?? "";
+            if (r.Language is not null
+                && !string.Equals(r.Language, lang, StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(r.Language, culture, StringComparison.OrdinalIgnoreCase))
+            {
+                refusals.Add($"{field}: language \"{r.Language}\" is not {culture}'s: write \"{lang}\" or \"{culture}\".");
+                continue;
+            }
             var colon = field.IndexOf(':');
             if (colon <= 0 || !TryCatalog(field[..colon], out var catalog)) { refusals.Add($"{field}: not a field id (catalog:key)."); continue; }
             var key = field[(colon + 1)..];

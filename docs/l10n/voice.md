@@ -28,7 +28,7 @@ Each rule has one example from the real English table. The key name is in backti
 | Culture | Form |
 |---|---|
 | de-DE | `du`, the form modding communities and most game launchers use. Never `Sie`. |
-| ru-RU | `вы`, lowercase, also at the start of a sentence. |
+| ru-RU | `вы`, never the polite capital `Вы`. Lowercase inside a sentence ("Если вы закроете игру…"). A sentence that starts with it takes the capital as any first word does ("Вы можете вернуть файлы."). |
 | zh-Hans | No pronoun where the sentence reads well without one. Otherwise `你`. Never `您`. |
 
 ## Plural families
