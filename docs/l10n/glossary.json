@@ -28,77 +28,77 @@
   "terms": {
     "Safe Clear": {
       "de-DE": "Sicheres Leeren",
-      "ru-RU": "",
+      "ru-RU": "Безопасное снятие модов",
       "zh-Hans": ""
     },
     "Patch Day": {
       "de-DE": "Patch-Tag",
-      "ru-RU": "",
+      "ru-RU": "День патча",
       "zh-Hans": ""
     },
     "restore point": {
       "de-DE": "Sicherungspunkt",
-      "ru-RU": "",
+      "ru-RU": "точка возврата",
       "zh-Hans": ""
     },
     "load order": {
       "de-DE": "Ladereihenfolge",
-      "ru-RU": "",
+      "ru-RU": "порядок загрузки",
       "zh-Hans": ""
     },
     "library check": {
       "de-DE": "Bibliotheksprüfung",
-      "ru-RU": "",
+      "ru-RU": "проверка библиотеки",
       "zh-Hans": ""
     },
     "loadout": {
       "de-DE": "Mod-Set",
-      "ru-RU": "",
+      "ru-RU": "набор модов",
       "zh-Hans": ""
     },
     "mod": {
       "de-DE": "Mod",
-      "ru-RU": "",
+      "ru-RU": "мод",
       "zh-Hans": ""
     },
     "loader": {
       "de-DE": "Loader",
-      "ru-RU": "",
+      "ru-RU": "загрузчик",
       "zh-Hans": ""
     },
     "plugin": {
       "de-DE": "Plugin",
-      "ru-RU": "",
+      "ru-RU": "плагин",
       "zh-Hans": ""
     },
     "framework": {
       "de-DE": "Framework",
-      "ru-RU": "",
+      "ru-RU": "фреймворк",
       "zh-Hans": ""
     },
     "game folder": {
       "de-DE": "Spielordner",
-      "ru-RU": "",
+      "ru-RU": "папка игры",
       "zh-Hans": ""
     },
     "holding folder": {
       "de-DE": "Ablageordner",
-      "ru-RU": "",
+      "ru-RU": "папка хранения",
       "zh-Hans": ""
     },
     "ban risk": {
       "de-DE": "Bannrisiko",
-      "ru-RU": "",
+      "ru-RU": "риск бана",
       "zh-Hans": ""
     },
     "vanilla": {
       "de-DE": "Vanilla",
-      "ru-RU": "",
+      "ru-RU": "ванилла",
       "zh-Hans": ""
     },
     "modded": {
       "de-DE": "gemoddet",
-      "ru-RU": "",
+      "ru-RU": "с модами",
       "zh-Hans": ""
     }
   }
