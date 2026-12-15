@@ -1872,4 +1872,793 @@
   <data name="Saves_Deleted" xml:space="preserve">
     <value>Deleted {0}.</value>
   </data>
+  <data name="AddGameButton.Content" xml:space="preserve">
+    <value>+ Game</value>
+  </data>
+  <data name="AddModsButton.Content" xml:space="preserve">
+    <value>+ Add mods</value>
+  </data>
+  <data name="AddModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add mod archives or folders (Ctrl+O)</value>
+  </data>
+  <data name="ApplyOrderButton.Content" xml:space="preserve">
+    <value>Apply order</value>
+  </data>
+  <data name="CancelOrderButton.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DisableAllButton.Content" xml:space="preserve">
+    <value>Disable all</value>
+  </data>
+  <data name="EnableAllButton.Content" xml:space="preserve">
+    <value>Enable all</value>
+  </data>
+  <data name="FindModsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Find mods in browser</value>
+  </data>
+  <data name="FindModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open Nexus Mods or CurseForge in your browser, searched for this game</value>
+  </data>
+  <data name="GameOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Game options</value>
+  </data>
+  <data name="GameOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Game options — find mods, fetch metadata, generate a theme, more</value>
+  </data>
+  <data name="GamePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Active game</value>
+  </data>
+  <data name="GamePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Switch game</value>
+  </data>
+  <data name="GameStateStrip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>What is true about this game</value>
+  </data>
+  <data name="GroupModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Group the mod list</value>
+  </data>
+  <data name="GroupModeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Group the mod list</value>
+  </data>
+  <data name="HomeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="HomeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Back to your library</value>
+  </data>
+  <data name="LaunchSplitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Click to run the target shown — open the menu to switch between modded / vanilla / alt launchers</value>
+  </data>
+  <data name="LoadoutAllSegment.Content" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="LoadoutAllSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show every mod (Ctrl+1)</value>
+  </data>
+  <data name="LoadoutMpSegment.Content" xml:space="preserve">
+    <value>MP</value>
+  </data>
+  <data name="LoadoutMpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show only mods marked multiplayer-safe (Ctrl+2)</value>
+  </data>
+  <data name="LoadoutSpSegment.Content" xml:space="preserve">
+    <value>SP</value>
+  </data>
+  <data name="LoadoutSpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Show only single-player mods (Ctrl+3)</value>
+  </data>
+  <data name="Main626ModLauncher.Text" xml:space="preserve">
+    <value>626 Mod Launcher</value>
+  </data>
+  <data name="MainActiveVariantOf.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Active variant of this mod. Click another in the family to switch.</value>
+  </data>
+  <data name="MainAdvanced.Text" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="MainAutoClear.Text" xml:space="preserve">
+    <value>Auto (clear)</value>
+  </data>
+  <data name="MainConfig.Text" xml:space="preserve">
+    <value>config</value>
+  </data>
+  <data name="MainConfigCockpitEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Config cockpit — edit settings, view keybinds &amp; commands</value>
+  </data>
+  <data name="MainDonate.Content" xml:space="preserve">
+    <value>Donate</value>
+  </data>
+  <data name="MainEditINIFiles.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit INI files in this mod (snapshots before save)</value>
+  </data>
+  <data name="MainEndorse.Text" xml:space="preserve">
+    <value>endorse</value>
+  </data>
+  <data name="MainFindModsIn.Text" xml:space="preserve">
+    <value>Find mods in browser</value>
+  </data>
+  <data name="MainGAMEFILE.Text" xml:space="preserve">
+    <value>GAME FILE</value>
+  </data>
+  <data name="MainGROUPBY.Text" xml:space="preserve">
+    <value>GROUP BY</value>
+  </data>
+  <data name="MainINI.Text" xml:space="preserve">
+    <value>INI</value>
+  </data>
+  <data name="MainLoadOrderDrag.Text" xml:space="preserve">
+    <value>Load order — drag rows or type a position.</value>
+  </data>
+  <data name="MainMANAGE.Text" xml:space="preserve">
+    <value>MANAGE</value>
+  </data>
+  <data name="MainMODS.Text" xml:space="preserve">
+    <value>MODS</value>
+  </data>
+  <data name="MainManagedByAnother.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Managed by another mod tool — shown read-only here</value>
+  </data>
+  <data name="MainMarkMPRisky.Text" xml:space="preserve">
+    <value>Mark MP-risky</value>
+  </data>
+  <data name="MainMarkMPSafe.Text" xml:space="preserve">
+    <value>Mark MP-safe</value>
+  </data>
+  <data name="MainMarkSPOnly.Text" xml:space="preserve">
+    <value>Mark SP-only</value>
+  </data>
+  <data name="MainMatchToA.Text" xml:space="preserve">
+    <value>Match to a mod…</value>
+  </data>
+  <data name="MainMore.Text" xml:space="preserve">
+    <value>More</value>
+  </data>
+  <data name="MainOneOfSeveral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>One of several variants of the same mod — toggle whichever you want</value>
+  </data>
+  <data name="MainPath.Text" xml:space="preserve">
+    <value>path</value>
+  </data>
+  <data name="MainPointTheLauncher.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Point the launcher at this mod's config file, if it isn't where the catalog expects</value>
+  </data>
+  <data name="MainReadme.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Readme</value>
+  </data>
+  <data name="MainRemovedFromNexus.Text" xml:space="preserve">
+    <value>Removed from Nexus</value>
+  </data>
+  <data name="MainSHOW.Text" xml:space="preserve">
+    <value>SHOW</value>
+  </data>
+  <data name="MainSameModDifferent.Text" xml:space="preserve">
+    <value>Same mod, different levels — pick one (turning one on turns the others off). Drop in more anytime; they won't collide.</value>
+  </data>
+  <data name="MainShipsWithUE4SS.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Ships with UE4SS — framework mod, not a downloaded mod</value>
+  </data>
+  <data name="MainSource.Content" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="MainTHEME.Text" xml:space="preserve">
+    <value>THEME</value>
+  </data>
+  <data name="MainTheModLoader.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on</value>
+  </data>
+  <data name="MainUPDATE.Text" xml:space="preserve">
+    <value>UPDATE</value>
+  </data>
+  <data name="MainUninstall.Text" xml:space="preserve">
+    <value>uninstall</value>
+  </data>
+  <data name="MainUninstallPermanent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Uninstall (permanent)</value>
+  </data>
+  <data name="MainWhatDoThe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>What do the chips and icons mean?</value>
+  </data>
+  <data name="MenuCheckCurseForge.Text" xml:space="preserve">
+    <value>Check CurseForge</value>
+  </data>
+  <data name="MenuCheckCurseForge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Name-search CurseForge for every mod (best-effort).</value>
+  </data>
+  <data name="MenuCheckSetup.Text" xml:space="preserve">
+    <value>Check setup…</value>
+  </data>
+  <data name="MenuCheckSetup.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>See what this game's setup says, next to what the launcher actually found.</value>
+  </data>
+  <data name="MenuEnrichMetadata.Text" xml:space="preserve">
+    <value>Refresh details from Nexus</value>
+  </data>
+  <data name="MenuEnrichMetadata.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Re-fetch descriptions and cover art for mods we've already identified.</value>
+  </data>
+  <data name="MenuFindOnCurseForge.Text" xml:space="preserve">
+    <value>Find mods on CurseForge</value>
+  </data>
+  <data name="MenuFindOnNexus.Text" xml:space="preserve">
+    <value>Find mods on Nexus Mods</value>
+  </data>
+  <data name="MenuHelpGuide.Text" xml:space="preserve">
+    <value>Help and guide</value>
+  </data>
+  <data name="MenuHelpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open the getting-started guide in your browser.</value>
+  </data>
+  <data name="MenuIdentifyMods.Text" xml:space="preserve">
+    <value>Identify my mods…</value>
+  </data>
+  <data name="MenuIdentifyMods.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Locate mods already installed that this launcher isn't tracking yet, and name the ones it can't identify. Nothing is moved.</value>
+  </data>
+  <data name="MenuNexusBackfill.Text" xml:space="preserve">
+    <value>Match against my downloads folder…</value>
+  </data>
+  <data name="MenuNexusBackfill.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Match installed mods against a folder of downloaded archives, by file hash.</value>
+  </data>
+  <data name="MenuRedetect.Text" xml:space="preserve">
+    <value>Re-detect launchers &amp; frameworks</value>
+  </data>
+  <data name="MenuRedetect.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Re-check which mod loaders and launch options this game has</value>
+  </data>
+  <data name="MenuRemoveGame.Text" xml:space="preserve">
+    <value>Remove this game…</value>
+  </data>
+  <data name="ModFilterBox.PlaceholderText" xml:space="preserve">
+    <value>Filter mods…</value>
+  </data>
+  <data name="ModFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Narrow the list by mod name, author, or file key</value>
+  </data>
+  <data name="ModListEmptyGuide.Content" xml:space="preserve">
+    <value>Where do mods come from?</value>
+  </data>
+  <data name="ModListView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mods</value>
+  </data>
+  <data name="OpenGameFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Open game folder</value>
+  </data>
+  <data name="OpenGameFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open game folder in Explorer</value>
+  </data>
+  <data name="ProfilesButton.Content" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ProfilesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Saved profiles - sets of mods you can switch between (Ctrl+P)</value>
+  </data>
+  <data name="RefreshButton.Content" xml:space="preserve">
+    <value>↻ Refresh</value>
+  </data>
+  <data name="RefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="RefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Re-scan the game folder for mod changes, and refresh Nexus stats (endorsements, downloads, update flags) when connected</value>
+  </data>
+  <data name="ReorderButton.Content" xml:space="preserve">
+    <value>Reorder</value>
+  </data>
+  <data name="ReorderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Drag rows to set the load order</value>
+  </data>
+  <data name="SavesButton.Content" xml:space="preserve">
+    <value>Saves</value>
+  </data>
+  <data name="SavesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Save snapshots + installed save mods</value>
+  </data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>App settings — avatar / theme / window transparency / Nexus account</value>
+  </data>
+  <data name="StateChipDismiss.Content" xml:space="preserve">
+    <value>Dismiss</value>
+  </data>
+  <data name="StatusBarSettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="StopButton.Content" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="StopButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Stop searching. Anything already found is kept for review.</value>
+  </data>
+  <data name="ThemePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Pick a theme or generate a new one</value>
+  </data>
+  <data name="MainManagedByAnotherChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Managed by another mod tool — shown read-only here</value>
+  </data>
+  <data name="MainUE4SSBuiltIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Ships with UE4SS — framework mod, not a downloaded mod</value>
+  </data>
+  <data name="MainUE4SSBuiltIn.Text" xml:space="preserve">
+    <value>UE4SS BUILT-IN</value>
+  </data>
+  <data name="MainLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on</value>
+  </data>
+  <data name="MainLoaderChip.Text" xml:space="preserve">
+    <value>LOADER</value>
+  </data>
+  <data name="MainVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>One of several variants of the same mod — toggle whichever you want</value>
+  </data>
+  <data name="MainVariantChip.Text" xml:space="preserve">
+    <value>VARIANT</value>
+  </data>
+  <data name="MainActiveVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Active variant of this mod. Click another in the family to switch.</value>
+  </data>
+  <data name="MainReadmeLabel.Text" xml:space="preserve">
+    <value>readme</value>
+  </data>
+  <data name="Main_TrayTooltip" xml:space="preserve">
+    <value>626 Mod Launcher</value>
+  </data>
+  <data name="Main_RecoveryFailed" xml:space="preserve">
+    <value>Couldn't finish the recovery from the last session</value>
+  </data>
+  <data name="Main_InterruptedMoveCheckFailed" xml:space="preserve">
+    <value>Couldn't check for an interrupted folder change</value>
+  </data>
+  <data name="Main_InterruptedMoveTitle" xml:space="preserve">
+    <value>An interrupted folder change</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Main_NexusReconnectTitle" xml:space="preserve">
+    <value>Reconnect your Nexus account</value>
+  </data>
+  <data name="Main_NexusReconnectBody" xml:space="preserve">
+    <value>Nexus now uses secure sign-in. Your old API key was removed — open Settings and click Connect Nexus account to reconnect.</value>
+  </data>
+  <data name="Main_RestoreFoldersMoved" xml:space="preserve">
+    <value>Some game folders have moved since this restore point was created ({0}). Update those game registrations and try again.</value>
+  </data>
+  <data name="Main_RestoreFailedBody" xml:space="preserve">
+    <value>Restore failed.</value>
+  </data>
+  <data name="Main_RestoreFailedTitle" xml:space="preserve">
+    <value>Restore failed</value>
+  </data>
+  <data name="Main_RestoredWithNotes" xml:space="preserve">
+    <value>Restored, with notes</value>
+  </data>
+  <data name="Main_InterruptedRestoreName" xml:space="preserve">
+    <value>Interrupted restore</value>
+  </data>
+  <data name="Main_GotIt" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="Main_InterruptedRestoreGotItName" xml:space="preserve">
+    <value>Got it, stop reminding me</value>
+  </data>
+  <data name="Main_InterruptedRestoreTitle" xml:space="preserve">
+    <value>A restore didn't finish</value>
+  </data>
+  <data name="Main_RemindNextTime" xml:space="preserve">
+    <value>Remind me next time</value>
+  </data>
+  <data name="Main_ResetUnfinishedTitle" xml:space="preserve">
+    <value>A reset didn't finish</value>
+  </data>
+  <data name="Main_ResetSealedBody" xml:space="preserve">
+    <value>A previous reset was interrupted, but your setup was safely archived. Restore your saved setup now?</value>
+  </data>
+  <data name="Main_Restore" xml:space="preserve">
+    <value>Restore</value>
+  </data>
+  <data name="Main_NotNow" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="Main_ResetPartialBody" xml:space="preserve">
+    <value>A previous reset was interrupted before it could be saved. Your setup is intact. Discard the incomplete archive?</value>
+  </data>
+  <data name="Main_Discard" xml:space="preserve">
+    <value>Discard</value>
+  </data>
+  <data name="Main_Keep" xml:space="preserve">
+    <value>Keep</value>
+  </data>
+  <data name="Main_AnotherTool" xml:space="preserve">
+    <value>ANOTHER TOOL</value>
+  </data>
+  <data name="Main_OwnedToggleBepInExOn" xml:space="preserve">
+    <value>"{0}" is managed by {1}. Turning it on here renames the plugin's .dll, but {2} may overwrite that on its next deploy.</value>
+  </data>
+  <data name="Main_OwnedToggleBepInExOff" xml:space="preserve">
+    <value>"{0}" is managed by {1}. Turning it off here renames the plugin's .dll, but {2} may overwrite that on its next deploy.</value>
+  </data>
+  <data name="Main_OwnedToggleUe4ssOn" xml:space="preserve">
+    <value>"{0}" is managed by {1}. Turning it on here changes the UE4SS manifest, but {2} may overwrite that on its next deploy.</value>
+  </data>
+  <data name="Main_OwnedToggleUe4ssOff" xml:space="preserve">
+    <value>"{0}" is managed by {1}. Turning it off here changes the UE4SS manifest, but {2} may overwrite that on its next deploy.</value>
+  </data>
+  <data name="Main_OwnedRestoreBepInEx" xml:space="preserve">
+    <value>BepInEx plugins (.dll files) are typically tracked, so the rename is the most likely thing to be undone.</value>
+  </data>
+  <data name="Main_OwnedRestoreUe4ss" xml:space="preserve">
+    <value>Mods enabled via an enabled.txt file are the most likely to be restored.</value>
+  </data>
+  <data name="Main_DontWarnSession" xml:space="preserve">
+    <value>Don't warn me again this session</value>
+  </data>
+  <data name="Main_ManagedByOwner" xml:space="preserve">
+    <value>Managed by {0}</value>
+  </data>
+  <data name="Main_TurnOnAnyway" xml:space="preserve">
+    <value>Turn on anyway</value>
+  </data>
+  <data name="Main_TurnOffAnyway" xml:space="preserve">
+    <value>Turn off anyway</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Main_LooseLoaderTitle" xml:space="preserve">
+    <value>This mod is a loader</value>
+  </data>
+  <data name="Main_DisableAnyway" xml:space="preserve">
+    <value>Disable anyway</value>
+  </data>
+  <data name="Main_DontWarnGame" xml:space="preserve">
+    <value>Don't warn me again for this game</value>
+  </data>
+  <data name="Main_BanRiskBody" xml:space="preserve">
+    <value>Modding this game for online play can get your account banned. Disabling is always reversible.</value>
+  </data>
+  <data name="Main_SafeWayToMod" xml:space="preserve">
+    <value>The safe way to mod this game:</value>
+  </data>
+  <data name="Main_LaunchLoader" xml:space="preserve">
+    <value>Launch {0}</value>
+  </data>
+  <data name="Main_GetLoader" xml:space="preserve">
+    <value>Get {0}</value>
+  </data>
+  <data name="Main_EnableModsOn" xml:space="preserve">
+    <value>Enable mods on {0}?</value>
+  </data>
+  <data name="Main_EnableAnyway" xml:space="preserve">
+    <value>Enable anyway</value>
+  </data>
+  <data name="Main_ConnectNexusTitle" xml:space="preserve">
+    <value>Connect Nexus and install the Nexus add-on?</value>
+  </data>
+  <data name="Main_ConnectNexusBody" xml:space="preserve">
+    <value>To use Nexus features, 626 needs to (1) sign you in to Nexus in your browser, and (2) download a small signed add-on (the Nexus plugin) from the 626 plugin feed. Nothing is installed until you agree.</value>
+  </data>
+  <data name="Main_ConnectAndInstall" xml:space="preserve">
+    <value>Connect and install</value>
+  </data>
+  <data name="Main_OpenSettings" xml:space="preserve">
+    <value>Open settings</value>
+  </data>
+  <data name="Main_WhichConfigFile" xml:space="preserve">
+    <value>Which config file for {0}?</value>
+  </data>
+  <data name="Main_ChooseFile" xml:space="preserve">
+    <value>Choose file…</value>
+  </data>
+  <data name="Main_BatchAdded" xml:space="preserve">
+    <value>Added {0} games. Use More -&gt; Find existing mods on each to sweep for hand-installed mods.</value>
+  </data>
+  <data name="Main_PlayVanilla" xml:space="preserve">
+    <value>Play vanilla (no mods)</value>
+  </data>
+  <data name="Main_PlayModded" xml:space="preserve">
+    <value>Play modded (restore mods)</value>
+  </data>
+  <data name="Main_BringModsBack" xml:space="preserve">
+    <value>Bring my mods back (don't launch)</value>
+  </data>
+  <data name="Main_NoLaunchOptions" xml:space="preserve">
+    <value>No launch options for this game</value>
+  </data>
+  <data name="Main_VanillaWontLoadTitle" xml:space="preserve">
+    <value>Mods won't load this way</value>
+  </data>
+  <data name="Main_VanillaWontLoadBody" xml:space="preserve">
+    <value>Your enabled mods/co-op won't load through a vanilla launch.</value>
+  </data>
+  <data name="Main_UseLauncherNamed" xml:space="preserve">
+    <value>Use {0}</value>
+  </data>
+  <data name="Main_UseLauncher" xml:space="preserve">
+    <value>Use launcher</value>
+  </data>
+  <data name="Main_LaunchVanillaAnyway" xml:space="preserve">
+    <value>Launch vanilla anyway</value>
+  </data>
+  <data name="Main_DllCrashTitle" xml:space="preserve">
+    <value>This will crash — DLL mods are loaded</value>
+  </data>
+  <data name="Main_DllCrashBody" xml:space="preserve">
+    <value>Your enabled DLL mods (dinput8 / Seamless Co-op / ReShade) load into any program started from the game folder, including a plain Steam launch — and they crash a vanilla start. Disable them to run vanilla.</value>
+  </data>
+  <data name="Main_LaunchAnyway" xml:space="preserve">
+    <value>Launch anyway</value>
+  </data>
+  <data name="Main_ChipBoth" xml:space="preserve">
+    <value>BOTH</value>
+  </data>
+  <data name="Main_ChipBothExplain" xml:space="preserve">
+    <value>Safe in both single-player and multiplayer.</value>
+  </data>
+  <data name="Main_ChipSp" xml:space="preserve">
+    <value>SP</value>
+  </data>
+  <data name="Main_ChipSpExplain" xml:space="preserve">
+    <value>Active only in your single-player loadout.</value>
+  </data>
+  <data name="Main_ChipMp" xml:space="preserve">
+    <value>MP</value>
+  </data>
+  <data name="Main_ChipMpExplain" xml:space="preserve">
+    <value>Active only in your multiplayer loadout.</value>
+  </data>
+  <data name="Main_ChipMpSafe" xml:space="preserve">
+    <value>MP-SAFE</value>
+  </data>
+  <data name="Main_ChipMpSafeExplain" xml:space="preserve">
+    <value>Author or verified-safe list says this works in MP.</value>
+  </data>
+  <data name="Main_ChipMpRisky" xml:space="preserve">
+    <value>MP-RISKY</value>
+  </data>
+  <data name="Main_ChipMpRiskyExplain" xml:space="preserve">
+    <value>Flagged risky in MP (anti-cheat / desync). Use with care.</value>
+  </data>
+  <data name="Main_ChipMpUnknown" xml:space="preserve">
+    <value>MP?</value>
+  </data>
+  <data name="Main_ChipMpUnknownExplain" xml:space="preserve">
+    <value>No MP stance claimed. Right-click the badge to set one.</value>
+  </data>
+  <data name="Main_ChipLevel" xml:space="preserve">
+    <value>[N]x</value>
+  </data>
+  <data name="Main_ChipLevelExplain" xml:space="preserve">
+    <value>Active level of a variant family (the number is the level — e.g. 5x, 10x, 20x). Click another in the family to switch.</value>
+  </data>
+  <data name="Main_ChipVariant" xml:space="preserve">
+    <value>VARIANT</value>
+  </data>
+  <data name="Main_ChipVariantExplain" xml:space="preserve">
+    <value>One of several variants of the same mod — pick whichever fits.</value>
+  </data>
+  <data name="Main_ChipPlugin" xml:space="preserve">
+    <value>PLUGIN</value>
+  </data>
+  <data name="Main_ChipPluginExplain" xml:space="preserve">
+    <value>Loose ASI plugin in the game root — loads through the ASI loader.</value>
+  </data>
+  <data name="Main_ChipShaders" xml:space="preserve">
+    <value>SHADERS</value>
+  </data>
+  <data name="Main_ChipShadersExplain" xml:space="preserve">
+    <value>Shader/addon package (ReShade addons and presets).</value>
+  </data>
+  <data name="Main_ChipLoader" xml:space="preserve">
+    <value>LOADER</value>
+  </data>
+  <data name="Main_ChipLoaderExplain" xml:space="preserve">
+    <value>The DLL other mods load through — turning it off turns off every mod that injects through it.</value>
+  </data>
+  <data name="Main_ChipReadme" xml:space="preserve">
+    <value>readme</value>
+  </data>
+  <data name="Main_ChipReadmeExplain" xml:space="preserve">
+    <value>Open the mod's bundled readme.</value>
+  </data>
+  <data name="Main_ChipConfig" xml:space="preserve">
+    <value>config</value>
+  </data>
+  <data name="Main_ChipConfigExplain" xml:space="preserve">
+    <value>Open the config cockpit (UE4SS keybinds + settings).</value>
+  </data>
+  <data name="Main_ChipUninstall" xml:space="preserve">
+    <value>uninstall</value>
+  </data>
+  <data name="Main_ChipUninstallExplain" xml:space="preserve">
+    <value>Permanently remove the mod from disk.</value>
+  </data>
+  <data name="Main_ChipGlossaryTitle" xml:space="preserve">
+    <value>What do these mean?</value>
+  </data>
+  <data name="Main_NewTheme" xml:space="preserve">
+    <value>+ New theme…</value>
+  </data>
+  <data name="Main_RestoreSetupTitle" xml:space="preserve">
+    <value>Restore this setup?</value>
+  </data>
+  <data name="Main_RestoreSetupReset" xml:space="preserve">
+    <value>Your current launcher state will be replaced with the archived setup.</value>
+  </data>
+  <data name="Main_RestoreSetupOverlay" xml:space="preserve">
+    <value>626 saves your current setup first, then puts this snapshot's mod loader files and launcher data back. Which mods are switched on stays as it is, and you can restore the saved setup to go back.</value>
+  </data>
+  <data name="Main_DeleteRestorePointTitle" xml:space="preserve">
+    <value>Delete this restore point?</value>
+  </data>
+  <data name="Main_DeleteRestorePointBody" xml:space="preserve">
+    <value>The archived setup will be permanently removed.</value>
+  </data>
+  <data name="Main_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Main_ThisGame" xml:space="preserve">
+    <value>this game</value>
+  </data>
+  <data name="Main_DownloadsFolderTitle" xml:space="preserve">
+    <value>Also check a downloads folder?</value>
+  </data>
+  <data name="Main_DownloadsFolderBody" xml:space="preserve">
+    <value>If you have a folder of downloaded mod archives, we can match them exactly by file hash. Otherwise we'll match by name, which is a good guess but still a guess.</value>
+  </data>
+  <data name="Main_ChooseFolder" xml:space="preserve">
+    <value>Choose folder</value>
+  </data>
+  <data name="Main_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Main_CoopLauncherMissingTitle" xml:space="preserve">
+    <value>Seamless Co-op — launcher missing</value>
+  </data>
+  <data name="Main_CoopLauncherMissingWhat" xml:space="preserve">
+    <value>Seamless Co-op's mod files are installed, but its launcher (launch_elden_ring_seamlesscoop.exe / ersc_launcher.exe) isn't here — and co-op only starts through that launcher, not the bare DLL.</value>
+  </data>
+  <data name="Main_CoopLauncherMissingFix" xml:space="preserve">
+    <value>Download the full Seamless Co-op mod, drop it on this window (or into the game folder), then Re-scan. A "Play (Seamless Co-op)" option will appear, and everyone in your group sets the same password in ersc_settings.ini.</value>
+  </data>
+  <data name="Main_LaunchOptionsTitle" xml:space="preserve">
+    <value>Launch options</value>
+  </data>
+  <data name="Main_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Main_NoResearchedOptions" xml:space="preserve">
+    <value>No researched launch options for this game yet.</value>
+  </data>
+  <data name="Main_PlayThis" xml:space="preserve">
+    <value>Play this</value>
+  </data>
+  <data name="Main_SteamOptionsHow" xml:space="preserve">
+    <value>Add this in Steam → right-click the game → Properties → General → Launch Options:</value>
+  </data>
+  <data name="Main_Copy" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="Main_AntiCheatFilesMissing" xml:space="preserve">
+    <value>Couldn't find the game files to toggle anti-cheat.</value>
+  </data>
+  <data name="Main_AntiCheatOnline" xml:space="preserve">
+    <value>Currently in ONLINE mode (anti-cheat on) — official multiplayer works, file-based mods are blocked.</value>
+  </data>
+  <data name="Main_AntiCheatOffline" xml:space="preserve">
+    <value>Currently in OFFLINE mode (anti-cheat off) — Play loads mods. No official online until you switch back.</value>
+  </data>
+  <data name="Main_SwitchToOffline" xml:space="preserve">
+    <value>Switch to offline mode (anti-cheat off)</value>
+  </data>
+  <data name="Main_SwitchToOnline" xml:space="preserve">
+    <value>Switch to online mode (anti-cheat on)</value>
+  </data>
+  <data name="Main_RemoveGameTitle" xml:space="preserve">
+    <value>Remove game?</value>
+  </data>
+  <data name="Main_RemoveGameBody" xml:space="preserve">
+    <value>Remove "{0}" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value>
+  </data>
+  <data name="Main_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Main_PutBackTitle" xml:space="preserve">
+    <value>Put back {0}?</value>
+  </data>
+  <data name="Main_PutBackSavesHeld" xml:space="preserve">
+    <value>{0} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value>
+  </data>
+  <data name="Main_PutBackAll" xml:space="preserve">
+    <value>{0} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value>
+  </data>
+  <data name="Main_PutItBack" xml:space="preserve">
+    <value>Put it back</value>
+  </data>
+  <data name="Main_PutBackSummarySavesHeld" xml:space="preserve">
+    <value>{0} Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value>
+  </data>
+  <data name="Main_MoveDataTitle" xml:space="preserve">
+    <value>Move this game's launcher data?</value>
+  </data>
+  <data name="Main_MoveDataHead" xml:space="preserve">
+    <value>You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {0} files at {1}.</value>
+  </data>
+  <data name="Main_MoveDataChoice" xml:space="preserve">
+    <value>Move it next to the new folder, or leave it where it is. Leaving it works fine; nothing is lost either way — it records this folder in the game's setup, so the launcher keeps using it from here on.</value>
+  </data>
+  <data name="Main_MoveDataCancel" xml:space="preserve">
+    <value>Cancel abandons the whole edit, including the other fields you changed.</value>
+  </data>
+  <data name="Main_MoveIt" xml:space="preserve">
+    <value>Move it</value>
+  </data>
+  <data name="Main_LeaveIt" xml:space="preserve">
+    <value>Leave it</value>
+  </data>
+  <data name="Main_UninstallFamilyTitle" xml:space="preserve">
+    <value>Uninstall family?</value>
+  </data>
+  <data name="Main_UninstallFamilyBody" xml:space="preserve">
+    <value>Permanently delete "{0}" and all {1} variants? This removes every variant's files and can't be undone.</value>
+  </data>
+  <data name="Main_UninstallModTitle" xml:space="preserve">
+    <value>Uninstall mod?</value>
+  </data>
+  <data name="Main_UninstallModBody" xml:space="preserve">
+    <value>Permanently delete "{0}"? This removes the mod's files and can't be undone.</value>
+  </data>
+  <data name="Main_Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Main_EditWhichIni" xml:space="preserve">
+    <value>Edit which INI in {0}?</value>
+  </data>
+  <data name="Main_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Main_NoGameDataDir" xml:space="preserve">
+    <value>No game data dir available — can't snapshot INI history.</value>
+  </data>
+  <data name="Main_NoConfigFiles" xml:space="preserve">
+    <value>No config files or Lua registrations found in this mod folder.</value>
+  </data>
+  <data name="Main_NoParseableEntries" xml:space="preserve">
+    <value>No parseable entries.</value>
+  </data>
+  <data name="Main_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Main_ConfigSaveFailed" xml:space="preserve">
+    <value>Config save failed: {0}</value>
+  </data>
+  <data name="Main_Keybinds" xml:space="preserve">
+    <value>Keybinds</value>
+  </data>
+  <data name="Main_KeybindConflict" xml:space="preserve">
+    <value>Conflict: another bind uses the same key combo.</value>
+  </data>
+  <data name="Main_Set" xml:space="preserve">
+    <value>Set</value>
+  </data>
+  <data name="Main_ConsoleCommands" xml:space="preserve">
+    <value>Console commands</value>
+  </data>
+  <data name="Main_CockpitTitle" xml:space="preserve">
+    <value>{0} — Config</value>
+  </data>
+  <data name="Main_DropCloseStore" xml:space="preserve">
+    <value>Close the store to install mods</value>
+  </data>
+  <data name="Main_DropOpenGame" xml:space="preserve">
+    <value>Open a game first to install mods</value>
+  </data>
+  <data name="Main_InstallToActive" xml:space="preserve">
+    <value>Install to active game</value>
+  </data>
+  <data name="Main_InstallToGame" xml:space="preserve">
+    <value>Install to {0}</value>
+  </data>
 </root>

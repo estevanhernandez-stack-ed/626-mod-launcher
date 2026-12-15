@@ -26,6 +26,7 @@ public class XUidKeyPropertyTests
         ["TextBlock"] = ["Text"],
         ["Run"] = ["Text"],
         ["MenuFlyoutItem"] = ["Text"],
+        ["MenuFlyoutSubItem"] = ["Text"],
         ["Button"] = ["Content"],
         ["CheckBox"] = ["Content"],
         ["RadioButton"] = ["Content"],
