@@ -181,7 +181,7 @@ public sealed partial class MainViewModel : ObservableObject
     /// fixed, so a switch drops it rather than showing half of it in the old language.</summary>
     private void SetStatusOver(Func<string> compose, params HeldText?[] parts) => ShowStatus(HeldText.Over(compose, parts));
 
-    public void ShowStatus(HeldText held)
+    private void ShowStatus(HeldText held)
     {
         var changed = !string.Equals(_status.Text, held.Text, StringComparison.Ordinal);
         _status = held;
@@ -2296,7 +2296,9 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var result = await Scanner.ResetLoadOrderAsync(_ctx);
             await ReloadModsAsync();
-            SetStatus(() => result.Describe());
+            // A failed rename's error was composed when the undo ran, so a line that says one is fixed as a whole.
+            if (result.HoldsComposedReasons) ShowFixedStatus(result.Describe()); // fixed: it says a rename error composed at undo time
+            else SetStatus(() => result.Describe());
         }
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
         finally { IsBusy = false; }
@@ -2595,19 +2597,20 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var order = Mods.Select(m => m.Mod.Name).ToList();
-            Func<string> status = () => Loc.Get("MainVm_LoadOrderApplied");
+            var status = HeldText.From(() => Loc.Get("MainVm_LoadOrderApplied"));
             if (ConfigBacked) _me2.Reorder(_ctx.Game, order);
             else
             {
                 // Says "applied" only when something was; otherwise what 626 left and why.
                 var result = await Scanner.ApplyLoadOrderAsync(_ctx, order);
                 if (result.Refusal is not null) { ShowFixedStatus(result.Refusal); return; } // fixed: the refusal is a sentence the apply composed
-                status = () => result.Describe();
-                if (PluginsTxtWriteCheck.Redirected(_ctx)) status = () => PluginsTxtWriteCheck.RedirectedMessage;
+                // A mod left alone, or the rule's refusal, carries a reason composed when the apply ran: fixed as a whole then.
+                status = result.HoldsComposedReasons ? HeldText.Fixed(result.Describe()) : HeldText.From(() => result.Describe()); // fixed: when it says a reason composed at apply time
+                if (PluginsTxtWriteCheck.Redirected(_ctx)) status = HeldText.From(() => PluginsTxtWriteCheck.RedirectedMessage);
             }
             IsLoadOrderMode = false;
             await ReloadModsAsync();
-            SetStatus(status);
+            ShowStatus(status);
         }
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
         finally { IsBusy = false; }

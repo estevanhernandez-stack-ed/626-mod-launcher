@@ -145,8 +145,8 @@ public sealed partial class ToolsPanel : UserControl
         ModManager.App.Services.DialogTheming.Apply(dialog);
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
 
-        ViewModel.ShowFixedStatus(ViewModel.UninstallFramework(m.FrameworkId)); // fixed: the uninstall returns its outcome as a composed sentence
-        await ViewModel.RefreshAsync();
+        // Said after the reload, which would otherwise replace it with the enabled count at once.
+        await ViewModel.RefreshThenSayFixedAsync(ViewModel.UninstallFramework(m.FrameworkId)); // fixed: the uninstall returns its outcome as a composed sentence
     }
 
     private async void OnEditFrameworkConfigClick(object sender, RoutedEventArgs e)

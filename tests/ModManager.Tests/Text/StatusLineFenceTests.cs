@@ -13,8 +13,6 @@ public class StatusLineFenceTests
         "src/ModManager.App/Tools/ToolsPanel.xaml.cs",
     ];
 
-    private static readonly string[] Composers = ["SetStatus", "SetStatusOver", "AmbientStatus", "AnswerStatus", "RefreshThenSayAsync"];
-
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -33,29 +31,18 @@ public class StatusLineFenceTests
         }
     }
 
-    // The argument of each composer call that starts with "() =>", from its open parenthesis to the matching close.
-    internal static IEnumerable<(string File, int Line, string Body)> ComposerBodies()
+    // Each file's composers, with the names a composer there must not read: the class's own instance members and,
+    // for a view, its named controls.
+    internal static IEnumerable<(string File, int Line, string Body, HashSet<string> Members)> ComposerBodies()
     {
         foreach (var f in Files)
         {
-            var text = File.ReadAllText(Path.Combine(RepoRoot(), f));
-            foreach (var name in Composers)
-            {
-                var at = 0;
-                while ((at = text.IndexOf(name + "(() =>", at, StringComparison.Ordinal)) >= 0)
-                {
-                    var open = at + name.Length;
-                    var depth = 0;
-                    var i = open;
-                    for (; i < text.Length; i++)
-                    {
-                        if (text[i] == '(') depth++;
-                        else if (text[i] == ')' && --depth == 0) break;
-                    }
-                    yield return (f, text[..at].Count(c => c == '\n') + 1, text[open..Math.Min(i + 1, text.Length)]);
-                    at = i;
-                }
-            }
+            var path = Path.Combine(RepoRoot(), f);
+            var text = File.ReadAllText(path);
+            var members = StatusComposerScanner.InstanceMembers(text);
+            var xaml = path.EndsWith(".xaml.cs", StringComparison.Ordinal) ? path[..^3] : null;
+            if (xaml is not null) members.UnionWith(StatusComposerScanner.NamedControls(File.ReadAllText(xaml)));
+            foreach (var (line, body) in StatusComposerScanner.Bodies(text)) yield return (f, line, body, members);
         }
     }
 
@@ -66,15 +53,68 @@ public class StatusLineFenceTests
 
     [Fact]
     public void A_fixed_status_says_why()
-        => Assert.Empty(Lines().Where(l => Regex.IsMatch(l.Text, @"\b(ShowFixedStatus|AnswerFixedStatus|RefreshThenSayFixedAsync)\(")
+        => Assert.Empty(Lines().Where(l => Regex.IsMatch(l.Text, @"\b(ShowFixedStatus|AnswerFixedStatus|RefreshThenSayFixedAsync|HeldText\.Fixed)\(")
                 && !Regex.IsMatch(l.Text, @"(void|Task) (ShowFixedStatus|AnswerFixedStatus|RefreshThenSayFixedAsync)\(")
                 && !Regex.IsMatch(l.Text, @"//\s*fixed:\s*\S"))
             .Select(l => $"{l.File}:{l.Line}: {l.Text.Trim()}"));
 
     [Fact]
     public void A_composer_captures_no_field_and_not_the_view_model()
-        => Assert.Empty(ComposerBodies().Where(b => Regex.IsMatch(b.Body, @"(?<![\w.""])_[a-z]\w*|\bthis\."))
-            .Select(b => $"{b.File}:{b.Line}: {b.Body}"));
+        => Assert.Empty(ComposerBodies()
+            .SelectMany(b => StatusComposerScanner.BadCaptures(b.Body, b.Members).Select(why => $"{b.File}:{b.Line}: {why}: {b.Body}")));
+
+    // The capture and read-back fences pass on zero bodies, so a renamed setter would silence them. 197 bodies today.
+    [Fact]
+    public void The_scan_finds_the_composers()
+        => Assert.True(ComposerBodies().Count() >= 180, $"found {ComposerBodies().Count()} composer bodies, expected at least 180");
+
+    [Fact]
+    public void The_scan_reads_each_class_members_and_controls()
+    {
+        var vm = StatusComposerScanner.InstanceMembers(File.ReadAllText(Path.Combine(RepoRoot(), Files[0])));
+        Assert.Contains("ActiveGame", vm);       // an [ObservableProperty]
+        Assert.Contains("CurrentLaunchMode", vm); // a computed property
+        Assert.Contains("ReloadModsAsync", vm);   // an instance method
+        Assert.Contains("_ctx", vm);              // a field
+        Assert.DoesNotContain("NexusNotConnectedMessage", vm); // static: a composer may read it
+        Assert.Contains("AppStatusText", StatusComposerScanner.NamedControls(File.ReadAllText(Path.Combine(RepoRoot(), "src/ModManager.App/MainWindow.xaml"))));
+    }
+
+    private const string Planted = """
+        public partial class Vm
+        {
+            [ObservableProperty] public partial GameOption? ActiveGame { get; set; }
+            private string _name = "";
+            public static string Shared => "";
+            private void Say()
+            {
+                SetStatus(() => Loc.Format("K", ActiveGame!.Name));
+                Func<string> status = () => Loc.Format("K", _name);
+                var held = HeldText.From(() => this.ToString());
+                ViewModel.SetStatus(() => Loc.Format("K", ViewModel.Count));
+                SetStatusOver(() => GamePicker.SelectedItem!.ToString()!, head);
+                var ok = 1;
+                SetStatus(() => Loc.Format("K", ok, Shared, "ActiveGame _name", new Outcome { ActiveGame = ok }.ToString()));
+            }
+        }
+        """;
+
+    [Fact]
+    public void A_planted_bad_capture_is_caught_and_a_clean_composer_is_not()
+    {
+        var members = StatusComposerScanner.InstanceMembers(Planted);
+        members.Add("GamePicker");
+        var found = StatusComposerScanner.Bodies(Planted)
+            .Select(b => (b.Body, Why: StatusComposerScanner.BadCaptures(b.Body, members).ToList())).ToList();
+        Assert.Equal(6, found.Count);
+        Assert.Equal(["member ActiveGame"], found[0].Why);
+        Assert.Equal(["a field"], found[1].Why);
+        Assert.Equal(["this"], found[2].Why);
+        Assert.Equal(["ViewModel."], found[3].Why);
+        Assert.Equal(["member GamePicker"], found[4].Why);
+        Assert.Empty(found[5].Why);
+        Assert.DoesNotContain("head", found[4].Body);
+    }
 
     // Task 6 review M3: a line that says an earlier line again composes it from that line's composer. Reading the
     // earlier text, or the status line itself, inside a composer would carry the old language past a switch. A ".Text."
