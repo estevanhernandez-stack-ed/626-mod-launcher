@@ -122,6 +122,10 @@ L3. **The mechanism and its fences, on one surface.** `M`
     `Resources.resw`, the manifest pinned to `en-US` with a Store CI check, and the 6 fences. The XAML baseline is 416
     prose-shaped literals in 28 files; `CountAll` counts 570, Settings 77. Settings is done at `CountAll` 5, not at
     fence 1 zero. Five live start cases passed on Neb. The Velopack and Store builds wait on a smoke.
+    L3c, `docs/superpowers/plans/2026-12-14-l3c-settings.md`: Settings reads the table. 61 `x:Uid`s (70 keys) and 99 `Settings_`
+    code keys. `CountAll` for the file is 0 (the credits are one key with link holes, not 5 literals). The UIA walk reads 130 lines
+    and matches in Debug and Release. Both attached-property key forms work live. The App gets 3 more fences (C# prose, key and
+    conversion ledger) and `SettingsHasNoEnglishTests`. L3 is done; L4 is next.
 L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI
