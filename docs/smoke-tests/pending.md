@@ -3327,10 +3327,11 @@ single spaces between the names, and the `CreditsText` AutomationId. The package
    Use a throwaway setup, never a real library. Expected for each: the same words as before L3c.
    - Archive: Back up everything, then Look inside a backup on the file just made.
    - Restore: Restore a throwaway restore point, then Delete another.
-   - Hold: the hold and release status lines of the held backup.
+   - Hold: in Look inside a backup, the per-game hold box (`ArchiveHold.<gameId>`) and its Hold button, then the status line.
    - Leftover Remove: Remove on a throwaway leftover folder reads the confirm dialog, then its status line.
 4. Counts. Settings holds plural families in the archive status (backed up, kept, confirm overwrite, left-out files, sign-in
    files left out) and the leftover rows (detail line, Remove confirm "Deletes N file(s) permanently"). Where a throwaway
-   setup can reach them, read each at 0, 1, 2 and 21. Expected: "1 game" and "2 games", "1 file" and "2 files", never
+   setup can reach them, read each at 0, 1, 2 and 21. Expected: "1 game" and "2 games", "1 file" and "2 files" (except the
+   backed-up file count, below), never
    "1 games" and never a raw key such as `Settings_...`. `Settings_FileCount` reads "files" in both forms by design (it is a counted phrase,
    not a sentence).
