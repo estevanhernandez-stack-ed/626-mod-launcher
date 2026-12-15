@@ -22,6 +22,7 @@ public static class Apply
         var handFix = new List<string>();
         var files = new Dictionary<Catalog, CatalogFile>();
         var reviewed = Reviewed.Load(Reviewed.PathFor(root, culture));
+        var english_ = new Dictionary<Catalog, IReadOnlyDictionary<string, string>>();
         var applied = 0;
         var recorded = 0;
 
@@ -30,7 +31,7 @@ public static class Apply
             if (r.Language is not null && !string.Equals(r.Language, lang, StringComparison.OrdinalIgnoreCase)) continue;
             var field = r.Field ?? "";
             var colon = field.IndexOf(':');
-            if (colon <= 0 || !Enum.TryParse<Catalog>(field[..colon], ignoreCase: true, out var catalog)) { refusals.Add($"{field}: not a field id (catalog:key)."); continue; }
+            if (colon <= 0 || !TryCatalog(field[..colon], out var catalog)) { refusals.Add($"{field}: not a field id (catalog:key)."); continue; }
             var key = field[(colon + 1)..];
             if (!files.TryGetValue(catalog, out var file))
             {
@@ -39,6 +40,10 @@ public static class Apply
                 files[catalog] = file = CatalogFile.Load(path);
             }
             if (!file.Entries.TryGetValue(key, out var entry)) { refusals.Add($"{field}: {culture} holds no such key."); continue; }
+
+            var english = english_.TryGetValue(catalog, out var en0) ? en0 : english_[catalog] = Tables.ReadEnglish(root, catalog);
+            var want = Export.EnglishOf(english, key);
+            if (want is null || entry.En != Hash.Of(want)) { refusals.Add($"{field}: stale: English changed since translation."); continue; }
 
             if (r.Verdict == "approve")
             {
@@ -78,10 +83,20 @@ public static class Apply
         return new ApplyResult(applied, refusals, handFix, recorded);
     }
 
+    private static bool TryCatalog(string name, out Catalog catalog)
+    {
+        catalog = default;
+        if (string.Equals(name, "app", StringComparison.OrdinalIgnoreCase)) catalog = Catalog.App;
+        else if (string.Equals(name, "core", StringComparison.OrdinalIgnoreCase)) catalog = Catalog.Core;
+        else return false;
+        return true;
+    }
+
+    /// <summary>Counts every start position, overlapping ones included, so "aa" in "aaa" is two.</summary>
     private static int Count(string text, string quote)
     {
         var n = 0;
-        for (var i = text.IndexOf(quote, StringComparison.Ordinal); i >= 0; i = text.IndexOf(quote, i + quote.Length, StringComparison.Ordinal)) n++;
+        for (var i = text.IndexOf(quote, StringComparison.Ordinal); i >= 0; i = text.IndexOf(quote, i + 1, StringComparison.Ordinal)) n++;
         return n;
     }
 

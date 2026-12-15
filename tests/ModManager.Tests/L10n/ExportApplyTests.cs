@@ -242,4 +242,135 @@ public class ExportApplyTests
         }
         finally { L10nFixture.Clean(root); }
     }
+
+    private static void SeedText(string root, string key, string en, string text)
+        => L10nFixture.Complete(root, Cat.App, De, [(key, en, text)]);
+
+    private static string Many(string field, params (string Quote, string Fix)[] issues)
+        => "{ \"results\": [ { \"language\": \"de\", \"field\": \"" + field + "\", \"verdict\": \"revise\", \"issues\": ["
+           + string.Join(",", issues.Select(x => "{ \"quote\": \"" + x.Quote + "\", \"suggestedFix\": \"" + x.Fix + "\" }")) + "] } ] }";
+
+    [Fact]
+    public void Apply_refuses_an_overlapping_quote()
+    {
+        var root = Root();
+        try
+        {
+            SeedText(root, "Settings_Backdrop", "Backdrop", "aaa");
+            var r = Apply.Run(root, De, Verdicts(root, Revise("app:Settings_Backdrop", "aa", "b")), write: true);
+            Assert.Contains("found 2 times", Assert.Single(r.Refusals));
+            Assert.Equal("aaa", AppText(root, "Settings_Backdrop"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_refuses_a_stale_entry_and_does_not_record_it()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var path = Paths.English(root, Cat.App);
+            File.WriteAllText(path, File.ReadAllText(path).Replace("<value>Backdrop</value>", "<value>Window backdrop</value>"));
+            var json = Verdicts(root, """
+                { "results": [
+                  { "language": "de", "field": "app:Settings_Backdrop", "verdict": "approve" },
+                  { "language": "de", "field": "app:Settings_Theme", "verdict": "approve" } ] }
+                """);
+            var r = Apply.Run(root, De, json, write: true);
+            var refusal = Assert.Single(r.Refusals);
+            Assert.Contains("app:Settings_Backdrop", refusal);
+            Assert.Contains("stale: English changed since translation", refusal);
+            var rev = Reviewed.Load(Reviewed.PathFor(root, De));
+            Assert.False(rev.Fields.ContainsKey("app:Settings_Backdrop"));
+            Assert.True(rev.Fields.ContainsKey("app:Settings_Theme"));
+
+            var r2 = Apply.Run(root, De, Verdicts(root, Revise("app:Settings_Backdrop", "grund", "x")), write: true);
+            Assert.Contains("stale", Assert.Single(r2.Refusals));
+            Assert.Equal("Hintergrund", AppText(root, "Settings_Backdrop"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_does_not_record_a_partially_applied_field()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var r = Apply.Run(root, De, Verdicts(root, Many("app:Settings_Backdrop", ("Hinter", "Vorder"), ("Nirgends", "x"))), write: true);
+            Assert.Equal(1, r.Applied);
+            Assert.Single(r.Refusals);
+            Assert.Equal("Vordergrund", AppText(root, "Settings_Backdrop"));
+            Assert.Equal(0, r.Recorded);
+            Assert.False(File.Exists(Reviewed.PathFor(root, De)));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_matches_quotes_ordinally()
+    {
+        var root = Root();
+        try
+        {
+            // A culture-sensitive search ignores the soft hyphen and would find "Hintergrund" here.
+            SeedText(root, "Settings_Backdrop", "Backdrop", "Hinter\u00ADgrund");
+            var r = Apply.Run(root, De, Verdicts(root, Revise("app:Settings_Backdrop", "Hintergrund", "x")), write: true);
+            Assert.Contains("not found", Assert.Single(r.Refusals));
+            Assert.Equal("Hinter\u00ADgrund", AppText(root, "Settings_Backdrop"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_applies_several_issues_on_one_field_in_order_against_the_text_as_fixed_so_far()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            // The second quote exists only after the first fix.
+            var r = Apply.Run(root, De, Verdicts(root, Many("app:Settings_Backdrop", ("Hinter", "Vorder"), ("Vordergr", "Bildgr"))), write: true);
+            Assert.Empty(r.Refusals);
+            Assert.Equal(2, r.Applied);
+            Assert.Equal("Bildgrund", AppText(root, "Settings_Backdrop"));
+            Assert.Equal(1, r.Recorded);
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void Apply_refuses_a_field_not_in_the_catalog()
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var r = Apply.Run(root, De, Verdicts(root, Revise("app:Nope_Missing", "a", "b")), write: true);
+            Assert.Contains("no such key", Assert.Single(r.Refusals));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Theory]
+    [InlineData("2:Settings_Backdrop")]
+    [InlineData("1:Settings_Backdrop")]
+    [InlineData("other:Settings_Backdrop")]
+    [InlineData("App:Settings_Backdrop")]
+    public void Apply_accepts_only_app_and_core_as_the_catalog(string field)
+    {
+        var root = Root();
+        try
+        {
+            Seed(root);
+            var json = Verdicts(root, """{ "results": [ { "language": "de", "field": "FIELD", "verdict": "approve" } ] }""".Replace("FIELD", field));
+            var r = Apply.Run(root, De, json, write: true);
+            if (field.StartsWith("App:")) Assert.Empty(r.Refusals);
+            else Assert.Contains("not a field id", Assert.Single(r.Refusals));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
 }
