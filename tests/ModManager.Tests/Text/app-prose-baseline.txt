@@ -1,5 +1,4 @@
 src/ModManager.App/AddGameDialog.xaml.cs	15
-src/ModManager.App/GameSetupDialog.xaml.cs	17
 src/ModManager.App/MainWindow.xaml.cs	158
 src/ModManager.App/ReadmeRenderer.cs	1
 src/ModManager.App/SavesDialog.xaml.cs	119
