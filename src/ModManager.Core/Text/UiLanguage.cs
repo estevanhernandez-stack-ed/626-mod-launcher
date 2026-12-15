@@ -38,6 +38,15 @@ public static class UiLanguage
         return c;
     }
 
+    /// <summary>A culture the layout harness names, as its canonical name, or null for blank, unknown or over-long text.
+    /// Not limited to <see cref="Shipped"/>: the App reads it in Debug builds only.</summary>
+    public static string? ParseOverride(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length > MaxTagLength) return null;
+        try { return CultureInfo.GetCultureInfo(value.Trim(), predefinedOnly: true).Name; }
+        catch (CultureNotFoundException) { return null; }
+    }
+
     // The most specific match wins: the tag itself, then each parent, against each shipped tag's own chain.
     private static string? Match(string? tag, IReadOnlyList<string> shipped)
     {
