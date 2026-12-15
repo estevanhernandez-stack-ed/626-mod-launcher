@@ -1,0 +1,6 @@
+# The App conversion ledger. One line per English literal an L3 surface moved into Strings/en-US/Resources.resw:
+#   Key<TAB>literal
+# A key with a dot is an x:Uid key: the literal is the XAML attribute value as written (&amp; stays &amp;).
+# A key without a dot is a code key: the literal is the C# string body as written, without the quotes and the $ prefix,
+# escapes and holes as written. A plural family ledgers each form by hand.
+# Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.

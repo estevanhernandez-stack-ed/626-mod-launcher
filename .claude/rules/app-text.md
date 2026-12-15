@@ -9,6 +9,9 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - A sentence lives in the layer that composes it: Core's in `CoreStrings.resx`, the App's in `Resources.resw`.
 - Plurals are a family, `<Key>_one` / `<Key>_other` and the rest. Fence 5 checks every category in `Plurals.Required`, per culture.
 - A new language goes into `UiLanguage.Shipped`, the manifest and `ShippedUiLanguage` together, with its tables.
+- Code keys are `Settings_<Thing>` (a surface prefix, no dot). An `x:Uid` is dot-free and equals the dot-free `AutomationId` of
+  its control, so the key `<Uid>.Content` and the id name one thing.
+- `Loc` fails loudly: if the resource table cannot load, Debug throws and Release logs once and returns keys.
 - `AutomationId`s are identity and never move to a table.
 - Product nouns stay English (fence 6). 626's own feature names are translated (Este, 2026-12-14).
 
@@ -31,3 +34,15 @@ Fences 3 to 6 run on both the App's tables and Core's.
   `Run` and `Hyperlink`. A value starting `{` is a binding and never counts.
 - Fence 1 counts prose shape only and cannot see one-word labels, so a zero line does not mean a surface is done. A surface is done when
   `XamlProseScanner.CountAll` reaches its kept literals (Settings: 77 today, 5 credit names and licenses when done).
+
+## The App's three fences beside the six
+
+- `AppProseFenceTests`: English sentences in App `.cs`, per file, equal `app-prose-baseline.txt`. Same rules as fence 1; a
+  C# line marked `// not-prose: <why>` is skipped.
+- `AppLocKeysTests`: every `Loc.Get` and `Loc.Format` key is in the English table, every `Loc.Plural` has `_one` and `_other`,
+  no dot-free table key is dead, and a key that is not a string literal fails. Keys with a dot belong to fence 2.
+- `AppConversionLedgerTests`: `app-conversion-ledger.txt` holds `Key<TAB>literal` under a `# <file>` header. A dotted key's
+  literal is the XAML attribute value as written (XML-decoded, so `&amp;` is `&`) and the table equals it. A dot-free key's literal is the C# body as
+  written, and the table with its holes filled in order reproduces it. A plural family ledgers each form by hand.
+- A surface is done when `XamlProseScanner.CountAll` (XAML) and `AppCodeScanner.Unkeyed` (C#, any letter literal outside a `Loc`
+  key, a comment, a `// not-prose` line or an `Argument*Exception`) both reach its kept literals, which is 0 for most.
