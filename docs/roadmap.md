@@ -157,6 +157,12 @@ L6. **Translate, lint, verify.** `M`
     then one round over the 17 fields a cross-chunk term sweep changed. 15 blockers fixed, all rule 1 or wrong meaning,
     among them "Registry", which German reads as the Windows registry. Log: `docs/l10n/de-DE/review-log.md`. Carried to
     L7: month-first date formats under `de-DE` and two long Nexus sort labels.
+    L6d, Russian (`ru-RU`): 2,549 fields (1,612 App, 937 Core) in 18 chunks; Russian plurals take three forms (one, few,
+    many). Sonnet translated 17 chunks and Opus the safety-critical Core chunk, each with an Opus fix pass and an
+    independent Opus verdict review. Then an Opus pass over 26 `_one` forms (Russian `one` also covers 21 and 31), and a
+    final round over the 46 fields the sweeps and fence fixes changed. 31 blockers fixed, all rule 1 or wrong meaning,
+    among them three uninstall lines that softened a permanent delete. Log: `docs/l10n/ru-RU/review-log.md`. Carried to
+    L7: date formats under `ru-RU` and long chip and button labels.
 L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never

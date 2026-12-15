@@ -1,0 +1,954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- Every sentence Core shows a person (L2, docs/superpowers/specs/2026-12-13-l2-core-text-design.md).
+       Keys are <Surface>_<Thing>. Plural families are <Key>_one / <Key>_other, the count as {0}.
+       No leading or trailing spaces in a value: compose with " " in code. -->
+  <data name="CoreText_Probe" xml:space="preserve"><value>Пробное предложение для таблицы.</value></data>
+  <data name="CoreText_ProbeFormat" xml:space="preserve"><value>Проба с {0} и {1}.</value></data>
+  <data name="CoreText_ProbeCount_one" xml:space="preserve"><value>{0} проба</value></data>
+  <data name="CoreText_ProbeCount_few" xml:space="preserve"><value>{0} пробы</value></data>
+  <data name="CoreText_ProbeCount_many" xml:space="preserve"><value>{0} проб</value></data>
+  <data name="CoreText_ProbeError" xml:space="preserve"><value>Не удалось проверить {0}.</value></data>
+
+  <!-- State strip (GameStateStrip.For). Labels are the chip faces; keep them short. -->
+  <data name="StateStrip_BanRiskLabel" xml:space="preserve"><value>РИСК БАНА</value></data>
+  <data name="StateStrip_BanRiskDetail" xml:space="preserve"><value>Использование модов в этой игре в онлайн-режиме может привести к бану вашего аккаунта.</value></data>
+  <data name="StateStrip_MissingLabel" xml:space="preserve"><value>ОТСУТСТВУЕТ</value></data>
+  <data name="StateStrip_MissingMasterLabel" xml:space="preserve"><value>НЕТ МАСТЕР-ФАЙЛА</value></data>
+  <data name="StateStrip_MissingMasterTurnedOff" xml:space="preserve"><value>{0} требует {1}, а этот файл не включен, поэтому игра выключила {0}.</value></data>
+  <data name="StateStrip_MissingMasterWillTurnOff" xml:space="preserve"><value>{0} требует {1}, а этот файл не включен. При запуске игра выключит {0}.</value></data>
+  <data name="StateStrip_MissingMasterMore_one" xml:space="preserve"><value>Еще у {0} плагина та же проблема.</value></data>
+  <data name="StateStrip_MissingMasterMore_few" xml:space="preserve"><value>Еще у {0} плагинов та же проблема.</value></data>
+  <data name="StateStrip_MissingMasterMore_many" xml:space="preserve"><value>Еще у {0} плагинов та же проблема.</value></data>
+  <data name="StateStrip_MissingMasterAction" xml:space="preserve"><value>Включить {0}</value></data>
+  <data name="StateStrip_LaunchOptionLabel" xml:space="preserve"><value>ПАРАМЕТР ЗАПУСКА</value></data>
+  <data name="StateStrip_LaunchOptionDetail" xml:space="preserve"><value>Пока для этой игры не задан параметр запуска, ни один мод не загрузится.</value></data>
+  <data name="StateStrip_LaunchOptionAction" xml:space="preserve"><value>Показать</value></data>
+  <data name="StateStrip_FrameworkLabel" xml:space="preserve"><value>ФРЕЙМВОРК</value></data>
+  <data name="StateStrip_FrameworkDetail" xml:space="preserve"><value>{0} — моды, которым это требуется, не загрузятся.</value></data>
+  <data name="StateStrip_FrameworkAction" xml:space="preserve"><value>Получить</value></data>
+  <data name="StateStrip_SetupLabel" xml:space="preserve"><value>КОНФИГУРАЦИЯ</value></data>
+  <data name="StateStrip_SetupDetail" xml:space="preserve"><value>Модов не найдено, а папка, в которой эта игра должна их искать, не существует.</value></data>
+  <data name="StateStrip_SetupAction" xml:space="preserve"><value>Проверить конфигурацию</value></data>
+  <data name="StateStrip_UpdatedLabel" xml:space="preserve"><value>ОБНОВЛЕНА</value></data>
+  <data name="StateStrip_UpdatedDetail" xml:space="preserve"><value>Steam обновил эту игру с тех пор, как вы в последний раз ставили на нее моды — установленные моды могут потребовать перепроверки.</value></data>
+  <data name="StateStrip_UpdatedAction" xml:space="preserve"><value>Отметить как перепроверенное</value></data>
+  <data name="StateStrip_OldLoaderLabel" xml:space="preserve"><value>СТАРЫЙ ЗАГРУЗЧИК</value></data>
+  <data name="StateStrip_OldLoaderAction" xml:space="preserve"><value>Отметить как проверенное</value></data>
+  <data name="StateStrip_BrokeOnUpdateLabel" xml:space="preserve"><value>СЛОМАЛОСЬ ПОСЛЕ ОБНОВЛЕНИЯ</value></data>
+  <data name="StateStrip_BrokeOnUpdateAction" xml:space="preserve"><value>Отложить их</value></data>
+  <data name="StateStrip_LastGoodLabel" xml:space="preserve"><value>ПОСЛЕДНЯЯ РАБОЧАЯ</value></data>
+  <data name="StateStrip_EditedLabel" xml:space="preserve"><value>ИЗМЕНЕН</value></data>
+  <data name="StateStrip_CoopLabel" xml:space="preserve"><value>КООП</value></data>
+  <data name="StateStrip_CoopDetail" xml:space="preserve"><value>Seamless Co-op установлен, но его лаунчер отсутствует — для совместной игры нужен мод целиком.</value></data>
+  <data name="StateStrip_CoopAction" xml:space="preserve"><value>Что делать</value></data>
+  <data name="StateStrip_MpRiskLabel" xml:space="preserve"><value>РИСК В МУЛЬТИПЛЕЕРЕ</value></data>
+  <data name="StateStrip_LoadOrderLabel" xml:space="preserve"><value>ПОРЯДОК ЗАГРУЗКИ</value></data>
+  <data name="StateStrip_LoadOrderAction" xml:space="preserve"><value>Отменить</value></data>
+  <data name="StateStrip_BackupLabel" xml:space="preserve"><value>РЕЗЕРВНАЯ КОПИЯ</value></data>
+  <data name="StateStrip_BackupDetailSettings" xml:space="preserve"><value>Настройки из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailMods_one" xml:space="preserve"><value>{0:N0} файл мода из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailMods_few" xml:space="preserve"><value>{0:N0} файла мода из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailMods_many" xml:space="preserve"><value>{0:N0} файлов мода из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailSaves_one" xml:space="preserve"><value>{0:N0} файл сохранения из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailSaves_few" xml:space="preserve"><value>{0:N0} файла сохранений из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailSaves_many" xml:space="preserve"><value>{0:N0} файлов сохранений из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupDetailBoth" xml:space="preserve"><value>{0} и {1} из прежней резервной копии наготове для этой игры — ничего не вернется на место, пока вы не скажете.</value></data>
+  <data name="StateStrip_BackupAction" xml:space="preserve"><value>Вернуть на место</value></data>
+  <data name="StateStrip_VortexLabel" xml:space="preserve"><value>VORTEX</value></data>
+  <data name="StateStrip_VortexRedeployedDetail" xml:space="preserve"><value>Vortex снова выполнил развертывание в папку, управление которой вы взяли на себя.</value></data>
+  <data name="StateStrip_VortexRedeployedAction" xml:space="preserve"><value>Взять управление снова</value></data>
+  <data name="StateStrip_VortexManagedDetail" xml:space="preserve"><value>Некоторыми папками здесь управляет Vortex, поэтому 626 их не трогает.</value></data>
+  <data name="StateStrip_VortexManagedAction" xml:space="preserve"><value>Взять управление на себя</value></data>
+
+  <!-- Patch Day (GameStateStrip.PatchDayChip, PatchDay.LibraryLine). -->
+  <data name="PatchDay_Label" xml:space="preserve"><value>ДЕНЬ ПАТЧА</value></data>
+  <data name="PatchDay_ThisGame" xml:space="preserve"><value>Эта игра</value></data>
+  <data name="PatchDay_YourLoader" xml:space="preserve"><value>Ваш загрузчик</value></data>
+  <data name="PatchDay_BringBack" xml:space="preserve"><value>Вернуть мои моды</value></data>
+  <data name="PatchDay_PlayVanilla" xml:space="preserve"><value>Пока играть в ванилле</value></data>
+  <data name="PatchDay_PlayModded" xml:space="preserve"><value>Всё равно играть с модами</value></data>
+  <data name="PatchDay_GetUpdate" xml:space="preserve"><value>Получить обновление</value></data>
+  <data name="PatchDay_Snooze" xml:space="preserve"><value>Сообщить, когда починят</value></data>
+  <data name="PatchDay_VanillaDetail" xml:space="preserve"><value>С момента патча ваши моды отложены в сторону. Вернуть их можно в любой момент.</value></data>
+  <data name="PatchDay_UpdateAvailableDetail" xml:space="preserve"><value>{0}: после патча вышло обновление.</value></data>
+  <data name="PatchDay_LoaderUpdatedDetail" xml:space="preserve"><value>Ваш загрузчик теперь новее игры. Вернуть ваши моды?</value></data>
+  <data name="PatchDay_ModdedDetail" xml:space="preserve"><value>{0}: после обновления вы решили играть с модами. Ваш загрузчик может не заработать.</value></data>
+  <data name="PatchDay_Updated" xml:space="preserve"><value>{0}: обновлено.</value></data>
+  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{0}: обновлено {1}.</value></data>
+  <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Ваш загрузчик модов выпущен до этого обновления и, вероятно, пока не заработает.</value></data>
+  <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>Если вы запускаете игру из Steam, ваши моды загружаются как есть.</value></data>
+  <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Не удалось сохранить точку возврата: {0}</value></data>
+  <data name="PatchDay_SnapshotNotWritten" xml:space="preserve"><value>не удалось записать снимок.</value></data>
+  <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Играете в ванилле с момента патча</value></data>
+  <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Обновлена после вашего последнего запуска с модами</value></data>
+  <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
+  <data name="KnownGood_GameUpdated" xml:space="preserve"><value>игра обновилась</value></data>
+  <data name="KnownGood_TurnedOn" xml:space="preserve"><value>вы включили {0}</value></data>
+  <data name="KnownGood_TurnedOff" xml:space="preserve"><value>выключено: {0}</value></data>
+  <data name="KnownGood_Removed" xml:space="preserve"><value>удалено: {0}</value></data>
+  <data name="KnownGood_Since" xml:space="preserve"><value>С {0}, когда моды в последний раз загружались без сбоев: {1}.</value></data>
+  <data name="KnownGood_LoaderDidNotRun" xml:space="preserve"><value>Загрузчик модов не запустился при вашем последнем запуске.</value></data>
+  <data name="KnownGood_RemovedCantReturn_one" xml:space="preserve"><value>Удалено: {1}. Возврат к той конфигурации этого не вернет.</value></data>
+  <data name="KnownGood_RemovedCantReturn_few" xml:space="preserve"><value>Удалено: {1}. Возврат к той конфигурации их не вернет.</value></data>
+  <data name="KnownGood_RemovedCantReturn_many" xml:space="preserve"><value>Удалено: {1}. Возврат к той конфигурации их не вернет.</value></data>
+  <data name="KnownGood_GameUpdatedSince" xml:space="preserve"><value>С тех пор игра обновилась, поэтому одного возврата назад может быть недостаточно.</value></data>
+  <data name="KnownGood_GoBackAction" xml:space="preserve"><value>Вернуться к конфигурации от {0}</value></data>
+  <data name="KnownGood_ListAndMore_one" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="KnownGood_ListAndMore_few" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="KnownGood_ListAndMore_many" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="BrokenMods_Summary_one" xml:space="preserve"><value>После обновления игры не запустился {0} мод: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <data name="BrokenMods_Summary_few" xml:space="preserve"><value>После обновления игры не запустились {0} мода: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <data name="BrokenMods_Summary_many" xml:space="preserve"><value>После обновления игры не запустились {0} модов: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <data name="BrokenMods_SummaryOn_one" xml:space="preserve"><value>После обновления игры от {2} не запустился {0} мод: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <data name="BrokenMods_SummaryOn_few" xml:space="preserve"><value>После обновления игры от {2} не запустились {0} мода: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <data name="BrokenMods_SummaryOn_many" xml:space="preserve"><value>После обновления игры от {2} не запустились {0} модов: {1}. Обычно им нужен новый выпуск от авторов.</value></data>
+  <!-- Refusals and failures: ErrorRemedy, AntiCheat, HoldingName, SafeMove. -->
+  <data name="ErrorRemedy_WithAction" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ErrorRemedy_InUse" xml:space="preserve"><value>файл используется: закройте игру (и все инструменты для модов) и повторите попытку.</value></data>
+  <data name="ErrorRemedy_DiskFull" xml:space="preserve"><value>диск заполнен: освободите место и повторите попытку.</value></data>
+  <data name="ErrorRemedy_Denied" xml:space="preserve"><value>Windows отказала в доступе к файлу. Если папке игры нужны повышенные права, один раз запустите лаунчер от имени администратора или проверьте, что папка не только для чтения.</value></data>
+  <data name="ErrorRemedy_Missing" xml:space="preserve"><value>файл, который ожидал лаунчер, отсутствует: возможно, его переместили игра или другая программа. Нажмите «Обновить», чтобы просканировать заново.</value></data>
+  <data name="ErrorRemedy_TryAgainSuffix" xml:space="preserve"><value>Если ошибка повторяется, нажмите «Обновить» и повторите попытку.</value></data>
+  <data name="AntiCheat_NotFound" xml:space="preserve"><value>Не удалось найти {0}.</value></data>
+  <data name="AntiCheat_DisableFailed" xml:space="preserve"><value>Не удалось отключить античит ({0}). Игра запущена?</value></data>
+  <data name="HoldingName_TooLong" xml:space="preserve"><value>626 не может выключить «{0}»: имя файла слишком длинное, чтобы безопасно поместить его на хранение. Переименуйте файл и повторите попытку. Ничего не перемещено.</value></data>
+  <data name="SafeMove_DestExists" xml:space="preserve"><value>Не удалось переместить «{0}»: «{1}» уже существует. Ничего не скопировано.</value></data>
+  <data name="SafeMove_ContainsLink" xml:space="preserve"><value>Не удалось переместить «{0}»: внутри есть ссылка («{1}»), а 626 не копирует ссылки между дисками. Ничего не изменено.</value></data>
+  <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>Элемент «{0}» изменился после копирования, поэтому не был удален. Ничего не перемещено.</value></data>
+  <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>Перемещение «{0}» прервалось на середине, и вернуть все на место не удалось, поэтому оригинал неполон. Полная копия хранится в «{1}».</value></data>
+  <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>Проверка не пройдена при копировании «{0}» -&gt; «{1}» (размеры не совпали); источник остался нетронутым.</value></data>
+  <data name="GameFile_PutOriginalBack" xml:space="preserve"><value>Вернуть оригинал файла игры</value></data>
+  <data name="MissingGameFile_Missing" xml:space="preserve"><value>{0} отсутствует в папке игры, поэтому игра не запустится.</value></data>
+  <data name="MissingGameFile_PutBack" xml:space="preserve"><value>Более ранняя версия 626 выключила «{0}», не вернув на место оригинальную копию файла игры. Она по-прежнему хранится у 626. Если вернуть ее на место, мод «{1}» останется выключенным; позже его можно будет включить как обычно.</value></data>
+  <data name="MissingGameFile_OlderCopy" xml:space="preserve"><value>Мод «{0}» выключен, а копия, которую сохранил 626, относится к более старой версии игры и не запустится с текущей. Проверьте целостность файлов игры в Steam, чтобы получить актуальную.</value></data>
+  <data name="MissingGameFile_NoCopy" xml:space="preserve"><value>Мод «{0}» выключен, и 626 не сохранил копию оригинального файла игры. Проверьте целостность файлов игры в Steam, чтобы вернуть его.</value></data>
+  <data name="MissingGameFile_BackAlready" xml:space="preserve"><value>Файл игры уже на месте, поэтому 626 оставил всё как есть. Ничего не перемещено.</value></data>
+  <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>У 626 нет оригинала, который можно вернуть на место для установленной сейчас версии игры. Ничего не перемещено. Проверьте целостность файлов игры в Steam, чтобы вернуть его.</value></data>
+  <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} — не оригинал игры и не копия, которую поместил 626, поэтому это может быть измененная копия (редактор параметров вроде Smithbox меняет файл на месте). У 626 по-прежнему есть оригинал игры. При возврате оригинала ваша копия сохраняется: снова включите {1}, чтобы вернуть ее.</value></data>
+  <data name="EditedGameFile_Changed" xml:space="preserve"><value>Файл изменился с тех пор, как 626 предложил вернуть оригинал, поэтому 626 оставил его как есть. Ничего не перемещено.</value></data>
+  <data name="ModToggle_GameFileInTheWay" xml:space="preserve"><value>Не удалось снова включить «{0}»: {1} в папке игры — собственный файл игры, поэтому 626 не будет его перемещать и подменять его копией из папки хранения. Копия остается в {2}; удалите ее вручную, если она не нужна. Ничего не перемещено.</value></data>
+  <data name="ModUninstall_NoName" xml:space="preserve"><value>626 не может удалить мод без имени. Ничего не удалено.</value></data>
+  <data name="ModUninstall_LooseFiles" xml:space="preserve"><value>«{0}» — это отдельные файлы в папке игры, которые 626 никогда не удаляет. Вместо этого выключите его (его файлы будут убраны в сторону и смогут вернуться) или удалите их вручную.</value></data>
+  <data name="ModUninstall_ManagedByAnotherTool" xml:space="preserve"><value>«{0}» управляется другим инструментом. Удалите его там.</value></data>
+  <data name="ModUninstall_NotAnInstalledMod" xml:space="preserve"><value>«{0}» — это загрузчик или общая библиотека, которую 626 показывает рядом с вашими модами, а не установленный мод. Вместо этого выключите его.</value></data>
+  <data name="ModUninstall_HoldingIsALink" xml:space="preserve"><value>626 не будет удалять то, что хранит для «{0}»: папка хранения {1} является ссылкой, поэтому может вести в другое место. Ничего не изменено.</value></data>
+  <data name="ModUninstall_HeldTrees_one" xml:space="preserve"><value>626 также хранит часть связанных файлов в {1} и тоже ее удалит.</value></data>
+  <data name="ModUninstall_HeldTrees_few" xml:space="preserve"><value>626 также хранит часть их файлов в {1} и тоже ее удалит.</value></data>
+  <data name="ModUninstall_HeldTrees_many" xml:space="preserve"><value>626 также хранит часть их файлов в {1} и тоже ее удалит.</value></data>
+  <data name="ModUninstall_HeldFiles_one" xml:space="preserve"><value>626 также хранит связанные файлы в {1} и тоже их удалит.</value></data>
+  <data name="ModUninstall_HeldFiles_few" xml:space="preserve"><value>626 также хранит файлы для них в {1} и тоже их удалит.</value></data>
+  <data name="ModUninstall_HeldFiles_many" xml:space="preserve"><value>626 также хранит файлы для них в {1} и тоже их удалит.</value></data>
+  <data name="ModUninstall_HeldUnreadable_one" xml:space="preserve"><value>626 не смог прочитать {1}, чтобы узнать, что там хранится; всё, что там есть, тоже будет удалено.</value></data>
+  <data name="ModUninstall_HeldUnreadable_few" xml:space="preserve"><value>626 не смог прочитать {1}, чтобы узнать, что он хранит для них; всё, что там есть, тоже будет удалено.</value></data>
+  <data name="ModUninstall_HeldUnreadable_many" xml:space="preserve"><value>626 не смог прочитать {1}, чтобы узнать, что он хранит для них; всё, что там есть, тоже будет удалено.</value></data>
+  <data name="ModUninstall_Left_one" xml:space="preserve"><value>Удалено: {1}, но 626 не смог удалить всё, что хранил в {2}. Закройте всё, что использует эти файлы, и удалите оставшееся или повторите попытку.</value></data>
+  <data name="ModUninstall_Left_few" xml:space="preserve"><value>Удалено: {1}, но 626 не смог удалить всё, что хранил для них в {2}. Закройте всё, что использует эти файлы, и удалите папки или повторите попытку.</value></data>
+  <data name="ModUninstall_Left_many" xml:space="preserve"><value>Удалено: {1}, но 626 не смог удалить всё, что хранил для них в {2}. Закройте всё, что использует эти файлы, и удалите папки или повторите попытку.</value></data>
+  <data name="FrameworkInstaller_NoGameExecutable" xml:space="preserve"><value>В найденной папке установки нет исполняемого файла игры, который мог бы загрузить {0} — ничего не изменено. (Ожидался .exe игры в Binaries/Win64 проекта.)</value></data>
+  <data name="FrameworkInstaller_ArchiveMissing" xml:space="preserve"><value>Архив отсутствует.</value></data>
+  <data name="FrameworkInstaller_NoProjectSubfolder" xml:space="preserve"><value>Не удалось определить подпапку проекта для {0} по папкам модов игры — ничего не изменено. (Пересканируйте папки модов игры и повторите попытку.)</value></data>
+  <data name="FrameworkInstaller_EntryOutsideRoot" xml:space="preserve"><value>Элемент архива «{0}» указывает за пределы корня установки, поэтому установка отклонена.</value></data>
+  <data name="FrameworkInstaller_ForbiddenPath" xml:space="preserve"><value>Архив содержит запрещенный путь «{0}» — установка отклонена. Фреймворки никогда не должны перезаписывать защищенные файлы игры.</value></data>
+  <data name="Ue4ssLua_ArchiveMissing" xml:space="preserve"><value>Архив не найден.</value></data>
+  <data name="Ue4ssLua_NotALuaMod" xml:space="preserve"><value>Этот архив не похож на Lua-мод UE4SS (нет Scripts/*.lua или enabled.txt+dlls). Ничего не изменено.</value></data>
+  <data name="Ue4ssLua_ModExists" xml:space="preserve"><value>Папка мода с именем «{0}» уже есть в ue4ss\Mods — перезапись отклонена. Сначала уберите или переименуйте ее. Ничего не изменено.</value></data>
+  <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>Элемент архива «{0}» небезопасен (обход пути или абсолютный путь) — установка отклонена. Ничего не изменено.</value></data>
+  <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>Элемент архива «{0}» указывает за пределы папки мода — установка отклонена. Ничего не изменено.</value></data>
+  <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>Папка Lua-мода в архиве после проверки пуста — устанавливать нечего.</value></data>
+  <data name="SaveModFlow_NoWorldGuid" xml:space="preserve"><value>Обнаружен мод сохранения, но нет GUID мира: пока автоматически устанавливаются только пакеты вида Worlds/&lt;GUID&gt;.</value></data>
+  <data name="SaveModFlow_AlreadyInstalled" xml:space="preserve"><value>Мир {0} уже установлен. Ничего не изменено. Сбросьте его, чтобы начать заново из сохраненного zip-архива, или сначала уберите его, чтобы установить этот.</value></data>
+  <data name="SaveModFlow_AlreadyPresentNotOurs" xml:space="preserve"><value>Мир с идентификатором {0} уже есть в папке сохранений ({1}), и его установил не 626, поэтому 626 не будет записывать поверх него. Ничего не изменено. Сначала переместите эту папку в другое место, чтобы установить этот мир.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldId" xml:space="preserve"><value>Небезопасный идентификатор мира «{0}» — 626 не будет затрагивать дерево сохранений.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldIdOutside" xml:space="preserve"><value>Небезопасный идентификатор мира «{0}» — указывает за пределы папки Worlds.</value></data>
+  <data name="SaveModInstaller_OffLimits" xml:space="preserve"><value>Отказ в записи в папку сохранений «{0}», которой управляет игра, — этот путь под запретом.</value></data>
+  <data name="SaveModInstaller_NoSaveProfile" xml:space="preserve"><value>Профиль сохранений не найден — запустите игру один раз.</value></data>
+  <data name="SaveModInstaller_MultipleProfiles" xml:space="preserve"><value>Найдено несколько профилей сохранений — пока не поддерживается.</value></data>
+  <data name="SaveModInstaller_StoreUnreadable" xml:space="preserve"><value>626 не удалось прочитать {0}, чтобы проверить, играли ли уже в этот мир там, поэтому он не будет установлен. Ничего не изменено.</value></data>
+  <data name="SaveModInstaller_NoRocksDbVersion" xml:space="preserve"><value>Не удалось найти версию сохранения RocksDB — запустите игру один раз.</value></data>
+  <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>Мир {0} уже есть в папке сохранений ({1}). Ничего не изменено.</value></data>
+  <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 сначала делает снимок этого мира в {0}. В разделе «Сохранения» таких снимков нет: чтобы отменить, распакуйте самый новый из них в {1}.</value></data>
+  <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>Мир {0} уже есть в собственных сохранениях игры ({1}), так что в него уже играли. Повторная установка могла бы заменить этот прогресс при следующем импорте игрой, поэтому 626 этого не сделает. Ничего не изменено.</value></data>
+  <data name="DropRouter_FrameworkNoProjectSubfolder" xml:space="preserve"><value>Не удалось установить {0}: в местах для модов игры нет подпапки проекта. Просканируйте папки модов игры заново и повторите попытку.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotManaged" xml:space="preserve"><value>Это Lua-мод для UE4SS, но 626 не управляет UE4SS этой игры, поэтому установить его здесь нельзя. Установите его вручную в папку Mods у UE4SS.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotInstalled" xml:space="preserve"><value>Это Lua-мод для UE4SS, но 626 не управляет UE4SS этой игры (UE4SS из этого перетаскивания не был установлен).</value></data>
+  <data name="DropRouter_ModEngine2Notice" xml:space="preserve"><value>Для игр на Mod Engine 2 поместите папку мода в папку «mod» ME2, затем добавьте его в конфигурации. Автоустановка скоро появится.</value></data>
+  <data name="TreeHolding_ShadowedByAnotherMod" xml:space="preserve"><value>У 626 нет папки хранения для «{0}»: та, что подошла бы, принадлежит другому моду. Ничего не перемещено.</value></data>
+  <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>«{0}» управляется другим инструментом — удалите его там.</value></data>
+  <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>Не удалось включить «{0}» («{1}» — это файл в «{2}», а там должна быть папка — конфликт.)</value></data>
+  <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>Не удалось включить «{0}» («{1}/{2}» уже существует в «{3}» — конфликт.)</value></data>
+  <data name="Scanner_ProfileApplyFailed_one" xml:space="preserve"><value>Не удалось применить {0} изменение: {1}</value></data>
+  <data name="Scanner_ProfileApplyFailed_few" xml:space="preserve"><value>Не удалось применить {0} изменения: {1}</value></data>
+  <data name="Scanner_ProfileApplyFailed_many" xml:space="preserve"><value>Не удалось применить {0} изменений: {1}</value></data>
+  <data name="Scanner_NoModLocation" xml:space="preserve"><value>Для этой игры не настроено расположение модов.</value></data>
+  <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 не хранит «{0}» с {1}, поэтому оставил папку игры как есть. Ничего не перемещено.</value></data>
+  <data name="DirectInject_AlreadyBack" xml:space="preserve"><value>{0} уже снова в папке игры. Ничего не перемещено.</value></data>
+  <data name="DirectInject_NoOriginalForVersion" xml:space="preserve"><value>У 626 нет оригинала {0} для установленной сейчас версии игры. Ничего не перемещено. Проверьте файлы игры в Steam, чтобы вернуть его.</value></data>
+  <data name="Scanner_HoldingFolderShadowed" xml:space="preserve"><value>Не удалось выключить «{0}»: его папкой хранения была бы {1}, а ее 626 держит для «{2}». Ничего не перемещено. Сначала включите тот мод.</value></data>
+  <data name="Scanner_LegacyCopyHeld" xml:space="preserve"><value>Не удалось выключить «{0}»: более ранняя выключенная копия уже хранится в {1}, а список модов показывает только действующую копию. Ничего не перемещено. Сначала переместите или удалите одну из двух копий.</value></data>
+  <data name="Scanner_EarlierCopyHeld" xml:space="preserve"><value>Не удалось выключить «{0}»: более ранняя выключенная копия уже хранится в {1}, а список модов показывает только действующую копию. Ничего не перемещено. Сначала переместите или удалите одну из двух копий.</value></data>
+  <data name="Scanner_EarlierTreeCopyHeld" xml:space="preserve"><value>Не удалось выключить «{0}»: более ранняя выключенная копия его файлов в других папках уже хранится в {1}, либо эту папку не удалось прочитать. Ничего не перемещено. Сначала переместите или удалите хранящуюся копию.</value></data>
+  <data name="DirectInject_HoldingAnotherMod" xml:space="preserve"><value>626 не может выключить «{0}»: 626 уже хранит «{1}» в той же папке. Сначала включите «{1}». Ничего не перемещено.</value></data>
+  <data name="DirectInject_EarlierCopyHeld" xml:space="preserve"><value>Не удалось выключить «{0}»: более ранняя копия уже выключена и хранится. Ничего не перемещено. Сначала включите ту копию или уберите одну из двух.</value></data>
+  <data name="DirectInject_OlderBuildOriginal" xml:space="preserve"><value>Не удалось выключить «{0}»: игра обновилась с тех пор, как 626 поместил туда {1}, а сохраненный 626 оригинал относится к старой версии и не запустится с новой. Ничего не перемещено. Чтобы получить текущий файл игры, проверьте файлы игры в Steam.</value></data>
+  <data name="DirectInject_OriginalUnreadable" xml:space="preserve"><value>Не удалось выключить «{0}»: собственный файл игры {1}, хранящийся в {2}, не читается ({3}). Ничего не перемещено.</value></data>
+  <data name="DirectInject_HeldBelongsToAnother" xml:space="preserve"><value>626 не может включить «{0}»: файлы, хранящиеся под этим именем, принадлежат «{1}». Ничего не перемещено.</value></data>
+  <data name="DirectInject_TakenInGameFolder_one" xml:space="preserve"><value>Не удалось снова включить «{1}»: {2} уже есть в папке игры, вероятно, после новой установки. Ничего не перемещено. Выключите эту копию или уберите ее и повторите попытку.</value></data>
+  <data name="DirectInject_TakenInGameFolder_few" xml:space="preserve"><value>Не удалось снова включить «{1}»: {2} уже есть в папке игры, вероятно, после новой установки. Ничего не перемещено. Выключите эту копию или уберите ее и повторите попытку.</value></data>
+  <data name="DirectInject_TakenInGameFolder_many" xml:space="preserve"><value>Не удалось снова включить «{1}»: {2} уже есть в папке игры, вероятно, после новой установки. Ничего не перемещено. Выключите эту копию или уберите ее и повторите попытку.</value></data>
+  <data name="DirectInject_OriginalCantReturn" xml:space="preserve"><value>Не удалось снова включить «{0}»: оригинал {1} из игры нельзя вернуть туда, где его хранит 626, потому что там уже лежит другая копия ({2}). Ничего не перемещено.</value></data>
+  <data name="DirectInject_DisableFailedClean" xml:space="preserve"><value>Не удалось отключить «{0}» ({1}). Игра запущена? Ничего не осталось перемещенным.</value></data>
+  <data name="DirectInject_DisableFailedStranded_one" xml:space="preserve"><value>Не удалось отключить «{1}» ({2}). Игра запущена? {3} не удалось вернуть на место; место хранения — {4}, состояние — «выключено».</value></data>
+  <data name="DirectInject_DisableFailedStranded_few" xml:space="preserve"><value>Не удалось отключить «{1}» ({2}). Игра запущена? {3} не удалось вернуть на место, они хранятся в {4} и показаны как выключенные.</value></data>
+  <data name="DirectInject_DisableFailedStranded_many" xml:space="preserve"><value>Не удалось отключить «{1}» ({2}). Игра запущена? {3} не удалось вернуть на место, они хранятся в {4} и показаны как выключенные.</value></data>
+  <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>Не удалось снова включить «{0}» ({1}). Игра запущена? Он по-прежнему выключен.</value></data>
+  <data name="DirectInject_EnableFailedStranded_one" xml:space="preserve"><value>Не удалось снова включить «{1}» ({2}). Игра запущена? {3} не удалось вернуть в папку хранения; сейчас — в папке игры.</value></data>
+  <data name="DirectInject_EnableFailedStranded_few" xml:space="preserve"><value>Не удалось снова включить «{1}» ({2}). Игра запущена? {3} не удалось вернуть в папку хранения, они остались в папке игры.</value></data>
+  <data name="DirectInject_EnableFailedStranded_many" xml:space="preserve"><value>Не удалось снова включить «{1}» ({2}). Игра запущена? {3} не удалось вернуть в папку хранения, они остались в папке игры.</value></data>
+  <data name="Scanner_DisableFailed" xml:space="preserve"><value>Не удалось выключить «{0}» ({1})</value></data>
+  <data name="Scanner_EnableFailed" xml:space="preserve"><value>Не удалось включить «{0}» ({1})</value></data>
+  <data name="Scanner_EnableEntryExists" xml:space="preserve"><value>«{0}» уже существует в «{1}» — конфликт.</value></data>
+  <data name="Scanner_DisableFailedStranded_one" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): {3} не удалось вернуть на место; хранится в {4}.</value></data>
+  <data name="Scanner_DisableFailedStranded_few" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): {3} не удалось вернуть на место; хранятся в {4}.</value></data>
+  <data name="Scanner_DisableFailedStranded_many" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): {3} не удалось вернуть на место; хранятся в {4}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_one" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} — на хранении в {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_few" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_many" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_one" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} — на хранении в {5}. {6} хранится в {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_few" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}. {6} хранится в {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_many" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}. {6} хранится в {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_one" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} — на хранении в {5}. {6} хранятся в {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_few" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}. {6} хранятся в {7}.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_many" xml:space="preserve"><value>Не удалось выключить «{1}» ({2}): «{3}» не удалось вернуть на место, поэтому «{1}» остается выключенным, и его можно включить в приложении. {4} хранятся в {5}. {6} хранятся в {7}.</value></data>
+  <data name="Scanner_EnableFailedStuck_one" xml:space="preserve"><value>Не удалось включить «{1}» ({2}): {3} не удалось вернуть на место; остается в игре, поэтому «{1}» остается выключенным; повторное включение вернет остальное.</value></data>
+  <data name="Scanner_EnableFailedStuck_few" xml:space="preserve"><value>Не удалось включить «{1}» ({2}): {3} не удалось вернуть на место; остаются в игре, поэтому «{1}» остается выключенным; повторное включение вернет остальное.</value></data>
+  <data name="Scanner_EnableFailedStuck_many" xml:space="preserve"><value>Не удалось включить «{1}» ({2}): {3} не удалось вернуть на место; остаются в игре, поэтому «{1}» остается выключенным; повторное включение вернет остальное.</value></data>
+  <data name="Scanner_EnableManagedElsewhere" xml:space="preserve"><value>управляется другим инструментом.</value></data>
+  <data name="Scanner_EnableNoMeta" xml:space="preserve"><value>нет читаемых метаданных выключенного мода.</value></data>
+  <data name="Scanner_EnableEmptyMeta" xml:space="preserve"><value>пустые метаданные выключенного мода.</value></data>
+  <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>целевая папка теперь принадлежит другому инструменту.</value></data>
+  <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>включено, но в {0} остались файлы: они лежат в папках, которые эта игра больше не перечисляет, поэтому 626 оставил их на месте. Верните их на место или удалите вручную.</value></data>
+  <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>зеркальной папкой управляет {0}</value></data>
+  <data name="LoadOrder_MirrorManagedAnotherTool" xml:space="preserve"><value>зеркальной папкой управляет другой инструмент</value></data>
+  <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} уже существует</value></data>
+  <data name="LoadOrder_ItemReason" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>не удалось переименовать {0}: {1}</value></data>
+  <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>не удалось переименовать {0}: {1}; и не удалось вернуть на место {2}</value></data>
+  <data name="Remainder_ReplacedGameFile" xml:space="preserve"><value>все еще активно: 626 сохранил здесь более раннюю копию файла; если это выключить, игра может остаться без него</value></data>
+  <data name="Remainder_BasePakRow" xml:space="preserve"><value>по-прежнему активен: похоже на собственный pak базовой игры, поэтому 626 оставил его включенным</value></data>
+  <data name="Remainder_BaseFileRow" xml:space="preserve"><value>по-прежнему активен: это собственный файл игры, поэтому 626 оставил его включенным</value></data>
+  <data name="Remainder_UnprovenGameFile" xml:space="preserve"><value>626 не может отличить файл игры {0} от измененной копии, которую установил не 626. Проверьте целостность файлов игры в Steam, прежде чем играть онлайн.</value></data>
+  <data name="Remainder_CantTellRow" xml:space="preserve"><value>по-прежнему активен: находится в {0}, где 626 не может отличить собственные файлы игры от модов</value></data>
+  <data name="Remainder_CantTellRowLink" xml:space="preserve"><value>по-прежнему активен: находится в {0}, а это ссылка на другое место</value></data>
+  <data name="Remainder_CantTellFolderAny" xml:space="preserve"><value>626 не может отличить собственные файлы игры от модов в {0}; все файлы, не принадлежащие ни одному моду, остаются на месте</value></data>
+  <data name="Remainder_CantTellFolder_one" xml:space="preserve"><value>626 не может отличить собственные файлы игры от модов в {1}; {0} файл, не принадлежащий ни одному моду, остается на месте</value></data>
+  <data name="Remainder_CantTellFolder_few" xml:space="preserve"><value>626 не может отличить собственные файлы игры от модов в {1}; {0} файла, не принадлежащих ни одному моду, остаются на месте</value></data>
+  <data name="Remainder_CantTellFolder_many" xml:space="preserve"><value>626 не может отличить собственные файлы игры от модов в {1}; {0} файлов, не принадлежащих ни одному моду, остаются на месте</value></data>
+  <data name="Remainder_ExactNameOnly" xml:space="preserve"><value>обратиться к нему можно только по точному имени, поэтому 626 не может безопасно его переместить</value></data>
+  <data name="Remainder_CouldntBeRead" xml:space="preserve"><value>не удалось прочитать ({0})</value></data>
+  <data name="Remainder_LooksLikeBasePak" xml:space="preserve"><value>похоже на собственный pak базовой игры — 626 его не перемещает</value></data>
+  <data name="Remainder_ManagedBy" xml:space="preserve"><value>под управлением {0} — очистите там</value></data>
+  <data name="Remainder_LinkNotSwept" xml:space="preserve"><value>это ссылка на другое место, поэтому 626 ее не обрабатывает</value></data>
+  <data name="Remainder_DriveNoFolder" xml:space="preserve"><value>это расположение указывает диск без папки (оно означало бы текущую папку, какой бы она ни была), поэтому 626 его проигнорировал</value></data>
+  <data name="Remainder_LinkNotFollowed" xml:space="preserve"><value>это ссылка на другое место, поэтому 626 не переходит по ней и не перемещает ее</value></data>
+  <data name="Remainder_GoneBeforeMove" xml:space="preserve"><value>он пропал до того, как 626 успел его переместить</value></data>
+  <data name="Remainder_ChangedWhileMoving" xml:space="preserve"><value>изменился, пока 626 его перемещал, поэтому оставлен на месте</value></data>
+  <data name="Remainder_CouldntBeMoved" xml:space="preserve"><value>не удалось переместить ({0})</value></data>
+  <data name="Remainder_PlayFolderLeft" xml:space="preserve"><value>626 переместил там моды, которые распознал; отличить другие файлы там от собственных файлов игры он не может, поэтому оставил их</value></data>
+  <data name="Remainder_LeftAlone_DriveNoFolder" xml:space="preserve"><value>его расположение указывает диск без папки, поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_ManagedBy" xml:space="preserve"><value>под управлением {0} — 626 это не трогал</value></data>
+  <data name="Remainder_SystemFolder_ContainsGame" xml:space="preserve"><value>не папка с модами: в ней находится сама папка игры, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_WholeDrive" xml:space="preserve"><value>не папка с модами: это целый диск, поэтому 626 его не тронул</value></data>
+  <data name="Remainder_SystemFolder_UserProfile" xml:space="preserve"><value>не папка с модами: это папка вашего профиля пользователя, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_AppData" xml:space="preserve"><value>не папка с модами: это ваша папка AppData, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_Documents" xml:space="preserve"><value>не папка с модами: это ваша папка «Документы», поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_Desktop" xml:space="preserve"><value>не папка с модами: это ваша папка «Рабочий стол», поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_Windows" xml:space="preserve"><value>не папка с модами: это папка Windows, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_WindowsSystem" xml:space="preserve"><value>не папка с модами: это системная папка Windows, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_ProgramFiles" xml:space="preserve"><value>не папка с модами: это папка Program Files, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_SystemFolder_ProgramData" xml:space="preserve"><value>не папка с модами: это папка ProgramData, поэтому 626 ее не тронул</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ContainsGame" xml:space="preserve"><value>находится в {0}, а это не папка модов (в ней находится сама папка игры), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WholeDrive" xml:space="preserve"><value>находится в {0}, а это не папка модов (это весь диск), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_UserProfile" xml:space="preserve"><value>находится в {0}, а это не папка модов (это папка вашего профиля пользователя), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_AppData" xml:space="preserve"><value>находится в {0}, а это не папка модов (это ваша папка AppData), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Documents" xml:space="preserve"><value>находится в {0}, а это не папка модов (это ваша папка «Документы»), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Desktop" xml:space="preserve"><value>находится в {0}, а это не папка модов (это ваша папка «Рабочий стол»), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Windows" xml:space="preserve"><value>находится в {0}, а это не папка модов (это папка Windows), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WindowsSystem" xml:space="preserve"><value>находится в {0}, а это не папка модов (это системная папка Windows), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>находится в {0}, а это не папка модов (это папка Program Files), поэтому 626 это не трогал</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>находится в {0}, а это не папка модов (это папка ProgramData), поэтому 626 это не трогал</value></data>
+  <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>он остался включенным после выключения</value></data>
+  <data name="Engine_UncopyableName" xml:space="preserve"><value>у «{0}» имя, доступное в Windows только в точном виде, поэтому его нельзя безопасно скопировать</value></data>
+  <data name="Engine_ChecksumIntoRestorePoint" xml:space="preserve"><value>контрольная сумма не совпала при копировании «{0}» в точку возврата</value></data>
+  <data name="Engine_ChecksumAfterCopyBack" xml:space="preserve"><value>контрольная сумма не совпала после копирования «{0}» обратно</value></data>
+  <data name="Engine_Reason_PathOutsideDataFolder" xml:space="preserve"><value>его копия в точке возврата указывает путь вне папки данных («{0}»), поэтому для него ничего не восстановлено.</value></data>
+  <data name="Engine_Reason_CopyMissing" xml:space="preserve"><value>в его копии в точке возврата нет «{0}», поэтому для него ничего не восстановлено.</value></data>
+  <data name="Engine_Reason_CopyDamaged" xml:space="preserve"><value>его копия в точке возврата повреждена (контрольная сумма «{0}» не совпала), поэтому для него ничего не восстановлено.</value></data>
+  <data name="Engine_Reason_CouldntPutBack" xml:space="preserve"><value>его копию не удалось вернуть в папку данных ({0}), поэтому для него ничего не восстановлено.</value></data>
+  <data name="Engine_Reason_AlreadyOnDifferentCopy" xml:space="preserve"><value>уже включен (другая копия), поэтому 626 оставил его как есть.</value></data>
+  <data name="Engine_Reason_DifferentCopy" xml:space="preserve"><value>в папке данных лежит не та копия, что в точке возврата, поэтому 626 оставил мод как есть.</value></data>
+  <data name="Engine_Reason_BanRiskLeftOff" xml:space="preserve"><value>у этой игры есть риск бана, поэтому 626 не включает моды без вашего согласия. Включите их из лаунчера: он сначала спросит.</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_one" xml:space="preserve"><value>{0} файл, который не принадлежит ни одному моду</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_few" xml:space="preserve"><value>{0} файла, которые не принадлежат ни одному моду</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_many" xml:space="preserve"><value>{0} файлов, которые не принадлежат ни одному моду</value></data>
+  <data name="Engine_Reason_SomeFilesDidntComeBack" xml:space="preserve"><value>часть его файлов не вернулась из точки возврата, поэтому 626 оставил его выключенным.</value></data>
+  <data name="Engine_Reason_DidntComeBackOn" xml:space="preserve"><value>он не включился обратно.</value></data>
+  <data name="Engine_Reason_PluginsTxtCopyMissing" xml:space="preserve"><value>Plugins.txt: копия из точки возврата отсутствует.</value></data>
+  <data name="Engine_Reason_PluginsTxtNotSupported" xml:space="preserve"><value>Plugins.txt: эта игра больше не похожа на Skyrim Special Edition, Fallout 4 или Starfield, поэтому 626 не тронул Plugins.txt.</value></data>
+  <data name="Engine_Reason_PluginsTxtMismatch" xml:space="preserve"><value>Plugins.txt: копия из точки возврата не совпадает с тем, что было сохранено, поэтому 626 оставил текущий файл.</value></data>
+  <data name="Engine_Reason_PluginsTxtError" xml:space="preserve"><value>Plugins.txt: {0}</value></data>
+  <data name="Engine_Reason_PluginsTxtNoAdd" xml:space="preserve"><value>Plugins.txt: сохраненный список возвращен, но 626 не смог добавить плагины, включенные с тех пор ({0}).</value></data>
+  <data name="Remainder_Reason_KeptForBanRisk" xml:space="preserve"><value>сохранено в вашей точке возврата из-за риска бана; восстановите его после того, как включите моды, подтвердив риск бана</value></data>
+  <data name="Remainder_Reason_PathOutside" xml:space="preserve"><value>путь к нему находится вне папки игры, поэтому он отклонен</value></data>
+  <data name="Remainder_Reason_NotModFolder" xml:space="preserve"><value>сейчас он не в папке, про которую 626 знает, что в ней лежат только моды, поэтому он остался в вашей точке возврата: {0}</value></data>
+  <data name="Remainder_Reason_NowALink" xml:space="preserve"><value>«{0}» теперь ссылка на другое место, поэтому 626 не будет записывать данные через нее</value></data>
+  <data name="Remainder_Reason_DifferentFileInPlace" xml:space="preserve"><value>теперь на этом месте лежит другой файл, поэтому 626 оставил его как есть</value></data>
+  <data name="Remainder_Reason_MissingFromRestorePoint" xml:space="preserve"><value>его нет в точке возврата</value></data>
+  <data name="Remainder_Reason_CopyDamaged" xml:space="preserve"><value>его копия в точке возврата повреждена (несовпадение контрольной суммы)</value></data>
+  <data name="Remainder_ChecksumAfterCopy" xml:space="preserve"><value>несовпадение контрольной суммы после копирования</value></data>
+  <data name="Remainder_Reason_CouldntBePutBack" xml:space="preserve"><value>не удалось вернуть на место ({0})</value></data>
+  <data name="Overlay_FrameworksKeptForBanRisk" xml:space="preserve"><value>у этой игры есть риск бана, поэтому 626 оставил файлы ее загрузчика модов как есть. Верните их из лаунчера: он сначала спросит.</value></data>
+  <data name="Overlay_PlayVanillaOn" xml:space="preserve"><value>Режим «Играть в ванилле» включен для этой игры (626 отложил в сторону часть файлов загрузчика модов), поэтому 626 оставил файлы ее загрузчика модов как есть.</value></data>
+  <data name="Overlay_NotInstalledNow" xml:space="preserve"><value>{0} сейчас не установлен, поэтому 626 не стал возвращать его.</value></data>
+  <data name="Overlay_UpdatedSince" xml:space="preserve"><value>{0} установлен или обновлен после снимка, поэтому 626 оставил файлы без изменений.</value></data>
+  <data name="Overlay_LivesElsewhere" xml:space="preserve"><value>{0} теперь находится в другом месте, поэтому 626 оставил файлы без изменений.</value></data>
+  <data name="Overlay_SwitchedOff" xml:space="preserve"><value>{0} выключен, поэтому 626 оставил файлы без изменений.</value></data>
+  <data name="Overlay_FileEscapesInstallRoot" xml:space="preserve"><value>Восстановление отклонено: файл фреймворка «{0}» выходит за пределы корневой папки установки.</value></data>
+  <data name="Overlay_ReplacedWhole" xml:space="preserve"><value>{0} не удалось объединить с копией из снимка, поэтому 626 заменил файл целиком. Всё, что было добавлено в него после снимка, осталось только в копии, сохраненной перед этим восстановлением.</value></data>
+  <data name="Overlay_VerifyFailed" xml:space="preserve"><value>Проверка восстановления не пройдена при копировании «{0}».</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 не выключил здесь ни одного мода.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_one" xml:space="preserve"><value>626 не выключил здесь ни одного мода и перенес {0} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_few" xml:space="preserve"><value>626 не выключил здесь ни одного мода и перенес {0} других файла из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_many" xml:space="preserve"><value>626 не выключил здесь ни одного мода и перенес {0} других файлов из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_one" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мод по-прежнему активен.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_few" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мода по-прежнему активны.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_many" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} модов по-прежнему активны.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_one" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мод по-прежнему активен, а {1} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_few" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мода по-прежнему активны, а {1} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_many" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} модов по-прежнему активны, а {1} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_one" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мод по-прежнему активен, а другие файлы ({1}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_few" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} мода по-прежнему активны, а другие файлы ({1}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_many" xml:space="preserve"><value>626 не выключил здесь ни одного мода: {0} модов по-прежнему активны, а другие файлы ({1}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_one" xml:space="preserve"><value>626 выключил все {0} найденный мод.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_few" xml:space="preserve"><value>626 выключил все {0} найденных мода.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_many" xml:space="preserve"><value>626 выключил все {0} найденных модов.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_one" xml:space="preserve"><value>626 выключил все {0} найденный мод и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_few" xml:space="preserve"><value>626 выключил все {0} найденных мода и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_many" xml:space="preserve"><value>626 выключил все {0} найденных модов и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_one" xml:space="preserve"><value>626 выключил все {0} найденный мод и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_few" xml:space="preserve"><value>626 выключил все {0} найденных мода и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_many" xml:space="preserve"><value>626 выключил все {0} найденных модов и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_one" xml:space="preserve"><value>626 выключил {0} мод, который смог определить как мод.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_few" xml:space="preserve"><value>626 выключил {0} мода, которые смог определить как моды.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_many" xml:space="preserve"><value>626 выключил {0} модов, которые смог определить как моды.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_one" xml:space="preserve"><value>626 выключил {0} мод, который смог определить как мод, и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_few" xml:space="preserve"><value>626 выключил {0} мода, которые смог определить как моды, и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_many" xml:space="preserve"><value>626 выключил {0} модов, которые смог определить как моды, и перенес {1} другой файл из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_one" xml:space="preserve"><value>626 выключил {0} мод, который смог определить как мод, и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_few" xml:space="preserve"><value>626 выключил {0} мода, которые смог определить как моды, и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_many" xml:space="preserve"><value>626 выключил {0} модов, которые смог определить как моды, и перенес другие файлы ({1}) из папок модов в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_one" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мод по-прежнему активен.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_few" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мода по-прежнему активны.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_many" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} модов по-прежнему активны.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_one" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мод по-прежнему активен, а {3} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_few" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мода по-прежнему активны, а {3} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_many" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} модов по-прежнему активны, а {3} другой файл из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_one" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мод по-прежнему активен, а другие файлы ({3}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_few" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} мода по-прежнему активны, а другие файлы ({3}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_many" xml:space="preserve"><value>626 выключил {1} из {2} модов; {0} модов по-прежнему активны, а другие файлы ({3}) из папок модов 626 перенес в вашу точку возврата.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_one" xml:space="preserve"><value>{0} элемент, который 626 не может отличить от собственных файлов игры, остается на месте.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_few" xml:space="preserve"><value>{0} элемента, которые 626 не может отличить от собственных файлов игры, остаются на месте.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_many" xml:space="preserve"><value>{0} элементов, которые 626 не может отличить от собственных файлов игры, остаются на месте.</value></data>
+  <data name="OffBoarding_WhatHappened_Tail" xml:space="preserve"><value>Некоторые файлы по-прежнему на месте (они перечислены в разделе «ПО-ПРЕЖНЕМУ НА МЕСТЕ»), поэтому игра может быть не полностью ванилла. Запускайте ее как обычно (например, из Steam).</value></data>
+  <data name="OffBoarding_Framework" xml:space="preserve"><value>{0} (автор: {1})</value></data>
+  <data name="OffBoarding_LaunchVanilla" xml:space="preserve"><value>Ваша игра возвращена в состояние ванилла — запускайте ее как обычно (например, из Steam).</value></data>
+  <data name="OffBoarding_LaunchVanillaPartial" xml:space="preserve"><value>626 выключил моды, которыми управляет. Файлы, которыми он не управляет, могут остаться в папках модов игры, поэтому игра может быть не полностью ванилла. Запускайте ее как обычно (например, из Steam).</value></data>
+  <data name="OffBoarding_LaunchModsActiveWith" xml:space="preserve"><value>Ваши моды по-прежнему активны. Запуск через: {0} — {1}</value></data>
+  <data name="OffBoarding_LaunchModsActive" xml:space="preserve"><value>Ваши моды по-прежнему активны. Запускайте игру как обычно.</value></data>
+  <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>Этой игре нужен ее лаунчер модов ({0}), пока установлены моды — не запускайте игру в режиме ванилла из Steam.</value></data>
+  <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>его загрузчик выключен</value></data>
+  <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>вынесен вместе с файлами модов игры (в вашей точке возврата)</value></data>
+  <data name="Sheet_Title" xml:space="preserve"><value>Как запустить {0} после сброса 626 Mod Launcher</value></data>
+  <data name="Sheet_Preserved" xml:space="preserve"><value>Ваши моды сохранены. Полная конфигурация записана в вашей точке возврата:</value></data>
+  <data name="Sheet_Saves_Heading" xml:space="preserve"><value>ВАШИ СОХРАНЕНИЯ</value></data>
+  <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>Этот сброс не затронул ваши сохранения игры — они остались ровно там, где их хранит игра.</value></data>
+  <data name="Sheet_Saves_Location" xml:space="preserve"><value>Расположение:  {0}</value></data>
+  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Также в вашей точке возврата сохранена {0} резервная копия сохранений, сделанная лаунчером.</value></data>
+  <data name="Sheet_Saves_Backups_few" xml:space="preserve"><value>Также в вашей точке возврата сохранены {0} резервные копии сохранений, сделанные лаунчером.</value></data>
+  <data name="Sheet_Saves_Backups_many" xml:space="preserve"><value>Также в вашей точке возврата сохранено {0} резервных копий сохранений, сделанных лаунчером.</value></data>
+  <data name="Sheet_Launch_Heading" xml:space="preserve"><value>КАК ЗАПУСТИТЬ ИГРУ</value></data>
+  <data name="Sheet_Launch_Normal" xml:space="preserve"><value>Запускайте игру так, как обычно.</value></data>
+  <data name="Sheet_TurnedOff_Heading" xml:space="preserve"><value>ВЫКЛЮЧЕННЫЕ МОДЫ</value></data>
+  <data name="Sheet_TurnedOff_Count_one" xml:space="preserve"><value>626 выключил {0} мод.</value></data>
+  <data name="Sheet_TurnedOff_Count_few" xml:space="preserve"><value>626 выключил {0} мода.</value></data>
+  <data name="Sheet_TurnedOff_Count_many" xml:space="preserve"><value>626 выключил {0} модов.</value></data>
+  <data name="Sheet_TurnedOff_InData" xml:space="preserve"><value>На хранении в папке данных игры (всего {0}):</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_one" xml:space="preserve"><value>Это также скопировано в вашу точку возврата, поэтому восстановление сработает из этой папки, а если ее уже нет, то из точки возврата.</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_few" xml:space="preserve"><value>Копия каждого из них тоже сохранена в вашей точке возврата, поэтому восстановление сработает из этой папки, а если ее уже нет, то из точки возврата.</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_many" xml:space="preserve"><value>Копия каждого из них тоже сохранена в вашей точке возврата, поэтому восстановление сработает из этой папки, а если ее уже нет, то из точки возврата.</value></data>
+  <data name="Sheet_TurnedOff_CopiedSome" xml:space="preserve"><value>Для {0} из них копия сохранена в вашей точке возврата. Сохраните эту папку до восстановления: в ней единственная копия остальных {1}.</value></data>
+  <data name="Sheet_TurnedOff_CopiedNone" xml:space="preserve"><value>Сохраните эту папку до восстановления: они лежат в ней.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_one" xml:space="preserve"><value>{0} DLL-файл загрузчика отложен в папку игры _626\vanilla-proxy.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_few" xml:space="preserve"><value>{0} DLL-файла загрузчика отложены в папку игры _626\vanilla-proxy.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_many" xml:space="preserve"><value>{0} DLL-файлов загрузчика отложено в папку игры _626\vanilla-proxy.</value></data>
+  <data name="Sheet_TurnedOff_InConfig" xml:space="preserve"><value>Выключено в файле конфигурации Mod Engine 2: {0}.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_one" xml:space="preserve"><value>Восстановление этой конфигурации снова включит ровно {0} выключенный мод.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_few" xml:space="preserve"><value>Восстановление этой конфигурации снова включит ровно эти {0} мода.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_many" xml:space="preserve"><value>Восстановление этой конфигурации снова включит ровно эти {0} модов.</value></data>
+  <data name="Sheet_TurnedOff_Skip" xml:space="preserve"><value>626 не удалось выключить {0}, поэтому мод по-прежнему активен. {1}</value></data>
+  <data name="Sheet_Moved_Heading" xml:space="preserve"><value>ТАКЖЕ ПЕРЕМЕЩЕНО В ВАШУ ТОЧКУ ВОЗВРАТА</value></data>
+  <data name="Sheet_Moved_Body_one" xml:space="preserve"><value>{0} другой файл в папках модов игры (отдельные скрипты, плагины, сопутствующие файлы, не относящиеся ни к одной строке мода) перемещен в вашу точку возврата. Восстановление вернет перемещенное на место.</value></data>
+  <data name="Sheet_Moved_Body_few" xml:space="preserve"><value>{0} других файла в папках модов игры (отдельные скрипты, плагины, сопутствующие файлы, не относящиеся ни к одной строке мода) перемещены в вашу точку возврата. При восстановлении они вернутся на место.</value></data>
+  <data name="Sheet_Moved_Body_many" xml:space="preserve"><value>{0} других файлов в папках модов игры (отдельные скрипты, плагины, сопутствующие файлы, не относящиеся ни к одной строке мода) перемещены в вашу точку возврата. При восстановлении они вернутся на место.</value></data>
+  <data name="Sheet_StillInPlace_Heading" xml:space="preserve"><value>ПО-ПРЕЖНЕМУ НА МЕСТЕ</value></data>
+  <data name="Sheet_StillInPlace_Item" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Mods_HeadingSplit" xml:space="preserve"><value>ВАШИ МОДЫ</value></data>
+  <data name="Sheet_Mods_HeadingKept" xml:space="preserve"><value>ВАШИ МОДЫ (СОХРАНЕНЫ, ВЫКЛЮЧЕНЫ)</value></data>
+  <data name="Sheet_Mods_HeadingInstalled" xml:space="preserve"><value>ЧТО ВСЕ ЕЩЕ УСТАНОВЛЕНО</value></data>
+  <data name="Sheet_Frameworks_None" xml:space="preserve"><value>Фреймворки:  (нет)</value></data>
+  <data name="Sheet_Frameworks_List" xml:space="preserve"><value>Фреймворки:  {0}</value></data>
+  <data name="Sheet_Mod_NoSource" xml:space="preserve"><value>{0} — источник не записан — установлен вручную; вам придется найти его снова</value></data>
+  <data name="Sheet_Mod_LikelySource" xml:space="preserve"><value>{0} — вероятный источник: {1}</value></data>
+  <data name="Sheet_Mod_LikelySourceDated" xml:space="preserve"><value>{0} — вероятный источник: {1}   (установлен {2})</value></data>
+  <data name="Sheet_Mod_Source" xml:space="preserve"><value>{0} — источник: {1}</value></data>
+  <data name="Sheet_Mod_SourceDated" xml:space="preserve"><value>{0} — источник: {1}   (установлен {2})</value></data>
+  <data name="Sheet_Mod_WithNote" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Group_TurnedOff" xml:space="preserve"><value>Выключены 626 (при восстановлении они снова включатся) ({0}):</value></data>
+  <data name="Sheet_Group_StillActive" xml:space="preserve"><value>Остаются включенными (626 оставил их включенными) ({0}):</value></data>
+  <data name="Sheet_Group_LeftAlone" xml:space="preserve"><value>Не тронуты (626 их не касался) ({0}):</value></data>
+  <data name="Sheet_Group_AlreadyOff" xml:space="preserve"><value>Были выключены еще до сброса ({0}):</value></data>
+  <data name="Sheet_Group_Other" xml:space="preserve"><value>Другие моды ({0}):</value></data>
+  <data name="Sheet_Mods_ListKept" xml:space="preserve"><value>Моды ({0}), с указанием, где найти каждый снова:</value></data>
+  <data name="Sheet_Mods_List" xml:space="preserve"><value>Моды ({0}):</value></data>
+  <data name="Sheet_Owned" xml:space="preserve"><value>Под управлением {0} ({1}): {2} — наведите в них порядок в {0}.</value></data>
+  <data name="Sheet_Restore_Heading" xml:space="preserve"><value>КАК ВОССТАНОВИТЬ ЭТУ КОНФИГУРАЦИЮ</value></data>
+  <data name="Sheet_Restore_How" xml:space="preserve"><value>Откройте 626 Mod Launcher и выберите «Восстановить предыдущую конфигурацию» или
+Настройки -&gt; Точки возврата.</value></data>
+  <data name="RestorePoint_NameNotPlain" xml:space="preserve"><value>Не удалось сохранить точку возврата: имя точки возврата не является простым именем.</value></data>
+  <data name="RestorePoint_GameNotFound" xml:space="preserve"><value>Не удалось найти игру «{0}», чтобы сохранить точку возврата.</value></data>
+  <data name="RestorePoint_ResetUnfinished" xml:space="preserve"><value>Сброс не завершился. Сначала разберитесь с ним, затем 626 сможет сохранить точку возврата.</value></data>
+  <data name="RestorePoint_DriveUnavailable" xml:space="preserve"><value>Диск игры {0} недоступен, поэтому 626 не смог сохранить точку возврата.</value></data>
+  <data name="RestorePoint_IdNotUsable" xml:space="preserve"><value>Не удалось сохранить точку возврата для {0}: идентификатор игры нельзя использовать в имени.</value></data>
+  <data name="RestorePoint_AlreadyExists" xml:space="preserve"><value>Точка возврата с именем {0} уже существует, поэтому 626 не стал сохранять еще одну.</value></data>
+  <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>Недостаточно свободного места: нужно ~{0} ГБ, доступно {1} ГБ на диске {2}.</value></data>
+  <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>Не удалось сохранить точку возврата для {0}: {1}</value></data>
+  <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>Папка архива точки возврата уже не пуста: «{0}». Для сохранения нужна новая папка.</value></data>
+  <data name="SafeClear_VerifyRunningFailed" xml:space="preserve"><value>Не удалось проверить, запущена ли игра {0}, — закройте ее и попробуйте снова.</value></data>
+  <data name="SafeClear_CloseGame" xml:space="preserve"><value>Закройте {0}, прежде чем сбрасывать лаунчер.</value></data>
+  <data name="SafeClear_DriveUnavailable" xml:space="preserve"><value>Диск игры {0} недоступен — подключите его и попробуйте снова.</value></data>
+  <data name="SafeClear_StillActive" xml:space="preserve"><value>{0}: «{1}» — по-прежнему активно: {2}</value></data>
+  <data name="SafeClear_CopyFailed" xml:space="preserve"><value>{0}: не удалось скопировать выключенные моды в точку возврата ({1}).</value></data>
+  <data name="SafeClear_StillHeld" xml:space="preserve"><value>Они по-прежнему хранятся в {0}; не удаляйте эту папку, пока не выполните восстановление.</value></data>
+  <data name="SafeClear_CopiedRecordNotSaved" xml:space="preserve"><value>{0}: не удалось сохранить запись точки возврата о скопированных модах ({1}).</value></data>
+  <data name="SafeClear_RecordNotUpdated" xml:space="preserve"><value>{0}: не удалось обновить запись точки возврата ({1}).</value></data>
+  <data name="SafeClear_RemainderUnreadable" xml:space="preserve"><value>{0}: 626 не смог прочитать папки модов, чтобы убрать то, что в них осталось ({1}). Больше ничего не перемещено.</value></data>
+  <data name="SafeClear_RemainderRecordNotSaved" xml:space="preserve"><value>{0}: не удалось сохранить запись точки возврата о файлах, оставшихся в папках модов ({1}), поэтому 626 оставил их на месте.</value></data>
+  <data name="SafeClear_FilesStayed_one" xml:space="preserve"><value>{1}: {0} файл в папках модов остался на месте (переместить не удалось), например {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_few" xml:space="preserve"><value>{1}: не удалось переместить {0} файла в папках модов, они остались на месте, например {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_many" xml:space="preserve"><value>{1}: не удалось переместить {0} файлов в папках модов, они остались на месте, например {2} ({3}).</value></data>
+  <data name="SafeClear_Summary_ResetComplete" xml:space="preserve"><value>Сброс завершен.</value></data>
+  <data name="SafeClear_Summary_NoRestorePoint" xml:space="preserve"><value>Точка возврата не создана.</value></data>
+  <data name="SafeClear_Summary_SavedAt" xml:space="preserve"><value>Сохранена точка возврата от {0}. Она находится в разделе Настройки → Точки возврата.</value></data>
+  <data name="SafeClear_Summary_Saved" xml:space="preserve"><value>Точка возврата сохранена. Она находится в разделе Настройки → Точки возврата.</value></data>
+  <data name="SafeClear_Summary_Note" xml:space="preserve"><value>Примечание: {0}</value></data>
+  <data name="SafeClear_Summary_RestoredHeading" xml:space="preserve"><value>Ваша конфигурация восстановлена. Кое-что требует внимания:</value></data>
+  <data name="SafeClear_Summary_Bullet" xml:space="preserve"><value>- {0}</value></data>
+  <data name="RestorePoint_Validate_NoManifest" xml:space="preserve"><value>Манифест не найден — точка возврата неполная или отсутствует.</value></data>
+  <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>Точка возврата неполная (Безопасное снятие модов не закончило ее запечатывать).</value></data>
+  <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>Точка возврата использует более новый формат (схема {0} &gt; поддерживается {1}) — обновите лаунчер.</value></data>
+  <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>Некоторые игры перемещены после создания этой точки возврата — сначала разрешите конфликты.</value></data>
+  <data name="RestorePoint_Restore_FinishFailed" xml:space="preserve"><value>626 не смог до конца восстановить вашу конфигурацию: {0} Часть ее, возможно, уже возвращена. В точке возврата ничего не изменено, поэтому вы можете попробовать восстановить ее снова.</value></data>
+  <data name="Engine_Replay_EscapesGameFolder" xml:space="preserve"><value>Восстановление отклонено: «{0}» выходит за пределы папки игры.</value></data>
+  <data name="Engine_Replay_FrameworkEscapesRoot" xml:space="preserve"><value>Восстановление отклонено: файл фреймворка «{0}» выходит за пределы корня установки.</value></data>
+  <data name="Engine_Replay_ChecksumMismatch" xml:space="preserve"><value>Контрольная сумма восстановления не совпала для «{0}».</value></data>
+  <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>Проверка восстановления не пройдена при копировании «{0}».</value></data>
+  <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>Проверка восстановления не пройдена при копировании файла фреймворка «{0}».</value></data>
+  <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: нет в восстановленном списке игр — пропущено.</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_one" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_few" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_many" xml:space="preserve"><value>{1} и еще {0}</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_one" xml:space="preserve"><value>{1}: {2} — не возвращено на место: {3}</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_few" xml:space="preserve"><value>{1}: {2} — не возвращены на место: {3}</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_many" xml:space="preserve"><value>{1}: {2} — не возвращены на место: {3}</value></data>
+  <data name="RestorePoint_Restore_Recovered" xml:space="preserve"><value>{0}: «{1}» — выключение было прервано на полпути; теперь снова включено.</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_one" xml:space="preserve"><value>{1}: {2} — не включено обратно: {3}</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_few" xml:space="preserve"><value>{1}: {2} — не включены обратно: {3}</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_many" xml:space="preserve"><value>{1}: {2} — не включены обратно: {3}</value></data>
+  <data name="RestorePoint_Kind_ResetUnfinished" xml:space="preserve"><value>Сброс не завершился. Сначала разберитесь с ним, затем 626 сможет восстановить этот снимок.</value></data>
+  <data name="RestorePoint_Kind_NotSingleGame" xml:space="preserve"><value>Этот снимок относится не к одной игре, поэтому 626 не может его восстановить.</value></data>
+  <data name="RestorePoint_Kind_FilesMissing" xml:space="preserve"><value>Файлы этого снимка отсутствуют, поэтому ничего не восстановлено.</value></data>
+  <data name="RestorePoint_Kind_GameMoved" xml:space="preserve"><value>Игра {0} перемещена после этого снимка, поэтому 626 не стал ее восстанавливать.</value></data>
+  <data name="RestorePoint_Kind_NotInLibrary" xml:space="preserve"><value>Игры {0} больше нет в вашей библиотеке, поэтому 626 не может восстановить ее снимок.</value></data>
+  <data name="RestorePoint_Kind_VerifyRunningFailed" xml:space="preserve"><value>Не удалось проверить, запущена ли игра {0}. Закройте ее и попробуйте снова.</value></data>
+  <data name="RestorePoint_Kind_CloseGame" xml:space="preserve"><value>Закройте {0}, прежде чем восстанавливать снимок этой игры.</value></data>
+  <data name="RestorePoint_Kind_CantRestoreSafely" xml:space="preserve"><value>Этот снимок нельзя безопасно восстановить: {0} Ничего не изменено.</value></data>
+  <data name="RestorePoint_Kind_SnapshotFirstFailed" xml:space="preserve"><value>Не удалось сначала сохранить вашу текущую конфигурацию, поэтому ничего не восстановлено. {0}</value></data>
+  <data name="RestorePoint_Kind_NoteFailed" xml:space="preserve"><value>Не удалось заранее записать сведения о восстановлении, поэтому ничего не восстановлено. {0} Ваша конфигурация до этого сохранена как {1}.</value></data>
+  <data name="RestorePoint_Kind_FinishFailed" xml:space="preserve"><value>626 не смог завершить восстановление: {0} Ваша конфигурация до него сохранена как {1}; восстановите ее, чтобы вернуться к тому, что было.</value></data>
+  <data name="RestorePoint_Kind_NoteLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="RestorePoint_Kind_UndoSaved" xml:space="preserve"><value>Ваша конфигурация до этого восстановления сохранена как {0}. Восстановите ее, чтобы вернуться.</value></data>
+  <data name="RestorePoint_Prune_Removed_one" xml:space="preserve"><value>{1}: удален {0} старый снимок для отмены (оставлены самые новые: {2}).</value></data>
+  <data name="RestorePoint_Prune_Removed_few" xml:space="preserve"><value>{1}: удалено {0} старых снимка для отмены (оставлены самые новые: {2}).</value></data>
+  <data name="RestorePoint_Prune_Removed_many" xml:space="preserve"><value>{1}: удалено {0} старых снимков для отмены (оставлены самые новые: {2}).</value></data>
+  <data name="RestorePoint_Prune_Stuck_one" xml:space="preserve"><value>{1}: не удалось полностью удалить {0} старый снимок для отмены: {2}. 626 попробует еще раз позже.</value></data>
+  <data name="RestorePoint_Prune_Stuck_few" xml:space="preserve"><value>{1}: не удалось полностью удалить {0} старых снимка для отмены: {2}. 626 попробует еще раз позже.</value></data>
+  <data name="RestorePoint_Prune_Stuck_many" xml:space="preserve"><value>{1}: не удалось полностью удалить {0} старых снимков для отмены: {2}. 626 попробует еще раз позже.</value></data>
+  <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>Сброс, начатый более новой версией 626, не завершился. Его точка возврата полная, но эта версия не может ее прочитать. Обновите 626, чтобы восстановить ее. Ничего не удалено.</value></data>
+  <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>Нажмите «Понятно», чтобы убрать это напоминание. Исчезнет только напоминание: точка возврата останется на месте, и более новая версия 626 по-прежнему сможет ее восстановить.</value></data>
+  <data name="RestorePoint_Kind_NameNotPlain" xml:space="preserve"><value>Не удалось восстановить: имя точки возврата не является простым именем.</value></data>
+  <data name="RestorePoint_Journal_Message" xml:space="preserve"><value>626 был закрыт посреди восстановления снимка игры {0} от {1}. Часть файлов может быть из снимка, а часть — из состояния до него. Чтобы отменить это, восстановите «{2}» в Настройках, в разделе «Точки возврата».</value></data>
+  <data name="RestorePoint_Journal_Acknowledge" xml:space="preserve"><value>Нажмите «Понятно», чтобы убрать это напоминание. Исчезнет только напоминание: снимок останется на месте, и ничего не будет восстановлено за вас.</value></data>
+  <data name="VanillaLaunch_RowFailed" xml:space="preserve"><value>{0}: {1}.</value></data>
+  <data name="Vanilla_StuckAfterFailure" xml:space="preserve"><value>{0} Эти моды не вернулись и по-прежнему отложены: {1}.</value></data>
+  <data name="Shape_Leftover_one" xml:space="preserve"><value>Собственная папка «{1}» записи игры содержит {0} файл, который лаунчер больше не читает.</value></data>
+  <data name="Shape_Leftover_few" xml:space="preserve"><value>Собственная папка «{1}» записи игры содержит {0} файла, которые лаунчер больше не читает.</value></data>
+  <data name="Shape_Leftover_many" xml:space="preserve"><value>Собственная папка «{1}» записи игры содержит {0} файлов, которые лаунчер больше не читает.</value></data>
+  <data name="Shape_MissingDeclared" xml:space="preserve"><value>Объявленного расположения модов «{0}» нет на диске ({1}).</value></data>
+  <data name="Shape_MissingDeclaredCorrected" xml:space="preserve"><value>Определение игры исправило его: раньше было «{0}».</value></data>
+  <data name="Shape_MissingDerived" xml:space="preserve"><value>Собственной папки «{0}» лаунчера нет на диске ({1}) — запись игры ее не объявляет, и этого не требуется.</value></data>
+  <data name="Shape_PlayFolder" xml:space="preserve"><value>Моды ищутся в папке запуска «{0}», а не в корне игры — пути, указанные относительно корня, будут выглядеть неверно.</value></data>
+  <data name="Shape_LoaderPresent" xml:space="preserve"><value>Загрузчик на месте: {0} — соседние моды загружаются из его папки, которую не нужно объявлять в записи игры.</value></data>
+  <data name="Shape_LoaderChecked" xml:space="preserve"><value>Пользователь отметил загрузчики как проверенные для этой сборки.</value></data>
+  <data name="Shape_NoMods" xml:space="preserve"><value>Для этой игры моды не обнаружены.</value></data>
+  <data name="Shape_AllDisabled_one" xml:space="preserve"><value>{0} мод зарегистрирован, но сейчас не размещен на диске — выключен и отложен в сторону. Это не то же самое, что отсутствие модов, и ничего не потеряно: при включении файлы мода вернутся на место.</value></data>
+  <data name="Shape_AllDisabled_few" xml:space="preserve"><value>{0} мода зарегистрированы, и ни один сейчас не размещен на диске — все они выключены и отложены в сторону. Это не то же самое, что отсутствие модов, и ничего не потеряно: если включить любой из них, его файлы вернутся на место.</value></data>
+  <data name="Shape_AllDisabled_many" xml:space="preserve"><value>{0} модов зарегистрировано, и ни один сейчас не размещен на диске — все они выключены и отложены в сторону. Это не то же самое, что отсутствие модов, и ничего не потеряно: если включить любой из них, его файлы вернутся на место.</value></data>
+  <data name="Shape_Aligned" xml:space="preserve"><value>Моды лежат там, где указано в записи игры.</value></data>
+  <data name="Shape_Partial" xml:space="preserve"><value>Некоторые моды находятся вне всех объявленных расположений.</value></data>
+  <data name="Shape_Drift_ModEngine2_one" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — {0} файл найден каналом конфигурации Mod Engine 2. Это расхождение, а не повреждение: мод загружается как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_ModEngine2_few" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файла найдены каналом конфигурации Mod Engine 2. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_ModEngine2_many" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файлов найдены каналом конфигурации Mod Engine 2. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_DirectInject_one" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — {0} файл найден каналом direct-inject. Это расхождение, а не повреждение: мод загружается как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_DirectInject_few" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файла найдены каналом direct-inject. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_DirectInject_many" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файлов найдены каналом direct-inject. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_LooseRoot_one" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — {0} файл найден каналом loose-root. Это расхождение, а не повреждение: мод загружается как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_LooseRoot_few" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файла найдены каналом loose-root. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_LooseRoot_many" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файлов найдены каналом loose-root. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_Scanner_one" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — {0} файл найден каналом сканера. Это расхождение, а не повреждение: мод загружается как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_Scanner_few" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файла найдены каналом сканера. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="Shape_Drift_Scanner_many" xml:space="preserve"><value>Ни один мод не находится в объявленном расположении — все {0} файлов найдены каналом сканера. Это расхождение, а не повреждение: моды загружаются как обычно, просто запись игры описывает механизм, которым эта установка не пользуется.</value></data>
+  <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0} ({1}, {2}) старше исполняемого файла игры ({3}, {4}). После патча игры {5} обычно требует нового релиза: если игра получила патч с тех пор, как вы его установили, обновите его перед запуском ({6}).</value></data>
+  <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0} ({1}, {2}) старше исполняемого файла игры ({3}, {4}). После патча игры {5} обычно требует нового релиза: если игра получила патч с тех пор, как вы его установили, обновите его перед запуском.</value></data>
+  <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — загрузчик модов</value></data>
+  <data name="Adoption_Headline_InertTitled" xml:space="preserve"><value>{0} — {1} (загружено, но не установлено)</value></data>
+  <data name="Adoption_Headline_Inert" xml:space="preserve"><value>{0} — загружено, но не установлено</value></data>
+  <data name="Adoption_Headline_Titled" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Adoption_Headline_Unidentified" xml:space="preserve"><value>{0} — не определено</value></data>
+  <data name="Adoption_Detail_Loader" xml:space="preserve"><value>Найдено здесь: {0}. Это загрузчик, на котором работают другие моды, а не сам мод. Под этим именем файла поставляются разные загрузчики, поэтому по одному файлу его не определить.</value></data>
+  <data name="Adoption_Detail_Inert" xml:space="preserve"><value>Найдено здесь: {0}. Это загруженный файл, а не установленный мод: в папке игры от него ничего нет. Принятие в 626 определяет уже установленные моды, поэтому здесь оно не поможет. Перетащите файл на окно, чтобы установить его, и он появится в списке.</value></data>
+  <data name="Adoption_Detail_AlreadyNamed" xml:space="preserve"><value>Найдено здесь: {0}. Уже определено, добавлять нечего.</value></data>
+  <data name="Adoption_Detail_Md5" xml:space="preserve"><value>Точное совпадение по хешу файла. {0}</value></data>
+  <data name="Adoption_Detail_NameByAuthor" xml:space="preserve"><value>Совпадение по названию · автор: {0}. {1}</value></data>
+  <data name="Adoption_Detail_Name" xml:space="preserve"><value>Совпадение по названию. {0}</value></data>
+  <data name="Adoption_Detail_Default" xml:space="preserve"><value>Найдено здесь: {0}. Примите его в 626, чтобы всё равно управлять им.</value></data>
+  <data name="Adoption_NameSearchAgrees" xml:space="preserve"><value>Поиск по названию дает тот же результат.</value></data>
+  <data name="Adoption_NameSearchDisagrees" xml:space="preserve"><value>Поиск по названию предложил вместо этого {0}. Этот вариант есть в списке ниже, если хотите выбрать его.</value></data>
+  <data name="Adoption_Covered_Md5" xml:space="preserve"><value>Уже определено совпадением по хешу файла выше ({0}). Действует, только если вы снимете с него отметку.</value></data>
+  <data name="Adoption_Covered_Match" xml:space="preserve"><value>Уже определено совпадением выше ({0}). Действует, только если вы снимете с него отметку.</value></data>
+  <data name="NameSearch_RateLimited" xml:space="preserve"><value>Nexus ограничил частоту запросов для поиска по названию после {0} из {1} находок без названия, поэтому остальные показаны как неопределенные. Попробуйте «Определить мои моды…» позже.</value></data>
+  <data name="NameSearch_Stopped" xml:space="preserve"><value>Поиск по названию остановлен после {0} из {1} находок без названия; остальные показаны как неопределенные.</value></data>
+  <data name="NameSearch_SearchedAuto" xml:space="preserve"><value>Выполнен поиск на Nexus по названию для {0} из {1} находок без названия; «Определить мои моды…» ищет больше.</value></data>
+  <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>Выполнен поиск на Nexus по названию для первых {0} из {1} находок без названия; остальные показаны как неопределенные.</value></data>
+  <data name="NameSearch_Failed_one" xml:space="preserve"><value>Для {0} находки не удалось выполнить поиск, потому что Nexus не ответил вовремя.</value></data>
+  <data name="NameSearch_Failed_few" xml:space="preserve"><value>Для {0} находок не удалось выполнить поиск, потому что Nexus не ответил вовремя.</value></data>
+  <data name="NameSearch_Failed_many" xml:space="preserve"><value>Для {0} находок не удалось выполнить поиск, потому что Nexus не ответил вовремя.</value></data>
+  <data name="Identify_ModCount_one" xml:space="preserve"><value>{0:N0} мод</value></data>
+  <data name="Identify_ModCount_few" xml:space="preserve"><value>{0:N0} мода</value></data>
+  <data name="Identify_ModCount_many" xml:space="preserve"><value>{0:N0} модов</value></data>
+  <data name="Identify_DoneAdopted" xml:space="preserve"><value>Принято: {0}.</value></data>
+  <data name="Identify_DoneNamed" xml:space="preserve"><value>Названо: {0}.</value></data>
+  <data name="Identify_DoneFilled" xml:space="preserve"><value>Данные заполнены: {0}.</value></data>
+  <data name="Identify_DoneAdoptedNamed" xml:space="preserve"><value>Принято: {0}, названо: {1}.</value></data>
+  <data name="Identify_DoneAdoptedFilled" xml:space="preserve"><value>Принято: {0}, данные заполнены: {1}.</value></data>
+  <data name="Identify_DoneNamedFilled" xml:space="preserve"><value>Названо: {0}, данные заполнены: {1}.</value></data>
+  <data name="Identify_DoneAll" xml:space="preserve"><value>Принято: {0}, названо: {1}, данные заполнены: {2}.</value></data>
+  <data name="Identify_StoppedNothing" xml:space="preserve"><value>Остановлено. Ничего не изменено.</value></data>
+  <data name="Identify_NothingChanged" xml:space="preserve"><value>Ничего не изменено.</value></data>
+  <data name="Identify_FilesNotMoved" xml:space="preserve"><value>Ваши файлы не перемещались.</value></data>
+  <data name="Identify_StoppedEarly" xml:space="preserve"><value>Остановлено раньше времени — запустите снова, чтобы обработать остальное.</value></data>
+  <data name="Identify_DroppedNameMatches_one" xml:space="preserve"><value>{0} совпадение по названию пропущено — мод уже получил название раньше в этом запуске.</value></data>
+  <data name="Identify_DroppedNameMatches_few" xml:space="preserve"><value>{0} совпадения по названию пропущены — эти моды уже получили названия раньше в этом запуске.</value></data>
+  <data name="Identify_DroppedNameMatches_many" xml:space="preserve"><value>{0} совпадений по названию пропущено — эти моды уже получили названия раньше в этом запуске.</value></data>
+  <data name="Identify_Downloads_Capped_one" xml:space="preserve"><value>Проверено первых {1} из {0} архива в этой папке загрузок — таков лимит на поиск по хешам в Nexus за один запуск. Укажите папку поменьше, чтобы проверить остальные.</value></data>
+  <data name="Identify_Downloads_Capped_few" xml:space="preserve"><value>Проверено первых {1} из {0} архивов в этой папке загрузок — таков лимит на поиск по хешам в Nexus за один запуск. Укажите папку поменьше, чтобы проверить остальные.</value></data>
+  <data name="Identify_Downloads_Capped_many" xml:space="preserve"><value>Проверено первых {1} из {0} архивов в этой папке загрузок — таков лимит на поиск по хешам в Nexus за один запуск. Укажите папку поменьше, чтобы проверить остальные.</value></data>
+  <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>Ничего из этого не совпало с Nexus.</value></data>
+  <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Ничего в этой папке загрузок не совпало с Nexus — нужны ОРИГИНАЛЬНЫЕ скачанные архивы для этой игры.</value></data>
+  <data name="Saves_WorldFolderExists" xml:space="preserve"><value>Папка мира с именем {0} уже существует.</value></data>
+  <data name="Saves_SnapshotOtherWorld" xml:space="preserve"><value>Этот снимок относится к другому миру ({0}). Его восстановление здесь заменило бы {1} чужим миром.</value></data>
+  <data name="Saves_Role_Joined" xml:space="preserve"><value>Чужой мир — только ваш персонаж</value></data>
+  <data name="Saves_Role_Started_one" xml:space="preserve"><value>Это начали вы — здесь играл {0} персонаж</value></data>
+  <data name="Saves_Role_Started_few" xml:space="preserve"><value>Это начали вы — здесь играли {0} персонажа</value></data>
+  <data name="Saves_Role_Started_many" xml:space="preserve"><value>Это начали вы — здесь играли {0} персонажей</value></data>
+  <data name="Saves_Role_StartedOne" xml:space="preserve"><value>Это начали вы — здесь играл 1 персонаж</value></data>
+  <data name="Saves_Role_Caveat" xml:space="preserve"><value>Palworld не показывает такой мир в списке: вы заходите в него, подключившись к хосту.</value></data>
+  <data name="Saves_CloneExists" xml:space="preserve"><value>Сохранение типа {0} уже существует ({1}). Если хотите заменить его, сначала сделайте снимок.</value></data>
+  <data name="Saves_SnapshotOtherFolder" xml:space="preserve"><value>Этот снимок сделан с {0}, а не с {1}. Если восстановить его здесь, эта папка опустеет и заполнится содержимым другой папки. Ничего не изменено.</value></data>
+  <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>Похоже, этот снимок сделан с папки выше {0}: внутри него лежит {1}. Если восстановить его здесь, эта папка опустеет, а содержимое распакуется на один уровень глубже, чем нужно. Ничего не изменено.</value></data>
+  <data name="SaveWrite_EaNotice" xml:space="preserve"><value>Только резервные копии. Сохранения этой игры синхронизируются с облаком EA, поэтому лаунчер пока не записывает в них.</value></data>
+  <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>Ничего не изменено.</value></data>
+  <data name="Palworld_NoMetaFile" xml:space="preserve"><value>В этом мире нет LevelMeta.sav, поэтому Palworld не может показать его имя. Для мира, который размещает кто-то другой, это нормально.</value></data>
+  <data name="Palworld_NoNameFound" xml:space="preserve"><value>Не удалось найти имя мира в этом сохранении. Возможно, Palworld изменил формат — ничего не записано.</value></data>
+  <data name="Palworld_NameBlank" xml:space="preserve"><value>Имя мира не может быть пустым.</value></data>
+  <data name="Palworld_NameControlChars" xml:space="preserve"><value>Имя мира не может содержать управляющие символы.</value></data>
+  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>Имя занимает {0} байт, а в этом мире для него отведено не более {1} байт. Palworld хранит имя в фиксированном месте внутри сохранения, поэтому новое имя должно в него поместиться.</value></data>
+  <data name="Palworld_NameTooLong_few" xml:space="preserve"><value>Имя занимает {0} байта, а в этом мире для него отведено не более {1} байт. Palworld хранит имя в фиксированном месте внутри сохранения, поэтому новое имя должно в него поместиться.</value></data>
+  <data name="Palworld_NameTooLong_many" xml:space="preserve"><value>Имя занимает {0} байт, а в этом мире для него отведено не более {1} байт. Palworld хранит имя в фиксированном месте внутри сохранения, поэтому новое имя должно в него поместиться.</value></data>
+  <data name="Saves_Summary_Worlds_one" xml:space="preserve"><value>{0} мир, {1}</value></data>
+  <data name="Saves_Summary_Worlds_few" xml:space="preserve"><value>{0} мира, {1}</value></data>
+  <data name="Saves_Summary_Worlds_many" xml:space="preserve"><value>{0} миров, {1}</value></data>
+  <data name="Saves_Summary_Files_one" xml:space="preserve"><value>{0} файл сохранения, {1}</value></data>
+  <data name="Saves_Summary_Files_few" xml:space="preserve"><value>{0} файла сохранения, {1}</value></data>
+  <data name="Saves_Summary_Files_many" xml:space="preserve"><value>{0} файлов сохранения, {1}</value></data>
+  <data name="Saves_Summary_Empty" xml:space="preserve"><value>пустая папка сохранений</value></data>
+  <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>Для этой игры папка сохранений еще не задана. Задайте ее выше, и снимки смогут ее охватывать.</value></data>
+  <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>Формат сохранений этой игры пока не разбит на отдельные элементы, поэтому показывать здесь нечего. Снимки по-прежнему сохраняют всю папку целиком, вместе с подпапками.</value></data>
+  <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>В этой папке нет файлов сохранений известных для этой игры типов. Проверьте папку выше: снимки все равно охватывают все, что в ней лежит.</value></data>
+  <data name="Bnd4_BufferTooSmall_one" xml:space="preserve"><value>Буфер BND4 слишком мал для заголовка (получен {0} байт, нужно не меньше {1}).</value></data>
+  <data name="Bnd4_BufferTooSmall_few" xml:space="preserve"><value>Буфер BND4 слишком мал для заголовка (получено {0} байта, нужно не меньше {1}).</value></data>
+  <data name="Bnd4_BufferTooSmall_many" xml:space="preserve"><value>Буфер BND4 слишком мал для заголовка (получено {0} байт, нужно не меньше {1}).</value></data>
+  <data name="Bnd4_NotAContainer" xml:space="preserve"><value>Это не контейнер BND4: ожидалась сигнатура «BND4», получено «{0}».</value></data>
+  <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 file_count отрицателен: {0}.</value></data>
+  <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 file_header_offset 0x{0:X} выходит за пределы буфера (длина {1}).</value></data>
+  <data name="Bnd4_EntryTableDoesNotFit" xml:space="preserve"><value>BND4 file_count {0} при шаге 0x{1:X} требует таблицу записей до 0x{2:X}, но буфер занимает всего {3} байт.</value></data>
+  <data name="Bnd4_EntryDataOutside" xml:space="preserve"><value>Диапазон данных записи BND4 {0} (смещение 0x{1:X}, размер 0x{2:X}) выходит за пределы буфера (длина {3}, шаг 0x{4:X}).</value></data>
+  <data name="Bnd4_EntryNotFound" xml:space="preserve"><value>Запись BND4 «{0}» не найдена. Найденные записи: {1}.</value></data>
+  <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4 name_offset 0x{1:X} записи {0} выходит за пределы буфера (длина {2}).</value></data>
+  <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>Имя записи BND4 {0} по адресу 0x{1:X} не завершено нулевым символом в пределах буфера (длина {2}).</value></data>
+  <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>Запись BND4 для раздела заголовка сохранения не найдена. Пробовали «{0}» (текущая версия ER) и «{1}» (до DLC / тестовый файл). Найденные записи: {2}.</value></data>
+  <data name="EldenRing_FileTooSmall_one" xml:space="preserve"><value>Файл сохранения слишком мал ({0} байт), чтобы быть корректным .sl2 для Elden Ring: ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_FileTooSmall_few" xml:space="preserve"><value>Файл сохранения слишком мал ({0} байта), чтобы быть корректным .sl2 для Elden Ring: ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_FileTooSmall_many" xml:space="preserve"><value>Файл сохранения слишком мал ({0} байт), чтобы быть корректным .sl2 для Elden Ring: ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_SlotInactive" xml:space="preserve"><value>Слот {0} неактивен: пустой слот редактировать нельзя. Сначала создайте персонажа в игре.</value></data>
+  <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>Найденное магическое смещение 0x{0:X} выходит за пределы тела слота (размер слота 0x{1:X}). Вероятно, обход GA-items наткнулся на неизвестный тип дескриптора. Сверьте с реальным сохранением.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_one" xml:space="preserve"><value>Проверка после записи: файл слишком мал ({0} байт), ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_few" xml:space="preserve"><value>Проверка после записи: файл слишком мал ({0} байта), ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_many" xml:space="preserve"><value>Проверка после записи: файл слишком мал ({0} байт), ожидалось не меньше {1}.</value></data>
+  <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Проверка после записи: слот {0} не удалось перечитать (MD5 не совпал или все показатели нулевые). Правка применилась некорректно.</value></data>
+  <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Проверка после записи: {0} не совпадает. Записано {1}, прочитано {2}.</value></data>
+  <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Проверка после записи: неожиданное изменение байта в теле слота {0} по смещению 0x{1:X} (было 0x{2:X2}, стало 0x{3:X2}). Запись затронула байты вне маски правки, файл может быть поврежден.</value></data>
+  <data name="Cyberpunk_Level" xml:space="preserve"><value>Уровень {0}</value></data>
+  <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>Уровень {0}  ·  Уличная репутация {1}</value></data>
+  <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>Неполное сохранение</value></data>
+  <data name="Cyberpunk_ProgressIncomplete" xml:space="preserve"><value>{0}  ·  неполное</value></data>
+  <data name="Cyberpunk_Saves_one" xml:space="preserve"><value>{0} сохранение</value></data>
+  <data name="Cyberpunk_Saves_few" xml:space="preserve"><value>{0} сохранения</value></data>
+  <data name="Cyberpunk_Saves_many" xml:space="preserve"><value>{0} сохранений</value></data>
+  <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} сохранение (неполных: {1})</value></data>
+  <data name="Cyberpunk_SavesIncomplete_few" xml:space="preserve"><value>{0} сохранения (неполных: {1})</value></data>
+  <data name="Cyberpunk_SavesIncomplete_many" xml:space="preserve"><value>{0} сохранений (неполных: {1})</value></data>
+  <data name="FrameworkDeps_Note_Ue4ss" xml:space="preserve"><value>Нужен для Lua-модов и Blueprint LogicMods в pak-файлах. Обычным pak-файлам с контентом он не нужен.</value></data>
+  <data name="FrameworkDeps_Note_BepInEx" xml:space="preserve"><value>Загрузчик плагинов для Unity. Нужен для любого .dll-мода в BepInEx/plugins/.</value></data>
+  <data name="FrameworkDeps_Note_Smapi" xml:space="preserve"><value>Загрузчик модов для Stardew Valley. Нужен для любого мода-папки в Mods/ с manifest.json.</value></data>
+  <data name="FrameworkDeps_Note_ModEngine2" xml:space="preserve"><value>Загрузчик модов FromSoft на основе папок. Нужен для модов в папке /mod; для мод-файлов с прямой подменой не нужен.</value></data>
+  <data name="FrameworkDeps_Note_EldenModLoader" xml:space="preserve"><value>Elden Mod Loader: DLL-прокси, через который работают моды ER с прямой подменой (dinput8.dll). Нужен, только если вы используете такой мод без собственного прокси; у Seamless Co-op и ReShade он есть.</value></data>
+  <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Загрузчик модов для Minecraft. Forge ИЛИ Fabric: установите тот, что подходит вашей сборке модов.</value></data>
+  <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0}: есть</value></data>
+  <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0}: отсутствует</value></data>
+  <data name="FrameworkDeps_PartialDescribe" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS загружается вместе с игрой — просто запустите ее как обычно. Отдельного .exe запускать не нужно.</value></data>
+  <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>Горячая перезагрузка Lua-модов в игре: Ctrl + {0}.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>Консоль отладки: включена — она открывается вместе с игрой.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOff" xml:space="preserve"><value>Консоль отладки: выключена — включите параметр ConsoleEnabled в ue4ss/UE4SS-settings.ini, чтобы консоль открывалась.</value></data>
+  <data name="FrameworkUsage_Ue4ssModsPath" xml:space="preserve"><value>Папка для модов: {0}</value></data>
+  <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>Место установки: {0}</value></data>
+  <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>Нет манифеста установки для фреймворка «{0}».</value></data>
+  <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>Не удалось разобрать манифест для «{0}».</value></data>
+  <data name="LoaderIdentity_IsProduct" xml:space="preserve"><value>«{0}» — это {1}.</value></data>
+  <data name="LoaderIdentity_ReShade" xml:space="preserve"><value>ReShade и все дополнения, которые работают поверх него, не загрузятся.</value></data>
+  <data name="LoaderIdentity_DlssEnabler" xml:space="preserve"><value>DLSS и генерация кадров будут недоступны.</value></data>
+  <data name="LoaderIdentity_AsiPlugins" xml:space="preserve"><value>Ни один плагин .asi в папке игры не загрузится.</value></data>
+  <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>Всё, что работает поверх него, перестанет загружаться.</value></data>
+  <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>«{0}» — загрузчик, поверх которого работают другие моды. Под этим именем файла выпускаются разные загрузчики, поэтому 626 не может определить по одному файлу, какой это — всё, что от него зависит, перестанет загружаться.</value></data>
+  <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0} (загрузчик)</value></data>
+  <data name="LoaderIdentity_LabelProduct" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="LoaderIdentity_LabelProductVersion" xml:space="preserve"><value>{0} — {1} {2}</value></data>
+  <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — загрузчик модов</value></data>
+  <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>Windows загружает его в игру при каждом запуске. 626 его не устанавливал: под этим именем файла поставляются разные загрузчики, поэтому по одному файлу назвать его нельзя. Если выключить его, файл откладывается в сторону; моды, которые на нем держатся, перестанут загружаться.</value></data>
+  <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — Windows загружает его в игру при каждом запуске, и на нем держатся установленные здесь моды. 626 его не устанавливал, поэтому обновления для него не отслеживаются. Если выключить его, файл откладывается в сторону; все моды, которым он нужен, перестанут загружаться.</value></data>
+  <data name="BepInEx_DisabledCopyExists" xml:space="preserve"><value>У «{0}» уже есть отключенная копия. Сначала разберитесь с ней.</value></data>
+  <data name="Ue4ss_Desc_BpModLoader" xml:space="preserve"><value>Загружает pak-моды Blueprint (LogicMods). Нужен, чтобы моды на Blueprint загружались. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_BpmlGenericFunctions" xml:space="preserve"><value>Вспомогательная библиотека для Blueprint Mod Loader. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleEnabler" xml:space="preserve"><value>Включает внутриигровую консоль Unreal. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ConsoleCommands" xml:space="preserve"><value>Добавляет дополнительные консольные команды UE4SS. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_CheatManagerEnabler" xml:space="preserve"><value>Включает CheatManager в Unreal, чтобы работали чит-команды. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LineTrace" xml:space="preserve"><value>Инструмент отладки: трассирует линию, чтобы определить объект под прицелом. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_SplitScreen" xml:space="preserve"><value>Включает локальный режим разделенного экрана. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Keybinds" xml:space="preserve"><value>Встроенная в UE4SS регистрация горячих клавиш. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>Инструмент отладки: выгружает данные акторов. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>Профилирует производительность Lua-модов. Входит в состав UE4SS.</value></data>
+  <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>Общая библиотека Lua, которую импортируют другие моды UE4SS — это не отдельный мод.</value></data>
+  <data name="LoadOrder_BethesdaReason" xml:space="preserve"><value>626 упорядочивает плагины через Plugins.txt в Skyrim Special Edition, Fallout 4 и Starfield. В этой игре он не будет их переименовывать, потому что игра перестанет их находить.</value></data>
+  <data name="LoadOrder_IndependentReason" xml:space="preserve"><value>Порядок загрузки не относится к этим модам — они загружаются независимо.</value></data>
+  <data name="LoadOrder_StuckTaken_one" xml:space="preserve"><value>{0} файл имеет префикс порядка загрузки 626, но исходное имя занято; подробности смотрите в статусе.</value></data>
+  <data name="LoadOrder_StuckTaken_few" xml:space="preserve"><value>{0} файла имеют префикс порядка загрузки 626, но их исходные имена заняты; какие именно, смотрите в статусе.</value></data>
+  <data name="LoadOrder_StuckTaken_many" xml:space="preserve"><value>{0} файлов имеют префикс порядка загрузки 626, но их исходные имена заняты; какие именно, смотрите в статусе.</value></data>
+  <data name="LoadOrder_StuckMirror_one" xml:space="preserve"><value>{0} файл имеет префикс порядка загрузки 626, но 626 не может безопасно вернуть исходное имя; подробности смотрите в статусе.</value></data>
+  <data name="LoadOrder_StuckMirror_few" xml:space="preserve"><value>{0} файла имеют префикс порядка загрузки 626, но 626 не может безопасно вернуть им исходные имена; какие именно, смотрите в статусе.</value></data>
+  <data name="LoadOrder_StuckMirror_many" xml:space="preserve"><value>{0} файлов имеют префикс порядка загрузки 626, но 626 не может безопасно вернуть им исходные имена; какие именно, смотрите в статусе.</value></data>
+  <data name="LoadOrder_PrefixPlugins_one" xml:space="preserve"><value>{0} плагин содержит префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_PrefixPlugins_few" xml:space="preserve"><value>{0} плагина содержат префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_PrefixPlugins_many" xml:space="preserve"><value>{0} плагинов содержат префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_one" xml:space="preserve"><value>{0} файл содержит префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_few" xml:space="preserve"><value>{0} файла содержат префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_many" xml:space="preserve"><value>{0} файлов содержат префикс порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_one" xml:space="preserve"><value>Порядок загрузки применен переименованием {0} файла. «Отменить» вернет исходное имя.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_few" xml:space="preserve"><value>Порядок загрузки применен переименованием {0} файлов. «Отменить» вернет исходные имена.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_many" xml:space="preserve"><value>Порядок загрузки применен переименованием {0} файлов. «Отменить» вернет исходные имена.</value></data>
+  <data name="LoadOrder_PrefixRemoved_one" xml:space="preserve"><value>Префикс 626 удален из {0} файла.</value></data>
+  <data name="LoadOrder_PrefixRemoved_few" xml:space="preserve"><value>Префикс 626 удален из {0} файлов.</value></data>
+  <data name="LoadOrder_PrefixRemoved_many" xml:space="preserve"><value>Префикс 626 удален из {0} файлов.</value></data>
+  <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>Ни один файл не содержит префикса порядка загрузки от 626.</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 оставил как есть: {0}.</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 оставил как есть: {0}.</value></data>
+  <data name="LoadOrder_Applied" xml:space="preserve"><value>Порядок загрузки применен.</value></data>
+  <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 не применил порядок загрузки: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>Порядок загрузки применен. 626 оставил этот мод как есть: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>Порядок загрузки применен. 626 оставил эти моды как есть: {0}.</value></data>
+  <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} — обычный плагин, поэтому он загружается после всех мастер-файлов. 626 не поставит его выше {1}.</value></data>
+  <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} требует {1}, поэтому должен загружаться после него. 626 не переместит его выше {1}.</value></data>
+  <data name="PluginsTxt_NoFile" xml:space="preserve"><value>Сначала один раз запустите игру, чтобы она создала список плагинов.</value></data>
+  <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 пока не может внести «{0}» в Plugins.txt: в имени есть символы, кроме обычных английских букв и цифр.</value></data>
+  <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>Сначала закройте {0}. При выходе игра перезаписывает свой список плагинов, и это отменит изменение.</value></data>
+  <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>Сначала закройте игру. При выходе она перезаписывает свой список плагинов, и это отменит изменение.</value></data>
+  <data name="RegistrationChange_IdCannotChange" xml:space="preserve"><value>Идентификатор игры нельзя изменить после регистрации — по нему лаунчер находит выключенные моды, профили и установленные инструменты этой игры. Переименуйте игру: идентификатор останется прежним.</value></data>
+  <data name="RegistrationChange_GameRootRequired" xml:space="preserve"><value>Папка игры обязательна: лаунчер хранит рядом с ней выключенные моды и установленные инструменты этой игры.</value></data>
+  <data name="RegistrationChange_NoFolderAt" xml:space="preserve"><value>Папки {0} не существует.</value></data>
+  <data name="RegistrationChange_ModPathBlank" xml:space="preserve"><value>Папка модов не может быть пустой. Укажите папку для ваших модов относительно папки игры или «.», если они лежат прямо в папке игры.</value></data>
+  <data name="RegistrationChange_EngineChange" xml:space="preserve"><value>Если сменить движок с «{0}» на «{1}», изменится набор значений по умолчанию, с которым сравнивается эта игра, а значит, может измениться и то, дойдут ли до нее будущие обновления определений.</value></data>
+  <data name="RegistrationChange_GameRootNote" xml:space="preserve"><value>Смена папки игры не проверяет заново, как запускается эта игра. Если кнопка «Запустить» перестанет работать, после смены нажмите «Определить заново».</value></data>
+  <data name="DataDirMove_AlreadyLauncherData" xml:space="preserve"><value>В этом месте уже есть данные лаунчера. Сначала переместите или уберите их: после слияния двух папок данных нельзя будет отличить файлы двух игр.</value></data>
+  <data name="DataDirMove_InUse" xml:space="preserve"><value>Один из этих файлов используется, поэтому ничего не перемещено. Закройте игру и все программы, у которых открыта ее папка, и повторите попытку.</value></data>
+  <data name="DataDirMove_NotEnoughSpace" xml:space="preserve"><value>Для перемещения {0} в {1} нужно {2} свободного места, а доступно {3}. Освободите место и повторите попытку.</value></data>
+  <data name="DataDirMove_Mismatch_Missing" xml:space="preserve"><value>Копия не совпала с оригиналом: {0} отсутствует.</value></data>
+  <data name="DataDirMove_Mismatch_DifferentSize" xml:space="preserve"><value>Копия не совпала с оригиналом: у {0} другой размер.</value></data>
+  <data name="DataDirMove_Mismatch_ExtraFiles" xml:space="preserve"><value>Копия не совпала с оригиналом: в копии есть лишние файлы.</value></data>
+  <data name="DataDirMoveJournal_NeedsYou" xml:space="preserve"><value>Изменение папок для {0} было прервано, и данные лаунчера лежат и в {1}, и в {2}. Игра по-прежнему использует {1}. Ничего не перемещено и не удалено. Если нужна копия в {2}, откройте окно «Конфигурация» игры и укажите там эту папку.</value></data>
+  <data name="DataDirMoveJournal_Finished" xml:space="preserve"><value>Прерванное изменение для {0} завершено: данные лаунчера теперь в {1}.</value></data>
+  <data name="RegistrationRepair_Saved" xml:space="preserve"><value>Сохранено.</value></data>
+  <data name="RegistrationRepair_NotSet" xml:space="preserve"><value>не задано</value></data>
+  <data name="RegistrationRepair_SavedOldFolderRemains" xml:space="preserve"><value>Сохранено. Старую папку данных лаунчера {0} не удалось удалить, и она может быть частично удалена; теперь эта игра читает данные из {1}, а эта папка проверена как полная, поэтому проверьте старую папку, прежде чем удалять ее.</value></data>
+  <data name="RegistrationRepair_SaveFailedSourceSurvived" xml:space="preserve"><value>Ваши настройки не удалось сохранить, поэтому в этой игре ничего не изменилось, а ее данные лаунчера по-прежнему лежат в {0}, где игра их и ожидает. Копия в {1} проверена как полная, поэтому сравните обе, прежде чем удалять любую из них.</value></data>
+  <data name="RegistrationRepair_SaveFailedMovedAway" xml:space="preserve"><value>Ваши настройки не удалось сохранить, и данные лаунчера не удалось переместить обратно. Они находятся в {0}; эта игра по-прежнему ожидает их в {1}.</value></data>
+  <data name="RegistrationRepair_Clobbered_NothingMoved" xml:space="preserve"><value>Ваши настройки сохранились, но затем были возвращены обратно чем-то другим, что работало в то же время. Сейчас эта игра значится по пути {0}, а ее данные лаунчера — по пути {1}; вы запрашивали {2} и {3}. Ничего не перемещено. Снова откройте конфигурацию и примените изменение заново.</value></data>
+  <data name="RegistrationRepair_Clobbered_Moved" xml:space="preserve"><value>Ваши настройки сохранились, но затем были возвращены обратно чем-то другим, что работало в то же время. Сейчас эта игра значится по пути {0}, а ее данные лаунчера — по пути {1}; вы запрашивали {2} и {3}. Данные лаунчера этой игры уже перемещены в {4}, поэтому снова откройте конфигурацию и примените изменение заново, прежде чем пользоваться этой игрой.</value></data>
+  <data name="RegistrationRepair_Clobbered_MovedSourceRemains" xml:space="preserve"><value>Ваши настройки сохранились, но затем были возвращены обратно чем-то другим, что работало в то же время. Сейчас эта игра значится по пути {0}, а ее данные лаунчера — по пути {1}; вы запрашивали {2} и {3}. Данные лаунчера этой игры уже перемещены в {4}, поэтому снова откройте конфигурацию и примените изменение заново, прежде чем пользоваться этой игрой. Старую папку {5} не удалось удалить, и она может быть частично удалена; копия в {4} — та, что проверена как полная.</value></data>
+  <data name="RegistryStore_Busy" xml:space="preserve"><value>Другое окно лаунчера сохраняет список игр. Ничего не изменено; повторите попытку.</value></data>
+  <data name="RegistryStore_Unreadable" xml:space="preserve"><value>Не удалось прочитать список игр (games.json), поэтому ничего не изменено. Если вы правили его вручную, проверьте, что это корректный JSON.</value></data>
+  <data name="DamagedFiles_SetAside" xml:space="preserve"><value>626 нашел поврежденный файл {0} и отложил его как {1}. Файл создается заново; старая копия сохранена.</value></data>
+  <data name="DamagedFiles_CouldNotRead" xml:space="preserve"><value>626 не смог прочитать {0}, поэтому не будет перезаписывать его, пока это не получится.</value></data>
+  <data name="EnginePresets_Label_Decima" xml:space="preserve"><value>Decima (файлы в корне)</value></data>
+  <data name="EnginePresets_Label_Custom" xml:space="preserve"><value>Свой (задан вручную)</value></data>
+  <data name="GameDefinition_ExpectedArray" xml:space="preserve"><value>Ожидался JSON-массив профилей.</value></data>
+  <data name="GameDefinition_NotValidJson" xml:space="preserve"><value>Некорректный JSON: {0}</value></data>
+  <data name="GameDefinition_Empty" xml:space="preserve"><value>Пустой профиль.</value></data>
+  <data name="GameDefinition_MissingField" xml:space="preserve"><value>Не хватает обязательного поля: {0}.</value></data>
+  <data name="GameDefinition_UnknownEngine" xml:space="preserve"><value>Неизвестный движок «{0}». Допустимо: {1}.</value></data>
+  <data name="GameDefinition_UnknownSaveRoot" xml:space="preserve"><value>Неизвестный saveRoot «{0}». Допустимо: {1}.</value></data>
+  <data name="GameDefinition_PathMustBeRelative" xml:space="preserve"><value>Путь {0} должен быть относительным (без абсолютного пути, корня диска и «..»): {1}</value></data>
+  <data name="GameDefinition_SteamAppIdDigits" xml:space="preserve"><value>Значение {0} должно состоять только из цифр: {1}</value></data>
+  <data name="LaunchOptions_EldenRing_Title" xml:space="preserve"><value>Онлайн- и офлайн-режим (античит)</value></data>
+  <data name="LaunchOptions_EldenRing_Detail" xml:space="preserve"><value>EasyAntiCheat блокирует файловые моды для Elden Ring. Компромисс: если античит ВКЛЮЧЕН, работает официальный онлайн-мультиплеер, но моды не загружаются; если античит ВЫКЛЮЧЕН, «Играть» запускает игру в офлайн-режиме с загруженными модами. Seamless Co-op — особый случай: в нем есть обход, и он запускает собственный мультиплеер, поэтому Seamless работает в любом случае. Полностью обратимо.</value></data>
+  <data name="LaunchOptions_Ac8_Title" xml:space="preserve"><value>Играть с модами (офлайн, без античита)</value></data>
+  <data name="LaunchOptions_Ac8_Detail" xml:space="preserve"><value>Запускает ACE COMBAT 8 напрямую, офлайн, чтобы моды UE4SS загружались. EasyAntiCheat не работает, поэтому с модами не заходите в онлайн-режимы. «Играть в ванилле» откладывает загрузчик модов и запускает игру через Steam с античитом, для онлайн-игры.</value></data>
+  <data name="LaunchStatus_LaunchedWithMods" xml:space="preserve"><value>Запущено с модами: {0}.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutMods" xml:space="preserve"><value>Запущено без модов: {0}.</value></data>
+  <data name="LaunchStatus_LaunchedWithModsThrough" xml:space="preserve"><value>Запущено с модами через {1}: {0}.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutModsThrough" xml:space="preserve"><value>Запущено без модов через {1}: {0}.</value></data>
+  <data name="LongOperation_Running" xml:space="preserve"><value>{0} уже выполняется — дождитесь завершения или нажмите «Остановить».</value></data>
+  <data name="LongOperation_AnotherRunning" xml:space="preserve"><value>Уже выполняется другая операция — дождитесь ее завершения или нажмите «Остановить».</value></data>
+  <data name="LaunchVerification_ThisLoader" xml:space="preserve"><value>Этот загрузчик</value></data>
+  <data name="LaunchVerification_Loaded" xml:space="preserve"><value>Загрузчик {0} загружен в игре ({1}).</value></data>
+  <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>Этот загрузчик загружен в игре ({0}).</value></data>
+  <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>Загрузчик {0} записал свой журнал во время этого запуска.</value></data>
+  <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>Этот загрузчик записал свой журнал во время этого запуска.</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>Загрузчик {0} не загрузился — в последний раз он работал {1}.</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Этот загрузчик не загрузился — в последний раз он работал {0}.</value></data>
+  <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>Загрузчик {0} не загрузился — его нет среди файлов, которые открыла игра.</value></data>
+  <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>Этот загрузчик не загрузился — его нет среди файлов, которые открыла игра.</value></data>
+  <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Не удалось определить, загрузился ли загрузчик {0}.</value></data>
+  <data name="LaunchVerification_UnknownUnnamed" xml:space="preserve"><value>Не удалось определить, загрузился ли этот загрузчик.</value></data>
+  <data name="LaunchVerification_Started" xml:space="preserve"><value>Запущено: {0}.</value></data>
+  <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>Запущено: {0}. Загрузчик модов загрузился.</value></data>
+  <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>Запущено: {1}. Загрузился {0} загрузчик.</value></data>
+  <data name="LaunchVerification_AllLoaded_few" xml:space="preserve"><value>Запущено: {1}. Загрузились все {0} загрузчика.</value></data>
+  <data name="LaunchVerification_AllLoaded_many" xml:space="preserve"><value>Запущено: {1}. Загрузились все {0} загрузчиков.</value></data>
+  <data name="Transport_FileCount_one" xml:space="preserve"><value>{0:N0} файл</value></data>
+  <data name="Transport_FileCount_few" xml:space="preserve"><value>{0:N0} файла</value></data>
+  <data name="Transport_FileCount_many" xml:space="preserve"><value>{0:N0} файлов</value></data>
+  <data name="ProfileReport_NoGames" xml:space="preserve"><value>В этом архиве нет игр.</value></data>
+  <data name="ProfileReport_Head_one" xml:space="preserve"><value>{0} игра, {1} ({2}).</value></data>
+  <data name="ProfileReport_Head_few" xml:space="preserve"><value>{0} игры, {1} ({2}).</value></data>
+  <data name="ProfileReport_Head_many" xml:space="preserve"><value>{0} игр, {1} ({2}).</value></data>
+  <data name="ProfileReport_HeadMade_one" xml:space="preserve"><value>{0} игра, {1} ({2}), резервная копия создана {3}.</value></data>
+  <data name="ProfileReport_HeadMade_few" xml:space="preserve"><value>{0} игры, {1} ({2}), резервная копия создана {3}.</value></data>
+  <data name="ProfileReport_HeadMade_many" xml:space="preserve"><value>{0} игр, {1} ({2}), резервная копия создана {3}.</value></data>
+  <data name="ProfileReport_AllHere" xml:space="preserve"><value>Все они уже есть у вас.</value></data>
+  <data name="ProfileReport_NoneHere" xml:space="preserve"><value>Ни одна из них пока не настроена на этом компьютере.</value></data>
+  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} из них настроена здесь; {1}</value></data>
+  <data name="ProfileReport_SomeHere_few" xml:space="preserve"><value>{0} из них настроены здесь; {1}</value></data>
+  <data name="ProfileReport_SomeHere_many" xml:space="preserve"><value>{0} из них настроены здесь; {1}</value></data>
+  <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} ждет игру.</value></data>
+  <data name="ProfileReport_SomeWaiting_few" xml:space="preserve"><value>{0} ждут игру.</value></data>
+  <data name="ProfileReport_SomeWaiting_many" xml:space="preserve"><value>{0} ждут игру.</value></data>
+  <data name="ProfileReport_DetailSaves_one" xml:space="preserve"><value>{0:N0} файл сохранения ({1})</value></data>
+  <data name="ProfileReport_DetailSaves_few" xml:space="preserve"><value>{0:N0} файла сохранений ({1})</value></data>
+  <data name="ProfileReport_DetailSaves_many" xml:space="preserve"><value>{0:N0} файлов сохранений ({1})</value></data>
+  <data name="ProfileReport_DetailMods_one" xml:space="preserve"><value>{0} мод</value></data>
+  <data name="ProfileReport_DetailMods_few" xml:space="preserve"><value>{0} мода</value></data>
+  <data name="ProfileReport_DetailMods_many" xml:space="preserve"><value>{0} модов</value></data>
+  <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>настройки</value></data>
+  <data name="ProfileReport_DetailNothing" xml:space="preserve"><value>ничего</value></data>
+  <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>здесь еще не настроено</value></data>
+  <data name="ProfileReport_DetailMissing_one" xml:space="preserve"><value>{0} мод здесь не установлен</value></data>
+  <data name="ProfileReport_DetailMissing_few" xml:space="preserve"><value>{0} мода здесь не установлено</value></data>
+  <data name="ProfileReport_DetailMissing_many" xml:space="preserve"><value>{0} модов здесь не установлено</value></data>
+  <data name="ProfileRestore_NothingSelected" xml:space="preserve"><value>Ничего не выбрано, поэтому ничего не изменилось.</value></data>
+  <data name="ProfileRestore_NothingRestored" xml:space="preserve"><value>Ничего не восстановлено.</value></data>
+  <data name="ProfileRestore_Restored_one" xml:space="preserve"><value>Восстановлена {0} игра — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Restored_few" xml:space="preserve"><value>Восстановлено {0} игры — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Restored_many" xml:space="preserve"><value>Восстановлено {0} игр — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Relocated_one" xml:space="preserve"><value>{0} файл мода взят из другой папки, не той, что используется на этом компьютере, и помещен в основную папку модов.</value></data>
+  <data name="ProfileRestore_Relocated_few" xml:space="preserve"><value>{0} файла модов взяты из другой папки, не той, что используется на этом компьютере, и помещены в основную папку модов.</value></data>
+  <data name="ProfileRestore_Relocated_many" xml:space="preserve"><value>{0} файлов модов взяты из другой папки, не той, что используется на этом компьютере, и помещены в основную папку модов.</value></data>
+  <data name="ProfileRestore_Skipped_one" xml:space="preserve"><value>Пропущена {0} игра: {1}.</value></data>
+  <data name="ProfileRestore_Skipped_few" xml:space="preserve"><value>Пропущено {0} игры: {1}.</value></data>
+  <data name="ProfileRestore_Skipped_many" xml:space="preserve"><value>Пропущено {0} игр: {1}.</value></data>
+  <data name="ProfileRestore_SkippedItem" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ProfileRestore_SkipNotInBackup" xml:space="preserve"><value>в этой резервной копии нет этой игры</value></data>
+  <data name="ProfileRestore_SkipGameRunning" xml:space="preserve"><value>игра запущена</value></data>
+  <data name="ProfileRestore_SkipNothingForParts" xml:space="preserve"><value>в этой резервной копии нет ничего для выбранных вами частей</value></data>
+  <data name="ProfileRestore_NotABackup" xml:space="preserve"><value>Этот файл не является резервной копией 626, или его описание не удалось прочитать. Ничего не изменено.</value></data>
+  <data name="ProfileRestore_NewerFormat" xml:space="preserve"><value>Эта резервная копия создана более новой версией лаунчера (формат {0}). Обновите лаунчер и повторите попытку — ничего не изменено.</value></data>
+  <data name="SaveBundle_NotABundle" xml:space="preserve"><value>Этот файл не является пакетом сохранения, или его описание не удалось прочитать. Ничего не изменено.</value></data>
+  <data name="SaveBundle_NewerFormat" xml:space="preserve"><value>Этот пакет создан более новой версией лаунчера (формат {0}). Обновите лаунчер и повторите попытку. Ничего не изменено.</value></data>
+  <data name="SaveBundle_WrongGame" xml:space="preserve"><value>Этот пакет — сохранение игры {0}. Его восстановление здесь заменило бы сохранение другой игры.</value></data>
+  <data name="PendingRestore_NotABackup" xml:space="preserve"><value>Этот файл не является резервной копией 626, или его описание не удалось прочитать. Ничего не помещено на хранение.</value></data>
+  <data name="PendingRestore_NotInBackup" xml:space="preserve"><value>В этой резервной копии нет {0}, поэтому хранить нечего.</value></data>
+  <data name="PendingRestore_ModFiles_one" xml:space="preserve"><value>{0:N0} файл мода</value></data>
+  <data name="PendingRestore_ModFiles_few" xml:space="preserve"><value>{0:N0} файла модов</value></data>
+  <data name="PendingRestore_ModFiles_many" xml:space="preserve"><value>{0:N0} файлов модов</value></data>
+  <data name="PendingRestore_SaveFiles_one" xml:space="preserve"><value>{0:N0} файл сохранения</value></data>
+  <data name="PendingRestore_SaveFiles_few" xml:space="preserve"><value>{0:N0} файла сохранений</value></data>
+  <data name="PendingRestore_SaveFiles_many" xml:space="preserve"><value>{0:N0} файлов сохранений</value></data>
+  <data name="SafeExtract_Outside" xml:space="preserve"><value>Этот архив пытается записать файлы за пределы выданной ему папки ({0}). Отклонено.</value></data>
+  <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>В нем также есть id вашей учетной записи Steam (steam_autocloud.vdf): по нему Steam отслеживает облачные сохранения. Для переноса между вашими компьютерами это нормально, но файл идентифицирует вас, поэтому не публикуйте его.</value></data>
+  <data name="Themes_ContrastBelowFloor" xml:space="preserve"><value>{0} на {1}: {2}:1 — ниже порога читаемости 4.5:1.</value></data>
+  <data name="BulkSnapshot_Saved" xml:space="preserve"><value>Текущий набор сохранен как «{0}». Восстановить его можно в окне «Профили».</value></data>
+  <data name="ToolRegistry_ReadFailed" xml:space="preserve"><value>Не удалось прочитать tools.json: {0}</value></data>
+  <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json имеет неверный формат: {0}</value></data>
+  <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>Элемент архива не найден: {0}.</value></data>
+  <data name="ArchiveReader_DestExists" xml:space="preserve"><value>Файл «{0}» уже существует.</value></data>
+  <data name="ModTrees_MovingTip" xml:space="preserve"><value>626 включает и выключает их вместе с модом.</value></data>
+  <data name="ModTrees_OffTip" xml:space="preserve"><value>626 выключил их вместе с модом. Если включить мод, они вернутся на место.</value></data>
+  <data name="ModTrees_RowNotMovedTip" xml:space="preserve"><value>626 не перемещает файлы этого мода в этих папках. Они остаются на месте, включен мод или выключен.</value></data>
+  <data name="ModTrees_StillOnTip" xml:space="preserve"><value>Эти файлы не переместились, когда мод выключили. Включите его и выключите снова, чтобы переместить их.</value></data>
+  <data name="ModTrees_UnknownHeldTip" xml:space="preserve"><value>626 не может определить, из каких папок эти файлы.</value></data>
+  <data name="ModTrees_UnreadableHeldTip" xml:space="preserve"><value>626 не смог проверить, хранятся ли здесь другие файлы этого мода.</value></data>
+  <data name="ModTrees_AlsoOff" xml:space="preserve"><value>Также выключено в {0}</value></data>
+  <data name="ModTrees_AlsoHas" xml:space="preserve"><value>Файлы есть и в {0}</value></data>
+  <data name="ModTrees_HeldIn" xml:space="preserve"><value>Часть файлов хранится в {0}.</value></data>
+  <data name="ModTrees_CouldntRead" xml:space="preserve"><value>626 не смог прочитать {0}.</value></data>
+  <data name="ModTrees_StillOnLine" xml:space="preserve"><value>Файлы в {0} по-прежнему включены.</value></data>
+  <data name="ModTrees_ClauseThenSentence" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="ModTrees_StillOnDetail" xml:space="preserve"><value>Файлы в {0} не переместились, когда мод выключили. Включите его и выключите снова, чтобы переместить их.</value></data>
+  <data name="ModTrees_LeftoverHeld" xml:space="preserve"><value>Мод {0} включен, но часть его файлов по-прежнему хранится в {1}. 626 не смог определить, где их место.</value></data>
+  <data name="ModTrees_LeftoverUnreadable" xml:space="preserve"><value>Мод {0} включен, но 626 не смог прочитать {1}, чтобы проверить, нет ли оставшихся файлов.</value></data>
+  <data name="ModTrees_CantTellAll" xml:space="preserve"><value>Файлы в {0} остаются на месте: 626 не может определить, что они относятся только к этому моду.</value></data>
+  <data name="ModTrees_CantTellSome" xml:space="preserve"><value>Часть файлов в {0} остается на месте: 626 не может определить, что они относятся только к этому моду.</value></data>
+  <data name="ModTrees_OwnedAll_one" xml:space="preserve"><value>Файлы в {1} остаются на месте: эту папку контролирует другой инструмент.</value></data>
+  <data name="ModTrees_OwnedAll_few" xml:space="preserve"><value>Файлы в {1} остаются на месте: эти папки контролирует другой инструмент.</value></data>
+  <data name="ModTrees_OwnedAll_many" xml:space="preserve"><value>Файлы в {1} остаются на месте: эти папки контролирует другой инструмент.</value></data>
+  <data name="ModTrees_OwnedSome_one" xml:space="preserve"><value>Часть файлов в {1} остается на месте: эту папку контролирует другой инструмент.</value></data>
+  <data name="ModTrees_OwnedSome_few" xml:space="preserve"><value>Часть файлов в {1} остается на месте: эти папки контролирует другой инструмент.</value></data>
+  <data name="ModTrees_OwnedSome_many" xml:space="preserve"><value>Часть файлов в {1} остается на месте: эти папки контролирует другой инструмент.</value></data>
+  <data name="ModListing_LibraryHead" xml:space="preserve"><value>Общая библиотека, которую загружают другие моды. 626 ее не устанавливал.</value></data>
+  <data name="ModListing_LibraryInUseSingle" xml:space="preserve"><value>Мод {0} включен и нуждается в ней — если выключить ее, мод перестанет загружаться. Чтобы поиграть без модов один сеанс, используйте «Играть в ванилле»: все моды убираются в сторону разом, а потом возвращаются на место.</value></data>
+  <data name="ModListing_LibraryInUse_one" xml:space="preserve"><value>{0} включенный мод нуждается в ней ({1}) — если выключить ее, загрузка прекратится. Чтобы поиграть без модов один сеанс, используйте «Играть в ванилле»: все моды убираются в сторону разом, а потом возвращаются на место.</value></data>
+  <data name="ModListing_LibraryInUse_few" xml:space="preserve"><value>{0} включенных мода нуждаются в ней ({1}) — если выключить ее, ни один из них не загрузится. Чтобы поиграть без модов один сеанс, используйте «Играть в ванилле»: все моды убираются в сторону разом, а потом возвращаются на место.</value></data>
+  <data name="ModListing_LibraryInUse_many" xml:space="preserve"><value>{0} включенных модов нуждаются в ней ({1}) — если выключить ее, ни один из них не загрузится. Чтобы поиграть без модов один сеанс, используйте «Играть в ванилле»: все моды убираются в сторону разом, а потом возвращаются на место.</value></data>
+  <data name="ModListing_LibraryIdle" xml:space="preserve"><value>Сейчас ни один включенный мод в ней не нуждается — она снова понадобится для {0} после повторного включения. До тех пор ее можно безопасно выключить.</value></data>
+  <data name="ModListing_LibraryUnknown" xml:space="preserve"><value>Ничто из того, что можно прочитать, не заявляет, что она нужна, но это не значит, что она никому не нужна — мод может загружать ее так, что по его файлам этого не видно. Поэтому она оставлена включенной. Чтобы поиграть без модов один сеанс, используйте «Играть в ванилле».</value></data>
+  <data name="LooseScan_EvidenceLoose" xml:space="preserve"><value>отдельный файл {0} в корне игры</value></data>
+  <data name="LooseScan_EvidenceIdentified" xml:space="preserve"><value>{0} — загрузчик в корне игры</value></data>
+  <data name="LooseScan_EvidenceProxy" xml:space="preserve"><value>DLL-прокси-загрузчик в корне игры</value></data>
+  <data name="LooseRoot_Unrestorable" xml:space="preserve"><value>Мод выключен, но его манифест (__626mod.json) отсутствует или не читается — лаунчер не будет гадать, какие файлы возвращать. Верните их вручную из {0} или заново выключите свежую копию.</value></data>
+  <data name="ModRow_Detected" xml:space="preserve"><value>Обнаружено: {0}</value></data>
+  <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} входит в состав игры, поэтому 626 не будет выключать этот файл.</value></data>
+  <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} входит в состав игры, поэтому 626 не будет убирать этот файл.</value></data>
+  <data name="ModBrowse_InAppLabel" xml:space="preserve"><value>Найти моды (в приложении)</value></data>
+  <data name="ModBrowse_BrowserLabel" xml:space="preserve"><value>Найти моды в браузере</value></data>
+  <data name="ModBrowse_SignIn" xml:space="preserve"><value>Войдите в Nexus, чтобы просматривать моды этой игры, не выходя из лаунчера.</value></data>
+  <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>Для просмотра в приложении нужен плагин Nexus. Установите его в Настройках.</value></data>
+  <data name="ModBrowse_Available" xml:space="preserve"><value>Просматривайте моды этой игры на Nexus прямо в лаунчере: с сортировкой, фильтрами и пометками о том, что у вас уже есть.</value></data>
+  <data name="ModList_NoModLane" xml:space="preserve"><value>Лаунчер пока не включает и не выключает моды для этой игры. Он отслеживает игру и предупреждает о ее античите. Инструменты модов для этой игры заменяют лаунчер античита EA, а этого лаунчер делать не будет.</value></data>
+  <data name="ModList_NoModLaneCaption" xml:space="preserve"><value>Лаунчер пока не включает и не выключает моды для этой игры.</value></data>
+  <data name="ModList_NoGame" xml:space="preserve"><value>Игры пока не добавлены. Добавьте игру кнопкой «+ Игра».</value></data>
+  <data name="ModList_NoMods" xml:space="preserve"><value>Модов пока нет. Перетащите архив мода в это окно или нажмите «+ Добавить моды».</value></data>
+  <data name="ModList_NoMatchInMode" xml:space="preserve"><value>Нет модов ({0}), подходящих под «{1}». Очистите поиск или верните набор модов на «Все».</value></data>
+  <data name="ModList_NoMatch" xml:space="preserve"><value>Нет модов, подходящих под «{0}».</value></data>
+  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>Ни один из ваших модов ({0}) не помечен как {1}. Верните набор модов на «Все», чтобы их увидеть.</value></data>
+  <data name="ModList_NoneMarked_few" xml:space="preserve"><value>Из {0} ваших модов ни один не помечен как {1}. Верните набор модов на «Все», чтобы увидеть их.</value></data>
+  <data name="ModList_NoneMarked_many" xml:space="preserve"><value>Из {0} ваших модов ни один не помечен как {1}. Верните набор модов на «Все», чтобы увидеть их.</value></data>
+  <data name="ModList_NothingToShow" xml:space="preserve"><value>Здесь пока нечего показать.</value></data>
+  <data name="FrameworkOffer_Title" xml:space="preserve"><value>Фреймворк {0} не установлен</value></data>
+  <data name="FrameworkOffer_MayNeed" xml:space="preserve"><value>Этому моду может требоваться {0}. Если это так, мод не загрузится, пока не будет установлен фреймворк {0}.</value></data>
+  <data name="FrameworkOffer_Needs" xml:space="preserve"><value>Моды, которым нужен фреймворк {0}, не загрузятся, пока он не будет установлен.</value></data>
+  <data name="FrameworkOffer_TitleNameless" xml:space="preserve"><value>этот фреймворк не установлен</value></data>
+  <data name="FrameworkOffer_MayNeedNameless" xml:space="preserve"><value>Этому моду может требоваться этот фреймворк. Если это так, мод не загрузится, пока фреймворк не будет установлен.</value></data>
+  <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>Моды, которым нужен этот фреймворк, не загрузятся, пока он не будет установлен.</value></data>
+  <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>У меня уже есть файл</value></data>
+  <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>Получить</value></data>
+  <data name="Hint_LibraryFoundGames" xml:space="preserve"><value>626 нашел эти игры на вашем ПК. Нажмите «Начать управление» у нужной игры, чтобы управлять ее модами.</value></data>
+  <data name="Hint_BanRiskAsks" xml:space="preserve"><value>За моды в онлайн-режиме этой игры аккаунт могут забанить. Перед включением модов здесь 626 спросит подтверждение.</value></data>
+  <data name="Hint_BanRiskOffline" xml:space="preserve"><value>За моды в онлайн-режиме этой игры аккаунт могут забанить. Играйте офлайн или нажмите «Играть в ванилле», прежде чем выходить в онлайн.</value></data>
+  <data name="Hint_Loader" xml:space="preserve"><value>{0} — загрузчик модов. Если выключить его, разом выключатся все моды этой игры.</value></data>
+  <data name="Hint_FirstEnable" xml:space="preserve"><value>Включено. Если выключить мод, он будет отложен в сторону; ничего не удаляется.</value></data>
+  <data name="CurseForge_RequestFailed" xml:space="preserve"><value>Запрос к CurseForge не удался ({0}).</value></data>
+  <data name="LibraryCheck_StoreMismatch" xml:space="preserve"><value>{0} — копия из Game Pass, но в 626 она записана как игра из Steam.</value></data>
+  <data name="LibraryCheck_StoreMismatchFix" xml:space="preserve"><value>Запускать через приложение Xbox и убрать ID Steam.</value></data>
+  <data name="LibraryCheck_Relink" xml:space="preserve"><value>{0} ссылается на определение игры ({1}), которого больше нет.</value></data>
+  <data name="LibraryCheck_RelinkFix" xml:space="preserve"><value>Связать с {0}, определением, которому принадлежит ее ID в магазине.</value></data>
+  <data name="LibraryCheck_LaunchStale" xml:space="preserve"><value>Для {0} найден другой способ запуска, чем тот, что сохранен в 626.</value></data>
+  <data name="LibraryCheck_LaunchStaleFix" xml:space="preserve"><value>Использовать то, что сейчас на диске, — так же, как «Пересканировать».</value></data>
+  <data name="LibraryCheck_Moved" xml:space="preserve"><value>Папки игры {0} больше нет в {1}, но игра установлена в {2}.</value></data>
+  <data name="LibraryCheck_MovedBlocked" xml:space="preserve"><value>626 пока не может перенаправить игру туда: {0}</value></data>
+  <data name="LibraryCheck_MovedFix" xml:space="preserve"><value>Указать на {0}.</value></data>
+  <data name="LibraryCheck_MovedData_one" xml:space="preserve"><value>Данные лаунчера для нее ({0} файл) переносятся вместе с ней.</value></data>
+  <data name="LibraryCheck_MovedData_few" xml:space="preserve"><value>Данные лаунчера для нее ({0} файла) переносятся вместе с ней.</value></data>
+  <data name="LibraryCheck_MovedData_many" xml:space="preserve"><value>Данные лаунчера для нее ({0} файлов) переносятся вместе с ней.</value></data>
+  <data name="LibraryCheck_Missing" xml:space="preserve"><value>626 не может найти папку игры {0} по пути {1}.</value></data>
+  <data name="LibraryCheck_UndoNoRecord" xml:space="preserve"><value>Записи об этом исправлении в 626 нет, поэтому отменять нечего.</value></data>
+  <data name="LibraryCheck_UndoMovedRefused" xml:space="preserve"><value>Это исправление переместило данные игры на диске, поэтому отменить его здесь нельзя. В окне «Конфигурация» можно снова указать игре прежнее расположение.</value></data>
+  <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>Этой игры больше нет в библиотеке, поэтому отменять нечего.</value></data>
+  <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>{0} изменили уже после исправления, сделанного 626, поэтому 626 не стал это трогать.</value></data>
+  <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>Восстановлено прежнее состояние: {0}.</value></data>
+  <data name="List_And_Two" xml:space="preserve"><value>{0} и {1}</value></data>
+  <data name="List_And_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_End" xml:space="preserve"><value>{0} и {1}</value></data>
+  <data name="List_Or_Two" xml:space="preserve"><value>{0} или {1}</value></data>
+  <data name="List_Or_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_End" xml:space="preserve"><value>{0} или {1}</value></data>
+  <data name="List_Plain_Two" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_End" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Clauses_Two" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Start" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Middle" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_End" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Detail_Join" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="Size_B" xml:space="preserve"><value>{0:0.#} Б</value></data>
+  <data name="Size_KB" xml:space="preserve"><value>{0:0.#} КБ</value></data>
+  <data name="Size_MB" xml:space="preserve"><value>{0:0.#} МБ</value></data>
+  <data name="Size_GB" xml:space="preserve"><value>{0:0.#} ГБ</value></data>
+  <data name="Size_TB" xml:space="preserve"><value>{0:0.#} ТБ</value></data>
+  <data name="Size_MBWhole" xml:space="preserve"><value>{0:N0} МБ</value></data>
+</root>
