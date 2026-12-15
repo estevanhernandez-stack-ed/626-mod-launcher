@@ -173,4 +173,6 @@ The string-contains assertion is what protects you — without it, the round-tri
 - `held.json`, a held backup's stamp `{ heldUtc }` (`src/ModManager.Core/Transport/PendingRestore.cs`, camelCase options;
   no test asserts its key case yet)
 
+- `CatalogFile` translation catalogs `docs/l10n/<culture>/{app,core}.json` (`tools/L10n/CatalogFile.cs`: `{ schemaVersion, culture, entries: { <key>: { text, en, note } } }`, `note` omitted when null, entries ordinal-sorted, written atomically; covered by `CatalogFileTests.It_round_trips_as_camelCase_and_keeps_non_Latin_text_readable`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.

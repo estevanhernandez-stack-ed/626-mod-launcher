@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\tools\ManifestMiner\ManifestMiner.csproj" />
+    <ProjectReference Include="..\..\tools\L10n\L10n.csproj" />
   </ItemGroup>
 
 </Project>
