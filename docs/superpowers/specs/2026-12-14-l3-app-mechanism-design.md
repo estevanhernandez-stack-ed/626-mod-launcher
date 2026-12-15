@@ -149,7 +149,8 @@ test project, run against the real tree and against fixtures.
 2. **Every `x:Uid` has its keys.** Every `x:Uid` in XAML has at least one `<Uid>.<Property>` key in `en-US`. Without
    this fence, a misspelled `x:Uid` renders an empty control and nothing goes red.
 3. **Every key in every culture.** Read the cultures from disk, never from a list (RoRoRo shipped 32 untranslated keys
-   in 6 languages with a listed set). Each culture's key set equals `en-US`'s, in both directions. The same check runs
+   in 6 languages with a listed set). Each culture's key set equals `en-US`'s, in both directions, except that plural families compare by base name:
+   which categories exist is fence 5's job, so a correct Russian or Chinese table passes both (amended in L3b). The same check runs
    on Core's `CoreStrings.<culture>.resx` satellites. The floor: a fixture with two cultures and one missing key must
    fail.
 4. **The same format tokens.** For every key in every non-English culture, the multiset of `{n}` tokens equals the
@@ -169,7 +170,8 @@ That is deliberate: the fences exist before the first translation does, not afte
 ## Settings, end to end (the reference surface)
 
 Settings converts completely: 77 XAML literals become `x:Uid`, and about 96 C# segments become `Loc` calls. When it
-is done, Settings' line in the XAML baseline is zero, and the C# file passes a scan like Core's. The hard parts and
+is done, `XamlProseScanner.CountAll` for Settings reaches 5 (the credit names and licenses kept literal), from 77 today.
+Fence 1 counts prose shape only and cannot see one-word labels, so its Settings line reaching 0 is not the test (amended in L3b), and the C# file passes a scan like Core's. The hard parts and
 their answers:
 
 - **The About credits sentence**, cut across 9 `Run`s and 3 `Hyperlink`s (`SettingsDialog.xaml:353-364`). It becomes
@@ -217,12 +219,28 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    cultures it sets. About 8 display dates still format with the implicit culture (`SavesDialog.xaml.cs:270`, `:896`,
    `:1360`, `OffBoardingHydrator.cs:208` and others). They render the same under `en-US`; name the culture when L3b
    or L5 touches them.
-2. **L3b. The mechanism and the fences.**
+2. **L3b. The mechanism and the fences.** Done (plan `docs/superpowers/plans/2026-12-14-l3b-mechanism-and-fences.md`).
    - Add the `language` key, `UiLanguage.Resolve`, the bootstrap, `Loc`, and an empty-but-real `Strings/en-US/Resources.resw`.
    - Pin the manifest and the trim list, and add the three-list test, the built-manifest workflow check and the
      `release-msstore.md` rewrite.
    - Land all 6 fences with their fixtures, with the XAML baseline at today's counts.
    - Write `app-text.md`.
+   L3b's result: `UiLanguage` (`Resolve`, `Apply`, `Shipped`) lives in Core. The `language` key sits in
+   app-settings.json and in the agent tool's catalog (10 keys). `Program.ApplyLanguage` sets the .NET cultures and the MRT
+   override together, always with a named tag, never `""`. `Loc` exists with no caller, `Resources.resw` is empty, and the
+   manifest is pinned to `en-US` (no `x-generate`). The manifest, `ShippedUiLanguage` and `UiLanguage.Shipped` agree by
+   test (`ShippedLanguagesAgreeTests`), and `scripts/check-store-languages.ps1` checks the built manifest in the Store CI.
+   The 6 fences are in with planted fixtures. The XAML baseline is 28 files and 416 prose-shaped literals (MainWindow 76,
+   SettingsDialog 55). `XamlProseScanner.CountAll` counts every display literal: 570 overall, Settings 77. Live on Neb, 5
+   cases (no key, `en-US`, `de-DE`, `xx-garbage`, a corrupt file) each started in English, `app-errors.log` did not
+   change, and the settings file was restored byte-identical. Three rulings changed the design, each amended in place
+   above: Settings is done at `CountAll` 5, not at fence 1 zero; fence 3 compares plural families by base name; and the
+   unpackaged build writes `ModManager.App.pri`, not `resources.pri`, which the parameterless `ResourceLoader` falls
+   back to.
+   Carries to L3c: `Loc`'s lazy loader caches a factory failure and turns it into a missing key with no log. Build it
+   outside `TryGet`, log once as "loc", and prove the Resources section reaches the .pri when the first key lands. The
+   17 one-word labels in Settings convert by hand. The Velopack and Store smokes in `docs/smoke-tests/pending.md` (ICU
+   from L3a, the language bootstrap from L3b) run before the next tag.
 3. **L3c. Settings.** Convert it end to end. The XAML baseline's Settings line goes to zero. Verify live with a UIA
    walk.
 
