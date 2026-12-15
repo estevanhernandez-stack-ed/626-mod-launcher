@@ -27,77 +27,77 @@
   ],
   "terms": {
     "Safe Clear": {
-      "de-DE": "",
+      "de-DE": "Sicheres Leeren",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "Patch Day": {
-      "de-DE": "",
+      "de-DE": "Patch-Tag",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "restore point": {
-      "de-DE": "",
+      "de-DE": "Sicherungspunkt",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "load order": {
-      "de-DE": "",
+      "de-DE": "Ladereihenfolge",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "library check": {
-      "de-DE": "",
+      "de-DE": "Bibliotheksprüfung",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "loadout": {
-      "de-DE": "",
+      "de-DE": "Mod-Set",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "mod": {
-      "de-DE": "",
+      "de-DE": "Mod",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "loader": {
-      "de-DE": "",
+      "de-DE": "Loader",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "plugin": {
-      "de-DE": "",
+      "de-DE": "Plugin",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "framework": {
-      "de-DE": "",
+      "de-DE": "Framework",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "game folder": {
-      "de-DE": "",
+      "de-DE": "Spielordner",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "holding folder": {
-      "de-DE": "",
+      "de-DE": "Ablageordner",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "ban risk": {
-      "de-DE": "",
+      "de-DE": "Bannrisiko",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "vanilla": {
-      "de-DE": "",
+      "de-DE": "Vanilla",
       "ru-RU": "",
       "zh-Hans": ""
     },
     "modded": {
-      "de-DE": "",
+      "de-DE": "gemoddet",
       "ru-RU": "",
       "zh-Hans": ""
     }

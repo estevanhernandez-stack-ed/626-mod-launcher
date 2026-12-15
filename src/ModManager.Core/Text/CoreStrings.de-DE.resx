@@ -1,0 +1,861 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- Every sentence Core shows a person (L2, docs/superpowers/specs/2026-12-13-l2-core-text-design.md).
+       Keys are <Surface>_<Thing>. Plural families are <Key>_one / <Key>_other, the count as {0}.
+       No leading or trailing spaces in a value: compose with " " in code. -->
+  <data name="CoreText_Probe" xml:space="preserve"><value>Probesatz für die Tabelle.</value></data>
+  <data name="CoreText_ProbeFormat" xml:space="preserve"><value>Probe mit {0} und {1}.</value></data>
+  <data name="CoreText_ProbeCount_one" xml:space="preserve"><value>{0} Probe</value></data>
+  <data name="CoreText_ProbeCount_other" xml:space="preserve"><value>{0} Proben</value></data>
+  <data name="CoreText_ProbeError" xml:space="preserve"><value>Probe von {0} fehlgeschlagen.</value></data>
+
+  <!-- State strip (GameStateStrip.For). Labels are the chip faces; keep them short. -->
+  <data name="StateStrip_BanRiskLabel" xml:space="preserve"><value>BANNRISIKO</value></data>
+  <data name="StateStrip_BanRiskDetail" xml:space="preserve"><value>Wenn du dieses Spiel für das Online-Spiel moddest, kann dein Konto gebannt werden.</value></data>
+  <data name="StateStrip_MissingLabel" xml:space="preserve"><value>FEHLT</value></data>
+  <data name="StateStrip_MissingMasterLabel" xml:space="preserve"><value>MASTER FEHLT</value></data>
+  <data name="StateStrip_MissingMasterTurnedOff" xml:space="preserve"><value>{0} braucht {1}, das nicht eingeschaltet ist, deshalb hat das Spiel {0} ausgeschaltet.</value></data>
+  <data name="StateStrip_MissingMasterWillTurnOff" xml:space="preserve"><value>{0} braucht {1}, das nicht eingeschaltet ist. Das Spiel schaltet {0} beim Start aus.</value></data>
+  <data name="StateStrip_MissingMasterMore_one" xml:space="preserve"><value>{0} weiteres Plugin hat dasselbe Problem.</value></data>
+  <data name="StateStrip_MissingMasterMore_other" xml:space="preserve"><value>{0} weitere Plugins haben dasselbe Problem.</value></data>
+  <data name="StateStrip_MissingMasterAction" xml:space="preserve"><value>{0} einschalten</value></data>
+  <data name="StateStrip_LaunchOptionLabel" xml:space="preserve"><value>STARTOPTION</value></data>
+  <data name="StateStrip_LaunchOptionDetail" xml:space="preserve"><value>Für dieses Spiel muss eine Startoption gesetzt sein, bevor irgendein Mod geladen wird.</value></data>
+  <data name="StateStrip_LaunchOptionAction" xml:space="preserve"><value>Zeig es mir</value></data>
+  <data name="StateStrip_FrameworkLabel" xml:space="preserve"><value>FRAMEWORK</value></data>
+  <data name="StateStrip_FrameworkDetail" xml:space="preserve"><value>{0} — Mods, die es brauchen, werden nicht geladen.</value></data>
+  <data name="StateStrip_FrameworkAction" xml:space="preserve"><value>Holen</value></data>
+  <data name="StateStrip_SetupLabel" xml:space="preserve"><value>EINRICHTUNG</value></data>
+  <data name="StateStrip_SetupDetail" xml:space="preserve"><value>Keine Mods gefunden, und der Ordner, in dem dieses Spiel suchen soll, existiert nicht.</value></data>
+  <data name="StateStrip_SetupAction" xml:space="preserve"><value>Einrichtung prüfen</value></data>
+  <data name="StateStrip_UpdatedLabel" xml:space="preserve"><value>AKTUALISIERT</value></data>
+  <data name="StateStrip_UpdatedDetail" xml:space="preserve"><value>Steam hat dieses Spiel aktualisiert, seit du es zuletzt gemoddet hast — deine installierten Mods müssen eventuell neu geprüft werden.</value></data>
+  <data name="StateStrip_UpdatedAction" xml:space="preserve"><value>Als neu geprüft markieren</value></data>
+  <data name="StateStrip_OldLoaderLabel" xml:space="preserve"><value>ALTER LOADER</value></data>
+  <data name="StateStrip_OldLoaderAction" xml:space="preserve"><value>Als geprüft markieren</value></data>
+  <data name="StateStrip_BrokeOnUpdateLabel" xml:space="preserve"><value>NACH UPDATE DEFEKT</value></data>
+  <data name="StateStrip_BrokeOnUpdateAction" xml:space="preserve"><value>Beiseitelegen</value></data>
+  <data name="StateStrip_LastGoodLabel" xml:space="preserve"><value>ZULETZT FUNKTIONIEREND</value></data>
+  <data name="StateStrip_EditedLabel" xml:space="preserve"><value>BEARBEITET</value></data>
+  <data name="StateStrip_CoopLabel" xml:space="preserve"><value>CO-OP</value></data>
+  <data name="StateStrip_CoopDetail" xml:space="preserve"><value>Seamless Co-op ist installiert, aber sein Launcher fehlt — für Co-op braucht es den vollständigen Mod.</value></data>
+  <data name="StateStrip_CoopAction" xml:space="preserve"><value>Was zu tun ist</value></data>
+  <data name="StateStrip_MpRiskLabel" xml:space="preserve"><value>MP-RISIKO</value></data>
+  <data name="StateStrip_LoadOrderLabel" xml:space="preserve"><value>LADEREIHENFOLGE</value></data>
+  <data name="StateStrip_LoadOrderAction" xml:space="preserve"><value>Rückgängig</value></data>
+  <data name="StateStrip_BackupLabel" xml:space="preserve"><value>SICHERUNG</value></data>
+  <data name="StateStrip_BackupDetailSettings" xml:space="preserve"><value>Einstellungen aus einer früheren Sicherung warten auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupDetailMods_one" xml:space="preserve"><value>{0:N0} Mod-Datei aus einer früheren Sicherung wartet auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupDetailMods_other" xml:space="preserve"><value>{0:N0} Mod-Dateien aus einer früheren Sicherung warten auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupDetailSaves_one" xml:space="preserve"><value>{0:N0} Spielstanddatei aus einer früheren Sicherung wartet auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupDetailSaves_other" xml:space="preserve"><value>{0:N0} Spielstanddateien aus einer früheren Sicherung warten auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupDetailBoth" xml:space="preserve"><value>{0} und {1} aus einer früheren Sicherung warten auf dieses Spiel — nichts wird zurückgelegt, bevor du es sagst.</value></data>
+  <data name="StateStrip_BackupAction" xml:space="preserve"><value>Zurücklegen</value></data>
+  <data name="StateStrip_VortexLabel" xml:space="preserve"><value>VORTEX</value></data>
+  <data name="StateStrip_VortexRedeployedDetail" xml:space="preserve"><value>Vortex hat erneut in einen Ordner deployt, dessen Verwaltung du übernommen hattest.</value></data>
+  <data name="StateStrip_VortexRedeployedAction" xml:space="preserve"><value>Verwaltung erneut übernehmen</value></data>
+  <data name="StateStrip_VortexManagedDetail" xml:space="preserve"><value>Einige Ordner hier werden von Vortex verwaltet, deshalb lässt 626 sie in Ruhe.</value></data>
+  <data name="StateStrip_VortexManagedAction" xml:space="preserve"><value>Verwaltung übernehmen</value></data>
+
+  <!-- Patch Day (GameStateStrip.PatchDayChip, PatchDay.LibraryLine). -->
+  <data name="PatchDay_Label" xml:space="preserve"><value>PATCH-TAG</value></data>
+  <data name="PatchDay_ThisGame" xml:space="preserve"><value>Dieses Spiel</value></data>
+  <data name="PatchDay_YourLoader" xml:space="preserve"><value>Dein Loader</value></data>
+  <data name="PatchDay_BringBack" xml:space="preserve"><value>Meine Mods zurückholen</value></data>
+  <data name="PatchDay_PlayVanilla" xml:space="preserve"><value>Vorerst Vanilla spielen</value></data>
+  <data name="PatchDay_PlayModded" xml:space="preserve"><value>Trotzdem gemoddet spielen</value></data>
+  <data name="PatchDay_GetUpdate" xml:space="preserve"><value>Update holen</value></data>
+  <data name="PatchDay_Snooze" xml:space="preserve"><value>Sag mir Bescheid, wenn es behoben ist</value></data>
+  <data name="PatchDay_VanillaDetail" xml:space="preserve"><value>Deine Mods sind seit dem Patch beiseitegelegt. Du kannst sie jederzeit zurückholen.</value></data>
+  <data name="PatchDay_UpdateAvailableDetail" xml:space="preserve"><value>{0}: Seit dem Patch gibt es ein Update.</value></data>
+  <data name="PatchDay_LoaderUpdatedDetail" xml:space="preserve"><value>Dein Loader ist jetzt neuer als das Spiel. Deine Mods zurückholen?</value></data>
+  <data name="PatchDay_ModdedDetail" xml:space="preserve"><value>Du hast dich nach dem Update von {0} entschieden, gemoddet zu spielen. Dein Loader lädt vielleicht nicht.</value></data>
+  <data name="PatchDay_Updated" xml:space="preserve"><value>{0} wurde aktualisiert.</value></data>
+  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{0} wurde am {1} aktualisiert.</value></data>
+  <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Dein Mod-Loader stammt aus der Zeit vor diesem Update und lädt wahrscheinlich noch nicht.</value></data>
+  <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>Wenn du über Steam startest, werden deine Mods so geladen, wie sie sind.</value></data>
+  <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Ein Sicherungspunkt konnte nicht gespeichert werden: {0}</value></data>
+  <data name="PatchDay_SnapshotNotWritten" xml:space="preserve"><value>der Snapshot konnte nicht geschrieben werden.</value></data>
+  <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>Seit dem Patch wird Vanilla gespielt</value></data>
+  <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>Seit deinem letzten gemoddeten Start aktualisiert</value></data>
+  <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
+  <data name="KnownGood_GameUpdated" xml:space="preserve"><value>das Spiel wurde aktualisiert</value></data>
+  <data name="KnownGood_TurnedOn" xml:space="preserve"><value>du hast {0} eingeschaltet</value></data>
+  <data name="KnownGood_TurnedOff" xml:space="preserve"><value>{0} ausgeschaltet</value></data>
+  <data name="KnownGood_Removed" xml:space="preserve"><value>{0} entfernt</value></data>
+  <data name="KnownGood_Since" xml:space="preserve"><value>Seit die Mods zuletzt am {0} sauber geladen wurden: {1}.</value></data>
+  <data name="KnownGood_LoaderDidNotRun" xml:space="preserve"><value>Ein Mod-Loader lief bei deinem letzten Start nicht.</value></data>
+  <data name="KnownGood_RemovedCantReturn_one" xml:space="preserve"><value>{1} wurde entfernt, deshalb kann das Zurückgehen ihn nicht zurückholen.</value></data>
+  <data name="KnownGood_RemovedCantReturn_other" xml:space="preserve"><value>{1} wurden entfernt, deshalb kann das Zurückgehen sie nicht zurückholen.</value></data>
+  <data name="KnownGood_GameUpdatedSince" xml:space="preserve"><value>Das Spiel wurde seitdem aktualisiert, deshalb reicht das Zurückgehen allein womöglich nicht.</value></data>
+  <data name="KnownGood_GoBackAction" xml:space="preserve"><value>Zum Setup vom {0} zurückgehen</value></data>
+  <data name="KnownGood_ListAndMore_one" xml:space="preserve"><value>{1} und {0} weiterer</value></data>
+  <data name="KnownGood_ListAndMore_other" xml:space="preserve"><value>{1} und {0} weitere</value></data>
+  <data name="BrokenMods_Summary_one" xml:space="preserve"><value>{0} Mod konnte nach dem Update des Spiels nicht starten: {1}. Meist braucht er ein neues Release seiner Autoren.</value></data>
+  <data name="BrokenMods_Summary_other" xml:space="preserve"><value>{0} Mods konnten nach dem Update des Spiels nicht starten: {1}. Meist brauchen sie ein neues Release ihrer Autoren.</value></data>
+  <data name="BrokenMods_SummaryOn_one" xml:space="preserve"><value>{0} Mod konnte nach dem Update des Spiels vom {2} nicht starten: {1}. Meist braucht er ein neues Release seiner Autoren.</value></data>
+  <data name="BrokenMods_SummaryOn_other" xml:space="preserve"><value>{0} Mods konnten nach dem Update des Spiels vom {2} nicht starten: {1}. Meist brauchen sie ein neues Release ihrer Autoren.</value></data>
+  <!-- Refusals and failures: ErrorRemedy, AntiCheat, HoldingName, SafeMove. -->
+  <data name="ErrorRemedy_WithAction" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ErrorRemedy_InUse" xml:space="preserve"><value>eine Datei ist in Benutzung — schließe das Spiel (und alle Mod-Tools) und versuche es dann erneut.</value></data>
+  <data name="ErrorRemedy_DiskFull" xml:space="preserve"><value>der Datenträger ist voll — gib etwas Speicherplatz frei und versuche es dann erneut.</value></data>
+  <data name="ErrorRemedy_Denied" xml:space="preserve"><value>Windows hat den Zugriff auf eine Datei verweigert. Wenn der Spielordner erhöhte Rechte braucht, starte den Launcher einmal als Administrator oder prüfe, ob der Ordner schreibgeschützt ist.</value></data>
+  <data name="ErrorRemedy_Missing" xml:space="preserve"><value>eine Datei, die der Launcher erwartet hat, fehlt — das Spiel oder ein anderes Tool hat sie möglicherweise verschoben. Klicke auf Aktualisieren, um neu zu scannen.</value></data>
+  <data name="ErrorRemedy_TryAgainSuffix" xml:space="preserve"><value>Wenn es weiter passiert, klicke auf Aktualisieren und versuche es dann erneut.</value></data>
+  <data name="AntiCheat_NotFound" xml:space="preserve"><value>{0} wurde nicht gefunden.</value></data>
+  <data name="AntiCheat_DisableFailed" xml:space="preserve"><value>Anti-Cheat konnte nicht deaktiviert werden ({0}) — läuft das Spiel noch?</value></data>
+  <data name="HoldingName_TooLong" xml:space="preserve"><value>626 kann „{0}“ nicht ausschalten: Der Name ist zu lang, um die Datei sicher aufzubewahren. Benenne die Datei um und versuche es noch einmal. Nichts wurde verschoben.</value></data>
+  <data name="SafeMove_DestExists" xml:space="preserve"><value>„{0}“ konnte nicht verschoben werden: „{1}“ existiert bereits. Es wurde nichts kopiert.</value></data>
+  <data name="SafeMove_ContainsLink" xml:space="preserve"><value>„{0}“ konnte nicht verschoben werden: Es enthält einen Link („{1}“), und 626 kopiert keinen Link über Laufwerke hinweg. Es wurde nichts geändert.</value></data>
+  <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>„{0}“ hat sich nach dem Kopieren geändert, deshalb wurde es nicht gelöscht. Es wurde nichts verschoben.</value></data>
+  <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>Das Verschieben von „{0}“ ist mittendrin fehlgeschlagen, und es konnte nicht zurückgelegt werden, daher ist das Original unvollständig. Die vollständige Kopie wird unter „{1}“ aufbewahrt.</value></data>
+  <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>Prüfung beim Kopieren von „{0}“ -&gt; „{1}“ fehlgeschlagen (Größe stimmt nicht überein); Quelle bleibt unversehrt.</value></data>
+  <data name="GameFile_PutOriginalBack" xml:space="preserve"><value>Das Original des Spiels zurücklegen</value></data>
+  <data name="MissingGameFile_Missing" xml:space="preserve"><value>{0} fehlt im Spielordner, deshalb kann das Spiel nicht starten.</value></data>
+  <data name="MissingGameFile_PutBack" xml:space="preserve"><value>Eine frühere Version von 626 hat „{0}“ ausgeschaltet, ohne die eigene Kopie des Spiels zurückzulegen. 626 hat sie noch. Wenn du sie zurücklegst, bleibt „{1}“ ausgeschaltet; später funktioniert das Einschalten wie gewohnt.</value></data>
+  <data name="MissingGameFile_OlderCopy" xml:space="preserve"><value>„{0}“ ist ausgeschaltet, und die Kopie, die 626 aufbewahrt hat, stammt von einer älteren Spielversion, die mit dieser nicht startet. Überprüfe die Spieldateien in Steam, um die aktuelle zu bekommen.</value></data>
+  <data name="MissingGameFile_NoCopy" xml:space="preserve"><value>„{0}“ ist ausgeschaltet, und 626 hat keine Kopie der Originaldatei des Spiels aufbewahrt. Überprüfe die Spieldateien in Steam, um sie zurückzubekommen.</value></data>
+  <data name="MissingGameFile_BackAlready" xml:space="preserve"><value>Die Datei des Spiels ist bereits wieder da, deshalb hat 626 sie unverändert gelassen. Nichts wurde verschoben.</value></data>
+  <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>626 hat kein Original, das es für die aktuell installierte Spielversion zurücklegen kann. Nichts wurde verschoben. Überprüfe die Spieldateien in Steam, um es zurückzubekommen.</value></data>
+  <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} ist weder das Original des Spiels noch die Kopie, die 626 dorthin gelegt hat, es könnte also eine bearbeitete Kopie sein (ein Param-Editor wie Smithbox ändert sie direkt). 626 hat das Original des Spiels weiterhin. Beim Zurücklegen bleibt deine Kopie erhalten: Schalte {1} wieder ein, um sie zurückzubekommen.</value></data>
+  <data name="EditedGameFile_Changed" xml:space="preserve"><value>Die Datei hat sich geändert, seit 626 angeboten hat, das Original zurückzulegen, deshalb hat 626 sie unverändert gelassen. Es wurde nichts verschoben.</value></data>
+  <data name="ModToggle_GameFileInTheWay" xml:space="preserve"><value>„{0}“ konnte nicht wieder eingeschaltet werden: {1} im Spielordner ist die eigene Datei des Spiels, deshalb verschiebt 626 sie nicht und setzt die aufbewahrte Kopie nicht an ihre Stelle. Die aufbewahrte Kopie bleibt in {2}; entferne sie von Hand, wenn du sie nicht willst. Nichts wurde verschoben.</value></data>
+  <data name="ModUninstall_NoName" xml:space="preserve"><value>626 kann keinen Mod ohne Namen deinstallieren. Nichts wurde gelöscht.</value></data>
+  <data name="ModUninstall_LooseFiles" xml:space="preserve"><value>„{0}“ besteht aus losen Dateien im Spielordner, die 626 nie löscht. Schalte den Mod stattdessen aus (seine Dateien werden beiseitegelegt und können zurückkommen) oder entferne die Dateien von Hand.</value></data>
+  <data name="ModUninstall_ManagedByAnotherTool" xml:space="preserve"><value>„{0}“ wird von einem anderen Tool verwaltet. Deinstalliere ihn dort.</value></data>
+  <data name="ModUninstall_NotAnInstalledMod" xml:space="preserve"><value>„{0}“ ist ein Loader oder eine gemeinsame Bibliothek, die 626 neben deinen Mods aufführt, kein installierter Mod. Schalte es stattdessen aus.</value></data>
+  <data name="ModUninstall_HoldingIsALink" xml:space="preserve"><value>626 löscht nicht, was es für „{0}“ aufbewahrt: Der Ablageordner {1} ist ein Link und kann deshalb woandershin führen. Nichts wurde geändert.</value></data>
+  <data name="ModUninstall_HeldTrees_one" xml:space="preserve"><value>626 bewahrt in {1} auch einige seiner Dateien auf und löscht diese ebenfalls.</value></data>
+  <data name="ModUninstall_HeldTrees_other" xml:space="preserve"><value>626 bewahrt in {1} auch einige ihrer Dateien auf und löscht diese ebenfalls.</value></data>
+  <data name="ModUninstall_HeldFiles_one" xml:space="preserve"><value>626 bewahrt in {1} auch Dateien dafür auf und löscht diese ebenfalls.</value></data>
+  <data name="ModUninstall_HeldFiles_other" xml:space="preserve"><value>626 bewahrt in {1} auch Dateien für sie auf und löscht diese ebenfalls.</value></data>
+  <data name="ModUninstall_HeldUnreadable_one" xml:space="preserve"><value>626 konnte {1} nicht lesen, um zu sehen, was es dafür aufbewahrt; alles dort wird ebenfalls gelöscht.</value></data>
+  <data name="ModUninstall_HeldUnreadable_other" xml:space="preserve"><value>626 konnte {1} nicht lesen, um zu sehen, was es für sie aufbewahrt; alles dort wird ebenfalls gelöscht.</value></data>
+  <data name="ModUninstall_Left_one" xml:space="preserve"><value>{1} wurde deinstalliert, aber 626 konnte nicht alles löschen, was es dafür in {2} aufbewahrt hat. Schließe alles, was diese Dateien verwendet, und lösche den Ordner, oder versuche es erneut.</value></data>
+  <data name="ModUninstall_Left_other" xml:space="preserve"><value>{1} wurden deinstalliert, aber 626 konnte nicht alles löschen, was es für sie in {2} aufbewahrt hat. Schließe alles, was diese Dateien verwendet, und lösche die Ordner, oder versuche es erneut.</value></data>
+  <data name="FrameworkInstaller_NoGameExecutable" xml:space="preserve"><value>Im aufgelösten Installationsordner gibt es keine ausführbare Datei des Spiels, die {0} laden könnte — nichts wurde geändert. (Erwartet wird die .exe des Spiels unter Binaries/Win64 des Projekts.)</value></data>
+  <data name="FrameworkInstaller_ArchiveMissing" xml:space="preserve"><value>Archiv fehlt.</value></data>
+  <data name="FrameworkInstaller_NoProjectSubfolder" xml:space="preserve"><value>Aus den Mod-Speicherorten des Spiels ließ sich kein Projektunterordner für {0} ermitteln — nichts wurde geändert. (Scanne die Mod-Ordner des Spiels erneut und versuche es noch einmal.)</value></data>
+  <data name="FrameworkInstaller_EntryOutsideRoot" xml:space="preserve"><value>Der Archiveintrag „{0}“ führt außerhalb des Installationsordners — die Installation wird abgelehnt.</value></data>
+  <data name="FrameworkInstaller_ForbiddenPath" xml:space="preserve"><value>Das Archiv enthält einen verbotenen Pfad „{0}“ — die Installation wird abgelehnt. Frameworks dürfen die geschützten Dateien des Spiels nie überschreiben.</value></data>
+  <data name="Ue4ssLua_ArchiveMissing" xml:space="preserve"><value>Archiv fehlt.</value></data>
+  <data name="Ue4ssLua_NotALuaMod" xml:space="preserve"><value>Dieses Archiv sieht nicht wie ein UE4SS-Lua-Mod aus (kein Scripts/*.lua und kein enabled.txt+dlls). Es wurde nichts geändert.</value></data>
+  <data name="Ue4ssLua_ModExists" xml:space="preserve"><value>Im Ordner ue4ss\Mods gibt es bereits einen Mod-Ordner namens „{0}“ — Überschreiben abgelehnt. Entferne ihn oder benenne ihn um. Es wurde nichts geändert.</value></data>
+  <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>Der Archiveintrag „{0}“ ist unsicher (Pfad-Traversal oder absoluter Pfad) — Installation abgelehnt. Es wurde nichts geändert.</value></data>
+  <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>Der Archiveintrag „{0}“ führt aus dem Mod-Ordner hinaus — Installation abgelehnt. Es wurde nichts geändert.</value></data>
+  <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>Der Lua-Mod-Ordner des Archivs ist nach der Prüfung leer — es gibt nichts zu installieren.</value></data>
+  <data name="SaveModFlow_NoWorldGuid" xml:space="preserve"><value>Spielstand-Mod erkannt, aber keine Welt-GUID - nur Worlds/&lt;GUID&gt;-Pakete werden vorerst automatisch installiert.</value></data>
+  <data name="SaveModFlow_AlreadyInstalled" xml:space="preserve"><value>Welt {0} ist bereits installiert. Es wurde nichts geändert. Setze sie zurück, um sie aus ihrer aufbewahrten ZIP-Datei neu zu beginnen, oder entferne sie zuerst, um diese hier zu installieren.</value></data>
+  <data name="SaveModFlow_AlreadyPresentNotOurs" xml:space="preserve"><value>Eine Welt mit der ID {0} liegt bereits im Spielstandordner ({1}), und 626 hat sie nicht installiert, deshalb überschreibt 626 sie nicht. Es wurde nichts geändert. Verschiebe diesen Ordner zuerst an einen anderen Ort, um diese hier zu installieren.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldId" xml:space="preserve"><value>Unsichere Welt-ID „{0}“ — 626 fasst das Spielstandverzeichnis nicht an.</value></data>
+  <data name="SaveModInstaller_UnsafeWorldIdOutside" xml:space="preserve"><value>Unsichere Welt-ID „{0}“ — verweist außerhalb des Ordners „Worlds“.</value></data>
+  <data name="SaveModInstaller_OffLimits" xml:space="preserve"><value>626 schreibt nicht in den vom Spiel verwalteten Spielstandordner „{0}“ — dieser Pfad ist tabu.</value></data>
+  <data name="SaveModInstaller_NoSaveProfile" xml:space="preserve"><value>Kein Spielstandprofil gefunden — öffne das Spiel einmal.</value></data>
+  <data name="SaveModInstaller_MultipleProfiles" xml:space="preserve"><value>Mehrere Spielstandprofile gefunden — wird noch nicht unterstützt.</value></data>
+  <data name="SaveModInstaller_StoreUnreadable" xml:space="preserve"><value>626 konnte {0} nicht lesen, um zu prüfen, ob diese Welt dort schon gespielt wurde, und installiert sie deshalb nicht. Es wurde nichts geändert.</value></data>
+  <data name="SaveModInstaller_NoRocksDbVersion" xml:space="preserve"><value>Keine RocksDB-Spielstandversion gefunden — öffne das Spiel einmal.</value></data>
+  <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>Welt {0} liegt bereits im Spielstandordner ({1}). Es wurde nichts geändert.</value></data>
+  <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 sichert diese Welt zuerst per Snapshot in {0}. Der Dialog „Spielstände“ listet diese nicht auf: Zum Rückgängigmachen entpacke den neuesten in {1}.</value></data>
+  <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>Welt {0} liegt bereits in den eigenen Spielständen des Spiels ({1}), wurde also schon gespielt. Sie erneut zu installieren könnte diesen Fortschritt ersetzen, wenn das Spiel sie das nächste Mal importiert, deshalb tut 626 das nicht. Es wurde nichts geändert.</value></data>
+  <data name="DropRouter_FrameworkNoProjectSubfolder" xml:space="preserve"><value>{0} konnte nicht installiert werden: In den Mod-Speicherorten des Spiels wurde kein Projekt-Unterordner gefunden. Scanne die Mod-Ordner des Spiels erneut und versuche es dann noch einmal.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotManaged" xml:space="preserve"><value>Ein UE4SS-Lua-Mod, aber 626 verwaltet das UE4SS dieses Spiels nicht und kann ihn hier deshalb nicht installieren. Installiere ihn von Hand in den Mods-Ordner von UE4SS.</value></data>
+  <data name="DropRouter_Ue4ssLuaNotInstalled" xml:space="preserve"><value>Ein UE4SS-Lua-Mod, aber 626 verwaltet das UE4SS dieses Spiels nicht (das UE4SS in dem, was du abgelegt hast, wurde nicht installiert).</value></data>
+  <data name="DropRouter_ModEngine2Notice" xml:space="preserve"><value>Bei Spielen mit Mod Engine 2 legst du den Ordner des Mods unter den ME2-Ordner „mod“ und fügst ihn dann in der Konfiguration hinzu. Die automatische Installation kommt noch.</value></data>
+  <data name="TreeHolding_ShadowedByAnotherMod" xml:space="preserve"><value>626 hat keinen Ablageordner für „{0}“: Der, den es nutzen würde, gehört zu einem anderen Mod. Es wurde nichts verschoben.</value></data>
+  <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>„{0}“ wird von einem anderen Tool verwaltet — deinstalliere es dort.</value></data>
+  <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>„{0}“ konnte nicht eingeschaltet werden („{1}“ ist unter „{2}“ eine Datei, wo ein Ordner hingehört — Konflikt.)</value></data>
+  <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>„{0}“ konnte nicht eingeschaltet werden („{1}/{2}“ existiert bereits unter „{3}“ — Konflikt.)</value></data>
+  <data name="Scanner_ProfileApplyFailed_one" xml:space="preserve"><value>{0} Änderung konnte nicht übernommen werden: {1}</value></data>
+  <data name="Scanner_ProfileApplyFailed_other" xml:space="preserve"><value>{0} Änderungen konnten nicht übernommen werden: {1}</value></data>
+  <data name="Scanner_NoModLocation" xml:space="preserve"><value>Für dieses Spiel ist kein Mod-Speicherort konfiguriert.</value></data>
+  <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 bewahrt „{0}“ nicht mit {1} auf und hat den Spielordner deshalb unverändert gelassen. Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_AlreadyBack" xml:space="preserve"><value>{0} liegt bereits wieder im Spielordner. Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_NoOriginalForVersion" xml:space="preserve"><value>626 hat kein Original von {0} für die Spielversion, die gerade installiert ist. Es wurde nichts verschoben. Überprüfe in Steam die Integrität der Spieldateien, um es zurückzubekommen.</value></data>
+  <data name="Scanner_HoldingFolderShadowed" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Sein Ablageordner wäre {1}, den 626 für „{2}“ verwendet. Es wurde nichts verschoben. Schalte zuerst diesen Mod ein.</value></data>
+  <data name="Scanner_LegacyCopyHeld" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Eine frühere ausgeschaltete Kopie davon wird bereits in {1} aufbewahrt, und die Mod-Liste zeigt nur die aktive Kopie. Es wurde nichts verschoben. Verschiebe oder entferne zuerst eine der beiden Kopien.</value></data>
+  <data name="Scanner_EarlierCopyHeld" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Eine frühere ausgeschaltete Kopie davon wird bereits in {1} aufbewahrt, und die Mod-Liste zeigt nur die aktive Kopie. Es wurde nichts verschoben. Verschiebe oder entferne zuerst eine der beiden Kopien.</value></data>
+  <data name="Scanner_EarlierTreeCopyHeld" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Eine frühere ausgeschaltete Kopie seiner Dateien in anderen Ordnern wird bereits in {1} aufbewahrt, oder dieser Ordner konnte nicht gelesen werden. Es wurde nichts verschoben. Verschiebe oder entferne zuerst die aufbewahrte Kopie.</value></data>
+  <data name="DirectInject_HoldingAnotherMod" xml:space="preserve"><value>626 kann „{0}“ nicht ausschalten: 626 bewahrt im selben Ordner bereits „{1}“ auf. Schalte zuerst „{1}“ ein. Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_EarlierCopyHeld" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Eine frühere Kopie davon ist bereits ausgeschaltet und aufbewahrt. Es wurde nichts verschoben. Schalte diese Kopie zuerst ein oder entferne eine der beiden.</value></data>
+  <data name="DirectInject_OlderBuildOriginal" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Das Spiel wurde aktualisiert, seit 626 {1} dort platziert hat, und das von 626 aufbewahrte Original stammt aus der älteren Version; mit der aktuellen startet es nicht. Es wurde nichts verschoben. Um die aktuelle Datei des Spiels zu bekommen, überprüfe in Steam die Integrität der Spieldateien.</value></data>
+  <data name="DirectInject_OriginalUnreadable" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden: Die Datei {1} des Spiels, aufbewahrt unter {2}, lässt sich nicht lesen ({3}). Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_HeldBelongsToAnother" xml:space="preserve"><value>626 kann „{0}“ nicht einschalten: Die unter diesem Namen aufbewahrten Dateien gehören zu „{1}“. Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_TakenInGameFolder_one" xml:space="preserve"><value>„{1}“ konnte nicht wieder eingeschaltet werden: {2} liegt bereits im Spielordner, wahrscheinlich von einer frischen Installation. Es wurde nichts verschoben. Schalte diese Kopie aus oder entferne sie und versuche es dann erneut.</value></data>
+  <data name="DirectInject_TakenInGameFolder_other" xml:space="preserve"><value>„{1}“ konnte nicht wieder eingeschaltet werden: {2} liegen bereits im Spielordner, wahrscheinlich von einer frischen Installation. Es wurde nichts verschoben. Schalte diese Kopien aus oder entferne sie und versuche es dann erneut.</value></data>
+  <data name="DirectInject_OriginalCantReturn" xml:space="preserve"><value>„{0}“ konnte nicht wieder eingeschaltet werden: Das Original von {1} aus dem Spiel kann nicht dorthin zurück, wo 626 es aufbewahrt, weil dort bereits eine andere Kopie liegt ({2}). Es wurde nichts verschoben.</value></data>
+  <data name="DirectInject_DisableFailedClean" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden ({1}) — läuft das Spiel noch? Nichts bleibt verschoben.</value></data>
+  <data name="DirectInject_DisableFailedStranded_one" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}) — läuft das Spiel noch? {3} konnte nicht zurückverschoben werden, wird in {4} aufbewahrt und erscheint als ausgeschaltet.</value></data>
+  <data name="DirectInject_DisableFailedStranded_other" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}) — läuft das Spiel noch? {3} konnten nicht zurückverschoben werden, werden in {4} aufbewahrt und erscheinen als ausgeschaltet.</value></data>
+  <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>„{0}“ konnte nicht wieder eingeschaltet werden ({1}) — läuft das Spiel noch? Er ist weiterhin ausgeschaltet.</value></data>
+  <data name="DirectInject_EnableFailedStranded_one" xml:space="preserve"><value>„{1}“ konnte nicht wieder eingeschaltet werden ({2}) — läuft das Spiel noch? {3} konnte nicht zurück in den Ablageordner verschoben werden und liegt im Spielordner.</value></data>
+  <data name="DirectInject_EnableFailedStranded_other" xml:space="preserve"><value>„{1}“ konnte nicht wieder eingeschaltet werden ({2}) — läuft das Spiel noch? {3} konnten nicht zurück in den Ablageordner verschoben werden und liegen im Spielordner.</value></data>
+  <data name="Scanner_DisableFailed" xml:space="preserve"><value>„{0}“ konnte nicht ausgeschaltet werden ({1})</value></data>
+  <data name="Scanner_EnableFailed" xml:space="preserve"><value>„{0}“ konnte nicht eingeschaltet werden ({1})</value></data>
+  <data name="Scanner_EnableEntryExists" xml:space="preserve"><value>„{0}“ existiert bereits unter „{1}“ — Konflikt.</value></data>
+  <data name="Scanner_DisableFailedStranded_one" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). {3} konnte nicht zurückgelegt werden und wird in {4} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStranded_other" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). {3} konnten nicht zurückgelegt werden und werden in {4} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_one" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} wird in {5} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_other" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} werden in {5} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_one" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} wird in {5} aufbewahrt. {6} wird in {7} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_other" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} werden in {5} aufbewahrt. {6} wird in {7} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_one" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} wird in {5} aufbewahrt. {6} werden in {7} aufbewahrt.</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_other" xml:space="preserve"><value>„{1}“ konnte nicht ausgeschaltet werden ({2}). „{3}“ konnte nicht zurückgelegt werden, deshalb bleibt „{1}“ ausgeschaltet und lässt sich in der App wieder einschalten. {4} werden in {5} aufbewahrt. {6} werden in {7} aufbewahrt.</value></data>
+  <data name="Scanner_EnableFailedStuck_one" xml:space="preserve"><value>„{1}“ konnte nicht eingeschaltet werden ({2}). {3} konnte nicht zurückgelegt werden und ist noch im Spiel, deshalb bleibt „{1}“ ausgeschaltet; wenn du es erneut einschaltest, wird der Rest wiederhergestellt.</value></data>
+  <data name="Scanner_EnableFailedStuck_other" xml:space="preserve"><value>„{1}“ konnte nicht eingeschaltet werden ({2}). {3} konnten nicht zurückgelegt werden und sind noch im Spiel, deshalb bleibt „{1}“ ausgeschaltet; wenn du es erneut einschaltest, wird der Rest wiederhergestellt.</value></data>
+  <data name="Scanner_EnableManagedElsewhere" xml:space="preserve"><value>von einem anderen Tool verwaltet.</value></data>
+  <data name="Scanner_EnableNoMeta" xml:space="preserve"><value>keine lesbaren Metadaten des ausgeschalteten Mods.</value></data>
+  <data name="Scanner_EnableEmptyMeta" xml:space="preserve"><value>leere Metadaten des ausgeschalteten Mods.</value></data>
+  <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>Zielordner gehört jetzt einem anderen Tool.</value></data>
+  <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>eingeschaltet, aber in {0} bleiben Dateien: sie liegen unter Ordnern, die dieses Spiel nicht mehr auflistet, deshalb hat 626 sie dort gelassen. Verschiebe sie zurück oder entferne sie von Hand.</value></data>
+  <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>ein Spiegelordner wird von {0} verwaltet</value></data>
+  <data name="LoadOrder_MirrorManagedAnotherTool" xml:space="preserve"><value>ein Spiegelordner wird von einem anderen Tool verwaltet</value></data>
+  <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} ist bereits vorhanden</value></data>
+  <data name="LoadOrder_ItemReason" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>{0} konnte nicht umbenannt werden: {1}</value></data>
+  <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>{0} konnte nicht umbenannt werden: {1}; und {2} konnte nicht zurückgelegt werden</value></data>
+  <data name="Remainder_ReplacedGameFile" xml:space="preserve"><value>noch aktiv: 626 hat hier eine frühere Kopie einer Datei aufbewahrt; wenn du das ausschaltest, könnte dem Spiel diese Datei fehlen</value></data>
+  <data name="Remainder_BasePakRow" xml:space="preserve"><value>noch aktiv: Es scheint die eigene Pak-Datei des Basisspiels zu sein, deshalb hat 626 sie eingeschaltet gelassen</value></data>
+  <data name="Remainder_BaseFileRow" xml:space="preserve"><value>noch aktiv: Es ist die eigene Datei des Spiels, deshalb hat 626 sie eingeschaltet gelassen</value></data>
+  <data name="Remainder_UnprovenGameFile" xml:space="preserve"><value>626 kann {0} des Spiels nicht von einer gemoddeten Kopie unterscheiden, die 626 nicht installiert hat. Überprüfe in Steam die Integrität der Spieldateien, bevor du online spielst.</value></data>
+  <data name="Remainder_CantTellRow" xml:space="preserve"><value>noch aktiv: Es liegt in {0}, wo 626 die eigenen Dateien des Spiels nicht von Mods unterscheiden kann</value></data>
+  <data name="Remainder_CantTellRowLink" xml:space="preserve"><value>noch aktiv: Es liegt in {0}, einem Link auf einen anderen Ort</value></data>
+  <data name="Remainder_CantTellFolderAny" xml:space="preserve"><value>626 kann in {0} die eigenen Dateien des Spiels nicht von Mods unterscheiden; alle Dateien, die kein Mod beansprucht, liegen weiterhin an ihrem Platz</value></data>
+  <data name="Remainder_CantTellFolder_one" xml:space="preserve"><value>626 kann in {1} die eigenen Dateien des Spiels nicht von Mods unterscheiden; {0} Datei, die kein Mod beansprucht, liegt weiterhin an ihrem Platz</value></data>
+  <data name="Remainder_CantTellFolder_other" xml:space="preserve"><value>626 kann in {1} die eigenen Dateien des Spiels nicht von Mods unterscheiden; {0} Dateien, die kein Mod beansprucht, liegen weiterhin an ihrem Platz</value></data>
+  <data name="Remainder_ExactNameOnly" xml:space="preserve"><value>Sein Name ist nur in genau dieser Schreibweise erreichbar, deshalb kann 626 es nicht sicher verschieben</value></data>
+  <data name="Remainder_CouldntBeRead" xml:space="preserve"><value>konnte nicht gelesen werden ({0})</value></data>
+  <data name="Remainder_LooksLikeBasePak" xml:space="preserve"><value>sieht aus wie die eigene Pak-Datei des Basisspiels — 626 verschiebt sie nicht</value></data>
+  <data name="Remainder_ManagedBy" xml:space="preserve"><value>verwaltet von {0} — bereinige es dort</value></data>
+  <data name="Remainder_LinkNotSwept" xml:space="preserve"><value>Es ist ein Link auf einen anderen Ort, deshalb räumt 626 ihn nicht mit auf</value></data>
+  <data name="Remainder_DriveNoFolder" xml:space="preserve"><value>Dieser Speicherort nennt ein Laufwerk, aber keinen Ordner (er würde den gerade aktuellen Ordner bedeuten), deshalb hat 626 ihn ignoriert</value></data>
+  <data name="Remainder_LinkNotFollowed" xml:space="preserve"><value>Es ist ein Link auf einen anderen Ort, deshalb folgt 626 ihm nicht und verschiebt ihn nicht</value></data>
+  <data name="Remainder_GoneBeforeMove" xml:space="preserve"><value>Es war weg, bevor 626 es verschieben konnte</value></data>
+  <data name="Remainder_ChangedWhileMoving" xml:space="preserve"><value>Es hat sich geändert, während 626 es verschoben hat, deshalb blieb es an seinem Platz</value></data>
+  <data name="Remainder_CouldntBeMoved" xml:space="preserve"><value>konnte nicht verschoben werden ({0})</value></data>
+  <data name="Remainder_PlayFolderLeft" xml:space="preserve"><value>626 hat die Mods verschoben, die es dort erkennt; andere Dateien dort kann es nicht von den eigenen Dateien des Spiels unterscheiden, deshalb hat es sie liegen lassen</value></data>
+  <data name="Remainder_LeftAlone_DriveNoFolder" xml:space="preserve"><value>Der Speicherort nennt ein Laufwerk, aber keinen Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_ManagedBy" xml:space="preserve"><value>verwaltet von {0} — 626 hat es nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_ContainsGame" xml:space="preserve"><value>kein Mod-Ordner: Er enthält den Spielordner selbst, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_WholeDrive" xml:space="preserve"><value>kein Mod-Ordner: Es ist ein ganzes Laufwerk, deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_UserProfile" xml:space="preserve"><value>kein Mod-Ordner: Es ist dein Benutzerprofilordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_AppData" xml:space="preserve"><value>kein Mod-Ordner: Es ist dein AppData-Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_Documents" xml:space="preserve"><value>kein Mod-Ordner: Es ist dein Dokumente-Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_Desktop" xml:space="preserve"><value>kein Mod-Ordner: Es ist dein Desktop-Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_Windows" xml:space="preserve"><value>kein Mod-Ordner: Es ist der Windows-Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_WindowsSystem" xml:space="preserve"><value>kein Mod-Ordner: Es ist der Windows-Systemordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_ProgramFiles" xml:space="preserve"><value>kein Mod-Ordner: Es ist der Ordner Program Files, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_SystemFolder_ProgramData" xml:space="preserve"><value>kein Mod-Ordner: Es ist der ProgramData-Ordner, deshalb hat 626 ihn nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ContainsGame" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (er enthält den Spielordner selbst), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WholeDrive" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (ein ganzes Laufwerk), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_UserProfile" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (dein Benutzerprofilordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_AppData" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (dein AppData-Ordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Documents" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (dein Dokumente-Ordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Desktop" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (dein Desktop-Ordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Windows" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (der Windows-Ordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WindowsSystem" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (der Windows-Systemordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (der Ordner Program Files), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>Es liegt in {0}, einem Ordner, der kein Mod-Ordner ist (der ProgramData-Ordner), deshalb hat 626 es nicht angefasst</value></data>
+  <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>er war nach dem Ausschalten noch eingeschaltet</value></data>
+  <data name="Engine_UncopyableName" xml:space="preserve"><value>„{0}“ hat einen Namen, den Windows nur exakt erreichen kann, deshalb lässt es sich nicht sicher kopieren</value></data>
+  <data name="Engine_ChecksumIntoRestorePoint" xml:space="preserve"><value>Prüfsummenabweichung beim Kopieren von „{0}“ in den Sicherungspunkt</value></data>
+  <data name="Engine_ChecksumAfterCopyBack" xml:space="preserve"><value>Prüfsummenabweichung nach dem Zurückkopieren von „{0}“</value></data>
+  <data name="Engine_Reason_PathOutsideDataFolder" xml:space="preserve"><value>seine Kopie im Sicherungspunkt nennt einen Pfad außerhalb des Datenordners („{0}“); dafür wurde nichts wiederhergestellt.</value></data>
+  <data name="Engine_Reason_CopyMissing" xml:space="preserve"><value>in seiner Kopie im Sicherungspunkt fehlt „{0}“; dafür wurde nichts wiederhergestellt.</value></data>
+  <data name="Engine_Reason_CopyDamaged" xml:space="preserve"><value>seine Kopie im Sicherungspunkt ist beschädigt (Prüfsummenabweichung bei „{0}“); dafür wurde nichts wiederhergestellt.</value></data>
+  <data name="Engine_Reason_CouldntPutBack" xml:space="preserve"><value>seine Kopie konnte nicht in den Datenordner zurückgelegt werden ({0}); dafür wurde nichts wiederhergestellt.</value></data>
+  <data name="Engine_Reason_AlreadyOnDifferentCopy" xml:space="preserve"><value>bereits eingeschaltet (mit einer anderen Kopie), deshalb hat 626 ihn unverändert gelassen.</value></data>
+  <data name="Engine_Reason_DifferentCopy" xml:space="preserve"><value>der Datenordner enthält eine andere Kopie als der Sicherungspunkt, deshalb hat 626 den Mod unverändert gelassen.</value></data>
+  <data name="Engine_Reason_BanRiskLeftOff" xml:space="preserve"><value>dieses Spiel birgt ein Bannrisiko, deshalb schaltet 626 Mods nicht ohne dein Einverständnis ein. Schalte sie über den Launcher ein, der vorher nachfragt.</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_one" xml:space="preserve"><value>{0} Datei, die kein Mod beansprucht</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_other" xml:space="preserve"><value>{0} Dateien, die kein Mod beansprucht</value></data>
+  <data name="Engine_Reason_SomeFilesDidntComeBack" xml:space="preserve"><value>einige seiner Dateien kamen nicht aus dem Sicherungspunkt zurück, deshalb hat 626 ihn ausgeschaltet gelassen.</value></data>
+  <data name="Engine_Reason_DidntComeBackOn" xml:space="preserve"><value>er wurde nicht wieder eingeschaltet.</value></data>
+  <data name="Engine_Reason_PluginsTxtCopyMissing" xml:space="preserve"><value>Plugins.txt: Die Kopie des Sicherungspunkts fehlt.</value></data>
+  <data name="Engine_Reason_PluginsTxtNotSupported" xml:space="preserve"><value>Plugins.txt: Dieses Spiel sieht nicht mehr nach Skyrim Special Edition, Fallout 4 oder Starfield aus, deshalb hat 626 Plugins.txt in Ruhe gelassen.</value></data>
+  <data name="Engine_Reason_PluginsTxtMismatch" xml:space="preserve"><value>Plugins.txt: Die Kopie des Sicherungspunkts stimmt nicht mit dem erfassten Stand überein, deshalb hat 626 die aktuelle belassen.</value></data>
+  <data name="Engine_Reason_PluginsTxtError" xml:space="preserve"><value>Plugins.txt: {0}</value></data>
+  <data name="Engine_Reason_PluginsTxtNoAdd" xml:space="preserve"><value>Plugins.txt: Die erfasste Liste ist wieder da, aber 626 konnte die seitdem eingeschalteten Plugins nicht hinzufügen ({0}).</value></data>
+  <data name="Remainder_Reason_KeptForBanRisk" xml:space="preserve"><value>wegen des Bannrisikos in deinem Sicherungspunkt behalten; stelle es wieder her, nachdem du Mods mit der Bestätigung eingeschaltet hast</value></data>
+  <data name="Remainder_Reason_PathOutside" xml:space="preserve"><value>Sein Pfad liegt außerhalb des Spielordners, deshalb wurde es abgelehnt</value></data>
+  <data name="Remainder_Reason_NotModFolder" xml:space="preserve"><value>Es liegt nicht in einem Ordner, von dem 626 jetzt weiß, dass er nur Mods enthält, deshalb blieb es in deinem Sicherungspunkt unter {0}</value></data>
+  <data name="Remainder_Reason_NowALink" xml:space="preserve"><value>„{0}“ ist jetzt ein Link auf einen anderen Ort, deshalb schreibt 626 nicht durch ihn hindurch</value></data>
+  <data name="Remainder_Reason_DifferentFileInPlace" xml:space="preserve"><value>An seiner Stelle liegt jetzt eine andere Datei, deshalb hat 626 diese Datei unverändert gelassen</value></data>
+  <data name="Remainder_Reason_MissingFromRestorePoint" xml:space="preserve"><value>Es fehlt im Sicherungspunkt</value></data>
+  <data name="Remainder_Reason_CopyDamaged" xml:space="preserve"><value>Die Kopie davon im Sicherungspunkt ist beschädigt (Prüfsumme stimmt nicht überein)</value></data>
+  <data name="Remainder_ChecksumAfterCopy" xml:space="preserve"><value>Prüfsumme stimmt nach dem Kopieren nicht überein</value></data>
+  <data name="Remainder_Reason_CouldntBePutBack" xml:space="preserve"><value>konnte nicht zurückgelegt werden ({0})</value></data>
+  <data name="Overlay_FrameworksKeptForBanRisk" xml:space="preserve"><value>dieses Spiel hat ein Bannrisiko, deshalb hat 626 die Mod-Loader-Dateien des Spiels so gelassen, wie sie sind. Lege sie über den Launcher zurück, der vorher nachfragt.</value></data>
+  <data name="Overlay_PlayVanillaOn" xml:space="preserve"><value>Vanilla spielen ist für dieses Spiel eingeschaltet (626 hat einige Mod-Loader-Dateien beiseitegelegt), deshalb hat 626 die Mod-Loader-Dateien so gelassen, wie sie sind.</value></data>
+  <data name="Overlay_NotInstalledNow" xml:space="preserve"><value>{0} ist gerade nicht installiert, deshalb hat 626 es nicht zurückgelegt.</value></data>
+  <data name="Overlay_UpdatedSince" xml:space="preserve"><value>{0} wurde seit dem Snapshot installiert oder aktualisiert, deshalb hat 626 die Dateien so gelassen, wie sie sind.</value></data>
+  <data name="Overlay_LivesElsewhere" xml:space="preserve"><value>{0} liegt jetzt woanders, deshalb hat 626 die Dateien so gelassen, wie sie sind.</value></data>
+  <data name="Overlay_SwitchedOff" xml:space="preserve"><value>{0} ist ausgeschaltet, deshalb hat 626 die Dateien so gelassen, wie sie sind.</value></data>
+  <data name="Overlay_FileEscapesInstallRoot" xml:space="preserve"><value>Wiederherstellung abgelehnt: Die Framework-Datei „{0}“ liegt außerhalb des Installationsordners.</value></data>
+  <data name="Overlay_ReplacedWhole" xml:space="preserve"><value>{0} ließ sich nicht mit der Kopie aus dem Snapshot zusammenführen, deshalb hat 626 die Datei komplett ersetzt. Alles, was seit dem Snapshot hinzugekommen ist, steckt nur noch in der Kopie, die vor dieser Wiederherstellung gesichert wurde.</value></data>
+  <data name="Overlay_VerifyFailed" xml:space="preserve"><value>Die Überprüfung der Wiederherstellung ist beim Kopieren von „{0}“ fehlgeschlagen.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_one" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet und {0} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_other" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet und {0} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_one" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mod ist noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_other" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mods sind noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_one" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mod ist noch aktiv. Außerdem hat 626 {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_other" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mods sind noch aktiv. Außerdem hat 626 {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_one" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mod ist noch aktiv. Außerdem hat 626 {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_other" xml:space="preserve"><value>626 hat hier keine Mods ausgeschaltet: {0} Mods sind noch aktiv. Außerdem hat 626 {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_one" xml:space="preserve"><value>626 hat den {0} gefundenen Mod ausgeschaltet.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_other" xml:space="preserve"><value>626 hat alle {0} gefundenen Mods ausgeschaltet.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_one" xml:space="preserve"><value>626 hat den {0} gefundenen Mod ausgeschaltet und {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_other" xml:space="preserve"><value>626 hat alle {0} gefundenen Mods ausgeschaltet und {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_one" xml:space="preserve"><value>626 hat den {0} gefundenen Mod ausgeschaltet und {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_other" xml:space="preserve"><value>626 hat alle {0} gefundenen Mods ausgeschaltet und {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_one" xml:space="preserve"><value>626 hat den {0} Mod ausgeschaltet, den es sicher als Mod erkennen konnte.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_other" xml:space="preserve"><value>626 hat die {0} Mods ausgeschaltet, die es sicher als Mods erkennen konnte.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_one" xml:space="preserve"><value>626 hat den {0} Mod ausgeschaltet, den es sicher als Mod erkennen konnte, und {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_other" xml:space="preserve"><value>626 hat die {0} Mods ausgeschaltet, die es sicher als Mods erkennen konnte, und {1} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_one" xml:space="preserve"><value>626 hat den {0} Mod ausgeschaltet, den es sicher als Mod erkennen konnte, und {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_other" xml:space="preserve"><value>626 hat die {0} Mods ausgeschaltet, die es sicher als Mods erkennen konnte, und {1} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_one" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet; {0} ist noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_other" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet; {0} sind noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_one" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet und {3} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben; {0} ist noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_other" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet und {3} weitere Datei aus den Mod-Ordnern in deinen Sicherungspunkt verschoben; {0} sind noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_one" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet und {3} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben; {0} ist noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_other" xml:space="preserve"><value>626 hat {1} von {2} Mods ausgeschaltet und {3} weitere Dateien aus den Mod-Ordnern in deinen Sicherungspunkt verschoben; {0} sind noch aktiv.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_one" xml:space="preserve"><value>{0} Element, das 626 nicht von den eigenen Dateien des Spiels unterscheiden kann, ist noch vorhanden.</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_other" xml:space="preserve"><value>{0} Elemente, die 626 nicht von den eigenen Dateien des Spiels unterscheiden kann, sind noch vorhanden.</value></data>
+  <data name="OffBoarding_WhatHappened_Tail" xml:space="preserve"><value>Einige Dateien sind noch vorhanden (aufgeführt unter NOCH VORHANDEN), daher ist das Spiel möglicherweise nicht vollständig Vanilla. Starte es so, wie du es sonst auch tust (z. B. über Steam).</value></data>
+  <data name="OffBoarding_Framework" xml:space="preserve"><value>{0} (von {1})</value></data>
+  <data name="OffBoarding_LaunchVanilla" xml:space="preserve"><value>Dein Spiel ist wieder Vanilla. Starte es so, wie du es sonst auch tust (z. B. über Steam).</value></data>
+  <data name="OffBoarding_LaunchVanillaPartial" xml:space="preserve"><value>626 hat die Mods ausgeschaltet, die es verwaltet. Dateien, die es nicht verwaltet, können noch in den Mod-Ordnern des Spiels liegen, daher ist das Spiel möglicherweise nicht vollständig Vanilla. Starte es so, wie du es sonst auch tust (z. B. über Steam).</value></data>
+  <data name="OffBoarding_LaunchModsActiveWith" xml:space="preserve"><value>Deine Mods sind weiterhin aktiv. Starte mit: {0} — {1}</value></data>
+  <data name="OffBoarding_LaunchModsActive" xml:space="preserve"><value>Deine Mods sind weiterhin aktiv. Starte das Spiel so, wie du es sonst auch tust.</value></data>
+  <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>Dieses Spiel braucht seinen Mod-Launcher ({0}), solange Mods installiert sind. Starte es nicht als Vanilla über Steam.</value></data>
+  <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>sein Loader wurde ausgeschaltet</value></data>
+  <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>mit den Mod-Dateien des Spiels entnommen (in deinem Sicherungspunkt)</value></data>
+  <data name="Sheet_Title" xml:space="preserve"><value>So startest du {0} nach dem Zurücksetzen von 626 Mod Launcher</value></data>
+  <data name="Sheet_Preserved" xml:space="preserve"><value>Deine Mods sind erhalten. Das vollständige Setup ist in deinem Sicherungspunkt gespeichert:</value></data>
+  <data name="Sheet_Saves_Heading" xml:space="preserve"><value>DEINE SPIELSTÄNDE</value></data>
+  <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>Deine Spielstände wurden von diesem Zurücksetzen nicht angefasst — sie bleiben genau dort, wo das Spiel sie ablegt.</value></data>
+  <data name="Sheet_Saves_Location" xml:space="preserve"><value>Speicherort:  {0}</value></data>
+  <data name="Sheet_Saves_Backups_one" xml:space="preserve"><value>Außerdem ist {0} vom Launcher erstellte Spielstand-Sicherung in deinem Sicherungspunkt erhalten.</value></data>
+  <data name="Sheet_Saves_Backups_other" xml:space="preserve"><value>Außerdem sind {0} vom Launcher erstellte Spielstand-Sicherungen in deinem Sicherungspunkt erhalten.</value></data>
+  <data name="Sheet_Launch_Heading" xml:space="preserve"><value>SO STARTEST DU DAS SPIEL</value></data>
+  <data name="Sheet_Launch_Normal" xml:space="preserve"><value>Starte das Spiel so, wie du es sonst auch tust.</value></data>
+  <data name="Sheet_TurnedOff_Heading" xml:space="preserve"><value>AUSGESCHALTETE MODS</value></data>
+  <data name="Sheet_TurnedOff_Count_one" xml:space="preserve"><value>626 hat {0} Mod ausgeschaltet.</value></data>
+  <data name="Sheet_TurnedOff_Count_other" xml:space="preserve"><value>626 hat {0} Mods ausgeschaltet.</value></data>
+  <data name="Sheet_TurnedOff_InData" xml:space="preserve"><value>{0} in seinem Datenordner aufbewahrt:</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_one" xml:space="preserve"><value>Eine Kopie davon ist ebenfalls in deinem Sicherungspunkt gespeichert, sodass das Wiederherstellen aus diesem Ordner funktioniert oder, falls er weg ist, aus dem Sicherungspunkt.</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_other" xml:space="preserve"><value>Von jedem davon ist ebenfalls eine Kopie in deinem Sicherungspunkt gespeichert, sodass das Wiederherstellen aus diesem Ordner funktioniert oder, falls er weg ist, aus dem Sicherungspunkt.</value></data>
+  <data name="Sheet_TurnedOff_CopiedSome" xml:space="preserve"><value>Von {0} davon ist eine Kopie in deinem Sicherungspunkt gespeichert. Behalte diesen Ordner bis zum Wiederherstellen: Er enthält die einzige Kopie der übrigen {1}.</value></data>
+  <data name="Sheet_TurnedOff_CopiedNone" xml:space="preserve"><value>Behalte diesen Ordner bis zum Wiederherstellen: Dort liegen sie.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_one" xml:space="preserve"><value>{0} Loader-DLL wurde in den Ordner _626\vanilla-proxy des Spiels beiseitegelegt.</value></data>
+  <data name="Sheet_TurnedOff_Proxies_other" xml:space="preserve"><value>{0} Loader-DLLs wurden in den Ordner _626\vanilla-proxy des Spiels beiseitegelegt.</value></data>
+  <data name="Sheet_TurnedOff_InConfig" xml:space="preserve"><value>{0} in der Config von Mod Engine 2 ausgeschaltet.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_one" xml:space="preserve"><value>Beim Wiederherstellen dieses Setups wird genau dieser {0} Mod wieder eingeschaltet.</value></data>
+  <data name="Sheet_TurnedOff_Restoring_other" xml:space="preserve"><value>Beim Wiederherstellen dieses Setups werden genau diese {0} Mods wieder eingeschaltet.</value></data>
+  <data name="Sheet_TurnedOff_Skip" xml:space="preserve"><value>{0} ist weiterhin aktiv: 626 konnte den Mod nicht ausschalten. {1}</value></data>
+  <data name="Sheet_Moved_Heading" xml:space="preserve"><value>AUSSERDEM IN DEINEN SICHERUNGSPUNKT VERSCHOBEN</value></data>
+  <data name="Sheet_Moved_Body_one" xml:space="preserve"><value>{0} weitere Datei in den Mod-Ordnern des Spiels (lose Skripte, Plugins, Begleitdateien, die keine Mod-Zeile beansprucht) wurde in deinen Sicherungspunkt verschoben. Beim Wiederherstellen wird sie zurückgelegt.</value></data>
+  <data name="Sheet_Moved_Body_other" xml:space="preserve"><value>{0} weitere Dateien in den Mod-Ordnern des Spiels (lose Skripte, Plugins, Begleitdateien, die keine Mod-Zeile beansprucht) wurden in deinen Sicherungspunkt verschoben. Beim Wiederherstellen werden sie zurückgelegt.</value></data>
+  <data name="Sheet_StillInPlace_Heading" xml:space="preserve"><value>NOCH VORHANDEN</value></data>
+  <data name="Sheet_StillInPlace_Item" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Mods_HeadingSplit" xml:space="preserve"><value>DEINE MODS</value></data>
+  <data name="Sheet_Mods_HeadingKept" xml:space="preserve"><value>DEINE MODS (BEHALTEN, AUSGESCHALTET)</value></data>
+  <data name="Sheet_Mods_HeadingInstalled" xml:space="preserve"><value>WAS NOCH INSTALLIERT IST</value></data>
+  <data name="Sheet_Frameworks_None" xml:space="preserve"><value>Frameworks:  (keine)</value></data>
+  <data name="Sheet_Frameworks_List" xml:space="preserve"><value>Frameworks:  {0}</value></data>
+  <data name="Sheet_Mod_NoSource" xml:space="preserve"><value>{0} — Quelle nicht vermerkt — manuell hinzugefügt; du musst sie erneut suchen</value></data>
+  <data name="Sheet_Mod_LikelySource" xml:space="preserve"><value>{0} — vermutliche Quelle: {1}</value></data>
+  <data name="Sheet_Mod_LikelySourceDated" xml:space="preserve"><value>{0} — vermutliche Quelle: {1}   (installiert: {2})</value></data>
+  <data name="Sheet_Mod_Source" xml:space="preserve"><value>{0} — Quelle: {1}</value></data>
+  <data name="Sheet_Mod_SourceDated" xml:space="preserve"><value>{0} — Quelle: {1}   (installiert: {2})</value></data>
+  <data name="Sheet_Mod_WithNote" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Group_TurnedOff" xml:space="preserve"><value>Von 626 ausgeschaltet (beim Wiederherstellen werden diese wieder eingeschaltet) ({0}):</value></data>
+  <data name="Sheet_Group_StillActive" xml:space="preserve"><value>Weiterhin aktiv (626 hat diese eingeschaltet gelassen) ({0}):</value></data>
+  <data name="Sheet_Group_LeftAlone" xml:space="preserve"><value>Unberührt gelassen (626 hat diese nicht angefasst) ({0}):</value></data>
+  <data name="Sheet_Group_AlreadyOff" xml:space="preserve"><value>Schon vor dem Zurücksetzen ausgeschaltet ({0}):</value></data>
+  <data name="Sheet_Group_Other" xml:space="preserve"><value>Weitere Mods ({0}):</value></data>
+  <data name="Sheet_Mods_ListKept" xml:space="preserve"><value>Mods ({0}), mit Angabe, wo du jeden davon wieder findest:</value></data>
+  <data name="Sheet_Mods_List" xml:space="preserve"><value>Mods ({0}):</value></data>
+  <data name="Sheet_Owned" xml:space="preserve"><value>Verwaltet von {0} ({1}): {2} — bereinige diese in {0}.</value></data>
+  <data name="Sheet_Restore_Heading" xml:space="preserve"><value>SO STELLST DU DIESES SETUP WIEDER HER</value></data>
+  <data name="Sheet_Restore_How" xml:space="preserve"><value>Öffne 626 Mod Launcher und stelle ein früheres Setup wieder her, oder
+gehe zu Einstellungen -&gt; Sicherungspunkte.</value></data>
+  <data name="RestorePoint_NameNotPlain" xml:space="preserve"><value>Der Sicherungspunkt konnte nicht gespeichert werden: Der Name des Sicherungspunkts ist kein einfacher Name.</value></data>
+  <data name="RestorePoint_GameNotFound" xml:space="preserve"><value>Das Spiel „{0}“, für das ein Sicherungspunkt gespeichert werden sollte, wurde nicht gefunden.</value></data>
+  <data name="RestorePoint_ResetUnfinished" xml:space="preserve"><value>Ein Zurücksetzen wurde nicht abgeschlossen. Kümmere dich zuerst darum, dann kann 626 einen Sicherungspunkt speichern.</value></data>
+  <data name="RestorePoint_DriveUnavailable" xml:space="preserve"><value>Das Laufwerk von {0} ist nicht verfügbar, deshalb konnte 626 keinen Sicherungspunkt speichern.</value></data>
+  <data name="RestorePoint_IdNotUsable" xml:space="preserve"><value>Für {0} konnte kein Sicherungspunkt gespeichert werden: Die ID des Spiels kann nicht in einem Namen verwendet werden.</value></data>
+  <data name="RestorePoint_AlreadyExists" xml:space="preserve"><value>Ein Sicherungspunkt namens {0} existiert bereits, deshalb hat 626 keinen weiteren gespeichert.</value></data>
+  <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>Nicht genug freier Speicherplatz: ~{0} GB nötig, {1} GB frei auf {2}.</value></data>
+  <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>Für {0} konnte kein Sicherungspunkt gespeichert werden: {1}</value></data>
+  <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>Der Archivordner des Sicherungspunkts ist bereits befüllt: „{0}“. Die Erfassung braucht ein neues Verzeichnis.</value></data>
+  <data name="SafeClear_VerifyRunningFailed" xml:space="preserve"><value>Es konnte nicht geprüft werden, ob {0} läuft — schließe das Spiel und versuche es erneut.</value></data>
+  <data name="SafeClear_CloseGame" xml:space="preserve"><value>Schließe {0}, bevor du den Launcher zurücksetzt.</value></data>
+  <data name="SafeClear_DriveUnavailable" xml:space="preserve"><value>Das Laufwerk von {0} ist nicht verfügbar — schließe es wieder an und versuche es erneut.</value></data>
+  <data name="SafeClear_StillActive" xml:space="preserve"><value>{0}: „{1}“ ist noch aktiv: {2}</value></data>
+  <data name="SafeClear_CopyFailed" xml:space="preserve"><value>{0}: Die ausgeschalteten Mods konnten nicht in den Sicherungspunkt kopiert werden ({1}).</value></data>
+  <data name="SafeClear_StillHeld" xml:space="preserve"><value>Die Mods werden weiterhin in {0} aufbewahrt; behalte diesen Ordner bis zur Wiederherstellung.</value></data>
+  <data name="SafeClear_CopiedRecordNotSaved" xml:space="preserve"><value>{0}: Die Aufzeichnung der kopierten Mods im Sicherungspunkt konnte nicht gespeichert werden ({1}).</value></data>
+  <data name="SafeClear_RecordNotUpdated" xml:space="preserve"><value>{0}: Die Aufzeichnung des Sicherungspunkts konnte nicht aktualisiert werden ({1}).</value></data>
+  <data name="SafeClear_RemainderUnreadable" xml:space="preserve"><value>{0}: 626 konnte die Mod-Ordner nicht lesen, um den Rest daraus zu räumen ({1}). Es wurde nichts weiter verschoben.</value></data>
+  <data name="SafeClear_RemainderRecordNotSaved" xml:space="preserve"><value>{0}: Die Aufzeichnung der Dateien, die in den Mod-Ordnern übrig sind, konnte im Sicherungspunkt nicht gespeichert werden ({1}), deshalb hat 626 sie an Ort und Stelle gelassen.</value></data>
+  <data name="SafeClear_FilesStayed_one" xml:space="preserve"><value>{1}: {0} Datei in den Mod-Ordnern konnte nicht verschoben werden und liegt noch an Ort und Stelle, z. B. {2} ({3}).</value></data>
+  <data name="SafeClear_FilesStayed_other" xml:space="preserve"><value>{1}: {0} Dateien in den Mod-Ordnern konnten nicht verschoben werden und liegen noch an Ort und Stelle, z. B. {2} ({3}).</value></data>
+  <data name="SafeClear_Summary_ResetComplete" xml:space="preserve"><value>Zurücksetzen abgeschlossen.</value></data>
+  <data name="SafeClear_Summary_NoRestorePoint" xml:space="preserve"><value>Es wurde kein Sicherungspunkt erstellt.</value></data>
+  <data name="SafeClear_Summary_SavedAt" xml:space="preserve"><value>Sicherungspunkt vom {0} gespeichert. Du findest ihn unter Einstellungen → Sicherungspunkte.</value></data>
+  <data name="SafeClear_Summary_Saved" xml:space="preserve"><value>Sicherungspunkt gespeichert. Du findest ihn unter Einstellungen → Sicherungspunkte.</value></data>
+  <data name="SafeClear_Summary_Note" xml:space="preserve"><value>Hinweis: {0}</value></data>
+  <data name="SafeClear_Summary_RestoredHeading" xml:space="preserve"><value>Dein Setup ist wiederhergestellt. Ein paar Dinge solltest du dir ansehen:</value></data>
+  <data name="SafeClear_Summary_Bullet" xml:space="preserve"><value>- {0}</value></data>
+  <data name="RestorePoint_Validate_NoManifest" xml:space="preserve"><value>Kein Manifest gefunden — der Sicherungspunkt ist unvollständig oder fehlt.</value></data>
+  <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>Der Sicherungspunkt ist unvollständig (Sicheres Leeren hat ihn nicht fertig versiegelt).</value></data>
+  <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>Der Sicherungspunkt nutzt ein neueres Format (Schema {0} &gt; unterstützt {1}) — aktualisiere den Launcher.</value></data>
+  <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>Einige Spiele wurden seit diesem Sicherungspunkt verschoben — löse zuerst die Konflikte.</value></data>
+  <data name="RestorePoint_Restore_FinishFailed" xml:space="preserve"><value>626 konnte die Wiederherstellung deines Setups nicht abschließen: {0} Ein Teil davon ist möglicherweise schon zurück. Am Sicherungspunkt wurde nichts geändert, du kannst also erneut versuchen, ihn wiederherzustellen.</value></data>
+  <data name="Engine_Replay_EscapesGameFolder" xml:space="preserve"><value>Wiederherstellung verweigert: „{0}“ führt aus dem Spielordner hinaus.</value></data>
+  <data name="Engine_Replay_FrameworkEscapesRoot" xml:space="preserve"><value>Wiederherstellung verweigert: Die Framework-Datei „{0}“ führt aus dem Installationsordner hinaus.</value></data>
+  <data name="Engine_Replay_ChecksumMismatch" xml:space="preserve"><value>Prüfsummenabweichung bei der Wiederherstellung von „{0}“.</value></data>
+  <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>Prüfung der Wiederherstellung beim Kopieren von „{0}“ fehlgeschlagen.</value></data>
+  <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>Prüfung der Wiederherstellung beim Kopieren der Framework-Datei „{0}“ fehlgeschlagen.</value></data>
+  <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: nicht in der wiederhergestellten Spieleliste — übersprungen.</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_one" xml:space="preserve"><value>{1} und {0} weitere</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_other" xml:space="preserve"><value>{1} und {0} weitere</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_one" xml:space="preserve"><value>{1}: {2} wurde nicht zurückgelegt: {3}</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_other" xml:space="preserve"><value>{1}: {2} wurden nicht zurückgelegt: {3}</value></data>
+  <data name="RestorePoint_Restore_Recovered" xml:space="preserve"><value>{0}: „{1}“ war mitten im Ausschalten stehen geblieben und ist jetzt wieder eingeschaltet.</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_one" xml:space="preserve"><value>{1}: {2} ist nicht wieder eingeschaltet: {3}</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_other" xml:space="preserve"><value>{1}: {2} sind nicht wieder eingeschaltet: {3}</value></data>
+  <data name="RestorePoint_Kind_ResetUnfinished" xml:space="preserve"><value>Ein Zurücksetzen wurde nicht abgeschlossen. Kümmere dich zuerst darum, dann kann 626 diesen Snapshot wiederherstellen.</value></data>
+  <data name="RestorePoint_Kind_NotSingleGame" xml:space="preserve"><value>Dieser Snapshot gehört nicht zu einem einzelnen Spiel, deshalb kann 626 ihn nicht wiederherstellen.</value></data>
+  <data name="RestorePoint_Kind_FilesMissing" xml:space="preserve"><value>Die Dateien dieses Snapshots fehlen, deshalb wurde nichts wiederhergestellt.</value></data>
+  <data name="RestorePoint_Kind_GameMoved" xml:space="preserve"><value>{0} wurde seit diesem Snapshot verschoben, deshalb hat 626 den Snapshot nicht wiederhergestellt.</value></data>
+  <data name="RestorePoint_Kind_NotInLibrary" xml:space="preserve"><value>{0} ist nicht mehr in deiner Bibliothek, deshalb kann 626 den Snapshot dieses Spiels nicht wiederherstellen.</value></data>
+  <data name="RestorePoint_Kind_VerifyRunningFailed" xml:space="preserve"><value>Es konnte nicht geprüft werden, ob {0} läuft. Schließe das Spiel und versuche es erneut.</value></data>
+  <data name="RestorePoint_Kind_CloseGame" xml:space="preserve"><value>Schließe {0}, bevor du den Snapshot dieses Spiels wiederherstellst.</value></data>
+  <data name="RestorePoint_Kind_CantRestoreSafely" xml:space="preserve"><value>Dieser Snapshot kann nicht sicher wiederhergestellt werden: {0} Es wurde nichts geändert.</value></data>
+  <data name="RestorePoint_Kind_SnapshotFirstFailed" xml:space="preserve"><value>Dein aktuelles Setup konnte nicht vorab gespeichert werden, deshalb wurde nichts wiederhergestellt. {0}</value></data>
+  <data name="RestorePoint_Kind_NoteFailed" xml:space="preserve"><value>Die Wiederherstellung konnte nicht vorab vermerkt werden, deshalb wurde nichts wiederhergestellt. {0} Dein Setup von vorher ist als {1} gespeichert.</value></data>
+  <data name="RestorePoint_Kind_FinishFailed" xml:space="preserve"><value>626 konnte die Wiederherstellung nicht abschließen: {0} Dein Setup von vor der Wiederherstellung ist als {1} gespeichert; stelle es wieder her, um zum vorherigen Stand zurückzukehren.</value></data>
+  <data name="RestorePoint_Kind_NoteLine" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="RestorePoint_Kind_UndoSaved" xml:space="preserve"><value>Dein Setup von vor dieser Wiederherstellung ist als {0} gespeichert. Stelle es wieder her, um zum vorherigen Stand zurückzukehren.</value></data>
+  <data name="RestorePoint_Prune_Removed_one" xml:space="preserve"><value>{0} älterer Rückgängig-Snapshot für {1} wurde entfernt (die neuesten {2} wurden behalten).</value></data>
+  <data name="RestorePoint_Prune_Removed_other" xml:space="preserve"><value>{0} ältere Rückgängig-Snapshots für {1} wurden entfernt (die neuesten {2} wurden behalten).</value></data>
+  <data name="RestorePoint_Prune_Stuck_one" xml:space="preserve"><value>{0} älterer Rückgängig-Snapshot für {1} konnte nicht vollständig entfernt werden: {2}. 626 versucht es später erneut.</value></data>
+  <data name="RestorePoint_Prune_Stuck_other" xml:space="preserve"><value>{0} ältere Rückgängig-Snapshots für {1} konnten nicht vollständig entfernt werden: {2}. 626 versucht es später erneut.</value></data>
+  <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>Ein Zurücksetzen durch eine neuere Version von 626 wurde nicht abgeschlossen. Sein Sicherungspunkt ist vollständig, aber diese Version kann ihn nicht lesen. Aktualisiere 626, um ihn wiederherzustellen. Es wurde nichts verworfen.</value></data>
+  <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>Wähle „Verstanden“, um diese Erinnerung zu beenden. Nur die Erinnerung verschwindet: Der Sicherungspunkt bleibt, wo er ist, und die neuere Version von 626 kann ihn weiterhin wiederherstellen.</value></data>
+  <data name="RestorePoint_Kind_NameNotPlain" xml:space="preserve"><value>Wiederherstellung nicht möglich: Der Name des Sicherungspunkts ist kein einfacher Name.</value></data>
+  <data name="RestorePoint_Journal_Message" xml:space="preserve"><value>626 wurde mitten in der Wiederherstellung des Snapshots von {0} vom {1} geschlossen. Einige Dateien stammen möglicherweise aus dem Snapshot und einige von vorher. Um das rückgängig zu machen, stelle „{2}“ in den Einstellungen unter Sicherungspunkte wieder her.</value></data>
+  <data name="RestorePoint_Journal_Acknowledge" xml:space="preserve"><value>Wähle „Verstanden“, um diese Erinnerung zu beenden. Nur die Erinnerung verschwindet: Der Snapshot bleibt, wo er ist, und nichts wird für dich wiederhergestellt.</value></data>
+  <data name="VanillaLaunch_RowFailed" xml:space="preserve"><value>{0}: {1}.</value></data>
+  <data name="Vanilla_StuckAfterFailure" xml:space="preserve"><value>{0} Diese wurden nicht zurückgelegt und sind weiterhin beiseitegelegt: {1}.</value></data>
+  <data name="Shape_Leftover_one" xml:space="preserve"><value>Der Ordner „{1}“ des Spieleintrags enthält {0} Datei, die der Launcher nicht mehr liest.</value></data>
+  <data name="Shape_Leftover_other" xml:space="preserve"><value>Der Ordner „{1}“ des Spieleintrags enthält {0} Dateien, die der Launcher nicht mehr liest.</value></data>
+  <data name="Shape_MissingDeclared" xml:space="preserve"><value>Der deklarierte Mod-Speicherort „{0}“ existiert nicht auf dem Datenträger ({1}).</value></data>
+  <data name="Shape_MissingDeclaredCorrected" xml:space="preserve"><value>Die Spieldefinition hat ihn von „{0}“ korrigiert.</value></data>
+  <data name="Shape_MissingDerived" xml:space="preserve"><value>Der eigene Ordner „{0}“ des Launchers ist nicht auf dem Datenträger ({1}) — der Spieleintrag deklariert ihn nicht und muss das auch nicht.</value></data>
+  <data name="Shape_PlayFolder" xml:space="preserve"><value>Mods werden unter dem Play-Ordner „{0}“ aufgelöst, nicht im Stammordner des Spiels — Pfade, die relativ zum Stammordner angegeben werden, sehen falsch aus.</value></data>
+  <data name="Shape_LoaderPresent" xml:space="preserve"><value>Loader vorhanden: {0} — Mods neben dem Loader werden aus dessen Ordner geladen, den der Spieleintrag nicht angeben muss.</value></data>
+  <data name="Shape_LoaderChecked" xml:space="preserve"><value>Du hast Loader als gegen diesen Build geprüft markiert.</value></data>
+  <data name="Shape_NoMods" xml:space="preserve"><value>Für dieses Spiel wurden keine Mods erkannt.</value></data>
+  <data name="Shape_AllDisabled_one" xml:space="preserve"><value>{0} Mod ist registriert und derzeit nicht auf dem Datenträger platziert — er ist ausgeschaltet und beiseitegelegt. Das ist nicht dasselbe wie keine Mods, und hier fehlt nichts: Wenn du ihn einschaltest, werden seine Dateien zurückgelegt.</value></data>
+  <data name="Shape_AllDisabled_other" xml:space="preserve"><value>{0} Mods sind registriert und keiner ist derzeit auf dem Datenträger platziert — alle sind ausgeschaltet und beiseitegelegt. Das ist nicht dasselbe wie keine Mods, und hier fehlt nichts: Wenn du einen davon einschaltest, werden seine Dateien zurückgelegt.</value></data>
+  <data name="Shape_Aligned" xml:space="preserve"><value>Mods liegen dort, wo der Spieleintrag sie angibt.</value></data>
+  <data name="Shape_Partial" xml:space="preserve"><value>Einige Mods liegen außerhalb aller deklarierten Speicherorte.</value></data>
+  <data name="Shape_Drift_ModEngine2_one" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — {0} Datei wurde stattdessen über den Config-Weg von Mod Engine 2 gefunden. Das ist eine Abweichung, kein Schaden: Der Mod lädt normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_ModEngine2_other" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — alle {0} Dateien wurden stattdessen über den Config-Weg von Mod Engine 2 gefunden. Das ist eine Abweichung, kein Schaden: Die Mods laden normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_DirectInject_one" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — {0} Datei wurde stattdessen über den Direct-Inject-Weg gefunden. Das ist eine Abweichung, kein Schaden: Der Mod lädt normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_DirectInject_other" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — alle {0} Dateien wurden stattdessen über den Direct-Inject-Weg gefunden. Das ist eine Abweichung, kein Schaden: Die Mods laden normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_LooseRoot_one" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — {0} Datei wurde stattdessen über den Loose-Root-Weg gefunden. Das ist eine Abweichung, kein Schaden: Der Mod lädt normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_LooseRoot_other" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — alle {0} Dateien wurden stattdessen über den Loose-Root-Weg gefunden. Das ist eine Abweichung, kein Schaden: Die Mods laden normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_Scanner_one" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — {0} Datei wurde stattdessen über den Scanner-Weg gefunden. Das ist eine Abweichung, kein Schaden: Der Mod lädt normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="Shape_Drift_Scanner_other" xml:space="preserve"><value>Kein Mod liegt in einem deklarierten Speicherort — alle {0} Dateien wurden stattdessen über den Scanner-Weg gefunden. Das ist eine Abweichung, kein Schaden: Die Mods laden normal; der Spieleintrag beschreibt nur einen Mechanismus, den diese Installation nicht verwendet.</value></data>
+  <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0} ({1}, {2}) ist älter als die ausführbare Datei des Spiels ({3}, {4}). {5} braucht nach einem Spiel-Patch meist eine neue Version; wenn das Spiel seit der Installation gepatcht wurde, aktualisiere den Loader vor dem Start ({6}).</value></data>
+  <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0} ({1}, {2}) ist älter als die ausführbare Datei des Spiels ({3}, {4}). {5} braucht nach einem Spiel-Patch meist eine neue Version; wenn das Spiel seit der Installation gepatcht wurde, aktualisiere den Loader vor dem Start.</value></data>
+  <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — Mod-Loader</value></data>
+  <data name="Adoption_Headline_InertTitled" xml:space="preserve"><value>{0} — {1} (heruntergeladen, nicht installiert)</value></data>
+  <data name="Adoption_Headline_Inert" xml:space="preserve"><value>{0} — heruntergeladen, nicht installiert</value></data>
+  <data name="Adoption_Headline_Titled" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Adoption_Headline_Unidentified" xml:space="preserve"><value>{0} — nicht erkannt</value></data>
+  <data name="Adoption_Detail_Loader" xml:space="preserve"><value>Gefunden unter {0}. Das ist der Loader, auf dem andere Mods aufbauen, kein Mod an sich. Mehrere verschiedene Loader werden unter diesem Dateinamen ausgeliefert, daher lässt er sich nicht allein anhand der Datei benennen.</value></data>
+  <data name="Adoption_Detail_Inert" xml:space="preserve"><value>Gefunden unter {0}. Das ist der Download, kein installierter Mod — nichts davon liegt im Spielordner. Aufnehmen benennt Mods, die schon installiert sind, und hilft hier deshalb nicht. Zieh die Datei auf das Fenster, um sie zu installieren, dann steht sie in der Liste.</value></data>
+  <data name="Adoption_Detail_AlreadyNamed" xml:space="preserve"><value>Gefunden unter {0}. Schon benannt — nichts hinzuzufügen.</value></data>
+  <data name="Adoption_Detail_Md5" xml:space="preserve"><value>Genau per Datei-Hash zugeordnet. {0}</value></data>
+  <data name="Adoption_Detail_NameByAuthor" xml:space="preserve"><value>Per Name zugeordnet · von {0}. {1}</value></data>
+  <data name="Adoption_Detail_Name" xml:space="preserve"><value>Per Name zugeordnet. {0}</value></data>
+  <data name="Adoption_Detail_Default" xml:space="preserve"><value>Gefunden unter {0}. Nimm ihn auf, um ihn trotzdem zu verwalten.</value></data>
+  <data name="Adoption_NameSearchAgrees" xml:space="preserve"><value>Die Namenssuche stimmt zu.</value></data>
+  <data name="Adoption_NameSearchDisagrees" xml:space="preserve"><value>Die Namenssuche hat stattdessen {0} vorgeschlagen. Der Vorschlag steht unten in der Liste, falls du ihn lieber nehmen willst.</value></data>
+  <data name="Adoption_Covered_Md5" xml:space="preserve"><value>Schon durch den Datei-Hash-Treffer oben benannt ({0}). Das gilt nur, wenn du bei diesem den Haken entfernst.</value></data>
+  <data name="Adoption_Covered_Match" xml:space="preserve"><value>Schon durch den Treffer oben benannt ({0}). Das gilt nur, wenn du bei diesem den Haken entfernst.</value></data>
+  <data name="NameSearch_RateLimited" xml:space="preserve"><value>Nexus hat die Namenssuche nach {0} von {1} unbenannten Funden gedrosselt, deshalb sind die übrigen als nicht identifiziert aufgeführt. Versuche es später noch einmal mit „Meine Mods identifizieren“.</value></data>
+  <data name="NameSearch_Stopped" xml:space="preserve"><value>Die Namenssuche wurde nach {0} von {1} unbenannten Funden gestoppt; die übrigen sind als nicht identifiziert aufgeführt.</value></data>
+  <data name="NameSearch_SearchedAuto" xml:space="preserve"><value>Nexus wurde für {0} von {1} unbenannten Funden nach Namen durchsucht; „Meine Mods identifizieren“ sucht weitere.</value></data>
+  <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>Nexus wurde für die ersten {0} von {1} unbenannten Funden nach Namen durchsucht; die übrigen sind als nicht identifiziert aufgeführt.</value></data>
+  <data name="NameSearch_Failed_one" xml:space="preserve"><value>{0} Fund konnte nicht nachgeschlagen werden, weil Nexus nicht rechtzeitig geantwortet hat.</value></data>
+  <data name="NameSearch_Failed_other" xml:space="preserve"><value>{0} Funde konnten nicht nachgeschlagen werden, weil Nexus nicht rechtzeitig geantwortet hat.</value></data>
+  <data name="Identify_ModCount_one" xml:space="preserve"><value>{0:N0} Mod</value></data>
+  <data name="Identify_ModCount_other" xml:space="preserve"><value>{0:N0} Mods</value></data>
+  <data name="Identify_DoneAdopted" xml:space="preserve"><value>{0} aufgenommen.</value></data>
+  <data name="Identify_DoneNamed" xml:space="preserve"><value>{0} benannt.</value></data>
+  <data name="Identify_DoneFilled" xml:space="preserve"><value>Details für {0} ergänzt.</value></data>
+  <data name="Identify_DoneAdoptedNamed" xml:space="preserve"><value>{0} aufgenommen und {1} benannt.</value></data>
+  <data name="Identify_DoneAdoptedFilled" xml:space="preserve"><value>{0} aufgenommen und Details für {1} ergänzt.</value></data>
+  <data name="Identify_DoneNamedFilled" xml:space="preserve"><value>{0} benannt und Details für {1} ergänzt.</value></data>
+  <data name="Identify_DoneAll" xml:space="preserve"><value>{0} aufgenommen, {1} benannt und Details für {2} ergänzt.</value></data>
+  <data name="Identify_StoppedNothing" xml:space="preserve"><value>Gestoppt. Nichts wurde geändert.</value></data>
+  <data name="Identify_NothingChanged" xml:space="preserve"><value>Nichts wurde geändert.</value></data>
+  <data name="Identify_FilesNotMoved" xml:space="preserve"><value>Deine Dateien wurden nicht verschoben.</value></data>
+  <data name="Identify_StoppedEarly" xml:space="preserve"><value>Vorzeitig gestoppt — starte den Durchlauf erneut für den Rest.</value></data>
+  <data name="Identify_DroppedNameMatches_one" xml:space="preserve"><value>{0} Namenstreffer wurde übersprungen — dieser Mod war in diesem Durchlauf schon benannt worden.</value></data>
+  <data name="Identify_DroppedNameMatches_other" xml:space="preserve"><value>{0} Namenstreffer wurden übersprungen — diese Mods waren in diesem Durchlauf schon benannt worden.</value></data>
+  <data name="Identify_Downloads_Capped_one" xml:space="preserve"><value>Die ersten {1} von {0} Archiv in diesem Download-Ordner wurden geprüft — das ist das Limit für Nexus-Hash-Abfragen pro Durchlauf. Wähle einen kleineren Ordner, um den Rest zu prüfen.</value></data>
+  <data name="Identify_Downloads_Capped_other" xml:space="preserve"><value>Die ersten {1} von {0} Archiven in diesem Download-Ordner wurden geprüft — das ist das Limit für Nexus-Hash-Abfragen pro Durchlauf. Wähle einen kleineren Ordner, um den Rest zu prüfen.</value></data>
+  <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>Keines davon passte zu Nexus.</value></data>
+  <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>Nichts in diesem Download-Ordner passte zu Nexus — es müssen die ORIGINALEN heruntergeladenen Archive für dieses Spiel sein.</value></data>
+  <data name="Saves_WorldFolderExists" xml:space="preserve"><value>Ein Weltordner namens {0} existiert bereits.</value></data>
+  <data name="Saves_SnapshotOtherWorld" xml:space="preserve"><value>Dieser Snapshot gehört zu einer anderen Welt ({0}). Ihn hier wiederherzustellen würde {1} durch die Welt eines anderen ersetzen.</value></data>
+  <data name="Saves_Role_Joined" xml:space="preserve"><value>Die Welt von jemand anderem - nur dein Charakter</value></data>
+  <data name="Saves_Role_Started_one" xml:space="preserve"><value>Das hast du gestartet - {0} Charakter hat hier gespielt</value></data>
+  <data name="Saves_Role_Started_other" xml:space="preserve"><value>Das hast du gestartet - {0} Charaktere haben hier gespielt</value></data>
+  <data name="Saves_Role_StartedOne" xml:space="preserve"><value>Das hast du gestartet - 1 Charakter hat hier gespielt</value></data>
+  <data name="Saves_Role_Caveat" xml:space="preserve"><value>Palworld listet diese Welt nicht auf - du erreichst sie, indem du dem Host beitrittst.</value></data>
+  <data name="Saves_CloneExists" xml:space="preserve"><value>Ein Spielstand mit der Endung {0} existiert bereits ({1}). Erstelle zuerst einen Snapshot davon, wenn du ihn ersetzen möchtest.</value></data>
+  <data name="Saves_SnapshotOtherFolder" xml:space="preserve"><value>Dieser Snapshot wurde aus {0} erstellt, nicht aus {1}. Ihn hier wiederherzustellen würde diesen Ordner leeren und mit dem Inhalt eines anderen Ordners füllen. Es wurde nichts geändert.</value></data>
+  <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>Dieser Snapshot sieht aus, als wäre er aus einem Ordner über {0} erstellt worden: Er enthält darin {1}. Ihn hier wiederherzustellen würde diesen Ordner leeren und ihn eine Ebene zu tief entpacken. Es wurde nichts geändert.</value></data>
+  <data name="SaveWrite_EaNotice" xml:space="preserve"><value>Nur Sicherungen. Die Spielstände dieses Spiels werden mit der Cloud von EA synchronisiert, deshalb schreibt der Launcher noch nicht hinein.</value></data>
+  <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>Es wurde nichts geändert.</value></data>
+  <data name="Palworld_NoMetaFile" xml:space="preserve"><value>Diese Welt hat keine LevelMeta.sav, deshalb hat Palworld keinen Namen dafür anzuzeigen. Das ist normal bei einer Welt, die jemand anderes hostet.</value></data>
+  <data name="Palworld_NoNameFound" xml:space="preserve"><value>Der Weltname wurde in diesem Spielstand nicht gefunden. Palworld hat möglicherweise sein Format geändert — es wurde nichts geschrieben.</value></data>
+  <data name="Palworld_NameBlank" xml:space="preserve"><value>Ein Weltname darf nicht leer sein.</value></data>
+  <data name="Palworld_NameControlChars" xml:space="preserve"><value>Ein Weltname darf keine Steuerzeichen enthalten.</value></data>
+  <data name="Palworld_NameTooLong_one" xml:space="preserve"><value>Dieser Name ist {0} Byte groß, und diese Welt hat Platz für {1}. Palworld speichert den Namen in einem festen Bereich im Spielstand, deshalb muss ein neuer hineinpassen.</value></data>
+  <data name="Palworld_NameTooLong_other" xml:space="preserve"><value>Dieser Name ist {0} Bytes groß, und diese Welt hat Platz für {1}. Palworld speichert den Namen in einem festen Bereich im Spielstand, deshalb muss ein neuer hineinpassen.</value></data>
+  <data name="Saves_Summary_Worlds_one" xml:space="preserve"><value>{0} Welt, {1}</value></data>
+  <data name="Saves_Summary_Worlds_other" xml:space="preserve"><value>{0} Welten, {1}</value></data>
+  <data name="Saves_Summary_Files_one" xml:space="preserve"><value>{0} Spielstanddatei, {1}</value></data>
+  <data name="Saves_Summary_Files_other" xml:space="preserve"><value>{0} Spielstanddateien, {1}</value></data>
+  <data name="Saves_Summary_Empty" xml:space="preserve"><value>ein leerer Spielstandordner</value></data>
+  <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>Für dieses Spiel ist noch kein Spielstandordner festgelegt. Lege oben einen fest, dann können Snapshots ihn abdecken.</value></data>
+  <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>Das Spielstandformat dieses Spiels wird noch nicht einzeln aufgelistet, deshalb gibt es hier nichts anzuzeigen. Snapshots sichern weiterhin den ganzen Ordner, Unterordner eingeschlossen.</value></data>
+  <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>Keine Spielstanddateien der bekannten Typen dieses Spiels in diesem Ordner. Prüfe oben den Ordner — Snapshots decken weiterhin alles darin ab.</value></data>
+  <data name="Bnd4_BufferTooSmall_one" xml:space="preserve"><value>Der BND4-Puffer ist zu klein für einen Header (erhalten: {0} Byte, mindestens {1} nötig).</value></data>
+  <data name="Bnd4_BufferTooSmall_other" xml:space="preserve"><value>Der BND4-Puffer ist zu klein für einen Header (erhalten: {0} Bytes, mindestens {1} nötig).</value></data>
+  <data name="Bnd4_NotAContainer" xml:space="preserve"><value>Kein BND4-Container — erwartet wurde die Magic „BND4“, gefunden wurde „{0}“.</value></data>
+  <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 file_count ist negativ: {0}.</value></data>
+  <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 file_header_offset 0x{0:X} liegt außerhalb des Puffers (Länge {1}).</value></data>
+  <data name="Bnd4_EntryTableDoesNotFit" xml:space="preserve"><value>BND4 file_count {0} bei Stride 0x{1:X} erfordert eine Eintragstabelle bis 0x{2:X}, aber der Puffer hat nur {3} Bytes.</value></data>
+  <data name="Bnd4_EntryDataOutside" xml:space="preserve"><value>Der Datenbereich von BND4-Eintrag {0} (Offset 0x{1:X}, Größe 0x{2:X}) liegt außerhalb des Puffers (Länge {3}, Stride 0x{4:X}).</value></data>
+  <data name="Bnd4_EntryNotFound" xml:space="preserve"><value>BND4-Eintrag „{0}“ nicht gefunden. Gefundene Einträge: {1}.</value></data>
+  <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4-Eintrag {0}: name_offset 0x{1:X} liegt außerhalb des Puffers (Länge {2}).</value></data>
+  <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>Der Name von BND4-Eintrag {0} bei 0x{1:X} ist innerhalb des Puffers nicht null-terminiert (Länge {2}).</value></data>
+  <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>BND4-Eintrag für den Spielstand-Header-Abschnitt nicht gefunden. Versucht wurden „{0}“ (aktuelles ER) und „{1}“ (vor dem DLC / Fixture). Gefundene Einträge: {2}.</value></data>
+  <data name="EldenRing_FileTooSmall_one" xml:space="preserve"><value>Die Spielstanddatei ist zu klein ({0} Byte), um eine gültige Elden-Ring-.sl2 zu sein — erwartet wurden mindestens {1}.</value></data>
+  <data name="EldenRing_FileTooSmall_other" xml:space="preserve"><value>Die Spielstanddatei ist zu klein ({0} Bytes), um eine gültige Elden-Ring-.sl2 zu sein — erwartet wurden mindestens {1}.</value></data>
+  <data name="EldenRing_SlotInactive" xml:space="preserve"><value>Slot {0} ist inaktiv — ein leerer Slot lässt sich nicht bearbeiten. Erstelle zuerst im Spiel einen Charakter.</value></data>
+  <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>Der gefundene Magic-Offset 0x{0:X} liegt außerhalb des Slot-Bodys (Slot-Größe 0x{1:X}). Der GA-Items-Durchlauf ist vermutlich auf einen unbekannten Handle-Typ gestoßen. Per Bisect mit einem echten Spielstand eingrenzen.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_one" xml:space="preserve"><value>Prüfung nach dem Schreiben: Datei ist zu klein ({0} Byte) — erwartet wurden mindestens {1}.</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_other" xml:space="preserve"><value>Prüfung nach dem Schreiben: Datei ist zu klein ({0} Bytes) — erwartet wurden mindestens {1}.</value></data>
+  <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>Prüfung nach dem Schreiben: Slot {0} konnte nicht erneut gelesen werden (MD5-Abweichung oder alle Werte null). Die Bearbeitung wurde nicht sauber übernommen.</value></data>
+  <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>Prüfung nach dem Schreiben: {0} stimmt nicht überein — geschrieben wurde {1}, zurückgelesen wurde {2}.</value></data>
+  <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>Prüfung nach dem Schreiben: unerwartete Byte-Abweichung im Body von Slot {0} bei Offset 0x{1:X} (vorher=0x{2:X2}, nachher=0x{3:X2}). Der Schreibvorgang hat Bytes außerhalb der Maske der Bearbeitung verändert — die Datei ist möglicherweise beschädigt.</value></data>
+  <data name="Cyberpunk_Level" xml:space="preserve"><value>Level {0}</value></data>
+  <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>Level {0}  ·  Street Cred {1}</value></data>
+  <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>Unvollständiger Spielstand</value></data>
+  <data name="Cyberpunk_ProgressIncomplete" xml:space="preserve"><value>{0}  ·  unvollständig</value></data>
+  <data name="Cyberpunk_Saves_one" xml:space="preserve"><value>{0} Spielstand</value></data>
+  <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} Spielstände</value></data>
+  <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} Spielstand ({1} unvollständig)</value></data>
+  <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} Spielstände ({1} unvollständig)</value></data>
+  <data name="FrameworkDeps_Note_Ue4ss" xml:space="preserve"><value>Erforderlich für Lua-Mods und Blueprint-LogicMods-Paks. Einfache Content-Paks brauchen es nicht.</value></data>
+  <data name="FrameworkDeps_Note_BepInEx" xml:space="preserve"><value>Unity-Plugin-Loader. Erforderlich für jeden Mod als .dll-Datei unter BepInEx/plugins/.</value></data>
+  <data name="FrameworkDeps_Note_Smapi" xml:space="preserve"><value>Stardew-Valley-Mod-Loader. Erforderlich für jeden Ordner-Mod unter Mods/ mit einer manifest.json.</value></data>
+  <data name="FrameworkDeps_Note_ModEngine2" xml:space="preserve"><value>FromSoft-Mod-Loader für Ordner-Mods. Erforderlich für Mods im Ordner /mod; nicht nötig für lose Direct-Inject-Dateien.</value></data>
+  <data name="FrameworkDeps_Note_EldenModLoader" xml:space="preserve"><value>Elden Mod Loader — DLL-Proxy, über den Direct-Inject-Mods für ER laufen (dinput8.dll). Nur nötig, wenn du einen Direct-Inject-Mod nutzt, der keinen eigenen Proxy mitbringt; Seamless Co-op und ReShade tun das.</value></data>
+  <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Minecraft-Mod-Loader. Forge ODER Fabric — installiere, was zu deinem Modpack passt.</value></data>
+  <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0} vorhanden</value></data>
+  <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0} fehlt</value></data>
+  <data name="FrameworkDeps_PartialDescribe" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS wird mit dem Spiel geladen — starte es einfach normal. Es gibt keine separate .exe.</value></data>
+  <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>Lua-Mods im Spiel per Hot-Reload neu laden: Strg + {0}.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>Debug-Konsole: an — sie öffnet sich mit dem Spiel.</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOff" xml:space="preserve"><value>Debug-Konsole: aus — aktiviere ConsoleEnabled in ue4ss/UE4SS-settings.ini, um sie einzuschalten.</value></data>
+  <data name="FrameworkUsage_Ue4ssModsPath" xml:space="preserve"><value>Mods gehören hierhin: {0}</value></data>
+  <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>Installiert in: {0}</value></data>
+  <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>Kein Installationsmanifest für das Framework „{0}“.</value></data>
+  <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>Das Manifest für „{0}“ ließ sich nicht lesen.</value></data>
+  <data name="LoaderIdentity_IsProduct" xml:space="preserve"><value>„{0}“ ist {1}.</value></data>
+  <data name="LoaderIdentity_ReShade" xml:space="preserve"><value>ReShade und alle Addons, die darauf aufbauen, werden nicht geladen.</value></data>
+  <data name="LoaderIdentity_DlssEnabler" xml:space="preserve"><value>DLSS und Frame Generation werden nicht verfügbar sein.</value></data>
+  <data name="LoaderIdentity_AsiPlugins" xml:space="preserve"><value>Kein .asi-Plugin im Spielordner wird geladen.</value></data>
+  <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>Alles, was darauf aufbaut, wird nicht mehr geladen.</value></data>
+  <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>„{0}“ ist ein Loader, auf dem andere Mods aufbauen. Unter diesem Dateinamen werden mehrere verschiedene Loader ausgeliefert, deshalb kann 626 allein anhand der Datei nicht erkennen, welcher es ist. Alles, was davon abhängt, wird nicht mehr geladen.</value></data>
+  <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0} (Loader)</value></data>
+  <data name="LoaderIdentity_LabelProduct" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="LoaderIdentity_LabelProductVersion" xml:space="preserve"><value>{0} — {1} {2}</value></data>
+  <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — Mod-Loader</value></data>
+  <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>Wird bei jedem Start von Windows ins Spiel geladen. 626 hat das nicht installiert — mehrere verschiedene Loader werden unter diesem Dateinamen ausgeliefert, deshalb lässt es sich allein anhand der Datei nicht benennen. Ausschalten legt die Datei beiseite; Mods, die darauf aufsetzen, werden dann nicht mehr geladen.</value></data>
+  <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — wird bei jedem Start von Windows ins Spiel geladen, und die Mods hier setzen darauf auf. 626 hat das nicht installiert, deshalb wird es nicht für Updates erfasst. Ausschalten legt die Datei beiseite; jeder Mod, der sie braucht, wird dann nicht mehr geladen.</value></data>
+  <data name="BepInEx_DisabledCopyExists" xml:space="preserve"><value>„{0}“ hat schon eine ausgeschaltete Kopie — kläre das zuerst.</value></data>
+  <data name="Ue4ss_Desc_BpModLoader" xml:space="preserve"><value>Lädt Blueprint-Pak-Mods (LogicMods). Nötig, damit Blueprint-Mods geladen werden. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_BpmlGenericFunctions" xml:space="preserve"><value>Hilfsbibliothek des Blueprint Mod Loader. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_ConsoleEnabler" xml:space="preserve"><value>Aktiviert die Unreal-Konsole im Spiel. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_ConsoleCommands" xml:space="preserve"><value>Fügt zusätzliche UE4SS-Konsolenbefehle hinzu. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_CheatManagerEnabler" xml:space="preserve"><value>Aktiviert den CheatManager von Unreal, damit Cheat-Befehle funktionieren. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_LineTrace" xml:space="preserve"><value>Debug-Tool: Line-Traces, um das Objekt unter deinem Fadenkreuz zu identifizieren. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_SplitScreen" xml:space="preserve"><value>Aktiviert lokale Splitscreen-Unterstützung. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_Keybinds" xml:space="preserve"><value>Die eingebaute Tastenbelegungs-Registrierung von UE4SS. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>Debug-Tool: gibt Actor-Daten aus. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>Profiliert die Leistung von Lua-Mods. Wird mit UE4SS mitgeliefert.</value></data>
+  <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>Gemeinsame Lua-Bibliothek, die andere UE4SS-Mods importieren — kein eigenständiger Mod.</value></data>
+  <data name="LoadOrder_BethesdaReason" xml:space="preserve"><value>626 ordnet Plugins bei Skyrim Special Edition, Fallout 4 und Starfield über Plugins.txt an. Bei diesem Spiel benennt 626 sie nicht um, weil das Spiel sie sonst nicht mehr findet.</value></data>
+  <data name="LoadOrder_IndependentReason" xml:space="preserve"><value>Die Ladereihenfolge gilt nicht für diese Mods — sie werden unabhängig voneinander geladen.</value></data>
+  <data name="LoadOrder_StuckTaken_one" xml:space="preserve"><value>{0} Datei trägt das Ladereihenfolge-Präfix von 626, aber ihr ursprünglicher Name ist vergeben; welche Datei es ist, siehst du im Status.</value></data>
+  <data name="LoadOrder_StuckTaken_other" xml:space="preserve"><value>{0} Dateien tragen das Ladereihenfolge-Präfix von 626, aber ihre ursprünglichen Namen sind vergeben; welche es sind, siehst du im Status.</value></data>
+  <data name="LoadOrder_StuckMirror_one" xml:space="preserve"><value>{0} Datei trägt das Ladereihenfolge-Präfix von 626, aber 626 kann ihr den ursprünglichen Namen nicht gefahrlos zurückgeben; welche Datei es ist, siehst du im Status.</value></data>
+  <data name="LoadOrder_StuckMirror_other" xml:space="preserve"><value>{0} Dateien tragen das Ladereihenfolge-Präfix von 626, aber 626 kann ihnen ihre ursprünglichen Namen nicht gefahrlos zurückgeben; welche es sind, siehst du im Status.</value></data>
+  <data name="LoadOrder_PrefixPlugins_one" xml:space="preserve"><value>{0} Plugin trägt ein Ladereihenfolge-Präfix von 626.</value></data>
+  <data name="LoadOrder_PrefixPlugins_other" xml:space="preserve"><value>{0} Plugins tragen ein Ladereihenfolge-Präfix von 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_one" xml:space="preserve"><value>{0} Datei trägt ein Ladereihenfolge-Präfix von 626.</value></data>
+  <data name="LoadOrder_PrefixFiles_other" xml:space="preserve"><value>{0} Dateien tragen ein Ladereihenfolge-Präfix von 626.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_one" xml:space="preserve"><value>Ladereihenfolge übernommen, indem {0} Datei umbenannt wurde. Mit Rückgängig kommt der ursprüngliche Name zurück.</value></data>
+  <data name="LoadOrder_AppliedByRenaming_other" xml:space="preserve"><value>Ladereihenfolge übernommen, indem {0} Dateien umbenannt wurden. Mit Rückgängig kommen die ursprünglichen Namen zurück.</value></data>
+  <data name="LoadOrder_PrefixRemoved_one" xml:space="preserve"><value>Das Präfix von 626 wurde bei {0} Datei entfernt.</value></data>
+  <data name="LoadOrder_PrefixRemoved_other" xml:space="preserve"><value>Das Präfix von 626 wurde bei {0} Dateien entfernt.</value></data>
+  <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>Keine Datei trägt das Ladereihenfolge-Präfix von 626.</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 hat dies unverändert gelassen: {0}.</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 hat diese unverändert gelassen: {0}.</value></data>
+  <data name="LoadOrder_Applied" xml:space="preserve"><value>Ladereihenfolge übernommen.</value></data>
+  <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 hat die Ladereihenfolge nicht übernommen: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>Ladereihenfolge übernommen. 626 hat diesen Mod unverändert gelassen: {0}.</value></data>
+  <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>Ladereihenfolge übernommen. 626 hat diese Mods unverändert gelassen: {0}.</value></data>
+  <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} ist ein normales Plugin und lädt deshalb nach jedem Master. 626 platziert es nicht über {1}.</value></data>
+  <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} braucht {1} und muss deshalb danach laden. 626 verschiebt es nicht über {1}.</value></data>
+  <data name="PluginsTxt_NoFile" xml:space="preserve"><value>Starte das Spiel zuerst einmal, damit es seine Plugin-Liste anlegt.</value></data>
+  <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 kann „{0}“ noch nicht in Plugins.txt eintragen: Der Name enthält Zeichen außerhalb einfacher englischer Buchstaben und Zahlen.</value></data>
+  <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>Schließe zuerst {0}. Das Spiel schreibt seine Plugin-Liste beim Beenden neu, und das würde diese Änderung rückgängig machen.</value></data>
+  <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>Schließe zuerst das Spiel. Es schreibt seine Plugin-Liste beim Beenden neu, und das würde diese Änderung rückgängig machen.</value></data>
+  <data name="RegistrationChange_IdCannotChange" xml:space="preserve"><value>Die ID eines Spiels lässt sich nach der Registrierung nicht mehr ändern — der Launcher findet darüber die ausgeschalteten Mods, Profile und installierten Tools dieses Spiels. Benenne stattdessen das Spiel um; die ID bleibt, wie sie ist.</value></data>
+  <data name="RegistrationChange_GameRootRequired" xml:space="preserve"><value>Ein Spielordner ist erforderlich — der Launcher bewahrt die ausgeschalteten Mods und installierten Tools dieses Spiels daneben auf.</value></data>
+  <data name="RegistrationChange_NoFolderAt" xml:space="preserve"><value>Unter {0} gibt es keinen Ordner.</value></data>
+  <data name="RegistrationChange_ModPathBlank" xml:space="preserve"><value>Der Mod-Ordner darf nicht leer sein. Gib den Ordner an, in den deine Mods kommen, relativ zum Spielordner — oder „.“, wenn sie direkt im Spielordner liegen.</value></data>
+  <data name="RegistrationChange_EngineChange" xml:space="preserve"><value>Wenn du die Engine von „{0}“ auf „{1}“ änderst, ändert sich, mit welchen Standardwerten dieses Spiel verglichen wird. Dadurch kann sich ändern, ob künftige Updates der Spieldefinition es erreichen.</value></data>
+  <data name="RegistrationChange_GameRootNote" xml:space="preserve"><value>Wenn du den Spielordner änderst, wird nicht erneut geprüft, wie dieses Spiel startet. Nutze danach „Launcher &amp; Frameworks neu erkennen“, falls die Start-Schaltfläche nicht mehr funktioniert.</value></data>
+  <data name="DataDirMove_AlreadyLauncherData" xml:space="preserve"><value>An diesem Ort liegen bereits Launcher-Daten. Verschiebe oder entferne sie zuerst — beim Zusammenführen zweier Datenordner ließen sich die Dateien der beiden Spiele nicht mehr auseinanderhalten.</value></data>
+  <data name="DataDirMove_InUse" xml:space="preserve"><value>Eine dieser Dateien ist in Benutzung, deshalb wurde nichts verschoben. Schließe das Spiel und alle Tools, die den Ordner geöffnet haben, und versuche es dann erneut.</value></data>
+  <data name="DataDirMove_NotEnoughSpace" xml:space="preserve"><value>Um {0} nach {1} zu verschieben, werden {2} freier Speicherplatz benötigt, verfügbar sind {3}. Gib etwas Speicherplatz frei und versuche es erneut.</value></data>
+  <data name="DataDirMove_Mismatch_Missing" xml:space="preserve"><value>Die Kopie stimmte nicht mit dem Original überein: {0} fehlt.</value></data>
+  <data name="DataDirMove_Mismatch_DifferentSize" xml:space="preserve"><value>Die Kopie stimmte nicht mit dem Original überein: {0} hat eine andere Größe.</value></data>
+  <data name="DataDirMove_Mismatch_ExtraFiles" xml:space="preserve"><value>Die Kopie stimmte nicht mit dem Original überein: Die Kopie enthält zusätzliche Dateien.</value></data>
+  <data name="DataDirMoveJournal_NeedsYou" xml:space="preserve"><value>Eine Änderung an den Ordnern von {0} wurde unterbrochen, und die Launcher-Daten liegen sowohl in {1} als auch in {2}. Das Spiel nutzt weiterhin {1}. Es wurde nichts verschoben oder gelöscht; wenn {2} die Kopie ist, die du willst, öffne die Einrichtung des Spiels und stelle den Datenordner dort darauf um.</value></data>
+  <data name="DataDirMoveJournal_Finished" xml:space="preserve"><value>Eine unterbrochene Änderung an {0} wurde abgeschlossen: Die Launcher-Daten liegen jetzt in {1}.</value></data>
+  <data name="RegistrationRepair_Saved" xml:space="preserve"><value>Gespeichert.</value></data>
+  <data name="RegistrationRepair_NotSet" xml:space="preserve"><value>nicht festgelegt</value></data>
+  <data name="RegistrationRepair_SavedOldFolderRemains" xml:space="preserve"><value>Gespeichert. Der alte Launcher-Datenordner unter {0} konnte nicht entfernt werden und ist möglicherweise teilweise gelöscht; dieses Spiel liest seine Daten jetzt aus {1}, und dieser Ordner wurde als vollständig verifiziert. Prüfe den alten Ordner, bevor du ihn entfernst.</value></data>
+  <data name="RegistrationRepair_SaveFailedSourceSurvived" xml:space="preserve"><value>Deine Einstellungen konnten nicht gespeichert werden, deshalb hat sich an diesem Spiel nichts geändert, und seine Launcher-Daten liegen weiterhin in {0}, wo dieses Spiel sie erwartet. Die Kopie unter {1} wurde als vollständig verifiziert, vergleiche also beide, bevor du eine davon entfernst.</value></data>
+  <data name="RegistrationRepair_SaveFailedMovedAway" xml:space="preserve"><value>Deine Einstellungen konnten nicht gespeichert werden, und die Launcher-Daten konnten nicht zurückverschoben werden. Sie liegen in {0}; dieses Spiel erwartet sie weiterhin in {1}.</value></data>
+  <data name="RegistrationRepair_Clobbered_NothingMoved" xml:space="preserve"><value>Deine Einstellungen wurden gespeichert und dann von etwas anderem, das gleichzeitig lief, wieder zurückgesetzt. Laut Eintrag liegt dieses Spiel jetzt in {0}, mit seinen Launcher-Daten in {1}; du hattest {2} und {3} angefordert. Es wurde nichts verschoben. Öffne die Einrichtung erneut und wende die Änderung noch einmal an.</value></data>
+  <data name="RegistrationRepair_Clobbered_Moved" xml:space="preserve"><value>Deine Einstellungen wurden gespeichert und dann von etwas anderem, das gleichzeitig lief, wieder zurückgesetzt. Laut Eintrag liegt dieses Spiel jetzt in {0}, mit seinen Launcher-Daten in {1}; du hattest {2} und {3} angefordert. Die Launcher-Daten dieses Spiels wurden bereits nach {4} verschoben, öffne also die Einrichtung erneut und wende die Änderung noch einmal an, bevor du dieses Spiel benutzt.</value></data>
+  <data name="RegistrationRepair_Clobbered_MovedSourceRemains" xml:space="preserve"><value>Deine Einstellungen wurden gespeichert und dann von etwas anderem, das gleichzeitig lief, wieder zurückgesetzt. Laut Eintrag liegt dieses Spiel jetzt in {0}, mit seinen Launcher-Daten in {1}; du hattest {2} und {3} angefordert. Die Launcher-Daten dieses Spiels wurden bereits nach {4} verschoben, öffne also die Einrichtung erneut und wende die Änderung noch einmal an, bevor du dieses Spiel benutzt. Der alte Ordner unter {5} konnte nicht entfernt werden und ist möglicherweise teilweise gelöscht; die Kopie unter {4} wurde als vollständig verifiziert.</value></data>
+  <data name="RegistryStore_Busy" xml:space="preserve"><value>Ein anderes Launcher-Fenster speichert gerade seine Spieleliste. Es wurde nichts geändert; versuche es erneut.</value></data>
+  <data name="RegistryStore_Unreadable" xml:space="preserve"><value>Die Spieleliste (games.json) konnte nicht gelesen werden, deshalb wurde nichts geändert. Falls du sie von Hand bearbeitet hast, prüfe, ob sie gültiges JSON ist.</value></data>
+  <data name="DamagedFiles_SetAside" xml:space="preserve"><value>626 hat die beschädigte Datei {0} gefunden und als {1} beiseitegelegt. Die Datei wird neu angelegt; die alte Kopie bleibt erhalten.</value></data>
+  <data name="DamagedFiles_CouldNotRead" xml:space="preserve"><value>626 konnte {0} nicht lesen und speichert erst darüber, wenn es die Datei lesen kann.</value></data>
+  <data name="EnginePresets_Label_Decima" xml:space="preserve"><value>Decima (Loose-Root)</value></data>
+  <data name="EnginePresets_Label_Custom" xml:space="preserve"><value>Benutzerdefiniert (manuell festgelegt)</value></data>
+  <data name="GameDefinition_ExpectedArray" xml:space="preserve"><value>Erwartet wurde ein JSON-Array von Profilen.</value></data>
+  <data name="GameDefinition_NotValidJson" xml:space="preserve"><value>Kein gültiges JSON: {0}</value></data>
+  <data name="GameDefinition_Empty" xml:space="preserve"><value>Leeres Profil.</value></data>
+  <data name="GameDefinition_MissingField" xml:space="preserve"><value>Pflichtfeld fehlt: {0}.</value></data>
+  <data name="GameDefinition_UnknownEngine" xml:space="preserve"><value>Unbekannte Engine „{0}“. Erlaubt: {1}.</value></data>
+  <data name="GameDefinition_UnknownSaveRoot" xml:space="preserve"><value>Unbekannter saveRoot „{0}“. Erlaubt: {1}.</value></data>
+  <data name="GameDefinition_PathMustBeRelative" xml:space="preserve"><value>Der Pfad {0} muss relativ sein (kein absoluter Pfad, keine Laufwerkswurzel, kein „..“): {1}</value></data>
+  <data name="GameDefinition_SteamAppIdDigits" xml:space="preserve"><value>{0} darf nur aus Ziffern bestehen: {1}</value></data>
+  <data name="LaunchOptions_EldenRing_Title" xml:space="preserve"><value>Online- vs. Offline-Modus (Anti-Cheat)</value></data>
+  <data name="LaunchOptions_EldenRing_Detail" xml:space="preserve"><value>EasyAntiCheat blockiert dateibasierte Elden-Ring-Mods. Der Kompromiss: Anti-Cheat AN heißt, der offizielle Online-Mehrspielermodus funktioniert, aber Mods werden nicht geladen; Anti-Cheat AUS heißt, „Spielen“ startet im Offline-Modus mit geladenen Mods. Seamless Co-op ist ein eigener Weg — es bringt einen Bypass mit und nutzt einen eigenen Mehrspielermodus, daher funktioniert Seamless in beiden Fällen. Vollständig umkehrbar.</value></data>
+  <data name="LaunchOptions_Ac8_Title" xml:space="preserve"><value>Gemoddet spielen (offline, kein Anti-Cheat)</value></data>
+  <data name="LaunchOptions_Ac8_Detail" xml:space="preserve"><value>Startet ACE COMBAT 8 direkt und offline, damit UE4SS-Mods geladen werden. EasyAntiCheat läuft nicht, halte dich also aus Online-Modi heraus, solange du gemoddet spielst. „Vanilla spielen“ legt den Mod-Loader beiseite und startet das Spiel über Steam mit Anti-Cheat, für Online-Partien.</value></data>
+  <data name="LaunchStatus_LaunchedWithMods" xml:space="preserve"><value>{0} mit Mods gestartet.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutMods" xml:space="preserve"><value>{0} ohne Mods gestartet.</value></data>
+  <data name="LaunchStatus_LaunchedWithModsThrough" xml:space="preserve"><value>{0} mit Mods über {1} gestartet.</value></data>
+  <data name="LaunchStatus_LaunchedWithoutModsThrough" xml:space="preserve"><value>{0} ohne Mods über {1} gestartet.</value></data>
+  <data name="LongOperation_Running" xml:space="preserve"><value>{0} läuft bereits. Warte, bis der Vorgang fertig ist, oder drücke auf Stoppen.</value></data>
+  <data name="LongOperation_AnotherRunning" xml:space="preserve"><value>Es läuft bereits ein anderer Vorgang. Warte, bis er fertig ist, oder drücke auf Stoppen.</value></data>
+  <data name="LaunchVerification_ThisLoader" xml:space="preserve"><value>Dieser Loader</value></data>
+  <data name="LaunchVerification_Loaded" xml:space="preserve"><value>{0} ist im Spiel geladen ({1}).</value></data>
+  <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>Dieser Loader ist im Spiel geladen ({0}).</value></data>
+  <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>{0} hat bei diesem Start sein Log geschrieben.</value></data>
+  <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>Dieser Loader hat bei diesem Start sein Log geschrieben.</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} wurde nicht geladen — zuletzt lief es am {1}.</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Dieser Loader wurde nicht geladen — zuletzt lief er am {0}.</value></data>
+  <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>{0} wurde nicht geladen — es gehört nicht zu den Dateien, die das Spiel geöffnet hat.</value></data>
+  <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>Dieser Loader wurde nicht geladen — er gehört nicht zu den Dateien, die das Spiel geöffnet hat.</value></data>
+  <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Ob {0} geladen wurde, ließ sich nicht feststellen.</value></data>
+  <data name="LaunchVerification_UnknownUnnamed" xml:space="preserve"><value>Ob dieser Loader geladen wurde, ließ sich nicht feststellen.</value></data>
+  <data name="LaunchVerification_Started" xml:space="preserve"><value>{0} wurde gestartet.</value></data>
+  <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} wurde gestartet, und sein Loader wurde geladen.</value></data>
+  <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} wurde gestartet, und {0} Loader wurde geladen.</value></data>
+  <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} wurde gestartet, und alle {0} Loader wurden geladen.</value></data>
+  <data name="Transport_FileCount_one" xml:space="preserve"><value>{0:N0} Datei</value></data>
+  <data name="Transport_FileCount_other" xml:space="preserve"><value>{0:N0} Dateien</value></data>
+  <data name="ProfileReport_NoGames" xml:space="preserve"><value>In diesem Archiv sind keine Spiele.</value></data>
+  <data name="ProfileReport_Head_one" xml:space="preserve"><value>{0} Spiel, {1} ({2}).</value></data>
+  <data name="ProfileReport_Head_other" xml:space="preserve"><value>{0} Spiele, {1} ({2}).</value></data>
+  <data name="ProfileReport_HeadMade_one" xml:space="preserve"><value>{0} Spiel, {1} ({2}), gesichert am {3}.</value></data>
+  <data name="ProfileReport_HeadMade_other" xml:space="preserve"><value>{0} Spiele, {1} ({2}), gesichert am {3}.</value></data>
+  <data name="ProfileReport_AllHere" xml:space="preserve"><value>Du hast sie bereits alle.</value></data>
+  <data name="ProfileReport_NoneHere" xml:space="preserve"><value>Noch keines davon ist auf diesem Rechner eingerichtet.</value></data>
+  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} davon ist hier eingerichtet; {1}</value></data>
+  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} davon sind hier eingerichtet; {1}</value></data>
+  <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} wartet auf das Spiel.</value></data>
+  <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} warten auf das Spiel.</value></data>
+  <data name="ProfileReport_DetailSaves_one" xml:space="preserve"><value>{0:N0} Spielstanddatei ({1})</value></data>
+  <data name="ProfileReport_DetailSaves_other" xml:space="preserve"><value>{0:N0} Spielstanddateien ({1})</value></data>
+  <data name="ProfileReport_DetailMods_one" xml:space="preserve"><value>{0} Mod</value></data>
+  <data name="ProfileReport_DetailMods_other" xml:space="preserve"><value>{0} Mods</value></data>
+  <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>Einstellungen</value></data>
+  <data name="ProfileReport_DetailNothing" xml:space="preserve"><value>nichts</value></data>
+  <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>hier noch nicht eingerichtet</value></data>
+  <data name="ProfileReport_DetailMissing_one" xml:space="preserve"><value>{0} Mod hier nicht installiert</value></data>
+  <data name="ProfileReport_DetailMissing_other" xml:space="preserve"><value>{0} Mods hier nicht installiert</value></data>
+  <data name="ProfileRestore_NothingSelected" xml:space="preserve"><value>Es wurde nichts ausgewählt, deshalb hat sich nichts geändert.</value></data>
+  <data name="ProfileRestore_NothingRestored" xml:space="preserve"><value>Es wurde nichts wiederhergestellt.</value></data>
+  <data name="ProfileRestore_Restored_one" xml:space="preserve"><value>{0} Spiel wiederhergestellt — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Restored_other" xml:space="preserve"><value>{0} Spiele wiederhergestellt — {1} ({2}).</value></data>
+  <data name="ProfileRestore_Relocated_one" xml:space="preserve"><value>{0} Mod-Datei stammte aus einem anderen Ordner, als dieser Rechner verwendet, und landete im Haupt-Mod-Ordner.</value></data>
+  <data name="ProfileRestore_Relocated_other" xml:space="preserve"><value>{0} Mod-Dateien stammten aus einem anderen Ordner, als dieser Rechner verwendet, und landeten im Haupt-Mod-Ordner.</value></data>
+  <data name="ProfileRestore_Skipped_one" xml:space="preserve"><value>{0} übersprungen: {1}.</value></data>
+  <data name="ProfileRestore_Skipped_other" xml:space="preserve"><value>{0} übersprungen: {1}.</value></data>
+  <data name="ProfileRestore_SkippedItem" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ProfileRestore_SkipNotInBackup" xml:space="preserve"><value>diese Sicherung enthält dieses Spiel nicht</value></data>
+  <data name="ProfileRestore_SkipGameRunning" xml:space="preserve"><value>das Spiel läuft</value></data>
+  <data name="ProfileRestore_SkipNothingForParts" xml:space="preserve"><value>diese Sicherung enthält nichts für die ausgewählten Teile</value></data>
+  <data name="ProfileRestore_NotABackup" xml:space="preserve"><value>Diese Datei ist keine 626-Sicherung, oder ihre Beschreibung konnte nicht gelesen werden. Es wurde nichts geändert.</value></data>
+  <data name="ProfileRestore_NewerFormat" xml:space="preserve"><value>Diese Sicherung wurde von einer neueren Version des Launchers erstellt (Format {0}). Aktualisiere und versuche es dann erneut — es wurde nichts geändert.</value></data>
+  <data name="SaveBundle_NotABundle" xml:space="preserve"><value>Diese Datei ist kein Spielstand-Bundle, oder ihre Beschreibung konnte nicht gelesen werden. Es wurde nichts geändert.</value></data>
+  <data name="SaveBundle_NewerFormat" xml:space="preserve"><value>Dieses Bundle wurde von einer neueren Version des Launchers erstellt (Format {0}). Aktualisiere ihn und versuche es dann erneut - es wurde nichts geändert.</value></data>
+  <data name="SaveBundle_WrongGame" xml:space="preserve"><value>Dieses Bundle ist ein Spielstand für {0}. Wenn du es hier wiederherstellst, würde das den Spielstand eines anderen Spiels ersetzen.</value></data>
+  <data name="PendingRestore_NotABackup" xml:space="preserve"><value>Diese Datei ist keine 626-Sicherung, oder ihre Beschreibung konnte nicht gelesen werden. Es wurde nichts aufbewahrt.</value></data>
+  <data name="PendingRestore_NotInBackup" xml:space="preserve"><value>Diese Sicherung enthält {0} nicht, deshalb gibt es nichts aufzubewahren.</value></data>
+  <data name="PendingRestore_ModFiles_one" xml:space="preserve"><value>{0:N0} Mod-Datei</value></data>
+  <data name="PendingRestore_ModFiles_other" xml:space="preserve"><value>{0:N0} Mod-Dateien</value></data>
+  <data name="PendingRestore_SaveFiles_one" xml:space="preserve"><value>{0:N0} Spielstanddatei</value></data>
+  <data name="PendingRestore_SaveFiles_other" xml:space="preserve"><value>{0:N0} Spielstanddateien</value></data>
+  <data name="SafeExtract_Outside" xml:space="preserve"><value>Dieses Archiv versucht, außerhalb des ihm zugewiesenen Ordners zu schreiben ({0}). Abgelehnt.</value></data>
+  <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>Diese Datei enthält außerdem deine Steam-Konto-ID (steam_autocloud.vdf), über die Steam Cloud-Spielstände zuordnet. Zum Umzug zwischen deinen eigenen Rechnern ist das in Ordnung, aber sie identifiziert dich, deshalb solltest du diese Datei nicht öffentlich posten.</value></data>
+  <data name="Themes_ContrastBelowFloor" xml:space="preserve"><value>{0} auf {1} hat {2}:1 — unter der Lesbarkeitsgrenze von 4.5:1.</value></data>
+  <data name="BulkSnapshot_Saved" xml:space="preserve"><value>Dein aktuelles Setup wurde als „{0}“ gespeichert — stelle es unter Profile wieder her.</value></data>
+  <data name="ToolRegistry_ReadFailed" xml:space="preserve"><value>tools.json konnte nicht gelesen werden: {0}</value></data>
+  <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json ist fehlerhaft: {0}</value></data>
+  <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>Archiveintrag nicht gefunden: {0}.</value></data>
+  <data name="ArchiveReader_DestExists" xml:space="preserve"><value>Die Datei „{0}“ existiert bereits.</value></data>
+  <data name="ModTrees_MovingTip" xml:space="preserve"><value>626 schaltet diese zusammen mit dem Mod ein und aus.</value></data>
+  <data name="ModTrees_OffTip" xml:space="preserve"><value>626 hat diese zusammen mit dem Mod ausgeschaltet. Beim Einschalten werden sie zurückgelegt.</value></data>
+  <data name="ModTrees_RowNotMovedTip" xml:space="preserve"><value>626 verschiebt die Dateien dieses Mods in diesen Ordnern nicht. Sie bleiben, wo sie sind, ob der Mod ein- oder ausgeschaltet ist.</value></data>
+  <data name="ModTrees_StillOnTip" xml:space="preserve"><value>Diese Dateien wurden nicht verschoben, als der Mod ausgeschaltet wurde. Schalte ihn ein und wieder aus, um sie zu verschieben.</value></data>
+  <data name="ModTrees_UnknownHeldTip" xml:space="preserve"><value>626 kann nicht erkennen, aus welchen Ordnern diese stammen.</value></data>
+  <data name="ModTrees_UnreadableHeldTip" xml:space="preserve"><value>626 konnte nicht prüfen, ob die anderen Dateien dieses Mods hier aufbewahrt werden.</value></data>
+  <data name="ModTrees_AlsoOff" xml:space="preserve"><value>Auch ausgeschaltet in {0}</value></data>
+  <data name="ModTrees_AlsoHas" xml:space="preserve"><value>Hat auch Dateien in {0}</value></data>
+  <data name="ModTrees_HeldIn" xml:space="preserve"><value>Einige Dateien werden in {0} aufbewahrt.</value></data>
+  <data name="ModTrees_CouldntRead" xml:space="preserve"><value>626 konnte {0} nicht lesen.</value></data>
+  <data name="ModTrees_StillOnLine" xml:space="preserve"><value>Dateien in {0} sind noch eingeschaltet.</value></data>
+  <data name="ModTrees_ClauseThenSentence" xml:space="preserve"><value>{0}. {1}</value></data>
+  <data name="ModTrees_StillOnDetail" xml:space="preserve"><value>Dateien in {0} wurden nicht verschoben, als der Mod ausgeschaltet wurde. Schalte ihn ein und wieder aus, um sie zu verschieben.</value></data>
+  <data name="ModTrees_LeftoverHeld" xml:space="preserve"><value>{0} ist eingeschaltet, aber einige seiner Dateien werden noch in {1} aufbewahrt. 626 konnte nicht erkennen, wohin sie gehören.</value></data>
+  <data name="ModTrees_LeftoverUnreadable" xml:space="preserve"><value>{0} ist eingeschaltet, aber 626 konnte {1} nicht lesen, um nach übrig gebliebenen Dateien zu suchen.</value></data>
+  <data name="ModTrees_CantTellAll" xml:space="preserve"><value>Dateien in {0} bleiben, wo sie sind: 626 kann nicht erkennen, ob sie nur zu diesem Mod gehören.</value></data>
+  <data name="ModTrees_CantTellSome" xml:space="preserve"><value>Einige Dateien in {0} bleiben, wo sie sind: 626 kann nicht erkennen, ob sie nur zu diesem Mod gehören.</value></data>
+  <data name="ModTrees_OwnedAll_one" xml:space="preserve"><value>Dateien in {1} bleiben, wo sie sind: Ein anderes Tool verwaltet diesen Ordner.</value></data>
+  <data name="ModTrees_OwnedAll_other" xml:space="preserve"><value>Dateien in {1} bleiben, wo sie sind: Ein anderes Tool verwaltet diese Ordner.</value></data>
+  <data name="ModTrees_OwnedSome_one" xml:space="preserve"><value>Einige Dateien in {1} bleiben, wo sie sind: Ein anderes Tool verwaltet diesen Ordner.</value></data>
+  <data name="ModTrees_OwnedSome_other" xml:space="preserve"><value>Einige Dateien in {1} bleiben, wo sie sind: Ein anderes Tool verwaltet diese Ordner.</value></data>
+  <data name="ModListing_LibraryHead" xml:space="preserve"><value>Eine gemeinsame Bibliothek, die andere Mods laden. 626 hat sie nicht installiert.</value></data>
+  <data name="ModListing_LibraryInUseSingle" xml:space="preserve"><value>{0} ist eingeschaltet und braucht sie: Würdest du sie ausschalten, würde dieser Mod nicht mehr geladen. Um eine Sitzung lang ohne Mods zu spielen, nutze Vanilla spielen: Das legt alles zusammen beiseite und legt es danach wieder zurück.</value></data>
+  <data name="ModListing_LibraryInUse_one" xml:space="preserve"><value>{0} eingeschalteter Mod braucht sie ({1}): Würdest du sie ausschalten, würde er nicht mehr geladen. Um eine Sitzung lang ohne Mods zu spielen, nutze Vanilla spielen: Das legt alles zusammen beiseite und legt es danach wieder zurück.</value></data>
+  <data name="ModListing_LibraryInUse_other" xml:space="preserve"><value>{0} eingeschaltete Mods brauchen sie ({1}): Würdest du sie ausschalten, würden alle nicht mehr geladen. Um eine Sitzung lang ohne Mods zu spielen, nutze Vanilla spielen: Das legt alles zusammen beiseite und legt es danach wieder zurück.</value></data>
+  <data name="ModListing_LibraryIdle" xml:space="preserve"><value>Nichts, was sie braucht, ist gerade eingeschaltet. Schaltest du {0} wieder ein, wird sie wieder gebraucht. Bis dahin kannst du sie gefahrlos ausschalten.</value></data>
+  <data name="ModListing_LibraryUnknown" xml:space="preserve"><value>Nichts Lesbares gibt an, dass es sie braucht. Das heißt nicht, dass sie niemand braucht: Ein Mod kann sie auf eine Weise laden, die wir an seinen Dateien nicht sehen können. Deshalb bleibt sie eingeschaltet. Um eine Sitzung lang ohne Mods zu spielen, nutze Vanilla spielen.</value></data>
+  <data name="LooseScan_EvidenceLoose" xml:space="preserve"><value>lose Datei {0} im Stammordner des Spiels</value></data>
+  <data name="LooseScan_EvidenceIdentified" xml:space="preserve"><value>{0} — ein Loader im Stammordner des Spiels</value></data>
+  <data name="LooseScan_EvidenceProxy" xml:space="preserve"><value>Proxy-Loader-DLL im Stammordner des Spiels</value></data>
+  <data name="LooseRoot_Unrestorable" xml:space="preserve"><value>Ausgeschaltet, aber das Manifest (__626mod.json) fehlt oder ist nicht lesbar: Der Launcher rät nicht, welche Dateien wiederhergestellt werden sollen. Verschiebe sie von Hand aus {0} zurück oder schalte eine frische Kopie erneut aus.</value></data>
+  <data name="ModRow_Detected" xml:space="preserve"><value>Erkannt: {0}</value></data>
+  <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} gehört zum Spiel, deshalb schaltet 626 die Datei nicht aus.</value></data>
+  <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} gehört zum Spiel, deshalb entfernt 626 die Datei nicht.</value></data>
+  <data name="ModBrowse_InAppLabel" xml:space="preserve"><value>Mods finden (in der App)</value></data>
+  <data name="ModBrowse_BrowserLabel" xml:space="preserve"><value>Mods im Browser finden</value></data>
+  <data name="ModBrowse_SignIn" xml:space="preserve"><value>Melde dich bei Nexus an, um die Mods dieses Spiels zu durchsuchen, ohne den Launcher zu verlassen.</value></data>
+  <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>Das Durchsuchen in der App braucht das Nexus-Plugin. Installiere es in den Einstellungen.</value></data>
+  <data name="ModBrowse_Available" xml:space="preserve"><value>Durchsuche die Nexus-Mods dieses Spiels direkt im Launcher: sortiert, filterbar und markiert mit dem, was du schon hast.</value></data>
+  <data name="ModList_NoModLane" xml:space="preserve"><value>Der Launcher schaltet für dieses Spiel noch keine Mods ein oder aus. Er erfasst das Spiel und warnt vor dessen Anti-Cheat. Mod-Tools für dieses Spiel ersetzen den Anti-Cheat-Launcher von EA, und das tut der Launcher nicht.</value></data>
+  <data name="ModList_NoModLaneCaption" xml:space="preserve"><value>Der Launcher schaltet für dieses Spiel noch keine Mods ein oder aus.</value></data>
+  <data name="ModList_NoGame" xml:space="preserve"><value>Noch kein Spiel registriert. Füge eines mit + Spiel hinzu.</value></data>
+  <data name="ModList_NoMods" xml:space="preserve"><value>Hier sind noch keine Mods. Zieh ein Mod-Archiv auf dieses Fenster oder nutze + Mods hinzufügen.</value></data>
+  <data name="ModList_NoMatchInMode" xml:space="preserve"><value>Keine {0}-Mods passen zu „{1}“. Lösche die Suche oder stelle das Mod-Set wieder auf Alle.</value></data>
+  <data name="ModList_NoMatch" xml:space="preserve"><value>Keine Mods passen zu „{0}“.</value></data>
+  <data name="ModList_NoneMarked_one" xml:space="preserve"><value>Du hast {0} Mod, und er ist nicht als {1} markiert. Stelle das Mod-Set wieder auf Alle, um ihn zu sehen.</value></data>
+  <data name="ModList_NoneMarked_other" xml:space="preserve"><value>Keiner deiner {0} Mods ist als {1} markiert. Stelle das Mod-Set wieder auf Alle, um sie zu sehen.</value></data>
+  <data name="ModList_NothingToShow" xml:space="preserve"><value>Hier gibt es nichts anzuzeigen.</value></data>
+  <data name="FrameworkOffer_Title" xml:space="preserve"><value>{0} ist nicht installiert</value></data>
+  <data name="FrameworkOffer_MayNeed" xml:space="preserve"><value>Dieser Mod braucht eventuell {0}. Falls ja, wird er erst geladen, wenn {0} installiert ist.</value></data>
+  <data name="FrameworkOffer_Needs" xml:space="preserve"><value>Mods, die {0} brauchen, werden erst geladen, wenn es installiert ist.</value></data>
+  <data name="FrameworkOffer_TitleNameless" xml:space="preserve"><value>dieses Framework ist nicht installiert</value></data>
+  <data name="FrameworkOffer_MayNeedNameless" xml:space="preserve"><value>Dieser Mod braucht eventuell dieses Framework. Falls ja, wird er erst geladen, wenn dieses Framework installiert ist.</value></data>
+  <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>Mods, die dieses Framework brauchen, werden erst geladen, wenn es installiert ist.</value></data>
+  <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>Ich habe die Datei schon</value></data>
+  <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>Holen</value></data>
+  <data name="Hint_LibraryFoundGames" xml:space="preserve"><value>626 hat diese Spiele auf deinem PC gefunden. Drück bei einem auf „Verwaltung starten“, um seine Mods zu verwalten.</value></data>
+  <data name="Hint_BanRiskAsks" xml:space="preserve"><value>Wenn du dieses Spiel für Online-Partien moddest, kann dein Konto gebannt werden. 626 fragt nach, bevor es hier Mods einschaltet.</value></data>
+  <data name="Hint_BanRiskOffline" xml:space="preserve"><value>Wenn du dieses Spiel für Online-Partien moddest, kann dein Konto gebannt werden. Spiel offline oder nutze „Vanilla spielen“, bevor du online gehst.</value></data>
+  <data name="Hint_Loader" xml:space="preserve"><value>{0} ist der Mod-Loader. Wenn du ihn ausschaltest, werden alle Mods für dieses Spiel auf einmal ausgeschaltet.</value></data>
+  <data name="Hint_FirstEnable" xml:space="preserve"><value>Eingeschaltet. Beim Ausschalten wird er beiseitegelegt; nichts wird gelöscht.</value></data>
+  <data name="CurseForge_RequestFailed" xml:space="preserve"><value>CurseForge-Anfrage fehlgeschlagen ({0}).</value></data>
+  <data name="LibraryCheck_StoreMismatch" xml:space="preserve"><value>{0} ist eine Kopie aus dem Game Pass, aber 626 führt es als Steam-Spiel.</value></data>
+  <data name="LibraryCheck_StoreMismatchFix" xml:space="preserve"><value>Über die Xbox-App starten und die Steam-ID entfernen.</value></data>
+  <data name="LibraryCheck_Relink" xml:space="preserve"><value>{0} verweist auf eine Spieldefinition ({1}), die es nicht mehr gibt.</value></data>
+  <data name="LibraryCheck_RelinkFix" xml:space="preserve"><value>Mit {0} verknüpfen, der Definition, die seine Store-ID beansprucht.</value></data>
+  <data name="LibraryCheck_LaunchStale" xml:space="preserve"><value>626 hat einen anderen Weg gefunden, {0} zu starten, als den gespeicherten.</value></data>
+  <data name="LibraryCheck_LaunchStaleFix" xml:space="preserve"><value>Das verwenden, was jetzt auf dem Datenträger liegt, wie bei „Erneut scannen“.</value></data>
+  <data name="LibraryCheck_Moved" xml:space="preserve"><value>Der Ordner von {0} ist unter {1} verschwunden, das Spiel ist aber unter {2} installiert.</value></data>
+  <data name="LibraryCheck_MovedBlocked" xml:space="preserve"><value>626 kann das Spiel noch nicht dorthin umstellen: {0}</value></data>
+  <data name="LibraryCheck_MovedFix" xml:space="preserve"><value>Auf {0} umstellen.</value></data>
+  <data name="LibraryCheck_MovedData_one" xml:space="preserve"><value>Seine Launcher-Daten ({0} Datei) ziehen mit um.</value></data>
+  <data name="LibraryCheck_MovedData_other" xml:space="preserve"><value>Seine Launcher-Daten ({0} Dateien) ziehen mit um.</value></data>
+  <data name="LibraryCheck_Missing" xml:space="preserve"><value>626 findet den Ordner von {0} unter {1} nicht.</value></data>
+  <data name="LibraryCheck_UndoNoRecord" xml:space="preserve"><value>626 hat keine Aufzeichnung dieser Korrektur, also gibt es nichts rückgängig zu machen.</value></data>
+  <data name="LibraryCheck_UndoMovedRefused" xml:space="preserve"><value>Diese Korrektur hat die Daten des Spiels auf dem Datenträger verschoben, deshalb kann sie hier nicht rückgängig gemacht werden. In der Spieleinrichtung kannst du das Spiel wieder auf den alten Speicherort umstellen.</value></data>
+  <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>Dieses Spiel ist nicht mehr in der Bibliothek, also gibt es nichts rückgängig zu machen.</value></data>
+  <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>Jemand hat {0} geändert, nachdem 626 es korrigiert hatte, deshalb hat 626 es in Ruhe gelassen.</value></data>
+  <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>{0} ist wieder so, wie es war.</value></data>
+  <data name="List_And_Two" xml:space="preserve"><value>{0} und {1}</value></data>
+  <data name="List_And_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_End" xml:space="preserve"><value>{0} und {1}</value></data>
+  <data name="List_Or_Two" xml:space="preserve"><value>{0} oder {1}</value></data>
+  <data name="List_Or_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_End" xml:space="preserve"><value>{0} oder {1}</value></data>
+  <data name="List_Plain_Two" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_End" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Clauses_Two" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Start" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Middle" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_End" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Detail_Join" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="Size_B" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Size_KB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Size_MB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Size_GB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Size_TB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Size_MBWhole" xml:space="preserve"><value>{0:N0} MB</value></data>
+</root>
