@@ -980,4 +980,120 @@
   <data name="NexusCatalogViewUpdateBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
     <value>You have this mod and the author has published a newer version</value>
   </data>
+  <data name="LibraryALLGAMES.Text" xml:space="preserve">
+    <value>ALL GAMES</value>
+  </data>
+  <data name="LibraryCheckReview.Content" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="LibraryCheckReview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Review library check findings</value>
+  </data>
+  <data name="LibraryCheckRun.Content" xml:space="preserve">
+    <value>Check my library</value>
+  </data>
+  <data name="LibraryCheckRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Check my library</value>
+  </data>
+  <data name="LibraryCheckRun.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Compare your library against what is on disk and fix what drifted.</value>
+  </data>
+  <data name="LibraryCheckUndo.Content" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="LibraryCheckUndo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Undo library check fixes</value>
+  </data>
+  <data name="LibraryJUMPBACKIN.Text" xml:space="preserve">
+    <value>JUMP BACK IN</value>
+  </data>
+  <data name="LibraryModLoadersDetected.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Mod loaders detected in this game's folder</value>
+  </data>
+  <data name="LibraryModdingThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Modding this game for online play can get your account banned</value>
+  </data>
+  <data name="LibraryNoInstalledGames.Text" xml:space="preserve">
+    <value>No installed games turned up here either — use + Game up top to point 626 at one yourself.</value>
+  </data>
+  <data name="LibraryNotManagedBy.Text" xml:space="preserve">
+    <value>Not managed by 626</value>
+  </data>
+  <data name="LibraryOpenThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open this game's mods</value>
+  </data>
+  <data name="LibraryPlay.Content" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="LibraryPlay.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Launch this game</value>
+  </data>
+  <data name="LibrarySearchBox.PlaceholderText" xml:space="preserve">
+    <value>Search games…</value>
+  </data>
+  <data name="LibrarySearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search games</value>
+  </data>
+  <data name="LibraryStartManaging.Content" xml:space="preserve">
+    <value>Start managing</value>
+  </data>
+  <data name="LibraryStartManaging.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Add this game to 626 so you can mod it</value>
+  </data>
+  <data name="LibraryYourLibraryIs.Text" xml:space="preserve">
+    <value>Your library is empty</value>
+  </data>
+  <data name="LibraryBanRisk.Text" xml:space="preserve">
+    <value>BAN RISK</value>
+  </data>
+  <data name="LibraryBanRisk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Modding this game for online play can get your account banned</value>
+  </data>
+  <data name="LibraryLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>Mod loaders detected in this game's folder</value>
+  </data>
+  <data name="LibraryPlayUnmanaged.Content" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="LibraryPlayUnmanaged.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Launch this game through its store</value>
+  </data>
+  <data name="Library_PatchDayName" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Library_RecencyUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Library_RecencyJustNow" xml:space="preserve"><value>Just now</value></data>
+  <data name="Library_RecencyMinutes" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="Library_RecencyHours" xml:space="preserve"><value>{0} hr ago</value></data>
+  <data name="Library_RecencyDays_one" xml:space="preserve"><value>{0} day ago</value></data>
+  <data name="Library_RecencyDays_other" xml:space="preserve"><value>{0} days ago</value></data>
+  <data name="Library_RecencyMonths" xml:space="preserve"><value>{0} mo ago</value></data>
+  <data name="Library_RecencyYears" xml:space="preserve"><value>{0} yr ago</value></data>
+  <data name="Library_PlayName" xml:space="preserve"><value>Play {0}</value></data>
+  <data name="Library_OpenName" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="Library_StartManagingName" xml:space="preserve"><value>Start managing {0}</value></data>
+  <data name="Library_NoMods" xml:space="preserve"><value>No mods</value></data>
+  <data name="Library_ModState_one" xml:space="preserve"><value>{0} mod · {1} on</value></data>
+  <data name="Library_ModState_other" xml:space="preserve"><value>{0} mods · {1} on</value></data>
+  <data name="Library_TierCurated" xml:space="preserve"><value>Curated</value></data>
+  <data name="Library_TierNexus" xml:space="preserve"><value>Nexus</value></data>
+  <data name="Library_TierUnknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Library_TierCuratedTip" xml:space="preserve"><value>626 has a curated engine profile for this game — full per-engine mod tooling.</value></data>
+  <data name="Library_TierNexusTip" xml:space="preserve"><value>No curated engine profile, but Nexus knows this game — Nexus-only tooling applies.</value></data>
+  <data name="Library_TierUnknownTip" xml:space="preserve"><value>No curated engine and no Nexus domain — basic file-drop management only.</value></data>
+  <data name="Library_UpdateBadge_one" xml:space="preserve"><value>{0} UPDATE</value></data>
+  <data name="Library_UpdateBadge_other" xml:space="preserve"><value>{0} UPDATES</value></data>
+  <data name="Library_UpdateBadgeTip_one" xml:space="preserve"><value>{0} mod has an update available. Open the game to review it.</value></data>
+  <data name="Library_UpdateBadgeTip_other" xml:space="preserve"><value>{0} mods have updates available. Open the game to review them.</value></data>
+  <data name="Library_UpdatesEntry_one" xml:space="preserve"><value>{0} update</value></data>
+  <data name="Library_UpdatesEntry_other" xml:space="preserve"><value>{0} updates</value></data>
+  <data name="Library_UpdatesEntryTip_one" xml:space="preserve"><value>{0} mod across your library has a newer version. Open the list to see which.</value></data>
+  <data name="Library_UpdatesEntryTip_other" xml:space="preserve"><value>{0} mods across your library have newer versions. Open the list to see which.</value></data>
+  <data name="Library_CheckNotice_one" xml:space="preserve"><value>626 found {0} thing to fix in your library.</value></data>
+  <data name="Library_CheckNotice_other" xml:space="preserve"><value>626 found {0} things to fix in your library.</value></data>
+  <data name="Library_CheckFixed_one" xml:space="preserve"><value>626 corrected {0} game: {1}</value></data>
+  <data name="Library_CheckFixed_other" xml:space="preserve"><value>626 corrected {0} games: {1}.</value></data>
+  <data name="Library_QuietStoreMismatch" xml:space="preserve"><value>{0} launches through the Xbox app.</value></data>
+  <data name="Library_QuietManifestRelink" xml:space="preserve"><value>{0} is linked to its current game definition.</value></data>
+  <data name="Library_CheckMatches" xml:space="preserve"><value>Your library matches the disk.</value></data>
+  <data name="Library_CheckFailed" xml:space="preserve"><value>Couldn't check the library</value></data>
+  <data name="Library_RemoveFailed" xml:space="preserve"><value>Couldn't remove that game, so nothing was changed</value></data>
 </root>

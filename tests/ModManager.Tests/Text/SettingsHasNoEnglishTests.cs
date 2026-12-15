@@ -44,6 +44,7 @@ public class SettingsHasNoEnglishTests
         ["Vortex/VortexTakeoverDialog", 0],
         ["Tools/ToolsPanel", 0],
         ["NexusCatalogView", 0],
+        ["LibraryView", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]
@@ -62,6 +63,15 @@ public class SettingsHasNoEnglishTests
         var left = AppCodeScanner.Unkeyed(File.ReadAllText(App("Tools/ToolLauncher.cs")));
         Assert.True(left.Count == 0,
             $"{left.Count} unkeyed literal(s) in ToolLauncher.cs:\n"
+            + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
+    }
+
+    [Fact]
+    public void The_library_view_model_holds_no_unkeyed_literal()
+    {
+        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App("ViewModels/LibraryViewModel.cs")));
+        Assert.True(left.Count == 0,
+            $"{left.Count} unkeyed literal(s) in LibraryViewModel.cs:\n"
             + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
     }
 
