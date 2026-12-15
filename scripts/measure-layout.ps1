@@ -23,8 +23,8 @@
 
     The active game. Opening a game (GameRow.<id>) writes it as the active game in games.json. The default game is the
     active game, so opening it writes the same value. With -GameId naming another game, the harness opens the original
-    game again at the end. It reads games.json (never writes it) at the start and the end, and fails when the active game
-    moved.
+    game again at the end. With no active game it opens no game and lists the game-view surfaces as unmeasured. It reads
+    games.json (never writes it) at the start and the end, and fails when the active game moved.
 
     Exit 0: clean. Exit 1: a failure or a new finding. Exit 2: refused to start (626 already running, bad arguments).
 
@@ -35,14 +35,18 @@
     Window sizes in DIPs, WIDTHxHEIGHT. Default 1280x800 and 1024x700.
 
 .PARAMETER GameId
-    The game whose mod view the game-view surfaces are measured in. Default: the active game in games.json, else the
-    first game in the library list.
+    The game whose mod view the game-view surfaces are measured in. Default: the active game in games.json. With no
+    active game, the game-view surfaces are not measured (opening a game would set one).
 
 .PARAMETER Exe
     The App to start. Default: the local Debug x64 build.
 
 .PARAMETER Out
-    The folder for reports, run.txt and unmeasured.txt.
+    The folder for reports, run.txt and unmeasured.txt. It must be new or empty: layout-check reads every report under it,
+    so an old culture folder would join the run.
+
+.PARAMETER Clean
+    Delete everything under -Out first.
 #>
 [CmdletBinding()]
 param(
@@ -51,6 +55,7 @@ param(
     [string]$GameId,
     [string]$Exe,
     [Parameter(Mandatory)][string]$Out,
+    [switch]$Clean,
     # Leaves MMB_LAYOUT_PROBE unset, to prove the timeout path: every surface must fail with "no report".
     [Parameter(DontShow)][switch]$NoProbe
 )
@@ -93,8 +98,21 @@ foreach ($c in $Cultures) {
 if (-not $Exe) { $Exe = Join-Path $repo 'src/ModManager.App/bin/x64/Debug/net10.0-windows10.0.19041.0/ModManager.App.exe' }
 if (-not (Test-Path $Exe)) { Write-Host "No App at $Exe. Build it first."; exit 2 }
 $Exe = (Resolve-Path $Exe).Path
+if ((Test-Path -LiteralPath $Out) -and @(Get-ChildItem -LiteralPath $Out -Recurse -Force -File).Count -gt 0) {
+    if (-not $Clean) { Write-Host '-Out must be empty or new.'; exit 2 }
+    Get-ChildItem -LiteralPath $Out -Force | Remove-Item -Recurse -Force
+}
 New-Item -ItemType Directory -Force -Path $Out | Out-Null
 $Out = (Resolve-Path $Out).Path
+
+# The active game, read only. Never written by this script.
+$gamesFile = Join-Path $env:APPDATA 'ModManagerBuilder/games.json'
+function Read-ActiveGame {
+    if (-not (Test-Path -LiteralPath $gamesFile)) { return $null }
+    return (Get-Content -LiteralPath $gamesFile -Raw -Encoding UTF8 | ConvertFrom-Json).activeGameId
+}
+$startActive = Read-ActiveGame
+Write-Host "activeGameId at start: '$startActive'"
 
 # ---------- the surface table ----------
 
@@ -120,6 +138,13 @@ foreach ($name in ([string[]]@($table.Keys) | Sort-Object -Culture ([System.Glob
     }
 }
 $measurable = @($measurable | Sort-Object { $kindOrder[$_.Kind] }, Name)
+if (-not $startActive) {
+    # Opening a game would make it the active game: with none to keep, no game is opened.
+    foreach ($m in @($measurable | Where-Object Needs -eq 'game-view')) {
+        $unmeasured.Add("$($m.Name)`t$($m.Kind)`tno active game; opening one would set it")
+    }
+    $measurable = @($measurable | Where-Object Needs -ne 'game-view')
+}
 foreach ($m in $measurable) {
     if ($m.Needs -notin @('library', 'game-view')) { Write-Host "Surface $($m.Name) needs '$($m.Needs)', which the harness cannot reach."; exit 2 }
 }
@@ -131,15 +156,6 @@ $enTable = [xml](Get-Content -Raw -Encoding UTF8 (Join-Path $repo 'src/ModManage
 $settingsKey = 'SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name'
 $enSettingsName = ($enTable.root.data | Where-Object { $_.name -eq $settingsKey } | Select-Object -First 1).value
 if (-not $enSettingsName) { Write-Host "The en-US table has no $settingsKey."; exit 2 }
-
-# The active game, read only. Never written by this script.
-$gamesFile = Join-Path $env:APPDATA 'ModManagerBuilder/games.json'
-function Read-ActiveGame {
-    if (-not (Test-Path -LiteralPath $gamesFile)) { return $null }
-    return (Get-Content -LiteralPath $gamesFile -Raw -Encoding UTF8 | ConvertFrom-Json).activeGameId
-}
-$startActive = Read-ActiveGame
-Write-Host "activeGameId at start: '$startActive'"
 
 # ---------- helpers ----------
 
@@ -216,28 +232,6 @@ function Close-Modal {
         Remove-Item -LiteralPath (Join-Path $Out 'request.json') -Force -ErrorAction SilentlyContinue
         throw "a modal did not close: $(Get-ModalNames $Root)"
     }
-}
-
-function Get-FirstGameId {
-    # The library list's first game in SOURCE order (Get-ItemsInOrder), never the first one rendered.
-    param($Root)
-    $tree = Get-Tree $Root
-    $any = $tree | Where-Object { try { $_.Current.AutomationId -like 'GameRow.*' } catch { $false } } | Select-Object -First 1
-    if ($null -eq $any) { return $null }
-    for ($p = $script:Walker.GetParent($any); $null -ne $p; $p = $script:Walker.GetParent($p)) {
-        $icp = $null
-        if (-not $p.TryGetCurrentPattern([System.Windows.Automation.ItemContainerPattern]::Pattern, [ref]$icp)) { continue }
-        foreach ($item in (Get-ItemsInOrder $p 200)) {
-            foreach ($x in (@($item) + @(Get-Tree $item -MaxDepth 3 -Budget 50))) {
-                $aid = ''; try { $aid = $x.Current.AutomationId } catch {}
-                if ($aid -like 'GameRow.*') { $script:GamePickedBy = 'Get-ItemsInOrder'; return $aid.Substring(8) }
-            }
-        }
-        break
-    }
-    # No container with ItemContainerPattern: the library's ItemsControl does not virtualize, so tree order is source order.
-    $script:GamePickedBy = 'tree order (no ItemContainerPattern above the rows)'
-    return $any.Current.AutomationId.Substring(8)
 }
 
 function Enter-GameView {
@@ -339,7 +333,8 @@ function Measure-Scrolled {
                 $sp.SetScrollPercent(-1, $p)
                 Wait-Idle 700
                 $steps++
-                [void](Request-Report $S.Name $Size.Text $CultureDir -Append)
+                # A failed step stops this container: the steps after it would merge into a report already wrong.
+                if (-not (Request-Report $S.Name $Size.Text $CultureDir -Append)) { break }
             }
         }
         finally {
@@ -462,15 +457,8 @@ foreach ($c in $Cultures) {
         Log "  scale $scale"
 
         if (@($measurable | Where-Object Needs -eq 'game-view').Count -gt 0) {
-            if ($GameId) { $gid = $GameId; $by = '-GameId' }
-            elseif ($startActive -and (Find-ById (Get-Tree $root) ('GameRow.' + $startActive))) { $gid = $startActive; $by = 'the active game' }
-            else {
-                $gid = Get-FirstGameId $root
-                if (-not $gid) { throw 'the library lists no game, so no game-view surface can be measured' }
-                $by = $script:GamePickedBy
-                Write-Host "WARNING: no active game to keep; opening $gid makes it the active game."
-                $script:RunLines.Add("WARNING: there was no active game; the run leaves $gid as the active game")
-            }
+            # Measured only with an active game (see the table above), so $startActive is set here.
+            if ($GameId) { $gid = $GameId; $by = '-GameId' } else { $gid = $startActive; $by = 'the active game' }
             $script:RunLines.Add("$c game $gid (picked by $by)")
         }
 
@@ -550,7 +538,8 @@ $checkExit = $LASTEXITCODE
 $check | ForEach-Object { Write-Host "  $_" }
 switch ($checkExit) {
     0 { Log '  no new findings' }
-    1 { Fail "layout-check found $(@($check | Where-Object { "$_" -match "`t" }).Count) new finding(s)" }
+    1 { Fail ("layout-check found $(@($check | Where-Object { "$_" -match "`t" }).Count) new finding(s) and " +
+              "$(@($check | Where-Object { "$_" -match ' probe failed on ' }).Count) partial report(s)") }
     default { Fail "layout-check could not compare (exit $checkExit)" }
 }
 

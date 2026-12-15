@@ -13,8 +13,9 @@
 #
 # Two fields only scripts/measure-layout.ps1 reads (the text walk ignores them):
 #   LayoutOpen  : on a none entry that opens and closes safely when nothing inside is pressed. Opener is the
-#                 AutomationId that opens a ContentDialog; Needs is library or game-view. The harness closes it with
-#                 Escape. Each one is checked by hand: opening it writes nothing and starts no picker or network call.
+#                 AutomationId that opens a ContentDialog; Needs is library or game-view. The harness closes it through
+#                 the layout probe's close action (Hide()), with no keystroke. Each one is checked by hand: opening it
+#                 writes nothing and starts no picker or network call.
 #   LayoutNeeds : where the layout harness measures a window surface, when that differs from Needs.
 @{
     'SettingsDialog'  = @{ File = 'SettingsDialog.xaml'; Kind = 'settings'; Needs = 'library' }

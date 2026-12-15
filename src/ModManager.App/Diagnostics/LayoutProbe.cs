@@ -139,11 +139,12 @@ internal static class LayoutProbe
             // LayoutReport's own fields plus the probe's counts. LayoutReport.Load ignores the extra key.
             AtomicJson.WriteJsonAtomic(file, new ProbeReport(culture, surface, size, findings, counts));
             watch.Stop();
-            AppendLog(string.Create(CultureInfo.InvariantCulture,
-                $"{DateTime.UtcNow:O} {culture} {surface}.{size}{(append ? " append" : "")}: {stats.Measured} TextBlocks measured, {stats.Covered} covered, {stats.Offscreen} off-screen, {stats.Failed} failed, {findings.Count} findings, {stats.ZeroClones} clones measured 0 wide, {watch.ElapsedMilliseconds} ms, default fonts [{stats.Defaults}]")); // not-prose: developer diagnostics
+            // The error first: a harness that sees the log line must already see a per-element failure.
             if (stats.Failed > 0)
                 File.WriteAllText(Path.Combine(_folder, ErrorName), string.Create(CultureInfo.InvariantCulture,
                     $"{stats.Failed} TextBlocks failed to measure; the report omits them. First failure:{Environment.NewLine}{stats.FirstFailure}")); // not-prose: developer diagnostics
+            AppendLog(string.Create(CultureInfo.InvariantCulture,
+                $"{DateTime.UtcNow:O} {culture} {surface}.{size}{(append ? " append" : "")}: {stats.Measured} TextBlocks measured, {stats.Covered} covered, {stats.Offscreen} off-screen, {stats.Failed} failed, {findings.Count} findings, {stats.ZeroClones} clones measured 0 wide, {watch.ElapsedMilliseconds} ms, default fonts [{stats.Defaults}]")); // not-prose: developer diagnostics
         }
         catch (Exception ex)
         {

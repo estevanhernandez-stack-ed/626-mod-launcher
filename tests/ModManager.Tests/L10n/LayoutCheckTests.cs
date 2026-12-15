@@ -97,4 +97,40 @@ public class LayoutCheckTests
         }
         finally { Directory.Delete(dir, true); }
     }
+    [Fact]
+    public void A_report_whose_probe_failed_on_elements_exits_1_with_one_line()
+    {
+        var dir = Temp();
+        try
+        {
+            var reports = Path.Combine(dir, "reports");
+            Directory.CreateDirectory(reports);
+            // The probe's report: LayoutReport's fields plus its counts under "probe". No findings, so only the count fails it.
+            File.WriteAllText(Path.Combine(reports, "a.json"),
+                """{"culture":"de-DE","surface":"SettingsDialog","size":"1024x700","findings":[],"probe":{"measured":40,"covered":2,"offscreen":3,"failed":2,"zeroClones":0}}""");
+            var baseline = Path.Combine(dir, "baseline.txt");
+            File.WriteAllText(baseline, "");
+            var (exit, lines) = LayoutCheck.Run(reports, baseline);
+            Assert.Equal(1, exit);
+            Assert.Equal(["de-DE SettingsDialog 1024x700 probe failed on 2 elements"], lines);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
+
+    [Fact]
+    public void A_report_whose_probe_failed_on_nothing_is_clean()
+    {
+        var dir = Temp();
+        try
+        {
+            var reports = Path.Combine(dir, "reports");
+            Directory.CreateDirectory(reports);
+            File.WriteAllText(Path.Combine(reports, "a.json"),
+                """{"culture":"de-DE","surface":"SettingsDialog","size":"1024x700","findings":[],"probe":{"measured":40,"covered":2,"offscreen":3,"failed":0,"zeroClones":0}}""");
+            var baseline = Path.Combine(dir, "baseline.txt");
+            File.WriteAllText(baseline, "");
+            Assert.Equal(0, LayoutCheck.Run(reports, baseline).Exit);
+        }
+        finally { Directory.Delete(dir, true); }
+    }
 }
