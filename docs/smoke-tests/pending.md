@@ -3307,3 +3307,8 @@ not run. Don't change the Windows region to test this.
    (`12/14/2026 5:05 PM`), not 24-hour (`12/14/2026 17:05`). This change is accepted.
 4. On a throwaway game, interrupt a restore so the next start shows the interrupted-restore notice. Expected: its time is in the same 12-hour
    form.
+
+## The language bootstrap (L3b)
+
+1. The Velopack build and the Store build each start with no `language` key, with `"en-US"`, with `"de-DE"` and with `"xx-garbage"`. Expected: the App starts and reads English every time, and `app-errors.log` gains no `language` entry.
+2. On the Store build, run once with `"de-DE"`, then remove the key and run again. Expected: English both times, and the App starts both times (L1 trap 3 is not hit: a packaged override is sticky, and the bootstrap overwrites it with a named tag on every launch).

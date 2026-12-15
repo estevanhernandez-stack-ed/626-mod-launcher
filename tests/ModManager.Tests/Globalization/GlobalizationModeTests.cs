@@ -42,13 +42,18 @@ public class GlobalizationModeTests
     {
         var program = File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "Program.cs"));
         var velopack = program.IndexOf("VelopackApp.Build()", StringComparison.Ordinal);
-        var pin = program.IndexOf("PinCultures();", StringComparison.Ordinal);
+        var pin = program.IndexOf("ApplyLanguage();", StringComparison.Ordinal);
         var redirect = program.IndexOf("if (RedirectedToRunningInstance())", StringComparison.Ordinal);
         var manifest = program.IndexOf("ApplyCachedAtStartup();", StringComparison.Ordinal);
 
         Assert.True(velopack >= 0 && redirect >= 0 && manifest >= 0, "Program.Main's startup calls moved; update this test");
-        Assert.True(pin >= 0, "Program.Main never calls PinCultures()");
+        Assert.True(pin >= 0, "Program.Main never calls ApplyLanguage()");
         Assert.True(velopack < pin && pin < redirect && pin < manifest,
-            "PinCultures() must run after Velopack and before any other startup work");
+            "ApplyLanguage() must run after Velopack and before any other startup work");
+
+        // L1 trap 3: writing "" to PrimaryLanguageOverride crashes the packaged app. Always a named tag.
+        var compact = System.Text.RegularExpressions.Regex.Replace(program, @"\s+", "");
+        Assert.DoesNotContain("PrimaryLanguageOverride=\"\"", compact);
+        Assert.DoesNotContain("PrimaryLanguageOverride=string.Empty", compact);
     }
 }

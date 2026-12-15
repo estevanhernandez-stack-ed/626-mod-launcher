@@ -9,7 +9,7 @@
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- L3a: ICU on, so a named culture can exist (Directory.Build.props sets invariant for every other project).
-         Program.PinCultures sets the cultures. Plan: docs/superpowers/plans/2026-12-14-l3a-icu-on.md -->
+         Program.ApplyLanguage sets the cultures. Plan: docs/superpowers/plans/2026-12-14-l3a-icu-on.md -->
     <InvariantGlobalization>false</InvariantGlobalization>
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
