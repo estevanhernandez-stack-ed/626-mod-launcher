@@ -659,7 +659,7 @@ Pick the keys from `todo`'s surface list: one per Core prefix. For Russian, the 
 
 - [ ] **Step 7: Run everything.**
   - The Release suite: fences 3 to 9 now check this culture.
-  - The Debug App build with `-p:Version=0.31.0`: 0 warnings, so the culture `.resw` compiles into the PRI.
+  - The Debug App build with `-p:Version=0.31.0`: 0 warnings, so the culture `.resw` compiles into the PRI. Exception (L6b final review M3): for `ru-RU`, MakePri gives one PRI263 warning per `_few`/`_many` key, because English has no candidate for those keys. Expect about 100. Any other warning is a failure. If PRI263 breaks the build under `TreatWarningsAsErrors`, suppress PRI263 for the App project only and record the ruling.
   - `makepri dump` on the built `resources.pri` lists `<c>` candidates for a sample key.
   - Expected: all green. A fence 6 failure means a product noun was translated: fix it in the JSON and regenerate.
 - [ ] **Step 8: Update the roadmap.** Add the L6 line for this culture: the key count, review route, rounds and blockers fixed. For L6e, also mark L6 done.
