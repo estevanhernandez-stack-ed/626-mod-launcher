@@ -24,8 +24,8 @@ public class CoreTextTests
     [Fact]
     public void A_culture_with_no_table_gets_the_English_plural()
     {
-        // Russian asks for _few at 3. No Russian table exists, so the English _other answers, never the key.
-        using var _ = new UiCultureScope("ru-RU");
+        // fr-FR never ships a table (the shipped cultures are de-DE, ru-RU and zh-Hans), so English answers, never the key.
+        using var _ = new UiCultureScope("fr-FR");
         Assert.Equal("3 probes", CoreText.Plural("CoreText_ProbeCount", 3));
         Assert.Equal("5 probes", CoreText.Plural("CoreText_ProbeCount", 5));
     }
@@ -33,7 +33,7 @@ public class CoreTextTests
     [Fact]
     public void A_culture_with_no_table_gets_the_English_sentence()
     {
-        using var _ = new UiCultureScope("de-DE");
+        using var _ = new UiCultureScope("fr-FR");
         Assert.Equal("Probe sentence for the table.", CoreText.Get("CoreText_Probe"));
     }
 
@@ -53,11 +53,11 @@ public class CoreTextTests
 #endif
 
     [Theory]
-    [InlineData("ru-RU", 1, "1 probe")]
-    [InlineData("ru-RU", 21, "21 probes")]
-    [InlineData("ru-RU", 3, "3 probes")]
-    [InlineData("zh-Hans", 1, "1 probe")]
-    [InlineData("zh-Hans", 7, "7 probes")]
+    [InlineData("fr-FR", 1, "1 probe")]
+    [InlineData("fr-FR", 21, "21 probes")]
+    [InlineData("fr-FR", 3, "3 probes")]
+    [InlineData("ja-JP", 1, "1 probe")]
+    [InlineData("ja-JP", 7, "7 probes")]
     public void With_no_table_for_the_culture_English_rules_pick_the_form(string culture, long n, string expected)
     {
         using var _ = new UiCultureScope(culture);
@@ -89,13 +89,13 @@ public class CoreTextTests
     [Fact]
     public async Task The_test_table_does_not_leak_out_of_its_scope()
     {
-        using var _ = new UiCultureScope("de-DE");
+        using var _ = new UiCultureScope("fr-FR");
         using var inScope = new ManualResetEventSlim();
         using var read = new ManualResetEventSlim();
         // Started before UseTable, so its execution context never carries the override. It reads while the scope is open.
         var other = Task.Run(() =>
         {
-            using var c = new UiCultureScope("de-DE");
+            using var c = new UiCultureScope("fr-FR");
             inScope.Wait();
             var value = CoreText.Get("CoreText_Probe");
             read.Set();

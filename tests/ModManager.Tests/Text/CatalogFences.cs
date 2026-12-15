@@ -89,6 +89,26 @@ internal static class CatalogFences
         return problems;
     }
 
+    /// <summary>
+    /// Every member of an English plural family holds the token multiset of its <c>_other</c>. A language whose "one" covers
+    /// more than 1 (Russian 21, 31) cannot read a count the English form left out, and fence 4 forbids a translator adding it.
+    /// </summary>
+    public static IReadOnlyList<string> UnequalFamilyTokens(IReadOnlyDictionary<string, string> english)
+    {
+        var problems = new List<string>();
+        foreach (var (key, value) in english.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+        {
+            var unit = Unit(key);
+            if (unit == key || key.EndsWith("_other", StringComparison.Ordinal)) continue;
+            if (!english.TryGetValue(unit + "_other", out var other)) continue;
+            var want = Tokens(other);
+            var got = Tokens(value);
+            if (!want.SequenceEqual(got))
+                problems.Add($"English key {key} has tokens [{string.Join(" ", got)}], its _other has [{string.Join(" ", want)}].");
+        }
+        return problems;
+    }
+
     /// <summary>Fence 5: every plural family holds a key per category the culture's language needs.</summary>
     public static IReadOnlyList<string> MissingPluralForms(
         IReadOnlyDictionary<string, string> english,

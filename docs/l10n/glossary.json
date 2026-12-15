@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "keepEnglish": [
+    "Nexus Mods",
+    "Nexus",
+    "Steam",
+    "Xbox",
+    "Game Pass",
+    "Microsoft Store",
+    "EA app",
+    "Discord",
+    "Claude Code",
+    "Claude Desktop",
+    "Claude",
+    "MCP",
+    "626",
+    "UE4SS",
+    "Mod Engine 2",
+    "BepInEx",
+    "MelonLoader",
+    "SMAPI",
+    "ReShade",
+    "Vortex",
+    "MO2",
+    "Mica",
+    "Acrylic"
+  ],
+  "terms": {
+    "Safe Clear": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "Patch Day": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "restore point": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "load order": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "library check": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "loadout": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "mod": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "loader": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "plugin": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "framework": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "game folder": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "holding folder": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "ban risk": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "vanilla": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    },
+    "modded": {
+      "de-DE": "",
+      "ru-RU": "",
+      "zh-Hans": ""
+    }
+  }
+}

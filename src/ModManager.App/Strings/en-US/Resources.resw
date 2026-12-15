@@ -2649,7 +2649,7 @@
     <value>Uninstall family?</value>
   </data>
   <data name="Main_UninstallFamilyBody_one" xml:space="preserve">
-    <value>Permanently delete "{1}" and its variant? This removes the variant's files and can't be undone.</value>
+    <value>Permanently delete "{1}" and {0} variant? This removes the variant's files and can't be undone.</value>
   </data>
   <data name="Main_UninstallFamilyBody_other" xml:space="preserve">
     <value>Permanently delete "{1}" and all {0} variants? This removes every variant's files and can't be undone.</value>
