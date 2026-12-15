@@ -1,0 +1,11 @@
+{
+  "winui": {
+    "uidPolicy": "automationId-first",
+    "uidPrefix": {
+      "src/ModManager.App/MainWindow.xaml": "Main",
+      "src/ModManager.App/LibraryView.xaml": "Library",
+      "src/ModManager.App/Tools/ToolsPanel.xaml": "Tools"
+    },
+    "resw": "src/ModManager.App/Strings/en-US/Resources.resw"
+  }
+}
