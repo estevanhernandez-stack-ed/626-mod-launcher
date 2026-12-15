@@ -3312,3 +3312,25 @@ not run. Don't change the Windows region to test this.
 
 1. The Velopack build and the Store build each start with no `language` key, with `"en-US"`, with `"de-DE"` and with `"xx-garbage"`. Expected: the App starts and reads English every time, and `app-errors.log` gains no `language` entry.
 2. On the Store build, run once with `"de-DE"`, then remove the key and run again. Expected: English both times, and the App starts both times (L1 trap 3 is not hit: a packaged override is sticky, and the bootstrap overwrites it with a named tag on every launch).
+
+## Settings in Loc (L3c)
+
+Every English string in Settings now reads from the App's table. A Debug and a Release build walked equal to
+`dist/l3c-walk/expected.txt` on Neb on 2026-12-14. The one accepted difference from the pre-L3c walk is the About credits:
+single spaces between the names, and the `CreditsText` AutomationId. The packaged builds and the write flows were not run.
+
+1. Install the Velopack build, start it and run `pwsh scripts/walk-settings-text.ps1 -Out <file>` with the library shown.
+   Expected: the file equals `expected.txt` line for line. The restore-point and leftover rows depend on the machine, so
+   compare those two groups by shape, not by name.
+2. Start the Store build and run the same walk. Expected: the same result, and `app-errors.log` gains no `loc` entry.
+3. The write flows below are pinned by the conversion ledger only. No test presses them, so a human reads the status text.
+   Use a throwaway setup, never a real library. Expected for each: the same words as before L3c.
+   - Archive: Back up everything, then Look inside a backup on the file just made.
+   - Restore: Restore a throwaway restore point, then Delete another.
+   - Hold: the hold and release status lines of the held backup.
+   - Leftover Remove: Remove on a throwaway leftover folder reads the confirm dialog, then its status line.
+4. Counts. Settings holds plural families in the archive status (backed up, kept, confirm overwrite, left-out files, sign-in
+   files left out) and the leftover rows (detail line, Remove confirm "Deletes N file(s) permanently"). Where a throwaway
+   setup can reach them, read each at 0, 1, 2 and 21. Expected: "1 game" and "2 games", "1 file" and "2 files", never
+   "1 games" and never a raw key such as `Settings_...`. `Settings_FileCount` reads "files" in both forms by design (it is a counted phrase,
+   not a sentence).
