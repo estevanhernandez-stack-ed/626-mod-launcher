@@ -14,7 +14,7 @@ public static class Loc
 {
     // Built once. In Debug a failed build throws on every touch (Lazy caches the exception), which is what Debug wants;
     // in Release the failure is logged once and every lookup falls back to its key.
-    private static readonly Lazy<ResourceLoader?> Loader = new(Create);
+    private static readonly Resettable<ResourceLoader?> Loader = new(Create);
 
     private static ResourceLoader? Create()
     {
@@ -29,6 +29,10 @@ public static class Loc
 #endif
         }
     }
+
+    /// <summary>Drop the loader, so the next lookup builds one in the language now applied (L8a). Call it on the UI
+    /// thread, after LanguageApply.Apply.</summary>
+    public static void Reset() => Loader.Reset();
 
     public static string Get(string key) => Lookup(key);
 
