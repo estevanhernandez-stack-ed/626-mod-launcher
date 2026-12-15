@@ -1,0 +1,115 @@
+using System.Text.RegularExpressions;
+using ModManager.Core.Text;
+
+namespace ModManager.Tests.Text;
+
+/// <summary>The pure checks behind fences 2 to 6. Each returns the problems it found, empty when the tables are clean.</summary>
+internal static class CatalogFences
+{
+    private static readonly Regex Token = new(@"\{\d+(?:[,:][^{}]*)?\}", RegexOptions.Compiled);
+
+    /// <summary>The product nouns that stay English in every language, longest first where one holds another. Spec, "What stays English".</summary>
+    public static readonly string[] ProtectedNouns =
+    [
+        "Nexus Mods", "Nexus", "Steam", "Xbox", "Game Pass", "Microsoft Store", "EA app", "Discord",
+        "Claude Code", "Claude Desktop", "Claude", "MCP", "626", "UE4SS", "Mod Engine 2",
+        "BepInEx", "MelonLoader", "SMAPI", "ReShade", "Vortex", "MO2", "Mica", "Acrylic",
+    ];
+
+    private static IEnumerable<KeyValuePair<string, IReadOnlyDictionary<string, string>>> Translations(
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
+        => cultures.Where(c => c.Key != Catalogs.English).OrderBy(c => c.Key, StringComparer.Ordinal);
+
+    /// <summary>Fence 2: every x:Uid has at least one key that starts with "&lt;uid&gt;.".</summary>
+    public static IReadOnlyList<string> UidsWithoutKeys(IEnumerable<string> uids, IEnumerable<string> englishKeys)
+    {
+        var keys = englishKeys.ToList();
+        return uids.Distinct(StringComparer.Ordinal)
+            .Where(u => !keys.Any(k => k.StartsWith(u + ".", StringComparison.Ordinal)))
+            .Select(u => $"x:Uid \"{u}\" has no key starting \"{u}.\" in the English table.")
+            .ToList();
+    }
+
+    /// <summary>Fence 3: a culture holds exactly English's keys.</summary>
+    public static IReadOnlyList<string> MissingKeys(
+        IReadOnlyDictionary<string, string> english,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
+    {
+        var problems = new List<string>();
+        foreach (var (culture, table) in Translations(cultures))
+        {
+            foreach (var k in english.Keys.Where(k => !table.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal))
+                problems.Add($"{culture} is missing key {k}.");
+            foreach (var k in table.Keys.Where(k => !english.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal))
+                problems.Add($"{culture} has key {k}, which English does not.");
+        }
+        return problems;
+    }
+
+    private static List<string> Tokens(string value)
+        => Token.Matches(value.Replace("{{", "").Replace("}}", "")).Select(m => m.Value).OrderBy(t => t, StringComparer.Ordinal).ToList();
+
+    /// <summary>Fence 4: the whole tokens ({0}, {0:N0}) match as a multiset; order is free.</summary>
+    public static IReadOnlyList<string> TokenMismatches(
+        IReadOnlyDictionary<string, string> english,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
+    {
+        var problems = new List<string>();
+        foreach (var (culture, table) in Translations(cultures))
+            foreach (var (key, value) in table.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                if (!english.TryGetValue(key, out var en)) continue;
+                var want = Tokens(en);
+                var got = Tokens(value);
+                if (!want.SequenceEqual(got))
+                    problems.Add($"{culture} key {key} has tokens [{string.Join(" ", got)}], English has [{string.Join(" ", want)}].");
+            }
+        return problems;
+    }
+
+    /// <summary>Fence 5: every plural family holds a key per category the culture's language needs.</summary>
+    public static IReadOnlyList<string> MissingPluralForms(
+        IReadOnlyDictionary<string, string> english,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
+    {
+        var families = english.Keys
+            .Where(k => k.EndsWith("_one", StringComparison.Ordinal) || k.EndsWith("_other", StringComparison.Ordinal))
+            .Select(k => k[..k.LastIndexOf('_')])
+            .Distinct(StringComparer.Ordinal)
+            .OrderBy(f => f, StringComparer.Ordinal)
+            .ToList();
+
+        var problems = new List<string>();
+        foreach (var (culture, table) in Translations(cultures))
+        {
+            var lang = culture.Split('-')[0];
+            if (!Plurals.Required.TryGetValue(lang, out var categories))
+            {
+                problems.Add($"{culture}: its plural rule is missing from Plurals.Required.");
+                continue;
+            }
+            foreach (var family in families)
+                foreach (var cat in categories)
+                    if (!table.ContainsKey($"{family}_{cat}"))
+                        problems.Add($"{culture} is missing plural form {family}_{cat}.");
+        }
+        return problems;
+    }
+
+    /// <summary>Fence 6: a protected noun in the English value stays, spelled the same, in the translation.</summary>
+    public static IReadOnlyList<string> TranslatedNouns(
+        IReadOnlyDictionary<string, string> english,
+        IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
+    {
+        var problems = new List<string>();
+        foreach (var (culture, table) in Translations(cultures))
+            foreach (var (key, value) in table.OrderBy(kv => kv.Key, StringComparer.Ordinal))
+            {
+                if (!english.TryGetValue(key, out var en)) continue;
+                foreach (var noun in ProtectedNouns)
+                    if (en.Contains(noun, StringComparison.Ordinal) && !value.Contains(noun, StringComparison.Ordinal))
+                        problems.Add($"{culture} key {key} does not keep the product name {noun}.");
+            }
+        return problems;
+    }
+}
