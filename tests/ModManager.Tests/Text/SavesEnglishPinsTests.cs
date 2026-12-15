@@ -440,7 +440,7 @@ public class SavesEnglishPinsTests
 
         var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011"));
 
-        Assert.Equal("BND4 entry 'USER_DATA011' not found. Found entries: A, BB", ex.Message);
+        Assert.Equal("BND4 entry 'USER_DATA011' not found. Found entries: A, BB.", ex.Message);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -464,7 +464,7 @@ public class SavesEnglishPinsTests
         var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(entries));
 
         Assert.Equal("BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
-            + "Found entries: USER_DATA000, OTHER", ex.Message);
+            + "Found entries: USER_DATA000, OTHER.", ex.Message);
     }
 
     [Fact]

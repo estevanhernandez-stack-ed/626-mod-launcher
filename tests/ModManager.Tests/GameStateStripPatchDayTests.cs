@@ -155,9 +155,11 @@ public class GameStateStripPatchDayTests
     [InlineData(PatchDayState.LoaderUpdated)]
     public void A_failed_restore_point_is_named_in_every_state(PatchDayState state)
     {
-        var chip = Chip(Verdict(state, restoreError: "disk full"));
+        var chip = Chip(Verdict(state, restoreError: "disk full."));
         Assert.EndsWith(" Couldn't save a restore point: disk full.", chip.Detail);
         Assert.DoesNotContain("Couldn't", Chip(Verdict(state)).Detail);
+        // A reason is shown as is: no period is trimmed off or put on.
+        Assert.EndsWith(" Couldn't save a restore point: disk full", Chip(Verdict(state, restoreError: "disk full")).Detail);
     }
 
     [Fact]

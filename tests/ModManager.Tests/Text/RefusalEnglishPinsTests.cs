@@ -53,12 +53,12 @@ public class RefusalEnglishPinsTests
     }
 
     [Theory]
-    [InlineData("Something odd", "Something odd.")]
+    [InlineData("Something odd", "Something odd")]
     [InlineData("Something odd.", "Something odd.")]
     [InlineData("Something odd!", "Something odd!")]
     [InlineData("Something odd?", "Something odd?")]
-    [InlineData("Something odd.  ", "Something odd.")]
-    public void An_unrecognised_failure_keeps_its_message_and_adds_the_next_step(string message, string sentence)
+    [InlineData("Something odd.  ", "Something odd.  ")]
+    public void An_unrecognised_failure_keeps_its_message_as_it_is_and_adds_the_next_step(string message, string sentence)
     {
         var e = new InvalidOperationException(message);
         Assert.Equal($"{sentence} {Suffix}", ErrorRemedy.Describe(e));

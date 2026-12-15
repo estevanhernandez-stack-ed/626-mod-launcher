@@ -1,4 +1,5 @@
 using ModManager.Core.Text;
+using ModManager.Core.Transport;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -1955,6 +1956,27 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>The put-back sentence for what this backup carries: one whole key per shape, so the noun and the verb agree.</summary>
+    private static string PutBackAllText(HeldGame held)
+        => PendingRestore.Shape(held) switch
+        {
+            HeldShape.Settings => Loc.Get("Main_PutBackAllSettings"),
+            HeldShape.Mods => Loc.Plural("Main_PutBackAllMods", held.ModFileCount),
+            HeldShape.Saves => Loc.Plural("Main_PutBackAllSaves", held.SaveFileCount),
+            HeldShape.Both => Loc.Format("Main_PutBackAllBoth", PendingRestore.ModFilesPhrase(held), PendingRestore.SaveFilesPhrase(held)),
+            _ => throw new ArgumentOutOfRangeException(nameof(held)),
+        };
+
+    /// <summary>The put-back sentence for what this backup carries: one whole key per shape, so the noun and the verb agree.</summary>
+    private static string PutBackSavesHeldText(HeldGame held)
+        => PendingRestore.Shape(held) switch
+        {
+            HeldShape.Settings => Loc.Get("Main_PutBackSavesHeldSettings"),
+            HeldShape.Mods => Loc.Plural("Main_PutBackSavesHeldMods", held.ModFileCount),
+            HeldShape.Saves => Loc.Plural("Main_PutBackSavesHeldSaves", held.SaveFileCount),
+            HeldShape.Both => Loc.Format("Main_PutBackSavesHeldBoth", PendingRestore.ModFilesPhrase(held), PendingRestore.SaveFilesPhrase(held)),
+            _ => throw new ArgumentOutOfRangeException(nameof(held)),
+        };
 
     /// <summary>
     /// The BACKUP chip's action: put back what has been waiting for this game.
@@ -1986,9 +2008,7 @@ public sealed partial class MainWindow : Window
         var d = new ContentDialog
         {
             Title = Loc.Format("Main_PutBackTitle", held.GameName),
-            Content = savesStayHeld
-                ? Loc.Format("Main_PutBackSavesHeld", ModManager.Core.Transport.PendingRestore.Describe(held))
-                : Loc.Format("Main_PutBackAll", ModManager.Core.Transport.PendingRestore.Describe(held)),
+            Content = savesStayHeld ? PutBackSavesHeldText(held) : PutBackAllText(held),
             PrimaryButtonText = Loc.Get("Main_PutItBack"),
             CloseButtonText = Loc.Get("Main_NotNow"),
             DefaultButton = ContentDialogButton.Primary,

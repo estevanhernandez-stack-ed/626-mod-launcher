@@ -2597,12 +2597,18 @@
   <data name="Main_PutBackTitle" xml:space="preserve">
     <value>Put back {0}?</value>
   </data>
-  <data name="Main_PutBackSavesHeld" xml:space="preserve">
-    <value>{0} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value>
-  </data>
-  <data name="Main_PutBackAll" xml:space="preserve">
-    <value>{0} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value>
-  </data>
+  <data name="Main_PutBackSavesHeldSettings" xml:space="preserve"><value>Settings are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldMods_one" xml:space="preserve"><value>{0:N0} mod file is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldMods_other" xml:space="preserve"><value>{0:N0} mod files are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldSaves_one" xml:space="preserve"><value>{0:N0} save file is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldSaves_other" xml:space="preserve"><value>{0:N0} save files are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldBoth" xml:space="preserve"><value>{0} and {1} are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackAllSettings" xml:space="preserve"><value>Settings will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllMods_one" xml:space="preserve"><value>{0:N0} mod file will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllMods_other" xml:space="preserve"><value>{0:N0} mod files will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllSaves_one" xml:space="preserve"><value>{0:N0} save file will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllSaves_other" xml:space="preserve"><value>{0:N0} save files will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllBoth" xml:space="preserve"><value>{0} and {1} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
   <data name="Main_PutItBack" xml:space="preserve">
     <value>Put it back</value>
   </data>
@@ -2898,7 +2904,7 @@
     <value>{0} of {1} enabled</value>
   </data>
   <data name="MainVm_DepHint" xml:space="preserve">
-    <value>. Heads up: this mod needs {0} — get it at {1}.</value>
+    <value>Heads up: this mod needs {0} — get it at {1}.</value>
   </data>
   <data name="MainVm_GroupBySource" xml:space="preserve">
     <value>By source</value>
@@ -2952,7 +2958,7 @@
     <value>Toggled {0} via the loader — managed by {1}, may be overwritten on its next deploy.</value>
   </data>
   <data name="MainVm_StillOff" xml:space="preserve">
-    <value>{0} is still off: {1}.</value>
+    <value>{0} is still off: {1}</value>
   </data>
   <data name="MainVm_ReloadFailed" xml:space="preserve">
     <value>{0} The list couldn't refresh: {1}</value>
@@ -3021,7 +3027,7 @@
     <value>Turned on {0}.</value>
   </data>
   <data name="MainVm_TurnOnFailed" xml:space="preserve">
-    <value>626 couldn't turn on {0}: {1}.</value>
+    <value>626 couldn't turn on {0}: {1}</value>
   </data>
   <data name="MainVm_ApplyFailed_one" xml:space="preserve">
     <value>Couldn't apply {0} change: {1}</value>
@@ -3417,46 +3423,42 @@
     <value>Update cancelled.</value>
   </data>
   <data name="MainVm_DropCounts" xml:space="preserve">
-    <value>Updated {0}, added {1}, skipped {2}</value>
+    <value>Updated {0}, added {1}, skipped {2}.</value>
   </data>
-  <data name="MainVm_DropKept" xml:space="preserve">
-    <value>— old versions kept, revert anytime.</value>
-  </data>
+  <data name="MainVm_DropCountsKept" xml:space="preserve"><value>Updated {0}, added {1}, skipped {2} — old versions kept, revert anytime.</value></data>
   <data name="MainVm_DropIdentifiedCf" xml:space="preserve">
-    <value>. Identified {0} on CurseForge</value>
+    <value>Identified {0} on CurseForge.</value>
   </data>
+  <data name="MainVm_DropIdentifiedBoth" xml:space="preserve"><value>Identified {0} on CurseForge, {1} on Nexus.</value></data>
   <data name="MainVm_DropIdentifiedNexus" xml:space="preserve">
-    <value>, {0} on Nexus</value>
+    <value>Identified {0} on Nexus.</value>
   </data>
   <data name="MainVm_SaveNotInstalled" xml:space="preserve">
-    <value>{0}: not installed, nothing was written</value>
+    <value>{0}: not installed, nothing was written.</value>
   </data>
   <data name="MainVm_SaveModWorlds_one" xml:space="preserve">
-    <value>Installed {0} save-mod world</value>
+    <value>Installed {0} save-mod world.</value>
   </data>
   <data name="MainVm_SaveModWorlds_other" xml:space="preserve">
-    <value>Installed {0} save-mod worlds</value>
+    <value>Installed {0} save-mod worlds.</value>
   </data>
   <data name="MainVm_LuaInstalled" xml:space="preserve">
-    <value>Installed {0} into UE4SS Mods</value>
+    <value>Installed {0} into UE4SS Mods.</value>
   </data>
   <data name="MainVm_LuaFailed" xml:space="preserve">
     <value>UE4SS Lua install failed: {0}</value>
   </data>
   <data name="MainVm_LuaManual_one" xml:space="preserve">
-    <value>{1} is a UE4SS Lua mod — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+    <value>{1} is a UE4SS Lua mod — install UE4SS first, or drop into ue4ss\Mods yourself.</value>
   </data>
   <data name="MainVm_LuaManual_other" xml:space="preserve">
-    <value>{1} are UE4SS Lua mods — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+    <value>{1} are UE4SS Lua mods — install UE4SS first, or drop into ue4ss\Mods yourself.</value>
   </data>
   <data name="MainVm_ToolInstalled" xml:space="preserve">
-    <value>Installed {0} as a tool for {1}</value>
+    <value>Installed {0} as a tool for {1}.</value>
   </data>
   <data name="MainVm_ToolFailed" xml:space="preserve">
     <value>Tool install failed: {0}</value>
-  </data>
-  <data name="MainVm_DropCountsLower" xml:space="preserve">
-    <value>updated {0}, added {1}, skipped {2}</value>
   </data>
   <data name="MainVm_ToolClosed" xml:space="preserve">
     <value>{0} closed.</value>
@@ -3483,19 +3485,19 @@
     <value>Couldn't install {0}.</value>
   </data>
   <data name="MainVm_FrameworkSkipped" xml:space="preserve">
-    <value>Skipped {0} install</value>
+    <value>Skipped {0} install.</value>
   </data>
   <data name="MainVm_FrameworkInstalled_one" xml:space="preserve">
-    <value>Installed {1} ({0} file to {2})</value>
+    <value>Installed {1} ({0} file to {2}).</value>
   </data>
   <data name="MainVm_FrameworkInstalled_other" xml:space="preserve">
-    <value>Installed {1} ({0} files to {2})</value>
+    <value>Installed {1} ({0} files to {2}).</value>
   </data>
   <data name="MainVm_FrameworkInstallError" xml:space="preserve">
     <value>Couldn't install {0}: {1}</value>
   </data>
   <data name="MainVm_ArchiveSkipped" xml:space="preserve">
-    <value>Skipped {0} (looked like a framework)</value>
+    <value>Skipped {0} (looked like a framework).</value>
   </data>
   <data name="MainVm_AlreadyInLibrary" xml:space="preserve">
     <value>{0} is already in your library — switched to it.</value>

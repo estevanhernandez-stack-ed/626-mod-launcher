@@ -131,7 +131,7 @@ public class PluralFamilyPinsTests
 
     [Theory, MemberData(nameof(Counts))]
     public void The_framework_install_status_counts_its_files(int n)
-        => Assert.Equal($"Installed UE4SS ({n} file{S(n)} to D:/g)", A("MainVm_FrameworkInstalled", n, "UE4SS", "D:/g"));
+        => Assert.Equal($"Installed UE4SS ({n} file{S(n)} to D:/g).", A("MainVm_FrameworkInstalled", n, "UE4SS", "D:/g"));
 
     [Theory, MemberData(nameof(Counts))]
     public void The_data_move_progress_counts_its_total(int n)

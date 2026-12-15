@@ -16,7 +16,7 @@ public class StateStripReadsTheTableTests
         var chips = GameStateStrip.For(new GameStateConditions
         {
             BanRisk = true, LaunchOptionsNeeded = true, MissingFrameworks = "UE4SS", SetupDrift = true,
-            SteamUpdated = true, CoopLauncherMissing = true, HeldBackup = "12 mods", VortexReDeployed = true,
+            SteamUpdated = true, CoopLauncherMissing = true, HeldBackup = ModManager.Core.Transport.PendingRestore.StripDetail(new ModManager.Core.Transport.HeldGame("g", "G", "p", 1, true, 12, 79, null)), VortexReDeployed = true,
         });
 
         foreach (var chip in chips)

@@ -167,12 +167,12 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         var e = await Assert.ThrowsAnyAsync<HttpRequestException>(() =>
             new CurseForgeClient(http, new CurseForgeOptions { ApiKey = "K" }).GetModAsync(1));
 
-        Assert.Equal("[CurseForge request failed (403)]", e.Message);
+        Assert.Equal("[CurseForge request failed (403).]", e.Message);
         Assert.Equal("CurseForge_RequestFailed", Assert.IsAssignableFrom<ICoreText>(e).TextKey);
         Assert.Equal(System.Net.HttpStatusCode.Forbidden, e.StatusCode);
-        Assert.Equal("[[CurseForge request failed (403)]. [If it keeps happening, try again after a Refresh.]]", ErrorRemedy.Describe(e));
+        Assert.Equal("[[CurseForge request failed (403).] [If it keeps happening, try again after a Refresh.]]", ErrorRemedy.Describe(e));
         Assert.Equal("CurseForge request failed (403). If it keeps happening, try again after a Refresh.", ErrorRemedy.DescribeEnglish(e));
-        Assert.Equal("CurseForge request failed (403)", CoreTextLog.English(e));
+        Assert.Equal("CurseForge request failed (403).", CoreTextLog.English(e));
     }
 
     private sealed class StatusHandler(System.Net.HttpStatusCode status) : HttpMessageHandler
@@ -275,9 +275,9 @@ public class LibraryHomeReadsTheTableTests : IDisposable
     [InlineData("ELDEN RING", "1245620", 0, "ELDEN RING's", "")]
     [InlineData("ELDEN RING", "1245620", 1, "ELDEN RING's", "[Its launcher data (1 file) moves with it.]")]
     [InlineData("ELDEN RING", "1245620", 2, "ELDEN RING's", "[Its launcher data (2 files) moves with it.]")]
-    [InlineData("Monster Hunter Wilds", "2246340", 0, "Monster Hunter Wilds'", "")]
-    [InlineData("Monster Hunter Wilds", "2246340", 1, "Monster Hunter Wilds'", "[Its launcher data (1 file) moves with it.]")]
-    [InlineData("Monster Hunter Wilds", "2246340", 2, "Monster Hunter Wilds'", "[Its launcher data (2 files) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 0, "Monster Hunter Wilds's", "")]
+    [InlineData("Monster Hunter Wilds", "2246340", 1, "Monster Hunter Wilds's", "[Its launcher data (1 file) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 2, "Monster Hunter Wilds's", "[Its launcher data (2 files) moves with it.]")]
     public void LibraryCheck_moved_reads_the_table_for_each_name_and_count(string name, string steamId, int files, string possessive, string dataTail)
     {
         using var table = CoreText.UseTable(new PseudoTable());
@@ -293,7 +293,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
 
     [Theory]
     [InlineData("ELDEN RING", "1245620", "ELDEN RING's")]
-    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds'")]
+    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds's")]
     public void LibraryCheck_blocked_move_brackets_the_blocker_inside_the_blocked_sentence(string name, string steamId, string possessive)
     {
         using var table = CoreText.UseTable(new PseudoTable());
@@ -313,7 +313,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
 
     [Theory]
     [InlineData("Hades II", "1145350", "Hades II's")]
-    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds'")]
+    [InlineData("Monster Hunter Wilds", "2246340", "Monster Hunter Wilds's")]
     public void LibraryCheck_missing_reads_the_table_for_each_name(string name, string steamId, string possessive)
     {
         var root = Path.Combine(Dir("gone-" + steamId), name);

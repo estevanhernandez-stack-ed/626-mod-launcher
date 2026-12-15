@@ -229,7 +229,7 @@ public class TransportReadsTheTableTests
             ex = Assert.ThrowsAny<InvalidOperationException>(act);
             Assert.IsAssignableFrom<ICoreText>(ex);
             Assert.Equal("[" + english + "]", ex.Message);
-            Assert.Equal("[[" + english + "]. " + Suffix + "]", ErrorRemedy.Describe(ex));
+            Assert.Equal("[[" + english + "] " + Suffix + "]", ErrorRemedy.Describe(ex));
             Assert.Equal(english, CoreTextLog.English(ex));
         }
         // Back in plain English: the stored parts still read English.
@@ -282,24 +282,24 @@ public class TransportReadsTheTableTests
             () => SafeExtractPath.ResolveOrThrow(TestSupport.TempDir("trt-sep-"), "../../escaped.txt"),
             "This archive tries to write outside the folder it was given (../../escaped.txt). Refused.");
 
-    // --- PendingRestore.Describe ----------------------------------------------------------------------------
+    // --- PendingRestore.StripDetail ---------------------------------------------------------------------------
 
-    private static string DescribePseudo(int mods, int saves)
+    private static string StripPseudo(int mods, int saves)
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        return PendingRestore.Describe(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
+        return PendingRestore.StripDetail(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
     }
 
     [Fact]
-    public void PendingRestore_describe_reads_each_part_and_joins_two_with_the_both_key()
+    public void PendingRestore_strip_detail_reads_one_whole_key_per_shape()
     {
-        Assert.Equal("[Settings]", DescribePseudo(0, 0));
-        Assert.Equal("[1 mod file]", DescribePseudo(1, 0));
-        Assert.Equal("[1,000 mod files]", DescribePseudo(1000, 0));
-        Assert.Equal("[1 save file]", DescribePseudo(0, 1));
-        Assert.Equal("[79 save files]", DescribePseudo(0, 79));
-        Assert.Equal("[[12 mod files] and [79 save files]]", DescribePseudo(12, 79));
+        Assert.Equal("[Settings from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(0, 0));
+        Assert.Equal("[1 mod file from an earlier backup is waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(1, 0));
+        Assert.Equal("[1,000 mod files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(1000, 0));
+        Assert.Equal("[1 save file from an earlier backup is waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(0, 1));
+        Assert.Equal("[79 save files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(0, 79));
+        Assert.Equal("[[12 mod files] and [79 save files] from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.]", StripPseudo(12, 79));
     }
 
     // --- Themes, BulkSnapshot, ToolRegistry, ArchiveReader --------------------------------------------
@@ -385,9 +385,9 @@ public class TransportReadsTheTableTests
         using var ui = new UiCultureScope("de-DE");
         var ex = Assert.ThrowsAny<FileNotFoundException>(() => h.Extract("ghost.pak", Path.Combine(dir, "out.pak"), overwrite: true));
 
-        Assert.Equal("[Archive entry not found: ghost.pak]", ex.Message);
+        Assert.Equal("[Archive entry not found: ghost.pak.]", ex.Message);
         Assert.Equal("ghost.pak", ex.FileName);
-        Assert.Equal("Archive entry not found: ghost.pak", CoreTextLog.English(ex));
+        Assert.Equal("Archive entry not found: ghost.pak.", CoreTextLog.English(ex));
     }
 
     [Fact]

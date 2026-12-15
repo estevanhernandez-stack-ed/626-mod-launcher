@@ -92,10 +92,10 @@ Scanner_EarlierTreeCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-of
 Scanner_DisableFailed	Couldn't disable \"{m.Name}\" ({e.Message})
 Scanner_EnableFailed	Couldn't enable \"{name}\" ({e.Message})
 Scanner_EnableEntryExists	\"{entryName}\" already exists at \"{dst}\" — conflict.
-Scanner_EnableManagedElsewhere	managed by another tool
-Scanner_EnableNoMeta	no readable disabled metadata
-Scanner_EnableEmptyMeta	empty disabled metadata
-Scanner_EnableTargetOwned	target folder now owned by another tool
+Scanner_EnableManagedElsewhere	managed by another tool.
+Scanner_EnableNoMeta	no readable disabled metadata.
+Scanner_EnableEmptyMeta	empty disabled metadata.
+Scanner_EnableTargetOwned	target folder now owned by another tool.
 Scanner_EnableFilesRemain	turned on, but files remain in {TreeHolding.ModDir(c, name)}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.
 LoadOrder_MirrorManaged	a mirror folder is managed by {tool}
 LoadOrder_AlreadyExists	{m.To} already exists
@@ -195,7 +195,7 @@ SafeClear_Summary_RestoredHeading	Your setup is restored. A few things need a lo
 # RestorePointEngine.cs
 RestorePoint_ArchiveDirPopulated	Restore-point archive dir already populated: \"{gameArchiveDir}\". Capture requires a fresh directory.
 # PatchDayDetector.cs
-PatchDay_SnapshotNotWritten	the snapshot could not be written
+PatchDay_SnapshotNotWritten	the snapshot could not be written.
 # RestorePointManifestStore.cs
 RestorePoint_Validate_NoManifest	No manifest found — the restore point is incomplete or missing.
 RestorePoint_Validate_Incomplete	Restore point is incomplete (the Safe Clear didn't finish sealing it).
@@ -407,13 +407,13 @@ Bnd4_EntryTableDoesNotFit	BND4 file_count {fileCount} at stride 0x{entryStride:X
 # Bnd4Reader.cs
 Bnd4_EntryDataOutside	BND4 entry {i} data range (offset 0x{dataOffset:X}, size 0x{dataSize:X}) is outside the buffer (length {bytes.Length}, stride 0x{entryStride:X}).
 # Bnd4Reader.cs
-Bnd4_EntryNotFound	BND4 entry '{name}' not found. Found entries: {foundNames}
+Bnd4_EntryNotFound	BND4 entry '{name}' not found. Found entries: {foundNames}.
 # Bnd4Reader.cs
 Bnd4_NameOffsetOutside	BND4 entry {entryIndex} name_offset 0x{nameOffset:X} is outside the buffer (length {bytes.Length}).
 # Bnd4Reader.cs
 Bnd4_NameNotTerminated	BND4 entry {entryIndex} name at 0x{nameOffset:X} is not null-terminated within the buffer (length {bytes.Length}).
 # EldenRingSave.cs
-EldenRing_NoSaveHeaderEntry	BND4 entry for the save-header section not found. Tried '{SaveHeaderEntryNameCurrent}' (current ER) and '{SaveHeaderEntryNameLegacy}' (pre-DLC / fixture). Found entries: {foundNames}
+EldenRing_NoSaveHeaderEntry	BND4 entry for the save-header section not found. Tried '{SaveHeaderEntryNameCurrent}' (current ER) and '{SaveHeaderEntryNameLegacy}' (pre-DLC / fixture). Found entries: {foundNames}.
 # EldenRingSave.cs
 EldenRing_FileTooSmall_other	Save file is too small ({bytes.Length} bytes) to be a valid Elden Ring .sl2 — expected at least {MinimumFileSize}.
 # EldenRingSave.cs
@@ -639,7 +639,6 @@ PendingRestore_NotABackup	That file is not a 626 backup, or its description coul
 # PendingRestore.cs
 PendingRestore_NotInBackup	This backup does not contain {gameId}, so there is nothing to hold.
 # PendingRestore.cs
-PendingRestore_Settings	Settings
 # SafeExtractPath.cs
 SafeExtract_Outside	This archive tries to write outside the folder it was given ({relativeEntry}). Refused.
 # BulkSnapshot.cs
@@ -649,7 +648,7 @@ ToolRegistry_ReadFailed	Couldn't read tools.json: {e.Message}
 # ToolRegistry.cs
 ToolRegistry_Malformed	tools.json is malformed: {e.Message}
 # ArchiveReader.cs
-ArchiveReader_EntryNotFound	Archive entry not found: {entryName}
+ArchiveReader_EntryNotFound	Archive entry not found: {entryName}.
 # ArchiveReader.cs
 ArchiveReader_DestExists	The file '{destAbs}' already exists.
 # ModTreesText.cs
@@ -709,7 +708,7 @@ Hint_BanRiskOffline	Modding this game for online play can get your account banne
 Hint_Loader	{ctx.LoaderName} is the mod loader. Turning it off turns every mod for this game off at once.
 Hint_FirstEnable	Turned on. Turning it off sets it aside; nothing is deleted.
 # CurseForgeClient.cs
-CurseForge_RequestFailed	CurseForge request failed ({(int)res.StatusCode})
+CurseForge_RequestFailed	CurseForge request failed ({(int)res.StatusCode}).
 # LibraryChecker.cs
 LibraryCheck_StoreMismatch	{game.GameName} is a Game Pass copy, but 626 has it down as a Steam game.
 LibraryCheck_StoreMismatchFix	Launch it through the Xbox app and drop the Steam id.

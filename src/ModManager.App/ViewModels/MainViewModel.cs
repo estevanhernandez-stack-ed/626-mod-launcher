@@ -618,7 +618,7 @@ public sealed partial class MainViewModel : ObservableObject
         // Step 4. A backup was opened on a machine that did not have this game yet, so its contents
         // were held rather than guessed at a path. The game exists now, which is the first moment
         // there is anywhere to put it.
-        HeldBackup = HeldForActiveGame is { } h ? ModManager.Core.Transport.PendingRestore.Describe(h) : null,
+        HeldBackup = HeldForActiveGame is { } h ? ModManager.Core.Transport.PendingRestore.StripDetail(h) : null,
         GameName = _ctx?.Game.GameName,
         // Only this game's verdict: it is computed in the reload, so a game switch reads null until then.
         PatchDay = _ctx is not null && string.Equals(_patchDayVerdictGameId, _ctx.Game.Id, StringComparison.Ordinal)
@@ -1423,9 +1423,22 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void UpdateStatus() => StatusText = Loc.Format("MainVm_EnabledCount", _allRows.Count(m => m.Enabled), _allRows.Count);
 
+    private static string DropCountsSentence(int updated, int added, int skipped)
+        => updated > 0 ? Loc.Format("MainVm_DropCountsKept", updated, added, skipped) : Loc.Format("MainVm_DropCounts", updated, added, skipped);
+
+    /// <summary>The "Identified N on ..." sentence: one whole key per shape, empty when nothing matched.</summary>
+    private static string DropIdentifiedSentence(int curseForge, int nexus)
+        => (curseForge, nexus) switch
+        {
+            (> 0, > 0) => Loc.Format("MainVm_DropIdentifiedBoth", curseForge, nexus),
+            (> 0, _) => Loc.Format("MainVm_DropIdentifiedCf", curseForge),
+            (_, > 0) => Loc.Format("MainVm_DropIdentifiedNexus", nexus),
+            _ => "",
+        };
+
     /// <summary>Suffix for the post-drop status line when the active game has a missing framework.
-    /// Empty string when nothing's missing. The drop status line gets ". Heads up: this mod needs X
-    /// — get it at &lt;url&gt;." appended so the user sees the gap the moment they drop.</summary>
+    /// Empty string when nothing's missing. The drop status line gets a sentence, "Heads up: this mod needs X
+    /// — get it at &lt;url&gt;.", joined on so the user sees the gap the moment they drop.</summary>
     private string MissingFrameworkDropSuffix()
     {
         // The strip's list, not every framework off disk: a loose DLL dropped on Elden Ring does not need Mod
@@ -2307,7 +2320,7 @@ public sealed partial class MainViewModel : ObservableObject
             var outcome = await ModToggle.SetEnabledWithOutcomeAsync(_ctx, mod, true);
             await ReloadModsAsync();
             StatusText = PluginsTxtWriteCheck.Redirected(_ctx) ? PluginsTxtWriteCheck.RedirectedMessage
-                : outcome.Applied ? Loc.Format("MainVm_TurnedOn", master) : Loc.Format("MainVm_TurnOnFailed", master, outcome.Reason?.TrimEnd('.'));
+                : outcome.Applied ? Loc.Format("MainVm_TurnedOn", master) : Loc.Format("MainVm_TurnOnFailed", master, outcome.Reason);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -4681,7 +4694,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Reload first, or its enabled count replaces this outcome as soon as it is shown.
             if (frameworkOutcome.AnyInstalled) await ReloadModsAsync();
             if (frameworkOutcome.StatusParts.Count > 0)
-                StatusText = string.Join(". ", frameworkOutcome.StatusParts) + ".";
+                StatusText = CoreText.Sentences([.. frameworkOutcome.StatusParts]);
             return;
         }
 
@@ -4724,11 +4737,8 @@ public sealed partial class MainViewModel : ObservableObject
                     if (identified > 0 || nexusIdentified > 0) await ReloadModsAsync();
                 }
 
-                StatusText = Loc.Format("MainVm_DropCounts", r.Updated.Count, r.Added.Count, r.Skipped.Count)
-                    + (r.Updated.Count > 0 ? " " + Loc.Get("MainVm_DropKept") : ".")
-                    + (identified > 0 ? Loc.Format("MainVm_DropIdentifiedCf", identified) : "")
-                    + (nexusIdentified > 0 ? Loc.Format("MainVm_DropIdentifiedNexus", nexusIdentified) : "")
-                    + MissingFrameworkDropSuffix();
+                StatusText = CoreText.Sentences(DropCountsSentence(r.Updated.Count, r.Added.Count, r.Skipped.Count),
+                    DropIdentifiedSentence(identified, nexusIdentified), MissingFrameworkDropSuffix());
             }
             catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
             finally { IsBusy = false; }
@@ -4793,8 +4803,8 @@ public sealed partial class MainViewModel : ObservableObject
                 {
                     if (v.Outcome == SaveModDropOutcome.Installed) { savedCount++; remaining.Remove(v.SourcePath); }
                     else if (v.Outcome is SaveModDropOutcome.Failed or SaveModDropOutcome.AlreadyInstalled or SaveModDropOutcome.WorldExists)
-                    // A save-mod reason is a sentence; the line joins its parts with ". ", so its own period would print "..".
-                    { saveSkipReasons.Add(Loc.Format("MainVm_NameError", Path.GetFileName(v.SourcePath), v.Reason?.TrimEnd('.'))); remaining.Remove(v.SourcePath); }
+                    // A save-mod reason is a whole sentence ending in a period, so the line joins it as is.
+                    { saveSkipReasons.Add(Loc.Format("MainVm_NameError", Path.GetFileName(v.SourcePath), v.Reason)); remaining.Remove(v.SourcePath); }
                 }
             }
 
@@ -4903,15 +4913,13 @@ public sealed partial class MainViewModel : ObservableObject
             foreach (var t in installedTools)
                 statusParts.Add(Loc.Format("MainVm_ToolInstalled", t.DisplayName, _ctx.Game.GameName));
             foreach (var fail in toolFailures) statusParts.Add(Loc.Format("MainVm_ToolFailed", fail));
-            statusParts.Add(Loc.Format("MainVm_DropCountsLower", r.Updated.Count, r.Added.Count, r.Skipped.Count));
+            statusParts.Add(DropCountsSentence(r.Updated.Count, r.Added.Count, r.Skipped.Count));
+            statusParts.Add(DropIdentifiedSentence(identified, nexusIdentified));
+            statusParts.Add(MissingFrameworkDropSuffix());
             // Reload first: it resets the status line to the enabled count, which would replace this
             // drop's outcome the moment it was shown (the direct-inject branch already reloads first).
             await ReloadModsAsync();
-            StatusText = string.Join(". ", statusParts)
-                + (r.Updated.Count > 0 ? " " + Loc.Get("MainVm_DropKept") : "")
-                + (identified > 0 ? Loc.Format("MainVm_DropIdentifiedCf", identified) : "")
-                + (nexusIdentified > 0 ? Loc.Format("MainVm_DropIdentifiedNexus", nexusIdentified) : "")
-                + MissingFrameworkDropSuffix();
+            StatusText = CoreText.Sentences([.. statusParts]);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }

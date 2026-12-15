@@ -218,7 +218,7 @@ public class SavesReadTheTableTests
         Assert.Equal("[BND4 entry 0 name at 0xFF is not null-terminated within the buffer (length 256).]",
             Bnd4Message(Bnd4OneEntry(0, 0, 255)));
         var entries = new List<Bnd4Entry> { new("A", 0x100, 0x10), new("BB", 0x200, 0x10) };
-        Assert.Equal("[BND4 entry 'USER_DATA011' not found. Found entries: " + PseudoText.Plain("A", "BB") + "]",
+        Assert.Equal("[BND4 entry 'USER_DATA011' not found. Found entries: " + PseudoText.Plain("A", "BB") + ".]",
             Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011")).Message);
     }
 
@@ -242,7 +242,7 @@ public class SavesReadTheTableTests
 
         var noHeader = new List<Bnd4Entry> { new("USER_DATA000", 0x100, 0x10), new("OTHER", 0x200, 0x10) };
         Assert.Equal("[BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
-            + "Found entries: " + PseudoText.Plain("USER_DATA000", "OTHER") + "]",
+            + "Found entries: " + PseudoText.Plain("USER_DATA000", "OTHER") + ".]",
             Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(noHeader)).Message);
 
         var inactive = ErFile("rt-er-inactive-", EldenRingFixture.BuildEmptySave());

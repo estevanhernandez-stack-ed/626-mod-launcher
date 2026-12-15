@@ -195,25 +195,32 @@ public static class PendingRestore
             .Where(x => x.Path.StartsWith(prefix, StringComparison.Ordinal))
             .ToList();
 
+    /// <summary>What a held backup carries: mod files, save files, both, or only the launcher's own per-game data.</summary>
+    public static HeldShape Shape(HeldGame held)
+        => held.ModFileCount > 0
+            ? (held.SaveFileCount > 0 ? HeldShape.Both : HeldShape.Mods)
+            : (held.SaveFileCount > 0 ? HeldShape.Saves : HeldShape.Settings);
+
+    /// <summary>"12 mod files": the counted phrase a two-part sentence slots in.</summary>
+    public static string ModFilesPhrase(HeldGame held) => CoreText.Plural("PendingRestore_ModFiles", held.ModFileCount);
+
+    /// <summary>"79 save files": the counted phrase a two-part sentence slots in.</summary>
+    public static string SaveFilesPhrase(HeldGame held) => CoreText.Plural("PendingRestore_SaveFiles", held.SaveFileCount);
+
     /// <summary>
-    /// What a held backup carries, as a fragment the state chip finishes into a sentence.
+    /// The state chip's whole sentence about a held backup: one key per shape, so the verb agrees with the count.
     ///
-    /// <para>Counts, never sizes. "3.9 GB is waiting" tells somebody what it costs them; "12 mods and
+    /// <para>Counts, never sizes. "3.9 GB is waiting" tells somebody what it costs them; "12 mod files and
     /// 79 save files" tells them what they get back, which is the thing they are deciding about.</para>
     /// </summary>
-    public static string Describe(HeldGame held)
+    public static string StripDetail(HeldGame held) => Shape(held) switch
     {
-        var bits = new List<string>();
-        if (held.ModFileCount > 0)
-            bits.Add(CoreText.Plural("PendingRestore_ModFiles", held.ModFileCount));
-        if (held.SaveFileCount > 0)
-            bits.Add(CoreText.Plural("PendingRestore_SaveFiles", held.SaveFileCount));
-
-        return bits.Count switch
-        {
-            0 => CoreText.Get("PendingRestore_Settings"),   // nothing but the launcher's own per-game data
-            1 => bits[0],
-            _ => CoreText.Format("PendingRestore_Both", bits[0], bits[1]),
-        };
-    }
+        HeldShape.Mods => CoreText.Plural("StateStrip_BackupDetailMods", held.ModFileCount),
+        HeldShape.Saves => CoreText.Plural("StateStrip_BackupDetailSaves", held.SaveFileCount),
+        HeldShape.Both => CoreText.Format("StateStrip_BackupDetailBoth", ModFilesPhrase(held), SaveFilesPhrase(held)),
+        _ => CoreText.Get("StateStrip_BackupDetailSettings"),   // nothing but the launcher's own per-game data
+    };
 }
+
+/// <summary>What a held backup carries. The state chip and the put-back dialog each read one whole sentence per shape.</summary>
+public enum HeldShape { Settings, Mods, Saves, Both }

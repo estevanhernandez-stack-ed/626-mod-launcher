@@ -53,7 +53,7 @@ public class StateStripEnglishSnapshotTests
             SetupDrift = true, SteamUpdated = true, StaleLoader = "ModEngine2 is older than the game.",
             BrokenOnUpdate = "1 mod failed.", CoopLauncherMissing = true, MpWarning = "Mods may desync co-op.",
             LoadOrderPrefixed = "3 plugins carry a load-order prefix from 626.", LoadOrderPrefixBreaks = true,
-            HeldBackup = "12 mods and 79 save files", VortexReDeployed = true,
+            HeldBackup = "12 mods and 79 save files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.", VortexReDeployed = true,
         };
         foreach (var x in Chips("everything", everything)) yield return x;
         foreach (var x in Chips("steam-message", new GameStateConditions { SteamUpdated = true, SteamMessage = "  Custom.  " })) yield return x;

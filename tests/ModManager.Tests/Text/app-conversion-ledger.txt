@@ -1137,8 +1137,6 @@ Main_RemoveGameTitle	Remove game?
 Main_RemoveGameBody	Remove \"{name}\" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.
 Main_Remove	Remove
 Main_PutBackTitle	Put back {held.GameName}?
-Main_PutBackSavesHeld	{ModManager.Core.Transport.PendingRestore.Describe(held)} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
-Main_PutBackAll	{ModManager.Core.Transport.PendingRestore.Describe(held)} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.
 Main_PutItBack	Put it back
 Main_PutBackSummarySavesHeld	{result.Summary} Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
 Main_MoveDataTitle	Move this game's launcher data?
@@ -1237,7 +1235,7 @@ MainVm_Detected_one	Detected {n} mod — toggle to enable/disable. Loose-file in
 MainVm_Detected_other	Detected {n} mods — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.
 MainVm_NoModsYet	No mods yet — drop a mod archive to install, or set up Mod Engine 2 for folder-based mods.
 MainVm_EnabledCount	{_allRows.Count(m => m.Enabled)} of {_allRows.Count} enabled
-MainVm_DepHint	. Heads up: this mod needs {dep.Name} — get it at {host}.
+MainVm_DepHint	Heads up: this mod needs {dep.Name} — get it at {host}.
 MainVm_GroupBySource	By source
 MainVm_GroupByClass	By class
 MainVm_GroupByCategory	By category
@@ -1255,7 +1253,7 @@ MainVm_SecMods	MODS
 MainVm_SecBundled	BUNDLED WITH UE4SS
 MainVm_SecUe4ssScripts	UE4SS SCRIPTS
 MainVm_OwnedToggled	Toggled {row.Mod.Name} via the loader — managed by {row.Mod.Managed.ToUpperInvariant()}, may be overwritten on its next deploy.
-MainVm_StillOff	{row.Mod.Name} is still off: {outcome.Reason}.
+MainVm_StillOff	{row.Mod.Name} is still off: {outcome.Reason}
 MainVm_ReloadFailed	{status} The list couldn't refresh: {ErrorRemedy.Describe(reloadFailure)}
 MainVm_VariantCount_one	{n} variant
 MainVm_VariantCount_other	{n} variants
@@ -1276,7 +1274,7 @@ MainVm_BackToSetup	Back to your {when} setup: {Loc.Plural("MainVm_ChangeCount", 
 MainVm_PutOriginalBack	Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.
 MainVm_PutMissingBack	Put the game's {Path.GetFileName(offer.Entry)} back. \"{offer.ModName}\" is still off.
 MainVm_TurnedOn	Turned on {master}.
-MainVm_TurnOnFailed	626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.
+MainVm_TurnOnFailed	626 couldn't turn on {master}: {outcome.Reason}
 MainVm_ApplyFailed_other	Couldn't apply {failed.Count} changes: {string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))}
 MainVm_TookOver	Took over {System.IO.Path.GetFileName(folderAbs.TrimEnd('\\', '/'))} — you manage it here now.
 MainVm_TakeOverFailed	Couldn't take over the folder: {r.Error}
@@ -1403,18 +1401,16 @@ MainVm_NexusConnectFailed	Nexus connect failed: {e.Message}
 MainVm_NexusDisconnected	Disconnected from Nexus.
 MainVm_NothingInstalled	Nothing was installed.
 MainVm_UpdateCancelled	Update cancelled.
-MainVm_DropCounts	Updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
-MainVm_DropKept	— old versions kept, revert anytime.
-MainVm_DropIdentifiedCf	. Identified {identified} on CurseForge
-MainVm_DropIdentifiedNexus	, {nexusIdentified} on Nexus
-MainVm_SaveNotInstalled	{Path.GetFileName(v.SourcePath)}: not installed, nothing was written
-MainVm_SaveModWorlds_one	Installed {savedCount} save-mod world
-MainVm_SaveModWorlds_other	Installed {savedCount} save-mod worlds
-MainVm_LuaInstalled	Installed {string.Join(", ", luaInstalled)} into UE4SS Mods
+MainVm_DropCounts	Updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}.
+MainVm_DropIdentifiedCf	Identified {identified} on CurseForge.
+MainVm_DropIdentifiedNexus	Identified {nexusIdentified} on Nexus.
+MainVm_SaveNotInstalled	{Path.GetFileName(v.SourcePath)}: not installed, nothing was written.
+MainVm_SaveModWorlds_one	Installed {savedCount} save-mod world.
+MainVm_SaveModWorlds_other	Installed {savedCount} save-mod worlds.
+MainVm_LuaInstalled	Installed {string.Join(", ", luaInstalled)} into UE4SS Mods.
 MainVm_LuaFailed	UE4SS Lua install failed: {fail}
-MainVm_ToolInstalled	Installed {t.DisplayName} as a tool for {_ctx.Game.GameName}
+MainVm_ToolInstalled	Installed {t.DisplayName} as a tool for {_ctx.Game.GameName}.
 MainVm_ToolFailed	Tool install failed: {fail}
-MainVm_DropCountsLower	updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
 MainVm_ToolClosed	{entry.DisplayName} closed.
 MainVm_ToolClosedSnapshot	{entry.DisplayName} closed. Snapshot saved as '{snapLabel}'.
 MainVm_ToolSnapshotting	Snapshotting save before launching {entry.DisplayName}…
@@ -1423,9 +1419,9 @@ MainVm_LaunchFailed	Couldn't launch {entry.DisplayName}: {ex.Message}
 MainVm_NoPicker	Couldn't open the picker — main window not ready yet.
 MainVm_NoSaveFolder	No save folder configured — set one in Saves first.
 MainVm_FrameworkInstallFailed	Couldn't install {fw.DisplayName}.
-MainVm_FrameworkSkipped	Skipped {fw.DisplayName} install
+MainVm_FrameworkSkipped	Skipped {fw.DisplayName} install.
 MainVm_FrameworkInstallError	Couldn't install {fw.DisplayName}: {ex.Message}
-MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework)
+MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework).
 MainVm_AlreadyInLibrary	{entry.GameName} is already in your library — switched to it.
 MainVm_GameAdded	Added {entry.GameName}.
 MainVm_Rescan_one	Re-scan done — {found} launch option found.

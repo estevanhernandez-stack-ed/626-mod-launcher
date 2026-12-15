@@ -314,7 +314,7 @@ public class TransportEnglishPinsTests
         using var h = Reader.Open(zip);
         var ex = Assert.ThrowsAny<FileNotFoundException>(() => h.Extract("ghost.pak", Path.Combine(dir, "out.pak"), overwrite: true));
 
-        Assert.Equal("Archive entry not found: ghost.pak", ex.Message);
+        Assert.Equal("Archive entry not found: ghost.pak.", ex.Message);
         Assert.Equal($"a file the launcher expected is missing {Dash} the game or another tool may have moved it. Hit Refresh to re-scan.",
             ErrorRemedy.Describe(ex));
     }
@@ -345,26 +345,12 @@ public class TransportEnglishPinsTests
             PersonalDataScan.MessageFor([new BundleNotice("Saves/steam_autocloud.vdf", "steam-account-id")]));
 
     [Fact]
-    public void The_held_backup_chip_detail_with_one_mod_file_reads_are_waiting_a_known_bug_kept_byte_identical()
+    public void The_held_backup_chip_detail_with_one_mod_file_reads_is_waiting()
     {
         var held = new HeldGame("g", "G", "p", 1, false, ModFileCount: 1, SaveFileCount: 0, null);
 
-        Assert.Equal($"1 mod file from an earlier backup are waiting for this game {Dash} nothing is put back until you say so.",
-            CoreText.Format("StateStrip_BackupDetail", PendingRestore.Describe(held)));
-    }
-
-    [Fact]
-    public void PendingRestore_describe_is_pinned_for_each_part_singular_plural_settings_and_both()
-    {
-        static string D(int mods, int saves) => PendingRestore.Describe(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
-
-        Assert.Equal("Settings", D(0, 0));
-        Assert.Equal("1 mod file", D(1, 0));
-        Assert.Equal("1,000 mod files", D(1000, 0));
-        Assert.Equal("1 save file", D(0, 1));
-        Assert.Equal("79 save files", D(0, 79));
-        Assert.Equal("12 mod files and 79 save files", D(12, 79));
-        Assert.Equal("1 mod file and 1 save file", D(1, 1));
+        Assert.Equal($"1 mod file from an earlier backup is waiting for this game {Dash} nothing is put back until you say so.",
+            PendingRestore.StripDetail(held));
     }
 
     // --- Themes.ContrastReport ------------------------------------------------------------------------

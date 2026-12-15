@@ -150,9 +150,7 @@ public static class LibraryChecker
         var proposed = game.CloneShallow();
         proposed.GameRoot = hit.InstallDir;
         var plan = RegistrationChange.Plan(game, proposed);
-        var problem = LibraryCopy.EndsInS(game.GameName)
-            ? CoreText.Format("LibraryCheck_MovedS", game.GameName, game.GameRoot, hit.InstallDir)
-            : CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
+        var problem = CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
         var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
 
         if (!plan.CanSave)
@@ -168,9 +166,7 @@ public static class LibraryChecker
 
     private static LibraryFinding Missing(GameEntry game)
         => new(game.Id, LibraryFindingKinds.Missing,
-            LibraryCopy.EndsInS(game.GameName)
-                ? CoreText.Format("LibraryCheck_MissingS", game.GameName, game.GameRoot)
-                : CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
+            CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
             null, LibraryFindingTier.Offered, null,
             string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 
