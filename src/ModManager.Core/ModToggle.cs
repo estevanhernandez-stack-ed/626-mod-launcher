@@ -226,8 +226,12 @@ public static class ModToggle
         return filed;
     }
 
-    /// <summary>A bulk direct-inject change that isn't from a tracked refusal: the name and why.</summary>
-    public sealed record BulkRefusal(string Name, string Error);
+    /// <summary>A bulk direct-inject change that isn't from a tracked refusal: the name and why. It keeps the exception, so
+    /// <see cref="Error"/> is composed when read, in the language of the moment (L8a).</summary>
+    public sealed record BulkRefusal(string Name, Exception Cause)
+    {
+        public string Error => ErrorRemedy.Describe(Cause);
+    }
 
     /// <summary>
     /// Enable all / Disable all on a direct-inject game: each row through <see cref="SetDirectInjectEnabled"/>, one at a
@@ -240,7 +244,7 @@ public static class ModToggle
         foreach (var m in rows.Where(m => m.Enabled != on && !(m.IsBase && !on)).ToList())
         {
             try { SetDirectInjectEnabled(game, m.Name, on); }
-            catch (Exception e) { refused.Add(new BulkRefusal(m.Name, ErrorRemedy.Describe(e))); }
+            catch (Exception e) { refused.Add(new BulkRefusal(m.Name, e)); }
         }
         return refused;
     }

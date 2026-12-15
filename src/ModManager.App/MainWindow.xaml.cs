@@ -1039,7 +1039,7 @@ public sealed partial class MainWindow : Window
         else if (result == ContentDialogResult.Secondary && ModManager.Core.SafeUrl.IsHttpUrl(getUrl))
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(getUrl!) { UseShellExecute = true }); }
-            catch (Exception ex) { ViewModel.StatusText = ModManager.Core.ErrorRemedy.Describe(ex); }
+            catch (Exception ex) { ViewModel.SetStatus(() => ModManager.Core.ErrorRemedy.Describe(ex)); }
         }
     }
 
@@ -1110,7 +1110,7 @@ public sealed partial class MainWindow : Window
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
 
-        await ViewModel.RefreshThenSayAsync(ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path));
+        await ViewModel.RefreshThenSayFixedAsync(ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path)); // fixed: the view model returns the outcome as a composed sentence
     }
 
     private async void OnAddMods(object sender, RoutedEventArgs e)
@@ -1153,7 +1153,8 @@ public sealed partial class MainWindow : Window
             // Point at the manual re-run instead of running it N times unattended.
             foreach (var (input, resolvedSaveDir) in dialog.BatchApproved)
                 await ViewModel.AddGameAsync(input, resolvedSaveDir, sweep: false);
-            ViewModel.StatusText = Loc.Plural("Main_BatchAdded", dialog.BatchApproved.Count);
+            var addedCount = dialog.BatchApproved.Count;
+            ViewModel.SetStatus(() => Loc.Plural("Main_BatchAdded", addedCount));
         }
         else
         {
@@ -1749,7 +1750,7 @@ public sealed partial class MainWindow : Window
         // No mod lane: this whole feature is "find what's already installed so you can toggle it",
         // and a no-lane game can't toggle anything. Refuse before the prompt too, for the same reason
         // as the RefuseIfLongOpRunning check above — never ask a question this can't act on (F2).
-        if (ViewModel.HasNoModLane) { ViewModel.StatusText = ModManager.Core.ModListEmptyState.NoModLane; return; }
+        if (ViewModel.HasNoModLane) { ViewModel.SetStatus(() => ModManager.Core.ModListEmptyState.NoModLane); return; }
 
         var ask = new ContentDialog
         {
@@ -2061,11 +2062,11 @@ public sealed partial class MainWindow : Window
             // setting this first meant the one press that puts a whole game back reported the mod
             // count instead - the confirmation replaced by a fact nobody asked for. Caught by the
             // smoke run, which read the status line the user would have read.
-            ViewModel.StatusText = savesStayHeld
+            ViewModel.ShowFixedStatus(savesStayHeld // fixed: the summary is a sentence the put-back composed
                 ? Loc.Format("Main_PutBackSummarySavesHeld", result.Summary)
-                : result.Summary;
+                : result.Summary);
         }
-        catch (Exception ex) { ViewModel.StatusText = ModManager.Core.ErrorRemedy.Describe(ex); }
+        catch (Exception ex) { ViewModel.SetStatus(() => ModManager.Core.ErrorRemedy.Describe(ex)); }
     }
 
     // The FRAMEWORK chip in the game-state strip. Wave 7 wired this straight to a download page and
@@ -2252,13 +2253,13 @@ public sealed partial class MainWindow : Window
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = Loc.Get("Main_NoGameDataDir");
+            ViewModel.SetStatus(() => Loc.Get("Main_NoGameDataDir"));
             return;
         }
 
         var dialog = new IniEdit.IniEditorDialog(iniPath, dataDir, row.ModId) { XamlRoot = Content.XamlRoot };
         await dialog.ShowAsync();
-        if (dialog.StatusMessage is not null) ViewModel.StatusText = dialog.StatusMessage;
+        if (dialog.StatusMessage is not null) ViewModel.ShowFixedStatus(dialog.StatusMessage); // fixed: the INI editor hands back its outcome as a composed sentence
     }
 
     private async Task ShowCockpitForRowAsync(ModRowViewModel row)
@@ -2348,7 +2349,7 @@ public sealed partial class MainWindow : Window
                 saveBtn.Click += async (_, _) =>
                 {
                     try { await ViewModel.SaveConfigValueAsync(capturedCfgPath, capturedSection, capturedKey, capturedBox.Text); }
-                    catch (Exception ex) { ViewModel.StatusText = Loc.Format("Main_ConfigSaveFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex)); }
+                    catch (Exception ex) { ViewModel.SetStatus(() => Loc.Format("Main_ConfigSaveFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex))); }
                 };
                 Grid.SetColumn(saveBtn, 2);
 

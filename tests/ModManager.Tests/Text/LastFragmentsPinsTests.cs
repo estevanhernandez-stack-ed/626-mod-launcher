@@ -160,8 +160,8 @@ public class LastFragmentsPinsTests
     {
         var cs = AppSource(Path.Combine("ViewModels", "MainViewModel.cs"));
         Assert.DoesNotContain("string.Join(\". \"", cs);
-        Assert.Contains("StatusText = CoreText.Sentences([.. statusParts]);", cs);
-        Assert.Contains("StatusText = CoreText.Sentences([.. frameworkOutcome.StatusParts]);", cs);
+        Assert.Contains("ShowFixedStatus(CoreText.Sentences([.. statusParts]));", cs);
+        Assert.Contains("ShowFixedStatus(CoreText.Sentences([.. frameworkOutcome.StatusParts]));", cs);
         Assert.Contains("CoreText.Sentences(DropCountsSentence(", cs);
         Assert.Contains("(> 0, > 0) => Loc.Format(\"MainVm_DropIdentifiedBoth\", curseForge, nexus),", cs);
         Assert.Contains("updated > 0 ? Loc.Format(\"MainVm_DropCountsKept\"", cs);

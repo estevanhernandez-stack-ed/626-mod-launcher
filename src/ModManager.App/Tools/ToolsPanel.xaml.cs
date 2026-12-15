@@ -145,7 +145,7 @@ public sealed partial class ToolsPanel : UserControl
         ModManager.App.Services.DialogTheming.Apply(dialog);
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
 
-        ViewModel.StatusText = ViewModel.UninstallFramework(m.FrameworkId);
+        ViewModel.ShowFixedStatus(ViewModel.UninstallFramework(m.FrameworkId)); // fixed: the uninstall returns its outcome as a composed sentence
         await ViewModel.RefreshAsync();
     }
 
@@ -182,12 +182,12 @@ public sealed partial class ToolsPanel : UserControl
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = Loc.Get("Tools_NoDataDir");
+            ViewModel.SetStatus(() => Loc.Get("Tools_NoDataDir"));
             return;
         }
 
         var dialog = new IniEdit.IniEditorDialog(iniPath, dataDir, m.FrameworkId) { XamlRoot = this.XamlRoot };
         await dialog.ShowAsync();
-        if (dialog.StatusMessage is not null) ViewModel.StatusText = dialog.StatusMessage;
+        if (dialog.StatusMessage is not null) ViewModel.ShowFixedStatus(dialog.StatusMessage); // fixed: the INI editor hands back its outcome as a composed sentence
     }
 }
