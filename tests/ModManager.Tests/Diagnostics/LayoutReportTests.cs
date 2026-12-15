@@ -41,4 +41,20 @@ public class LayoutReportTests
         }
         finally { dir.Delete(true); }
     }
+
+    [Theory]
+    [InlineData("{\"culture\":\"de-DE\",\"surface\":\"S\",\"size\":\"1x1\",\"findings\":null}")]
+    [InlineData("{\"culture\":\"de-DE\",\"surface\":\"S\",\"size\":\"1x1\"}")]
+    [InlineData("{\"surface\":\"S\",\"size\":\"1x1\",\"findings\":[]}")]
+    public void A_report_without_findings_loads_as_null(string json)
+    {
+        var dir = Directory.CreateTempSubdirectory("mmb-layout-");
+        try
+        {
+            var file = Path.Combine(dir.FullName, "r.json");
+            File.WriteAllText(file, json);
+            Assert.Null(LayoutReport.Load(file));
+        }
+        finally { dir.Delete(true); }
+    }
 }

@@ -27,7 +27,9 @@ public sealed record LayoutReport(string Culture, string Surface, string Size, I
     {
         try
         {
-            return JsonSerializer.Deserialize<LayoutReport>(File.ReadAllText(file), JsonOpts);
+            var r = JsonSerializer.Deserialize<LayoutReport>(File.ReadAllText(file), JsonOpts);
+            // System.Text.Json does not enforce non-nullable members: a missing key reads as torn.
+            return r is { Culture: not null, Surface: not null, Size: not null, Findings: not null } ? r : null;
         }
         catch (JsonException) { return null; }
         catch (IOException) { return null; }
