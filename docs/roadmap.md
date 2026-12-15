@@ -130,6 +130,11 @@ L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI
     consumer and does the bulk XAML sweep. If it stalls, the sweep goes by hand from the same scanner inventory.
+    L4, `docs/superpowers/specs/2026-12-14-l4-winui-writer-design.md` and Vibe-Lingual's KTD-8 design: the `winui` stack
+    and the `winui-resw` writer are built. A dry run on 626 changed nothing and would convert 27 files: 466 rows under 349
+    `x:Uid`s, 26 sites staged (all `uid-collision`), 0 key collisions with the `.resw`. Rows plus staged equal `CountAll`,
+    which measures 492, on every file. `scripts/apply-xaml-manifest.ps1` turns a manifest into ledger rows and baseline
+    lines. Record: `docs/superpowers/research/2026-12-14-l4-winui-dry-run.md`. L4 is done; L5 is next.
 L5. **Sweep the rest.** `L`
     XAML through L4, then App C#: view-models, dialogs built in code-behind, `catch` sites, formatters. Count C#
     literals per PR, not just XAML.
