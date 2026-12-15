@@ -286,6 +286,10 @@ public sealed partial class MainWindow : Window
     {
         if (_loaded) return;
         _loaded = true;
+#if DEBUG
+        // L7: the layout harness's probe. Does nothing unless MMB_LAYOUT_PROBE names a folder.
+        Diagnostics.LayoutProbe.Start(this);
+#endif
 
         var rp = App.AppHost.Services.GetRequiredService<Services.RestorePointService>();
         // A recovery that throws must never keep the library from loading: it is logged and shown, and the
