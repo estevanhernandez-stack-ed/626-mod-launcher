@@ -65,6 +65,31 @@ public class SettingsTextTests
             string.Join(" ", Plural("Settings_ArchiveKept", kept, "2 KB"),
                 English()["Settings_ArchiveKeptNext"], English()["Settings_ArchiveKeptClose"]));
 
+    [Theory, MemberData(nameof(Counts))]
+    public void The_leftover_detail_reads_as_before(int n)
+        => Assert.Equal(
+            $"{n} file{(n == 1 ? "" : "s")}, 3.5 MB — a, b",
+            Plural("Settings_LeftoverDetail", n, "3.5 MB", "a, b"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_leftover_delete_warning_reads_as_before(int files)
+        => Assert.Equal(
+            $"Deletes {files} file{(files == 1 ? "" : "s")} permanently, including any profiles "
+            + "and settings in that folder. This cannot be undone.",
+            Plural("Settings_LeftoverDeletes", files));
+
+    [Fact]
+    public void The_size_and_leftover_names_read_as_before()
+    {
+        const long GiB = 1L << 30;
+        const long MiB = 1L << 20;
+        var gb = 3.456 * GiB;
+        var mb = 12.5 * MiB;
+        Assert.Equal($"{gb / GiB:F1} GB", string.Format(CultureInfo.InvariantCulture, English()["Settings_SizeGBOneDecimal"], gb / GiB));
+        Assert.Equal($"{mb / MiB:F0} MB", string.Format(CultureInfo.InvariantCulture, English()["Settings_SizeMBWhole"], mb / MiB));
+        Assert.Equal($", and {7 - 4} more", string.Format(CultureInfo.InvariantCulture, English()["Settings_LeftoverNamesAndMore"], "", 7 - 4));
+    }
+
     [Fact]
     public void No_value_in_the_table_carries_a_leading_or_trailing_space()
         => Assert.All(English().Where(kv => kv.Key.StartsWith("Settings_", StringComparison.Ordinal)),

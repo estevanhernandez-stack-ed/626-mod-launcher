@@ -71,6 +71,12 @@
   <data name="SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bring back the one-time tips you dismissed.</value></data>
   <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
   <data name="SettingsTransparencyHeading.Text" xml:space="preserve"><value>Window transparency</value></data>
+  <data name="Settings_AgentToolCommandCopied" xml:space="preserve"><value>Command copied.</value></data>
+  <data name="Settings_AgentToolJsonCopied" xml:space="preserve"><value>JSON copied.</value></data>
+  <data name="Settings_AgentToolNotBundled" xml:space="preserve"><value>This build of 626 doesn't include the agent tool.</value></data>
+  <data name="Settings_AgentToolRemoving" xml:space="preserve"><value>Removing the agent tool…</value></data>
+  <data name="Settings_AgentToolSettingUp" xml:space="preserve"><value>Setting up the agent tool…</value></data>
+  <data name="Settings_ApplyFailed" xml:space="preserve"><value>Couldn't apply these changes — {0}</value></data>
   <data name="Settings_ArchiveBackedUp_one" xml:space="preserve"><value>Backed up {0} game - {1}, {2}.</value></data>
   <data name="Settings_ArchiveBackedUp_other" xml:space="preserve"><value>Backed up {0} games - {1}, {2}.</value></data>
   <data name="Settings_ArchiveConfirmOverwrite_one" xml:space="preserve"><value>Confirm — overwrite files for {0} game</value></data>
@@ -100,8 +106,8 @@
   <data name="Settings_ArchiveNothingKept" xml:space="preserve"><value>Nothing could be kept from this backup.</value></data>
   <data name="Settings_ArchiveNothingTicked" xml:space="preserve"><value>Nothing is ticked, so there is nothing to put back.</value></data>
   <data name="Settings_ArchivePacking" xml:space="preserve"><value>Packing {0}…</value></data>
-  <data name="Settings_ArchivePartModsFor" xml:space="preserve"><value>Mods for {0}</value></data>
   <data name="Settings_ArchivePartMods" xml:space="preserve"><value>Mods</value></data>
+  <data name="Settings_ArchivePartModsFor" xml:space="preserve"><value>Mods for {0}</value></data>
   <data name="Settings_ArchivePartSaves" xml:space="preserve"><value>Saves</value></data>
   <data name="Settings_ArchivePartSavesFor" xml:space="preserve"><value>Saves for {0}</value></data>
   <data name="Settings_ArchivePartSettings" xml:space="preserve"><value>Settings</value></data>
@@ -116,19 +122,64 @@
   <data name="Settings_ArchiveSignInLeftOut_one" xml:space="preserve"><value>{0} sign-in file was left out.</value></data>
   <data name="Settings_ArchiveSignInLeftOut_other" xml:space="preserve"><value>{0} sign-in files were left out.</value></data>
   <data name="Settings_ArchiveUnresolved" xml:space="preserve"><value>{0} could not be located on this machine: {1}.</value></data>
+  <data name="Settings_AvatarCurrent" xml:space="preserve"><value>Current avatar</value></data>
+  <data name="Settings_AvatarLauncherIcon" xml:space="preserve"><value>The launcher's icon</value></data>
   <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>Save a copy of {0}</value></data>
   <data name="Settings_Credits" xml:space="preserve"><value>Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.</value></data>
   <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>Delete the restore point from {0}</value></data>
   <data name="Settings_FileCount_one" xml:space="preserve"><value>{0:N0} files</value></data>
   <data name="Settings_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_ImageReadFailed" xml:space="preserve"><value>Couldn't read that image: {0}</value></data>
+  <data name="Settings_KindBeforeRestore" xml:space="preserve"><value>Before a restore</value></data>
+  <data name="Settings_KindPatchDay" xml:space="preserve"><value>Patch Day snapshot</value></data>
+  <data name="Settings_KindSafeClear" xml:space="preserve"><value>Safe Clear</value></data>
+  <data name="Settings_KindSnapshot" xml:space="preserve"><value>Snapshot</value></data>
+  <data name="Settings_LeftoverBusyCopying" xml:space="preserve"><value>Still copying — wait for that to finish.</value></data>
+  <data name="Settings_LeftoverBusyRemoving" xml:space="preserve"><value>Still removing — wait for that to finish.</value></data>
+  <data name="Settings_LeftoverCheckFailed" xml:space="preserve"><value>Couldn't check for leftover folders</value></data>
+  <data name="Settings_LeftoverChecking" xml:space="preserve"><value>Checking {0}…</value></data>
+  <data name="Settings_LeftoverCopied" xml:space="preserve"><value>Copied to {0}. Nothing on this machine changed.</value></data>
+  <data name="Settings_LeftoverCopyFailed" xml:space="preserve"><value>Could not copy {0}</value></data>
+  <data name="Settings_LeftoverCopying" xml:space="preserve"><value>Copying {0}…</value></data>
+  <data name="Settings_LeftoverDeletes_one" xml:space="preserve"><value>Deletes {0} file permanently, including any profiles and settings in that folder. This cannot be undone.</value></data>
+  <data name="Settings_LeftoverDeletes_other" xml:space="preserve"><value>Deletes {0} files permanently, including any profiles and settings in that folder. This cannot be undone.</value></data>
+  <data name="Settings_LeftoverDetail_one" xml:space="preserve"><value>{0} file, {1} — {2}</value></data>
+  <data name="Settings_LeftoverDetail_other" xml:space="preserve"><value>{0} files, {1} — {2}</value></data>
+  <data name="Settings_LeftoverEmpty" xml:space="preserve"><value>empty</value></data>
+  <data name="Settings_LeftoverFolderExists" xml:space="preserve"><value>There is already a folder called {0} there. Pick somewhere else.</value></data>
+  <data name="Settings_LeftoverGone" xml:space="preserve"><value>{0} is no longer there.</value></data>
+  <data name="Settings_LeftoverInsideItself" xml:space="preserve"><value>That destination is inside the folder being copied.</value></data>
+  <data name="Settings_LeftoverKeepIt" xml:space="preserve"><value>Keep it</value></data>
+  <data name="Settings_LeftoverKeepName" xml:space="preserve"><value>Keep {0}</value></data>
+  <data name="Settings_LeftoverNamesAndMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
+  <data name="Settings_LeftoverNotLeftOver" xml:space="preserve"><value>{0} isn't left over any more — nothing was removed.</value></data>
+  <data name="Settings_LeftoverOpenFailed" xml:space="preserve"><value>Could not open {0}</value></data>
+  <data name="Settings_LeftoverReadFailed" xml:space="preserve"><value>Could not read {0}</value></data>
+  <data name="Settings_LeftoverRemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_LeftoverRemoveFailed" xml:space="preserve"><value>Could not remove {0}</value></data>
+  <data name="Settings_LeftoverRemoveHead" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="Settings_LeftoverRemovePermanently" xml:space="preserve"><value>Remove {0} permanently</value></data>
+  <data name="Settings_LeftoverRemoved" xml:space="preserve"><value>Removed {0}.</value></data>
+  <data name="Settings_LeftoverRemoving" xml:space="preserve"><value>Removing {0}…</value></data>
+  <data name="Settings_NexusConnectAccount" xml:space="preserve"><value>Connect Nexus account</value></data>
+  <data name="Settings_NexusConnectedAs" xml:space="preserve"><value>Connected as {0}</value></data>
+  <data name="Settings_NexusDisconnected" xml:space="preserve"><value>Disconnected from Nexus.</value></data>
+  <data name="Settings_NexusExplainerConnected" xml:space="preserve"><value>Your Nexus account is signed in with secure OAuth — used for endorsements, mod ID lookups, and update checks. Disconnect to remove the saved sign-in, or connect again to switch accounts.</value></data>
+  <data name="Settings_NexusExplainerSignedOut" xml:space="preserve"><value>Sign in to Nexus with secure OAuth — it opens in your browser, no API key to paste. Your sign-in stays on this machine and is only sent to Nexus's own API.</value></data>
+  <data name="Settings_NexusFinalizing" xml:space="preserve"><value>Secure sign-in is being finalized with Nexus.</value></data>
+  <data name="Settings_NexusSwitchAccount" xml:space="preserve"><value>Switch account</value></data>
   <data name="Settings_RemoveFolderAutomationName" xml:space="preserve"><value>Remove {0}</value></data>
   <data name="Settings_RestoreAutomationName" xml:space="preserve"><value>Restore the point from {0}</value></data>
+  <data name="Settings_RestorePointDetail" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
   <data name="Settings_ShowFilesAutomationName" xml:space="preserve"><value>Show files for {0}</value></data>
   <data name="Settings_SizeB" xml:space="preserve"><value>{0:0.#} B</value></data>
   <data name="Settings_SizeGB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Settings_SizeGBOneDecimal" xml:space="preserve"><value>{0:F1} GB</value></data>
   <data name="Settings_SizeKB" xml:space="preserve"><value>{0:0.#} KB</value></data>
   <data name="Settings_SizeMB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Settings_SizeMBWhole" xml:space="preserve"><value>{0:F0} MB</value></data>
   <data name="Settings_SizeTB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Settings_ThemeFromAvatar" xml:space="preserve"><value>From avatar</value></data>
   <data name="ThemeNameBox.Header" xml:space="preserve"><value>Theme name</value></data>
   <data name="ThemeNameBox.Text" xml:space="preserve"><value>From avatar</value></data>
   <data name="UseAsIconCheck.Content" xml:space="preserve"><value>Use this image as the launcher's icon</value></data>

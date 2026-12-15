@@ -121,3 +121,51 @@ Settings_SizeKB	{v:0.#} KB
 Settings_SizeMB	{v:0.#} MB
 Settings_SizeGB	{v:0.#} GB
 Settings_SizeTB	{v:0.#} TB
+# src/ModManager.App/SettingsDialog.xaml.cs (second half: agent tool, Nexus, avatar, restore points, leftovers). Plural families (Settings_LeftoverDetail, Settings_LeftoverDeletes) are pinned in SettingsTextTests. Rows noting a (composed) text join a concatenation or a state word the original held apart.
+Settings_AgentToolNotBundled	This build of 626 doesn't include the agent tool.
+Settings_AgentToolSettingUp	Setting up the agent tool…
+Settings_AgentToolRemoving	Removing the agent tool…
+Settings_AgentToolCommandCopied	Command copied.
+Settings_AgentToolJsonCopied	JSON copied.
+Settings_AvatarCurrent	Current avatar
+Settings_AvatarLauncherIcon	The launcher's icon
+Settings_NexusConnectedAs	Connected as {_vm.NexusAccountLine}
+Settings_NexusExplainerConnected	Your Nexus account is signed in with secure OAuth — used for endorsements, mod ID lookups, and update checks. Disconnect to remove the saved sign-in, or connect again to switch accounts.
+Settings_NexusSwitchAccount	Switch account
+Settings_NexusExplainerSignedOut	Sign in to Nexus with secure OAuth — it opens in your browser, no API key to paste. Your sign-in stays on this machine and is only sent to Nexus's own API.
+Settings_NexusConnectAccount	Connect Nexus account
+Settings_NexusFinalizing	Secure sign-in is being finalized with Nexus.
+Settings_NexusDisconnected	Disconnected from Nexus.
+Settings_ImageReadFailed	Couldn't read that image: {ex.Message}
+Settings_ThemeFromAvatar	From avatar
+Settings_ApplyFailed	Couldn't apply these changes — {ex.Message}
+Settings_RestorePointDetail	{kind} · {names} · {size}
+Settings_KindSafeClear	Safe Clear
+Settings_KindPatchDay	Patch Day snapshot
+Settings_KindBeforeRestore	Before a restore
+Settings_KindSnapshot	Snapshot
+Settings_SizeGBOneDecimal	{bytes / (double)GiB:F1} GB
+Settings_SizeMBWhole	{bytes / (double)MiB:F0} MB
+Settings_LeftoverCheckFailed	Couldn't check for leftover folders
+Settings_LeftoverEmpty	empty
+Settings_LeftoverNamesAndMore	{names}, and {h.TopLevelNames.Count - 4} more
+Settings_LeftoverGone	{name} is no longer there.
+Settings_LeftoverOpenFailed	Could not open {name}
+Settings_LeftoverBusyCopying	Still copying — wait for that to finish.
+Settings_LeftoverBusyRemoving	Still removing — wait for that to finish.
+Settings_LeftoverFolderExists	There is already a folder called {name} there. Pick somewhere else.
+Settings_LeftoverCopying	Copying {name}…
+Settings_LeftoverCopied	Copied to {target}. Nothing on this machine changed.
+Settings_LeftoverCopyFailed	Could not copy {name}
+Settings_LeftoverInsideItself	That destination is inside the folder being copied.
+Settings_LeftoverChecking	Checking {name}…
+Settings_LeftoverReadFailed	Could not read {name}
+Settings_LeftoverRemoveHead	Remove {name}?
+Settings_LeftoverKeepIt	Keep it
+Settings_LeftoverKeepName	Keep {name}
+Settings_LeftoverRemoveButton	Remove
+Settings_LeftoverRemovePermanently	Remove {name} permanently
+Settings_LeftoverRemoving	Removing {name}…
+Settings_LeftoverNotLeftOver	{name} isn't left over any more — nothing was removed.
+Settings_LeftoverRemoved	Removed {name}.
+Settings_LeftoverRemoveFailed	Could not remove {name}

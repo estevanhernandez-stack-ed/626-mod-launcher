@@ -78,7 +78,16 @@ public sealed partial class SettingsDialog : ContentDialog
 
     /// <summary>What <see cref="_leftoverBusy"/> is busy with, so the refusal names it instead of
     /// guessing. Static for the same reason the flag is.</summary>
-    private static string _leftoverBusyWhat = "";
+    private static LeftoverWork _leftoverBusyWhat;
+
+    private enum LeftoverWork { Copying, Removing }
+
+    /// <summary>The refusal while a copy or a remove runs: one whole sentence for each kind of work.</summary>
+    private static string LeftoverBusyText() => _leftoverBusyWhat switch
+    {
+        LeftoverWork.Copying => Loc.Get("Settings_LeftoverBusyCopying"),
+        _ => Loc.Get("Settings_LeftoverBusyRemoving"),
+    };
 
     /// <summary>True when the user applied a change that needs to flow back to the main shell
     /// (avatar swap → icon refresh, theme add → dropdown refresh). Nexus + backdrop changes flow
@@ -662,14 +671,14 @@ public sealed partial class SettingsDialog : ContentDialog
         }
         else if (!AgentToolService.IsBundled)
         {
-            AgentToolStatusText.Text = "This build of 626 doesn't include the agent tool.";
+            AgentToolStatusText.Text = Loc.Get("Settings_AgentToolNotBundled");
         }
     }
 
     private async void OnAgentToolSetUp(object sender, RoutedEventArgs e)
     {
         AgentToolSetUpButton.IsEnabled = false;
-        AgentToolStatusText.Text = "Setting up the agent tool…";
+        AgentToolStatusText.Text = Loc.Get("Settings_AgentToolSettingUp");
         var r = await Task.Run(AgentToolService.SetUp);
         AgentToolStatusText.Text = r.Message;
         ShowAgentToolState();
@@ -678,15 +687,15 @@ public sealed partial class SettingsDialog : ContentDialog
     private async void OnAgentToolRemove(object sender, RoutedEventArgs e)
     {
         if (sender is Control c) c.IsEnabled = false;
-        AgentToolStatusText.Text = "Removing the agent tool…";
+        AgentToolStatusText.Text = Loc.Get("Settings_AgentToolRemoving");
         var r = await Task.Run(AgentToolService.Remove);
         if (sender is Control c2) c2.IsEnabled = true;
         AgentToolStatusText.Text = r.Message;
         ShowAgentToolState();
     }
 
-    private void OnAgentToolCopyCommand(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolCommandBox.Text, "Command copied.");
-    private void OnAgentToolCopyJson(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolJsonBox.Text, "JSON copied.");
+    private void OnAgentToolCopyCommand(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolCommandBox.Text, Loc.Get("Settings_AgentToolCommandCopied"));
+    private void OnAgentToolCopyJson(object sender, RoutedEventArgs e) => CopyAgentToolText(AgentToolJsonBox.Text, Loc.Get("Settings_AgentToolJsonCopied"));
 
     private void CopyAgentToolText(string text, string done)
     {
@@ -749,14 +758,14 @@ public sealed partial class SettingsDialog : ContentDialog
         if (_avatars.HasAvatar)
         {
             PreviewImage.Source = new BitmapImage(new Uri(_avatars.AvatarPngPath));
-            FileLabel.Text = "Current avatar";
+            FileLabel.Text = Loc.Get("Settings_AvatarCurrent");
             RemoveButton.Visibility = Visibility.Visible;
         }
         else
         {
             try { PreviewImage.Source = new BitmapImage(new Uri(vm.AppIconSource)); }
             catch { /* a missing bundled icon leaves the box empty, exactly as before */ }
-            FileLabel.Text = "The launcher's icon";
+            FileLabel.Text = Loc.Get("Settings_AvatarLauncherIcon");
         }
 
         // Seed the backdrop dropdown to the currently-saved value. The flag suppresses the initial
@@ -807,8 +816,8 @@ public sealed partial class SettingsDialog : ContentDialog
         if (BackdropBox.SelectedItem is not ComboBoxItem item || item.Tag is not string tag) return;
         var kind = tag switch
         {
-            "mica"    => WindowBackdropKind.Mica,
-            "acrylic" => WindowBackdropKind.Acrylic,
+            "mica"    => WindowBackdropKind.Mica, // not-prose: backdrop id
+            "acrylic" => WindowBackdropKind.Acrylic, // not-prose: backdrop id
             _         => WindowBackdropKind.Solid,
         };
         _appSettings.SetBackdrop(kind);
@@ -829,19 +838,16 @@ public sealed partial class SettingsDialog : ContentDialog
         if (_vm.NexusConnected)
         {
             NexusConnectedBanner.Visibility = Visibility.Visible;
-            NexusConnectedText.Text = $"Connected as {_vm.NexusAccountLine}";
-            NexusExplainer.Text = "Your Nexus account is signed in with secure OAuth — used for endorsements, " +
-                                  "mod ID lookups, and update checks. Disconnect to remove the saved sign-in, " +
-                                  "or connect again to switch accounts.";
-            NexusConnectButton.Content = "Switch account";
+            NexusConnectedText.Text = Loc.Format("Settings_NexusConnectedAs", _vm.NexusAccountLine);
+            NexusExplainer.Text = Loc.Get("Settings_NexusExplainerConnected");
+            NexusConnectButton.Content = Loc.Get("Settings_NexusSwitchAccount");
             NexusDisconnectButton.Visibility = Visibility.Visible;
         }
         else
         {
             NexusConnectedBanner.Visibility = Visibility.Collapsed;
-            NexusExplainer.Text = "Sign in to Nexus with secure OAuth — it opens in your browser, no API key to " +
-                                  "paste. Your sign-in stays on this machine and is only sent to Nexus's own API.";
-            NexusConnectButton.Content = "Connect Nexus account";
+            NexusExplainer.Text = Loc.Get("Settings_NexusExplainerSignedOut");
+            NexusConnectButton.Content = Loc.Get("Settings_NexusConnectAccount");
             NexusDisconnectButton.Visibility = Visibility.Collapsed;
         }
 
@@ -849,7 +855,7 @@ public sealed partial class SettingsDialog : ContentDialog
         // the button and explain instead of letting the user hit a dead end.
         var configured = _vm.NexusSignInConfigured;
         NexusConnectButton.IsEnabled = configured;
-        NexusConnectSublabel.Text = "Secure sign-in is being finalized with Nexus.";
+        NexusConnectSublabel.Text = Loc.Get("Settings_NexusFinalizing");
         NexusConnectSublabel.Visibility = configured ? Visibility.Collapsed : Visibility.Visible;
     }
 
@@ -865,7 +871,7 @@ public sealed partial class SettingsDialog : ContentDialog
     private void OnNexusDisconnect(object sender, RoutedEventArgs e)
     {
         _vm.DisconnectNexus();
-        StatusText.Text = "Disconnected from Nexus.";
+        StatusText.Text = Loc.Get("Settings_NexusDisconnected");
         RefreshNexusUi();
     }
 
@@ -881,12 +887,12 @@ public sealed partial class SettingsDialog : ContentDialog
     {
         var picker = new FileOpenPicker();
         WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
-        picker.FileTypeFilter.Add(".png");
-        picker.FileTypeFilter.Add(".jpg");
-        picker.FileTypeFilter.Add(".jpeg");
-        picker.FileTypeFilter.Add(".bmp");
-        picker.FileTypeFilter.Add(".gif");
-        picker.FileTypeFilter.Add(".webp");
+        picker.FileTypeFilter.Add(".png"); // not-prose: file extension
+        picker.FileTypeFilter.Add(".jpg"); // not-prose: file extension
+        picker.FileTypeFilter.Add(".jpeg"); // not-prose: file extension
+        picker.FileTypeFilter.Add(".bmp"); // not-prose: file extension
+        picker.FileTypeFilter.Add(".gif"); // not-prose: file extension
+        picker.FileTypeFilter.Add(".webp"); // not-prose: file extension
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
 
@@ -904,7 +910,7 @@ public sealed partial class SettingsDialog : ContentDialog
         }
         catch (Exception ex)
         {
-            StatusText.Text = "Couldn't read that image: " + ex.Message;
+            StatusText.Text = Loc.Format("Settings_ImageReadFailed", ex.Message);
         }
     }
 
@@ -939,7 +945,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
             if (wantsTheme)
             {
-                var name = string.IsNullOrWhiteSpace(ThemeNameBox.Text) ? "From avatar" : ThemeNameBox.Text.Trim();
+                var name = string.IsNullOrWhiteSpace(ThemeNameBox.Text) ? Loc.Get("Settings_ThemeFromAvatar") : ThemeNameBox.Text.Trim();
                 var raw = PaletteToTheme.Derive(_palette, name);
                 var json = SerializeRawTheme(raw);
                 _themes.ImportUserTheme(json);
@@ -950,7 +956,7 @@ public sealed partial class SettingsDialog : ContentDialog
         catch (Exception ex)
         {
             // Cause framing, not bare exception text (F-062) — the user needs to know WHAT failed.
-            StatusText.Text = "Couldn't apply these changes — " + ex.Message;
+            StatusText.Text = Loc.Format("Settings_ApplyFailed", ex.Message);
             args.Cancel = true;
         }
         finally
@@ -967,7 +973,7 @@ public sealed partial class SettingsDialog : ContentDialog
             // Color-only information gets a VISIBLE text alternative (F-045): Rectangle has no
             // automation peer, so a UIA name on it announces nothing — the hex caption is the
             // honest fix (readable, keyboard-independent, and picked up by OCR-based AT too).
-            var hex = $"#{p.R:X2}{p.G:X2}{p.B:X2}";
+            var hex = $"#{p.R:X2}{p.G:X2}{p.B:X2}"; // not-prose: hex colour format
             var swatch = new Rectangle
             {
                 Width = 48, Height = 32,
@@ -979,8 +985,8 @@ public sealed partial class SettingsDialog : ContentDialog
             {
                 Text = hex,
                 FontSize = 10,
-                FontFamily = (FontFamily)Application.Current.Resources["MonoFontFamily"],
-                Foreground = (SolidColorBrush)Application.Current.Resources["ThemeInkDim"],
+                FontFamily = (FontFamily)Application.Current.Resources["MonoFontFamily"], // not-prose: resource key
+                Foreground = (SolidColorBrush)Application.Current.Resources["ThemeInkDim"], // not-prose: resource key
                 HorizontalAlignment = HorizontalAlignment.Center,
             };
             PaletteStrip.Children.Add(new StackPanel { Spacing = 2, Children = { swatch, caption } });
@@ -990,10 +996,10 @@ public sealed partial class SettingsDialog : ContentDialog
 
     private static string SerializeRawTheme(RawTheme raw)
     {
-        var pairs = raw.Tokens.Select(kv => $"\"{kv.Key}\":\"{kv.Value}\"");
+        var pairs = raw.Tokens.Select(kv => $"\"{kv.Key}\":\"{kv.Value}\""); // not-prose: JSON on disk
         var bloom = raw.AccentBloom is null
             ? ""
-            : $",\"accent_bloom\":{{\"blur\":{raw.AccentBloom.Blur},\"alpha\":{raw.AccentBloom.Alpha}}}";
+            : $",\"accent_bloom\":{{\"blur\":{raw.AccentBloom.Blur},\"alpha\":{raw.AccentBloom.Alpha}}}"; // not-prose: JSON on disk
         return "{" + string.Join(",", pairs) + bloom + "}";
     }
 
@@ -1004,7 +1010,7 @@ public sealed partial class SettingsDialog : ContentDialog
         RestorePointsList.ItemsSource = pts
             .Select(p => new RestorePointRow(
                 Timestamp: p.Timestamp,
-                Detail: $"{KindLabel(p.Kind)} · {string.Join(", ", p.GameNames)} · {FormatSize(p.TotalBytes)}",
+                Detail: Loc.Format("Settings_RestorePointDetail", KindLabel(p.Kind), string.Join(", ", p.GameNames), FormatSize(p.TotalBytes)),
                 Id: p.Timestamp))
             .ToList();
         NoRestorePointsText.Visibility = pts.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -1015,10 +1021,10 @@ public sealed partial class SettingsDialog : ContentDialog
     /// identically. An unknown kind from a newer build still says something true.</summary>
     private static string KindLabel(string? kind) => kind switch
     {
-        null => "Safe Clear",
-        ModManager.Core.RestorePoints.RestorePointKinds.PatchDay => "Patch Day snapshot",
-        ModManager.Core.RestorePoints.RestorePointKinds.BeforeRestore => "Before a restore",
-        _ => "Snapshot",
+        null => Loc.Get("Settings_KindSafeClear"),
+        ModManager.Core.RestorePoints.RestorePointKinds.PatchDay => Loc.Get("Settings_KindPatchDay"),
+        ModManager.Core.RestorePoints.RestorePointKinds.BeforeRestore => Loc.Get("Settings_KindBeforeRestore"),
+        _ => Loc.Get("Settings_KindSnapshot"),
     };
 
     private static string FormatSize(long bytes)
@@ -1026,8 +1032,8 @@ public sealed partial class SettingsDialog : ContentDialog
         const long GiB = 1L << 30;
         const long MiB = 1L << 20;
         return bytes >= GiB
-            ? $"{bytes / (double)GiB:F1} GB"
-            : $"{bytes / (double)MiB:F0} MB";
+            ? Loc.Format("Settings_SizeGBOneDecimal", bytes / (double)GiB)
+            : Loc.Format("Settings_SizeMBWhole", bytes / (double)MiB);
     }
 
     /// <summary>Populate Settings → Folders left behind. The registry is read the same way every
@@ -1048,7 +1054,7 @@ public sealed partial class SettingsDialog : ContentDialog
             // something this code knows. Say which, and leave the empty state hidden rather than
             // asserting the folders are gone when the truth is that we could not check.
             LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(
-                ex, "Couldn't check for leftover folders");
+                ex, Loc.Get("Settings_LeftoverCheckFailed"));
             LeftoversList.ItemsSource = new List<LeftoverRow>();
             NoLeftoversText.Visibility = Visibility.Collapsed;
             return;
@@ -1090,11 +1096,13 @@ public sealed partial class SettingsDialog : ContentDialog
     /// folder whose two files are a profile and a mod somebody spent an evening on.</summary>
     private static string DescribeLeftover(LeftoverHolding h)
     {
+        var names = string.Join(", ", h.TopLevelNames.Take(4));
         var what = h.TopLevelNames.Count == 0
-            ? "empty"
-            : string.Join(", ", h.TopLevelNames.Take(4))
-              + (h.TopLevelNames.Count > 4 ? $", and {h.TopLevelNames.Count - 4} more" : "");
-        return $"{h.FileCount} file{(h.FileCount == 1 ? "" : "s")}, {Human(h.Bytes)} — {what}";
+            ? Loc.Get("Settings_LeftoverEmpty")
+            : h.TopLevelNames.Count > 4
+                ? Loc.Format("Settings_LeftoverNamesAndMore", names, h.TopLevelNames.Count - 4)
+                : names;
+        return Loc.Plural("Settings_LeftoverDetail", h.FileCount, Human(h.Bytes), what);
     }
 
     /// <summary>Open the folder in Explorer. Looking costs nothing and answers the question the other
@@ -1107,7 +1115,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
         if (!Directory.Exists(path))
         {
-            LeftoverStatusText.Text = $"{name} is no longer there.";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverGone", name);
             await LoadLeftoversAsync();
             return;
         }
@@ -1122,7 +1130,7 @@ public sealed partial class SettingsDialog : ContentDialog
         }
         catch (Exception ex)
         {
-            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, $"Could not open {name}");
+            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Format("Settings_LeftoverOpenFailed", name));
         }
     }
 
@@ -1140,13 +1148,13 @@ public sealed partial class SettingsDialog : ContentDialog
         LeftoverStatusText.Text = "";
         if (_leftoverBusy)
         {
-            LeftoverStatusText.Text = $"Still {_leftoverBusyWhat} — wait for that to finish.";
+            LeftoverStatusText.Text = LeftoverBusyText();
             return;
         }
 
         if (!Directory.Exists(path))
         {
-            LeftoverStatusText.Text = $"{name} is no longer there.";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverGone", name);
             await LoadLeftoversAsync();
             return;
         }
@@ -1164,23 +1172,23 @@ public sealed partial class SettingsDialog : ContentDialog
         // previous backup was being replaced. Refuse and let the user pick.
         if (Directory.Exists(target))
         {
-            LeftoverStatusText.Text = $"There is already a folder called {name} there. Pick somewhere else.";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverFolderExists", name);
             return;
         }
 
         _leftoverBusy = true;
-        _leftoverBusyWhat = "copying";
+        _leftoverBusyWhat = LeftoverWork.Copying;
         try
         {
-            LeftoverStatusText.Text = $"Copying {name}…";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverCopying", name);
             // Copying gigabytes belongs off the UI thread — the status line above is what stops a
             // long copy looking hung.
             await Task.Run(() => CopyTree(path, target));
-            LeftoverStatusText.Text = $"Copied to {target}. Nothing on this machine changed.";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverCopied", target);
         }
         catch (Exception ex)
         {
-            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, $"Could not copy {name}");
+            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Format("Settings_LeftoverCopyFailed", name));
         }
         finally
         {
@@ -1204,7 +1212,7 @@ public sealed partial class SettingsDialog : ContentDialog
         // not the copy anybody asked for. Refuse instead.
         if (dest.StartsWith(root + System.IO.Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
             || string.Equals(dest, root, StringComparison.OrdinalIgnoreCase))
-            throw new IOException("That destination is inside the folder being copied.");
+            throw new IOException(Loc.Get("Settings_LeftoverInsideItself"));
 
         Directory.CreateDirectory(dest);
         foreach (var dir in Directory.GetDirectories(root, "*", SearchOption.AllDirectories))
@@ -1232,13 +1240,13 @@ public sealed partial class SettingsDialog : ContentDialog
         LeftoverStatusText.Text = "";
         if (_leftoverBusy)
         {
-            LeftoverStatusText.Text = $"Still {_leftoverBusyWhat} — wait for that to finish.";
+            LeftoverStatusText.Text = LeftoverBusyText();
             return;
         }
 
         if (!Directory.Exists(path))
         {
-            LeftoverStatusText.Text = $"{name} is no longer there.";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverGone", name);
             await LoadLeftoversAsync();
             return;
         }
@@ -1249,13 +1257,13 @@ public sealed partial class SettingsDialog : ContentDialog
             // Counting is a full-tree walk over something this section's own copy path calls
             // potentially gigabytes. Off the thread, and say so, or Settings freezes before the
             // confirm has even appeared.
-            LeftoverStatusText.Text = $"Checking {name}…";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverChecking", name);
             files = await Task.Run(() => Directory.GetFiles(path, "*", SearchOption.AllDirectories).Length);
         }
         catch (Exception ex)
         {
             // Cannot count it, so cannot honestly name what it deletes — refuse to offer the confirm.
-            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, $"Could not read {name}");
+            LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Format("Settings_LeftoverReadFailed", name));
             return;
         }
         LeftoverStatusText.Text = "";
@@ -1265,40 +1273,39 @@ public sealed partial class SettingsDialog : ContentDialog
 
         var head = new TextBlock
         {
-            Text = $"Remove {name}?",
+            Text = Loc.Format("Settings_LeftoverRemoveHead", name),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
         };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(head, "LeftoverRemoveConfirmText");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(head, "LeftoverRemoveConfirmText"); // not-prose: AutomationId
         panel.Children.Add(head);
 
         panel.Children.Add(new TextBlock
         {
-            Text = $"Deletes {files} file{(files == 1 ? "" : "s")} permanently, including any profiles "
-                 + "and settings in that folder. This cannot be undone.",
+            Text = Loc.Plural("Settings_LeftoverDeletes", files),
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Brush)res["ThemeInkSoft"],
+            Foreground = (Brush)res["ThemeInkSoft"], // not-prose: resource key
             FontSize = 12,
         });
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
 
         // Keeping is the default: first in the row, and it takes focus when the flyout opens.
-        var keep = new Button { Content = "Keep it" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(keep, "LeftoverRemoveCancel");
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(keep, $"Keep {name}");
+        var keep = new Button { Content = Loc.Get("Settings_LeftoverKeepIt") };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(keep, "LeftoverRemoveCancel"); // not-prose: AutomationId
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(keep, Loc.Format("Settings_LeftoverKeepName", name));
 
         // Filled danger, sanctioned here because this IS the confirm. KeepDangerFilled element-scopes
         // the hover/pressed keys with the live theme brushes so the fill survives the visual states —
         // see .claude/rules/vsm-danger-buttons.md.
         var remove = new Button
         {
-            Content = "Remove",
-            Background = (Brush)res["ThemeDanger"],
-            Foreground = (Brush)res["ThemeBg"],
+            Content = Loc.Get("Settings_LeftoverRemoveButton"),
+            Background = (Brush)res["ThemeDanger"], // not-prose: resource key
+            Foreground = (Brush)res["ThemeBg"], // not-prose: resource key
         };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(remove, "LeftoverRemoveConfirm");
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(remove, $"Remove {name} permanently");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(remove, "LeftoverRemoveConfirm"); // not-prose: AutomationId
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(remove, Loc.Format("Settings_LeftoverRemovePermanently", name));
         Services.DialogTheming.KeepDangerFilled(remove);
 
         buttons.Children.Add(keep);
@@ -1317,7 +1324,7 @@ public sealed partial class SettingsDialog : ContentDialog
         {
             if (_leftoverBusy)
             {
-                LeftoverStatusText.Text = $"Still {_leftoverBusyWhat} — wait for that to finish.";
+                LeftoverStatusText.Text = LeftoverBusyText();
                 flyout.Hide();
                 return;
             }
@@ -1325,30 +1332,30 @@ public sealed partial class SettingsDialog : ContentDialog
             // Say what is happening BEFORE hiding the confirm. Hiding first and then working leaves
             // the app frozen showing nothing, which is the moment somebody force-kills it — mid
             // recursive delete, on a half-deleted tree.
-            LeftoverStatusText.Text = $"Removing {name}…";
+            LeftoverStatusText.Text = Loc.Format("Settings_LeftoverRemoving", name);
             flyout.Hide();
 
             _leftoverBusy = true;
-            _leftoverBusyWhat = "removing";
+            _leftoverBusyWhat = LeftoverWork.Removing;
             try
             {
                 if (!Directory.Exists(path))
                 {
-                    LeftoverStatusText.Text = $"{name} is no longer there.";
+                    LeftoverStatusText.Text = Loc.Format("Settings_LeftoverGone", name);
                 }
                 else if (!await StillLeftoverAsync(path))
                 {
-                    LeftoverStatusText.Text = $"{name} isn't left over any more — nothing was removed.";
+                    LeftoverStatusText.Text = Loc.Format("Settings_LeftoverNotLeftOver", name);
                 }
                 else
                 {
                     await Task.Run(() => Directory.Delete(path, recursive: true));
-                    LeftoverStatusText.Text = $"Removed {name}.";
+                    LeftoverStatusText.Text = Loc.Format("Settings_LeftoverRemoved", name);
                 }
             }
             catch (Exception ex)
             {
-                LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, $"Could not remove {name}");
+                LeftoverStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Format("Settings_LeftoverRemoveFailed", name));
             }
             finally
             {

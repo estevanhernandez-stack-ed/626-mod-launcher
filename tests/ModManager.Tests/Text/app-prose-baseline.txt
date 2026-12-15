@@ -39,7 +39,6 @@ src/ModManager.App/Services/SaveWriteRiskPrompt.cs	7
 src/ModManager.App/Services/SteamService.cs	5
 src/ModManager.App/Services/ThemeService.cs	1
 src/ModManager.App/Services/TrayIcon.cs	3
-src/ModManager.App/SettingsDialog.xaml.cs	48
 src/ModManager.App/Tools/ToolLauncher.cs	2
 src/ModManager.App/Tools/ToolsPanel.xaml.cs	9
 src/ModManager.App/UpdateModsDialog.xaml.cs	1
