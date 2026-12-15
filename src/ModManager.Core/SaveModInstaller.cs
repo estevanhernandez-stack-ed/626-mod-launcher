@@ -445,7 +445,7 @@ public static partial class SaveModInstaller
     private static string? RelUnderGuid(string entryName, string worldGuid)
     {
         var n = entryName.Replace('\\', '/').TrimStart('/');
-        if (n.Length == 0 || n.EndsWith("/")) return null;
+        if (n.Length == 0 || n.EndsWith('/')) return null;
 
         var segs = n.Split('/');
         var guidIdx = Array.FindIndex(segs, s => string.Equals(s, worldGuid, StringComparison.OrdinalIgnoreCase));

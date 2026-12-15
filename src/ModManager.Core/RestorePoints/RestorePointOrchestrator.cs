@@ -655,7 +655,7 @@ public sealed class RestorePointOrchestrator
         { return Refused(CoreText.Format("RestorePoint_Kind_CantRestoreSafely", CoreTextArg.MessageOf(e))); }
 
         var snap = await CaptureGameOnlyCoreAsync(game.Id, RestorePointKinds.BeforeRestore,
-            snapshotTimestamp ?? DateTime.UtcNow.ToString("yyyyMMdd-HHmmss"), gateHeld: true, ct);
+            snapshotTimestamp ?? DateTime.UtcNow.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture), gateHeld: true, ct);
         if (!snap.Ok) return Refused(CoreText.Format("RestorePoint_Kind_SnapshotFirstFailed", snap.RefusedReason));   // snap.RefusedReason is a whole refusal sentence nested here: listed for L6
         var undo = snap.RestorePointTimestamp!;
 

@@ -13,7 +13,7 @@ public static class PathGate
     public static string? SafeRelative(string entryName, string? stripPrefix = null)
     {
         var n = entryName.Replace('\\', '/').TrimStart('/');
-        if (n.Length == 0 || n.EndsWith("/")) return null;     // directory entry
+        if (n.Length == 0 || n.EndsWith('/')) return null;     // directory entry
         if (stripPrefix is not null)
         {
             var p = stripPrefix.TrimEnd('/') + "/";

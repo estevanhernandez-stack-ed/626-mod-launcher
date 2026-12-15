@@ -25,7 +25,7 @@ public sealed class SaveEditorService
         int slotIndex, CharacterSlot beforeEdit, CharacterEdit edit)
     {
         // Auto-label so the snapshot is self-explanatory in the Snapshots list.
-        var label = $"before-edit: {beforeEdit.Name} — {DateTime.Now:yyyy-MM-dd HH:mm:ss}";
+        var label = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"before-edit: {beforeEdit.Name} — {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
 
         SaveSnapshot snap;
         try

@@ -87,9 +87,8 @@ public static class BrokenModLogs
     {
         if (broken.Count == 0) return null;
         var names = string.Join(", ", broken.Select(b => b.RowName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase));
-        // Invariant "MMM d" until L3 sets CurrentCulture from the UI language (ruling C).
         return exeUtc is { } e
-            ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, e.ToLocalTime().ToString("MMM d", CultureInfo.InvariantCulture))
+            ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, e.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture))
             : CoreText.Plural("BrokenMods_Summary", broken.Count, names);
     }
 }

@@ -2238,7 +2238,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (plan.Any(p => p.Enable) && !await GateBanRiskEnableAsync()) return;
         var failed = await Scanner.ApplyProfilePlanAsync(plan, ctx);
         await ReloadModsAsync();
-        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", System.Globalization.CultureInfo.InvariantCulture);
+        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", System.Globalization.CultureInfo.CurrentCulture);
         var done = plan.Count - failed.Count;
         StatusText = failed.Count == 0
             ? $"Back to your {when} setup: {done} change{(done == 1 ? "" : "s")}. Launch to check it loads; any mod can be turned back on from its row."
@@ -5008,7 +5008,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (_ctx is null) throw new InvalidOperationException("No active game.");
         if (string.IsNullOrEmpty(_ctx.SaveDir))
             throw new InvalidOperationException("No save folder configured — set one in Saves first.");
-        var label = $"before-{tool.DisplayName.Replace(' ', '-')}-{DateTime.Now:yyyy-MM-dd-HHmm}";
+        var label = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"before-{tool.DisplayName.Replace(' ', '-')}-{DateTime.Now:yyyy-MM-dd-HHmm}");
         var snap = SaveManager.Backup(_ctx.SaveDir, _ctx.SavesDir, label, auto: false);
         return snap.Label;
     }

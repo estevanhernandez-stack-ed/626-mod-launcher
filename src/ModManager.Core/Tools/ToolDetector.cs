@@ -63,9 +63,9 @@ public static class ToolDetector
         foreach (var p in paths)
         {
             var lower = p.ToLowerInvariant();
-            if (lower.EndsWith(".pak")) return true;
-            if (lower.Contains("/scripts/") && lower.EndsWith(".lua")) return true;
-            if (lower.EndsWith("/manifest.json") || lower == "manifest.json") return true;
+            if (lower.EndsWith(".pak", StringComparison.Ordinal)) return true;
+            if (lower.Contains("/scripts/") && lower.EndsWith(".lua", StringComparison.Ordinal)) return true;
+            if (lower.EndsWith("/manifest.json", StringComparison.Ordinal) || lower == "manifest.json") return true;
         }
         return false;
     }

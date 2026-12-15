@@ -129,7 +129,7 @@ public static class FrameworkInstaller
             throw new CoreInvalidOperationException("FrameworkInstaller_NoGameExecutable", [framework.DisplayName]);
 
         var frameworkDir = Path.Combine(gameDataDir, "frameworks", framework.FrameworkId);
-        var backupRoot = Path.Combine(frameworkDir, "backup", DateTime.UtcNow.ToString("yyyyMMddHHmmss"));
+        var backupRoot = Path.Combine(frameworkDir, "backup", DateTime.UtcNow.ToString("yyyyMMddHHmmss", System.Globalization.CultureInfo.InvariantCulture));
         var installRootFull = Path.GetFullPath(installRoot);
 
         using var zip = ZipFile.OpenRead(archivePath);

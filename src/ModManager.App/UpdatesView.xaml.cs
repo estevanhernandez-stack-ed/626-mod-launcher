@@ -148,7 +148,7 @@ public sealed partial class UpdatesView : UserControl
         // Most pending first, then alphabetical — the games that need attention lead.
         foreach (var s in all.Where(s => s.Count > 0)
                              .OrderByDescending(s => s.Count)
-                             .ThenBy(s => s.GameName, StringComparer.CurrentCultureIgnoreCase))
+                             .ThenBy(s => s.GameName, StringComparer.OrdinalIgnoreCase))
             Groups.Add(new UpdateGameGroup(s));
 
         InitializeComponent();

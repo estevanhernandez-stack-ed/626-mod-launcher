@@ -20,7 +20,7 @@ public static class ModSiteUrl
         if (u.Scheme is not "http" and not "https") return null;
 
         var host = u.Host.ToLowerInvariant().TrimStart('.');
-        if (host.StartsWith("www.")) host = host[4..];
+        if (host.StartsWith("www.", StringComparison.Ordinal)) host = host[4..];
 
         // Trim leading/trailing slashes; split into segments.
         var segments = u.AbsolutePath

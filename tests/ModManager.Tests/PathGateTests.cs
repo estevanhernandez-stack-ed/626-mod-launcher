@@ -34,6 +34,12 @@ public class PathGateTests
         Assert.Null(PathGate.SafeRelative("C:/evil.dll", null));   // drive-rooted entry
     }
 
+    // L3a: the App runs ICU, where a linguistic EndsWith("/") ignores a zero-width character. A name that ends in one
+    // is a file, not a directory entry, and the gate must say so in every culture mode.
+    [Fact]
+    public void SafeRelative_does_not_read_a_zero_width_tail_as_a_directory_entry()
+        => Assert.NotNull(PathGate.SafeRelative("mods/\u200B", null));
+
     [Fact]
     public void IsContained_normalizes_backslash_form_input()
         => Assert.True(PathGate.IsContained("Game\\dinput8.dll", Root));

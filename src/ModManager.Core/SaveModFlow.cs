@@ -153,6 +153,6 @@ public static class SaveModFlow
     private static bool IsArchive(string p)
     {
         var lower = p.ToLowerInvariant();
-        return Intake.ArchiveExtensions.Any(a => lower.EndsWith(a));
+        return Intake.ArchiveExtensions.Any(a => lower.EndsWith(a, StringComparison.Ordinal));
     }
 }

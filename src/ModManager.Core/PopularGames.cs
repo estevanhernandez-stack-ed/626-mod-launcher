@@ -60,7 +60,7 @@ public static class PopularGames
         => EffectiveManifest.Current.Games
             .Where(g => g.Engine is not null && g.ModPath is not null)
             .OrderBy(g => g.Featured ?? int.MaxValue)
-            .ThenBy(g => g.Name, StringComparer.CurrentCultureIgnoreCase)
+            .ThenBy(g => g.Name, StringComparer.OrdinalIgnoreCase)
             .Select(g => new PopularGame(g.Id, g.Name, g.Engine!, g.ModPath!, g.Stores.SteamAppId)
             {
                 FileExtensions = g.FileExtensions,

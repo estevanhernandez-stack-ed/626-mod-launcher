@@ -120,7 +120,7 @@ public static class Ue4ssManifest
             }
             else
             {
-                if (insertAt < 0 && lines[i].TrimStart().StartsWith(";") &&
+                if (insertAt < 0 && lines[i].TrimStart().StartsWith(';') &&
                     lines[i].Contains("keybind", StringComparison.OrdinalIgnoreCase))
                     insertAt = outLines.Count;
                 outLines.Add(lines[i]);
@@ -242,7 +242,7 @@ public static class Ue4ssManifest
             {
                 // A non-entry, non-header line: detect the "Built-in keybinds" comment.
                 // Only capture it as keybindsComment if we haven't seen it yet (first occurrence wins).
-                if (keybindsComment is null && lines[i].TrimStart().StartsWith(";") &&
+                if (keybindsComment is null && lines[i].TrimStart().StartsWith(';') &&
                     lines[i].Contains("keybind", StringComparison.OrdinalIgnoreCase))
                     keybindsComment = lines[i];
                 // Blank lines and other comments between entries are intentionally dropped —
