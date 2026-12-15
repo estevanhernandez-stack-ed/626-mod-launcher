@@ -5,6 +5,7 @@ using System.Reflection;
 using ModManager.Core;
 using ModManager.Core.Nexus;
 using ModManager.Core.Plugins;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -54,14 +55,14 @@ public sealed class PluginFeedSource
 {
     // Stable "latest release" asset URL on the plugins repo (see the 5c spec).
     private const string FeedUrl =
-        "https://github.com/estevanhernandez-stack-ed/626-mod-plugins/releases/latest/download/plugins.json";
+        "https://github.com/estevanhernandez-stack-ed/626-mod-plugins/releases/latest/download/plugins.json"; // not-prose: a URL
 
     private static readonly TimeSpan DebounceWindow = TimeSpan.FromHours(24);
 
     private static readonly string DataDir = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ModManagerBuilder");
-    private static readonly string StampPath = Path.Combine(DataDir, "last-plugin-check.txt");
-    private static string RecordPath => Path.Combine(PluginHost.PluginsDir, "installed-plugins.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ModManagerBuilder"); // not-prose: a folder name
+    private static readonly string StampPath = Path.Combine(DataDir, "last-plugin-check.txt"); // not-prose: a file name
+    private static string RecordPath => Path.Combine(PluginHost.PluginsDir, "installed-plugins.json"); // not-prose: a file name
 
     private static Version AppVersion =>
         Assembly.GetExecutingAssembly().GetName().Version ?? new Version(0, 0, 0);
@@ -109,7 +110,7 @@ public sealed class PluginFeedSource
     {
         // In-flight guard: a concurrent call no-ops cleanly instead of racing the installer.
         if (Interlocked.Exchange(ref _running, 1) == 1)
-            return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, "already running");
+            return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, Loc.Get("PluginFeed_AlreadyRunning"));
 
         try
         {
@@ -118,7 +119,7 @@ public sealed class PluginFeedSource
             // vague network error. NotApplicable here lets Task 4 (the manual button) map this to
             // the "Connect Nexus first." UI string instead.
             if (!_isConnected())
-                return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, "not connected");
+                return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, Loc.Get("PluginFeed_NotConnected"));
 
             // Debounce / toggle guard (mirrors RemoteManifestSource.RefreshAsync): a debounced or
             // toggle-off re-check returns WITHOUT stamping. Stamping a skipped run would rewrite
@@ -130,11 +131,11 @@ public sealed class PluginFeedSource
                 if (anyInstalled)
                 {
                     if (!_settings.KeepPluginsUpdated)
-                        return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, "keep-plugins-updated is off");
+                        return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, Loc.Get("PluginFeed_UpdatesOff"));
 
                     var last = ReadStamp();
                     if (!NexusPollStamp.ShouldPoll(last, DateTime.UtcNow, DebounceWindow))
-                        return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, "debounce active");
+                        return new PluginFetchResult(PluginFetchOutcome.NotApplicable, null, Loc.Get("PluginFeed_Debounce"));
                 }
                 // else: first install — fetch now regardless of stamp/toggle.
             }
@@ -164,28 +165,28 @@ public sealed class PluginFeedSource
                 // Nothing loaded — say WHY honestly, never a blanket "up to date":
                 // installed-to-disk-but-wouldn't-load is a real failure, not "current".
                 if (run.Installed.Count > 0)
-                    return new PluginFetchResult(PluginFetchOutcome.Failed, null, "plugin installed but failed to load");
+                    return new PluginFetchResult(PluginFetchOutcome.Failed, null, Loc.Get("PluginFeed_LoadFailed"));
 
                 // Feed offline / unverifiable — not "up to date".
                 if (!run.FeedReached)
-                    return new PluginFetchResult(PluginFetchOutcome.Failed, null, "couldn't reach or verify the plugin feed");
+                    return new PluginFetchResult(PluginFetchOutcome.Failed, null, Loc.Get("PluginFeed_Unverified"));
 
                 // Feed offers a plugin this build is too old for — point the user at a launcher update,
                 // not a misleading "up to date". This is exactly what a sub-minBinaryVersion build hit.
                 if (run.RequiresNewerBinary is { } need)
                     return new PluginFetchResult(PluginFetchOutcome.RequiresUpdate, need.ToString(),
-                        $"this plugin needs launcher v{need} — update the launcher");
+                        Loc.Format("PluginFeed_NeedsLauncher", need));
 
                 // Feed reached, plugin present + current. Surface the current installed version.
                 var existing = InstalledPluginsStore.Read(RecordPath);
                 // Prefer the Nexus plugin's own version; fall back to any recorded entry (FirstOrDefault is
                 // null-safe on an empty record). Guards against showing a non-Nexus version once a 2nd plugin exists.
-                var currentVersion = existing.TryGetValue("nexus", out var nv) ? nv : existing.Values.FirstOrDefault();
+                var currentVersion = existing.TryGetValue("nexus", out var nv) ? nv : existing.Values.FirstOrDefault(); // not-prose: a plugin id
                 return new PluginFetchResult(PluginFetchOutcome.UpToDate, currentVersion, null);
             }
             catch (Exception ex)
             {
-                AppDiagnostics.Log("plugin-feed", ex);
+                AppDiagnostics.Log("plugin-feed", ex); // not-prose: a log source tag
                 return new PluginFetchResult(PluginFetchOutcome.Failed,
                     null, FriendlyMessage(ex));
             }
@@ -227,9 +228,9 @@ public sealed class PluginFeedSource
 
     private static string FriendlyMessage(Exception ex) => ex switch
     {
-        HttpRequestException   => "couldn't reach the plugin feed",
-        TaskCanceledException  => "plugin feed request timed out",
-        _                      => ex.Message is { Length: > 0 } m ? m : "plugin fetch failed",
+        HttpRequestException   => Loc.Get("PluginFeed_Unreachable"),
+        TaskCanceledException  => Loc.Get("PluginFeed_TimedOut"),
+        _                      => ex.Message is { Length: > 0 } m ? m : Loc.Get("PluginFeed_FetchFailed"),
     };
 
     private static DateTime? ReadStamp()
@@ -245,7 +246,7 @@ public sealed class PluginFeedSource
 
     private static void WriteStamp()
     {
-        try { Directory.CreateDirectory(DataDir); File.WriteAllText(StampPath, DateTime.UtcNow.ToString("O")); }
+        try { Directory.CreateDirectory(DataDir); File.WriteAllText(StampPath, DateTime.UtcNow.ToString("O")); } // not-prose: a round-trip date format
         catch { /* best-effort */ }
     }
 }

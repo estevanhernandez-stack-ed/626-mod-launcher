@@ -1,6 +1,7 @@
 using ModManager.Core;
 using ModManager.Core.AgentTool;
 using ModManager.Core.Plugins;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -8,14 +9,13 @@ namespace ModManager.App.Services;
 /// %LOCALAPPDATA%? Unpackaged builds have no LocalCache and always answer false.</summary>
 public static class PluginsTxtWriteCheck
 {
-    public const string RedirectedMessage =
-        "626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it.";
+    public static string RedirectedMessage => Loc.Get("PluginsTxt_Redirected");
 
     public static bool Redirected(GameContext c)
     {
         var family = AgentToolService.PackageFamilyName();
         if (family is null || PluginsTxtSync.For(c) is not { } sync) return false;
         var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        return PluginsTxtRedirect.IsRedirected(localAppData, DataRootProbe.CacheCounterpart(localAppData, family, "Local"), sync.Path);
+        return PluginsTxtRedirect.IsRedirected(localAppData, DataRootProbe.CacheCounterpart(localAppData, family, "Local"), sync.Path); // not-prose: a folder name
     }
 }

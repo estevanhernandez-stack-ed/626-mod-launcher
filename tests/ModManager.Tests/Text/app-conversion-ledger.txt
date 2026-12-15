@@ -1459,3 +1459,63 @@ NexusOAuth_Cancelled	Sign-in was cancelled.
 NexusOAuth_ExchangeFailed	Could not complete sign-in with Nexus.
 NexusOAuth_TimedOut	Sign-in timed out.
 NexusOAuth_NoPort	Could not bind a loopback callback port.
+# src/ModManager.App/Services/AgentToolService.cs
+AgentTool_NotBundled	This build of 626 doesn't include the agent tool.
+AgentTool_CmdCannotStart	626 can't set up the agent tool for this Windows account. The account's folder name has an & or ^ (or brackets with no space), and Claude can't start a program from a folder named that way.
+AgentTool_LauncherUnwritable	626 couldn't write the launcher: a data folder's path has characters it can't put in one yet.
+AgentTool_SetUp	The agent tool is set up. Add it to Claude with the command below.
+AgentTool_Removed	The agent tool is removed. Claude still lists {AgentToolInstall.ServerName} until you remove it there: claude mcp remove --scope user {AgentToolInstall.ServerName}.
+AgentTool_RemovedOneHeld	The agent tool is removed. One copy is still open in a Claude session and goes the next time you set up or remove. Claude still lists {AgentToolInstall.ServerName} until you remove it there: claude mcp remove --scope user {AgentToolInstall.ServerName}.
+# src/ModManager.App/Services/GameDefinitionResolver.cs
+GameDef_InstallFolder	Install folder
+GameDef_ModFolder	Mod folder
+GameDef_SaveFolder	Save folder
+GameDef_RequiredLauncher	Required launcher
+GameDef_NotResolved	not resolved
+GameDef_NotFoundYet	not found on disk yet
+# src/ModManager.App/Services/LaunchVerifier.cs
+LaunchVerify_TheGame	The game
+# src/ModManager.App/Services/LibraryCheckService.cs
+LibraryCheck_CannotFixMissing	626 can't fix a missing folder. Use Remove from 626 if the game is gone for good.
+LibraryCheck_GameGone	That game isn't in your library any more.
+LibraryCheck_GameRunning	{stored.GameName} is running. Close it, then try again.
+LibraryCheck_CannotMoveHere	626 can't move games from here yet. Use Game setup.
+LibraryCheck_Busy	Something else is still running. Give it a moment, then try again.
+LibraryCheck_FolderBack	{stored.GameName}'s folder is back where it was, so there is nothing to move.
+LibraryCheck_NewFolderGone	626 can't find {stored.GameName} at {newRoot} any more.
+LibraryCheck_MoveDidNotHappen	The move didn't happen. The status line says why.
+LibraryCheck_NothingToChange	Nothing needed changing.
+LibraryCheck_ApplyFailed	Couldn't apply that fix, so nothing was changed
+# src/ModManager.App/Services/PluginFeedSource.cs
+PluginFeed_AlreadyRunning	already running
+PluginFeed_NotConnected	not connected
+PluginFeed_UpdatesOff	keep-plugins-updated is off
+PluginFeed_Debounce	debounce active
+PluginFeed_LoadFailed	plugin installed but failed to load
+PluginFeed_Unverified	couldn't reach or verify the plugin feed
+PluginFeed_NeedsLauncher	this plugin needs launcher v{need} — update the launcher
+PluginFeed_Unreachable	couldn't reach the plugin feed
+PluginFeed_TimedOut	plugin feed request timed out
+PluginFeed_FetchFailed	plugin fetch failed
+# src/ModManager.App/Services/PluginsTxtWriteCheck.cs
+PluginsTxt_Redirected	626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it.
+# src/ModManager.App/Services/RegistrationRepairService.cs
+RegistrationRepair_MoveFailed	The launcher data could not be moved.
+RegistrationRepair_SaveFailed	Couldn't save your settings, so nothing was changed
+# src/ModManager.App/Services/SaveEditorService.cs
+SaveEditor_SnapshotFailed	Couldn't snapshot the save before editing ({CoreTextArg.MessageOf(e)}). Edit was NOT applied.
+SaveEditor_EditFailed	Edit failed ({CoreTextArg.MessageOf(e)}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.
+# src/ModManager.App/Services/SaveWriteRiskPrompt.cs
+SaveWriteRisk_Body	This game carries a ban risk, and its publisher's rules can treat a modified save as a reason to ban an account. The launcher snapshots the save first, so you can put it back. It can't tell you whether an edited save is safe to take online, and it won't guess.
+SaveWriteRisk_Cloud	If your saves sync to the cloud, the edited one syncs too.
+SaveWriteRisk_DontAsk	Don't ask again for this game's saves
+SaveWriteRisk_Title	Write to a save on {gameName}?
+SaveWriteRisk_Write	Write the save
+SaveWriteRisk_Cancel	Cancel
+# src/ModManager.App/Services/ThemeService.cs
+Theme_JsonIncomplete	That JSON isn't a complete theme — it's missing required color fields.
+# src/ModManager.App/Services/TrayIcon.cs
+TrayIcon_WindowFailed	Couldn't create the tray icon's window (error {Marshal.GetLastWin32Error()}).
+TrayIcon_AddFailed	Couldn't add the launcher's icon to the notification area.
+TrayIcon_Open	Open 626 Mod Launcher
+TrayIcon_Quit	Quit

@@ -96,7 +96,28 @@ public class SettingsHasNoEnglishTests
     /// identifiers, keys and file names, and <c>AppProseFenceTests</c> holds the whole folder at its empty baseline.
     /// </summary>
     [Theory]
+    [InlineData("Services/AgentToolService")]
+    [InlineData("Services/EaLibrary")]
+    [InlineData("Services/GameDefinitionResolver")]
+    [InlineData("Services/LaunchVerifier")]
+    [InlineData("Services/LauncherService")]
+    [InlineData("Services/LibraryCheckService")]
+    [InlineData("Services/ModNameIndexSource")]
+    [InlineData("Services/ModSites")]
+    [InlineData("Services/NexusKeyValidator")]
     [InlineData("Services/NexusOAuthService")]
+    [InlineData("Services/NexusUpdatePoll")]
+    [InlineData("Services/PluginFeedSource")]
+    [InlineData("Services/PluginHost")]
+    [InlineData("Services/PluginsTxtWriteCheck")]
+    [InlineData("Services/RegistrationRepairService")]
+    [InlineData("Services/SaveEditorService")]
+    [InlineData("Services/SaveLocator")]
+    [InlineData("Services/SaveWriteRiskPrompt")]
+    [InlineData("Services/SteamService")]
+    [InlineData("Services/ThemeService")]
+    [InlineData("Services/TrayIcon")]
+    [InlineData("ReadmeRenderer")]
     public void The_converted_services_hold_no_unkeyed_literal(string file)
     {
         var left = AppCodeScanner.Unkeyed(File.ReadAllText(App(file + ".cs")));

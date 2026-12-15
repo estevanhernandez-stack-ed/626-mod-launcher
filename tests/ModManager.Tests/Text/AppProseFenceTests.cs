@@ -71,7 +71,8 @@ public class AppProseFenceTests
             .Select(l => l.Split('\t'))
             .ToDictionary(p => p[0], p => int.Parse(p[1]), StringComparer.Ordinal);
 
-        Assert.True(baseline.Values.Sum() > 0, "The baseline is empty; the App still holds English, or the scanner is blind.");
+        // The exit: L5 drove the sum to 0 with the services. A blind scanner is caught by the planted-sentence test above,
+        // so an empty baseline now means the App C# holds no English, and the diff below holds it there.
 
         var diffs = actual.Keys.Union(baseline.Keys)
             .Select(k => (k, now: actual.GetValueOrDefault(k), was: baseline.GetValueOrDefault(k)))

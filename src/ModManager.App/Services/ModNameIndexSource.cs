@@ -25,8 +25,8 @@ public sealed class ModNameIndexSource
 
     private static string SeedStampPath(string gameId) => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "ModManagerBuilder",
-        $"last-nameindex-seed-{Sanitize(gameId)}.txt");
+        "ModManagerBuilder", // not-prose: a folder name
+        $"last-nameindex-seed-{Sanitize(gameId)}.txt"); // not-prose: a file name
 
     // Game ids are slugs already, but keep the stamp filename safe regardless of what's in the id
     // (mirrors NexusUpdatePoll.Sanitize).
@@ -55,7 +55,7 @@ public sealed class ModNameIndexSource
         WriteIndented = true,
     };
 
-    private static string PathFor(string dataDir) => Path.Combine(dataDir, "nexus-name-index.json");
+    private static string PathFor(string dataDir) => Path.Combine(dataDir, "nexus-name-index.json"); // not-prose: a file name
 
     public ModNameIndex Load(string dataDir)
     {

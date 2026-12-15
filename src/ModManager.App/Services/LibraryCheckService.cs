@@ -1,6 +1,7 @@
 using ModManager.Core;
 using ModManager.Core.LibraryCheck;
 using ModManager.Core.Manifest;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -91,7 +92,7 @@ public sealed class LibraryCheckService
         var registry = _svc.LoadRegistry();
         IReadOnlyList<InstalledGame> installed;
         try { installed = _store.InstalledGames(); }
-        catch (Exception e) { AppDiagnostics.Log("library-check", e); installed = Array.Empty<InstalledGame>(); }
+        catch (Exception e) { AppDiagnostics.Log("library-check", e); installed = Array.Empty<InstalledGame>(); } // not-prose: a log source tag
 
         var log = LibraryCheckLog.Read(root);
         var busy = OperationInProgress?.Invoke() == true;
@@ -111,9 +112,9 @@ public sealed class LibraryCheckService
                 var fix = LibraryCheckApply.Apply(root, f, now, pass);
                 if (fix is null) continue;
                 var name = registry.Games.FirstOrDefault(g => g.Id == f.GameId)?.GameName ?? f.GameId;
-                applied.Add(new LibraryCheckNotice(fix, name, f.Fix is { Length: > 0 } fx ? $"{f.Problem} {fx}" : f.Problem));
+                applied.Add(new LibraryCheckNotice(fix, name, f.Fix is { Length: > 0 } fx ? $"{f.Problem} {fx}" : f.Problem)); // not-prose: joins two Core sentences with a space
             }
-            catch (Exception e) { AppDiagnostics.Log("library-check", e); }
+            catch (Exception e) { AppDiagnostics.Log("library-check", e); } // not-prose: a log source tag
         }
 
         LibraryCheckApply.MarkRun(root, now);
@@ -124,14 +125,14 @@ public sealed class LibraryCheckService
     public async Task<string?> ApplyAsync(LibraryFinding finding)
     {
         if (finding.Kind == LibraryFindingKinds.Missing)
-            return "626 can't fix a missing folder. Use Remove from 626 if the game is gone for good.";
+            return Loc.Get("LibraryCheck_CannotFixMissing");
         if (finding.Proposed is null) return finding.Problem;
 
         var registry = _svc.LoadRegistry();
         var stored = registry.Games.FirstOrDefault(g => g.Id == finding.GameId);
-        if (stored is null) return "That game isn't in your library any more.";
+        if (stored is null) return Loc.Get("LibraryCheck_GameGone");
         if (IsRunning(registry, finding.GameId))
-            return $"{stored.GameName} is running. Close it, then try again.";
+            return Loc.Format("LibraryCheck_GameRunning", stored.GameName);
 
         try
         {
@@ -140,27 +141,27 @@ public sealed class LibraryCheckService
                 // Rebuilt from the entry as it is NOW, changing only the folder: the finding's copy is as old as the
                 // pass, and saving it whole would revert anything edited since (a quiet relink from the same pass
                 // included). The disk is re-read too: the old folder may be back, the new one gone.
-                if (MoveExecutor is null) return "626 can't move games from here yet. Use Game setup.";
-                if (OperationInProgress?.Invoke() == true) return "Something else is still running. Give it a moment, then try again.";
+                if (MoveExecutor is null) return Loc.Get("LibraryCheck_CannotMoveHere");
+                if (OperationInProgress?.Invoke() == true) return Loc.Get("LibraryCheck_Busy");
                 var newRoot = finding.Proposed.GameRoot;
-                if (Directory.Exists(stored.GameRoot)) return $"{stored.GameName}'s folder is back where it was, so there is nothing to move.";
-                if (string.IsNullOrEmpty(newRoot) || !Directory.Exists(newRoot)) return $"626 can't find {stored.GameName} at {newRoot} any more.";
+                if (Directory.Exists(stored.GameRoot)) return Loc.Format("LibraryCheck_FolderBack", stored.GameName);
+                if (string.IsNullOrEmpty(newRoot) || !Directory.Exists(newRoot)) return Loc.Format("LibraryCheck_NewFolderGone", stored.GameName, newRoot);
                 var proposed = stored.CloneShallow();
                 proposed.GameRoot = newRoot;
-                if (!await MoveExecutor(stored, proposed)) return "The move didn't happen. The status line says why.";
+                if (!await MoveExecutor(stored, proposed)) return Loc.Get("LibraryCheck_MoveDidNotHappen");
                 await Task.Run(() => LibraryCheckApply.RecordMoved(LauncherService.DataRoot, stored, proposed, DateTime.UtcNow)).ConfigureAwait(false);
             }
             else
             {
                 var fix = await Task.Run(() => LibraryCheckApply.Apply(LauncherService.DataRoot, finding, DateTime.UtcNow,
                     new LibraryCheckPass(LauncherService.DataRoot, DateTime.UtcNow))).ConfigureAwait(false);
-                if (fix is null) return "Nothing needed changing.";
+                if (fix is null) return Loc.Get("LibraryCheck_NothingToChange");
             }
         }
         catch (Exception e)
         {
-            AppDiagnostics.Log("library-check", e);
-            return ErrorRemedy.Describe(e, "Couldn't apply that fix, so nothing was changed");
+            AppDiagnostics.Log("library-check", e); // not-prose: a log source tag
+            return ErrorRemedy.Describe(e, Loc.Get("LibraryCheck_ApplyFailed"));
         }
 
         Drop(finding);

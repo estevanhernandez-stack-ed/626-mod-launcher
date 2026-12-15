@@ -18,7 +18,7 @@ public sealed class LauncherService
     public LauncherService(ICurseForgeClient curseForge) => CurseForge = curseForge;
 
     public static string DataRoot =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder"); // not-prose: a folder name
 
     /// <summary>Raised after the registry changes on disk (Safe Clear / Restore). The App subscribes
     /// to re-read games.json and repaint (marshal to the UI thread).</summary>
@@ -153,7 +153,7 @@ public sealed class LauncherService
         var target = DefaultTarget(game);
         if (target is not null) return Launch(target, game.GameRoot);
 
-        var legacy = game.LaunchUrl ?? (string.IsNullOrEmpty(game.SteamAppId) ? null : $"steam://rungameid/{game.SteamAppId}");
+        var legacy = game.LaunchUrl ?? (string.IsNullOrEmpty(game.SteamAppId) ? null : $"steam://rungameid/{game.SteamAppId}"); // not-prose: a Steam URL
         if (legacy is not null) { Open(legacy); return true; }
         if (!string.IsNullOrEmpty(game.LaunchExe))
         {
@@ -167,12 +167,12 @@ public sealed class LauncherService
     /// <summary>Run a specific launch target — exe with args + working dir, or a steam:// url.</summary>
     public bool Launch(LaunchTarget target, string? gameRoot = null)
     {
-        var exe = target.Kind == "exe" && !Path.IsPathRooted(target.Target) && !string.IsNullOrEmpty(gameRoot)
+        var exe = target.Kind == "exe" && !Path.IsPathRooted(target.Target) && !string.IsNullOrEmpty(gameRoot) // not-prose: a launch-target kind id
             ? Path.Combine(gameRoot, target.Target)
             : target.Target;
         // Environment variables need a direct start: the shell path ignores ProcessStartInfo.Environment.
         // Only an exe target carries them (ACE COMBAT 8's SteamAppId); everything else keeps the shell start.
-        var withEnv = target.Kind == "exe" && target.Env is { Count: > 0 };
+        var withEnv = target.Kind == "exe" && target.Env is { Count: > 0 }; // not-prose: a launch-target kind id
         var psi = new ProcessStartInfo(exe) { UseShellExecute = !withEnv };
         if (!string.IsNullOrEmpty(target.Args)) psi.Arguments = target.Args;
         if (!string.IsNullOrEmpty(target.WorkingDir)) psi.WorkingDirectory = target.WorkingDir;
