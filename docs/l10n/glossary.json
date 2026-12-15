@@ -29,77 +29,77 @@
     "Safe Clear": {
       "de-DE": "Sicheres Leeren",
       "ru-RU": "Безопасное снятие модов",
-      "zh-Hans": ""
+      "zh-Hans": "安全移出模组"
     },
     "Patch Day": {
       "de-DE": "Patch-Tag",
       "ru-RU": "День патча",
-      "zh-Hans": ""
+      "zh-Hans": "补丁日"
     },
     "restore point": {
       "de-DE": "Sicherungspunkt",
       "ru-RU": "точка возврата",
-      "zh-Hans": ""
+      "zh-Hans": "回退点"
     },
     "load order": {
       "de-DE": "Ladereihenfolge",
       "ru-RU": "порядок загрузки",
-      "zh-Hans": ""
+      "zh-Hans": "加载顺序"
     },
     "library check": {
       "de-DE": "Bibliotheksprüfung",
       "ru-RU": "проверка библиотеки",
-      "zh-Hans": ""
+      "zh-Hans": "游戏库检查"
     },
     "loadout": {
       "de-DE": "Mod-Set",
       "ru-RU": "набор модов",
-      "zh-Hans": ""
+      "zh-Hans": "模组组合"
     },
     "mod": {
       "de-DE": "Mod",
       "ru-RU": "мод",
-      "zh-Hans": ""
+      "zh-Hans": "模组"
     },
     "loader": {
       "de-DE": "Loader",
       "ru-RU": "загрузчик",
-      "zh-Hans": ""
+      "zh-Hans": "加载器"
     },
     "plugin": {
       "de-DE": "Plugin",
       "ru-RU": "плагин",
-      "zh-Hans": ""
+      "zh-Hans": "插件"
     },
     "framework": {
       "de-DE": "Framework",
       "ru-RU": "фреймворк",
-      "zh-Hans": ""
+      "zh-Hans": "框架"
     },
     "game folder": {
       "de-DE": "Spielordner",
       "ru-RU": "папка игры",
-      "zh-Hans": ""
+      "zh-Hans": "游戏文件夹"
     },
     "holding folder": {
       "de-DE": "Ablageordner",
       "ru-RU": "папка хранения",
-      "zh-Hans": ""
+      "zh-Hans": "暂存文件夹"
     },
     "ban risk": {
       "de-DE": "Bannrisiko",
       "ru-RU": "риск бана",
-      "zh-Hans": ""
+      "zh-Hans": "封号风险"
     },
     "vanilla": {
       "de-DE": "Vanilla",
       "ru-RU": "ванилла",
-      "zh-Hans": ""
+      "zh-Hans": "原版"
     },
     "modded": {
       "de-DE": "gemoddet",
       "ru-RU": "с модами",
-      "zh-Hans": ""
+      "zh-Hans": "带模组"
     }
   }
 }

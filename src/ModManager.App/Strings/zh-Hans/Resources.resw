@@ -1,0 +1,3571 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ArchiveCreateButton.Content" xml:space="preserve"><value>全部备份…</value></data>
+  <data name="ArchiveIncludeHistoryCheck.Content" xml:space="preserve"><value>包含快照历史</value></data>
+  <data name="ArchiveIncludeHistoryCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>你每款游戏的备份和回退点。通常是归档中最大的部分，远大于其他内容，在新电脑上也很少用得到。</value></data>
+  <data name="ArchiveInspectButton.Content" xml:space="preserve"><value>查看备份内容…</value></data>
+  <data name="ArchiveInspectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>打开一个备份文件，查看其中的内容。不会还原任何东西。</value></data>
+  <data name="AutoCheckModUpdatesCheck.Content" xml:space="preserve"><value>自动检查模组更新</value></data>
+  <data name="AutoCheckModUpdatesCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>加载游戏时，在后台检查 Nexus 上已安装模组的新版本（每款游戏约每天一次）。手动刷新 Nexus 数据始终可用。</value></data>
+  <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>窗口透明度</value></data>
+  <data name="BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>“纯色”会让主题背景保持不透明。Mica 会透出一点桌面的色调。Acrylic 的半透明度更高。</value></data>
+  <data name="CloseToTrayCheck.Content" xml:space="preserve"><value>关闭窗口时继续在通知区域运行</value></data>
+  <data name="CloseToTrayCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>关闭窗口只会将其隐藏。点击托盘图标可将窗口唤回，右键点击图标可退出。</value></data>
+  <data name="DeriveThemeCheck.Content" xml:space="preserve"><value>根据这些颜色另存一个主题</value></data>
+  <data name="LeftoversEmptyText.Text" xml:space="preserve"><value>没有遗留内容。</value></data>
+  <data name="NexusConnectButton.Content" xml:space="preserve"><value>连接 Nexus 账号</value></data>
+  <data name="NexusDisconnectButton.Content" xml:space="preserve"><value>断开连接</value></data>
+  <data name="PickImageButton.Content" xml:space="preserve"><value>选择图片…</value></data>
+  <data name="RemoveAvatarButton.Content" xml:space="preserve"><value>移除头像</value></data>
+  <data name="ResetLauncherButton.Content" xml:space="preserve"><value>重置启动器…</value></data>
+  <data name="SettingsAboutHeading.Text" xml:space="preserve"><value>关于</value></data>
+  <data name="SettingsAccountsHeading.Text" xml:space="preserve"><value>账号</value></data>
+  <data name="SettingsAgentToolCommand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Claude Code 命令</value></data>
+  <data name="SettingsAgentToolCommandLabel.Text" xml:space="preserve"><value>对于 Claude Code，请在终端中运行一次这条命令：</value></data>
+  <data name="SettingsAgentToolCopyCommand.Content" xml:space="preserve"><value>复制命令</value></data>
+  <data name="SettingsAgentToolCopyJson.Content" xml:space="preserve"><value>复制 JSON</value></data>
+  <data name="SettingsAgentToolHeading.Text" xml:space="preserve"><value>智能体工具</value></data>
+  <data name="SettingsAgentToolIntro.Text" xml:space="preserve"><value>让 Claude 或其他支持 MCP 的应用读取你的游戏和模组，并通过 626 使用的同一套检查进行更改。它只在这台电脑上运行，而且只在该应用启动它时才运行。</value></data>
+  <data name="SettingsAgentToolJson.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Claude Desktop 配置</value></data>
+  <data name="SettingsAgentToolJsonLabel.Text" xml:space="preserve"><value>对于 Claude Desktop，请把这段内容添加到它的配置文件中：</value></data>
+  <data name="SettingsAgentToolRemove.Content" xml:space="preserve"><value>移除智能体工具</value></data>
+  <data name="SettingsAgentToolSetUp.Content" xml:space="preserve"><value>配置智能体工具</value></data>
+  <data name="SettingsAppearanceHeading.Text" xml:space="preserve"><value>外观</value></data>
+  <data name="SettingsAppearanceIntro.Text" xml:space="preserve"><value>选一张图片，比如 Discord 头像、截图或照片。把它用作启动器的图标，并从它的颜色中生成主题。所有内容都只保留在你的电脑上。</value></data>
+  <data name="SettingsArchiveHeading.Text" xml:space="preserve"><value>全部备份</value></data>
+  <data name="SettingsArchiveIntro.Text" xml:space="preserve"><value>一个文件，包含每款游戏的模组、存档和设置，可用于迁移到新电脑，或只是妥善保存。这台电脑上的任何内容都不会被更改。</value></data>
+  <data name="SettingsBackdropAcrylic.Content" xml:space="preserve"><value>Acrylic（更透明）</value></data>
+  <data name="SettingsBackdropMica.Content" xml:space="preserve"><value>Mica（柔和）</value></data>
+  <data name="SettingsBackdropSolid.Content" xml:space="preserve"><value>纯色</value></data>
+  <data name="SettingsDialog.CloseButtonText" xml:space="preserve"><value>关闭</value></data>
+  <data name="SettingsDialog.PrimaryButtonText" xml:space="preserve"><value>应用</value></data>
+  <data name="SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsExtractedPaletteHeading.Text" xml:space="preserve"><value>提取的调色板</value></data>
+  <data name="SettingsEyebrow.Text" xml:space="preserve"><value>应用 // 设置</value></data>
+  <data name="SettingsFooter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>关于</value></data>
+  <data name="SettingsGroupAccounts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>账号</value></data>
+  <data name="SettingsGroupAgentTool.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>智能体工具</value></data>
+  <data name="SettingsGroupAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>外观</value></data>
+  <data name="SettingsGroupArchive.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>全部备份</value></data>
+  <data name="SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>遗留文件夹</value></data>
+  <data name="SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>重置</value></data>
+  <data name="SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>回退点</value></data>
+  <data name="SettingsLeftoverCopy.Content" xml:space="preserve"><value>另存副本…</value></data>
+  <data name="SettingsLeftoverRemove.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="SettingsLeftoverShow.Content" xml:space="preserve"><value>显示文件</value></data>
+  <data name="SettingsLeftoversHeading.Text" xml:space="preserve"><value>遗留文件夹</value></data>
+  <data name="SettingsLeftoversIntro.Text" xml:space="preserve"><value>这些文件夹存放着已不在这里的游戏的已停用模组、方案和设置。没有任何内容被删除：可以查看里面的内容、另存一份副本，或清除其中一个。启动器只会在你仍拥有的游戏旁边查找，因此其他位置的文件夹不会显示在这里。</value></data>
+  <data name="SettingsNoRestorePoints.Text" xml:space="preserve"><value>还没有回退点。</value></data>
+  <data name="SettingsPaletteEmpty.Text" xml:space="preserve"><value>选一张图片即可查看它的主色。</value></data>
+  <data name="SettingsResetHeading.Text" xml:space="preserve"><value>重置</value></data>
+  <data name="SettingsResetIntro.Text" xml:space="preserve"><value>先把当前配置归档到一个回退点，再把启动器重置为首次运行状态。你的模组仍保留在磁盘上。</value></data>
+  <data name="SettingsRestoreHeading.Text" xml:space="preserve"><value>回退点</value></data>
+  <data name="SettingsRestoreIntro.Text" xml:space="preserve"><value>重置前创建的启动器状态快照。点击“还原”可恢复之前的配置，也可以删除不再需要的回退点。</value></data>
+  <data name="SettingsRestorePointDelete.Content" xml:space="preserve"><value>删除</value></data>
+  <data name="SettingsRestorePointRestore.Content" xml:space="preserve"><value>还原</value></data>
+  <data name="SettingsShowTipsAgain.Content" xml:space="preserve"><value>再次显示提示</value></data>
+  <data name="SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>恢复你已关闭的一次性提示。</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>设置</value></data>
+  <data name="SettingsTransparencyHeading.Text" xml:space="preserve"><value>窗口透明度</value></data>
+  <data name="Settings_AgentToolCommandCopied" xml:space="preserve"><value>命令已复制。</value></data>
+  <data name="Settings_AgentToolJsonCopied" xml:space="preserve"><value>JSON 已复制。</value></data>
+  <data name="Settings_AgentToolNotBundled" xml:space="preserve"><value>此版本的 626 不包含智能体工具。</value></data>
+  <data name="Settings_AgentToolRemoving" xml:space="preserve"><value>正在移除智能体工具…</value></data>
+  <data name="Settings_AgentToolSettingUp" xml:space="preserve"><value>正在配置智能体工具…</value></data>
+  <data name="Settings_ApplyFailed" xml:space="preserve"><value>无法应用这些更改：{0}</value></data>
+  <data name="Settings_ArchiveBackedUp_other" xml:space="preserve"><value>已备份 {0} 款游戏：{1}，{2}。</value></data>
+  <data name="Settings_ArchiveConfirmOverwrite_other" xml:space="preserve"><value>确认：覆盖 {0} 款游戏的文件</value></data>
+  <data name="Settings_ArchiveFileType" xml:space="preserve"><value>626 方案归档</value></data>
+  <data name="Settings_ArchiveHistoryLeftOut" xml:space="preserve"><value>未包含快照历史。</value></data>
+  <data name="Settings_ArchiveHoldBox" xml:space="preserve"><value>暂存备用</value></data>
+  <data name="Settings_ArchiveHoldBoxName" xml:space="preserve"><value>暂存 {0} 备用</value></data>
+  <data name="Settings_ArchiveHoldButton" xml:space="preserve"><value>暂存已勾选的游戏</value></data>
+  <data name="Settings_ArchiveKeeping" xml:space="preserve"><value>正在保留…</value></data>
+  <data name="Settings_ArchiveKeptClose" xml:space="preserve"><value>你现在可以关闭此备份了。</value></data>
+  <data name="Settings_ArchiveKeptNext" xml:space="preserve"><value>添加其中任何一款游戏后，该游戏的界面会提示你把它放回去。</value></data>
+  <data name="Settings_ArchiveKept_other" xml:space="preserve"><value>已保留 {0} 款游戏（{1}）。</value></data>
+  <data name="Settings_ArchiveLeftCharacter_other" xml:space="preserve"><value>{0} 个角色文件</value></data>
+  <data name="Settings_ArchiveLeftCredential_other" xml:space="preserve"><value>{0} 个登录文件（账号令牌，不是存档数据）</value></data>
+  <data name="Settings_ArchiveLeftOut" xml:space="preserve"><value>特意未包含：{0}。</value></data>
+  <data name="Settings_ArchiveLeftPersonal_other" xml:space="preserve"><value>{0} 个可识别身份的文件</value></data>
+  <data name="Settings_ArchiveLooking" xml:space="preserve"><value>正在查看你有哪些内容…</value></data>
+  <data name="Settings_ArchiveNoGamesHere" xml:space="preserve"><value>这些游戏都还没有在这台电脑上配置，所以没有可放回的位置。请勾选想保留的游戏，在配置好之前先暂存。</value></data>
+  <data name="Settings_ArchiveNotBackup" xml:space="preserve"><value>该文件不是 626 备份，或者无法读取它的说明。</value></data>
+  <data name="Settings_ArchiveNothingDeletes" xml:space="preserve"><value>这里的操作不会删除任何内容。存档在被替换之前会先做快照，模组是叠加在现有文件之上，而不是清空原有内容，因为模组文件夹里也有游戏自带的内容。</value></data>
+  <data name="Settings_ArchiveNothingHeld" xml:space="preserve"><value>没有勾选任何项，所以没有保留任何内容。</value></data>
+  <data name="Settings_ArchiveNothingKept" xml:space="preserve"><value>无法从此备份中保留任何内容。</value></data>
+  <data name="Settings_ArchiveNothingTicked" xml:space="preserve"><value>没有勾选任何项，所以没有可放回的内容。</value></data>
+  <data name="Settings_ArchivePacking" xml:space="preserve"><value>正在打包 {0}…</value></data>
+  <data name="Settings_ArchivePartMods" xml:space="preserve"><value>模组</value></data>
+  <data name="Settings_ArchivePartModsFor" xml:space="preserve"><value>{0} 的模组</value></data>
+  <data name="Settings_ArchivePartSaves" xml:space="preserve"><value>存档</value></data>
+  <data name="Settings_ArchivePartSavesFor" xml:space="preserve"><value>{0} 的存档</value></data>
+  <data name="Settings_ArchivePartSettings" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_ArchivePartSettingsFor" xml:space="preserve"><value>{0} 的设置</value></data>
+  <data name="Settings_ArchivePutBack" xml:space="preserve"><value>放回所选部分…</value></data>
+  <data name="Settings_ArchivePuttingBack" xml:space="preserve"><value>正在放回…</value></data>
+  <data name="Settings_ArchiveReading" xml:space="preserve"><value>正在读取…</value></data>
+  <data name="Settings_ArchiveReportTitle" xml:space="preserve"><value>此备份中的内容</value></data>
+  <data name="Settings_ArchiveSavesKept" xml:space="preserve"><value>存档保留在备份中：这款游戏的存档会同步到 EA 的云端，所以启动器暂时不会写入存档。</value></data>
+  <data name="Settings_ArchiveSectionHere" xml:space="preserve"><value>已在这台电脑上配置</value></data>
+  <data name="Settings_ArchiveSectionNotHere" xml:space="preserve"><value>等待游戏</value></data>
+  <data name="Settings_ArchiveSignInLeftOut_other" xml:space="preserve"><value>未包含 {0} 个登录文件。</value></data>
+  <data name="Settings_ArchiveUnresolved" xml:space="preserve"><value>有 {0} 项在这台电脑上找不到：{1}。</value></data>
+  <data name="Settings_AvatarCurrent" xml:space="preserve"><value>当前头像</value></data>
+  <data name="Settings_AvatarLauncherIcon" xml:space="preserve"><value>启动器的图标</value></data>
+  <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>另存 {0} 的副本</value></data>
+  <data name="Settings_Credits" xml:space="preserve"><value>存档编辑器的格式基于社区的逆向工程成果。致谢：{0}（MIT）、{1}（Apache-2.0）、{2}（MIT）。完整的许可证文本见 THIRD_PARTY_NOTICES.md。</value></data>
+  <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>删除 {0} 的回退点</value></data>
+  <data name="Settings_FileCount_other" xml:space="preserve"><value>{0:N0} 个文件</value></data>
+  <data name="Settings_ImageReadFailed" xml:space="preserve"><value>无法读取该图片：{0}</value></data>
+  <data name="Settings_KindBeforeRestore" xml:space="preserve"><value>还原之前</value></data>
+  <data name="Settings_KindPatchDay" xml:space="preserve"><value>补丁日快照</value></data>
+  <data name="Settings_KindSafeClear" xml:space="preserve"><value>安全移出模组</value></data>
+  <data name="Settings_KindSnapshot" xml:space="preserve"><value>快照</value></data>
+  <data name="Settings_LeftoverBusyCopying" xml:space="preserve"><value>仍在复制，请等待完成。</value></data>
+  <data name="Settings_LeftoverBusyRemoving" xml:space="preserve"><value>仍在删除，请等待完成。</value></data>
+  <data name="Settings_LeftoverCheckFailed" xml:space="preserve"><value>无法检查遗留文件夹</value></data>
+  <data name="Settings_LeftoverChecking" xml:space="preserve"><value>正在检查 {0}…</value></data>
+  <data name="Settings_LeftoverCopied" xml:space="preserve"><value>已复制到 {0}。这台电脑上的内容没有任何更改。</value></data>
+  <data name="Settings_LeftoverCopyFailed" xml:space="preserve"><value>无法复制 {0}</value></data>
+  <data name="Settings_LeftoverCopying" xml:space="preserve"><value>正在复制 {0}…</value></data>
+  <data name="Settings_LeftoverDeletes_other" xml:space="preserve"><value>将永久删除 {0} 个文件，包括该文件夹中的所有方案和设置。此操作无法撤销。</value></data>
+  <data name="Settings_LeftoverDetail_other" xml:space="preserve"><value>{0} 个文件，{1} — {2}</value></data>
+  <data name="Settings_LeftoverEmpty" xml:space="preserve"><value>空</value></data>
+  <data name="Settings_LeftoverFolderExists" xml:space="preserve"><value>那里已经有一个名为 {0} 的文件夹。请换一个位置。</value></data>
+  <data name="Settings_LeftoverGone" xml:space="preserve"><value>{0} 已不在那里。</value></data>
+  <data name="Settings_LeftoverInsideItself" xml:space="preserve"><value>该目标位置位于要复制的文件夹内部。</value></data>
+  <data name="Settings_LeftoverKeepIt" xml:space="preserve"><value>保留</value></data>
+  <data name="Settings_LeftoverKeepName" xml:space="preserve"><value>保留 {0}</value></data>
+  <data name="Settings_LeftoverNamesAndMore_other" xml:space="preserve"><value>{1}，以及另外 {0} 项</value></data>
+  <data name="Settings_LeftoverNotLeftOver" xml:space="preserve"><value>{0} 已不再是遗留文件夹，没有删除任何内容。</value></data>
+  <data name="Settings_LeftoverOpenFailed" xml:space="preserve"><value>无法打开 {0}</value></data>
+  <data name="Settings_LeftoverReadFailed" xml:space="preserve"><value>无法读取 {0}</value></data>
+  <data name="Settings_LeftoverRemoveButton" xml:space="preserve"><value>删除</value></data>
+  <data name="Settings_LeftoverRemoveFailed" xml:space="preserve"><value>无法删除 {0}</value></data>
+  <data name="Settings_LeftoverRemoveHead" xml:space="preserve"><value>删除 {0}？</value></data>
+  <data name="Settings_LeftoverRemovePermanently" xml:space="preserve"><value>永久删除 {0}</value></data>
+  <data name="Settings_LeftoverRemoved" xml:space="preserve"><value>已删除 {0}。</value></data>
+  <data name="Settings_LeftoverRemoving" xml:space="preserve"><value>正在删除 {0}…</value></data>
+  <data name="Settings_NexusConnectAccount" xml:space="preserve"><value>连接 Nexus 账号</value></data>
+  <data name="Settings_NexusConnectedAs" xml:space="preserve"><value>已连接为 {0}</value></data>
+  <data name="Settings_NexusDisconnected" xml:space="preserve"><value>已与 Nexus 断开连接。</value></data>
+  <data name="Settings_NexusExplainerConnected" xml:space="preserve"><value>你的 Nexus 账号已通过安全的 OAuth 登录，用于认可、模组 ID 查询和更新检查。断开连接可清除已保存的登录信息，重新连接则可切换账号。</value></data>
+  <data name="Settings_NexusExplainerSignedOut" xml:space="preserve"><value>使用安全的 OAuth 登录 Nexus，登录页会在浏览器中打开，无需粘贴 API 密钥。你的登录信息只保留在这台电脑上，只会发送给 Nexus 自己的 API。</value></data>
+  <data name="Settings_NexusFinalizing" xml:space="preserve"><value>正在与 Nexus 完成安全登录。</value></data>
+  <data name="Settings_NexusSwitchAccount" xml:space="preserve"><value>切换账号</value></data>
+  <data name="Settings_RemoveFolderAutomationName" xml:space="preserve"><value>删除 {0}</value></data>
+  <data name="Settings_RestoreAutomationName" xml:space="preserve"><value>还原 {0} 的回退点</value></data>
+  <data name="Settings_RestorePointDetail" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="Settings_ShowFilesAutomationName" xml:space="preserve"><value>显示 {0} 的文件</value></data>
+  <data name="Settings_SizeB" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Settings_SizeGB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Settings_SizeGBOneDecimal" xml:space="preserve"><value>{0:F1} GB</value></data>
+  <data name="Settings_SizeKB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Settings_SizeMB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Settings_SizeMBWhole" xml:space="preserve"><value>{0:F0} MB</value></data>
+  <data name="Settings_SizeTB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Settings_ThemeFromAvatar" xml:space="preserve"><value>来自头像</value></data>
+  <data name="ThemeNameBox.Header" xml:space="preserve"><value>主题名称</value></data>
+  <data name="ThemeNameBox.Text" xml:space="preserve"><value>来自头像</value></data>
+  <data name="UseAsIconCheck.Content" xml:space="preserve"><value>将此图片用作启动器的图标</value></data>
+  <data name="ArcBox.Header" xml:space="preserve">
+    <value>ARC</value>
+  </data>
+  <data name="CharacterEditAttributes.Text" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="CharacterEditEditCharacter.Text" xml:space="preserve">
+    <value>编辑角色</value>
+  </data>
+  <data name="CharacterEditSAVEEDITORSNAPSHOT.Text" xml:space="preserve">
+    <value>存档编辑器 // 先创建快照</value>
+  </data>
+  <data name="CharacterEditSaveEdit.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CharacterEditSaveEdit.PrimaryButtonText" xml:space="preserve">
+    <value>保存修改</value>
+  </data>
+  <data name="CharacterEditSaveEdit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>编辑角色</value>
+  </data>
+  <data name="CharacterEditSavingCreatesA.Text" xml:space="preserve">
+    <value>保存时会先创建快照。即使出了问题，之前的状态也能从“快照”列表中恢复。</value>
+  </data>
+  <data name="CharacterNameBox.Header" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="CharacterNameBox.PlaceholderText" xml:space="preserve">
+    <value>角色名称（最多 16 个字符）</value>
+  </data>
+  <data name="CopyThemePromptButton.Content" xml:space="preserve">
+    <value>复制提示词</value>
+  </data>
+  <data name="DexBox.Header" xml:space="preserve">
+    <value>DEX</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.PrimaryButtonText" xml:space="preserve">
+    <value>纳入</value>
+  </data>
+  <data name="DiscoveryReviewAdopt.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已安装的模组</value>
+  </data>
+  <data name="DiscoveryReviewBlurb.Text" xml:space="preserve">
+    <value>这些看起来是你手动安装过的模组。纳入后，它们会列在这里，方便你启用和停用，你的文件不会被移动。</value>
+  </data>
+  <data name="DiscoveryReviewHeadingText.Text" xml:space="preserve">
+    <value>已安装的模组</value>
+  </data>
+  <data name="DiscoveryReviewLIBRARYALREADYINSTALLED.Text" xml:space="preserve">
+    <value>游戏库 // 已安装</value>
+  </data>
+  <data name="EndBox.Header" xml:space="preserve">
+    <value>END</value>
+  </data>
+  <data name="FaiBox.Header" xml:space="preserve">
+    <value>FAI</value>
+  </data>
+  <data name="FrameworkInstallFRAMEWORKVALIDATETHEN.Text" xml:space="preserve">
+    <value>框架 // 先校验，再解压</value>
+  </data>
+  <data name="FrameworkInstallFilesThatWill.Text" xml:space="preserve">
+    <value>将安装的文件：</value>
+  </data>
+  <data name="FrameworkInstallInstall.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="FrameworkInstallInstall.PrimaryButtonText" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="FrameworkInstallInstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装框架</value>
+  </data>
+  <data name="FrameworkInstallInstallFramework.Text" xml:space="preserve">
+    <value>安装框架</value>
+  </data>
+  <data name="FrameworkInstallReversibleRemoveIt.Text" xml:space="preserve">
+    <value>可撤销：可通过工具栏里对应的标签将其移除。启动器会在解压前为被替换的文件创建快照，并在移除时把它们放回原处。</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.PrimaryButtonText" xml:space="preserve">
+    <value>作为模组继续</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.SecondaryButtonText" xml:space="preserve">
+    <value>打开反馈链接</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeContinueAsMod.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>看起来像框架</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeFRAMEWORKUNRECOGNIZED.Text" xml:space="preserve">
+    <value>框架 // 未识别</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeIfYouWant.Text" xml:space="preserve">
+    <value>如果你仍想安装，启动器会把它交给常规的模组导入流程处理（解压到你的模组文件夹）。这通常不适用于框架，但有时是对的。</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeLooksLikeA.Text" xml:space="preserve">
+    <value>看起来像框架</value>
+  </data>
+  <data name="FrameworkUnrecognizedNudgeThisZipLooks.Text" xml:space="preserve">
+    <value>这个 zip 看起来像游戏框架或加载器（根目录里有代理 DLL），但它还不在我们的目录中。我们无法安全地自动安装未识别的框架。不过如果你以前用过它，我们很乐意收录。</value>
+  </data>
+  <data name="IdentifyReviewApply.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="IdentifyReviewApply.PrimaryButtonText" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="IdentifyReviewApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>识别我的模组</value>
+  </data>
+  <data name="IdentifyReviewBlurb.Text" xml:space="preserve">
+    <value>以下是我们的发现。在你应用之前，不会保存任何识别结果；无论怎样，都不会移动任何文件。</value>
+  </data>
+  <data name="IdentifyReviewIdentifiedHeader.Text" xml:space="preserve">
+    <value>现已识别</value>
+  </data>
+  <data name="IdentifyReviewIdentifyMyMods.Text" xml:space="preserve">
+    <value>识别我的模组</value>
+  </data>
+  <data name="IdentifyReviewLIBRARYIDENTIFY.Text" xml:space="preserve">
+    <value>游戏库 // 识别</value>
+  </data>
+  <data name="IdentifyReviewNewHeader.Text" xml:space="preserve">
+    <value>列表中的新项</value>
+  </data>
+  <data name="IniEditorEditINI.Text" xml:space="preserve">
+    <value>编辑 INI</value>
+  </data>
+  <data name="IniEditorINISNAPSHOTFIRST.Text" xml:space="preserve">
+    <value>INI // 先做快照</value>
+  </data>
+  <data name="IniEditorSave.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="IniEditorSave.PrimaryButtonText" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="IniEditorSave.SecondaryButtonText" xml:space="preserve">
+    <value>恢复上一版本</value>
+  </data>
+  <data name="IniEditorSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>编辑 INI</value>
+  </data>
+  <data name="IniEditorSavingTakesA.Text" xml:space="preserve">
+    <value>保存时会先为此文件创建快照。“恢复上一版本”会还原最近一次的快照。</value>
+  </data>
+  <data name="IntBox.Header" xml:space="preserve">
+    <value>INT</value>
+  </data>
+  <data name="LibraryCheckApply.Content" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="LibraryCheckApplyAll.Content" xml:space="preserve">
+    <value>全部应用</value>
+  </data>
+  <data name="LibraryCheckApplyAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>应用所有修复</value>
+  </data>
+  <data name="LibraryCheckClose.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="LibraryCheckClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="LibraryCheckHeadingText.Text" xml:space="preserve">
+    <value>修复你的游戏库</value>
+  </data>
+  <data name="LibraryCheckLIBRARYCHECK.Text" xml:space="preserve">
+    <value>游戏库 // 检查</value>
+  </data>
+  <data name="LibraryCheckLibraryCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>游戏库检查</value>
+  </data>
+  <data name="LibraryCheckRemove.Content" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="LibraryCheckRemoveFrom626.Content" xml:space="preserve">
+    <value>从 626 中移除</value>
+  </data>
+  <data name="LibraryCheckSkip.Content" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="LibraryCheckYourModFiles.Text" xml:space="preserve">
+    <value>你的模组文件会保留在磁盘上。这只会让 626 不再管理该游戏，已停用的模组仍留在启动器的数据文件夹中。</value>
+  </data>
+  <data name="ManualMatchApply.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ManualMatchApply.PrimaryButtonText" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="ManualMatchApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>匹配到模组</value>
+  </data>
+  <data name="ManualMatchMatchToA.Text" xml:space="preserve">
+    <value>匹配到模组</value>
+  </data>
+  <data name="ManualMatchNEXUSMANUALMATCH.Text" xml:space="preserve">
+    <value>NEXUS // 手动匹配</value>
+  </data>
+  <data name="ManualMatchPasteTheURL.Text" xml:space="preserve">
+    <value>粘贴模组在 Nexus 或 CurseForge 页面上的网址。会获取标题、作者、下载量和图标。匹配结果会锁定，以后重新扫描不会覆盖它。</value>
+  </data>
+  <data name="ManualMatchUrlBox.Header" xml:space="preserve">
+    <value>模组页面网址</value>
+  </data>
+  <data name="ManualMatchUrlBox.PlaceholderText" xml:space="preserve">
+    <value>https://www.nexusmods.com/eldenring/mods/510 或 https://www.curseforge.com/.../mods/...</value>
+  </data>
+  <data name="MndBox.Header" xml:space="preserve">
+    <value>MND</value>
+  </data>
+  <data name="NewThemeDescribeAVibe.Text" xml:space="preserve">
+    <value>描述一种风格，把提示词复制到任意 AI 聊天中，将它返回的 JSON 粘贴到下方，然后点击“导入”。</value>
+  </data>
+  <data name="NewThemeImport.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="NewThemeImport.PrimaryButtonText" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="NewThemeImport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>新建主题</value>
+  </data>
+  <data name="NewThemeNewTheme.Text" xml:space="preserve">
+    <value>新建主题</value>
+  </data>
+  <data name="NewThemeTHEMEAIASSISTED.Text" xml:space="preserve">
+    <value>主题 // AI 辅助</value>
+  </data>
+  <data name="RunesBox.Header" xml:space="preserve">
+    <value>卢恩</value>
+  </data>
+  <data name="StrBox.Header" xml:space="preserve">
+    <value>STR</value>
+  </data>
+  <data name="ThemeJsonBox.Header" xml:space="preserve">
+    <value>粘贴的 JSON</value>
+  </data>
+  <data name="ThemeJsonBox.PlaceholderText" xml:space="preserve">
+    <value>粘贴 AI 返回的 JSON</value>
+  </data>
+  <data name="ThemeVibeBox.Header" xml:space="preserve">
+    <value>氛围</value>
+  </data>
+  <data name="ThemeVibeBox.PlaceholderText" xml:space="preserve">
+    <value>例如：深海生物发光</value>
+  </data>
+  <data name="VigBox.Header" xml:space="preserve">
+    <value>VIG</value>
+  </data>
+  <data name="CharacterEdit_Intro" xml:space="preserve"><value>正在编辑“{0}”，当前等级 {1}。</value></data>
+  <data name="CharacterEdit_IntroWithClass" xml:space="preserve"><value>正在编辑“{0}”，职业 {1}，当前等级 {2}。</value></data>
+  <data name="CharacterEdit_LevelRecomputed" xml:space="preserve"><value>→ 等级 {0}（根据属性重新计算）</value></data>
+  <data name="DiscoveryReview_LoadersBlurb" xml:space="preserve"><value>这些是模组加载器，即其他模组所依赖的部分。纳入一个加载器后，会在这里跟踪它，你的文件不会被移动。</value></data>
+  <data name="DiscoveryReview_DownloadedHeading" xml:space="preserve"><value>你已下载的模组</value></data>
+  <data name="DiscoveryReview_DownloadedBlurb" xml:space="preserve"><value>这些是放在此游戏文件夹中的下载文件，其中没有一个已安装，所以 626 还无法给它们命名。把它们拖到窗口上，626 就会安装它们，随后它们会出现在列表中。</value></data>
+  <data name="DiscoveryReview_AdoptMods_other" xml:space="preserve"><value>纳入 {0} 个模组</value></data>
+  <data name="DiscoveryReview_AdoptLoaders_other" xml:space="preserve"><value>纳入 {0} 个加载器</value></data>
+  <data name="DiscoveryReview_InstallDownloads_other" xml:space="preserve"><value>安装 {0} 个下载文件</value></data>
+  <data name="DiscoveryReview_ApproveName" xml:space="preserve"><value>批准 {0}</value></data>
+  <data name="FrameworkInstall_Headline" xml:space="preserve"><value>{0}：安装到游戏根目录？</value></data>
+  <data name="FrameworkInstall_Author" xml:space="preserve"><value>作者 {0}  ·  {1}</value></data>
+  <data name="FrameworkInstall_Location" xml:space="preserve"><value>安装位置：{0}</value></data>
+  <data name="FrameworkInstall_OverwriteWarning_other" xml:space="preserve"><value>将替换 {0} 个现有文件，并备份到 _626mods/&lt;game&gt;/frameworks/{1}/backup/。被替换的文件：{2}</value></data>
+  <data name="IdentifyReview_NoConfidentMatch" xml:space="preserve"><value>{0}：没有可靠的匹配</value></data>
+  <data name="IdentifyReview_Match" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="IdentifyReview_MatchBy" xml:space="preserve"><value>{0} → {1} · 作者 {2}</value></data>
+  <data name="IdentifyReview_Apply_other" xml:space="preserve"><value>应用 {0} 项更改</value></data>
+  <data name="IdentifyReview_ApproveName" xml:space="preserve"><value>批准 {0} 的匹配结果</value></data>
+  <data name="IniEditor_Saved" xml:space="preserve"><value>已保存 {0}。上一版本保留在 INI 历史记录中。</value></data>
+  <data name="IniEditor_SaveFailed" xml:space="preserve"><value>无法保存 {0}：{1}</value></data>
+  <data name="IniEditor_NoPrevious" xml:space="preserve"><value>没有可恢复的 {0} 上一版本。</value></data>
+  <data name="IniEditor_LoadedPrevious" xml:space="preserve"><value>已载入 {0} 的上一版本，点击“保存”即可确认。</value></data>
+  <data name="LibraryCheck_ApplyName" xml:space="preserve"><value>应用 {0}</value></data>
+  <data name="LibraryCheck_SkipName" xml:space="preserve"><value>跳过 {0}</value></data>
+  <data name="LibraryCheck_RemoveName" xml:space="preserve"><value>移除 {0}</value></data>
+  <data name="LibraryCheck_ConfirmRemoveName" xml:space="preserve"><value>确认移除 {0}</value></data>
+  <data name="LibraryCheck_RemoveConfirm" xml:space="preserve"><value>要从 626 中移除 {0} 吗？你的模组文件会保留在磁盘上。</value></data>
+  <data name="ManualMatch_Intro" xml:space="preserve"><value>为“{0}”选择 Nexus 或 CurseForge 上的模组页面。</value></data>
+  <data name="NewTheme_PromptCopied" xml:space="preserve"><value>提示词已复制，请粘贴到任意 AI 聊天中，再把返回的 JSON 粘贴回这里。</value></data>
+  <data name="NewTheme_ImportedWarning" xml:space="preserve"><value>主题已导入。可读性提醒：{0}</value></data>
+  <data name="NewTheme_ImportedWarningMore_other" xml:space="preserve"><value>主题已导入。可读性提醒：{1}（另有 {0} 对）</value></data>
+  <data name="CatalogQueryBox.PlaceholderText" xml:space="preserve">
+    <value>搜索模组…</value>
+  </data>
+  <data name="CatalogQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索模组</value>
+  </data>
+  <data name="CatalogSearchButton.Content" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="CreateRestorePointBox.Content" xml:space="preserve">
+    <value>创建回退点（推荐）</value>
+  </data>
+  <data name="EndStateBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>最终状态</value>
+  </data>
+  <data name="FailureOpenButton.Content" xml:space="preserve">
+    <value>在 Nexus 上打开</value>
+  </data>
+  <data name="FailureOpenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在浏览器中打开此模组在 Nexus 上的页面。</value>
+  </data>
+  <data name="HintBarDismissButton.Content" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="HintBarGuideLink.Content" xml:space="preserve">
+    <value>了解更多</value>
+  </data>
+  <data name="KeepNexusSwitch.Header" xml:space="preserve">
+    <value>保留 Nexus 连接</value>
+  </data>
+  <data name="NexusCatalogBrowseNexus.Text" xml:space="preserve">
+    <value>浏览 Nexus</value>
+  </data>
+  <data name="NexusCatalogClose.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="NexusCatalogClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>浏览 Nexus</value>
+  </data>
+  <data name="NexusCatalogGet.Content" xml:space="preserve">
+    <value>获取</value>
+  </data>
+  <data name="NexusCatalogGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在 Nexus 上打开此模组的页面以下载</value>
+  </data>
+  <data name="NexusCatalogNEXUSBROWSE.Text" xml:space="preserve">
+    <value>NEXUS // 浏览</value>
+  </data>
+  <data name="NexusModDetailClose.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="NexusModDetailClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>模组详情</value>
+  </data>
+  <data name="NexusModDetailDescription.Text" xml:space="preserve">
+    <value>描述</value>
+  </data>
+  <data name="NexusModDetailEndorseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>用你的 Nexus 账号认可此模组。</value>
+  </data>
+  <data name="NexusModDetailLoadingThisMod.Text" xml:space="preserve">
+    <value>正在从 Nexus 加载此模组…</value>
+  </data>
+  <data name="NexusModDetailModDetails.Text" xml:space="preserve">
+    <value>模组详情</value>
+  </data>
+  <data name="NexusModDetailNEXUSMODDETAIL.Text" xml:space="preserve">
+    <value>NEXUS // 模组详情</value>
+  </data>
+  <data name="NexusModDetailRequirements.Text" xml:space="preserve">
+    <value>前置要求</value>
+  </data>
+  <data name="NexusModDetailTrackToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在你的 Nexus 账号上追踪此模组。</value>
+  </data>
+  <data name="OpenOnNexusButton.Content" xml:space="preserve">
+    <value>在 Nexus 上打开</value>
+  </data>
+  <data name="OpenOnNexusButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在浏览器中打开此模组在 Nexus 上的页面。启动器本身从不下载模组文件。</value>
+  </data>
+  <data name="PatchDayBeforeYouPlay.Text" xml:space="preserve">
+    <value>开始游戏前</value>
+  </data>
+  <data name="PatchDayNotNow.Content" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="PatchDayNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="PatchDayPATCHDAYPLAY.Text" xml:space="preserve">
+    <value>补丁日 // 开始游戏</value>
+  </data>
+  <data name="PatchDayTheGameUpdated.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>游戏已更新</value>
+  </data>
+  <data name="ProfileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已保存的方案</value>
+  </data>
+  <data name="ProfileNameBox.Header" xml:space="preserve">
+    <value>把当前启用的模组保存为</value>
+  </data>
+  <data name="ProfileNameBox.PlaceholderText" xml:space="preserve">
+    <value>例如：硬核</value>
+  </data>
+  <data name="ProfilesAPPPROFILES.Text" xml:space="preserve">
+    <value>程序 // 方案</value>
+  </data>
+  <data name="ProfilesAProfileSaves.Text" xml:space="preserve">
+    <value>方案会记录哪些模组启用、哪些停用。保存你当前的这一组，之后就能在已保存的方案之间切换。</value>
+  </data>
+  <data name="ProfilesClose.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ProfilesClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>方案</value>
+  </data>
+  <data name="ProfilesDeleteProfile.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>删除方案</value>
+  </data>
+  <data name="ProfilesEmptyText.Text" xml:space="preserve">
+    <value>还没有方案。</value>
+  </data>
+  <data name="ProfilesLoad.Content" xml:space="preserve">
+    <value>载入</value>
+  </data>
+  <data name="ProfilesProfiles.Text" xml:space="preserve">
+    <value>方案</value>
+  </data>
+  <data name="ReplaceAllBox.Content" xml:space="preserve">
+    <value>全部替换</value>
+  </data>
+  <data name="SafeClearAfterTheReset.Text" xml:space="preserve">
+    <value>重置之后：</value>
+  </data>
+  <data name="SafeClearLeaveModsActive.Content" xml:space="preserve">
+    <value>让模组保持启用</value>
+  </data>
+  <data name="SafeClearRESETRESTOREPOINT.Text" xml:space="preserve">
+    <value>重置 // 先建回退点</value>
+  </data>
+  <data name="SafeClearResetLauncher.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SafeClearResetLauncher.PrimaryButtonText" xml:space="preserve">
+    <value>重置启动器</value>
+  </data>
+  <data name="SafeClearResetLauncher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>重置启动器</value>
+  </data>
+  <data name="SafeClearReturnToVanilla.Content" xml:space="preserve">
+    <value>恢复为原版（可还原）</value>
+  </data>
+  <data name="SafeClearTitle.Text" xml:space="preserve">
+    <value>重置启动器</value>
+  </data>
+  <data name="SafeClearYourModsAre.Text" xml:space="preserve">
+    <value>你的模组会保留。此操作会先把当前配置归档到一个之后可以回到的回退点，然后把启动器重置为首次运行状态。</value>
+  </data>
+  <data name="SaveOfferCopyAndPlay.Content" xml:space="preserve">
+    <value>复制并开始游戏</value>
+  </data>
+  <data name="SaveOfferCopyAndPlay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>复制并开始游戏</value>
+  </data>
+  <data name="SaveOfferDontAsk.Content" xml:space="preserve">
+    <value>不再为此游戏询问</value>
+  </data>
+  <data name="SaveOfferDontAsk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>不再为此游戏询问</value>
+  </data>
+  <data name="SaveOfferNoCharactersIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>此存档中还没有角色</value>
+  </data>
+  <data name="SaveOfferPlayWithout.Content" xml:space="preserve">
+    <value>不复制，直接开始游戏</value>
+  </data>
+  <data name="SaveOfferPlayWithout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>不复制，直接开始游戏</value>
+  </data>
+  <data name="SaveOfferSAVESPLAY.Text" xml:space="preserve">
+    <value>存档 // 开始游戏</value>
+  </data>
+  <data name="SaveOfferWarning.Text" xml:space="preserve">
+    <value>此角色将在开启反作弊的情况下联机。如果它带有模组添加的任何内容，你的账号可能会被标记。</value>
+  </data>
+  <data name="SaveProfileButton.Content" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="ToolConfigureConfigureTool.Text" xml:space="preserve">
+    <value>配置工具</value>
+  </data>
+  <data name="ToolConfigureDisplayNameBox.Header" xml:space="preserve">
+    <value>显示名称</value>
+  </data>
+  <data name="ToolConfigureEditsSavesBox.Content" xml:space="preserve">
+    <value>会编辑存档（启动前先做快照）</value>
+  </data>
+  <data name="ToolConfigureOpenInstallFolder.Content" xml:space="preserve">
+    <value>打开安装文件夹</value>
+  </data>
+  <data name="ToolConfigureRunnableBox.Header" xml:space="preserve">
+    <value>可运行文件</value>
+  </data>
+  <data name="ToolConfigureSave.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="ToolConfigureSave.PrimaryButtonText" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="ToolConfigureSave.SecondaryButtonText" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="ToolConfigureSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>配置工具</value>
+  </data>
+  <data name="ToolConfigureTOOLCONFIGURE.Text" xml:space="preserve">
+    <value>工具 // 配置</value>
+  </data>
+  <data name="UpdateModsApply.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="UpdateModsApply.PrimaryButtonText" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="UpdateModsApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>更新已安装的模组？</value>
+  </data>
+  <data name="UpdateModsNEXUSUPDATES.Text" xml:space="preserve">
+    <value>NEXUS // 更新</value>
+  </data>
+  <data name="UpdateModsTheseFilesAre.Text" xml:space="preserve">
+    <value>这些文件已经安装。请勾选要替换的文件——旧版本会保留，并且可以还原。</value>
+  </data>
+  <data name="UpdateModsUpdateInstalledMods.Text" xml:space="preserve">
+    <value>更新已安装的模组？</value>
+  </data>
+  <data name="UpdatesBack.Text" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="UpdatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="UpdatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回游戏库</value>
+  </data>
+  <data name="UpdatesGetUpdate.Content" xml:space="preserve">
+    <value>获取更新</value>
+  </data>
+  <data name="UpdatesOpenGame.Content" xml:space="preserve">
+    <value>打开游戏</value>
+  </data>
+  <data name="UpdatesOpenGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开此游戏的模组页面，更新标记和“刷新”都在那里</value>
+  </data>
+  <data name="UpdatesUPDATES.Text" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="VortexTakeoverAfterThisManage.Text" xml:space="preserve">
+    <value>此后请在启动器中管理这些模组——在 Vortex 中重新部署可能会撤销你的更改。</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.CloseButtonText" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.PrimaryButtonText" xml:space="preserve">
+    <value>接管文件夹</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>此文件夹由 Vortex 管理</value>
+  </data>
+  <data name="VortexTakeoverVORTEXTAKEOVER.Text" xml:space="preserve">
+    <value>VORTEX // 接管</value>
+  </data>
+  <data name="VortexTakeoverVortexManagesThis.Text" xml:space="preserve">
+    <value>此文件夹由 Vortex 管理</value>
+  </data>
+  <data name="NexusCatalog_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusCatalog_NoMods" xml:space="preserve"><value>未找到 {0} 的 Nexus 模组。</value></data>
+  <data name="NexusCatalog_NoModsThisGame" xml:space="preserve"><value>未找到此游戏的 Nexus 模组。</value></data>
+  <data name="NexusCatalog_NoResults" xml:space="preserve"><value>没有“{0}”的结果。</value></data>
+  <data name="NexusCatalog_Initial" xml:space="preserve"><value>在 Nexus 上搜索 {0} 的模组。</value></data>
+  <data name="NexusCatalog_InitialThisGame" xml:space="preserve"><value>在 Nexus 上搜索此游戏的模组。</value></data>
+  <data name="NexusCatalog_Loading" xml:space="preserve"><value>正在加载 {0} 的模组…</value></data>
+  <data name="NexusCatalog_LoadingThisGame" xml:space="preserve"><value>正在加载此游戏的模组…</value></data>
+  <data name="NexusCatalog_Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="NexusCatalogView_By" xml:space="preserve"><value>作者 {0}</value></data>
+  <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
+  <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
+  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>更新于 {0:MMM d, yyyy}</value></data>
+  <data name="NexusCatalogView_Title" xml:space="preserve"><value>浏览 NEXUS：{0}</value></data>
+  <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>浏览 NEXUS：此游戏</value></data>
+  <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>正在加载…</value></data>
+  <data name="NexusCatalogView_Loading" xml:space="preserve"><value>正在加载 {0} 的模组…</value></data>
+  <data name="NexusCatalogView_LoadingThisGame" xml:space="preserve"><value>正在加载此游戏的模组…</value></data>
+  <data name="NexusCatalogView_Searching" xml:space="preserve"><value>正在搜索…</value></data>
+  <data name="NexusCatalogView_LoadMore" xml:space="preserve"><value>加载更多</value></data>
+  <data name="NexusCatalogView_Count" xml:space="preserve"><value>{0:N0} / {1:N0}</value></data>
+  <data name="NexusCatalogView_NoResults" xml:space="preserve"><value>没有“{0}”的结果。</value></data>
+  <data name="NexusCatalogView_NoCategoryMods" xml:space="preserve"><value>未找到 {1} 的 {0} 类模组。</value></data>
+  <data name="NexusCatalogView_NoCategoryModsThisGame" xml:space="preserve"><value>未找到此游戏的 {0} 类模组。</value></data>
+  <data name="NexusCatalogView_NoMods" xml:space="preserve"><value>未找到 {0} 的 Nexus 模组。</value></data>
+  <data name="NexusCatalogView_NoModsThisGame" xml:space="preserve"><value>未找到此游戏的 Nexus 模组。</value></data>
+  <data name="NexusCatalogView_AllCategories" xml:space="preserve"><value>所有类别</value></data>
+  <data name="NexusCatalogView_CategoryLabel" xml:space="preserve"><value>{0}（{1:N0}）</value></data>
+  <data name="NexusModDetail_LoadFailed" xml:space="preserve"><value>无法从 Nexus 加载此模组的详情。请检查网络连接后重试。</value></data>
+  <data name="NexusModDetail_LoadFailedBrowser" xml:space="preserve"><value>无法从 Nexus 加载此模组的详情。请检查网络连接后重试，你仍然可以在浏览器中打开模组页面。</value></data>
+  <data name="NexusModDetail_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusModDetail_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
+  <data name="NexusModDetail_UnnamedRequirement" xml:space="preserve"><value>未命名的前置项</value></data>
+  <data name="NexusModDetail_OffSite" xml:space="preserve"><value>站外链接</value></data>
+  <data name="NexusModDetail_LinkTipExternal" xml:space="preserve"><value>在浏览器中打开此前置项的页面。</value></data>
+  <data name="NexusModDetail_LinkTipNexus" xml:space="preserve"><value>在浏览器中打开此模组在 Nexus 上的页面。</value></data>
+  <data name="NexusModDetail_EndorseFailed" xml:space="preserve"><value>无法在 Nexus 上认可此模组。未做任何更改。</value></data>
+  <data name="NexusModDetail_UnendorseFailed" xml:space="preserve"><value>无法在 Nexus 上取消你的认可。未做任何更改。</value></data>
+  <data name="NexusModDetail_TrackFailed" xml:space="preserve"><value>无法在 Nexus 上追踪此模组。未做任何更改。</value></data>
+  <data name="NexusModDetail_UntrackFailed" xml:space="preserve"><value>无法在 Nexus 上停止追踪此模组。未做任何更改。</value></data>
+  <data name="NexusModDetail_Endorsed" xml:space="preserve"><value>♥ 已认可</value></data>
+  <data name="NexusModDetail_Endorse" xml:space="preserve"><value>♥ 认可</value></data>
+  <data name="NexusModDetail_Tracked" xml:space="preserve"><value>已追踪</value></data>
+  <data name="NexusModDetail_Track" xml:space="preserve"><value>追踪</value></data>
+  <data name="NexusModDetail_UploadedBy" xml:space="preserve"><value>上传者：{0}</value></data>
+  <data name="NexusModDetail_By" xml:space="preserve"><value>作者：{0}</value></data>
+  <data name="NexusModDetail_ByUploaded" xml:space="preserve"><value>作者：{0}  ·  上传者：{1}</value></data>
+  <data name="NexusModDetail_Version" xml:space="preserve"><value>v{0}</value></data>
+  <data name="NexusModDetail_Updated" xml:space="preserve"><value>更新于 {0:MMM d, yyyy}</value></data>
+  <data name="Profiles_LoadName" xml:space="preserve"><value>载入方案 {0}</value></data>
+  <data name="Profiles_DeleteName" xml:space="preserve"><value>删除方案 {0}</value></data>
+  <data name="Profiles_EnterName" xml:space="preserve"><value>请先输入名称。</value></data>
+  <data name="Profiles_Saved" xml:space="preserve"><value>已保存“{0}”。</value></data>
+  <data name="Profiles_LoadCancelled" xml:space="preserve"><value>已取消载入。</value></data>
+  <data name="Profiles_Loaded" xml:space="preserve"><value>已载入“{0}”。</value></data>
+  <data name="Profiles_Deleted" xml:space="preserve"><value>已删除“{0}”。</value></data>
+  <data name="SaveOffer_Title" xml:space="preserve"><value>还没有 {0} 角色</value></data>
+  <data name="SaveOffer_SentenceOne" xml:space="preserve"><value>你的角色在你的 {0} 存档里。{1} 在 {2} 模式下读取的是另一个文件，所以你会看到空白的标题画面。</value></data>
+  <data name="SaveOffer_SentenceMany" xml:space="preserve"><value>你在多个存档中有角色，但 {0} 中没有。{1} 在 {2} 模式下读取的是它自己的文件，所以你会看到空白的标题画面。请选择要复制过去的存档。</value></data>
+  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}：{1}，上次游玩 {2:MMM d}</value></data>
+  <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}，{1} 级</value></data>
+  <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0}，另有 {1} 个</value></data>
+  <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>我明白此角色可能把 {0} 物品带入联机游戏。</value></data>
+  <data name="UpdateMods_AlsoInstall_other" xml:space="preserve"><value>还会安装 {0} 个新文件：</value></data>
+  <data name="UpdatesView_Files_other" xml:space="preserve"><value>{0} 个文件——{1}</value></data>
+  <data name="UpdatesView_NexusFlag" xml:space="preserve"><value>Nexus 表示有较新的文件可用</value></data>
+  <data name="UpdatesView_InstalledNewer" xml:space="preserve"><value>{0} 已安装——有较新的文件可用</value></data>
+  <data name="UpdatesView_InstalledEquivalent" xml:space="preserve"><value>{0} 已安装——Nexus 上有较新的文件</value></data>
+  <data name="UpdatesView_Versions" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="UpdatesView_InstalledListed" xml:space="preserve"><value>{0} 已安装 · Nexus 显示 {1}</value></data>
+  <data name="UpdatesView_GetName" xml:space="preserve"><value>获取 {0}</value></data>
+  <data name="UpdatesView_OpenGameName" xml:space="preserve"><value>打开 {0}</value></data>
+  <data name="UpdatesView_NoUpdates" xml:space="preserve"><value>未发现更新。</value></data>
+  <data name="UpdatesView_EmptyAllCurrent" xml:space="preserve"><value>626 检查过的每款游戏都已是已知的最新版本。</value></data>
+  <data name="UpdatesView_NoneChecked" xml:space="preserve"><value>尚未检查任何游戏。</value></data>
+  <data name="UpdatesView_NoneCheckedBody" xml:space="preserve"><value>此页面只报告之前的 Nexus 刷新已发现的内容，它从不自行检查。打开一款游戏并点击“刷新”，查到的结果就会显示在这里。</value></data>
+  <data name="VortexTakeover_Body" xml:space="preserve"><value>“{0}”位于 Vortex 曾用于部署的文件夹中。要接管它，以便在这里管理吗？</value></data>
+  <data name="HintBar_DismissName" xml:space="preserve"><value>知道了，隐藏此提示</value></data>
+  <data name="HintBar_GuideName" xml:space="preserve"><value>在指南中了解更多</value></data>
+  <data name="SafeClear_ResetFallback" xml:space="preserve"><value>无法重置。</value></data>
+  <data name="SafeClear_Done" xml:space="preserve"><value>完成</value></data>
+  <data name="SafeClear_ResetFailed" xml:space="preserve"><value>重置失败：{0}</value></data>
+  <data name="SaveOffer_Characters_other" xml:space="preserve"><value>{0} 个角色</value></data>
+  <data name="SaveOffer_DetailOne" xml:space="preserve"><value>把你的 {0} 存档复制过去吗？{1} 会一并带过去。你的 {2} 存档保持不变。</value></data>
+  <data name="SaveOffer_DetailMany" xml:space="preserve"><value>把你的 {0} 存档复制过去吗？{1} 会一并带过去。你的 {2} 存档保持不变。</value></data>
+  <data name="UpdatesView_RowCount_other" xml:space="preserve"><value>{0} 项更新</value></data>
+  <data name="UpdatesView_Count_other" xml:space="preserve"><value>{0:N0} 项更新</value></data>
+  <data name="UpdatesView_Unchecked_other" xml:space="preserve"><value>有 {0} 款游戏从未检查过，因此未在此列出。打开游戏并点击“刷新”即可查看。</value></data>
+  <data name="UpdatesView_EmptyUnchecked_other" xml:space="preserve"><value>626 检查过的每款游戏都已是已知的最新版本。有 {0} 款游戏从未检查过——打开游戏并点击“刷新”，即可将其计入。</value></data>
+  <data name="InstallToolButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>安装工具</value>
+  </data>
+  <data name="InstallToolButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>从 zip 文件安装工具</value>
+  </data>
+  <data name="ToolsBanSafeMod.Text" xml:space="preserve">
+    <value>封号安全的模组加载器——通过游戏自己的入口启动游戏。</value>
+  </data>
+  <data name="ToolsCatalogMetadataOnly.Text" xml:space="preserve">
+    <value>仅含目录元数据——绝不捆绑。</value>
+  </data>
+  <data name="ToolsClickToLaunch.Text" xml:space="preserve">
+    <value>点击启动。右键单击（或按 Shift+F10）可配置或卸载。</value>
+  </data>
+  <data name="ToolsConfigure.Text" xml:space="preserve">
+    <value>配置…</value>
+  </data>
+  <data name="ToolsEditThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>编辑此框架的设置（例如启用 UE4SS 控制台）</value>
+  </data>
+  <data name="ToolsFRAMEWORKS.Text" xml:space="preserve">
+    <value>框架</value>
+  </data>
+  <data name="ToolsHowToUse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>使用方法——点击查看游戏内按键和模组文件夹</value>
+  </data>
+  <data name="ToolsLOADERS.Text" xml:space="preserve">
+    <value>加载器</value>
+  </data>
+  <data name="ToolsLoaderClickToLaunch.Text" xml:space="preserve">
+    <value>点击启动。</value>
+  </data>
+  <data name="ToolsNoToolsYet.Text" xml:space="preserve">
+    <value>还没有工具。拖入 zip 即可安装，或点击 +。</value>
+  </data>
+  <data name="ToolsOpenTheDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在浏览器中打开下载页面</value>
+  </data>
+  <data name="ToolsRemoveThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>删除此框架——启动器会撤销它自己的安装</value>
+  </data>
+  <data name="ToolsTOOLS.Text" xml:space="preserve">
+    <value>工具</value>
+  </data>
+  <data name="Tools_LaunchVia" xml:space="preserve"><value>通过 {0} 启动</value></data>
+  <data name="Tools_HowToUseTitle" xml:space="preserve"><value>{0} 使用方法</value></data>
+  <data name="Tools_DocsLine" xml:space="preserve"><value>文档：{0}</value></data>
+  <data name="Tools_RemoveTitle" xml:space="preserve"><value>删除 {0}？</value></data>
+  <data name="Tools_RemoveBody_other" xml:space="preserve"><value>启动器会撤销它自己对 {1} 的安装：删除它添加到 {2} 的 {0} 个文件，并放回安装时被它替换的所有内容。需要它的模组在你重新安装之前将无法加载。游戏文件夹中的其他内容不会被改动。</value></data>
+  <data name="Tools_RemoveIt" xml:space="preserve"><value>删除</value></data>
+  <data name="Tools_KeepIt" xml:space="preserve"><value>保留</value></data>
+  <data name="Tools_EditWhichFile" xml:space="preserve"><value>要编辑 {0} 中的哪个设置文件？</value></data>
+  <data name="Tools_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Tools_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Tools_NoDataDir" xml:space="preserve"><value>没有可用的游戏数据文件夹——无法为 INI 历史创建快照。</value></data>
+  <data name="Tools_RunnableNotFound" xml:space="preserve"><value>找不到可运行文件：{0}。请使用“打开安装文件夹”手动找到该工具。</value></data>
+  <data name="Tools_FailedToStart" xml:space="preserve"><value>无法启动进程：{0}。</value></data>
+  <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回此游戏的模组</value>
+  </data>
+  <data name="NexusCatalogBack.Text" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="NexusCatalogMostDownloaded.Content" xml:space="preserve">
+    <value>下载最多</value>
+  </data>
+  <data name="NexusCatalogMostEndorsed.Content" xml:space="preserve">
+    <value>认可最多</value>
+  </data>
+  <data name="NexusCatalogRecentlyAdded.Content" xml:space="preserve">
+    <value>最近添加</value>
+  </data>
+  <data name="NexusCatalogRecentlyUpdated.Content" xml:space="preserve">
+    <value>最近更新</value>
+  </data>
+  <data name="NexusCatalogYouHaveAlready.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>你已在 Nexus 上下载过此模组</value>
+  </data>
+  <data name="NexusCatalogYouHaveEndorsed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>你已认可此模组</value>
+  </data>
+  <data name="NexusCatalogYouHaveThis.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>你有此模组，作者已发布较新的版本</value>
+  </data>
+  <data name="NexusCategoryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="NexusCategoryBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>将列表缩小到一个模组类别</value>
+  </data>
+  <data name="NexusLoadMoreButton.Content" xml:space="preserve">
+    <value>加载更多</value>
+  </data>
+  <data name="NexusLoadMoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>获取下一页结果</value>
+  </data>
+  <data name="NexusQueryBox.PlaceholderText" xml:space="preserve">
+    <value>搜索模组…</value>
+  </data>
+  <data name="NexusQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索模组</value>
+  </data>
+  <data name="NexusSearchButton.Content" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="NexusSortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="NexusSortBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>更改列表的排序方式</value>
+  </data>
+  <data name="NexusCatalogViewEndorsedBadge.Text" xml:space="preserve">
+    <value>♥ 已认可</value>
+  </data>
+  <data name="NexusCatalogViewEndorsedBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>你已认可此模组</value>
+  </data>
+  <data name="NexusCatalogViewGet.Content" xml:space="preserve">
+    <value>获取</value>
+  </data>
+  <data name="NexusCatalogViewGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在 Nexus 上打开此模组的页面以下载</value>
+  </data>
+  <data name="NexusCatalogViewInstalledBadge.Text" xml:space="preserve">
+    <value>已安装</value>
+  </data>
+  <data name="NexusCatalogViewInstalledBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>你已在 Nexus 上下载过此模组</value>
+  </data>
+  <data name="NexusCatalogViewUpdateBadge.Text" xml:space="preserve">
+    <value>有可用更新</value>
+  </data>
+  <data name="NexusCatalogViewUpdateBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>你有此模组，作者已发布较新的版本</value>
+  </data>
+  <data name="LibraryALLGAMES.Text" xml:space="preserve">
+    <value>全部游戏</value>
+  </data>
+  <data name="LibraryCheckReview.Content" xml:space="preserve">
+    <value>查看</value>
+  </data>
+  <data name="LibraryCheckReview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>查看游戏库检查的发现</value>
+  </data>
+  <data name="LibraryCheckRun.Content" xml:space="preserve">
+    <value>检查我的游戏库</value>
+  </data>
+  <data name="LibraryCheckRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>检查我的游戏库</value>
+  </data>
+  <data name="LibraryCheckRun.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>将你的游戏库与磁盘上的实际内容比对，并修复出现偏差的部分。</value>
+  </data>
+  <data name="LibraryCheckUndo.Content" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="LibraryCheckUndo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>撤销游戏库检查的修复</value>
+  </data>
+  <data name="LibraryJUMPBACKIN.Text" xml:space="preserve">
+    <value>继续游玩</value>
+  </data>
+  <data name="LibraryModLoadersDetected.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在此游戏的文件夹中检测到的模组加载器</value>
+  </data>
+  <data name="LibraryModdingThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>为在线游玩而给此游戏装模组，可能导致你的账号被封禁</value>
+  </data>
+  <data name="LibraryNoInstalledGames.Text" xml:space="preserve">
+    <value>这里也没有发现已安装的游戏。请使用顶部的“+ 游戏”，自己把 626 指向一款游戏。</value>
+  </data>
+  <data name="LibraryNotManagedBy.Text" xml:space="preserve">
+    <value>不受 626 管理</value>
+  </data>
+  <data name="LibraryOpenThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打开此游戏的模组</value>
+  </data>
+  <data name="LibraryPlay.Content" xml:space="preserve">
+    <value>开始游戏</value>
+  </data>
+  <data name="LibraryPlay.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>启动此游戏</value>
+  </data>
+  <data name="LibrarySearchBox.PlaceholderText" xml:space="preserve">
+    <value>搜索游戏…</value>
+  </data>
+  <data name="LibrarySearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>搜索游戏</value>
+  </data>
+  <data name="LibraryStartManaging.Content" xml:space="preserve">
+    <value>开始管理</value>
+  </data>
+  <data name="LibraryStartManaging.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>将此游戏添加到 626，这样你就能给它装模组</value>
+  </data>
+  <data name="LibraryYourLibraryIs.Text" xml:space="preserve">
+    <value>你的游戏库是空的</value>
+  </data>
+  <data name="LibraryBanRisk.Text" xml:space="preserve">
+    <value>封号风险</value>
+  </data>
+  <data name="LibraryBanRisk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>为在线游玩而给此游戏装模组，可能导致你的账号被封禁</value>
+  </data>
+  <data name="LibraryLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>在此游戏的文件夹中检测到的模组加载器</value>
+  </data>
+  <data name="LibraryPlayUnmanaged.Content" xml:space="preserve">
+    <value>开始游戏</value>
+  </data>
+  <data name="LibraryPlayUnmanaged.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>通过游戏所属的商店启动此游戏</value>
+  </data>
+  <data name="Library_PatchDayName" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="Library_RecencyUnknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Library_RecencyJustNow" xml:space="preserve"><value>刚刚</value></data>
+  <data name="Library_RecencyMinutes_other" xml:space="preserve"><value>{0} 分钟前</value></data>
+  <data name="Library_RecencyHours_other" xml:space="preserve"><value>{0} 小时前</value></data>
+  <data name="Library_RecencyDays_other" xml:space="preserve"><value>{0} 天前</value></data>
+  <data name="Library_RecencyMonths_other" xml:space="preserve"><value>{0} 个月前</value></data>
+  <data name="Library_RecencyYears_other" xml:space="preserve"><value>{0} 年前</value></data>
+  <data name="Library_PlayName" xml:space="preserve"><value>开始游戏：{0}</value></data>
+  <data name="Library_OpenName" xml:space="preserve"><value>打开 {0}</value></data>
+  <data name="Library_StartManagingName" xml:space="preserve"><value>开始管理 {0}</value></data>
+  <data name="Library_NoMods" xml:space="preserve"><value>无模组</value></data>
+  <data name="Library_ModState_other" xml:space="preserve"><value>{0} 个模组 · 已启用 {1} 个</value></data>
+  <data name="Library_TierCurated" xml:space="preserve"><value>精选</value></data>
+  <data name="Library_TierNexus" xml:space="preserve"><value>Nexus</value></data>
+  <data name="Library_TierUnknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Library_TierCuratedTip" xml:space="preserve"><value>626 有这款游戏的精选引擎配置——提供完整的按引擎模组工具。</value></data>
+  <data name="Library_TierNexusTip" xml:space="preserve"><value>没有精选引擎配置，但 Nexus 上有这款游戏——适用仅限 Nexus 的工具。</value></data>
+  <data name="Library_TierUnknownTip" xml:space="preserve"><value>没有精选引擎，也没有 Nexus 域名——仅支持基础的文件放入式管理。</value></data>
+  <data name="Library_UpdateBadge_other" xml:space="preserve"><value>{0} 个更新</value></data>
+  <data name="Library_UpdateBadgeTip_other" xml:space="preserve"><value>有 {0} 个模组可更新。打开游戏查看。</value></data>
+  <data name="Library_UpdatesEntry_other" xml:space="preserve"><value>{0} 个更新</value></data>
+  <data name="Library_UpdatesEntryTip_other" xml:space="preserve"><value>你的游戏库中有 {0} 个模组有较新版本。打开列表查看具体是哪些。</value></data>
+  <data name="Library_CheckNotice_other" xml:space="preserve"><value>626 发现你的游戏库中有 {0} 项需要修复。</value></data>
+  <data name="Library_CheckFixedSingle" xml:space="preserve"><value>626 已更正 1 款游戏：{0}</value></data>
+  <data name="Library_CheckFixed_other" xml:space="preserve"><value>626 已更正 {0} 款游戏：{1}。</value></data>
+  <data name="Library_QuietStoreMismatch" xml:space="preserve"><value>{0} 通过 Xbox 应用启动。</value></data>
+  <data name="Library_QuietManifestRelink" xml:space="preserve"><value>{0} 已关联到当前的游戏定义。</value></data>
+  <data name="Library_CheckMatches" xml:space="preserve"><value>你的游戏库与磁盘一致。</value></data>
+  <data name="Library_CheckFailed" xml:space="preserve"><value>无法检查游戏库</value></data>
+  <data name="Library_RemoveFailed" xml:space="preserve"><value>无法移除该游戏，未作任何更改</value></data>
+  <data name="GameSetupConsequencesHeading.Text" xml:space="preserve">
+    <value>保存后将会：</value>
+  </data>
+  <data name="GameSetupDeclaredLabel.Text" xml:space="preserve">
+    <value>设为在以下位置查找</value>
+  </data>
+  <data name="GameSetupEditExpander.Header" xml:space="preserve">
+    <value>编辑配置…</value>
+  </data>
+  <data name="GameSetupEngine.Text" xml:space="preserve">
+    <value>引擎</value>
+  </data>
+  <data name="GameSetupFileExtensionsComma.Text" xml:space="preserve">
+    <value>文件扩展名（以逗号分隔）</value>
+  </data>
+  <data name="GameSetupGAMESETUP.Text" xml:space="preserve">
+    <value>游戏 // 配置</value>
+  </data>
+  <data name="GameSetupGameFolder.Text" xml:space="preserve">
+    <value>游戏文件夹</value>
+  </data>
+  <data name="GameSetupGameName.Text" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="GameSetupGroupingRule.Text" xml:space="preserve">
+    <value>分组规则</value>
+  </data>
+  <data name="GameSetupLivingInLabel.Text" xml:space="preserve">
+    <value>实际所在位置</value>
+  </data>
+  <data name="GameSetupLoadedByLabel.Text" xml:space="preserve">
+    <value>由以下加载</value>
+  </data>
+  <data name="GameSetupModPathLabel.Text" xml:space="preserve">
+    <value>模组文件夹（相对于游戏文件夹）</value>
+  </data>
+  <data name="GameSetupModsFound.Text" xml:space="preserve">
+    <value>找到的模组</value>
+  </data>
+  <data name="GameSetupNotesHeading.Text" xml:space="preserve">
+    <value>另请注意：</value>
+  </data>
+  <data name="GameSetupRequiredLauncherRelative.Text" xml:space="preserve">
+    <value>必需的启动器（相对于游戏文件夹）</value>
+  </data>
+  <data name="GameSetupDialog.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="GameSetupDialog.PrimaryButtonText" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="GameSetupDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="GameSetupTitle.Text" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="GameSetupSteamAppID.Text" xml:space="preserve">
+    <value>Steam App ID</value>
+  </data>
+  <data name="SetupBrowseButton.Content" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="SetupEngineBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>引擎</value>
+  </data>
+  <data name="SetupExtensionsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>文件扩展名</value>
+  </data>
+  <data name="SetupFolderBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>游戏文件夹</value>
+  </data>
+  <data name="SetupGroupingBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>分组规则</value>
+  </data>
+  <data name="SetupLauncherBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>所需启动器</value>
+  </data>
+  <data name="SetupModLocationBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>使用哪个模组文件夹</value>
+  </data>
+  <data name="SetupModPathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>模组文件夹</value>
+  </data>
+  <data name="SetupNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="SetupSteamAppIdBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Steam App ID</value>
+  </data>
+  <data name="GameSetup_ModsNone" xml:space="preserve"><value>无。</value></data>
+  <data name="GameSetup_ModCount_other" xml:space="preserve"><value>{0} 个模组。</value></data>
+  <data name="GameSetup_TheGameFolder" xml:space="preserve"><value>游戏文件夹</value></data>
+  <data name="GameSetup_NoneDeclared" xml:space="preserve"><value>未声明。</value></data>
+  <data name="GameSetup_LocationAdded" xml:space="preserve"><value>{0}（由启动器添加，未声明）</value></data>
+  <data name="GameSetup_LocationAddedMissing" xml:space="preserve"><value>{0}（由启动器添加，未声明）（此文件夹不存在）</value></data>
+  <data name="GameSetup_LocationCorrected" xml:space="preserve"><value>{0}（已按游戏定义从 {1} 更正）</value></data>
+  <data name="GameSetup_LocationCorrectedMissing" xml:space="preserve"><value>{0}（已按游戏定义从 {1} 更正）（此文件夹不存在）</value></data>
+  <data name="GameSetup_LocationMissing" xml:space="preserve"><value>{0}（此文件夹不存在）</value></data>
+  <data name="GameSetup_ModPathLabelMany" xml:space="preserve"><value>模组文件夹（相对于游戏文件夹）：此游戏有 {0} 个模组文件夹，选择一个进行编辑</value></data>
+  <data name="GameSetup_LocationItem" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="GameSetup_LockIn" xml:space="preserve"><value>锁定你的 {0}，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_Update" xml:space="preserve"><value>更新 {0}</value></data>
+  <data name="GameSetup_UpdateFileExtensions" xml:space="preserve"><value>更新文件扩展名</value></data>
+  <data name="GameSetup_UpdateGroupingRule" xml:space="preserve"><value>更新分组规则</value></data>
+  <data name="GameSetup_UpdateModFolder" xml:space="preserve"><value>更新模组文件夹</value></data>
+  <data name="GameSetup_UpdateGameFolder" xml:space="preserve"><value>更新游戏文件夹</value></data>
+  <data name="GameSetup_UpdateGameName" xml:space="preserve"><value>更新游戏名称</value></data>
+  <data name="GameSetup_UpdateEngine" xml:space="preserve"><value>更新引擎</value></data>
+  <data name="GameSetup_UpdateSteamAppId" xml:space="preserve"><value>更新 Steam App ID</value></data>
+  <data name="GameSetup_UpdateRequiredLauncher" xml:space="preserve"><value>更新必需的启动器</value></data>
+  <data name="GameSetup_LockInFileExtensions" xml:space="preserve"><value>锁定你的文件扩展名，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInGroupingRule" xml:space="preserve"><value>锁定你的分组规则，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInModFolder" xml:space="preserve"><value>锁定你的模组文件夹，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInGameFolder" xml:space="preserve"><value>锁定你的游戏文件夹，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInGameName" xml:space="preserve"><value>锁定你的游戏名称，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInEngine" xml:space="preserve"><value>锁定你的引擎，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInSteamAppId" xml:space="preserve"><value>锁定你的 Steam App ID，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_LockInRequiredLauncher" xml:space="preserve"><value>锁定你的必需启动器，这样今后的定义更新就不会改动它</value></data>
+  <data name="GameSetup_MoveData_other" xml:space="preserve"><value>询问是否从 {1} 移动此游戏的启动器数据（{0} 个文件）</value></data>
+  <data name="AddGameDialog.CloseButtonText" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="AddGameDialog.PrimaryButtonText" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="AddGameDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>添加游戏</value>
+  </data>
+  <data name="AddGameAddAGame.Text" xml:space="preserve">
+    <value>添加游戏</value>
+  </data>
+  <data name="AddGameAiExpander.Header" xml:space="preserve">
+    <value>用 AI 添加</value>
+  </data>
+  <data name="AddGameBatchExpander.Header" xml:space="preserve">
+    <value>从 Steam 批量添加（多款游戏）</value>
+  </data>
+  <data name="AddGameCheckTheGames.Text" xml:space="preserve">
+    <value>勾选要添加的游戏，引擎、文件夹和存档会自动检测。然后点击“添加”。</value>
+  </data>
+  <data name="AddGameEngineHint.Text" xml:space="preserve">
+    <value>已从游戏文件夹自动检测，如有错误请更改。</value>
+  </data>
+  <data name="AddGameErrorText.Text" xml:space="preserve">
+    <value>名称、游戏文件夹和引擎为必填项。</value>
+  </data>
+  <data name="AddGameLIBRARYADDGAME.Text" xml:space="preserve">
+    <value>游戏库 // 添加游戏</value>
+  </data>
+  <data name="AddGameOrAddOne.Text" xml:space="preserve">
+    <value>或手动添加一款</value>
+  </data>
+  <data name="AddGamePickTheSteam.Text" xml:space="preserve">
+    <value>选择要接入的 Steam 游戏，把批量提示词复制到你的智能体中，将返回的 JSON 数组粘贴回来，然后点击“全部应用”。通过校验的定义会在点击“添加”时登记，其余的会被跳过。</value>
+  </data>
+  <data name="AddGameQuickAddFrom.Text" xml:space="preserve">
+    <value>从 Steam 快速添加</value>
+  </data>
+  <data name="AddGameSteamEmptyNote.Text" xml:space="preserve">
+    <value>未检测到已安装的 Steam 游戏。</value>
+  </data>
+  <data name="AddGameSteamSetupHeader.Text" xml:space="preserve">
+    <value>配置（未检测到引擎）</value>
+  </data>
+  <data name="AddGameTypeTheGame.Text" xml:space="preserve">
+    <value>输入游戏名称，把提示词复制到任意 AI 聊天中，粘贴它返回的 JSON，然后点击“应用定义”来预填向导。</value>
+  </data>
+  <data name="AiGameNameBox.Header" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="AiGameNameBox.PlaceholderText" xml:space="preserve">
+    <value>例如 Elden Ring</value>
+  </data>
+  <data name="AiJsonBox.Header" xml:space="preserve">
+    <value>粘贴的 JSON</value>
+  </data>
+  <data name="AiJsonBox.PlaceholderText" xml:space="preserve">
+    <value>粘贴智能体返回的 JSON</value>
+  </data>
+  <data name="ApplyBatchButton.Content" xml:space="preserve">
+    <value>全部应用</value>
+  </data>
+  <data name="ApplyProfileButton.Content" xml:space="preserve">
+    <value>应用定义</value>
+  </data>
+  <data name="BatchJsonBox.Header" xml:space="preserve">
+    <value>粘贴的 JSON 数组</value>
+  </data>
+  <data name="BatchJsonBox.PlaceholderText" xml:space="preserve">
+    <value>粘贴智能体返回的 JSON 数组</value>
+  </data>
+  <data name="BrowseButton.Content" xml:space="preserve">
+    <value>浏览</value>
+  </data>
+  <data name="CopyBatchPromptButton.Content" xml:space="preserve">
+    <value>复制批量提示词</value>
+  </data>
+  <data name="CopyProfilePromptButton.Content" xml:space="preserve">
+    <value>复制提示词</value>
+  </data>
+  <data name="EngineBox.Header" xml:space="preserve">
+    <value>引擎</value>
+  </data>
+  <data name="EngineBox.PlaceholderText" xml:space="preserve">
+    <value>选择引擎…</value>
+  </data>
+  <data name="FolderBox.Header" xml:space="preserve">
+    <value>游戏文件夹</value>
+  </data>
+  <data name="FolderBox.PlaceholderText" xml:space="preserve">
+    <value>C:\...\steamapps\common\YourGame</value>
+  </data>
+  <data name="GameNameBox.Header" xml:space="preserve">
+    <value>游戏名称</value>
+  </data>
+  <data name="GameNameBox.PlaceholderText" xml:space="preserve">
+    <value>例如 Windrose</value>
+  </data>
+  <data name="ModPathBox.Header" xml:space="preserve">
+    <value>模组文件夹（相对于游戏文件夹）</value>
+  </data>
+  <data name="PopularGamesBox.Header" xml:space="preserve">
+    <value>精选游戏（可选）</value>
+  </data>
+  <data name="PopularGamesBox.PlaceholderText" xml:space="preserve">
+    <value>选一个，自动填入已知信息</value>
+  </data>
+  <data name="RequestGameLink.Content" xml:space="preserve">
+    <value>找不到引擎？请求添加此游戏</value>
+  </data>
+  <data name="RequiredLauncherBox.Header" xml:space="preserve">
+    <value>所需启动器（相对路径的 exe，可选）</value>
+  </data>
+  <data name="SaveRootBox.Header" xml:space="preserve">
+    <value>存档根目录（可选）</value>
+  </data>
+  <data name="SaveRootBox.PlaceholderText" xml:space="preserve">
+    <value>存档所在位置</value>
+  </data>
+  <data name="SaveSubPathBox.Header" xml:space="preserve">
+    <value>存档子文件夹（相对于存档根目录，可选）</value>
+  </data>
+  <data name="SteamAppIdBox.Header" xml:space="preserve">
+    <value>Steam App ID（可选——可启用“启动”）</value>
+  </data>
+  <data name="SteamFilterBox.PlaceholderText" xml:space="preserve">
+    <value>筛选检测到的游戏…</value>
+  </data>
+  <data name="SteamFilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>筛选检测到的游戏</value>
+  </data>
+  <data name="SteamFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>缩小检测到的列表范围——筛选时已勾选的游戏仍保持勾选</value>
+  </data>
+  <data name="SteamGamesList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>检测到的游戏</value>
+  </data>
+  <data name="SteamSetupButton.Content" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="AddGame_SteamRowDisplay" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="AddGame_PromptCopied" xml:space="preserve"><value>提示词已复制。请在你的智能体中运行，然后把 JSON 粘贴回这里。</value></data>
+  <data name="AddGame_ProfileApplied" xml:space="preserve"><value>定义已应用。{0}</value></data>
+  <data name="AddGame_PickOneFirst" xml:space="preserve"><value>请先至少选择一款 Steam 游戏。</value></data>
+  <data name="AddGame_BatchPromptCopied_other" xml:space="preserve"><value>已复制 {0} 款游戏的批量提示词。运行后把数组粘贴回来，然后点击“全部应用”。</value></data>
+  <data name="AddGame_EmptyArray" xml:space="preserve"><value>数组为空，没有可应用的内容。</value></data>
+  <data name="AddGame_BatchRowNumber" xml:space="preserve"><value>#{0}</value></data>
+  <data name="AddGame_BatchSkipped" xml:space="preserve"><value>已跳过  {0}</value></data>
+  <data name="AddGame_BatchNeedsFolder" xml:space="preserve"><value>需要文件夹  {0}</value></data>
+  <data name="AddGame_BatchNoFolder" xml:space="preserve"><value>无法解析安装文件夹。{0}</value></data>
+  <data name="AddGame_BatchReady" xml:space="preserve"><value>就绪  {0}</value></data>
+  <data name="AddGame_BatchSummary" xml:space="preserve"><value>{1} 款游戏中有 {0} 款可以登记。点击“添加”提交；取消则放弃。</value></data>
+  <data name="AddGame_CheckPass" xml:space="preserve"><value>通过 {0}</value></data>
+  <data name="AddGame_CheckWarn" xml:space="preserve"><value>! {0}</value></data>
+  <data name="AddGame_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="AddGame_Adding" xml:space="preserve"><value>正在添加：{0}</value></data>
+  <data name="AddGame_AddGames_other" xml:space="preserve"><value>添加 {0} 款游戏</value></data>
+  <data name="AutoBackupCheck.Content" xml:space="preserve">
+    <value>启动前自动备份</value>
+  </data>
+  <data name="AutoBackupCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>每次点击“开始游戏”时自动为存档创建快照（较早的自动快照会被清理，你命名的备份会保留）。</value>
+  </data>
+  <data name="BackupNowButton.Content" xml:space="preserve">
+    <value>立即备份</value>
+  </data>
+  <data name="ChangeSaveFolderButton.Content" xml:space="preserve">
+    <value>更改…</value>
+  </data>
+  <data name="CharacterList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="KeepCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>要保留的快照数量</value>
+  </data>
+  <data name="KeepCountBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>清理最旧的快照之前，要保留多少个自动快照。你命名的备份永远不会被清理。</value>
+  </data>
+  <data name="OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开存档文件夹</value>
+  </data>
+  <data name="OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在资源管理器中打开存档文件夹</value>
+  </data>
+  <data name="SaveBundleExportButton.Content" xml:space="preserve">
+    <value>转移到另一台电脑…</value>
+  </data>
+  <data name="SaveBundleExportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>把此存档和制作它时所用的模组列表打包成一个文件</value>
+  </data>
+  <data name="SaveBundleImportButton.Content" xml:space="preserve">
+    <value>导入存档…</value>
+  </data>
+  <data name="SaveBundleImportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>恢复在另一台电脑上打包的存档</value>
+  </data>
+  <data name="SaveFileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>存档文件</value>
+  </data>
+  <data name="SaveModList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>已安装的存档模组</value>
+  </data>
+  <data name="SavesBackUp.Content" xml:space="preserve">
+    <value>备份</value>
+  </data>
+  <data name="SavesBackUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>仅为此世界创建快照</value>
+  </data>
+  <data name="SavesCharacters.Text" xml:space="preserve">
+    <value>角色</value>
+  </data>
+  <data name="SavesCharactersEmpty.Text" xml:space="preserve">
+    <value>这里没有可编辑的角色。如果文件夹没错，说明尚不支持逐项列出此游戏的存档格式。</value>
+  </data>
+  <data name="SavesCloneTo.Content" xml:space="preserve">
+    <value>克隆到…</value>
+  </data>
+  <data name="SavesCloneTo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>把此存档复制为另一种类型：安全，绝不覆盖</value>
+  </data>
+  <data name="SavesDialog.CloseButtonText" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="SavesDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>存档快照</value>
+  </data>
+  <data name="SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>删除快照</value>
+  </data>
+  <data name="SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>删除快照</value>
+  </data>
+  <data name="SavesDuplicate.Content" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="SavesDuplicate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>复制这个世界，你可以在副本上随意尝试。</value>
+  </data>
+  <data name="SavesEdit.Content" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="SavesEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>编辑属性、卢恩、名称，应用前会先创建快照。</value>
+  </data>
+  <data name="SavesEmptyText.Text" xml:space="preserve">
+    <value>还没有快照。点击“立即备份”来创建一个。</value>
+  </data>
+  <data name="SavesFolderBox.Header" xml:space="preserve">
+    <value>存档文件夹</value>
+  </data>
+  <data name="SavesFolderBox.PlaceholderText" xml:space="preserve">
+    <value>设置游戏的存档文件夹以启用快照</value>
+  </data>
+  <data name="SavesInstalledSaveMods.Text" xml:space="preserve">
+    <value>已安装的存档模组</value>
+  </data>
+  <data name="SavesKeep.Text" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="SavesMADEWITHMODS.Text" xml:space="preserve">
+    <value>使用了模组</value>
+  </data>
+  <data name="SavesRemoveSaveMod.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>从存档目录中移除，会先创建快照。</value>
+  </data>
+  <data name="SavesRename.Content" xml:space="preserve">
+    <value>重命名</value>
+  </data>
+  <data name="SavesReset.Content" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="SavesReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>用保留的源 zip 重新安装，会先创建快照。</value>
+  </data>
+  <data name="SavesRestore.Content" xml:space="preserve">
+    <value>恢复…</value>
+  </data>
+  <data name="SavesRestore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>从这个世界自己的快照中恢复。</value>
+  </data>
+  <data name="SavesRestoreOneType.Content" xml:space="preserve">
+    <value>恢复单个类型</value>
+  </data>
+  <data name="SavesRestoreOneType.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>只从这个快照中恢复一种存档类型。</value>
+  </data>
+  <data name="SavesRestoreTakesA.Text" xml:space="preserve">
+    <value>恢复前会先为你当前的存档创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="SavesSAVESSNAPSHOTGUARDED.Text" xml:space="preserve">
+    <value>存档 // 有快照保护</value>
+  </data>
+  <data name="SavesSaveFilesHeading.Text" xml:space="preserve">
+    <value>存档文件</value>
+  </data>
+  <data name="SavesSaveModEmpty.Text" xml:space="preserve">
+    <value>没有已安装的存档模组。把世界的 zip 拖进来即可安装。</value>
+  </data>
+  <data name="SavesSaveOfferAskAgain.Content" xml:space="preserve">
+    <value>再次提示</value>
+  </data>
+  <data name="SavesSaveOfferAskAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>再次提示</value>
+  </data>
+  <data name="SavesSaveSnapshots.Text" xml:space="preserve">
+    <value>存档快照</value>
+  </data>
+  <data name="SavesShare.Content" xml:space="preserve">
+    <value>分享…</value>
+  </data>
+  <data name="SavesShare.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>打包这个世界（不含你的角色），以便分享给别人。</value>
+  </data>
+  <data name="SavesSnapshots.Text" xml:space="preserve">
+    <value>快照</value>
+  </data>
+  <data name="SavesWorldsHeading.Text" xml:space="preserve">
+    <value>世界</value>
+  </data>
+  <data name="SnapshotLabelBox.Header" xml:space="preserve">
+    <value>标签（可选）</value>
+  </data>
+  <data name="SnapshotLabelBox.PlaceholderText" xml:space="preserve">
+    <value>例如：突袭之前</value>
+  </data>
+  <data name="SnapshotList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>快照</value>
+  </data>
+  <data name="WorldList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>世界</value>
+  </data>
+  <data name="SavesRestoreSnapshot.Content" xml:space="preserve">
+    <value>恢复</value>
+  </data>
+  <data name="Saves_WhyNotInGameOwnSave" xml:space="preserve">
+    <value>自上次命名以来，Palworld 重新保存过这个世界，它自己的名称副本已变成启动器无法修改的形式。游戏内仍会正常显示。你在这里输入的名称只属于启动器。</value>
+  </data>
+  <data name="Saves_WhyNotInGameHosted" xml:space="preserve">
+    <value>这个世界没有自己的存档，它托管在别人的电脑上。你在这里输入的名称只属于启动器，Palworld 看不到。</value>
+  </data>
+  <data name="Saves_ShareWorldName" xml:space="preserve">
+    <value>分享世界 {0}</value>
+  </data>
+  <data name="Saves_RenameWorldName" xml:space="preserve">
+    <value>重命名世界 {0}</value>
+  </data>
+  <data name="Saves_DuplicateWorldName" xml:space="preserve">
+    <value>复制世界 {0}</value>
+  </data>
+  <data name="Saves_BackUpWorldName" xml:space="preserve">
+    <value>备份世界 {0}</value>
+  </data>
+  <data name="Saves_RestoreWorldName" xml:space="preserve">
+    <value>恢复世界 {0}</value>
+  </data>
+  <data name="Saves_CloneName" xml:space="preserve">
+    <value>将 {0} 克隆为其他类型</value>
+  </data>
+  <data name="Saves_ResetName" xml:space="preserve">
+    <value>重置 {0}</value>
+  </data>
+  <data name="Saves_RemoveName" xml:space="preserve">
+    <value>移除 {0}</value>
+  </data>
+  <data name="Saves_SaveModSubjectWorld" xml:space="preserve">
+    <value>{0}（世界 {1}）</value>
+  </data>
+  <data name="Saves_EditName" xml:space="preserve">
+    <value>编辑 {0}</value>
+  </data>
+  <data name="Saves_SaveFolderReady" xml:space="preserve">
+    <value>存档文件夹已就绪。</value>
+  </data>
+  <data name="Saves_Unlabeled" xml:space="preserve">
+    <value>（无标签）</value>
+  </data>
+  <data name="Saves_SnapshotAuto" xml:space="preserve">
+    <value>自动 · {0}</value>
+  </data>
+  <data name="Saves_SnapshotDetail" xml:space="preserve">
+    <value>{0:g}  ·  {1}</value>
+  </data>
+  <data name="Saves_SaveOfferDismissed" xml:space="preserve">
+    <value>你的 {0} 存档为空时，626 不会再提示复制存档。你选择了不再询问。</value>
+  </data>
+  <data name="Saves_OfferAgain" xml:space="preserve">
+    <value>下次启动游戏时如果存档为空，626 会再次提示。</value>
+  </data>
+  <data name="Saves_FileCount_other" xml:space="preserve">
+    <value>{0} 个文件</value>
+  </data>
+  <data name="Saves_ModCount_other" xml:space="preserve">
+    <value>{0} 个模组</value>
+  </data>
+  <data name="Saves_WorldDetail" xml:space="preserve">
+    <value>上次游玩：{0:yyyy-MM-dd HH:mm}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_CloneReplace" xml:space="preserve">
+    <value>替换 {0}（先创建快照）</value>
+  </data>
+  <data name="Saves_CloneTo" xml:space="preserve">
+    <value>克隆为 {0}</value>
+  </data>
+  <data name="Saves_NoOtherTypes" xml:space="preserve">
+    <value>没有其他存档类型</value>
+  </data>
+  <data name="Saves_SetFolderFirst" xml:space="preserve">
+    <value>请先设置存档文件夹。</value>
+  </data>
+  <data name="Saves_SnapshottedReplaced" xml:space="preserve">
+    <value>已创建快照并替换 → {0}。</value>
+  </data>
+  <data name="Saves_Cloned" xml:space="preserve">
+    <value>已将 {0} 克隆为 {1}。你的原件没有被改动。</value>
+  </data>
+  <data name="Saves_SaveModDetail" xml:space="preserve">
+    <value>{0:g}  ·  世界 {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_NoCharacters" xml:space="preserve">
+    <value>这个文件夹中没有找到已保存的角色。</value>
+  </data>
+  <data name="Saves_ReadFromMetadata" xml:space="preserve">
+    <value>读取自游戏自己的存档元数据。这里不会写入任何内容。</value>
+  </data>
+  <data name="Saves_CharacterHeadline" xml:space="preserve">
+    <value>{0}  ·  {1}</value>
+  </data>
+  <data name="Saves_CharacterDetail_other" xml:space="preserve">
+    <value>等级 {1}  ·  {0:N0} 卢恩  ·  {2}</value>
+  </data>
+  <data name="Saves_ReadFailed" xml:space="preserve">
+    <value>无法读取 {0}：{1}</value>
+  </data>
+  <data name="Saves_ReadNone" xml:space="preserve">
+    <value>无法读取任何存档，第一个错误：{0}</value>
+  </data>
+  <data name="Saves_ScannedNoSlots_other" xml:space="preserve">
+    <value>已扫描 {0} 个存档文件，没有找到可编辑的角色栏位。当 MD5 不匹配或所有属性都为零时，栏位会被跳过。</value>
+  </data>
+  <data name="Saves_CharactersNotItemized" xml:space="preserve">
+    <value>这里没有可编辑的角色。如果文件夹没选错，说明这款游戏的存档格式还不支持逐项列出。</value>
+  </data>
+  <data name="Saves_ReadError" xml:space="preserve">
+    <value>存档读取错误：{0}</value>
+  </data>
+  <data name="Saves_EditorCredit" xml:space="preserve">
+    <value>存档格式的支持基于社区的逆向工程，致谢名单见“设置 → 关于”。</value>
+  </data>
+  <data name="Saves_PromptFailed" xml:space="preserve">
+    <value>无法打开反作弊提示：{0}。没有写入任何内容。</value>
+  </data>
+  <data name="Saves_NothingWritten" xml:space="preserve">
+    <value>没有写入任何内容。</value>
+  </data>
+  <data name="Saves_EditorOpenFailed" xml:space="preserve">
+    <value>无法打开编辑器：{0}</value>
+  </data>
+  <data name="Saves_NameLength" xml:space="preserve">
+    <value>名称必须为 1 至 16 个字符。本次编辑未应用。</value>
+  </data>
+  <data name="Saves_Edited" xml:space="preserve">
+    <value>已将“{0}”编辑为“{1}”。已创建快照：{2}。</value>
+  </data>
+  <data name="Saves_ZipGone" xml:space="preserve">
+    <value>无法重置 {0}：安装它时用的 zip 已不存在。没有做任何改动。</value>
+  </data>
+  <data name="Saves_SaveModReset" xml:space="preserve">
+    <value>已重置 {0}。{1}</value>
+  </data>
+  <data name="Saves_SaveModRemoved" xml:space="preserve">
+    <value>已移除 {0}。{1}</value>
+  </data>
+  <data name="Saves_SnapshottedFirst" xml:space="preserve">
+    <value>之前的状态已先创建快照。</value>
+  </data>
+  <data name="Saves_GameHoldsWorld" xml:space="preserve">
+    <value>游戏那边也保存着这个世界（{0}）；如果重置后游戏内没有变化，请也在游戏内删除这个世界。</value>
+  </data>
+  <data name="Saves_RestoringOff" xml:space="preserve">
+    <value>这款游戏已关闭恢复功能</value>
+  </data>
+  <data name="Saves_RestoreOnly" xml:space="preserve">
+    <value>只恢复 {0}</value>
+  </data>
+  <data name="Saves_NoTypedSaves" xml:space="preserve">
+    <value>这个快照中没有分类型的存档</value>
+  </data>
+  <data name="Saves_RestoredType" xml:space="preserve">
+    <value>已恢复该存档类型。你之前的状态已先创建快照。</value>
+  </data>
+  <data name="Saves_SnapshotSaved" xml:space="preserve">
+    <value>快照已保存：{0}</value>
+  </data>
+  <data name="Saves_RestoreConfirmTitle" xml:space="preserve">
+    <value>用这个快照替换你的存档？</value>
+  </data>
+  <data name="Saves_RestoreConfirmHead" xml:space="preserve">
+    <value>存档文件夹中的所有内容都会被替换：{0}。</value>
+  </data>
+  <data name="Saves_RestoreConfirmBody" xml:space="preserve">
+    <value>你当前的存档会先创建快照，标记为“before-restore”，所以这一步可以撤销。</value>
+  </data>
+  <data name="Saves_Replace" xml:space="preserve">
+    <value>替换</value>
+  </data>
+  <data name="Saves_Restored" xml:space="preserve">
+    <value>已恢复。你之前的存档已先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Saves_EmptySaveFolder" xml:space="preserve">
+    <value>空的存档文件夹</value>
+  </data>
+  <data name="Saves_BundleTypeName" xml:space="preserve">
+    <value>626 存档包</value>
+  </data>
+  <data name="Saves_Packing" xml:space="preserve">
+    <value>正在打包…</value>
+  </data>
+  <data name="Saves_SignInLeftOut_other" xml:space="preserve">
+    <value>已排除 {0} 个登录文件，它们是账号令牌，不是存档数据。</value>
+  </data>
+  <data name="Saves_Packed" xml:space="preserve">
+    <value>已打包 {0}（{1}）和 {2}。</value>
+  </data>
+  <data name="Saves_NotABundle" xml:space="preserve">
+    <value>这个文件不是存档包。没有做任何改动。</value>
+  </data>
+  <data name="Saves_ImportTitle" xml:space="preserve">
+    <value>替换这款游戏的存档？</value>
+  </data>
+  <data name="Saves_ImportDetail" xml:space="preserve">
+    <value>{0}（{1}）。存档文件夹中的所有内容都会被替换，你当前的存档会先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_ImportDetailPacked" xml:space="preserve">
+    <value>{0}（{1}），打包于 {2:yyyy-MM-dd HH:mm}。存档文件夹中的所有内容都会被替换，你当前的存档会先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_ReplaceMySaves" xml:space="preserve">
+    <value>替换我的存档</value>
+  </data>
+  <data name="Saves_CloseFirstOverwrite" xml:space="preserve">
+    <value>请先关闭 {0}，否则它会在退出时覆盖这个存档。</value>
+  </data>
+  <data name="Saves_BroughtIn" xml:space="preserve">
+    <value>已导入存档。你之前的存档已先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_ModsAllInstalled" xml:space="preserve">
+    <value>制作时使用了 {0}，你已全部安装。</value>
+  </data>
+  <data name="Saves_ModsBuiltWith" xml:space="preserve">
+    <value>制作时使用了 {0}。</value>
+  </data>
+  <data name="Saves_ModsNotInstalled_other" xml:space="preserve">
+    <value>其中 {0} 个没有在这里安装。存档仍然可以加载，但在你添加它们之前，部分内容可能无法正常工作。</value>
+  </data>
+  <data name="Saves_AndMore_other" xml:space="preserve">
+    <value>还有 {0} 项。</value>
+  </data>
+  <data name="Saves_GetOnNexus" xml:space="preserve">
+    <value>在 Nexus 上获取 {0}</value>
+  </data>
+  <data name="Saves_SharePacked" xml:space="preserve">
+    <value>已打包 {0} 用于分享：{1}（{2}）。你的角色已被排除（{3}），所以加载它的人会以他们自己的身份进入你的世界。</value>
+  </data>
+  <data name="Saves_NameThisWorld" xml:space="preserve">
+    <value>给这个世界起名</value>
+  </data>
+  <data name="Saves_RenamePlaceholder" xml:space="preserve">
+    <value>例如：山脊基地</value>
+  </data>
+  <data name="Saves_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Saves_RenameBlurb" xml:space="preserve">
+    <value>这是 Palworld 显示的名称。存档在一块固定大小的空间中保存名称，所以新名称必须放得下，而且 Palworld 自己的设置界面完全不允许修改它。正好占满这块空间的名称，才是之后仍可修改的名称。</value>
+  </data>
+  <data name="Saves_BudgetUsed_other" xml:space="preserve">
+    <value>{0} 字节中已用 {1} 字节</value>
+  </data>
+  <data name="Saves_BudgetOver_other" xml:space="preserve">
+    <value>{0} 字节中已用 {1} 字节，超出存档可容纳的长度</value>
+  </data>
+  <data name="Saves_ClosePalworldRename" xml:space="preserve">
+    <value>请先关闭 Palworld，它正占用着这个世界，退出时会撤销这次改动。</value>
+  </data>
+  <data name="Saves_Renamed" xml:space="preserve">
+    <value>已重命名为“{0}”。Palworld 中也会显示这个名称。</value>
+  </data>
+  <data name="Saves_Named" xml:space="preserve">
+    <value>已在这里命名为“{0}”。Palworld 看不到这个名称。</value>
+  </data>
+  <data name="Saves_CopyOf" xml:space="preserve">
+    <value>{0} 的副本</value>
+  </data>
+  <data name="Saves_Duplicate" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Saves_DuplicateTitle" xml:space="preserve">
+    <value>复制 {0}</value>
+  </data>
+  <data name="Saves_DuplicateBlurb" xml:space="preserve">
+    <value>副本是一个完全独立的世界，你可以随意游玩或折腾，不会影响这个世界。现在就给它起个不同的名字：Palworld 会同时显示两个世界，两个世界同名，正是人们删错东西的原因。</value>
+  </data>
+  <data name="Saves_DuplicateBlurbHosted" xml:space="preserve">
+    <value>副本是一个独立的世界。{0}</value>
+  </data>
+  <data name="Saves_ClosePalworldDuplicate" xml:space="preserve">
+    <value>请先关闭 Palworld，否则它会在退出时撤销新建的世界。</value>
+  </data>
+  <data name="Saves_Duplicated" xml:space="preserve">
+    <value>已复制。“{0}”现在是一个独立的世界，{1} 没有被改动。</value>
+  </data>
+  <data name="Saves_BackedUp" xml:space="preserve">
+    <value>已备份 {0}，大小 {1}。</value>
+  </data>
+  <data name="Saves_ReplaceWorldTitle" xml:space="preserve">
+    <value>替换 {0}？</value>
+  </data>
+  <data name="Saves_ReplaceWorldBody" xml:space="preserve">
+    <value>这个世界中的所有内容都会被替换。你的其他世界不受影响，这个世界会先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_WorldSnapshotLabeled" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm}  ·  {1}  ·  {2}</value>
+  </data>
+  <data name="Saves_WorldSnapshot" xml:space="preserve">
+    <value>{0:yyyy-MM-dd HH:mm}  ·  {1}</value>
+  </data>
+  <data name="Saves_WorldRestored" xml:space="preserve">
+    <value>已恢复 {0}。它之前的状态已先创建快照，标记为“before-restore”。</value>
+  </data>
+  <data name="Saves_DeleteConfirmTitle" xml:space="preserve">
+    <value>删除这个快照？</value>
+  </data>
+  <data name="Saves_DeleteConfirmHead" xml:space="preserve">
+    <value>{0}  -  {1}</value>
+  </data>
+  <data name="Saves_DeleteConfirmBody" xml:space="preserve">
+    <value>这个快照删除后就永久消失了；快照是启动器保留的唯一副本。</value>
+  </data>
+  <data name="Saves_DeleteIt" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Saves_Deleted" xml:space="preserve">
+    <value>已删除 {0}。</value>
+  </data>
+  <data name="AddGameButton.Content" xml:space="preserve">
+    <value>+ 游戏</value>
+  </data>
+  <data name="AddModsButton.Content" xml:space="preserve">
+    <value>+ 添加模组</value>
+  </data>
+  <data name="AddModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>添加模组压缩包或文件夹（Ctrl+O）</value>
+  </data>
+  <data name="ApplyOrderButton.Content" xml:space="preserve">
+    <value>应用顺序</value>
+  </data>
+  <data name="CancelOrderButton.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="DisableAllButton.Content" xml:space="preserve">
+    <value>全部停用</value>
+  </data>
+  <data name="EnableAllButton.Content" xml:space="preserve">
+    <value>全部启用</value>
+  </data>
+  <data name="FindModsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>在浏览器中查找模组</value>
+  </data>
+  <data name="FindModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在浏览器中打开 Nexus Mods 或 CurseForge，并搜索当前游戏</value>
+  </data>
+  <data name="GameOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>游戏选项</value>
+  </data>
+  <data name="GameOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>游戏选项：查找模组、获取元数据、生成主题等</value>
+  </data>
+  <data name="GamePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>当前游戏</value>
+  </data>
+  <data name="GamePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>切换游戏</value>
+  </data>
+  <data name="GameStateStrip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>关于此游戏的当前状况</value>
+  </data>
+  <data name="GroupModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>为模组列表分组</value>
+  </data>
+  <data name="GroupModeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>为模组列表分组</value>
+  </data>
+  <data name="HomeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>首页</value>
+  </data>
+  <data name="HomeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>返回你的游戏库</value>
+  </data>
+  <data name="LaunchSplitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>点击即可运行当前显示的启动目标；打开菜单可在带模组、原版或其他启动器之间切换</value>
+  </data>
+  <data name="LoadoutAllSegment.Content" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="LoadoutAllSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>显示所有模组（Ctrl+1）</value>
+  </data>
+  <data name="LoadoutMpSegment.Content" xml:space="preserve">
+    <value>多人</value>
+  </data>
+  <data name="LoadoutMpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>仅显示标记为多人安全的模组（Ctrl+2）</value>
+  </data>
+  <data name="LoadoutSpSegment.Content" xml:space="preserve">
+    <value>单人</value>
+  </data>
+  <data name="LoadoutSpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>仅显示单人模组（Ctrl+3）</value>
+  </data>
+  <data name="Main626ModLauncher.Text" xml:space="preserve">
+    <value>626 Mod Launcher</value>
+  </data>
+  <data name="MainActiveVariantOf.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>此模组当前使用的变体。点击同组中的另一个变体即可切换。</value>
+  </data>
+  <data name="MainAdvanced.Text" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="MainAutoClear.Text" xml:space="preserve">
+    <value>自动（清除）</value>
+  </data>
+  <data name="MainConfig.Text" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="MainConfigCockpitEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>配置面板——编辑设置，查看按键绑定与命令</value>
+  </data>
+  <data name="MainDonate.Content" xml:space="preserve">
+    <value>捐赠</value>
+  </data>
+  <data name="MainEditINIFiles.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>编辑此模组中的 INI 文件（保存前会创建快照）</value>
+  </data>
+  <data name="MainEndorse.Text" xml:space="preserve">
+    <value>认可</value>
+  </data>
+  <data name="MainFindModsIn.Text" xml:space="preserve">
+    <value>在浏览器中查找模组</value>
+  </data>
+  <data name="MainGAMEFILE.Text" xml:space="preserve">
+    <value>游戏文件</value>
+  </data>
+  <data name="MainGROUPBY.Text" xml:space="preserve">
+    <value>分组方式</value>
+  </data>
+  <data name="MainINI.Text" xml:space="preserve">
+    <value>INI</value>
+  </data>
+  <data name="MainLoadOrderDrag.Text" xml:space="preserve">
+    <value>加载顺序——拖动行或输入位置。</value>
+  </data>
+  <data name="MainMANAGE.Text" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="MainMODS.Text" xml:space="preserve">
+    <value>模组</value>
+  </data>
+  <data name="MainManagedByAnother.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>由其他模组工具管理——在此仅可查看</value>
+  </data>
+  <data name="MainMarkMPRisky.Text" xml:space="preserve">
+    <value>标记为多人有风险</value>
+  </data>
+  <data name="MainMarkMPSafe.Text" xml:space="preserve">
+    <value>标记为多人安全</value>
+  </data>
+  <data name="MainMarkSPOnly.Text" xml:space="preserve">
+    <value>标记为仅限单人</value>
+  </data>
+  <data name="MainMatchToA.Text" xml:space="preserve">
+    <value>匹配到模组…</value>
+  </data>
+  <data name="MainMore.Text" xml:space="preserve">
+    <value>更多</value>
+  </data>
+  <data name="MainOneOfSeveral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>同一模组的多个变体之一——想用哪个就切换哪个</value>
+  </data>
+  <data name="MainPath.Text" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="MainPointTheLauncher.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>如果此模组的配置文件不在内置目录预期的位置，让启动器指向它</value>
+  </data>
+  <data name="MainReadme.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>自述文件</value>
+  </data>
+  <data name="MainRemovedFromNexus.Text" xml:space="preserve">
+    <value>已从 Nexus 下架</value>
+  </data>
+  <data name="MainSHOW.Text" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="MainSameModDifferent.Text" xml:space="preserve">
+    <value>同一模组，不同等级——选一个（启用其中一个会停用其他）。随时可以再放入更多，它们不会冲突。</value>
+  </data>
+  <data name="MainShipsWithUE4SS.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>随 UE4SS 附带——框架模组，不是下载的模组</value>
+  </data>
+  <data name="MainSource.Content" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="MainTHEME.Text" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="MainTheModLoader.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>模组加载器（dinput8.dll）——切换它会停用或启用整套模组配置</value>
+  </data>
+  <data name="MainUPDATE.Text" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="MainUninstall.Text" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="MainUninstallPermanent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>卸载（永久）</value>
+  </data>
+  <data name="MainWhatDoThe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>这些标签和图标是什么意思？</value>
+  </data>
+  <data name="MenuCheckCurseForge.Text" xml:space="preserve">
+    <value>检查 CurseForge</value>
+  </data>
+  <data name="MenuCheckCurseForge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>按名称在 CurseForge 上搜索每个模组（尽力而为）。</value>
+  </data>
+  <data name="MenuCheckSetup.Text" xml:space="preserve">
+    <value>检查配置…</value>
+  </data>
+  <data name="MenuCheckSetup.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>查看此游戏的配置记录了什么，并与启动器实际发现的内容对照。</value>
+  </data>
+  <data name="MenuEnrichMetadata.Text" xml:space="preserve">
+    <value>从 Nexus 刷新详情</value>
+  </data>
+  <data name="MenuEnrichMetadata.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>为已识别的模组重新获取描述和封面图。</value>
+  </data>
+  <data name="MenuFindOnCurseForge.Text" xml:space="preserve">
+    <value>在 CurseForge 上查找模组</value>
+  </data>
+  <data name="MenuFindOnNexus.Text" xml:space="preserve">
+    <value>在 Nexus Mods 上查找模组</value>
+  </data>
+  <data name="MenuHelpGuide.Text" xml:space="preserve">
+    <value>帮助与指南</value>
+  </data>
+  <data name="MenuHelpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在浏览器中打开入门指南。</value>
+  </data>
+  <data name="MenuIdentifyMods.Text" xml:space="preserve">
+    <value>识别我的模组…</value>
+  </data>
+  <data name="MenuIdentifyMods.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>找出已安装但此启动器尚未跟踪的模组，并列出无法识别的模组。不会移动任何内容。</value>
+  </data>
+  <data name="MenuNexusBackfill.Text" xml:space="preserve">
+    <value>对照我的下载文件夹匹配…</value>
+  </data>
+  <data name="MenuNexusBackfill.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>按文件哈希，将已安装的模组与存放已下载压缩包的文件夹进行匹配。</value>
+  </data>
+  <data name="MenuRedetect.Text" xml:space="preserve">
+    <value>重新检测启动器和框架</value>
+  </data>
+  <data name="MenuRedetect.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重新检查此游戏有哪些模组加载器和启动选项</value>
+  </data>
+  <data name="MenuRemoveGame.Text" xml:space="preserve">
+    <value>移除此游戏…</value>
+  </data>
+  <data name="ModFilterBox.PlaceholderText" xml:space="preserve">
+    <value>筛选模组…</value>
+  </data>
+  <data name="ModFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>按模组名称、作者或文件键缩小列表范围</value>
+  </data>
+  <data name="ModListEmptyGuide.Content" xml:space="preserve">
+    <value>模组从哪里来？</value>
+  </data>
+  <data name="ModListView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>模组</value>
+  </data>
+  <data name="OpenGameFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>打开游戏文件夹</value>
+  </data>
+  <data name="OpenGameFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>在资源管理器中打开游戏文件夹</value>
+  </data>
+  <data name="ProfilesButton.Content" xml:space="preserve">
+    <value>方案</value>
+  </data>
+  <data name="ProfilesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>已保存的方案：可来回切换的模组集合（Ctrl+P）</value>
+  </data>
+  <data name="RefreshButton.Content" xml:space="preserve">
+    <value>↻ 刷新</value>
+  </data>
+  <data name="RefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="RefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>重新扫描游戏文件夹中的模组变化，并在已连接 Nexus 时刷新 Nexus 数据（认可数、下载量、更新标记）</value>
+  </data>
+  <data name="ReorderButton.Content" xml:space="preserve">
+    <value>重新排序</value>
+  </data>
+  <data name="ReorderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>拖动行以设置加载顺序</value>
+  </data>
+  <data name="SavesButton.Content" xml:space="preserve">
+    <value>存档</value>
+  </data>
+  <data name="SavesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>存档快照与已安装的存档模组</value>
+  </data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>应用设置：头像 / 主题 / 窗口透明度 / Nexus 账号</value>
+  </data>
+  <data name="StateChipDismiss.Content" xml:space="preserve">
+    <value>忽略</value>
+  </data>
+  <data name="StatusBarSettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="StopButton.Content" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="StopButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>停止搜索。已找到的内容会保留，供你审阅。</value>
+  </data>
+  <data name="ThemePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>选择主题或生成新主题</value>
+  </data>
+  <data name="MainManagedByAnotherChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>由其他模组工具管理——在此仅可查看</value>
+  </data>
+  <data name="MainUE4SSBuiltIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>随 UE4SS 附带——框架模组，不是下载的模组</value>
+  </data>
+  <data name="MainUE4SSBuiltIn.Text" xml:space="preserve">
+    <value>UE4SS 内置</value>
+  </data>
+  <data name="MainLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>模组加载器（dinput8.dll）——切换它会停用或启用整套模组配置</value>
+  </data>
+  <data name="MainLoaderChip.Text" xml:space="preserve">
+    <value>加载器</value>
+  </data>
+  <data name="MainVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>同一模组的多个变体之一——想用哪个就切换哪个</value>
+  </data>
+  <data name="MainVariantChip.Text" xml:space="preserve">
+    <value>变体</value>
+  </data>
+  <data name="MainActiveVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>此模组当前使用的变体。点击同组中的另一个变体即可切换。</value>
+  </data>
+  <data name="MainReadmeLabel.Text" xml:space="preserve">
+    <value>自述</value>
+  </data>
+  <data name="Main_TrayTooltip" xml:space="preserve">
+    <value>626 Mod Launcher</value>
+  </data>
+  <data name="Main_RecoveryFailed" xml:space="preserve">
+    <value>无法完成上次会话的恢复</value>
+  </data>
+  <data name="Main_InterruptedMoveCheckFailed" xml:space="preserve">
+    <value>无法检查是否有被中断的文件夹更改</value>
+  </data>
+  <data name="Main_InterruptedMoveTitle" xml:space="preserve">
+    <value>被中断的文件夹更改</value>
+  </data>
+  <data name="Main_Ok" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="Main_NexusReconnectTitle" xml:space="preserve">
+    <value>重新连接你的 Nexus 账号</value>
+  </data>
+  <data name="Main_NexusReconnectBody" xml:space="preserve">
+    <value>Nexus 现在使用安全登录。你的旧 API 密钥已被移除，请打开设置，点击“连接 Nexus 账号”重新连接。</value>
+  </data>
+  <data name="Main_RestoreFoldersMoved" xml:space="preserve">
+    <value>自创建此回退点以来，部分游戏文件夹已被移动（{0}）。请更新这些游戏的登记信息后重试。</value>
+  </data>
+  <data name="Main_RestoreFailedBody" xml:space="preserve">
+    <value>还原失败。</value>
+  </data>
+  <data name="Main_RestoreFailedTitle" xml:space="preserve">
+    <value>还原失败</value>
+  </data>
+  <data name="Main_RestoredWithNotes" xml:space="preserve">
+    <value>已还原，附带说明</value>
+  </data>
+  <data name="Main_InterruptedRestoreName" xml:space="preserve">
+    <value>被中断的还原</value>
+  </data>
+  <data name="Main_GotIt" xml:space="preserve">
+    <value>知道了</value>
+  </data>
+  <data name="Main_InterruptedRestoreGotItName" xml:space="preserve">
+    <value>知道了，不再提醒我</value>
+  </data>
+  <data name="Main_InterruptedRestoreTitle" xml:space="preserve">
+    <value>一次还原未完成</value>
+  </data>
+  <data name="Main_RemindNextTime" xml:space="preserve">
+    <value>下次再提醒我</value>
+  </data>
+  <data name="Main_ResetUnfinishedTitle" xml:space="preserve">
+    <value>一次重置未完成</value>
+  </data>
+  <data name="Main_ResetSealedBody" xml:space="preserve">
+    <value>之前的一次重置被中断，但你的配置已安全归档。现在要还原已保存的配置吗？</value>
+  </data>
+  <data name="Main_Restore" xml:space="preserve">
+    <value>还原</value>
+  </data>
+  <data name="Main_NotNow" xml:space="preserve">
+    <value>以后再说</value>
+  </data>
+  <data name="Main_ResetPartialBody" xml:space="preserve">
+    <value>之前的一次重置在保存完成前被中断。你的配置完好无损。要丢弃不完整的归档吗？</value>
+  </data>
+  <data name="Main_Discard" xml:space="preserve">
+    <value>丢弃</value>
+  </data>
+  <data name="Main_Keep" xml:space="preserve">
+    <value>保留</value>
+  </data>
+  <data name="Main_AnotherTool" xml:space="preserve">
+    <value>其他工具</value>
+  </data>
+  <data name="Main_OwnedToggleBepInExOn" xml:space="preserve">
+    <value>“{0}”由 {1} 管理。在此处启用它会重命名该插件的 .dll，但 {2} 可能会在下次部署时覆盖这一改动。</value>
+  </data>
+  <data name="Main_OwnedToggleBepInExOff" xml:space="preserve">
+    <value>“{0}”由 {1} 管理。在此处停用它会重命名该插件的 .dll，但 {2} 可能会在下次部署时覆盖这一改动。</value>
+  </data>
+  <data name="Main_OwnedToggleUe4ssOn" xml:space="preserve">
+    <value>“{0}”由 {1} 管理。在此处启用它会更改 UE4SS 清单，但 {2} 可能会在下次部署时覆盖这一改动。</value>
+  </data>
+  <data name="Main_OwnedToggleUe4ssOff" xml:space="preserve">
+    <value>“{0}”由 {1} 管理。在此处停用它会更改 UE4SS 清单，但 {2} 可能会在下次部署时覆盖这一改动。</value>
+  </data>
+  <data name="Main_OwnedRestoreBepInEx" xml:space="preserve">
+    <value>BepInEx 插件（.dll 文件）通常会被它追踪，所以重命名最有可能被撤销。</value>
+  </data>
+  <data name="Main_OwnedRestoreUe4ss" xml:space="preserve">
+    <value>通过 enabled.txt 文件启用的模组最有可能被恢复。</value>
+  </data>
+  <data name="Main_DontWarnSession" xml:space="preserve">
+    <value>本次会话不再提醒我</value>
+  </data>
+  <data name="Main_ManagedByOwner" xml:space="preserve">
+    <value>由 {0} 管理</value>
+  </data>
+  <data name="Main_TurnOnAnyway" xml:space="preserve">
+    <value>仍然启用</value>
+  </data>
+  <data name="Main_TurnOffAnyway" xml:space="preserve">
+    <value>仍然停用</value>
+  </data>
+  <data name="Main_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Main_LooseLoaderTitle" xml:space="preserve">
+    <value>这个模组是加载器</value>
+  </data>
+  <data name="Main_DisableAnyway" xml:space="preserve">
+    <value>仍然停用</value>
+  </data>
+  <data name="Main_DontWarnGame" xml:space="preserve">
+    <value>不再为这款游戏提醒我</value>
+  </data>
+  <data name="Main_BanRiskBody" xml:space="preserve">
+    <value>为在线游玩而给这款游戏装模组，可能导致你的账号被封。停用始终可以撤销。</value>
+  </data>
+  <data name="Main_SafeWayToMod" xml:space="preserve">
+    <value>为这款游戏安装模组的安全做法：</value>
+  </data>
+  <data name="Main_LaunchLoader" xml:space="preserve">
+    <value>启动 {0}</value>
+  </data>
+  <data name="Main_GetLoader" xml:space="preserve">
+    <value>获取 {0}</value>
+  </data>
+  <data name="Main_EnableModsOn" xml:space="preserve">
+    <value>要为 {0} 启用模组吗？</value>
+  </data>
+  <data name="Main_EnableAnyway" xml:space="preserve">
+    <value>仍然启用</value>
+  </data>
+  <data name="Main_ConnectNexusTitle" xml:space="preserve">
+    <value>连接 Nexus 并安装 Nexus 附加组件？</value>
+  </data>
+  <data name="Main_ConnectNexusBody" xml:space="preserve">
+    <value>要使用 Nexus 功能，626 需要：（1）在浏览器中让你登录 Nexus；（2）从 626 插件源下载一个带签名的小型附加组件（Nexus 插件）。在你同意之前不会安装任何内容。</value>
+  </data>
+  <data name="Main_ConnectAndInstall" xml:space="preserve">
+    <value>连接并安装</value>
+  </data>
+  <data name="Main_OpenSettings" xml:space="preserve">
+    <value>打开设置</value>
+  </data>
+  <data name="Main_WhichConfigFile" xml:space="preserve">
+    <value>为 {0} 选择哪个配置文件？</value>
+  </data>
+  <data name="Main_ChooseFile" xml:space="preserve">
+    <value>选择文件…</value>
+  </data>
+  <data name="Main_BatchAdded_other" xml:space="preserve">
+    <value>已添加 {0} 款游戏。请对每款游戏使用“更多 → 识别我的模组…”，以扫描手动安装的模组。</value>
+  </data>
+  <data name="Main_PlayVanilla" xml:space="preserve">
+    <value>以原版启动（不带模组）</value>
+  </data>
+  <data name="Main_PlayModded" xml:space="preserve">
+    <value>带模组启动（恢复模组）</value>
+  </data>
+  <data name="Main_BringModsBack" xml:space="preserve">
+    <value>恢复我的模组（不启动）</value>
+  </data>
+  <data name="Main_NoLaunchOptions" xml:space="preserve">
+    <value>这款游戏没有启动选项</value>
+  </data>
+  <data name="Main_VanillaWontLoadTitle" xml:space="preserve">
+    <value>模组不会以这种方式加载</value>
+  </data>
+  <data name="Main_VanillaWontLoadBody" xml:space="preserve">
+    <value>你已启用的模组/联机合作不会通过原版启动加载。</value>
+  </data>
+  <data name="Main_UseLauncherNamed" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="Main_UseLauncher" xml:space="preserve">
+    <value>使用启动器</value>
+  </data>
+  <data name="Main_LaunchVanillaAnyway" xml:space="preserve">
+    <value>仍然以原版启动</value>
+  </data>
+  <data name="Main_DllCrashTitle" xml:space="preserve">
+    <value>这会导致崩溃：已加载 DLL 模组</value>
+  </data>
+  <data name="Main_DllCrashBody" xml:space="preserve">
+    <value>你已启用的 DLL 模组（dinput8 / Seamless Co-op / ReShade）会加载到从游戏文件夹启动的任何程序中，包括直接通过 Steam 启动，因此会让原版启动崩溃。停用它们才能以原版运行。</value>
+  </data>
+  <data name="Main_LaunchAnyway" xml:space="preserve">
+    <value>仍然启动</value>
+  </data>
+  <data name="Main_ChipBoth" xml:space="preserve">
+    <value>两者</value>
+  </data>
+  <data name="Main_ChipBothExplain" xml:space="preserve">
+    <value>在单人和多人游戏中都安全。</value>
+  </data>
+  <data name="Main_ChipSp" xml:space="preserve">
+    <value>单人</value>
+  </data>
+  <data name="Main_ChipSpExplain" xml:space="preserve">
+    <value>仅在你的单人模组组合中启用。</value>
+  </data>
+  <data name="Main_ChipMp" xml:space="preserve">
+    <value>多人</value>
+  </data>
+  <data name="Main_ChipMpExplain" xml:space="preserve">
+    <value>仅在你的多人模组组合中启用。</value>
+  </data>
+  <data name="Main_ChipMpSafe" xml:space="preserve">
+    <value>多人安全</value>
+  </data>
+  <data name="Main_ChipMpSafeExplain" xml:space="preserve">
+    <value>作者或经过验证的安全名单表示它可用于多人游戏。</value>
+  </data>
+  <data name="Main_ChipMpRisky" xml:space="preserve">
+    <value>多人有风险</value>
+  </data>
+  <data name="Main_ChipMpRiskyExplain" xml:space="preserve">
+    <value>在多人游戏中被标记为有风险（反作弊 / 不同步）。请谨慎使用。</value>
+  </data>
+  <data name="Main_ChipMpUnknown" xml:space="preserve">
+    <value>多人？</value>
+  </data>
+  <data name="Main_ChipMpUnknownExplain" xml:space="preserve">
+    <value>未声明多人兼容性。右键单击该徽章可设置。</value>
+  </data>
+  <data name="Main_ChipLevel" xml:space="preserve">
+    <value>[N]x</value>
+  </data>
+  <data name="Main_ChipLevelExplain" xml:space="preserve">
+    <value>变体组的当前等级（数字即等级，如 5x、10x、20x）。点击同组中的另一个即可切换。</value>
+  </data>
+  <data name="Main_ChipVariant" xml:space="preserve">
+    <value>变体</value>
+  </data>
+  <data name="Main_ChipVariantExplain" xml:space="preserve">
+    <value>同一模组的多个变体之一，选哪个合适就用哪个。</value>
+  </data>
+  <data name="Main_ChipPlugin" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="Main_ChipPluginExplain" xml:space="preserve">
+    <value>游戏根目录中的松散 ASI 插件，通过 ASI 加载器加载。</value>
+  </data>
+  <data name="Main_ChipShaders" xml:space="preserve">
+    <value>着色器</value>
+  </data>
+  <data name="Main_ChipShadersExplain" xml:space="preserve">
+    <value>着色器/附加组件包（ReShade 附加组件和预设）。</value>
+  </data>
+  <data name="Main_ChipLoader" xml:space="preserve">
+    <value>加载器</value>
+  </data>
+  <data name="Main_ChipLoaderExplain" xml:space="preserve">
+    <value>其他模组借以加载的 DLL。停用它会停用所有通过它注入的模组。</value>
+  </data>
+  <data name="Main_ChipReadme" xml:space="preserve">
+    <value>自述</value>
+  </data>
+  <data name="Main_ChipReadmeExplain" xml:space="preserve">
+    <value>打开该模组附带的自述文件。</value>
+  </data>
+  <data name="Main_ChipConfig" xml:space="preserve">
+    <value>配置</value>
+  </data>
+  <data name="Main_ChipConfigExplain" xml:space="preserve">
+    <value>打开配置面板（UE4SS 按键绑定和设置）。</value>
+  </data>
+  <data name="Main_ChipUninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Main_ChipUninstallExplain" xml:space="preserve">
+    <value>从磁盘永久删除该模组。</value>
+  </data>
+  <data name="Main_ChipGlossaryTitle" xml:space="preserve">
+    <value>这些是什么意思？</value>
+  </data>
+  <data name="Main_NewTheme" xml:space="preserve">
+    <value>+ 新建主题…</value>
+  </data>
+  <data name="Main_RestoreSetupTitle" xml:space="preserve">
+    <value>还原此配置？</value>
+  </data>
+  <data name="Main_RestoreSetupReset" xml:space="preserve">
+    <value>你当前的启动器状态将被替换为已归档的配置。</value>
+  </data>
+  <data name="Main_RestoreSetupOverlay" xml:space="preserve">
+    <value>626 会先保存你当前的配置，再把此快照中的模组加载器文件和启动器数据放回。哪些模组处于启用状态保持不变，之后你可以还原这份已保存的配置来返回原状。</value>
+  </data>
+  <data name="Main_DeleteRestorePointTitle" xml:space="preserve">
+    <value>删除此回退点？</value>
+  </data>
+  <data name="Main_DeleteRestorePointBody" xml:space="preserve">
+    <value>已归档的配置将被永久删除。</value>
+  </data>
+  <data name="Main_Delete" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="Main_DownloadsFolderTitle" xml:space="preserve">
+    <value>还要检查下载文件夹吗？</value>
+  </data>
+  <data name="Main_DownloadsFolderBody" xml:space="preserve">
+    <value>如果你有存放已下载模组压缩包的文件夹，我们可以通过文件哈希精确匹配。否则只能按名称匹配，这是个不错的推测，但终究只是推测。</value>
+  </data>
+  <data name="Main_ChooseFolder" xml:space="preserve">
+    <value>选择文件夹</value>
+  </data>
+  <data name="Main_Skip" xml:space="preserve">
+    <value>跳过</value>
+  </data>
+  <data name="Main_CoopLauncherMissingTitle" xml:space="preserve">
+    <value>Seamless Co-op — 缺少启动器</value>
+  </data>
+  <data name="Main_CoopLauncherMissingWhat" xml:space="preserve">
+    <value>Seamless Co-op 的模组文件已安装，但它的启动器（launch_elden_ring_seamlesscoop.exe / ersc_launcher.exe）不在这里，而联机合作只能通过该启动器启动，不能直接用 DLL。</value>
+  </data>
+  <data name="Main_CoopLauncherMissingFix" xml:space="preserve">
+    <value>请下载完整版 Seamless Co-op 模组，把它拖到此窗口（或放入游戏文件夹），然后重新扫描。随后会出现“Play (Seamless Co-op)”选项，你队伍里的所有人需要在 ersc_settings.ini 中设置相同的密码。</value>
+  </data>
+  <data name="Main_LaunchOptionsTitle" xml:space="preserve">
+    <value>启动选项</value>
+  </data>
+  <data name="Main_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Main_NoResearchedOptions" xml:space="preserve">
+    <value>这款游戏暂时没有经过研究的启动选项。</value>
+  </data>
+  <data name="Main_PlayThis" xml:space="preserve">
+    <value>启动此项</value>
+  </data>
+  <data name="Main_SteamOptionsHow" xml:space="preserve">
+    <value>在 Steam 中添加此项：右键单击游戏 → 属性 → 通用 → 启动选项：</value>
+  </data>
+  <data name="Main_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Main_AntiCheatFilesMissing" xml:space="preserve">
+    <value>找不到用于切换反作弊的游戏文件。</value>
+  </data>
+  <data name="Main_AntiCheatOnline" xml:space="preserve">
+    <value>当前为在线模式（反作弊已开启）：官方多人游戏可用，基于文件的模组会被阻止。</value>
+  </data>
+  <data name="Main_AntiCheatOffline" xml:space="preserve">
+    <value>当前为离线模式（反作弊已关闭）：“开始游戏”会加载模组。切换回去之前无法使用官方在线功能。</value>
+  </data>
+  <data name="Main_SwitchToOffline" xml:space="preserve">
+    <value>切换到离线模式（反作弊关闭）</value>
+  </data>
+  <data name="Main_SwitchToOnline" xml:space="preserve">
+    <value>切换到在线模式（反作弊开启）</value>
+  </data>
+  <data name="Main_RemoveGameTitle" xml:space="preserve">
+    <value>移除游戏？</value>
+  </data>
+  <data name="Main_RemoveGameBody" xml:space="preserve">
+    <value>要将“{0}”从启动器中移除吗？你的模组文件仍留在磁盘上，此操作只是不再在这里管理它。已停用的模组仍保留在启动器的数据文件夹中。</value>
+  </data>
+  <data name="Main_RemoveGameBodyThisGame" xml:space="preserve"><value>要将这款游戏从启动器中移除吗？你的模组文件仍留在磁盘上，此操作只是不再在这里管理它。已停用的模组仍保留在启动器的数据文件夹中。</value></data>
+  <data name="Main_Remove" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="Main_PutBackTitle" xml:space="preserve">
+    <value>放回 {0}？</value>
+  </data>
+  <data name="Main_PutBackSavesHeldSettings" xml:space="preserve"><value>这款游戏的设置已暂存。它的模组和设置会被放回，叠加到现有内容之上，而不是清空后再放入。它的存档仍保持暂存：这款游戏的存档会同步到 EA 云，所以启动器目前还不会向其中写入。</value></data>
+  <data name="Main_PutBackSavesHeldMods_other" xml:space="preserve"><value>{0:N0} 个模组文件已为这款游戏暂存。它的模组和设置会被放回，叠加到现有内容之上，而不是清空后再放入。它的存档仍保持暂存：这款游戏的存档会同步到 EA 云，所以启动器目前还不会向其中写入。</value></data>
+  <data name="Main_PutBackSavesHeldSaves_other" xml:space="preserve"><value>{0:N0} 个存档文件已为这款游戏暂存。它的模组和设置会被放回，叠加到现有内容之上，而不是清空后再放入。它的存档仍保持暂存：这款游戏的存档会同步到 EA 云，所以启动器目前还不会向其中写入。</value></data>
+  <data name="Main_PutBackSavesHeldBoth" xml:space="preserve"><value>{0} 和 {1} 已为这款游戏暂存。它的模组和设置会被放回，叠加到现有内容之上，而不是清空后再放入。它的存档仍保持暂存：这款游戏的存档会同步到 EA 云，所以启动器目前还不会向其中写入。</value></data>
+  <data name="Main_PutBackAllSettings" xml:space="preserve"><value>设置将被放回此安装中。会先为你的存档创建快照，模组会叠加到现有内容之上，而不是清空后再放入，不会删除任何内容。</value></data>
+  <data name="Main_PutBackAllMods_other" xml:space="preserve"><value>{0:N0} 个模组文件将被放回此安装中。会先为你的存档创建快照，模组会叠加到现有内容之上，而不是清空后再放入，不会删除任何内容。</value></data>
+  <data name="Main_PutBackAllSaves_other" xml:space="preserve"><value>{0:N0} 个存档文件将被放回此安装中。会先为你的存档创建快照，模组会叠加到现有内容之上，而不是清空后再放入，不会删除任何内容。</value></data>
+  <data name="Main_PutBackAllBoth" xml:space="preserve"><value>{0} 和 {1} 将被放回此安装中。会先为你的存档创建快照，模组会叠加到现有内容之上，而不是清空后再放入，不会删除任何内容。</value></data>
+  <data name="Main_PutItBack" xml:space="preserve">
+    <value>放回去</value>
+  </data>
+  <data name="Main_PutBackSummarySavesHeld" xml:space="preserve">
+    <value>{0} 它的存档仍保持暂存：这款游戏的存档会同步到 EA 云，所以启动器目前还不会向其中写入。</value>
+  </data>
+  <data name="Main_MoveDataTitle" xml:space="preserve">
+    <value>移动这款游戏的启动器数据？</value>
+  </data>
+  <data name="Main_MoveDataHead_other" xml:space="preserve">
+    <value>你更改了游戏文件夹。这款游戏的启动器数据（已停用的模组、方案、存档、已安装的工具）共 {0} 个文件，位于 {1}。</value>
+  </data>
+  <data name="Main_MoveDataChoice" xml:space="preserve">
+    <value>可以把它移到新文件夹旁边，也可以留在原处。留在原处也能正常使用，两种做法都不会丢失任何内容：启动器会把这个文件夹记录在该游戏的配置中，此后一直使用它。</value>
+  </data>
+  <data name="Main_MoveDataCancel" xml:space="preserve">
+    <value>取消会放弃整个编辑，包括你更改过的其他字段。</value>
+  </data>
+  <data name="Main_MoveIt" xml:space="preserve">
+    <value>移动</value>
+  </data>
+  <data name="Main_LeaveIt" xml:space="preserve">
+    <value>保持原样</value>
+  </data>
+  <data name="Main_UninstallFamilyTitle" xml:space="preserve">
+    <value>卸载变体组？</value>
+  </data>
+  <data name="Main_UninstallFamilyBody_other" xml:space="preserve">
+    <value>要永久删除“{1}”及其 {0} 个变体吗？这会删除相关变体的全部文件，且无法撤销。</value>
+  </data>
+  <data name="Main_UninstallModTitle" xml:space="preserve">
+    <value>卸载模组？</value>
+  </data>
+  <data name="Main_UninstallModBody" xml:space="preserve">
+    <value>要永久删除“{0}”吗？这会删除该模组的文件，且无法撤销。</value>
+  </data>
+  <data name="Main_Uninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Main_EditWhichIni" xml:space="preserve">
+    <value>编辑 {0} 中的哪个 INI？</value>
+  </data>
+  <data name="Main_Open" xml:space="preserve">
+    <value>打开</value>
+  </data>
+  <data name="Main_NoGameDataDir" xml:space="preserve">
+    <value>没有可用的游戏数据文件夹，无法为 INI 历史创建快照。</value>
+  </data>
+  <data name="Main_NoConfigFiles" xml:space="preserve">
+    <value>在此模组文件夹中没有找到配置文件或 Lua 注册项。</value>
+  </data>
+  <data name="Main_NoParseableEntries" xml:space="preserve">
+    <value>没有可解析的条目。</value>
+  </data>
+  <data name="Main_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Main_ConfigSaveFailed" xml:space="preserve">
+    <value>配置保存失败：{0}</value>
+  </data>
+  <data name="Main_Keybinds" xml:space="preserve">
+    <value>按键绑定</value>
+  </data>
+  <data name="Main_KeybindConflict" xml:space="preserve">
+    <value>冲突：另一个按键绑定使用了相同的组合键。</value>
+  </data>
+  <data name="Main_Set" xml:space="preserve">
+    <value>设定</value>
+  </data>
+  <data name="Main_ConsoleCommands" xml:space="preserve">
+    <value>控制台命令</value>
+  </data>
+  <data name="Main_CockpitTitle" xml:space="preserve">
+    <value>{0} — 配置</value>
+  </data>
+  <data name="Main_DropCloseStore" xml:space="preserve">
+    <value>关闭商店后才能安装模组</value>
+  </data>
+  <data name="Main_DropOpenGame" xml:space="preserve">
+    <value>请先打开一款游戏再安装模组</value>
+  </data>
+  <data name="Main_InstallToActive" xml:space="preserve">
+    <value>安装到当前游戏</value>
+  </data>
+  <data name="Main_InstallToGame" xml:space="preserve">
+    <value>安装到 {0}</value>
+  </data>
+  <data name="FrameworkRow_EditName" xml:space="preserve">
+    <value>编辑 {0} 的设置</value>
+  </data>
+  <data name="FrameworkRow_UninstallName" xml:space="preserve">
+    <value>卸载 {0}</value>
+  </data>
+  <data name="ModRow_ToggleLockedName" xml:space="preserve">
+    <value>{0} 属于游戏本身，因此 626 不会停用它</value>
+  </data>
+  <data name="ModRow_DisableName" xml:space="preserve">
+    <value>停用 {0}</value>
+  </data>
+  <data name="ModRow_EnableName" xml:space="preserve">
+    <value>启用 {0}</value>
+  </data>
+  <data name="ModRow_EndorseName" xml:space="preserve">
+    <value>认可 {0}</value>
+  </data>
+  <data name="ModRow_ReadmeName" xml:space="preserve">
+    <value>{0} 的自述文件</value>
+  </data>
+  <data name="ModRow_ConfigureName" xml:space="preserve">
+    <value>配置 {0}</value>
+  </data>
+  <data name="ModRow_IniName" xml:space="preserve">
+    <value>编辑 {0} 的 INI 文件</value>
+  </data>
+  <data name="ModRow_UninstallName" xml:space="preserve">
+    <value>卸载 {0}</value>
+  </data>
+  <data name="ModRow_ChipGlossaryName" xml:space="preserve">
+    <value>{0} 的标签说明</value>
+  </data>
+  <data name="ModRow_MpCompatName" xml:space="preserve">
+    <value>{0} 的多人兼容性</value>
+  </data>
+  <data name="ModRow_ModUrlName" xml:space="preserve">
+    <value>{1} 的 {0} 页面</value>
+  </data>
+  <data name="ModRow_SourceName" xml:space="preserve">
+    <value>{0} 的来源</value>
+  </data>
+  <data name="ModRow_DonateName" xml:space="preserve">
+    <value>为 {0} 捐赠</value>
+  </data>
+  <data name="ModRow_MissingFrameworkName" xml:space="preserve">
+    <value>为 {0} 安装缺少的框架</value>
+  </data>
+  <data name="ModRow_GameFileName" xml:space="preserve">
+    <value>游戏文件：{0}</value>
+  </data>
+  <data name="ModRow_GameFileTipOn" xml:space="preserve">
+    <value>属于游戏本身，因此 626 不会停用它。</value>
+  </data>
+  <data name="ModRow_GameFileTipHeld" xml:space="preserve">
+    <value>这是你的副本，游戏原文件仍在原位时会一直保留。启用它即可恢复。</value>
+  </data>
+  <data name="ModRow_GameFileTipMoved" xml:space="preserve">
+    <value>属于游戏本身。旧版 626 曾将其移开：请重新启用，游戏才能启动。</value>
+  </data>
+  <data name="ModRow_NoReadme" xml:space="preserve">
+    <value>没有可用的自述文件。</value>
+  </data>
+  <data name="ModRow_Author" xml:space="preserve">
+    <value>作者 {0}</value>
+  </data>
+  <data name="ModRow_HostNexus" xml:space="preserve">
+    <value>Nexus</value>
+  </data>
+  <data name="ModRow_HostCurseForge" xml:space="preserve">
+    <value>CurseForge</value>
+  </data>
+  <data name="ModRow_HostOther" xml:space="preserve">
+    <value>模组页面</value>
+  </data>
+  <data name="ModRow_Downloads" xml:space="preserve">
+    <value>{0:N0} 次下载</value>
+  </data>
+  <data name="ModRow_Endorsements" xml:space="preserve">
+    <value>{0:N0} 次认可</value>
+  </data>
+  <data name="ModRow_BadgeSpOnly" xml:space="preserve">
+    <value>仅限单人</value>
+  </data>
+  <data name="ModRow_UpdateTip" xml:space="preserve">
+    <value>Nexus 上为 {0}，你当前为 {1}</value>
+  </data>
+  <data name="ModRow_ClassBoth" xml:space="preserve">
+    <value>此模组在你的单人模组组合和多人模组组合中都处于启用状态。</value>
+  </data>
+  <data name="ModRow_ClassSp" xml:space="preserve">
+    <value>此模组仅在你的单人模组组合中启用。</value>
+  </data>
+  <data name="ModRow_ClassMp" xml:space="preserve">
+    <value>此模组仅在你的多人模组组合中启用。</value>
+  </data>
+  <data name="ModRow_ClassPlugin" xml:space="preserve">
+    <value>ASI 插件：放在游戏根目录中的零散模组，通过 ASI 加载器加载。</value>
+  </data>
+  <data name="ModRow_ClassShaders" xml:space="preserve">
+    <value>着色器/附加组件包（ReShade 附加组件、预设、着色器开关）。</value>
+  </data>
+  <data name="ModRow_ClassLoader" xml:space="preserve">
+    <value>其他模组借以注入的代理 DLL，停用它会停用所有 ASI 插件。</value>
+  </data>
+  <data name="ModRow_ClassGraphics" xml:space="preserve">
+    <value>图形/后期处理模组（ReShade 之类）。</value>
+  </data>
+  <data name="ModRow_ClassOther" xml:space="preserve">
+    <value>模组类别：{0}</value>
+  </data>
+  <data name="ModRow_MpSafeTip" xml:space="preserve">
+    <value>作者或已验证安全的列表称其可在多人模式下使用。点击可覆盖。</value>
+  </data>
+  <data name="ModRow_MpRiskyTip" xml:space="preserve">
+    <value>已被标记为多人模式下有风险（反作弊/不同步）。点击可覆盖。</value>
+  </data>
+  <data name="ModRow_MpSpOnlyTip" xml:space="preserve">
+    <value>已标记为仅限单人，不在你的多人模组组合中。点击可覆盖。</value>
+  </data>
+  <data name="ModRow_MpUnknownTip" xml:space="preserve">
+    <value>未声明多人模式立场。点击可覆盖（多人安全、多人有风险或仅限单人）。</value>
+  </data>
+  <data name="ModRow_MayNeedChip" xml:space="preserve">
+    <value>可能需要 {0}</value>
+  </data>
+  <data name="ModRow_NeedsChip" xml:space="preserve">
+    <value>需要 {0}</value>
+  </data>
+  <data name="ModRow_ConfigOverrideName" xml:space="preserve">
+    <value>覆盖 {0} 的配置路径</value>
+  </data>
+  <data name="ModRow_ManagedWarning" xml:space="preserve">
+    <value>由 {0} 管理，配置修改可能在其下次部署时被覆盖。</value>
+  </data>
+  <data name="ModRow_EndorsedTip" xml:space="preserve">
+    <value>已认可，点击可撤回</value>
+  </data>
+  <data name="ModRow_EndorseTip" xml:space="preserve">
+    <value>在 Nexus 上认可</value>
+  </data>
+  <data name="MainVm_NoGame" xml:space="preserve">
+    <value>尚未添加游戏。</value>
+  </data>
+  <data name="MainVm_MissingList" xml:space="preserve">
+    <value>缺少：{0}</value>
+  </data>
+  <data name="MainVm_BusyWait" xml:space="preserve">
+    <value>还有其他任务在运行。稍等片刻，然后再试一次。</value>
+  </data>
+  <data name="MainVm_Stopping" xml:space="preserve">
+    <value>正在停止…</value>
+  </data>
+  <data name="MainVm_MpWarning_other" xml:space="preserve">
+    <value>{0} 个已启用的模组在联机合作中可能不安全。</value>
+  </data>
+  <data name="MainVm_BanRiskWarning" xml:space="preserve">
+    <value>为在线游玩而给这款游戏装模组，可能导致你的账号被封禁。</value>
+  </data>
+  <data name="MainVm_ThemeSwitched" xml:space="preserve">
+    <value>主题已切换为 {0}。它是在此窗口之外被更改的。</value>
+  </data>
+  <data name="MainVm_ThemeUnknown" xml:space="preserve">
+    <value>主题在此窗口之外被更改为“{0}”，626 无法打开它，所以正在显示 {1}。</value>
+  </data>
+  <data name="MainVm_ThemeApplied" xml:space="preserve">
+    <value>已应用 {0}。</value>
+  </data>
+  <data name="MainVm_ThemeReadability" xml:space="preserve">
+    <value>已应用 {0}。可读性提示：{1}</value>
+  </data>
+  <data name="MainVm_ThemeMorePairs_other" xml:space="preserve">
+    <value>（另有 {0} 组）</value>
+  </data>
+  <data name="MainVm_ThemeFallback" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="MainVm_NoGameAdd" xml:space="preserve">
+    <value>尚未添加游戏。请用“+ 游戏”添加。</value>
+  </data>
+  <data name="MainVm_SteamUpdated" xml:space="preserve">
+    <value>自你上次给它装模组以来，Steam 已更新了 {0}：已安装的模组可能需要重新检查。</value>
+  </data>
+  <data name="MainVm_Detected_other" xml:space="preserve">
+    <value>检测到 {0} 个模组——切换即可启用/停用。以松散文件方式安装，无需 Mod Engine 2。</value>
+  </data>
+  <data name="MainVm_NoModsYet" xml:space="preserve">
+    <value>还没有模组：拖入模组压缩包即可安装，或为基于文件夹的模组配置 Mod Engine 2。</value>
+  </data>
+  <data name="MainVm_EnabledCount" xml:space="preserve">
+    <value>已启用 {1} 个中的 {0} 个</value>
+  </data>
+  <data name="MainVm_DepHint" xml:space="preserve">
+    <value>提示：此模组需要 {0}——可在 {1} 获取。</value>
+  </data>
+  <data name="MainVm_GroupBySource" xml:space="preserve">
+    <value>按来源</value>
+  </data>
+  <data name="MainVm_GroupByClass" xml:space="preserve">
+    <value>按类型</value>
+  </data>
+  <data name="MainVm_GroupByCategory" xml:space="preserve">
+    <value>按分类</value>
+  </data>
+  <data name="MainVm_SecUnrestorable" xml:space="preserve">
+    <value>无法恢复</value>
+  </data>
+  <data name="MainVm_SecLoaders" xml:space="preserve">
+    <value>加载器</value>
+  </data>
+  <data name="MainVm_SecShaders" xml:space="preserve">
+    <value>着色器</value>
+  </data>
+  <data name="MainVm_SecPlugins" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="MainVm_SecUe4ssBuiltin" xml:space="preserve">
+    <value>UE4SS 内置</value>
+  </data>
+  <data name="MainVm_SecUncategorized" xml:space="preserve">
+    <value>未分类</value>
+  </data>
+  <data name="MainVm_SecWorksInMpSp" xml:space="preserve">
+    <value>多人与单人均可用</value>
+  </data>
+  <data name="MainVm_SecSinglePlayer" xml:space="preserve">
+    <value>单人</value>
+  </data>
+  <data name="MainVm_SecMultiplayer" xml:space="preserve">
+    <value>多人</value>
+  </data>
+  <data name="MainVm_SecUnclassified" xml:space="preserve">
+    <value>未归类</value>
+  </data>
+  <data name="MainVm_SecMods" xml:space="preserve">
+    <value>模组</value>
+  </data>
+  <data name="MainVm_SecBundled" xml:space="preserve">
+    <value>随 UE4SS 附带</value>
+  </data>
+  <data name="MainVm_SecUe4ssScripts" xml:space="preserve">
+    <value>UE4SS 脚本</value>
+  </data>
+  <data name="MainVm_OwnedToggled" xml:space="preserve">
+    <value>已通过加载器切换 {0}：它由 {1} 管理，下次部署时可能被覆盖。</value>
+  </data>
+  <data name="MainVm_StillOff" xml:space="preserve">
+    <value>{0} 仍处于停用状态：{1}</value>
+  </data>
+  <data name="MainVm_ReloadFailed" xml:space="preserve">
+    <value>{0} 列表刷新失败：{1}</value>
+  </data>
+  <data name="MainVm_VariantCount_other" xml:space="preserve">
+    <value>{0} 个变体</value>
+  </data>
+  <data name="MainVm_UninstalledFamily" xml:space="preserve">
+    <value>已卸载 {0} 和 {1}。</value>
+  </data>
+  <data name="MainVm_BulkRefusedOn" xml:space="preserve">
+    <value>{0} 无法启用：{1}</value>
+  </data>
+  <data name="MainVm_BulkRefusedOff" xml:space="preserve">
+    <value>{0} 无法停用：{1}</value>
+  </data>
+  <data name="MainVm_NameError" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="MainVm_NoMpSpSet" xml:space="preserve">
+    <value>这些模组各自独立加载：这款游戏没有可应用的多人/单人模组组合。</value>
+  </data>
+  <data name="MainVm_RestoreFailed" xml:space="preserve">
+    <value>无法恢复模组：{0}</value>
+  </data>
+  <data name="MainVm_ModsBack" xml:space="preserve">
+    <value>模组已恢复。</value>
+  </data>
+  <data name="MainVm_NoReleasePage" xml:space="preserve">
+    <value>这个加载器没有可打开的发布页面。</value>
+  </data>
+  <data name="MainVm_SetAside_other" xml:space="preserve">
+    <value>已暂放 {0} 个模组，直到它们更新。可随时重新启用。</value>
+  </data>
+  <data name="MainVm_SetAsideRefused" xml:space="preserve">
+    <value>已暂放 {0} 个模组；{1} 无法移动（{2}）。</value>
+  </data>
+  <data name="MainVm_ChangeCount_other" xml:space="preserve">
+    <value>{0} 项更改</value>
+  </data>
+  <data name="MainVm_BackToSetup" xml:space="preserve">
+    <value>已回到 {0} 时的配置：{1}。启动游戏检查能否正常加载；任何模组都可以在它所在的行重新启用。</value>
+  </data>
+  <data name="MainVm_PartialBack_other" xml:space="preserve">
+    <value>已将 {0} 项更改中的 {1} 项改回 {2} 的配置；{3} 无法更改（{4}）。</value>
+  </data>
+  <data name="MainVm_PutOriginalBack" xml:space="preserve">
+    <value>已放回游戏原版的 {0}。你的副本已保留；启用 {0} 即可恢复它。</value>
+  </data>
+  <data name="MainVm_PutMissingBack" xml:space="preserve">
+    <value>已放回游戏的 {0}。“{1}”仍处于停用状态。</value>
+  </data>
+  <data name="MainVm_TurnedOn" xml:space="preserve">
+    <value>已启用 {0}。</value>
+  </data>
+  <data name="MainVm_TurnOnFailed" xml:space="preserve">
+    <value>626 无法启用 {0}：{1}</value>
+  </data>
+  <data name="MainVm_ApplyFailed_other" xml:space="preserve">
+    <value>无法应用 {0} 项更改：{1}</value>
+  </data>
+  <data name="MainVm_TookOver" xml:space="preserve">
+    <value>已接管 {0}：现在由你在这里管理它。</value>
+  </data>
+  <data name="MainVm_TakeOverFailed" xml:space="preserve">
+    <value>无法接管该文件夹：{0}</value>
+  </data>
+  <data name="MainVm_FolderCount_other" xml:space="preserve">
+    <value>{0} 个文件夹</value>
+  </data>
+  <data name="MainVm_TookOverGame" xml:space="preserve">
+    <value>已为 {1} 接管 {0}：现在由你在这里管理它们。</value>
+  </data>
+  <data name="MainVm_ReorderHint" xml:space="preserve">
+    <value>拖动以重新排序，或输入位置。靠上的先加载。完成后点击“应用顺序”。</value>
+  </data>
+  <data name="MainVm_SecMasters" xml:space="preserve">
+    <value>主文件</value>
+  </data>
+  <data name="MainVm_SecPluginsList" xml:space="preserve">
+    <value>插件</value>
+  </data>
+  <data name="MainVm_LoadOrderApplied" xml:space="preserve">
+    <value>加载顺序已应用。</value>
+  </data>
+  <data name="MainVm_LaunchSteam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="MainVm_LaunchOffline" xml:space="preserve">
+    <value>离线</value>
+  </data>
+  <data name="MainVm_LaunchSeamless" xml:space="preserve">
+    <value>Seamless Co-op</value>
+  </data>
+  <data name="MainVm_LaunchModEngine" xml:space="preserve">
+    <value>Mod Engine 2</value>
+  </data>
+  <data name="MainVm_PlayVanilla" xml:space="preserve">
+    <value>开始游戏（原版）</value>
+  </data>
+  <data name="MainVm_PlayVanillaVia" xml:space="preserve">
+    <value>开始游戏（原版，{0}）</value>
+  </data>
+  <data name="MainVm_Play" xml:space="preserve">
+    <value>开始游戏</value>
+  </data>
+  <data name="MainVm_PlayModded" xml:space="preserve">
+    <value>开始游戏（带模组）</value>
+  </data>
+  <data name="MainVm_PlayModdedVia" xml:space="preserve">
+    <value>开始游戏（带模组，{0}）</value>
+  </data>
+  <data name="MainVm_LaunchNoAntiCheat" xml:space="preserve">
+    <value>离线启动（无反作弊）</value>
+  </data>
+  <data name="MainVm_Launch" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="MainVm_LaunchVia" xml:space="preserve">
+    <value>通过 {0} 启动</value>
+  </data>
+  <data name="MainVm_LauncherMissing" xml:space="preserve">
+    <value>未找到所需的启动器——请将它安装到游戏所在的文件夹，才能带模组游玩。</value>
+  </data>
+  <data name="MainVm_StillChecking" xml:space="preserve">
+    <value>仍在检查这款游戏。请稍后再点一次“开始游戏”。</value>
+  </data>
+  <data name="MainVm_NoWayToStart" xml:space="preserve">
+    <value>没有这款游戏的模组启动器就无法启动，所以未启动任何内容。请在游戏配置中添加 Steam 或游戏 exe 启动目标。</value>
+  </data>
+  <data name="MainVm_NoLaunchTarget" xml:space="preserve">
+    <value>这款游戏尚未配置启动目标。</value>
+  </data>
+  <data name="MainVm_SteamWaiting" xml:space="preserve">
+    <value>正在等待 Steam 登录…</value>
+  </data>
+  <data name="MainVm_SteamStarting" xml:space="preserve">
+    <value>正在启动 Steam…</value>
+  </data>
+  <data name="MainVm_SteamNotSignedIn" xml:space="preserve">
+    <value>Steam 尚未登录。请登录后再次启动。</value>
+  </data>
+  <data name="MainVm_SteamNotStarted" xml:space="preserve">
+    <value>无法启动 Steam。请打开 Steam，然后再次启动。</value>
+  </data>
+  <data name="MainVm_VanillaFailed" xml:space="preserve">
+    <value>无法切换到原版：{0}</value>
+  </data>
+  <data name="MainVm_VanillaLaunching" xml:space="preserve">
+    <value>原版模式：模组已暂时移开。正在启动…</value>
+  </data>
+  <data name="MainVm_ModsBackNothingLaunched" xml:space="preserve">
+    <value>模组已恢复。未启动任何内容。</value>
+  </data>
+  <data name="MainVm_ModdedLaunching" xml:space="preserve">
+    <value>带模组模式：模组已恢复。正在启动…</value>
+  </data>
+  <data name="MainVm_SaveCopiedUndo" xml:space="preserve">
+    <value>存档已复制；要撤销，请在“存档”中恢复“{0}”。</value>
+  </data>
+  <data name="MainVm_SaveAlreadyCopiedUndo" xml:space="preserve">
+    <value>你的存档已经复制过了；要撤销，请在“存档”中恢复“{0}”。</value>
+  </data>
+  <data name="MainVm_NothingLaunched" xml:space="preserve">
+    <value>未启动任何内容。</value>
+  </data>
+  <data name="MainVm_NothingCopied" xml:space="preserve">
+    <value>没有复制任何内容，所以未启动任何内容。</value>
+  </data>
+  <data name="MainVm_SaveCopied" xml:space="preserve">
+    <value>已将你的 {0} 存档复制到 {1}。你的 {2} 存档未被改动；要撤销，请在“存档”中恢复“{3}”。</value>
+  </data>
+  <data name="MainVm_SaveCopyFailed" xml:space="preserve">
+    <value>无法复制存档，所以未启动任何内容。存档保持原样；如果创建了该文件夹的快照，它就在“存档”中。{0}</value>
+  </data>
+  <data name="MainVm_AutoBackupFailed" xml:space="preserve">
+    <value>启动前自动备份失败：{0}</value>
+  </data>
+  <data name="MainVm_AcOnline" xml:space="preserve">
+    <value>已切换到在线模式（反作弊已开启）——可进行官方多人联机，基于文件的模组被阻止。</value>
+  </data>
+  <data name="MainVm_AcOffline" xml:space="preserve">
+    <value>已切换到离线模式（反作弊已关闭）——点击“开始游戏”会加载模组。Seamless Co-op 联机仍可使用。</value>
+  </data>
+  <data name="MainVm_FilledVortex_other" xml:space="preserve">
+    <value>已从 Nexus 补全 {0} 个 Vortex 模组。</value>
+  </data>
+  <data name="MainVm_CfNotResolved" xml:space="preserve">
+    <value>无法在 CurseForge 上确定此游戏。</value>
+  </data>
+  <data name="MainVm_CfMatched" xml:space="preserve">
+    <value>已在 CurseForge 上匹配 {1} 个中的 {0} 个。</value>
+  </data>
+  <data name="MainVm_CfMatchedVortex" xml:space="preserve">
+    <value>已在 CurseForge 上匹配 {1} 个中的 {0} 个，另有 {2} 个来自 Vortex/Nexus。</value>
+  </data>
+  <data name="MainVm_NexusNotConnected" xml:space="preserve">
+    <value>尚未连接 Nexus。请在“设置 → Nexus Mods”中连接账号。</value>
+  </data>
+  <data name="MainVm_NexusFinalizing" xml:space="preserve">
+    <value>正在与 Nexus 完成安全登录。</value>
+  </data>
+  <data name="MainVm_NexusConnectFirst" xml:space="preserve">
+    <value>请先连接 Nexus 账号（“设置 → Nexus Mods”）。</value>
+  </data>
+  <data name="MainVm_NoActiveGame" xml:space="preserve">
+    <value>当前没有活动游戏。</value>
+  </data>
+  <data name="MainVm_FrameworkNotInstalled" xml:space="preserve">
+    <value>此游戏尚未安装 {0}。</value>
+  </data>
+  <data name="MainVm_FrameworkUninstalled" xml:space="preserve">
+    <value>已卸载 {0}。</value>
+  </data>
+  <data name="MainVm_FrameworkUninstallFailed" xml:space="preserve">
+    <value>无法卸载 {0}：{1}</value>
+  </data>
+  <data name="MainVm_ConfigPathSet" xml:space="preserve">
+    <value>配置路径已设为 {0}。</value>
+  </data>
+  <data name="MainVm_OverrideFailed" xml:space="preserve">
+    <value>无法保存覆盖设置：{0}</value>
+  </data>
+  <data name="MainVm_NexusChipConnect" xml:space="preserve">
+    <value>连接 Nexus</value>
+  </data>
+  <data name="MainVm_NexusChipAccount" xml:space="preserve">
+    <value>Nexus 账号</value>
+  </data>
+  <data name="MainVm_NexusTipConnect" xml:space="preserve">
+    <value>连接你的 Nexus Mods 账号：点击后在设置中登录。</value>
+  </data>
+  <data name="MainVm_NexusTipSignedIn" xml:space="preserve">
+    <value>已以 {0} 的身份登录 Nexus Mods：点击后在设置中管理。</value>
+  </data>
+  <data name="MainVm_NexusAccountPremium" xml:space="preserve">
+    <value>{0}（Premium）</value>
+  </data>
+  <data name="MainVm_NexusAccountFree" xml:space="preserve">
+    <value>{0}（免费）</value>
+  </data>
+  <data name="MainVm_NoNexusDomain" xml:space="preserve">
+    <value>这款游戏尚未设置 Nexus 域名。</value>
+  </data>
+  <data name="MainVm_NoArchivesInFolder" xml:space="preserve">
+    <value>在该文件夹中没有找到 .zip/.7z/.rar 压缩包。</value>
+  </data>
+  <data name="MainVm_Backfilled_other" xml:space="preserve">
+    <value>已从 {1} 回填 {0} 个模组。</value>
+  </data>
+  <data name="MainVm_NexusArchiveCount_other" xml:space="preserve">
+    <value>{0} 个 Nexus 压缩包</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches_other" xml:space="preserve">
+    <value>已扫描 {0} 个压缩包：没有 Nexus 匹配项（必须是这款游戏的 Nexus 原始压缩包）。</value>
+  </data>
+  <data name="MainVm_NoIdentifiedToRefresh" xml:space="preserve">
+    <value>没有已在 Nexus 上识别的模组可刷新：请先回填元数据。</value>
+  </data>
+  <data name="MainVm_NexusRateLimit" xml:space="preserve">
+    <value>已达到 Nexus 的请求频率上限，请稍后再试。</value>
+  </data>
+  <data name="MainVm_ModCount_other" xml:space="preserve">
+    <value>{0} 个模组</value>
+  </data>
+  <data name="MainVm_UpdateCount_other" xml:space="preserve">
+    <value>{0} 个更新</value>
+  </data>
+  <data name="MainVm_Refreshed" xml:space="preserve">
+    <value>已刷新 {0}，{1} 可用。</value>
+  </data>
+  <data name="MainVm_OpGettingDetails" xml:space="preserve">
+    <value>正在获取详情</value>
+  </data>
+  <data name="MainVm_AllHaveDetails" xml:space="preserve">
+    <value>每个已识别的模组都已有详细信息。</value>
+  </data>
+  <data name="MainVm_GettingDetailsProgress" xml:space="preserve">
+    <value>正在从 Nexus 获取详细信息——第 {0} 个，共 {1} 个…</value>
+  </data>
+  <data name="MainVm_DetailsRateLimited" xml:space="preserve">
+    <value>处理到 {1} 个中的第 {0} 个时，Nexus 开始限流。稍后再运行一次以完成。</value>
+  </data>
+  <data name="MainVm_DetailsStopped" xml:space="preserve">
+    <value>处理 {1} 个中的 {0} 个后已停止。再运行一次以完成其余部分。</value>
+  </data>
+  <data name="MainVm_NoExtraDetails" xml:space="preserve">
+    <value>Nexus 没有这些模组的更多详情。</value>
+  </data>
+  <data name="MainVm_FilledDetails_other" xml:space="preserve">
+    <value>已补全 {0} 个模组的详细信息。</value>
+  </data>
+  <data name="MainVm_NamingProgress" xml:space="preserve">
+    <value>正在为找到的内容命名：{0} / {1}…</value>
+  </data>
+  <data name="MainVm_NexusTimeout" xml:space="preserve">
+    <value>Nexus 未在限时内响应。</value>
+  </data>
+  <data name="MainVm_NoLooseToIdentify" xml:space="preserve">
+    <value>没有需要识别的零散模组。</value>
+  </data>
+  <data name="MainVm_SearchRateLimitedEarly" xml:space="preserve">
+    <value>Nexus 在任何搜索开始之前就限制了请求频率。请稍后再试。</value>
+  </data>
+  <data name="MainVm_SearchRateLimited" xml:space="preserve">
+    <value>Nexus 在 {0} / {1} 之后限制了请求频率。请查看已找到的内容，稍后再运行一次以处理其余部分。</value>
+  </data>
+  <data name="MainVm_StoppedBeforeSearch" xml:space="preserve">
+    <value>在开始任何搜索之前就已停止。未更改任何内容。</value>
+  </data>
+  <data name="MainVm_NoNexusMatches" xml:space="preserve">
+    <value>在 Nexus 上没有找到这些模组的匹配项。</value>
+  </data>
+  <data name="MainVm_SearchStopped" xml:space="preserve">
+    <value>已在 {0} / {1} 处停止。请查看已找到的内容，或再运行一次以处理其余部分。</value>
+  </data>
+  <data name="MainVm_NoneApproved" xml:space="preserve">
+    <value>没有批准任何匹配项：未写入任何内容。</value>
+  </data>
+  <data name="MainVm_LooseModCount_other" xml:space="preserve">
+    <value>{0} 个零散模组</value>
+  </data>
+  <data name="MainVm_IdentifiedLoose" xml:space="preserve">
+    <value>已识别 {1} 个中的 {0} 个。</value>
+  </data>
+  <data name="MainVm_OpIdentify" xml:space="preserve">
+    <value>识别</value>
+  </data>
+  <data name="MainVm_LookingThroughFolder" xml:space="preserve">
+    <value>正在查看此游戏的文件夹…</value>
+  </data>
+  <data name="MainVm_MatchingDownloads" xml:space="preserve">
+    <value>正在匹配你的下载文件夹…</value>
+  </data>
+  <data name="MainVm_SearchingNames" xml:space="preserve">
+    <value>正在 Nexus 上搜索名称：{0} / {1}…</value>
+  </data>
+  <data name="MainVm_StoppedEarly" xml:space="preserve">
+    <value>已提前停止。请查看已找到的内容，或再运行一次以处理其余部分。</value>
+  </data>
+  <data name="MainVm_DownloadsSkipped" xml:space="preserve">
+    <value>该下载文件夹已被跳过——按文件哈希匹配需要连接 Nexus。</value>
+  </data>
+  <data name="MainVm_NoReadableArchives" xml:space="preserve">
+    <value>该下载文件夹中没有可读取的 .zip/.7z/.rar 压缩包。</value>
+  </data>
+  <data name="MainVm_MatchingDownloadsProgress" xml:space="preserve">
+    <value>正在匹配你的下载文件夹——第 {0} 个，共 {1} 个…</value>
+  </data>
+  <data name="MainVm_OpFindingExisting" xml:space="preserve">
+    <value>正在查找现有模组</value>
+  </data>
+  <data name="MainVm_NoUnmanaged" xml:space="preserve">
+    <value>在这款游戏的文件夹中没有找到未受管理的模组。</value>
+  </data>
+  <data name="MainVm_AllAlreadyListed" xml:space="preserve">
+    <value>此游戏文件夹中的每个模组都已在你的列表中。</value>
+  </data>
+  <data name="MainVm_NothingAdopted" xml:space="preserve">
+    <value>没有纳入任何内容。</value>
+  </data>
+  <data name="MainVm_NothingToAdoptNoFile" xml:space="preserve">
+    <value>没有可纳入的内容：匹配到的压缩包尚未对应任何已安装的文件。</value>
+  </data>
+  <data name="MainVm_NothingToAdoptIdentified" xml:space="preserve">
+    <value>没有可纳入的内容：这些模组已经识别过了。</value>
+  </data>
+  <data name="MainVm_NothingToAdopt" xml:space="preserve">
+    <value>没有可纳入的内容。</value>
+  </data>
+  <data name="MainVm_Adopted_other" xml:space="preserve">
+    <value>已纳入 {0} 个模组，你的文件没有被移动。</value>
+  </data>
+  <data name="MainVm_ModNotIdentified" xml:space="preserve">
+    <value>该模组尚未在 Nexus 上识别。</value>
+  </data>
+  <data name="MainVm_EndorseDeclined" xml:space="preserve">
+    <value>Nexus 拒绝了此次认可。</value>
+  </data>
+  <data name="MainVm_Endorsed" xml:space="preserve">
+    <value>已在 Nexus 上认可“{0}”。</value>
+  </data>
+  <data name="MainVm_EndorseRetracted" xml:space="preserve">
+    <value>已撤回对“{0}”的认可。</value>
+  </data>
+  <data name="MainVm_NotAModUrl" xml:space="preserve">
+    <value>这看起来不是 Nexus 或 CurseForge 的模组网址。</value>
+  </data>
+  <data name="MainVm_NoCfId" xml:space="preserve">
+    <value>这款游戏未登记 CurseForge ID：请先在该游戏的游戏列表条目中设置。</value>
+  </data>
+  <data name="MainVm_ModNotFoundOn" xml:space="preserve">
+    <value>在 {0} 上找不到该模组。</value>
+  </data>
+  <data name="MainVm_PastedUrl" xml:space="preserve">
+    <value>粘贴的网址</value>
+  </data>
+  <data name="MainVm_MatchedTo" xml:space="preserve">
+    <value>已将“{0}”匹配到 {1}。</value>
+  </data>
+  <data name="MainVm_NexusConnected" xml:space="preserve">
+    <value>已以 {0} 的身份连接到 Nexus。</value>
+  </data>
+  <data name="MainVm_NexusSignInIncomplete" xml:space="preserve">
+    <value>Nexus 登录未完成。</value>
+  </data>
+  <data name="MainVm_NexusConnectFailed" xml:space="preserve">
+    <value>连接 Nexus 失败：{0}</value>
+  </data>
+  <data name="MainVm_NexusDisconnected" xml:space="preserve">
+    <value>已断开与 Nexus 的连接。</value>
+  </data>
+  <data name="MainVm_NothingInstalled" xml:space="preserve">
+    <value>没有安装任何内容。</value>
+  </data>
+  <data name="MainVm_UpdateCancelled" xml:space="preserve">
+    <value>更新已取消。</value>
+  </data>
+  <data name="MainVm_DropCounts" xml:space="preserve">
+    <value>已更新 {0} 个，新增 {1} 个，跳过 {2} 个。</value>
+  </data>
+  <data name="MainVm_DropCountsKept" xml:space="preserve"><value>已更新 {0} 个，新增 {1} 个，跳过 {2} 个——旧版本已保留，可随时还原。</value></data>
+  <data name="MainVm_DropIdentifiedCf" xml:space="preserve">
+    <value>已在 CurseForge 上识别 {0} 个。</value>
+  </data>
+  <data name="MainVm_DropIdentifiedBoth" xml:space="preserve"><value>已在 CurseForge 上识别 {0} 个，在 Nexus 上识别 {1} 个。</value></data>
+  <data name="MainVm_DropIdentifiedNexus" xml:space="preserve">
+    <value>已在 Nexus 上识别 {0} 个。</value>
+  </data>
+  <data name="MainVm_SaveNotInstalled" xml:space="preserve">
+    <value>{0}：未安装，未写入任何内容。</value>
+  </data>
+  <data name="MainVm_SaveModWorlds_other" xml:space="preserve">
+    <value>已安装 {0} 个存档模组世界。</value>
+  </data>
+  <data name="MainVm_LuaInstalled" xml:space="preserve">
+    <value>已将 {0} 安装到 UE4SS Mods 中。</value>
+  </data>
+  <data name="MainVm_LuaFailed" xml:space="preserve">
+    <value>UE4SS Lua 安装失败：{0}</value>
+  </data>
+  <data name="MainVm_LuaManual_other" xml:space="preserve">
+    <value>{1} 为 UE4SS Lua 模组——请先安装 UE4SS，或自行放入 ue4ss\Mods。</value>
+  </data>
+  <data name="MainVm_ToolInstalled" xml:space="preserve">
+    <value>已将 {0} 安装为 {1} 的工具。</value>
+  </data>
+  <data name="MainVm_ToolFailed" xml:space="preserve">
+    <value>工具安装失败：{0}</value>
+  </data>
+  <data name="MainVm_ToolClosed" xml:space="preserve">
+    <value>{0} 已关闭。</value>
+  </data>
+  <data name="MainVm_ToolClosedSnapshot" xml:space="preserve">
+    <value>{0} 已关闭。快照已保存为“{1}”。</value>
+  </data>
+  <data name="MainVm_ToolSnapshotting" xml:space="preserve">
+    <value>启动 {0} 前，正在为存档创建快照…</value>
+  </data>
+  <data name="MainVm_Launching" xml:space="preserve">
+    <value>正在启动 {0}…</value>
+  </data>
+  <data name="MainVm_LaunchFailed" xml:space="preserve">
+    <value>无法启动 {0}：{1}</value>
+  </data>
+  <data name="MainVm_NoPicker" xml:space="preserve">
+    <value>无法打开选择器：主窗口尚未就绪。</value>
+  </data>
+  <data name="MainVm_NoSaveFolder" xml:space="preserve">
+    <value>尚未配置存档文件夹：请先在“存档”中设置。</value>
+  </data>
+  <data name="MainVm_FrameworkInstallFailed" xml:space="preserve">
+    <value>无法安装 {0}。</value>
+  </data>
+  <data name="MainVm_FrameworkSkipped" xml:space="preserve">
+    <value>已跳过 {0} 的安装。</value>
+  </data>
+  <data name="MainVm_FrameworkInstalled_other" xml:space="preserve">
+    <value>已安装 {1}（{0} 个文件，位置：{2}）。</value>
+  </data>
+  <data name="MainVm_FrameworkInstallError" xml:space="preserve">
+    <value>无法安装 {0}：{1}</value>
+  </data>
+  <data name="MainVm_ArchiveSkipped" xml:space="preserve">
+    <value>已跳过 {0}（看起来是框架）。</value>
+  </data>
+  <data name="MainVm_AlreadyInLibrary" xml:space="preserve">
+    <value>{0} 已在你的游戏库中——已切换到它。</value>
+  </data>
+  <data name="MainVm_GameAdded" xml:space="preserve">
+    <value>已添加 {0}。</value>
+  </data>
+  <data name="MainVm_Rescan_other" xml:space="preserve">
+    <value>重新扫描完成：找到 {0} 个启动选项。</value>
+  </data>
+  <data name="MainVm_RescanMe2_other" xml:space="preserve">
+    <value>重新扫描完成：找到 {0} 个启动选项，已关联 Mod Engine 2 配置。</value>
+  </data>
+  <data name="MainVm_RescanNone" xml:space="preserve">
+    <value>重新扫描完成：没有找到模组启动器。</value>
+  </data>
+  <data name="MainVm_GameRemoved" xml:space="preserve">
+    <value>已从启动器中移除该游戏。</value>
+  </data>
+  <data name="MainVm_MovingData_other" xml:space="preserve">
+    <value>正在移动启动器数据：{1} / {0} 个文件。</value>
+  </data>
+  <data name="MainVm_ModUninstalled" xml:space="preserve">
+    <value>已卸载 {0}。</value>
+  </data>
+  <data name="MainVm_RemapMissing" xml:space="preserve">
+    <value>找不到要重新映射的 {0}（保持不变）。</value>
+  </data>
+  <data name="MainVm_Remapped" xml:space="preserve">
+    <value>已将 {0} 重新映射为 {1}。请重启模组/UE4SS 以使其生效。</value>
+  </data>
+  <data name="MainVm_RemapFailed" xml:space="preserve">
+    <value>无法重新映射 {0}：{1}</value>
+  </data>
+  <data name="MainVm_ConfigSaved" xml:space="preserve">
+    <value>已将 {0} 保存到 {1}。</value>
+  </data>
+  <data name="MainVm_ConfigSaveFailed" xml:space="preserve">
+    <value>无法保存 {0}：{1}</value>
+  </data>
+  <data name="NexusOAuth_NotConfigured" xml:space="preserve">
+    <value>与 Nexus 的安全登录仍在最后完善中。请稍后再试。</value>
+  </data>
+  <data name="NexusOAuth_StateMismatch" xml:space="preserve">
+    <value>无法验证登录（state 不匹配）。请重试。</value>
+  </data>
+  <data name="NexusOAuth_Cancelled" xml:space="preserve">
+    <value>登录已取消。</value>
+  </data>
+  <data name="NexusOAuth_ExchangeFailed" xml:space="preserve">
+    <value>无法完成与 Nexus 的登录。</value>
+  </data>
+  <data name="NexusOAuth_TimedOut" xml:space="preserve">
+    <value>登录超时。</value>
+  </data>
+  <data name="NexusOAuth_NoPort" xml:space="preserve">
+    <value>无法绑定本地回环回调端口。</value>
+  </data>
+  <data name="AgentTool_NotBundled" xml:space="preserve">
+    <value>此版本的 626 不包含智能体工具。</value>
+  </data>
+  <data name="AgentTool_CmdCannotStart" xml:space="preserve">
+    <value>626 无法为此 Windows 账户配置智能体工具。账户的文件夹名中含有 &amp; 或 ^（或带括号但没有空格），而 Claude 无法从这样命名的文件夹中启动程序。</value>
+  </data>
+  <data name="AgentTool_LauncherUnwritable" xml:space="preserve">
+    <value>626 无法写入启动器：数据文件夹的路径中含有 626 暂时还无法写入启动器的字符。</value>
+  </data>
+  <data name="AgentTool_SetUp" xml:space="preserve">
+    <value>智能体工具已配置。用下面的命令把它添加到 Claude 中。</value>
+  </data>
+  <data name="AgentTool_Removed" xml:space="preserve">
+    <value>智能体工具已移除。Claude 仍会列出 {0}，直到你在 Claude 中将其移除：claude mcp remove --scope user {1}。</value>
+  </data>
+  <data name="AgentTool_RemovedOneHeld" xml:space="preserve">
+    <value>智能体工具已移除。还有一份副本在某个 Claude 会话中处于打开状态，会在你下次配置或移除时消失。Claude 仍会列出 {0}，直到你在 Claude 中将其移除：claude mcp remove --scope user {1}。</value>
+  </data>
+  <data name="GameDef_InstallFolder" xml:space="preserve">
+    <value>安装文件夹</value>
+  </data>
+  <data name="GameDef_ModFolder" xml:space="preserve">
+    <value>模组文件夹</value>
+  </data>
+  <data name="GameDef_SaveFolder" xml:space="preserve">
+    <value>存档文件夹</value>
+  </data>
+  <data name="GameDef_RequiredLauncher" xml:space="preserve">
+    <value>所需启动器</value>
+  </data>
+  <data name="GameDef_NotResolved" xml:space="preserve">
+    <value>未解析</value>
+  </data>
+  <data name="GameDef_NotFoundYet" xml:space="preserve">
+    <value>尚未在磁盘上找到</value>
+  </data>
+  <data name="LaunchVerify_TheGame" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="LibraryCheck_CannotFixMissing" xml:space="preserve">
+    <value>626 无法修复缺失的文件夹。如果这款游戏已经彻底不在了，请使用“从 626 中移除”。</value>
+  </data>
+  <data name="LibraryCheck_GameGone" xml:space="preserve">
+    <value>该游戏已不在你的游戏库中。</value>
+  </data>
+  <data name="LibraryCheck_GameRunning" xml:space="preserve">
+    <value>{0} 正在运行。请先关闭它，然后重试。</value>
+  </data>
+  <data name="LibraryCheck_CannotMoveHere" xml:space="preserve">
+    <value>626 目前还不能在这里移动游戏。请使用游戏配置。</value>
+  </data>
+  <data name="LibraryCheck_Busy" xml:space="preserve">
+    <value>还有其他操作仍在运行。稍等片刻，然后重试。</value>
+  </data>
+  <data name="LibraryCheck_FolderBack" xml:space="preserve">
+    <value>{0} 的文件夹已回到原位，因此无需移动。</value>
+  </data>
+  <data name="LibraryCheck_NewFolderGone" xml:space="preserve">
+    <value>626 已无法在 {1} 找到 {0}。</value>
+  </data>
+  <data name="LibraryCheck_MoveDidNotHappen" xml:space="preserve">
+    <value>没有进行移动。状态栏会说明原因。</value>
+  </data>
+  <data name="LibraryCheck_NothingToChange" xml:space="preserve">
+    <value>没有需要更改的内容。</value>
+  </data>
+  <data name="LibraryCheck_ApplyFailed" xml:space="preserve">
+    <value>无法应用该修复，因此没有做任何更改</value>
+  </data>
+  <data name="PluginFeed_AlreadyRunning" xml:space="preserve">
+    <value>已在运行</value>
+  </data>
+  <data name="PluginFeed_NotConnected" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="PluginFeed_UpdatesOff" xml:space="preserve">
+    <value>“保持插件更新”已关闭</value>
+  </data>
+  <data name="PluginFeed_Debounce" xml:space="preserve">
+    <value>间隔限制生效中</value>
+  </data>
+  <data name="PluginFeed_LoadFailed" xml:space="preserve">
+    <value>插件已安装，但加载失败</value>
+  </data>
+  <data name="PluginFeed_Unverified" xml:space="preserve">
+    <value>无法连接或验证插件源</value>
+  </data>
+  <data name="PluginFeed_NeedsLauncher" xml:space="preserve">
+    <value>此插件需要启动器 v{0}，请更新启动器</value>
+  </data>
+  <data name="PluginFeed_Unreachable" xml:space="preserve">
+    <value>无法连接插件源</value>
+  </data>
+  <data name="PluginFeed_TimedOut" xml:space="preserve">
+    <value>插件源请求超时</value>
+  </data>
+  <data name="PluginFeed_FetchFailed" xml:space="preserve">
+    <value>插件获取失败</value>
+  </data>
+  <data name="PluginsTxt_Redirected" xml:space="preserve">
+    <value>626 对 Plugins.txt 的更改写入了 Store 应用的私有副本，因此游戏看不到这些更改。</value>
+  </data>
+  <data name="RegistrationRepair_MoveFailed" xml:space="preserve">
+    <value>无法移动启动器数据。</value>
+  </data>
+  <data name="RegistrationRepair_SaveFailed" xml:space="preserve">
+    <value>无法保存你的设置，因此未做任何更改</value>
+  </data>
+  <data name="SaveEditor_SnapshotFailed" xml:space="preserve">
+    <value>无法在编辑前为存档创建快照（{0}）。编辑并未应用。</value>
+  </data>
+  <data name="SaveEditor_EditFailed" xml:space="preserve">
+    <value>编辑失败（{0}）。你的存档完好无损，编辑前的快照在“快照”列表中。</value>
+  </data>
+  <data name="SaveWriteRisk_Body" xml:space="preserve">
+    <value>此游戏存在封号风险，发行商的规则可能把修改过的存档视为封禁账号的理由。启动器会先为存档创建快照，所以你可以还原。它无法判断编辑过的存档能否安全地带入联机游戏，也不会去猜。</value>
+  </data>
+  <data name="SaveWriteRisk_Cloud" xml:space="preserve">
+    <value>如果你的存档会同步到云端，编辑后的存档也会一并同步。</value>
+  </data>
+  <data name="SaveWriteRisk_DontAsk" xml:space="preserve">
+    <value>不再为此游戏的存档询问</value>
+  </data>
+  <data name="SaveWriteRisk_Title" xml:space="preserve">
+    <value>要写入 {0} 的存档吗？</value>
+  </data>
+  <data name="SaveWriteRisk_Write" xml:space="preserve">
+    <value>写入存档</value>
+  </data>
+  <data name="SaveWriteRisk_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Theme_JsonIncomplete" xml:space="preserve">
+    <value>这段 JSON 不是完整的主题——缺少必需的颜色字段。</value>
+  </data>
+  <data name="TrayIcon_WindowFailed" xml:space="preserve">
+    <value>无法创建托盘图标的窗口（错误 {0}）。</value>
+  </data>
+  <data name="TrayIcon_AddFailed" xml:space="preserve">
+    <value>无法将启动器的图标添加到通知区域。</value>
+  </data>
+  <data name="TrayIcon_Open" xml:space="preserve">
+    <value>打开 626 Mod Launcher</value>
+  </data>
+  <data name="TrayIcon_Quit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+</root>

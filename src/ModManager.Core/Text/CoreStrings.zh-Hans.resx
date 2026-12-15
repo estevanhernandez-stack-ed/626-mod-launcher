@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <!-- Every sentence Core shows a person (L2, docs/superpowers/specs/2026-12-13-l2-core-text-design.md).
+       Keys are <Surface>_<Thing>. Plural families are <Key>_one / <Key>_other, the count as {0}.
+       No leading or trailing spaces in a value: compose with " " in code. -->
+  <data name="CoreText_Probe" xml:space="preserve"><value>表格的测试句。</value></data>
+  <data name="CoreText_ProbeFormat" xml:space="preserve"><value>用 {0} 和 {1} 做探测。</value></data>
+  <data name="CoreText_ProbeCount_other" xml:space="preserve"><value>{0} 个探测项</value></data>
+  <data name="CoreText_ProbeError" xml:space="preserve"><value>无法探测 {0}。</value></data>
+
+  <!-- State strip (GameStateStrip.For). Labels are the chip faces; keep them short. -->
+  <data name="StateStrip_BanRiskLabel" xml:space="preserve"><value>封号风险</value></data>
+  <data name="StateStrip_BanRiskDetail" xml:space="preserve"><value>为联机游玩而给此游戏安装模组，可能导致你的账号被封。</value></data>
+  <data name="StateStrip_MissingLabel" xml:space="preserve"><value>缺失</value></data>
+  <data name="StateStrip_MissingMasterLabel" xml:space="preserve"><value>缺少主文件</value></data>
+  <data name="StateStrip_MissingMasterTurnedOff" xml:space="preserve"><value>{0} 需要的 {1} 未启用，所以游戏已将 {0} 停用。</value></data>
+  <data name="StateStrip_MissingMasterWillTurnOff" xml:space="preserve"><value>{0} 需要的 {1} 未启用。游戏启动时会将 {0} 停用。</value></data>
+  <data name="StateStrip_MissingMasterMore_other" xml:space="preserve"><value>另有 {0} 个插件存在同样的问题。</value></data>
+  <data name="StateStrip_MissingMasterAction" xml:space="preserve"><value>启用 {0}</value></data>
+  <data name="StateStrip_LaunchOptionLabel" xml:space="preserve"><value>启动选项</value></data>
+  <data name="StateStrip_LaunchOptionDetail" xml:space="preserve"><value>此游戏需要先设置启动选项，否则任何模组都不会加载。</value></data>
+  <data name="StateStrip_LaunchOptionAction" xml:space="preserve"><value>带我去看</value></data>
+  <data name="StateStrip_FrameworkLabel" xml:space="preserve"><value>框架</value></data>
+  <data name="StateStrip_FrameworkDetail" xml:space="preserve"><value>{0}——需要它的模组将无法加载。</value></data>
+  <data name="StateStrip_FrameworkAction" xml:space="preserve"><value>获取</value></data>
+  <data name="StateStrip_SetupLabel" xml:space="preserve"><value>配置</value></data>
+  <data name="StateStrip_SetupDetail" xml:space="preserve"><value>未找到模组，而且此游戏设定的查找文件夹不存在。</value></data>
+  <data name="StateStrip_SetupAction" xml:space="preserve"><value>检查配置</value></data>
+  <data name="StateStrip_UpdatedLabel" xml:space="preserve"><value>已更新</value></data>
+  <data name="StateStrip_UpdatedDetail" xml:space="preserve"><value>自你上次为此游戏安装模组以来，Steam 已更新该游戏——已安装的模组可能需要重新检查。</value></data>
+  <data name="StateStrip_UpdatedAction" xml:space="preserve"><value>标记为已重新检查</value></data>
+  <data name="StateStrip_OldLoaderLabel" xml:space="preserve"><value>加载器过旧</value></data>
+  <data name="StateStrip_OldLoaderAction" xml:space="preserve"><value>标记为已检查</value></data>
+  <data name="StateStrip_BrokeOnUpdateLabel" xml:space="preserve"><value>更新后失效</value></data>
+  <data name="StateStrip_BrokeOnUpdateAction" xml:space="preserve"><value>先放到一边</value></data>
+  <data name="StateStrip_LastGoodLabel" xml:space="preserve"><value>上次正常</value></data>
+  <data name="StateStrip_EditedLabel" xml:space="preserve"><value>已编辑</value></data>
+  <data name="StateStrip_CoopLabel" xml:space="preserve"><value>联机合作</value></data>
+  <data name="StateStrip_CoopDetail" xml:space="preserve"><value>已安装 Seamless Co-op，但缺少它的启动器——联机合作需要完整的模组。</value></data>
+  <data name="StateStrip_CoopAction" xml:space="preserve"><value>怎么办</value></data>
+  <data name="StateStrip_MpRiskLabel" xml:space="preserve"><value>多人风险</value></data>
+  <data name="StateStrip_LoadOrderLabel" xml:space="preserve"><value>加载顺序</value></data>
+  <data name="StateStrip_LoadOrderAction" xml:space="preserve"><value>撤销</value></data>
+  <data name="StateStrip_BackupLabel" xml:space="preserve"><value>备份</value></data>
+  <data name="StateStrip_BackupDetailSettings" xml:space="preserve"><value>较早备份中的设置正等待用于此游戏——在你确认之前，不会放回任何内容。</value></data>
+  <data name="StateStrip_BackupDetailMods_other" xml:space="preserve"><value>较早备份中的 {0:N0} 个模组文件正等待用于此游戏——在你确认之前，不会放回任何内容。</value></data>
+  <data name="StateStrip_BackupDetailSaves_other" xml:space="preserve"><value>较早备份中的 {0:N0} 个存档文件正等待用于此游戏——在你确认之前，不会放回任何内容。</value></data>
+  <data name="StateStrip_BackupDetailBoth" xml:space="preserve"><value>较早备份中的 {0} 和 {1} 正等待用于此游戏——在你确认之前，不会放回任何内容。</value></data>
+  <data name="StateStrip_BackupAction" xml:space="preserve"><value>放回去</value></data>
+  <data name="StateStrip_VortexLabel" xml:space="preserve"><value>Vortex</value></data>
+  <data name="StateStrip_VortexRedeployedDetail" xml:space="preserve"><value>Vortex 重新部署到了你已接管的文件夹中。</value></data>
+  <data name="StateStrip_VortexRedeployedAction" xml:space="preserve"><value>再次接管</value></data>
+  <data name="StateStrip_VortexManagedDetail" xml:space="preserve"><value>这里有些文件夹由 Vortex 管理，所以 626 不会动它们。</value></data>
+  <data name="StateStrip_VortexManagedAction" xml:space="preserve"><value>接管它们</value></data>
+
+  <!-- Patch Day (GameStateStrip.PatchDayChip, PatchDay.LibraryLine). -->
+  <data name="PatchDay_Label" xml:space="preserve"><value>补丁日</value></data>
+  <data name="PatchDay_ThisGame" xml:space="preserve"><value>这款游戏</value></data>
+  <data name="PatchDay_YourLoader" xml:space="preserve"><value>你的加载器</value></data>
+  <data name="PatchDay_BringBack" xml:space="preserve"><value>恢复我的模组</value></data>
+  <data name="PatchDay_PlayVanilla" xml:space="preserve"><value>暂时以原版启动</value></data>
+  <data name="PatchDay_PlayModded" xml:space="preserve"><value>仍带模组启动</value></data>
+  <data name="PatchDay_GetUpdate" xml:space="preserve"><value>获取更新</value></data>
+  <data name="PatchDay_Snooze" xml:space="preserve"><value>修复后通知我</value></data>
+  <data name="PatchDay_VanillaDetail" xml:space="preserve"><value>自补丁以来，你的模组已被移到一旁。随时可以恢复。</value></data>
+  <data name="PatchDay_UpdateAvailableDetail" xml:space="preserve"><value>自补丁以来，{0} 有了更新。</value></data>
+  <data name="PatchDay_LoaderUpdatedDetail" xml:space="preserve"><value>你的加载器现在比游戏更新。要恢复模组吗？</value></data>
+  <data name="PatchDay_ModdedDetail" xml:space="preserve"><value>你在 {0} 更新后选择了带模组启动。你的加载器可能无法加载。</value></data>
+  <data name="PatchDay_Updated" xml:space="preserve"><value>{0} 已更新。</value></data>
+  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{0} 于 {1} 更新。</value></data>
+  <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>你的模组加载器早于那次更新，可能暂时无法加载。</value></data>
+  <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>如果从 Steam 启动，模组会按当前状态加载。</value></data>
+  <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>无法保存回退点：{0}</value></data>
+  <data name="PatchDay_SnapshotNotWritten" xml:space="preserve"><value>无法写入快照。</value></data>
+  <data name="PatchDay_LibraryVanilla" xml:space="preserve"><value>自补丁以来以原版启动</value></data>
+  <data name="PatchDay_LibraryUpdated" xml:space="preserve"><value>自上次带模组启动后已更新</value></data>
+  <!-- What broke (KnownGood) and broke on update (BrokenModLogs). Shared with the agent tool's get_what_changed. -->
+  <data name="KnownGood_GameUpdated" xml:space="preserve"><value>游戏更新了</value></data>
+  <data name="KnownGood_TurnedOn" xml:space="preserve"><value>你启用了 {0}</value></data>
+  <data name="KnownGood_TurnedOff" xml:space="preserve"><value>停用了 {0}</value></data>
+  <data name="KnownGood_Removed" xml:space="preserve"><value>移除了 {0}</value></data>
+  <data name="KnownGood_Since" xml:space="preserve"><value>自模组上次于 {0} 正常加载以来：{1}。</value></data>
+  <data name="KnownGood_LoaderDidNotRun" xml:space="preserve"><value>上次启动时，有一个模组加载器没有运行。</value></data>
+  <data name="KnownGood_RemovedCantReturn_other" xml:space="preserve"><value>{1} 已被移除，所以回退无法将其恢复。</value></data>
+  <data name="KnownGood_GameUpdatedSince" xml:space="preserve"><value>此后游戏更新过，所以仅回退可能还不够。</value></data>
+  <data name="KnownGood_GoBackAction" xml:space="preserve"><value>回到 {0} 的配置</value></data>
+  <data name="KnownGood_ListAndMore_other" xml:space="preserve"><value>{1} 以及另外 {0} 项</value></data>
+  <data name="BrokenMods_Summary_other" xml:space="preserve"><value>游戏更新之后，有 {0} 个模组无法启动：{1}。它们通常需要作者发布新版本。</value></data>
+  <data name="BrokenMods_SummaryOn_other" xml:space="preserve"><value>游戏的 {2} 更新之后，有 {0} 个模组无法启动：{1}。它们通常需要作者发布新版本。</value></data>
+  <!-- Refusals and failures: ErrorRemedy, AntiCheat, HoldingName, SafeMove. -->
+  <data name="ErrorRemedy_WithAction" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ErrorRemedy_InUse" xml:space="preserve"><value>有文件正在使用：请关闭游戏（以及任何模组工具），然后重试。</value></data>
+  <data name="ErrorRemedy_DiskFull" xml:space="preserve"><value>磁盘已满：请释放一些空间，然后重试。</value></data>
+  <data name="ErrorRemedy_Denied" xml:space="preserve"><value>Windows 拒绝了对某个文件的访问权限。如果游戏文件夹需要提升权限，请以管理员身份运行启动器一次，或检查该文件夹是否为只读。</value></data>
+  <data name="ErrorRemedy_Missing" xml:space="preserve"><value>启动器需要的某个文件不见了：可能是游戏或其他工具把它移走了。点击“刷新”重新扫描。</value></data>
+  <data name="ErrorRemedy_TryAgainSuffix" xml:space="preserve"><value>如果问题持续出现，请在点击“刷新”后重试。</value></data>
+  <data name="AntiCheat_NotFound" xml:space="preserve"><value>找不到 {0}。</value></data>
+  <data name="AntiCheat_DisableFailed" xml:space="preserve"><value>无法停用反作弊（{0}）：游戏正在运行吗？</value></data>
+  <data name="HoldingName_TooLong" xml:space="preserve"><value>626 无法停用“{0}”：它的名称太长，无法安全地暂存。请重命名该文件后重试。没有移动任何文件。</value></data>
+  <data name="SafeMove_DestExists" xml:space="preserve"><value>无法移动“{0}”：“{1}”已存在。没有复制任何内容。</value></data>
+  <data name="SafeMove_ContainsLink" xml:space="preserve"><value>无法移动“{0}”：它包含一个链接（“{1}”），而 626 不会跨磁盘复制链接。没有更改任何内容。</value></data>
+  <data name="SafeMove_ChangedAfterCopy" xml:space="preserve"><value>“{0}”在复制后发生了变化，所以没有删除它。没有移动任何内容。</value></data>
+  <data name="SafeMove_PutBackFailed" xml:space="preserve"><value>移动“{0}”到一半失败了，也无法放回，所以原件已不完整。完整副本保存在“{1}”。</value></data>
+  <data name="SafeMove_SizeMismatch" xml:space="preserve"><value>复制“{0}”到“{1}”时验证失败（大小不一致）；源文件保持原样。</value></data>
+  <data name="GameFile_PutOriginalBack" xml:space="preserve"><value>放回游戏的原始文件</value></data>
+  <data name="MissingGameFile_Missing" xml:space="preserve"><value>游戏文件夹中缺少 {0}，游戏无法启动。</value></data>
+  <data name="MissingGameFile_PutBack" xml:space="preserve"><value>旧版 626 停用了“{0}”，却没有把游戏自带的副本放回。626 仍保留着它。放回后“{1}”仍保持停用，之后照常可以启用它。</value></data>
+  <data name="MissingGameFile_OlderCopy" xml:space="preserve"><value>“{0}”已停用，而 626 保留的副本来自较旧的游戏版本，无法配合当前版本启动。请在 Steam 中验证游戏文件以获取当前版本。</value></data>
+  <data name="MissingGameFile_NoCopy" xml:space="preserve"><value>“{0}”已停用，而且 626 没有保留游戏自带的那份副本。请在 Steam 中验证游戏文件以找回它。</value></data>
+  <data name="MissingGameFile_BackAlready" xml:space="preserve"><value>游戏的文件已经回到原位，所以 626 没有改动它。没有移动任何文件。</value></data>
+  <data name="MissingGameFile_NoOriginalToPutBack" xml:space="preserve"><value>626 没有可以为当前安装的游戏版本放回的原始文件。没有移动任何文件。请在 Steam 中验证游戏文件以找回它。</value></data>
+  <data name="EditedGameFile_Detail" xml:space="preserve"><value>{0} 既不是游戏的原件，也不是 626 放入的副本，所以它可能是被编辑过的副本（Smithbox 之类的参数编辑器会就地修改它）。626 仍保留着游戏的原件。放回原件会保留你的副本：再次启用 {1}，即可把它带回来。</value></data>
+  <data name="EditedGameFile_Changed" xml:space="preserve"><value>自 626 提出放回原件以来，该文件已经发生变化，因此 626 保持原样。没有移动任何内容。</value></data>
+  <data name="ModToggle_GameFileInTheWay" xml:space="preserve"><value>无法重新启用“{0}”：游戏文件夹中的 {1} 是游戏自己的文件，所以 626 不会移动它，也不会用暂存的副本覆盖它。暂存的副本仍保留在 {2}，如果不想要，请手动删除。没有移动任何文件。</value></data>
+  <data name="ModUninstall_NoName" xml:space="preserve"><value>626 无法卸载没有名称的模组。没有删除任何内容。</value></data>
+  <data name="ModUninstall_LooseFiles" xml:space="preserve"><value>“{0}”是游戏文件夹中的零散文件，626 从不删除它们。请改为停用它（它的文件会移到一旁，之后可以放回），或手动移走这些文件。</value></data>
+  <data name="ModUninstall_ManagedByAnotherTool" xml:space="preserve"><value>“{0}”由其他工具管理。请在那个工具中卸载它。</value></data>
+  <data name="ModUninstall_NotAnInstalledMod" xml:space="preserve"><value>“{0}”是 626 与你的模组一起列出的加载器或共享库，不是已安装的模组。请改为停用它。</value></data>
+  <data name="ModUninstall_HoldingIsALink" xml:space="preserve"><value>626 不会删除为“{0}”暂存的内容：暂存文件夹 {1} 是一个链接，可能指向别处。没有做任何更改。</value></data>
+  <data name="ModUninstall_HeldTrees_other" xml:space="preserve"><value>626 还在 {1} 中暂存了所卸载模组的部分文件，也会一并删除。</value></data>
+  <data name="ModUninstall_HeldFiles_other" xml:space="preserve"><value>626 还在 {1} 中暂存了所卸载模组的文件，也会一并删除。</value></data>
+  <data name="ModUninstall_HeldUnreadable_other" xml:space="preserve"><value>626 无法读取 {1}，因此不知道那里为所卸载的模组暂存了什么；那里的任何内容也会一并删除。</value></data>
+  <data name="ModUninstall_Left_other" xml:space="preserve"><value>{1} 已卸载，但 626 没能删除在 {2} 中为其暂存的全部内容。请关闭正在使用这些文件的程序，然后删除相应文件夹，或再试一次。</value></data>
+  <data name="FrameworkInstaller_NoGameExecutable" xml:space="preserve"><value>解析出的安装文件夹中没有可用来加载 {0} 的游戏可执行文件，没有做任何更改。（应为项目 Binaries/Win64 下的游戏 .exe。）</value></data>
+  <data name="FrameworkInstaller_ArchiveMissing" xml:space="preserve"><value>压缩包缺失。</value></data>
+  <data name="FrameworkInstaller_NoProjectSubfolder" xml:space="preserve"><value>无法根据游戏的模组位置为 {0} 解析出项目子文件夹，没有做任何更改。（请重新扫描游戏的模组文件夹后重试。）</value></data>
+  <data name="FrameworkInstaller_EntryOutsideRoot" xml:space="preserve"><value>压缩包条目“{0}”解析到安装根目录之外，已拒绝安装。</value></data>
+  <data name="FrameworkInstaller_ForbiddenPath" xml:space="preserve"><value>压缩包包含被禁止的路径“{0}”，已拒绝安装。框架绝不能覆盖游戏的受保护文件。</value></data>
+  <data name="Ue4ssLua_ArchiveMissing" xml:space="preserve"><value>找不到压缩包。</value></data>
+  <data name="Ue4ssLua_NotALuaMod" xml:space="preserve"><value>该压缩包看起来不是 UE4SS Lua 模组（没有 Scripts/*.lua，也没有 enabled.txt+dlls）。未更改任何内容。</value></data>
+  <data name="Ue4ssLua_ModExists" xml:space="preserve"><value>ue4ss\Mods 中已存在名为“{0}”的模组文件夹——拒绝覆盖。请先移除或重命名它。未更改任何内容。</value></data>
+  <data name="Ue4ssLua_EntryUnsafe" xml:space="preserve"><value>压缩包条目“{0}”不安全（路径穿越或绝对路径）——已拒绝安装。未更改任何内容。</value></data>
+  <data name="Ue4ssLua_EntryOutsideMod" xml:space="preserve"><value>压缩包条目“{0}”解析后位于模组文件夹之外——已拒绝安装。未更改任何内容。</value></data>
+  <data name="Ue4ssLua_EmptyAfterValidation" xml:space="preserve"><value>压缩包中的 Lua 模组文件夹在验证后为空——没有可安装的内容。</value></data>
+  <data name="SaveModFlow_NoWorldGuid" xml:space="preserve"><value>检测到存档模组，但没有世界 GUID。目前只有 Worlds/&lt;GUID&gt; 形式的包才会自动安装。</value></data>
+  <data name="SaveModFlow_AlreadyInstalled" xml:space="preserve"><value>世界 {0} 已安装。没有更改任何内容。若要从保留的 zip 重新开始，请重置它；若要安装这一个，请先移除它。</value></data>
+  <data name="SaveModFlow_AlreadyPresentNotOurs" xml:space="preserve"><value>存档文件夹（{1}）里已有 ID 为 {0} 的世界，而且不是 626 安装的，所以 626 不会覆盖它。没有更改任何内容。若要安装这一个，请先把那个文件夹移到别处。</value></data>
+  <data name="SaveModInstaller_UnsafeWorldId" xml:space="preserve"><value>世界 ID“{0}”不安全，拒绝改动存档目录树。</value></data>
+  <data name="SaveModInstaller_UnsafeWorldIdOutside" xml:space="preserve"><value>世界 ID“{0}”不安全，它指向 Worlds 文件夹之外。</value></data>
+  <data name="SaveModInstaller_OffLimits" xml:space="preserve"><value>拒绝写入游戏管理的存档文件夹“{0}”，该路径禁止写入。</value></data>
+  <data name="SaveModInstaller_NoSaveProfile" xml:space="preserve"><value>找不到存档档案，请先打开一次游戏。</value></data>
+  <data name="SaveModInstaller_MultipleProfiles" xml:space="preserve"><value>找到多个存档档案，暂不支持。</value></data>
+  <data name="SaveModInstaller_StoreUnreadable" xml:space="preserve"><value>626 无法读取 {0}，没法检查这个世界是否已在那里玩过，所以不会安装它。没有更改任何内容。</value></data>
+  <data name="SaveModInstaller_NoRocksDbVersion" xml:space="preserve"><value>找不到 RocksDB 存档版本，请先打开一次游戏。</value></data>
+  <data name="SaveModInstaller_WorldAlreadyPresent" xml:space="preserve"><value>世界 {0} 已在存档文件夹（{1}）中。没有更改任何内容。</value></data>
+  <data name="SaveModInstaller_UndoNote" xml:space="preserve"><value>626 会先把这个世界做成快照，存到 {0}。“存档”窗口不会列出这些快照：若要撤销，请把最新的一个解压到 {1}。</value></data>
+  <data name="SaveModInstaller_WorldInGame" xml:space="preserve"><value>世界 {0} 已在游戏自己的存档（{1}）中，说明已经玩过。再次安装可能会在游戏下次导入时替换那份进度，所以 626 不会安装。没有更改任何内容。</value></data>
+  <data name="DropRouter_FrameworkNoProjectSubfolder" xml:space="preserve"><value>无法安装 {0}：在游戏的模组位置中找不到项目子文件夹。请重新扫描游戏的模组文件夹后重试。</value></data>
+  <data name="DropRouter_Ue4ssLuaNotManaged" xml:space="preserve"><value>这是 UE4SS Lua 模组，但 626 不管理这款游戏的 UE4SS，因此无法在此安装。请手动把它装进 UE4SS 的 Mods 文件夹。</value></data>
+  <data name="DropRouter_Ue4ssLuaNotInstalled" xml:space="preserve"><value>这是 UE4SS Lua 模组，但 626 不管理这款游戏的 UE4SS（这次拖入的 UE4SS 没有被安装）。</value></data>
+  <data name="DropRouter_ModEngine2Notice" xml:space="preserve"><value>对于 Mod Engine 2 游戏，请把模组的文件夹放到 ME2 的“mod”文件夹下，再在配置文件中添加它。自动安装即将推出。</value></data>
+  <data name="TreeHolding_ShadowedByAnotherMod" xml:space="preserve"><value>626 没有为“{0}”建立暂存文件夹：它本该使用的那个属于另一个模组。没有移动任何内容。</value></data>
+  <data name="Scanner_UninstallManagedElsewhere" xml:space="preserve"><value>“{0}”由其他工具管理，请在那里卸载。</value></data>
+  <data name="Scanner_EnableTreeFileInTheWay" xml:space="preserve"><value>无法启用“{0}”（“{1}”在“{2}”处是一个文件，而那里应该是文件夹，冲突。）</value></data>
+  <data name="Scanner_EnableTreeEntryExists" xml:space="preserve"><value>无法启用“{0}”（“{1}/{2}”在“{3}”已存在，冲突。）</value></data>
+  <data name="Scanner_ProfileApplyFailed_other" xml:space="preserve"><value>无法应用 {0} 项更改：{1}</value></data>
+  <data name="Scanner_NoModLocation" xml:space="preserve"><value>没有为这款游戏配置模组位置。</value></data>
+  <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 并没有为“{0}”暂存 {1}，所以保持游戏文件夹原样。没有移动任何内容。</value></data>
+  <data name="DirectInject_AlreadyBack" xml:space="preserve"><value>{0} 已经回到游戏文件夹中。没有移动任何内容。</value></data>
+  <data name="DirectInject_NoOriginalForVersion" xml:space="preserve"><value>626 没有当前所装游戏版本对应的 {0} 原件。没有移动任何内容。请在 Steam 中验证游戏文件完整性，把它找回来。</value></data>
+  <data name="Scanner_HoldingFolderShadowed" xml:space="preserve"><value>无法停用“{0}”：它的暂存文件夹本应是 {1}，但 626 已用该文件夹暂存“{2}”。没有移动任何内容。请先启用那个模组。</value></data>
+  <data name="Scanner_LegacyCopyHeld" xml:space="preserve"><value>无法停用“{0}”：它早先停用的副本已暂存在 {1} 中，而模组列表只显示正在生效的那一份。没有移动任何内容。请先移走或删除两份副本中的一份。</value></data>
+  <data name="Scanner_EarlierCopyHeld" xml:space="preserve"><value>无法停用“{0}”：它早先停用的副本已暂存在 {1} 中，而模组列表只显示正在生效的那一份。没有移动任何内容。请先移走或删除两份副本中的一份。</value></data>
+  <data name="Scanner_EarlierTreeCopyHeld" xml:space="preserve"><value>无法停用“{0}”：它在其他文件夹中的文件有一份早先停用的副本已暂存在 {1} 中，或者无法读取那个文件夹。没有移动任何内容。请先移走或删除暂存的副本。</value></data>
+  <data name="DirectInject_HoldingAnotherMod" xml:space="preserve"><value>626 无法停用“{0}”：626 已在同一文件夹中暂存了“{1}”。请先启用“{1}”。没有移动任何内容。</value></data>
+  <data name="DirectInject_EarlierCopyHeld" xml:space="preserve"><value>无法停用“{0}”：它的一个较早副本已处于停用状态并被暂存。没有移动任何内容。请先启用那个副本，或移除两者之一。</value></data>
+  <data name="DirectInject_OlderBuildOriginal" xml:space="preserve"><value>无法停用“{0}”：自 626 放入 {1} 之后游戏已经更新，而 626 保留的原件来自旧版本，无法与当前版本一起启动。没有移动任何内容。要获得游戏当前的文件，请在 Steam 中验证游戏文件完整性。</value></data>
+  <data name="DirectInject_OriginalUnreadable" xml:space="preserve"><value>无法停用“{0}”：游戏自带的 {1}（保存在 {2}）无法读取（{3}）。没有移动任何内容。</value></data>
+  <data name="DirectInject_HeldBelongsToAnother" xml:space="preserve"><value>626 无法启用“{0}”：以该名称暂存的文件属于“{1}”。没有移动任何内容。</value></data>
+  <data name="DirectInject_TakenInGameFolder_other" xml:space="preserve"><value>无法重新启用“{1}”：游戏文件夹中已有 {2}，可能是全新安装留下的。没有移动任何内容。请先停用或移除那个副本，然后重试。</value></data>
+  <data name="DirectInject_OriginalCantReturn" xml:space="preserve"><value>无法重新启用“{0}”：游戏原有的 {1} 无法放回 626 保存它的位置，因为那里已经有另一个副本（{2}）。没有移动任何内容。</value></data>
+  <data name="DirectInject_DisableFailedClean" xml:space="preserve"><value>无法停用“{0}”（{1}）：游戏正在运行吗？没有留下任何已移动的文件。</value></data>
+  <data name="DirectInject_DisableFailedStranded_other" xml:space="preserve"><value>无法停用“{1}”（{2}）：游戏正在运行吗？{3} 无法移回，现暂存在 {4} 中，并显示为已停用。</value></data>
+  <data name="DirectInject_EnableFailedClean" xml:space="preserve"><value>无法重新启用“{0}”（{1}）：游戏正在运行吗？它仍处于停用状态。</value></data>
+  <data name="DirectInject_EnableFailedStranded_other" xml:space="preserve"><value>无法重新启用“{1}”（{2}）：游戏正在运行吗？{3} 无法移回暂存位置，仍留在游戏文件夹中。</value></data>
+  <data name="Scanner_DisableFailed" xml:space="preserve"><value>无法停用“{0}”（{1}）</value></data>
+  <data name="Scanner_EnableFailed" xml:space="preserve"><value>无法启用“{0}”（{1}）</value></data>
+  <data name="Scanner_EnableEntryExists" xml:space="preserve"><value>“{0}”在“{1}”已存在，冲突。</value></data>
+  <data name="Scanner_DisableFailedStranded_other" xml:space="preserve"><value>无法停用“{1}”（{2}）{3} 无法移回，已暂存在 {4} 中。</value></data>
+  <data name="Scanner_DisableFailedStuckExtra_other" xml:space="preserve"><value>无法停用“{1}”（{2}）“{3}”无法移回，所以“{1}”保持停用状态，可以在应用中启用。{4} 暂存在 {5} 中。</value></data>
+  <data name="Scanner_DisableFailedStuckBothOneExtra_other" xml:space="preserve"><value>无法停用“{1}”（{2}）“{3}”无法移回，所以“{1}”保持停用状态，可以在应用中启用。{4} 暂存在 {5} 中。{6} 暂存在 {7} 中。</value></data>
+  <data name="Scanner_DisableFailedStuckBothManyExtras_other" xml:space="preserve"><value>无法停用“{1}”（{2}）“{3}”无法移回，所以“{1}”保持停用状态，可以在应用中启用。{4} 暂存在 {5} 中。{6} 暂存在 {7} 中。</value></data>
+  <data name="Scanner_EnableFailedStuck_other" xml:space="preserve"><value>无法启用“{1}”（{2}）{3} 无法移回，仍留在游戏中，所以“{1}”保持停用状态；再次启用它会恢复其余部分。</value></data>
+  <data name="Scanner_EnableManagedElsewhere" xml:space="preserve"><value>由其他工具管理。</value></data>
+  <data name="Scanner_EnableNoMeta" xml:space="preserve"><value>没有可读取的停用元数据。</value></data>
+  <data name="Scanner_EnableEmptyMeta" xml:space="preserve"><value>停用元数据为空。</value></data>
+  <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>目标文件夹现在归其他工具所有。</value></data>
+  <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>已启用，但 {0} 中仍有文件：它们位于这款游戏不再列出的文件夹下，所以 626 把它们留在了那里。请手动移回或删除它们。</value></data>
+  <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>镜像文件夹由 {0} 管理</value></data>
+  <data name="LoadOrder_MirrorManagedAnotherTool" xml:space="preserve"><value>镜像文件夹由其他工具管理</value></data>
+  <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} 已存在</value></data>
+  <data name="LoadOrder_ItemReason" xml:space="preserve"><value>{0}（{1}）</value></data>
+  <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>无法重命名 {0}：{1}</value></data>
+  <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>无法重命名 {0}：{1}；也无法放回 {2}</value></data>
+  <data name="Remainder_ReplacedGameFile" xml:space="preserve"><value>仍在生效：626 在这里保留了一个文件的早期副本；停用它可能会让游戏缺少这个文件</value></data>
+  <data name="Remainder_BasePakRow" xml:space="preserve"><value>仍处于启用状态：它看起来是基础游戏自带的 pak，所以 626 保持它启用</value></data>
+  <data name="Remainder_BaseFileRow" xml:space="preserve"><value>仍处于启用状态：它是游戏自带的文件，所以 626 保持它启用</value></data>
+  <data name="Remainder_UnprovenGameFile" xml:space="preserve"><value>626 无法区分游戏原有的 {0} 和并非由 626 安装的模组修改版。联网游玩前，请先在 Steam 中验证游戏文件。</value></data>
+  <data name="Remainder_CantTellRow" xml:space="preserve"><value>仍处于启用状态：它位于 {0}，626 无法在那里区分游戏自带的文件和模组</value></data>
+  <data name="Remainder_CantTellRowLink" xml:space="preserve"><value>仍处于启用状态：它位于 {0}，那是指向别处的链接</value></data>
+  <data name="Remainder_CantTellFolderAny" xml:space="preserve"><value>626 无法在 {0} 中区分游戏自带的文件和模组；没有任何模组认领的文件仍留在原处</value></data>
+  <data name="Remainder_CantTellFolder_other" xml:space="preserve"><value>626 无法在 {1} 中区分游戏自带的文件和模组；{0} 个没有任何模组认领的文件仍留在原处</value></data>
+  <data name="Remainder_ExactNameOnly" xml:space="preserve"><value>它的名称只能按原样精确访问，所以 626 无法安全地移动它</value></data>
+  <data name="Remainder_CouldntBeRead" xml:space="preserve"><value>无法读取（{0}）</value></data>
+  <data name="Remainder_LooksLikeBasePak" xml:space="preserve"><value>看起来是基础游戏自带的 pak 文件，626 不会移动它</value></data>
+  <data name="Remainder_ManagedBy" xml:space="preserve"><value>由 {0} 管理，请在那里清理</value></data>
+  <data name="Remainder_LinkNotSwept" xml:space="preserve"><value>它是指向别处的链接，所以 626 不会清理它</value></data>
+  <data name="Remainder_DriveNoFolder" xml:space="preserve"><value>这个位置只指明了盘符，没有指明文件夹（那样会指向当前所在的文件夹，不论是哪一个），所以 626 忽略了它</value></data>
+  <data name="Remainder_LinkNotFollowed" xml:space="preserve"><value>它是指向别处的链接，所以 626 不会跟随或移动它</value></data>
+  <data name="Remainder_GoneBeforeMove" xml:space="preserve"><value>626 移动它之前，它已经不在了</value></data>
+  <data name="Remainder_ChangedWhileMoving" xml:space="preserve"><value>它在 626 移动时发生了变化，所以留在了原处</value></data>
+  <data name="Remainder_CouldntBeMoved" xml:space="preserve"><value>无法移动（{0}）</value></data>
+  <data name="Remainder_PlayFolderLeft" xml:space="preserve"><value>626 已移动那里它能识别的模组；它无法区分那里的其他文件是不是游戏自带的，所以没有动它们</value></data>
+  <data name="Remainder_LeftAlone_DriveNoFolder" xml:space="preserve"><value>它的位置只指明了盘符，没有指明文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_ManagedBy" xml:space="preserve"><value>由 {0} 管理，626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_ContainsGame" xml:space="preserve"><value>不是模组文件夹：它包含游戏文件夹本身，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_WholeDrive" xml:space="preserve"><value>不是模组文件夹：它是整个磁盘，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_UserProfile" xml:space="preserve"><value>不是模组文件夹：它是你的用户配置文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_AppData" xml:space="preserve"><value>不是模组文件夹：它是你的 AppData 文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_Documents" xml:space="preserve"><value>不是模组文件夹：它是你的“文档”文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_Desktop" xml:space="preserve"><value>不是模组文件夹：它是你的桌面文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_Windows" xml:space="preserve"><value>不是模组文件夹：它是 Windows 文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_WindowsSystem" xml:space="preserve"><value>不是模组文件夹：它是 Windows 系统文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_ProgramFiles" xml:space="preserve"><value>不是模组文件夹：它是 Program Files 文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_SystemFolder_ProgramData" xml:space="preserve"><value>不是模组文件夹：它是 ProgramData 文件夹，所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ContainsGame" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它包含游戏文件夹本身），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WholeDrive" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是整个磁盘），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_UserProfile" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是你的用户配置文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_AppData" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是你的 AppData 文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Documents" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是你的“文档”文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Desktop" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是你的桌面文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_Windows" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是 Windows 文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_WindowsSystem" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是 Windows 系统文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramFiles" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是 Program Files 文件夹），所以 626 没有动它</value></data>
+  <data name="Remainder_LeftAlone_SystemFolder_ProgramData" xml:space="preserve"><value>它位于 {0}，这不是模组文件夹（它是 ProgramData 文件夹），所以 626 没有动它</value></data>
+  <data name="Engine_StillOnAfterTurnOff" xml:space="preserve"><value>停用之后它仍处于启用状态</value></data>
+  <data name="Engine_UncopyableName" xml:space="preserve"><value>“{0}”的名称特殊，Windows 只能按原样精确访问它，因此无法安全复制</value></data>
+  <data name="Engine_ChecksumIntoRestorePoint" xml:space="preserve"><value>将“{0}”复制到回退点时校验和不一致</value></data>
+  <data name="Engine_ChecksumAfterCopyBack" xml:space="preserve"><value>将“{0}”复制回去之后校验和不一致</value></data>
+  <data name="Engine_Reason_PathOutsideDataFolder" xml:space="preserve"><value>它在回退点中的副本指向数据文件夹之外的路径（“{0}”）；没有为它还原任何内容。</value></data>
+  <data name="Engine_Reason_CopyMissing" xml:space="preserve"><value>它在回退点中的副本缺少“{0}”；没有为它还原任何内容。</value></data>
+  <data name="Engine_Reason_CopyDamaged" xml:space="preserve"><value>它在回退点中的副本已损坏（“{0}”校验和不一致）；没有为它还原任何内容。</value></data>
+  <data name="Engine_Reason_CouldntPutBack" xml:space="preserve"><value>它的副本无法放回数据文件夹（{0}）；没有为它还原任何内容。</value></data>
+  <data name="Engine_Reason_AlreadyOnDifferentCopy" xml:space="preserve"><value>已经处于启用状态（是另一个副本），所以 626 保持原样。</value></data>
+  <data name="Engine_Reason_DifferentCopy" xml:space="preserve"><value>数据文件夹中的副本与回退点中的不同，所以 626 保持原样。</value></data>
+  <data name="Engine_Reason_BanRiskLeftOff" xml:space="preserve"><value>这款游戏有封号风险，所以未经你同意，626 不会启用模组。请在启动器中启用，启动器会先询问你。</value></data>
+  <data name="Engine_Reason_FilesNoModClaims_other" xml:space="preserve"><value>{0} 个没有任何模组认领的文件</value></data>
+  <data name="Engine_Reason_SomeFilesDidntComeBack" xml:space="preserve"><value>它的部分文件没有从回退点还原回来，所以 626 让它保持停用。</value></data>
+  <data name="Engine_Reason_DidntComeBackOn" xml:space="preserve"><value>它没有重新启用。</value></data>
+  <data name="Engine_Reason_PluginsTxtCopyMissing" xml:space="preserve"><value>Plugins.txt：回退点中的副本缺失。</value></data>
+  <data name="Engine_Reason_PluginsTxtNotSupported" xml:space="preserve"><value>Plugins.txt：这款游戏看起来已不是 Skyrim Special Edition、Fallout 4 或 Starfield，所以 626 没有动 Plugins.txt。</value></data>
+  <data name="Engine_Reason_PluginsTxtMismatch" xml:space="preserve"><value>Plugins.txt：回退点中的副本与捕获时的内容不一致，所以 626 保留了当前这份。</value></data>
+  <data name="Engine_Reason_PluginsTxtError" xml:space="preserve"><value>Plugins.txt：{0}</value></data>
+  <data name="Engine_Reason_PluginsTxtNoAdd" xml:space="preserve"><value>Plugins.txt：捕获时的列表已经还原，但 626 无法加入此后启用的插件（{0}）。</value></data>
+  <data name="Remainder_Reason_KeptForBanRisk" xml:space="preserve"><value>因为有封号风险，已保留在你的回退点中；确认风险并启用模组后，再还原它</value></data>
+  <data name="Remainder_Reason_PathOutside" xml:space="preserve"><value>它的路径在游戏文件夹之外，所以被拒绝了</value></data>
+  <data name="Remainder_Reason_NotModFolder" xml:space="preserve"><value>它不在 626 目前确认只放模组的文件夹里，所以它被留在了你的回退点中，位于 {0}</value></data>
+  <data name="Remainder_Reason_NowALink" xml:space="preserve"><value>“{0}”现在是指向别处的链接，所以 626 不会通过它写入</value></data>
+  <data name="Remainder_Reason_DifferentFileInPlace" xml:space="preserve"><value>原位置现在是另一个文件，所以 626 保持那个文件不变</value></data>
+  <data name="Remainder_Reason_MissingFromRestorePoint" xml:space="preserve"><value>回退点中没有它</value></data>
+  <data name="Remainder_Reason_CopyDamaged" xml:space="preserve"><value>它在回退点中的副本已损坏（校验和不一致）</value></data>
+  <data name="Remainder_ChecksumAfterCopy" xml:space="preserve"><value>复制后校验和不一致</value></data>
+  <data name="Remainder_Reason_CouldntBePutBack" xml:space="preserve"><value>无法放回（{0}）</value></data>
+  <data name="Overlay_FrameworksKeptForBanRisk" xml:space="preserve"><value>这款游戏存在封号风险，因此 626 保持了它的模组加载器文件原样。请从启动器中把它们放回，放回前会先询问你。</value></data>
+  <data name="Overlay_PlayVanillaOn" xml:space="preserve"><value>这款游戏已开启“以原版启动”（626 把部分模组加载器文件移到了一旁），因此 626 保持了它的模组加载器文件原样。</value></data>
+  <data name="Overlay_NotInstalledNow" xml:space="preserve"><value>{0} 现在未安装，因此 626 没有把它放回。</value></data>
+  <data name="Overlay_UpdatedSince" xml:space="preserve"><value>{0} 是在快照之后安装或更新的，因此 626 保持了它的文件原样。</value></data>
+  <data name="Overlay_LivesElsewhere" xml:space="preserve"><value>{0} 现在位于别处，因此 626 保持了它的文件原样。</value></data>
+  <data name="Overlay_SwitchedOff" xml:space="preserve"><value>{0} 已停用，因此 626 保持了它的文件原样。</value></data>
+  <data name="Overlay_FileEscapesInstallRoot" xml:space="preserve"><value>已拒绝还原：框架文件“{0}”超出了安装根目录。</value></data>
+  <data name="Overlay_ReplacedWhole" xml:space="preserve"><value>{0} 无法与快照中的副本合并，因此 626 整体替换了它。自快照以来添加到其中的任何内容，只存在于这次还原之前保存的副本中。</value></data>
+  <data name="Overlay_VerifyFailed" xml:space="preserve"><value>还原时验证失败：复制“{0}”出错。</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff" xml:space="preserve"><value>626 没有在这里停用任何模组。</value></data>
+  <data name="OffBoarding_WhatHappened_NoneOff_Moved_other" xml:space="preserve"><value>626 没有在这里停用任何模组，并将模组文件夹中的另外 {0} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_other" xml:space="preserve"><value>626 没有在这里停用任何模组：{0} 个模组仍处于启用状态。</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedOne_other" xml:space="preserve"><value>626 没有在这里停用任何模组：{0} 个模组仍处于启用状态，并已将模组文件夹中的另外 {1} 个文件移入回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_StillActive_MovedMany_other" xml:space="preserve"><value>626 没有在这里停用任何模组：{0} 个模组仍处于启用状态，并已将模组文件夹中的另外 {1} 个文件移入回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_other" xml:space="preserve"><value>626 已停用找到的全部 {0} 个模组。</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedOne_other" xml:space="preserve"><value>626 已停用找到的全部 {0} 个模组，并将模组文件夹中的另外 {1} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_AllOff_MovedMany_other" xml:space="preserve"><value>626 已停用找到的全部 {0} 个模组，并将模组文件夹中的另外 {1} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_other" xml:space="preserve"><value>626 已停用它能确认是模组的 {0} 个模组。</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedOne_other" xml:space="preserve"><value>626 已停用它能确认是模组的 {0} 个模组，并将模组文件夹中的另外 {1} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_SureOff_MovedMany_other" xml:space="preserve"><value>626 已停用它能确认是模组的 {0} 个模组，并将模组文件夹中的另外 {1} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_other" xml:space="preserve"><value>626 已停用 {2} 个模组中的 {1} 个，另有 {0} 个仍处于启用状态。</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedOne_other" xml:space="preserve"><value>626 已停用 {2} 个模组中的 {1} 个，另有 {0} 个仍处于启用状态，并将模组文件夹中的另外 {3} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_SomeOff_MovedMany_other" xml:space="preserve"><value>626 已停用 {2} 个模组中的 {1} 个，另有 {0} 个仍处于启用状态，并将模组文件夹中的另外 {3} 个文件移入了回退点。</value></data>
+  <data name="OffBoarding_WhatHappened_Unknown_other" xml:space="preserve"><value>有 {0} 项内容，626 无法与游戏自带的文件区分开，它们仍留在原处。</value></data>
+  <data name="OffBoarding_WhatHappened_Tail" xml:space="preserve"><value>部分文件仍留在原处（列在“仍留在原处”下），因此游戏可能不是完全的原版。请像平常一样启动它（例如从 Steam 启动）。</value></data>
+  <data name="OffBoarding_Framework" xml:space="preserve"><value>{0}（作者：{1}）</value></data>
+  <data name="OffBoarding_LaunchVanilla" xml:space="preserve"><value>你的游戏已恢复为原版 — 请像平常一样启动它（例如从 Steam 启动）。</value></data>
+  <data name="OffBoarding_LaunchVanillaPartial" xml:space="preserve"><value>626 已停用它管理的模组。它不管理的文件可能仍在游戏的模组文件夹中，因此游戏可能不是完全的原版。请像平常一样启动它（例如从 Steam 启动）。</value></data>
+  <data name="OffBoarding_LaunchModsActiveWith" xml:space="preserve"><value>你的模组仍处于启用状态。请通过以下方式启动：{0} — {1}</value></data>
+  <data name="OffBoarding_LaunchModsActive" xml:space="preserve"><value>你的模组仍处于启用状态。请像平常一样启动游戏。</value></data>
+  <data name="OffBoarding_LaunchNeedsLauncher" xml:space="preserve"><value>安装了模组时，这款游戏需要通过它的模组启动器（{0}）启动 — 不要从 Steam 以原版启动。</value></data>
+  <data name="OffBoarding_LoaderTurnedOff" xml:space="preserve"><value>它的加载器已停用</value></data>
+  <data name="OffBoarding_TakenOutWithGameFiles" xml:space="preserve"><value>已随游戏的模组文件一并移出（在回退点中）</value></data>
+  <data name="Sheet_Title" xml:space="preserve"><value>重置 626 Mod Launcher 后如何启动 {0}</value></data>
+  <data name="Sheet_Preserved" xml:space="preserve"><value>你的模组都保留着。完整的配置已保存在你的回退点中：</value></data>
+  <data name="Sheet_Saves_Heading" xml:space="preserve"><value>你的存档</value></data>
+  <data name="Sheet_Saves_NotTouched" xml:space="preserve"><value>这次重置没有动你的游戏存档，它们仍然保存在游戏存放它们的原位置。</value></data>
+  <data name="Sheet_Saves_Location" xml:space="preserve"><value>位置：{0}</value></data>
+  <data name="Sheet_Saves_Backups_other" xml:space="preserve"><value>另外，启动器做的 {0} 个存档备份也保留在你的回退点中。</value></data>
+  <data name="Sheet_Launch_Heading" xml:space="preserve"><value>如何启动游戏</value></data>
+  <data name="Sheet_Launch_Normal" xml:space="preserve"><value>像平时一样启动游戏。</value></data>
+  <data name="Sheet_TurnedOff_Heading" xml:space="preserve"><value>已停用的模组</value></data>
+  <data name="Sheet_TurnedOff_Count_other" xml:space="preserve"><value>626 停用了 {0} 个模组。</value></data>
+  <data name="Sheet_TurnedOff_InData" xml:space="preserve"><value>{0} 个暂存在其数据文件夹中：</value></data>
+  <data name="Sheet_TurnedOff_CopiedAll_other" xml:space="preserve"><value>回退点中也保存了每个模组的副本，因此可以从该文件夹还原；如果该文件夹已不在，也可以从回退点还原。</value></data>
+  <data name="Sheet_TurnedOff_CopiedSome" xml:space="preserve"><value>回退点中保存了其中 {0} 个的副本。在还原之前请保留该文件夹：其余 {1} 个只有这一份。</value></data>
+  <data name="Sheet_TurnedOff_CopiedNone" xml:space="preserve"><value>在还原之前请保留该文件夹：它们就在其中。</value></data>
+  <data name="Sheet_TurnedOff_Proxies_other" xml:space="preserve"><value>{0} 个加载器 DLL 已移到游戏的 _626\vanilla-proxy 文件夹中。</value></data>
+  <data name="Sheet_TurnedOff_InConfig" xml:space="preserve"><value>{0} 个已在 Mod Engine 2 的配置中关闭。</value></data>
+  <data name="Sheet_TurnedOff_Restoring_other" xml:space="preserve"><value>还原此配置时，重新启用的正是这 {0} 个模组。</value></data>
+  <data name="Sheet_TurnedOff_Skip" xml:space="preserve"><value>{0} 仍处于启用状态：626 无法将其停用。{1}</value></data>
+  <data name="Sheet_Moved_Heading" xml:space="preserve"><value>同时移入了你的回退点</value></data>
+  <data name="Sheet_Moved_Body_other" xml:space="preserve"><value>游戏模组文件夹中另外 {0} 个文件（没有任何模组行认领的松散脚本、插件和附属文件）已被移入你的回退点。还原时会把它们放回去。</value></data>
+  <data name="Sheet_StillInPlace_Heading" xml:space="preserve"><value>仍留在原处</value></data>
+  <data name="Sheet_StillInPlace_Item" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Sheet_Mods_HeadingSplit" xml:space="preserve"><value>你的模组</value></data>
+  <data name="Sheet_Mods_HeadingKept" xml:space="preserve"><value>你的模组（已保留，已停用）</value></data>
+  <data name="Sheet_Mods_HeadingInstalled" xml:space="preserve"><value>仍安装着的内容</value></data>
+  <data name="Sheet_Frameworks_None" xml:space="preserve"><value>框架：（无）</value></data>
+  <data name="Sheet_Frameworks_List" xml:space="preserve"><value>框架：{0}</value></data>
+  <data name="Sheet_Mod_NoSource" xml:space="preserve"><value>{0}：未记录来源，是手动安装的，需要你自己重新找到它</value></data>
+  <data name="Sheet_Mod_LikelySource" xml:space="preserve"><value>{0}：可能的来源：{1}</value></data>
+  <data name="Sheet_Mod_LikelySourceDated" xml:space="preserve"><value>{0}：可能的来源：{1}（安装于 {2}）</value></data>
+  <data name="Sheet_Mod_Source" xml:space="preserve"><value>{0}：来源：{1}</value></data>
+  <data name="Sheet_Mod_SourceDated" xml:space="preserve"><value>{0}：来源：{1}（安装于 {2}）</value></data>
+  <data name="Sheet_Mod_WithNote" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="Sheet_Group_TurnedOff" xml:space="preserve"><value>已被 626 停用（还原时会重新启用）（{0}）：</value></data>
+  <data name="Sheet_Group_StillActive" xml:space="preserve"><value>仍在生效（626 让它们保持启用）（{0}）：</value></data>
+  <data name="Sheet_Group_LeftAlone" xml:space="preserve"><value>保持原样（626 没有动这些）（{0}）：</value></data>
+  <data name="Sheet_Group_AlreadyOff" xml:space="preserve"><value>重置前已停用（{0}）：</value></data>
+  <data name="Sheet_Group_Other" xml:space="preserve"><value>其他模组（{0}）：</value></data>
+  <data name="Sheet_Mods_ListKept" xml:space="preserve"><value>模组（{0}），并附上各自重新获取的位置：</value></data>
+  <data name="Sheet_Mods_List" xml:space="preserve"><value>模组（{0}）：</value></data>
+  <data name="Sheet_Owned" xml:space="preserve"><value>由 {0} 管理（{1}）：{2}。请在 {0} 中清理这些。</value></data>
+  <data name="Sheet_Restore_Heading" xml:space="preserve"><value>如何还原这套配置</value></data>
+  <data name="Sheet_Restore_How" xml:space="preserve"><value>打开 626 Mod Launcher，选择“还原之前的配置”，或者
+设置 → 回退点。</value></data>
+  <data name="RestorePoint_NameNotPlain" xml:space="preserve"><value>无法保存回退点：回退点的名称不是普通名称。</value></data>
+  <data name="RestorePoint_GameNotFound" xml:space="preserve"><value>找不到要保存回退点的游戏“{0}”。</value></data>
+  <data name="RestorePoint_ResetUnfinished" xml:space="preserve"><value>有一次重置没有完成。请先处理它，之后 626 才能保存回退点。</value></data>
+  <data name="RestorePoint_DriveUnavailable" xml:space="preserve"><value>{0} 所在的驱动器不可用，因此 626 无法保存回退点。</value></data>
+  <data name="RestorePoint_IdNotUsable" xml:space="preserve"><value>无法为 {0} 保存回退点：它的 ID 不能用在名称中。</value></data>
+  <data name="RestorePoint_AlreadyExists" xml:space="preserve"><value>名为 {0} 的回退点已存在，因此 626 没有再保存一个。</value></data>
+  <data name="RestorePoint_NotEnoughSpace" xml:space="preserve"><value>可用空间不足：需要约 {0} GB，{2} 上可用 {1} GB。</value></data>
+  <data name="RestorePoint_CouldntSave" xml:space="preserve"><value>无法为 {0} 保存回退点：{1}</value></data>
+  <data name="RestorePoint_ArchiveDirPopulated" xml:space="preserve"><value>回退点的归档文件夹中已有内容：“{0}”。保存回退点需要一个全新的文件夹。</value></data>
+  <data name="SafeClear_VerifyRunningFailed" xml:space="preserve"><value>无法确认 {0} 是否正在运行，请关闭它后重试。</value></data>
+  <data name="SafeClear_CloseGame" xml:space="preserve"><value>请先关闭 {0}，再重置启动器。</value></data>
+  <data name="SafeClear_DriveUnavailable" xml:space="preserve"><value>{0} 所在的驱动器不可用，请重新连接后重试。</value></data>
+  <data name="SafeClear_StillActive" xml:space="preserve"><value>{0}：“{1}”仍在生效：{2}</value></data>
+  <data name="SafeClear_CopyFailed" xml:space="preserve"><value>{0}：已停用的模组无法复制到回退点中（{1}）。</value></data>
+  <data name="SafeClear_StillHeld" xml:space="preserve"><value>它们仍暂存在 {0} 中；在还原之前，请保留该文件夹。</value></data>
+  <data name="SafeClear_CopiedRecordNotSaved" xml:space="preserve"><value>{0}：回退点中关于已复制模组的记录无法保存（{1}）。</value></data>
+  <data name="SafeClear_RecordNotUpdated" xml:space="preserve"><value>{0}：回退点的记录无法更新（{1}）。</value></data>
+  <data name="SafeClear_RemainderUnreadable" xml:space="preserve"><value>{0}：626 无法读取模组文件夹，因此无法清理其中剩余的内容（{1}）。没有再移动任何内容。</value></data>
+  <data name="SafeClear_RemainderRecordNotSaved" xml:space="preserve"><value>{0}：回退点中关于模组文件夹内剩余文件的记录无法保存（{1}），因此 626 将这些文件留在了原处。</value></data>
+  <data name="SafeClear_FilesStayed_other" xml:space="preserve"><value>{1}：模组文件夹中有 {0} 个文件无法移动，仍留在原处，例如 {2}（{3}）。</value></data>
+  <data name="SafeClear_Summary_ResetComplete" xml:space="preserve"><value>重置完成。</value></data>
+  <data name="SafeClear_Summary_NoRestorePoint" xml:space="preserve"><value>没有创建回退点。</value></data>
+  <data name="SafeClear_Summary_SavedAt" xml:space="preserve"><value>已保存 {0} 的回退点。可在“设置 → 回退点”中找到。</value></data>
+  <data name="SafeClear_Summary_Saved" xml:space="preserve"><value>已保存回退点。可在“设置 → 回退点”中找到。</value></data>
+  <data name="SafeClear_Summary_Note" xml:space="preserve"><value>注意：{0}</value></data>
+  <data name="SafeClear_Summary_RestoredHeading" xml:space="preserve"><value>配置已还原。有几项需要你看一下：</value></data>
+  <data name="SafeClear_Summary_Bullet" xml:space="preserve"><value>- {0}</value></data>
+  <data name="RestorePoint_Validate_NoManifest" xml:space="preserve"><value>未找到清单：回退点不完整或缺失。</value></data>
+  <data name="RestorePoint_Validate_Incomplete" xml:space="preserve"><value>回退点不完整（安全移出模组没有完成对它的封存）。</value></data>
+  <data name="RestorePoint_Validate_Newer" xml:space="preserve"><value>回退点使用了更新的格式（架构版本 {0} &gt; 支持的 {1}），请更新启动器。</value></data>
+  <data name="RestorePoint_Restore_GamesMoved" xml:space="preserve"><value>部分游戏的位置在此回退点之后发生了变化，请先解决冲突。</value></data>
+  <data name="RestorePoint_Restore_FinishFailed" xml:space="preserve"><value>626 未能完成配置的还原：{0} 其中一部分可能已经还原。回退点中的内容没有任何改动，因此可以再次尝试还原它。</value></data>
+  <data name="Engine_Replay_EscapesGameFolder" xml:space="preserve"><value>已拒绝还原：“{0}”超出了游戏文件夹。</value></data>
+  <data name="Engine_Replay_FrameworkEscapesRoot" xml:space="preserve"><value>已拒绝还原：框架文件“{0}”超出了安装根目录。</value></data>
+  <data name="Engine_Replay_ChecksumMismatch" xml:space="preserve"><value>还原时“{0}”的校验和不一致。</value></data>
+  <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>还原校验失败：复制“{0}”时出错。</value></data>
+  <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>还原校验失败：复制框架文件“{0}”时出错。</value></data>
+  <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}：不在还原后的游戏列表中，已跳过。</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_other" xml:space="preserve"><value>{1} 及另外 {0} 个</value></data>
+  <data name="RestorePoint_Restore_NotPutBack_other" xml:space="preserve"><value>{1}：{2} 未被放回：{3}</value></data>
+  <data name="RestorePoint_Restore_Recovered" xml:space="preserve"><value>{0}：“{1}”此前在停用过程中中途停止，现已重新启用。</value></data>
+  <data name="RestorePoint_Restore_NotBackOn_other" xml:space="preserve"><value>{1}：{2} 未重新启用：{3}</value></data>
+  <data name="RestorePoint_Kind_ResetUnfinished" xml:space="preserve"><value>有一次重置没有完成。请先处理它，之后 626 才能还原此快照。</value></data>
+  <data name="RestorePoint_Kind_NotSingleGame" xml:space="preserve"><value>此快照不是单个游戏的快照，因此 626 无法还原它。</value></data>
+  <data name="RestorePoint_Kind_FilesMissing" xml:space="preserve"><value>此快照的文件缺失，因此没有还原任何内容。</value></data>
+  <data name="RestorePoint_Kind_GameMoved" xml:space="preserve"><value>{0} 的位置在此快照之后发生了变化，因此 626 没有还原该快照。</value></data>
+  <data name="RestorePoint_Kind_NotInLibrary" xml:space="preserve"><value>{0} 已不在你的游戏库中，因此 626 无法还原它的快照。</value></data>
+  <data name="RestorePoint_Kind_VerifyRunningFailed" xml:space="preserve"><value>无法确认 {0} 是否正在运行。请关闭它后重试。</value></data>
+  <data name="RestorePoint_Kind_CloseGame" xml:space="preserve"><value>请先关闭 {0}，再还原它的快照。</value></data>
+  <data name="RestorePoint_Kind_CantRestoreSafely" xml:space="preserve"><value>此快照无法安全还原：{0} 未做任何更改。</value></data>
+  <data name="RestorePoint_Kind_SnapshotFirstFailed" xml:space="preserve"><value>无法先保存当前配置，因此没有还原任何内容。{0}</value></data>
+  <data name="RestorePoint_Kind_NoteFailed" xml:space="preserve"><value>无法先记录本次还原，因此没有还原任何内容。{0} 之前的配置已保存为 {1}。</value></data>
+  <data name="RestorePoint_Kind_FinishFailed" xml:space="preserve"><value>626 未能完成还原：{0} 还原之前的配置已保存为 {1}；还原它即可回到原来的状态。</value></data>
+  <data name="RestorePoint_Kind_NoteLine" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="RestorePoint_Kind_UndoSaved" xml:space="preserve"><value>此次还原之前的配置已保存为 {0}。还原它即可回到之前的状态。</value></data>
+  <data name="RestorePoint_Prune_Removed_other" xml:space="preserve"><value>已删除 {1} 的 {0} 个较早的撤销快照（保留了最新的 {2} 个）。</value></data>
+  <data name="RestorePoint_Prune_Stuck_other" xml:space="preserve"><value>无法完全删除 {1} 的 {0} 个较早的撤销快照：{2}。626 稍后会再试。</value></data>
+  <data name="RestorePoint_InterruptedNewer" xml:space="preserve"><value>由更新版本的 626 发起的一次重置没有完成。它的回退点是完整的，但当前版本无法读取。请更新 626 后再还原它。没有丢弃任何内容。</value></data>
+  <data name="RestorePoint_InterruptedNewerAcknowledge" xml:space="preserve"><value>选择“知道了”即可停止此提醒。只有提醒会消失：回退点仍保留在原处，更新版本的 626 仍然可以还原它。</value></data>
+  <data name="RestorePoint_Kind_NameNotPlain" xml:space="preserve"><value>无法还原：该回退点的名称不是普通名称。</value></data>
+  <data name="RestorePoint_Journal_Message" xml:space="preserve"><value>626 在还原 {0} 创建于 {1} 的快照时被关闭。部分文件可能来自快照，部分可能仍是还原之前的。要撤销此操作，请在“设置”的“回退点”下还原“{2}”。</value></data>
+  <data name="RestorePoint_Journal_Acknowledge" xml:space="preserve"><value>选择“知道了”即可停止此提醒。只有提醒会消失：快照仍保留在原处，也不会替你还原任何内容。</value></data>
+  <data name="VanillaLaunch_RowFailed" xml:space="preserve"><value>{0}：{1}。</value></data>
+  <data name="Vanilla_StuckAfterFailure" xml:space="preserve"><value>{0} 这些没能放回原处，仍放在一边：{1}。</value></data>
+  <data name="Shape_Leftover_other" xml:space="preserve"><value>登记信息自己的“{1}”文件夹里有 {0} 个启动器不再读取的文件。</value></data>
+  <data name="Shape_MissingDeclared" xml:space="preserve"><value>已声明的模组位置“{0}”在磁盘上不存在（{1}）。</value></data>
+  <data name="Shape_MissingDeclaredCorrected" xml:space="preserve"><value>游戏定义已更正原先的“{0}”。</value></data>
+  <data name="Shape_MissingDerived" xml:space="preserve"><value>启动器自己的“{0}”文件夹不在磁盘上（{1}）。登记信息没有声明它，也不需要声明。</value></data>
+  <data name="Shape_PlayFolder" xml:space="preserve"><value>模组位于游戏运行文件夹“{0}”下，而不是游戏根目录：以根目录为基准报告的路径看起来会不对。</value></data>
+  <data name="Shape_LoaderPresent" xml:space="preserve"><value>已有加载器：{0}。同类模组从它的文件夹加载，登记信息不需要声明这一点。</value></data>
+  <data name="Shape_LoaderChecked" xml:space="preserve"><value>用户已将加载器标记为针对此版本检查过。</value></data>
+  <data name="Shape_NoMods" xml:space="preserve"><value>没有检测到这款游戏的模组。</value></data>
+  <data name="Shape_AllDisabled_other" xml:space="preserve"><value>已登记 {0} 个模组，当前没有一个放在磁盘上：它们全部已停用并暂存在一旁。这与没有模组不同，这里也没有丢失任何东西：启用其中任何一个，都会把它的文件放回去。</value></data>
+  <data name="Shape_Aligned" xml:space="preserve"><value>模组位于登记信息所说的位置。</value></data>
+  <data name="Shape_Partial" xml:space="preserve"><value>有些模组在所有已声明的位置之外。</value></data>
+  <data name="Shape_Drift_ModEngine2_other" xml:space="preserve"><value>没有模组位于已声明的位置内，全部 {0} 个文件都是由 Mod Engine 2 配置通道找到的。这是偏差，不是损坏：模组会正常加载，只是登记信息描述的是这次安装并未使用的机制。</value></data>
+  <data name="Shape_Drift_DirectInject_other" xml:space="preserve"><value>没有模组位于已声明的位置内，全部 {0} 个文件都是由直接注入通道找到的。这是偏差，不是损坏：模组会正常加载，只是登记信息描述的是这次安装并未使用的机制。</value></data>
+  <data name="Shape_Drift_LooseRoot_other" xml:space="preserve"><value>没有模组位于已声明的位置内，全部 {0} 个文件都是由根目录松散文件通道找到的。这是偏差，不是损坏：模组会正常加载，只是登记信息描述的是这次安装并未使用的机制。</value></data>
+  <data name="Shape_Drift_Scanner_other" xml:space="preserve"><value>没有模组位于已声明的位置内，全部 {0} 个文件都是由扫描器通道找到的。这是偏差，不是损坏：模组会正常加载，只是登记信息描述的是这次安装并未使用的机制。</value></data>
+  <data name="StaleLoader_Sentence_WithUrl" xml:space="preserve"><value>{0}（{1}，{2}）比游戏的可执行文件（{3}，{4}）更旧。游戏打补丁后，{5} 通常需要新版本；如果你安装之后游戏已打过补丁，请在启动前先更新它（{6}）。</value></data>
+  <data name="StaleLoader_Sentence_NoUrl" xml:space="preserve"><value>{0}（{1}，{2}）比游戏的可执行文件（{3}，{4}）更旧。游戏打补丁后，{5} 通常需要新版本；如果你安装之后游戏已打过补丁，请在启动前先更新它。</value></data>
+  <data name="Adoption_Headline_Loader" xml:space="preserve"><value>{0} — 模组加载器</value></data>
+  <data name="Adoption_Headline_InertTitled" xml:space="preserve"><value>{0} — {1}（已下载，未安装）</value></data>
+  <data name="Adoption_Headline_Inert" xml:space="preserve"><value>{0} — 已下载，未安装</value></data>
+  <data name="Adoption_Headline_Titled" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="Adoption_Headline_Unidentified" xml:space="preserve"><value>{0} — 未识别</value></data>
+  <data name="Adoption_Detail_Loader" xml:space="preserve"><value>在 {0} 找到。这是其他模组依赖的加载器，本身不是模组。多个不同的加载器都使用这个文件名，所以无法仅凭文件确定它是哪一个。</value></data>
+  <data name="Adoption_Detail_Inert" xml:space="preserve"><value>在 {0} 找到。这是下载的文件，不是已安装的模组，游戏文件夹中没有它的任何内容。纳入只能为已安装的模组命名，所以在这里帮不上忙。把文件拖到窗口上即可安装，之后它会出现在列表中。</value></data>
+  <data name="Adoption_Detail_AlreadyNamed" xml:space="preserve"><value>在 {0} 找到。已被命名，没有需要添加的。</value></data>
+  <data name="Adoption_Detail_Md5" xml:space="preserve"><value>按文件哈希精确匹配。{0}</value></data>
+  <data name="Adoption_Detail_NameByAuthor" xml:space="preserve"><value>按名称匹配 · 作者 {0}。{1}</value></data>
+  <data name="Adoption_Detail_Name" xml:space="preserve"><value>按名称匹配。{0}</value></data>
+  <data name="Adoption_Detail_Default" xml:space="preserve"><value>在 {0} 找到。仍可纳入 626 来管理它。</value></data>
+  <data name="Adoption_NameSearchAgrees" xml:space="preserve"><value>名称搜索的结果一致。</value></data>
+  <data name="Adoption_NameSearchDisagrees" xml:space="preserve"><value>名称搜索建议的是 {0}；如果你更想用它，它就列在下面。</value></data>
+  <data name="Adoption_Covered_Md5" xml:space="preserve"><value>已被上面的文件哈希匹配项（{0}）命名。只有取消勾选那一项时，这一项才会生效。</value></data>
+  <data name="Adoption_Covered_Match" xml:space="preserve"><value>已被上面的匹配项（{0}）命名。只有取消勾选那一项时，这一项才会生效。</value></data>
+  <data name="NameSearch_RateLimited" xml:space="preserve"><value>在 {1} 个未命名的发现项中，已搜索 {0} 个后 Nexus 限制了名称搜索的频率，其余项显示为未识别。请稍后再试“识别我的模组”。</value></data>
+  <data name="NameSearch_Stopped" xml:space="preserve"><value>名称搜索在完成 {1} 个未命名发现项中的 {0} 个后停止；其余项显示为未识别。</value></data>
+  <data name="NameSearch_SearchedAuto" xml:space="preserve"><value>已在 Nexus 上按名称搜索了 {1} 个未命名发现项中的 {0} 个；“识别我的模组”会搜索更多。</value></data>
+  <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>已在 Nexus 上按名称搜索了 {1} 个未命名发现项中的前 {0} 个；其余项显示为未识别。</value></data>
+  <data name="NameSearch_Failed_other" xml:space="preserve"><value>有 {0} 项无法搜索，因为 Nexus 没有及时响应。</value></data>
+  <data name="Identify_ModCount_other" xml:space="preserve"><value>{0:N0} 个模组</value></data>
+  <data name="Identify_DoneAdopted" xml:space="preserve"><value>已纳入 {0}。</value></data>
+  <data name="Identify_DoneNamed" xml:space="preserve"><value>已为 {0} 命名。</value></data>
+  <data name="Identify_DoneFilled" xml:space="preserve"><value>已补全 {0} 的详细信息。</value></data>
+  <data name="Identify_DoneAdoptedNamed" xml:space="preserve"><value>已纳入 {0}，并为 {1} 命名。</value></data>
+  <data name="Identify_DoneAdoptedFilled" xml:space="preserve"><value>已纳入 {0}，并补全了 {1} 的详细信息。</value></data>
+  <data name="Identify_DoneNamedFilled" xml:space="preserve"><value>已为 {0} 命名，并补全了 {1} 的详细信息。</value></data>
+  <data name="Identify_DoneAll" xml:space="preserve"><value>已纳入 {0}，为 {1} 命名，并补全了 {2} 的详细信息。</value></data>
+  <data name="Identify_StoppedNothing" xml:space="preserve"><value>已停止。没有改动任何内容。</value></data>
+  <data name="Identify_NothingChanged" xml:space="preserve"><value>没有改动任何内容。</value></data>
+  <data name="Identify_FilesNotMoved" xml:space="preserve"><value>没有移动你的文件。</value></data>
+  <data name="Identify_StoppedEarly" xml:space="preserve"><value>已提前停止，再运行一次即可处理其余部分。</value></data>
+  <data name="Identify_DroppedNameMatches_other" xml:space="preserve"><value>已跳过 {0} 个名称匹配：这些模组在本次运行的前面已经命名过。</value></data>
+  <data name="Identify_Downloads_Capped_other" xml:space="preserve"><value>该下载文件夹中共有 {0} 个压缩包，已检查其中前 {1} 个，这是 Nexus 哈希查询每次运行的上限。请指定一个更小的文件夹，以检查其余压缩包。</value></data>
+  <data name="Identify_Downloads_NoneMatchedCapped" xml:space="preserve"><value>没有任何一个与 Nexus 匹配。</value></data>
+  <data name="Identify_Downloads_NoneMatched" xml:space="preserve"><value>该下载文件夹中没有任何内容与 Nexus 匹配：必须是这款游戏最初下载的原始压缩包。</value></data>
+  <data name="Saves_WorldFolderExists" xml:space="preserve"><value>已存在名为 {0} 的世界文件夹。</value></data>
+  <data name="Saves_SnapshotOtherWorld" xml:space="preserve"><value>这个快照属于另一个世界（{0}）。在这里恢复它会用别人的世界替换 {1}。</value></data>
+  <data name="Saves_Role_Joined" xml:space="preserve"><value>别人的世界，只有你的角色</value></data>
+  <data name="Saves_Role_Started_other" xml:space="preserve"><value>由你创建，有 {0} 个角色在这里玩过</value></data>
+  <data name="Saves_Role_StartedOne" xml:space="preserve"><value>由你创建，有 1 个角色在这里玩过</value></data>
+  <data name="Saves_Role_Caveat" xml:space="preserve"><value>Palworld 不会列出这一个，需要加入主机才能访问。</value></data>
+  <data name="Saves_CloneExists" xml:space="preserve"><value>已存在一个 {0} 存档（{1}）。如果想替换它，请先给它做快照。</value></data>
+  <data name="Saves_SnapshotOtherFolder" xml:space="preserve"><value>这个快照取自 {0}，不是 {1}。在这里恢复它会清空这个文件夹，并填入另一个文件夹的内容。没有更改任何内容。</value></data>
+  <data name="Saves_SnapshotOfAncestor" xml:space="preserve"><value>这个快照看起来取自 {0} 的上层文件夹：它里面包含 {1}。在这里恢复它会清空这个文件夹，并且解压后的内容会多嵌套一层。没有更改任何内容。</value></data>
+  <data name="SaveWrite_EaNotice" xml:space="preserve"><value>仅备份。这款游戏的存档会同步到 EA 的云端，所以启动器暂时不会写入这些存档。</value></data>
+  <data name="SaveWrite_NothingChanged" xml:space="preserve"><value>没有更改任何内容。</value></data>
+  <data name="Palworld_NoMetaFile" xml:space="preserve"><value>这个世界没有 LevelMeta.sav，所以 Palworld 没有可显示的名称。由别人托管的世界通常如此。</value></data>
+  <data name="Palworld_NoNameFound" xml:space="preserve"><value>在这个存档中找不到世界名称。Palworld 可能更改了格式。没有写入任何内容。</value></data>
+  <data name="Palworld_NameBlank" xml:space="preserve"><value>世界名称不能为空。</value></data>
+  <data name="Palworld_NameControlChars" xml:space="preserve"><value>世界名称不能包含控制字符。</value></data>
+  <data name="Palworld_NameTooLong_other" xml:space="preserve"><value>该名称为 {0} 字节，而这个世界只有 {1} 字节的空间。Palworld 把名称存放在存档内的固定空间中，所以新名称必须放得下。</value></data>
+  <data name="Saves_Summary_Worlds_other" xml:space="preserve"><value>{0} 个世界，{1}</value></data>
+  <data name="Saves_Summary_Files_other" xml:space="preserve"><value>{0} 个存档文件，{1}</value></data>
+  <data name="Saves_Summary_Empty" xml:space="preserve"><value>空的存档文件夹</value></data>
+  <data name="Saves_Empty_NoFolder" xml:space="preserve"><value>这款游戏还没有设置存档文件夹。请在上方设置一个，快照才能开始覆盖它。</value></data>
+  <data name="Saves_Empty_NotItemized" xml:space="preserve"><value>这款游戏的存档格式暂时无法逐项列出，所以这里没有可列出的内容。快照仍会备份整个文件夹，包括所有子文件夹。</value></data>
+  <data name="Saves_Empty_NoneFound" xml:space="preserve"><value>这个文件夹里没有这款游戏已知类型的存档文件。请检查上方的文件夹；快照仍会覆盖其中的所有内容。</value></data>
+  <data name="Bnd4_BufferTooSmall_other" xml:space="preserve"><value>BND4 缓冲区太小，装不下头部（实际 {0} 字节，至少需要 {1} 字节）。</value></data>
+  <data name="Bnd4_NotAContainer" xml:space="preserve"><value>不是 BND4 容器：应以魔数“BND4”开头，实际为“{0}”。</value></data>
+  <data name="Bnd4_FileCountNegative" xml:space="preserve"><value>BND4 的 file_count 为负数：{0}。</value></data>
+  <data name="Bnd4_HeaderOffsetOutside" xml:space="preserve"><value>BND4 的 file_header_offset 0x{0:X} 超出缓冲区（长度 {1}）。</value></data>
+  <data name="Bnd4_EntryTableDoesNotFit" xml:space="preserve"><value>BND4 的 file_count {0}（步长 0x{1:X}）要求条目表延伸到 0x{2:X}，但缓冲区只有 {3} 字节。</value></data>
+  <data name="Bnd4_EntryDataOutside" xml:space="preserve"><value>BND4 条目 {0} 的数据范围（偏移 0x{1:X}，大小 0x{2:X}）超出缓冲区（长度 {3}，步长 0x{4:X}）。</value></data>
+  <data name="Bnd4_EntryNotFound" xml:space="preserve"><value>找不到 BND4 条目“{0}”。已找到的条目：{1}。</value></data>
+  <data name="Bnd4_NameOffsetOutside" xml:space="preserve"><value>BND4 条目 {0} 的 name_offset 0x{1:X} 超出缓冲区（长度 {2}）。</value></data>
+  <data name="Bnd4_NameNotTerminated" xml:space="preserve"><value>BND4 条目 {0} 位于 0x{1:X} 的名称在缓冲区（长度 {2}）内没有以空字符结尾。</value></data>
+  <data name="EldenRing_NoSaveHeaderEntry" xml:space="preserve"><value>找不到存档头部分对应的 BND4 条目。已尝试“{0}”（当前版 Elden Ring）和“{1}”（DLC 之前版本或测试夹具）。已找到的条目：{2}。</value></data>
+  <data name="EldenRing_FileTooSmall_other" xml:space="preserve"><value>存档文件太小（{0} 字节），不是有效的 Elden Ring .sl2，至少应有 {1}。</value></data>
+  <data name="EldenRing_SlotInactive" xml:space="preserve"><value>槽位 {0} 未启用，无法编辑空槽位。请先在游戏中创建角色。</value></data>
+  <data name="EldenRing_MagicOffsetOutside" xml:space="preserve"><value>发现的魔数偏移 0x{0:X} 超出槽位主体（槽位大小 0x{1:X}）。GA 物品遍历很可能遇到了未知的句柄类型。请对照真实存档二分排查。</value></data>
+  <data name="EldenRing_VerifyFileTooSmall_other" xml:space="preserve"><value>写入后校验：文件太小（{0} 字节），至少应有 {1}。</value></data>
+  <data name="EldenRing_VerifyReReadFailed" xml:space="preserve"><value>写入后校验：槽位 {0} 重新读取失败（MD5 不一致或属性全为零）。这次编辑没有完整写入。</value></data>
+  <data name="EldenRing_VerifyMismatch" xml:space="preserve"><value>写入后校验：{0} 不一致，写入的是 {1}，读回的是 {2}。</value></data>
+  <data name="EldenRing_VerifyByteDrift" xml:space="preserve"><value>写入后校验：槽位 {0} 主体偏移 0x{1:X} 处出现意外的字节变动（写入前 0x{2:X2}，写入后 0x{3:X2}）。写入改动了编辑范围之外的字节，文件可能已损坏。</value></data>
+  <data name="Cyberpunk_Level" xml:space="preserve"><value>等级 {0}</value></data>
+  <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>等级 {0}  ·  街头声望 {1}</value></data>
+  <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>存档不完整</value></data>
+  <data name="Cyberpunk_ProgressIncomplete" xml:space="preserve"><value>{0}  ·  不完整</value></data>
+  <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} 个存档</value></data>
+  <data name="Cyberpunk_SavesIncomplete_other" xml:space="preserve"><value>{0} 个存档（{1} 个不完整）</value></data>
+  <data name="FrameworkDeps_Note_Ue4ss" xml:space="preserve"><value>Lua 模组和蓝图 LogicMods pak 需要它。普通内容 pak 不需要。</value></data>
+  <data name="FrameworkDeps_Note_BepInEx" xml:space="preserve"><value>Unity 插件加载器。BepInEx/plugins/ 下的任何 .dll 模组都需要它。</value></data>
+  <data name="FrameworkDeps_Note_Smapi" xml:space="preserve"><value>星露谷物语的模组加载器。Mods/ 下带 manifest.json 的任何文件夹模组都需要它。</value></data>
+  <data name="FrameworkDeps_Note_ModEngine2" xml:space="preserve"><value>FromSoft 基于文件夹的模组加载器。/mod 文件夹中的模组需要它；直接注入的松散文件不需要。</value></data>
+  <data name="FrameworkDeps_Note_EldenModLoader" xml:space="preserve"><value>Elden Mod Loader：DLL 代理（dinput8.dll），直接注入的 ER 模组通过它链式加载。仅当你运行的直接注入模组没有自带代理时才需要；Seamless Co-op 和 ReShade 都自带代理。</value></data>
+  <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Minecraft 模组加载器。Forge 或 Fabric 二选一，装与你的整合包匹配的那个。</value></data>
+  <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0} 已存在</value></data>
+  <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0} 缺失</value></data>
+  <data name="FrameworkDeps_PartialDescribe" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS 随游戏一起加载，正常启动游戏即可。没有需要单独运行的 .exe。</value></data>
+  <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>在游戏内热重载 Lua 模组：Ctrl + {0}。</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>调试控制台：开启，随游戏一起打开。</value></data>
+  <data name="FrameworkUsage_Ue4ssConsoleOff" xml:space="preserve"><value>调试控制台：关闭。在 ue4ss/UE4SS-settings.ini 中启用 ConsoleEnabled 即可打开。</value></data>
+  <data name="FrameworkUsage_Ue4ssModsPath" xml:space="preserve"><value>模组放在：{0}</value></data>
+  <data name="FrameworkUsage_InstalledAt" xml:space="preserve"><value>安装位置：{0}</value></data>
+  <data name="FrameworkRegistry_NoManifest" xml:space="preserve"><value>找不到框架“{0}”的安装清单。</value></data>
+  <data name="FrameworkRegistry_ParseFailed" xml:space="preserve"><value>无法解析“{0}”的清单。</value></data>
+  <data name="LoaderIdentity_IsProduct" xml:space="preserve"><value>“{0}”是 {1}。</value></data>
+  <data name="LoaderIdentity_ReShade" xml:space="preserve"><value>ReShade 以及依赖它的所有附加组件都不会加载。</value></data>
+  <data name="LoaderIdentity_DlssEnabler" xml:space="preserve"><value>DLSS 和帧生成将不可用。</value></data>
+  <data name="LoaderIdentity_AsiPlugins" xml:space="preserve"><value>游戏文件夹中的所有 .asi 插件都不会加载。</value></data>
+  <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>依赖它运行的一切都会停止加载。</value></data>
+  <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>“{0}”是其他模组所依赖的加载器。多个不同的加载器都使用这个文件名，所以 626 仅凭该文件无法判断它是哪一个，依赖它的一切都会停止加载。</value></data>
+  <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0}（加载器）</value></data>
+  <data name="LoaderIdentity_LabelProduct" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="LoaderIdentity_LabelProductVersion" xml:space="preserve"><value>{0} — {1} {2}</value></data>
+  <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — 模组加载器</value></data>
+  <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>每次启动时由 Windows 载入游戏。它不是 626 安装的 — 多个不同的加载器都使用这个文件名，所以仅凭文件无法确定它是哪一个。停用它会把该文件移到一旁；依赖它的模组都将停止加载。</value></data>
+  <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — 每次启动时由 Windows 载入游戏，这里的模组都依赖它运行。它不是 626 安装的，因此不会跟踪它的更新。停用它会把该文件移到一旁；所有需要它的模组都将停止加载。</value></data>
+  <data name="BepInEx_DisabledCopyExists" xml:space="preserve"><value>“{0}”已有一个已停用的副本，请先处理它。</value></data>
+  <data name="Ue4ss_Desc_BpModLoader" xml:space="preserve"><value>加载 Blueprint（LogicMods）pak 模组。Blueprint 模组必须有它才能加载。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_BpmlGenericFunctions" xml:space="preserve"><value>Blueprint Mod Loader 使用的辅助库。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_ConsoleEnabler" xml:space="preserve"><value>启用游戏内的 Unreal 控制台。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_ConsoleCommands" xml:space="preserve"><value>添加额外的 UE4SS 控制台命令。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_CheatManagerEnabler" xml:space="preserve"><value>启用 Unreal 的 CheatManager，使作弊命令可用。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_LineTrace" xml:space="preserve"><value>调试工具：通过射线检测找出准星下的对象。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_SplitScreen" xml:space="preserve"><value>启用本地分屏支持。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_Keybinds" xml:space="preserve"><value>UE4SS 内置的按键绑定注册。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_ActorDumper" xml:space="preserve"><value>调试工具：导出 actor 数据。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_LuaProfiler" xml:space="preserve"><value>分析 Lua 模组的性能。随 UE4SS 附带。</value></data>
+  <data name="Ue4ss_Desc_Shared" xml:space="preserve"><value>其他 UE4SS 模组导入的共享 Lua 库——不是独立的模组。</value></data>
+  <data name="LoadOrder_BethesdaReason" xml:space="preserve"><value>在 Skyrim Special Edition、Fallout 4 和 Starfield 上，626 通过 Plugins.txt 排列插件。在这款游戏上，626 不会重命名插件，因为那样游戏会找不到它们。</value></data>
+  <data name="LoadOrder_IndependentReason" xml:space="preserve"><value>加载顺序不适用于这些模组：它们各自独立加载。</value></data>
+  <data name="LoadOrder_StuckTaken_other" xml:space="preserve"><value>{0} 个文件带有 626 的加载顺序前缀，但它们的原名已被占用，请在状态中查看是哪些。</value></data>
+  <data name="LoadOrder_StuckMirror_other" xml:space="preserve"><value>{0} 个文件带有 626 的加载顺序前缀，但 626 无法安全地恢复它们的原名，请在状态中查看是哪些。</value></data>
+  <data name="LoadOrder_PrefixPlugins_other" xml:space="preserve"><value>{0} 个插件带有 626 添加的加载顺序前缀。</value></data>
+  <data name="LoadOrder_PrefixFiles_other" xml:space="preserve"><value>{0} 个文件带有 626 添加的加载顺序前缀。</value></data>
+  <data name="LoadOrder_AppliedByRenaming_other" xml:space="preserve"><value>已通过重命名 {0} 个文件应用加载顺序。撤销会恢复原来的名称。</value></data>
+  <data name="LoadOrder_PrefixRemoved_other" xml:space="preserve"><value>已移除 {0} 个文件上 626 添加的前缀。</value></data>
+  <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>没有任何文件带有 626 的加载顺序前缀。</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 没有改动这项内容：{0}。</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 没有改动这些内容：{0}。</value></data>
+  <data name="LoadOrder_Applied" xml:space="preserve"><value>已应用加载顺序。</value></data>
+  <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 没有应用加载顺序：{0}。</value></data>
+  <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>已应用加载顺序。626 没有改动这个模组：{0}。</value></data>
+  <data name="LoadOrder_AppliedLeftMany" xml:space="preserve"><value>已应用加载顺序。626 没有改动这些模组：{0}。</value></data>
+  <data name="PluginOrder_GroupRefusal" xml:space="preserve"><value>{0} 是普通插件，因此它在所有主文件之后加载。626 不会把它放到 {1} 上方。</value></data>
+  <data name="PluginOrder_MasterRefusal" xml:space="preserve"><value>{0} 需要 {1}，因此必须在它之后加载。626 不会把它移到 {1} 上方。</value></data>
+  <data name="PluginsTxt_NoFile" xml:space="preserve"><value>请先启动一次游戏，让它生成插件列表。</value></data>
+  <data name="PluginsTxt_UnsafeName" xml:space="preserve"><value>626 暂时无法在 Plugins.txt 中列出“{0}”：它的名称含有纯英文字母和数字以外的字符。</value></data>
+  <data name="PluginsTxt_CloseGameNamed" xml:space="preserve"><value>请先关闭 {0}。它退出时会重写自己的插件列表，那会撤销这次更改。</value></data>
+  <data name="PluginsTxt_CloseGame" xml:space="preserve"><value>请先关闭游戏。游戏退出时会重写它的插件列表，那会撤销这次更改。</value></data>
+  <data name="RegistrationChange_IdCannotChange" xml:space="preserve"><value>游戏登记后，它的 ID 就不能更改 — 启动器靠它找到这款游戏已停用的模组、方案和已安装的工具。请改为重命名游戏；ID 保持不变。</value></data>
+  <data name="RegistrationChange_GameRootRequired" xml:space="preserve"><value>必须指定游戏文件夹 — 启动器把这款游戏已停用的模组和已安装的工具存放在它旁边。</value></data>
+  <data name="RegistrationChange_NoFolderAt" xml:space="preserve"><value>{0} 处没有文件夹。</value></data>
+  <data name="RegistrationChange_ModPathBlank" xml:space="preserve"><value>模组文件夹不能为空。请输入存放模组的文件夹（相对于游戏文件夹）；如果模组就在游戏文件夹本身里，请输入“.”。</value></data>
+  <data name="RegistrationChange_EngineChange" xml:space="preserve"><value>把引擎从“{0}”改为“{1}”，会改变这款游戏所对照的默认设置，因此可能影响今后的定义更新能否送达这款游戏。</value></data>
+  <data name="RegistrationChange_GameRootNote" xml:space="preserve"><value>更改游戏文件夹不会重新检查这款游戏的启动方式。如果“启动”按钮不再起作用，请随后使用“重新检测启动器和框架”。</value></data>
+  <data name="DataDirMove_AlreadyLauncherData" xml:space="preserve"><value>该位置已有启动器数据。请先移动或移除它：合并两个数据文件夹后，就无法再区分两款游戏的文件。</value></data>
+  <data name="DataDirMove_InUse" xml:space="preserve"><value>其中一个文件正在使用，因此没有移动任何内容。请关闭游戏以及打开了其文件夹的所有工具，然后重试。</value></data>
+  <data name="DataDirMove_NotEnoughSpace" xml:space="preserve"><value>将 {0} 移动到 {1} 需要 {2} 可用空间，而现在只有 {3}。请腾出一些空间后重试。</value></data>
+  <data name="DataDirMove_Mismatch_Missing" xml:space="preserve"><value>副本与原件不一致：缺少 {0}。</value></data>
+  <data name="DataDirMove_Mismatch_DifferentSize" xml:space="preserve"><value>副本与原件不一致：{0} 的大小不同。</value></data>
+  <data name="DataDirMove_Mismatch_ExtraFiles" xml:space="preserve"><value>副本与原件不一致：副本里多出了一些文件。</value></data>
+  <data name="DataDirMoveJournal_NeedsYou" xml:space="preserve"><value>对 {0} 文件夹的更改被中断了，其启动器数据同时存在于 {1} 和 {2}。游戏仍在使用 {1}。没有移动或删除任何内容；如果你想用 {2} 中的副本，请打开该游戏的配置并指向那里。</value></data>
+  <data name="DataDirMoveJournal_Finished" xml:space="preserve"><value>已完成对 {0} 的一次被中断的更改：其启动器数据现在位于 {1}。</value></data>
+  <data name="RegistrationRepair_Saved" xml:space="preserve"><value>已保存。</value></data>
+  <data name="RegistrationRepair_NotSet" xml:space="preserve"><value>未设置</value></data>
+  <data name="RegistrationRepair_SavedOldFolderRemains" xml:space="preserve"><value>已保存。位于 {0} 的旧启动器数据文件夹无法删除，可能已被部分删除；这款游戏现在从 {1} 读取数据，那里已验证完整，所以请先检查旧文件夹，再删除它。</value></data>
+  <data name="RegistrationRepair_SaveFailedSourceSurvived" xml:space="preserve"><value>你的设置无法保存，所以这款游戏没有任何更改，它的启动器数据仍在 {0}，也就是这款游戏预期的位置。位于 {1} 的副本是已验证完整的那一份，所以请先比较两者，再删除其中任何一份。</value></data>
+  <data name="RegistrationRepair_SaveFailedMovedAway" xml:space="preserve"><value>你的设置无法保存，启动器数据也无法移回。它位于 {0}；这款游戏仍预期它在 {1}。</value></data>
+  <data name="RegistrationRepair_Clobbered_NothingMoved" xml:space="preserve"><value>你的设置已保存，随后又被同时运行的其他程序改了回去。这款游戏现在显示位于 {0}，启动器数据位于 {1}；你要求的是 {2} 和 {3}。没有移动任何内容。请重新打开配置并再次应用这项更改。</value></data>
+  <data name="RegistrationRepair_Clobbered_Moved" xml:space="preserve"><value>你的设置已保存，随后又被同时运行的其他程序改了回去。这款游戏现在显示位于 {0}，启动器数据位于 {1}；你要求的是 {2} 和 {3}。这款游戏的启动器数据已经移到 {4}，所以使用这款游戏之前，请重新打开配置并再次应用这项更改。</value></data>
+  <data name="RegistrationRepair_Clobbered_MovedSourceRemains" xml:space="preserve"><value>你的设置已保存，随后又被同时运行的其他程序改了回去。这款游戏现在显示位于 {0}，启动器数据位于 {1}；你要求的是 {2} 和 {3}。这款游戏的启动器数据已经移到 {4}，所以使用这款游戏之前，请重新打开配置并再次应用这项更改。位于 {5} 的旧文件夹无法删除，可能已被部分删除；位于 {4} 的副本是已验证完整的那一份。</value></data>
+  <data name="RegistryStore_Busy" xml:space="preserve"><value>另一个启动器窗口正在保存游戏列表。没有更改任何内容；请再试一次。</value></data>
+  <data name="RegistryStore_Unreadable" xml:space="preserve"><value>无法读取游戏列表（games.json），所以没有更改任何内容。如果你手动编辑过它，请检查它是否是有效的 JSON。</value></data>
+  <data name="DamagedFiles_SetAside" xml:space="preserve"><value>626 发现 {0} 已损坏，已将其放到一边，改名为 {1}。该文件会从空白重新开始，旧副本仍然保留。</value></data>
+  <data name="DamagedFiles_CouldNotRead" xml:space="preserve"><value>626 无法读取 {0}，因此在能读取之前不会覆盖它。</value></data>
+  <data name="EnginePresets_Label_Decima" xml:space="preserve"><value>Decima（根目录松散文件）</value></data>
+  <data name="EnginePresets_Label_Custom" xml:space="preserve"><value>自定义（手动设置）</value></data>
+  <data name="GameDefinition_ExpectedArray" xml:space="preserve"><value>应为由游戏定义组成的 JSON 数组。</value></data>
+  <data name="GameDefinition_NotValidJson" xml:space="preserve"><value>不是有效的 JSON：{0}</value></data>
+  <data name="GameDefinition_Empty" xml:space="preserve"><value>空的游戏定义。</value></data>
+  <data name="GameDefinition_MissingField" xml:space="preserve"><value>缺少必填字段：{0}。</value></data>
+  <data name="GameDefinition_UnknownEngine" xml:space="preserve"><value>未知的引擎“{0}”。可用值：{1}。</value></data>
+  <data name="GameDefinition_UnknownSaveRoot" xml:space="preserve"><value>未知的 saveRoot“{0}”。可用值：{1}。</value></data>
+  <data name="GameDefinition_PathMustBeRelative" xml:space="preserve"><value>{0} 路径必须是相对路径（不能是绝对路径、驱动器根目录或“..”）：{1}</value></data>
+  <data name="GameDefinition_SteamAppIdDigits" xml:space="preserve"><value>{0} 必须只包含数字：{1}</value></data>
+  <data name="LaunchOptions_EldenRing_Title" xml:space="preserve"><value>在线与离线模式（反作弊）</value></data>
+  <data name="LaunchOptions_EldenRing_Detail" xml:space="preserve"><value>EasyAntiCheat 会阻止基于文件的 Elden Ring 模组。取舍如下：反作弊开启时，官方在线多人模式可用，但模组不会加载；反作弊关闭时，“开始游戏”会以离线模式启动并加载模组。Seamless Co-op 走的是另一条路：它自带绕过方案并运行自己的多人模式，所以无论哪种方式 Seamless 都能用。完全可逆。</value></data>
+  <data name="LaunchOptions_Ac8_Title" xml:space="preserve"><value>带模组启动（离线，无反作弊）</value></data>
+  <data name="LaunchOptions_Ac8_Detail" xml:space="preserve"><value>直接以离线方式启动 ACE COMBAT 8，使 UE4SS 模组得以加载。EasyAntiCheat 不会运行，所以带模组时请勿进入在线模式。“以原版启动（不带模组）”会把模组加载器暂存起来，并通过 Steam 启动游戏（启用反作弊），用于联网游玩。</value></data>
+  <data name="LaunchStatus_LaunchedWithMods" xml:space="preserve"><value>已带模组启动 {0}。</value></data>
+  <data name="LaunchStatus_LaunchedWithoutMods" xml:space="preserve"><value>已不带模组启动 {0}。</value></data>
+  <data name="LaunchStatus_LaunchedWithModsThrough" xml:space="preserve"><value>已通过 {1} 带模组启动 {0}。</value></data>
+  <data name="LaunchStatus_LaunchedWithoutModsThrough" xml:space="preserve"><value>已通过 {1} 不带模组启动 {0}。</value></data>
+  <data name="LongOperation_Running" xml:space="preserve"><value>{0} 已在运行，请等它完成，或点击“停止”。</value></data>
+  <data name="LongOperation_AnotherRunning" xml:space="preserve"><value>已有另一项操作正在运行，请等它完成，或点击“停止”。</value></data>
+  <data name="LaunchVerification_ThisLoader" xml:space="preserve"><value>此加载器</value></data>
+  <data name="LaunchVerification_Loaded" xml:space="preserve"><value>{0} 已在游戏中加载（{1}）。</value></data>
+  <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>此加载器已在游戏中加载（{0}）。</value></data>
+  <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>{0} 在本次启动期间写入了它的日志。</value></data>
+  <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>此加载器在本次启动期间写入了它的日志。</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} 未加载：它上次运行是在 {1}。</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>此加载器未加载：它上次运行是在 {0}。</value></data>
+  <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>{0} 未加载：它不在游戏已打开的文件之列。</value></data>
+  <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>此加载器未加载：它不在游戏已打开的文件之列。</value></data>
+  <data name="LaunchVerification_Unknown" xml:space="preserve"><value>无法确定 {0} 是否已加载。</value></data>
+  <data name="LaunchVerification_UnknownUnnamed" xml:space="preserve"><value>无法确定此加载器是否已加载。</value></data>
+  <data name="LaunchVerification_Started" xml:space="preserve"><value>{0} 已启动。</value></data>
+  <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} 已启动，其加载器也已加载。</value></data>
+  <data name="LaunchVerification_AllLoaded_other" xml:space="preserve"><value>{1} 已启动，全部 {0} 个加载器均已加载。</value></data>
+  <data name="Transport_FileCount_other" xml:space="preserve"><value>{0:N0} 个文件</value></data>
+  <data name="ProfileReport_NoGames" xml:space="preserve"><value>这个压缩包里没有游戏。</value></data>
+  <data name="ProfileReport_Head_other" xml:space="preserve"><value>{0} 款游戏，{1}（{2}）。</value></data>
+  <data name="ProfileReport_HeadMade_other" xml:space="preserve"><value>{0} 款游戏，{1}（{2}），备份于 {3}。</value></data>
+  <data name="ProfileReport_AllHere" xml:space="preserve"><value>这些都已经有了。</value></data>
+  <data name="ProfileReport_NoneHere" xml:space="preserve"><value>它们都还没有在这台电脑上配置。</value></data>
+  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>其中 {0} 款已在这里配置；{1}</value></data>
+  <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} 款在等待游戏。</value></data>
+  <data name="ProfileReport_DetailSaves_other" xml:space="preserve"><value>{0:N0} 个存档文件（{1}）</value></data>
+  <data name="ProfileReport_DetailMods_other" xml:space="preserve"><value>{0} 个模组</value></data>
+  <data name="ProfileReport_DetailSettings" xml:space="preserve"><value>设置</value></data>
+  <data name="ProfileReport_DetailNothing" xml:space="preserve"><value>无</value></data>
+  <data name="ProfileReport_DetailNotHere" xml:space="preserve"><value>尚未在这里配置</value></data>
+  <data name="ProfileReport_DetailMissing_other" xml:space="preserve"><value>{0} 个模组未安装在这里</value></data>
+  <data name="ProfileRestore_NothingSelected" xml:space="preserve"><value>没有选择任何内容，所以没有更改。</value></data>
+  <data name="ProfileRestore_NothingRestored" xml:space="preserve"><value>没有还原任何内容。</value></data>
+  <data name="ProfileRestore_Restored_other" xml:space="preserve"><value>已还原 {0} 款游戏 — {1}（{2}）。</value></data>
+  <data name="ProfileRestore_Relocated_other" xml:space="preserve"><value>{0} 个模组文件来自与这台电脑所用不同的文件夹，已放入主模组文件夹。</value></data>
+  <data name="ProfileRestore_Skipped_other" xml:space="preserve"><value>已跳过 {0} 项：{1}。</value></data>
+  <data name="ProfileRestore_SkippedItem" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="ProfileRestore_SkipNotInBackup" xml:space="preserve"><value>这个备份不包含该游戏</value></data>
+  <data name="ProfileRestore_SkipGameRunning" xml:space="preserve"><value>游戏正在运行</value></data>
+  <data name="ProfileRestore_SkipNothingForParts" xml:space="preserve"><value>这个备份中没有你所选部分的内容</value></data>
+  <data name="ProfileRestore_NotABackup" xml:space="preserve"><value>该文件不是 626 备份，或无法读取它的说明。没有更改任何内容。</value></data>
+  <data name="ProfileRestore_NewerFormat" xml:space="preserve"><value>这个备份由更新版本的启动器制作（格式 {0}）。请先更新，再重试。没有更改任何内容。</value></data>
+  <data name="SaveBundle_NotABundle" xml:space="preserve"><value>该文件不是存档包，或者无法读取它的说明。没有更改任何内容。</value></data>
+  <data name="SaveBundle_NewerFormat" xml:space="preserve"><value>这个存档包由更新版本的启动器制作（格式 {0}）。请先更新，然后重试。没有更改任何内容。</value></data>
+  <data name="SaveBundle_WrongGame" xml:space="preserve"><value>该存档包是 {0} 的存档。在这里恢复它会替换另一款游戏的存档。</value></data>
+  <data name="PendingRestore_NotABackup" xml:space="preserve"><value>该文件不是 626 备份，或无法读取它的说明。没有暂存任何内容。</value></data>
+  <data name="PendingRestore_NotInBackup" xml:space="preserve"><value>这个备份不包含 {0}，因此没有可暂存的内容。</value></data>
+  <data name="PendingRestore_ModFiles_other" xml:space="preserve"><value>{0:N0} 个模组文件</value></data>
+  <data name="PendingRestore_SaveFiles_other" xml:space="preserve"><value>{0:N0} 个存档文件</value></data>
+  <data name="SafeExtract_Outside" xml:space="preserve"><value>这个压缩包试图写到给定文件夹之外（{0}）。已拒绝。</value></data>
+  <data name="PersonalData_SteamAccountId" xml:space="preserve"><value>它还包含你的 Steam 账号 ID（steam_autocloud.vdf），Steam 靠它追踪云存档。在你自己的电脑之间转移没有问题，但它确实能识别出你，所以不要把这个文件公开发布。</value></data>
+  <data name="Themes_ContrastBelowFloor" xml:space="preserve"><value>{0} 在 {1} 上的对比度为 {2}:1，低于 4.5:1 的可读性下限。</value></data>
+  <data name="BulkSnapshot_Saved" xml:space="preserve"><value>已将当前这一套保存为“{0}”，可在“方案”中还原。</value></data>
+  <data name="ToolRegistry_ReadFailed" xml:space="preserve"><value>无法读取 tools.json：{0}</value></data>
+  <data name="ToolRegistry_Malformed" xml:space="preserve"><value>tools.json 格式有误：{0}</value></data>
+  <data name="ArchiveReader_EntryNotFound" xml:space="preserve"><value>找不到压缩包条目：{0}。</value></data>
+  <data name="ArchiveReader_DestExists" xml:space="preserve"><value>文件“{0}”已存在。</value></data>
+  <data name="ModTrees_MovingTip" xml:space="preserve"><value>626 会随模组一起启用和停用这些文件夹。</value></data>
+  <data name="ModTrees_OffTip" xml:space="preserve"><value>626 已随模组一起停用这些文件夹。启用模组时会把它们放回原处。</value></data>
+  <data name="ModTrees_RowNotMovedTip" xml:space="preserve"><value>626 不会移动这个模组在这些文件夹中的文件。无论模组启用还是停用，它们都保持原样。</value></data>
+  <data name="ModTrees_StillOnTip" xml:space="preserve"><value>停用模组时，这些文件没有移动。先启用再停用一次，即可移动它们。</value></data>
+  <data name="ModTrees_UnknownHeldTip" xml:space="preserve"><value>626 无法确定这些文件来自哪些文件夹。</value></data>
+  <data name="ModTrees_UnreadableHeldTip" xml:space="preserve"><value>626 无法检查这个模组的其他文件是否暂存在这里。</value></data>
+  <data name="ModTrees_AlsoOff" xml:space="preserve"><value>在 {0} 中也已停用</value></data>
+  <data name="ModTrees_AlsoHas" xml:space="preserve"><value>在 {0} 中也有文件</value></data>
+  <data name="ModTrees_HeldIn" xml:space="preserve"><value>部分文件暂存在 {0} 中。</value></data>
+  <data name="ModTrees_CouldntRead" xml:space="preserve"><value>626 无法读取 {0}。</value></data>
+  <data name="ModTrees_StillOnLine" xml:space="preserve"><value>{0} 中的文件仍处于启用状态。</value></data>
+  <data name="ModTrees_ClauseThenSentence" xml:space="preserve"><value>{0}。{1}</value></data>
+  <data name="ModTrees_StillOnDetail" xml:space="preserve"><value>停用模组时，{0} 中的文件没有移动。先启用再停用一次，即可移动它们。</value></data>
+  <data name="ModTrees_LeftoverHeld" xml:space="preserve"><value>{0} 已启用，但它的部分文件仍暂存在 {1} 中。626 无法确定它们该放到哪里。</value></data>
+  <data name="ModTrees_LeftoverUnreadable" xml:space="preserve"><value>{0} 已启用，但 626 无法读取 {1}，因此没能检查是否有遗留文件。</value></data>
+  <data name="ModTrees_CantTellAll" xml:space="preserve"><value>{0} 中的文件保持原样：626 无法确定它们只属于这个模组。</value></data>
+  <data name="ModTrees_CantTellSome" xml:space="preserve"><value>{0} 中的部分文件保持原样：626 无法确定它们只属于这个模组。</value></data>
+  <data name="ModTrees_OwnedAll_other" xml:space="preserve"><value>{1} 中的文件保持原样：相关文件夹由其他工具管理。</value></data>
+  <data name="ModTrees_OwnedSome_other" xml:space="preserve"><value>{1} 中的部分文件保持原样：相关文件夹由其他工具管理。</value></data>
+  <data name="ModListing_LibraryHead" xml:space="preserve"><value>其他模组会加载的共享库。626 没有安装它。</value></data>
+  <data name="ModListing_LibraryInUseSingle" xml:space="preserve"><value>{0} 已启用且需要它，停用它会导致该模组无法加载。如果想某次不带模组游玩，请使用“以原版启动（不带模组）”，它会把所有内容一并暂存，之后再放回。</value></data>
+  <data name="ModListing_LibraryInUse_other" xml:space="preserve"><value>有 {0} 个已启用的模组需要它（{1}），停用它会让上述模组都无法加载。如果想某次不带模组游玩，请使用“以原版启动（不带模组）”，它会把所有内容一并暂存，之后再放回。</value></data>
+  <data name="ModListing_LibraryIdle" xml:space="preserve"><value>目前没有任何依赖它的内容处于启用状态，{0} 重新启用时会再次需要它。在此之前可以放心停用。</value></data>
+  <data name="ModListing_LibraryUnknown" xml:space="preserve"><value>没有任何可读取的内容声明需要它，但这不等于没有东西需要它：某个模组可能以我们从文件中看不出来的方式加载它。出于这个原因，它保持启用。如果想某次不带模组游玩，请使用“以原版启动（不带模组）”。</value></data>
+  <data name="LooseScan_EvidenceLoose" xml:space="preserve"><value>游戏根目录中的零散 {0}</value></data>
+  <data name="LooseScan_EvidenceIdentified" xml:space="preserve"><value>{0} — 游戏根目录中的加载器</value></data>
+  <data name="LooseScan_EvidenceProxy" xml:space="preserve"><value>游戏根目录中的代理加载器 DLL</value></data>
+  <data name="LooseRoot_Unrestorable" xml:space="preserve"><value>已停用，但它的清单（__626mod.json）缺失或无法读取，启动器不会猜测要恢复哪些文件。请从 {0} 手动移回，或重新停用一份全新的副本。</value></data>
+  <data name="ModRow_Detected" xml:space="preserve"><value>检测到：{0}</value></data>
+  <data name="BaseGameFiles_TurnOffRefused" xml:space="preserve"><value>{0} 是游戏本体的一部分，因此 626 不会停用它。</value></data>
+  <data name="BaseGameFiles_RemoveRefused" xml:space="preserve"><value>{0} 是游戏本体的一部分，因此 626 不会删除它。</value></data>
+  <data name="ModBrowse_InAppLabel" xml:space="preserve"><value>查找模组（应用内）</value></data>
+  <data name="ModBrowse_BrowserLabel" xml:space="preserve"><value>在浏览器中查找模组</value></data>
+  <data name="ModBrowse_SignIn" xml:space="preserve"><value>登录 Nexus，即可在不离开启动器的情况下浏览这款游戏的模组。</value></data>
+  <data name="ModBrowse_NeedsPlugin" xml:space="preserve"><value>应用内浏览需要 Nexus 插件。请在设置中安装。</value></data>
+  <data name="ModBrowse_Available" xml:space="preserve"><value>在启动器中浏览这款游戏的 Nexus 模组：可排序、可筛选，并标出你已有的模组。</value></data>
+  <data name="ModList_NoModLane" xml:space="preserve"><value>启动器目前还不能为这款游戏启用或停用模组。它会跟踪这款游戏，并就其反作弊发出警告。这款游戏的模组工具会替换 EA 的反作弊启动器，而启动器不会这样做。</value></data>
+  <data name="ModList_NoModLaneCaption" xml:space="preserve"><value>启动器目前还不能为这款游戏启用或停用模组。</value></data>
+  <data name="ModList_NoGame" xml:space="preserve"><value>尚未添加任何游戏。请用“+ 游戏”添加一款。</value></data>
+  <data name="ModList_NoMods" xml:space="preserve"><value>这里还没有模组。把模组压缩包拖到此窗口上，或使用“+ 添加模组”。</value></data>
+  <data name="ModList_NoMatchInMode" xml:space="preserve"><value>没有匹配“{1}”的 {0} 模组。请清除搜索，或把模组组合切换回“全部”。</value></data>
+  <data name="ModList_NoMatch" xml:space="preserve"><value>没有匹配“{0}”的模组。</value></data>
+  <data name="ModList_NoneMarked_other" xml:space="preserve"><value>你的 {0} 个模组中，没有一个被标记为 {1}。请把模组组合切换回“全部”以查看。</value></data>
+  <data name="ModList_NothingToShow" xml:space="preserve"><value>这里没有可显示的内容。</value></data>
+  <data name="FrameworkOffer_Title" xml:space="preserve"><value>{0} 未安装</value></data>
+  <data name="FrameworkOffer_MayNeed" xml:space="preserve"><value>这个模组可能需要 {0}。如果需要，在安装 {0} 之前它不会加载。</value></data>
+  <data name="FrameworkOffer_Needs" xml:space="preserve"><value>需要 {0} 的模组，在安装它之前不会加载。</value></data>
+  <data name="FrameworkOffer_TitleNameless" xml:space="preserve"><value>这个框架未安装</value></data>
+  <data name="FrameworkOffer_MayNeedNameless" xml:space="preserve"><value>这个模组可能需要这个框架。如果需要，在安装这个框架之前它不会加载。</value></data>
+  <data name="FrameworkOffer_NeedsNameless" xml:space="preserve"><value>需要这个框架的模组，在安装它之前不会加载。</value></data>
+  <data name="FrameworkOffer_InstallLabel" xml:space="preserve"><value>我已有该文件</value></data>
+  <data name="FrameworkOffer_GetLabel" xml:space="preserve"><value>获取</value></data>
+  <data name="Hint_LibraryFoundGames" xml:space="preserve"><value>626 在你的电脑上找到了这些游戏。点击其中一款的“开始管理”，即可管理它的模组。</value></data>
+  <data name="Hint_BanRiskAsks" xml:space="preserve"><value>为联网游玩而给这款游戏装模组，可能导致你的账号被封。626 在这里启用模组前会先询问。</value></data>
+  <data name="Hint_BanRiskOffline" xml:space="preserve"><value>为联网游玩而给这款游戏装模组，可能导致你的账号被封。请离线游玩，或在联网前先使用“以原版启动（不带模组）”。</value></data>
+  <data name="Hint_Loader" xml:space="preserve"><value>{0} 是模组加载器。停用它会一次性停用这款游戏的所有模组。</value></data>
+  <data name="Hint_FirstEnable" xml:space="preserve"><value>已启用。停用它只会把它暂存起来，不会删除任何文件。</value></data>
+  <data name="CurseForge_RequestFailed" xml:space="preserve"><value>CurseForge 请求失败（{0}）。</value></data>
+  <data name="LibraryCheck_StoreMismatch" xml:space="preserve"><value>{0} 是 Game Pass 版本，但 626 把它记为 Steam 游戏。</value></data>
+  <data name="LibraryCheck_StoreMismatchFix" xml:space="preserve"><value>通过 Xbox 应用启动它，并去掉 Steam ID。</value></data>
+  <data name="LibraryCheck_Relink" xml:space="preserve"><value>{0} 指向的游戏定义（{1}）已不存在。</value></data>
+  <data name="LibraryCheck_RelinkFix" xml:space="preserve"><value>把它链接到 {0}，该定义声明了它的商店 ID。</value></data>
+  <data name="LibraryCheck_LaunchStale" xml:space="preserve"><value>626 发现了一种启动 {0} 的方式，与它已保存的不同。</value></data>
+  <data name="LibraryCheck_LaunchStaleFix" xml:space="preserve"><value>改用磁盘上现在的内容，效果与“重新扫描”相同。</value></data>
+  <data name="LibraryCheck_Moved" xml:space="preserve"><value>{0} 的文件夹已不在 {1}，但它安装在 {2}。</value></data>
+  <data name="LibraryCheck_MovedBlocked" xml:space="preserve"><value>626 暂时无法指向那里：{0}</value></data>
+  <data name="LibraryCheck_MovedFix" xml:space="preserve"><value>将它指向 {0}。</value></data>
+  <data name="LibraryCheck_MovedData_other" xml:space="preserve"><value>它的启动器数据（{0} 个文件）会随之移动。</value></data>
+  <data name="LibraryCheck_Missing" xml:space="preserve"><value>626 在 {1} 找不到 {0} 的文件夹。</value></data>
+  <data name="LibraryCheck_UndoNoRecord" xml:space="preserve"><value>626 没有那次修复的记录，所以没有可撤销的内容。</value></data>
+  <data name="LibraryCheck_UndoMovedRefused" xml:space="preserve"><value>该修复移动了游戏在磁盘上的数据，因此无法在此撤销。可以在游戏配置中把游戏重新指向原来的位置。</value></data>
+  <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>该游戏已不在游戏库中，所以没有可撤销的内容。</value></data>
+  <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>626 修复 {0} 之后，有人改动过它，所以 626 没有再动它。</value></data>
+  <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>已把 {0} 恢复成原来的样子。</value></data>
+  <data name="List_And_Two" xml:space="preserve"><value>{0} 和 {1}</value></data>
+  <data name="List_And_Start" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_And_Middle" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_And_End" xml:space="preserve"><value>{0} 和 {1}</value></data>
+  <data name="List_Or_Two" xml:space="preserve"><value>{0} 或 {1}</value></data>
+  <data name="List_Or_Start" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Or_Middle" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Or_End" xml:space="preserve"><value>{0} 或 {1}</value></data>
+  <data name="List_Plain_Two" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Plain_Start" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Plain_Middle" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Plain_End" xml:space="preserve"><value>{0}、{1}</value></data>
+  <data name="List_Clauses_Two" xml:space="preserve"><value>{0}；{1}</value></data>
+  <data name="List_Clauses_Start" xml:space="preserve"><value>{0}；{1}</value></data>
+  <data name="List_Clauses_Middle" xml:space="preserve"><value>{0}；{1}</value></data>
+  <data name="List_Clauses_End" xml:space="preserve"><value>{0}；{1}</value></data>
+  <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Detail_Join" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="Size_B" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Size_KB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Size_MB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Size_GB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Size_TB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Size_MBWhole" xml:space="preserve"><value>{0:N0} MB</value></data>
+</root>
