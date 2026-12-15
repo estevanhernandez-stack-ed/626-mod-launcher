@@ -418,8 +418,8 @@ public class IdentifyRunReportReadsTheTableTests
     }
 
     [Theory]
-    [InlineData(1, "[[adopted 1 mod]. [Your files were not moved.]]")]
-    [InlineData(2, "[[adopted 2 mods]. [Your files were not moved.]]")]
+    [InlineData(1, "[[Adopted [1 mod].] [Your files were not moved.]]")]
+    [InlineData(2, "[[Adopted [2 mods].] [Your files were not moved.]]")]
     public void Identify_adopted_alone_reads_the_table(int n, string expected)
     {
         using var _ = Pseudo();
@@ -427,8 +427,8 @@ public class IdentifyRunReportReadsTheTableTests
     }
 
     [Theory]
-    [InlineData(1, "[named 1 mod].")]
-    [InlineData(2, "[named 2 mods].")]
+    [InlineData(1, "[Named [1 mod].]")]
+    [InlineData(2, "[Named [2 mods].]")]
     public void Identify_named_alone_reads_the_table(int n, string expected)
     {
         using var _ = Pseudo();
@@ -436,8 +436,8 @@ public class IdentifyRunReportReadsTheTableTests
     }
 
     [Theory]
-    [InlineData(1, "[filled in details for 1 mod].")]
-    [InlineData(2, "[filled in details for 2 mods].")]
+    [InlineData(1, "[Filled in details for [1 mod].]")]
+    [InlineData(2, "[Filled in details for [2 mods].]")]
     public void Identify_filled_alone_reads_the_table(int n, string expected)
     {
         using var _ = Pseudo();
@@ -448,9 +448,9 @@ public class IdentifyRunReportReadsTheTableTests
     public void Identify_two_passes_read_the_table()
     {
         using var _ = Pseudo();
-        Assert.Equal("[[[adopted 1 mod] and [named 2 mods]]. [Your files were not moved.]]",
+        Assert.Equal("[[Adopted [1 mod] and named [2 mods].] [Your files were not moved.]]",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Adopted = 1, Named = 2 }));
-        Assert.Equal("[[named 2 mods] and [filled in details for 1 mod]].",
+        Assert.Equal("[Named [2 mods] and filled in details for [1 mod].]",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Named = 2, Filled = 1 }));
     }
 
@@ -458,7 +458,7 @@ public class IdentifyRunReportReadsTheTableTests
     public void Identify_three_passes_read_the_table()
     {
         using var _ = Pseudo();
-        Assert.Equal("[[[adopted 2 mods], [named 1 mod] and [filled in details for 3 mods]]. [Your files were not moved.]]",
+        Assert.Equal("[[Adopted [2 mods], named [1 mod] and filled in details for [3 mods].] [Your files were not moved.]]",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Adopted = 2, Named = 1, Filled = 3 }));
     }
 
@@ -469,15 +469,15 @@ public class IdentifyRunReportReadsTheTableTests
         Assert.Equal("[Nothing was changed.]", IdentifyRunReport.Summarize(new IdentifyRunOutcome()));
         Assert.Equal("[Stopped. Nothing was changed.]",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Stopped = true }));
-        Assert.Equal("[[named 1 mod]. [Stopped early — run it again for the rest.]]",
+        Assert.Equal("[[Named [1 mod].] [Stopped early — run it again for the rest.]]",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { Named = 1, Stopped = true }));
         Assert.Equal("Caller's line.",
             IdentifyRunReport.Summarize(new IdentifyRunOutcome { NothingHappenedLine = "Caller's line." }));
     }
 
     [Theory]
-    [InlineData(1, "[[named 1 mod]. [1 name match was skipped — that mod was already named earlier in this run.]]")]
-    [InlineData(2, "[[named 1 mod]. [2 name matches were skipped — those mods were already named earlier in this run.]]")]
+    [InlineData(1, "[[Named [1 mod].] [1 name match was skipped — that mod was already named earlier in this run.]]")]
+    [InlineData(2, "[[Named [1 mod].] [2 name matches were skipped — those mods were already named earlier in this run.]]")]
     public void Identify_dropped_name_matches_read_the_table_in_both_forms(int n, string expected)
     {
         using var _ = Pseudo();

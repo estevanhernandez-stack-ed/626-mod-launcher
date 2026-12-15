@@ -499,14 +499,15 @@ Settings -&gt; Restore points.</value></data>
   <data name="NameSearch_SearchedRequested" xml:space="preserve"><value>Searched Nexus by name for the first {0} of {1} unnamed finds; the rest are listed as not identified.</value></data>
   <data name="NameSearch_Failed_one" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
   <data name="NameSearch_Failed_other" xml:space="preserve"><value>{0} couldn't be searched because Nexus didn't answer in time.</value></data>
-  <data name="Identify_Did_Adopted_one" xml:space="preserve"><value>adopted {0} mod</value></data>
-  <data name="Identify_Did_Adopted_other" xml:space="preserve"><value>adopted {0} mods</value></data>
-  <data name="Identify_Did_Named_one" xml:space="preserve"><value>named {0} mod</value></data>
-  <data name="Identify_Did_Named_other" xml:space="preserve"><value>named {0} mods</value></data>
-  <data name="Identify_Did_Filled_one" xml:space="preserve"><value>filled in details for {0} mod</value></data>
-  <data name="Identify_Did_Filled_other" xml:space="preserve"><value>filled in details for {0} mods</value></data>
-  <data name="Identify_Did_Two" xml:space="preserve"><value>{0} and {1}</value></data>
-  <data name="Identify_Did_Three" xml:space="preserve"><value>{0}, {1} and {2}</value></data>
+  <data name="Identify_ModCount_one" xml:space="preserve"><value>{0:N0} mod</value></data>
+  <data name="Identify_ModCount_other" xml:space="preserve"><value>{0:N0} mods</value></data>
+  <data name="Identify_DoneAdopted" xml:space="preserve"><value>Adopted {0}.</value></data>
+  <data name="Identify_DoneNamed" xml:space="preserve"><value>Named {0}.</value></data>
+  <data name="Identify_DoneFilled" xml:space="preserve"><value>Filled in details for {0}.</value></data>
+  <data name="Identify_DoneAdoptedNamed" xml:space="preserve"><value>Adopted {0} and named {1}.</value></data>
+  <data name="Identify_DoneAdoptedFilled" xml:space="preserve"><value>Adopted {0} and filled in details for {1}.</value></data>
+  <data name="Identify_DoneNamedFilled" xml:space="preserve"><value>Named {0} and filled in details for {1}.</value></data>
+  <data name="Identify_DoneAll" xml:space="preserve"><value>Adopted {0}, named {1} and filled in details for {2}.</value></data>
   <data name="Identify_StoppedNothing" xml:space="preserve"><value>Stopped. Nothing was changed.</value></data>
   <data name="Identify_NothingChanged" xml:space="preserve"><value>Nothing was changed.</value></data>
   <data name="Identify_FilesNotMoved" xml:space="preserve"><value>Your files were not moved.</value></data>

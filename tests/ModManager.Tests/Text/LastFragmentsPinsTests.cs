@@ -242,4 +242,15 @@ public class LastFragmentsPinsTests
         var vm = AppSource(Path.Combine("ViewModels", "MainViewModel.cs"));
         Assert.Contains("PendingRestore.StripDetail(h)", vm);
     }
+
+    [Fact]
+    public void The_identify_summary_is_one_whole_sentence_per_combination_of_passes()
+    {
+        static string S(int a, int n, int f) => ModManager.Core.Discovery.IdentifyRunReport.Summarize(new ModManager.Core.Discovery.IdentifyRunOutcome { Adopted = a, Named = n, Filled = f });
+        Assert.StartsWith("Adopted 1 mod and filled in details for 2 mods.", S(1, 0, 2));
+        Assert.StartsWith("Named 2 mods and filled in details for 1 mod.", S(0, 2, 1));
+        Assert.StartsWith("Adopted 2 mods, named 1 mod and filled in details for 3 mods.", S(2, 1, 3));
+        Assert.Equal("Named 1 mod.", S(0, 1, 0));
+        Assert.False(Core().ContainsKey("Identify_Did_Two"));
+    }
 }

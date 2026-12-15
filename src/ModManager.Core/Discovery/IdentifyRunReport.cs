@@ -68,30 +68,24 @@ public static class IdentifyRunReport
 {
     public static string Summarize(IdentifyRunOutcome o)
     {
-        // Lowercase verb phrases so they join cleanly in any combination; the joined clause gets its
-        // capital once, below. Pre-capitalizing each phrase breaks the moment the first pass that
-        // did something is not the first pass in this list.
-        var did = new List<string>();
-        if (o.Adopted > 0) did.Add(CoreText.Plural("Identify_Did_Adopted", o.Adopted));
-        if (o.Named > 0) did.Add(CoreText.Plural("Identify_Did_Named", o.Named));
-        if (o.Filled > 0) did.Add(CoreText.Plural("Identify_Did_Filled", o.Filled));
-
-        // Splicing the clauses, and the code-side capital below, are English grammar carried to L6.
-        // Exhaustive on purpose: a fourth pass needs its own join key, and a test run fails here
-        // instead of the summary quietly saying less than was written.
-        var clause = did.Count switch
+        // One whole sentence per combination of passes, so a translator sees each sentence and not clauses to splice.
+        // The counted phrase ("2 mods") is the only part slotted in. A fourth pass needs its own combinations.
+        string Mods(int n) => CoreText.Plural("Identify_ModCount", n);
+        var did = (o.Adopted > 0, o.Named > 0, o.Filled > 0) switch
         {
-            0 => "",
-            1 => did[0],
-            2 => CoreText.Format("Identify_Did_Two", did[0], did[1]),
-            3 => CoreText.Format("Identify_Did_Three", did[0], did[1], did[2]),
-            _ => throw new InvalidOperationException( // not-prose: programmer-error guard
-                $"IdentifyRunReport joined {did.Count} passes but only has join keys up to three. Add an Identify_Did_* key for the new pass."), // not-prose: programmer-error guard
+            (false, false, false) => "",
+            (true, false, false) => CoreText.Format("Identify_DoneAdopted", Mods(o.Adopted)),
+            (false, true, false) => CoreText.Format("Identify_DoneNamed", Mods(o.Named)),
+            (false, false, true) => CoreText.Format("Identify_DoneFilled", Mods(o.Filled)),
+            (true, true, false) => CoreText.Format("Identify_DoneAdoptedNamed", Mods(o.Adopted), Mods(o.Named)),
+            (true, false, true) => CoreText.Format("Identify_DoneAdoptedFilled", Mods(o.Adopted), Mods(o.Filled)),
+            (false, true, true) => CoreText.Format("Identify_DoneNamedFilled", Mods(o.Named), Mods(o.Filled)),
+            (true, true, true) => CoreText.Format("Identify_DoneAll", Mods(o.Adopted), Mods(o.Named), Mods(o.Filled)),
         };
 
         var parts = new List<string>();
 
-        if (did.Count == 0)
+        if (did.Length == 0)
         {
             // A stopped run never finished looking, so it must not present a "nothing found"
             // conclusion as verified — even when the caller offers one.
@@ -105,7 +99,7 @@ public static class IdentifyRunReport
         }
         else
         {
-            parts.Add($"{char.ToUpperInvariant(clause[0])}{clause[1..]}.");
+            parts.Add(did);
             // The reversibility promise, and only where it applies — adoption is the pass that could
             // have touched files and deliberately did not.
             if (o.Adopted > 0) parts.Add(CoreText.Get("Identify_FilesNotMoved"));
@@ -128,7 +122,7 @@ public static class IdentifyRunReport
         if (o.IdentifyNote is not null) parts.Add(o.IdentifyNote);
         if (o.DownloadsNote is not null) parts.Add(o.DownloadsNote);
         if (o.NameSearchNote is not null) parts.Add(o.NameSearchNote);
-        if (o.Stopped && did.Count > 0) parts.Add(CoreText.Get("Identify_StoppedEarly"));
+        if (o.Stopped && did.Length > 0) parts.Add(CoreText.Get("Identify_StoppedEarly"));
 
         return CoreText.Sentences([.. parts]);
     }
