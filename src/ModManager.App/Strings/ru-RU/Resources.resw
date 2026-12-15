@@ -783,7 +783,7 @@
   <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
   <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
   <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Обновлено {0:MMM d, yyyy}</value></data>
+  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Обновлено {0}</value></data>
   <data name="NexusCatalogView_Title" xml:space="preserve"><value>ОБЗОР NEXUS — {0}</value></data>
   <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>ОБЗОР NEXUS — ЭТА ИГРА</value></data>
   <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>Загрузка…</value></data>
@@ -819,7 +819,7 @@
   <data name="NexusModDetail_By" xml:space="preserve"><value>автор: {0}</value></data>
   <data name="NexusModDetail_ByUploaded" xml:space="preserve"><value>автор: {0}  ·  загрузил: {1}</value></data>
   <data name="NexusModDetail_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusModDetail_Updated" xml:space="preserve"><value>Обновлено {0:MMM d, yyyy}</value></data>
+  <data name="NexusModDetail_Updated" xml:space="preserve"><value>Обновлено {0}</value></data>
   <data name="Profiles_LoadName" xml:space="preserve"><value>Загрузить профиль {0}</value></data>
   <data name="Profiles_DeleteName" xml:space="preserve"><value>Удалить профиль {0}</value></data>
   <data name="Profiles_EnterName" xml:space="preserve"><value>Сначала введите имя.</value></data>
@@ -830,7 +830,7 @@
   <data name="SaveOffer_Title" xml:space="preserve"><value>Пока нет персонажей {0}</value></data>
   <data name="SaveOffer_SentenceOne" xml:space="preserve"><value>Ваши персонажи находятся в вашем сохранении {0}. {1} в режиме {2} читает другой файл, поэтому вы начнете с пустого титульного экрана.</value></data>
   <data name="SaveOffer_SentenceMany" xml:space="preserve"><value>У вас есть персонажи в нескольких сохранениях, но не в {0}. {1} в режиме {2} читает свой файл, поэтому вы начнете с пустого титульного экрана. Выберите сохранение, которое нужно скопировать.</value></data>
-  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}: {1}, последний запуск {2:MMM d}</value></data>
+  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}: {1}, последний запуск {2}</value></data>
   <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}, уровень {1}</value></data>
   <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0} и еще {1}</value></data>
   <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>Я понимаю, что этот персонаж может перенести в онлайн-игру предметы из {0}.</value></data>

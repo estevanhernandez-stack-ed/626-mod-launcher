@@ -1,8 +1,10 @@
+using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Text;
 using ModManager.Core;
+using ModManager.Core.Text;
 
 namespace ModManager.App;
 
@@ -42,7 +44,7 @@ public sealed partial class SaveOfferDialog : ContentDialog
             SourceDetailText.Visibility = Visibility.Collapsed;
             foreach (var s in plan.Sources)
             {
-                var label = Loc.Format("SaveOffer_SourceLabel", s.Type.Label, Who(s), s.File.LastWriteUtc.ToLocalTime());
+                var label = Loc.Format("SaveOffer_SourceLabel", s.Type.Label, Who(s), DisplayDates.MonthDay(s.File.LastWriteUtc.ToLocalTime(), CultureInfo.CurrentCulture));
                 var radio = new RadioButton { Content = label, GroupName = "SaveOfferSource", Tag = s, IsChecked = ReferenceEquals(s, _chosen) }; // not-prose: radio group name
                 AutomationProperties.SetAutomationId(radio, "SaveOfferSource." + s.Type.Extension.TrimStart('.')); // not-prose: automation id
                 AutomationProperties.SetName(radio, label);

@@ -749,7 +749,7 @@
   <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
   <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
   <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>更新于 {0:MMM d, yyyy}</value></data>
+  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>更新于 {0}</value></data>
   <data name="NexusCatalogView_Title" xml:space="preserve"><value>浏览 NEXUS：{0}</value></data>
   <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>浏览 NEXUS：此游戏</value></data>
   <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>正在加载…</value></data>
@@ -785,7 +785,7 @@
   <data name="NexusModDetail_By" xml:space="preserve"><value>作者：{0}</value></data>
   <data name="NexusModDetail_ByUploaded" xml:space="preserve"><value>作者：{0}  ·  上传者：{1}</value></data>
   <data name="NexusModDetail_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusModDetail_Updated" xml:space="preserve"><value>更新于 {0:MMM d, yyyy}</value></data>
+  <data name="NexusModDetail_Updated" xml:space="preserve"><value>更新于 {0}</value></data>
   <data name="Profiles_LoadName" xml:space="preserve"><value>载入方案 {0}</value></data>
   <data name="Profiles_DeleteName" xml:space="preserve"><value>删除方案 {0}</value></data>
   <data name="Profiles_EnterName" xml:space="preserve"><value>请先输入名称。</value></data>
@@ -796,7 +796,7 @@
   <data name="SaveOffer_Title" xml:space="preserve"><value>还没有 {0} 角色</value></data>
   <data name="SaveOffer_SentenceOne" xml:space="preserve"><value>你的角色在你的 {0} 存档里。{1} 在 {2} 模式下读取的是另一个文件，所以你会看到空白的标题画面。</value></data>
   <data name="SaveOffer_SentenceMany" xml:space="preserve"><value>你在多个存档中有角色，但 {0} 中没有。{1} 在 {2} 模式下读取的是它自己的文件，所以你会看到空白的标题画面。请选择要复制过去的存档。</value></data>
-  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}：{1}，上次游玩 {2:MMM d}</value></data>
+  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}：{1}，上次游玩 {2}</value></data>
   <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}，{1} 级</value></data>
   <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0}，另有 {1} 个</value></data>
   <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>我明白此角色可能把 {0} 物品带入联机游戏。</value></data>

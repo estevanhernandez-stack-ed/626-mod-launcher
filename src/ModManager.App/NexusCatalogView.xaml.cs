@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -5,6 +6,7 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using ModManager.App.Text;
 using ModManager.App.ViewModels;
+using ModManager.Core.Text;
 using ModManager.Plugins.Abstractions;
 
 namespace ModManager.App;
@@ -44,7 +46,7 @@ public sealed class NexusCatalogCard
             var parts = new List<string>(3);
             if (!string.IsNullOrWhiteSpace(Hit.Category)) parts.Add(Hit.Category!);
             if (!string.IsNullOrWhiteSpace(Hit.Version)) parts.Add(Loc.Format("NexusCatalogView_Version", Hit.Version!.TrimStart('v', 'V')));
-            if (Hit.UpdatedAt is { } u) parts.Add(Loc.Format("NexusCatalogView_Updated", u.ToLocalTime()));
+            if (Hit.UpdatedAt is { } u) parts.Add(Loc.Format("NexusCatalogView_Updated", DisplayDates.Date(u.LocalDateTime, CultureInfo.CurrentCulture)));
             return string.Join("  ·  ", parts); // not-prose: the separator between meta parts, punctuation only
         }
     }
