@@ -175,4 +175,6 @@ The string-contains assertion is what protects you — without it, the round-tri
 
 - `CatalogFile` translation catalogs `docs/l10n/<culture>/{app,core}.json` (`tools/L10n/CatalogFile.cs`: `{ schemaVersion, culture, entries: { <key>: { text, en, note } } }`, `note` omitted when null, entries ordinal-sorted, written atomically; covered by `CatalogFileTests.It_round_trips_as_camelCase_and_keeps_non_Latin_text_readable`)
 
+- The L10n work file (`tools/L10n/Todo.cs`: `{ items: [{ catalog, key, english, en, context, forms: { required, english }, text }] }`, a scratch hand-off between `todo` and `merge`, written atomically, `forms` omitted for a plain key; covered by `TodoMergeTests.The_work_file_round_trips_as_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.
