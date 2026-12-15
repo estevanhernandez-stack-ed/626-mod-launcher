@@ -13,9 +13,10 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - Plurals are a family, `<Key>_one` / `<Key>_other` and the rest. Fence 5 checks every category in `Plurals.Required`, per culture.
 - A new language goes into `UiLanguage.Shipped`, the manifest and `ShippedUiLanguage` together, with its tables.
 - `AutomationId`s are identity and never move to a table.
+- Once a culture exists under `docs/l10n/`, a PR that adds or edits English carries that culture's translation (fences 3 and 8): `todo`, translate with `worker-brief.md`, `merge`, `generate`. Fence 8 (`StaleTranslationFenceTests`) fails on a stale translation or a hand-edited generated table.
 - Product nouns stay English (fence 6). 626's own feature names are translated (Este, 2026-12-14).
 
-## The six fences
+## The fences
 
 | # | Check | Test |
 |---|---|---|
@@ -27,14 +28,14 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 | 6 | The 23 product nouns survive translation, case-sensitive | same, `TranslatedNouns` |
 | 8 | No translation is stale against its English, and no generated culture table was hand-edited | `StaleTranslationFenceTests.The_real_tree_has_no_stale_translation` via `StaleTranslationFence.Problems` |
 
-Fences 3 to 6 run on both the App's tables and Core's.
+Fences 3 to 6 and 8 run on both the App's tables and Core's.
 
 - `XamlProseFenceTests` holds per-file counts at `tests/ModManager.Tests/Text/app-xaml-prose-baseline.txt`, exactly. A surface PR lowers
   its line in the same commit, and never adds one. `MMB_UPDATE_BASELINE=1` regenerates it, for inspection only. CI never sets it.
 - The scanner counts display attributes (`Text`, `Content`, `Header`, `AutomationProperties.Name` and kin) and the text of `TextBlock`,
   `Run` and `Hyperlink`. A value starting `{` is a binding and never counts.
 
-## The App's four fences beside the six
+## The App's fences beside the table
 
 - `AppProseFenceTests`: English sentences in App `.cs`, per file, equal `app-prose-baseline.txt`. A `// not-prose: <why>` line is skipped.
 - `AppLocKeysTests`: every `Loc` key is in the English table, every `Loc.Plural` has `_one` and `_other`, no dot-free key is dead, and a

@@ -73,6 +73,7 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
   table.
 - Tests run with the UI culture and formatting culture pinned to invariant (`CultureTestEnvironment`). A test that
   changes a culture restores it, `DefaultThreadCurrentUICulture` included, in a `finally` or `UiCultureScope`.
+- Once a culture exists under `docs/l10n/`, a PR that adds or edits English carries that culture's translation (fences 3 and 8): `todo`, translate with `worker-brief.md`, `merge`, `generate`. Fence 8 (`StaleTranslationFenceTests`) fails on a stale translation or a hand-edited generated table.
 - The App's sentences follow `app-text.md`, and the catalog fences (3 to 6) read the `CoreStrings` satellites too.
 - CI runs Release, where a missing key returns its own name; Debug throws. Code that must tell whether a key exists
   checks `CoreText.Has`, never catches `KeyNotFoundException`. Run a converted surface's filter in Release locally

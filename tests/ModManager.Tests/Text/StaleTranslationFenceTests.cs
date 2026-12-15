@@ -61,6 +61,38 @@ public class StaleTranslationFenceTests
     }
 
     [Fact]
+    public void A_key_removed_from_the_table_on_disk_is_reported()
+    {
+        var root = CleanRoot();
+        try
+        {
+            var path = Paths.CultureTable(root, Cat.App, Culture);
+            var doc = System.Xml.Linq.XDocument.Load(path);
+            doc.Root!.Elements("data").First(d => (string?)d.Attribute("name") == "Alpha.Content").Remove();
+            doc.Save(path);
+            Assert.Contains(StaleTranslationFence.Problems(root), p => p.Contains("Alpha.Content") && p.Contains("missing from the table"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
+    public void A_key_added_to_the_table_on_disk_is_reported()
+    {
+        var root = CleanRoot();
+        try
+        {
+            var path = Paths.CultureTable(root, Cat.App, Culture);
+            var doc = System.Xml.Linq.XDocument.Load(path);
+            doc.Root!.Add(new System.Xml.Linq.XElement("data",
+                new System.Xml.Linq.XAttribute("name", "Extra.Content"),
+                new System.Xml.Linq.XElement("value", "Extra")));
+            doc.Save(path);
+            Assert.Contains(StaleTranslationFence.Problems(root), p => p.Contains("Extra.Content") && p.Contains("not in the generated one"));
+        }
+        finally { L10nFixture.Clean(root); }
+    }
+
+    [Fact]
     public void A_culture_with_no_generated_table_is_reported()
     {
         var root = CleanRoot();
