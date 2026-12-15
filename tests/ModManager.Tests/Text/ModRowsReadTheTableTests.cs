@@ -207,7 +207,7 @@ public class ModRowsReadTheTableTests : IDisposable
         EnabledDependent("overlay", "_CatLib");
 
         Assert.Equal(
-            "[" + HeadP + " [overlay is on and needs it " + Dash + " turning it off would stop that mod loading. "
+            "[" + HeadP + " [1 mod that is on needs it (overlay) " + Dash + " turning it off would stop it loading. "
             + PlayVanilla + ", which steps everything aside together and puts it back afterwards.]]",
             LibraryDescription("_CatLib"));
     }

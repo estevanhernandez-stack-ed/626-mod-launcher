@@ -64,7 +64,7 @@ public class PluralFamilyPinsTests
     [Theory, MemberData(nameof(Counts))]
     public void The_family_uninstall_counts_its_variants(int n)
         => Assert.Equal(n == 1
-            ? "Permanently delete \"Mod\" and its variant? This removes the variant's files and can't be undone."
+            ? "Permanently delete \"Mod\" and 1 variant? This removes the variant's files and can't be undone."
             : $"Permanently delete \"Mod\" and all {n} variants? This removes every variant's files and can't be undone.",
             A("Main_UninstallFamilyBody", n, "Mod"));
 
@@ -205,12 +205,12 @@ public class PluralFamilyPinsTests
 
     [Theory, MemberData(nameof(Counts))]
     public void The_all_loaded_line_counts_its_loaders(int n)
-        => Assert.Equal(n == 1 ? "Game started, and its loader loaded." : $"Game started, and all {n} loaders loaded.", C("LaunchVerification_AllLoaded", n, "Game"));
+        => Assert.Equal(n == 1 ? "Game started, and 1 loader loaded." : $"Game started, and all {n} loaders loaded.", C("LaunchVerification_AllLoaded", n, "Game"));
 
     [Theory, MemberData(nameof(Counts))]
     public void The_library_in_use_note_counts_the_mods_that_need_it(int n)
         => Assert.Equal(n == 1
-            ? "Mod A is on and needs it — turning it off would stop that mod loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards."
+            ? "1 mod that is on needs it (Mod A) — turning it off would stop it loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards."
             : $"{n} mods that are on need it (A and B) — turning it off would stop all of them loading. To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.",
             C("ModListing_LibraryInUse", n, n == 1 ? "Mod A" : "A and B"));
 

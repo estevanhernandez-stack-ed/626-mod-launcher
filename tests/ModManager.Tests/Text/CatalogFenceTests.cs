@@ -197,6 +197,24 @@ public class CatalogFenceTests
         Assert.Contains("Steam", p);
     }
 
+    [Fact]
+    public void A_family_member_missing_a_token_is_reported()
+        => Assert.Single(CatalogFences.UnequalFamilyTokens(T(("K_one", "one file"), ("K_other", "{0} files"))));
+
+    [Fact]
+    public void A_family_with_equal_tokens_is_clean()
+        => Assert.Empty(CatalogFences.UnequalFamilyTokens(T(("K_one", "{0} file"), ("K_other", "{0} files"))));
+
+    [Fact]
+    public void Every_plural_family_member_has_the_same_tokens()
+    {
+        var root = RepoRoot();
+        var problems = new List<string>();
+        foreach (var (name, set) in new[] { ("App", Catalogs.AppCultures(root)), ("Core", Catalogs.CoreCultures(root)) })
+            problems.AddRange(CatalogFences.UnequalFamilyTokens(set["en-US"]).Select(p => $"{name}: {p}"));
+        Assert.True(problems.Count == 0, string.Join("; ", problems));
+    }
+
     // The real tree
 
     private static string RepoRoot()

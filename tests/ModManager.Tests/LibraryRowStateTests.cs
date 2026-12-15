@@ -88,7 +88,7 @@ public class LibraryRowStateTests : IDisposable
 
         var row = LibraryRow("_CatLib");
         Assert.True(row.ReadOnly);                       // no toggle, no uninstall
-        Assert.Contains("is on and needs it", row.Description);
+        Assert.Contains("mod that is on needs it", row.Description);
         Assert.Contains("overlay", row.Description);
     }
 
