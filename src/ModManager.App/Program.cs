@@ -28,6 +28,9 @@ public static class Program
         // one and apply it to the .NET cultures and to MRT (ICU is on, so the cultures would follow the Windows region).
         ApplyLanguage();
 
+        // A status line whose composer fails on a language switch is dropped or kept as it was; the log says why (L8a).
+        ModManager.App.Text.HeldText.FailureLog = e => ModManager.App.Services.AppDiagnostics.Log("heldtext", e); // not-prose: log tag
+
         // Close to tray (B1): a launcher hidden in the tray is still running, so starting it again
         // from the Start menu must bring that window back, not open a second one over the same
         // games.json. Only with the setting on; with it off nothing ever hides, and two windows

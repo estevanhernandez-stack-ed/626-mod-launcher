@@ -79,4 +79,43 @@ public class HeldTextTests
         Assert.Null(held.Recompose());
         Assert.Equal("first", held.Compose());
     }
+
+    [Fact]
+    public void A_line_over_a_fixed_part_is_fixed_as_a_whole()
+    {
+        var earlier = HeldText.Fixed("Nothing was moved.");
+        var later = HeldText.Over(() => CoreText.Sentences(earlier.Compose(), CoreText.Get("ErrorRemedy_TryAgainSuffix")), earlier);
+        Assert.True(later.IsFixed);
+        Assert.Null(later.Recompose());
+        Assert.Equal(CoreText.Sentences("Nothing was moved.", CoreText.Get("ErrorRemedy_TryAgainSuffix")), later.Text);
+    }
+
+    [Fact]
+    public void A_line_over_composed_parts_recomposes_and_an_empty_part_is_not_fixed()
+    {
+        var earlier = HeldText.From(() => CoreText.Format("LibraryCheck_LaunchStale", "ELDEN RING"));
+        var later = HeldText.Over(() => CoreText.Sentences(earlier.Compose(), CoreText.Get("ErrorRemedy_TryAgainSuffix")), earlier, null, HeldText.Empty);
+        Assert.False(later.IsFixed);
+        var (table, culture) = Switch();
+        using (table) using (culture)
+            Assert.StartsWith("[", later.Recompose()!.Text);
+    }
+
+    [Fact]
+    public void A_composer_that_fails_is_logged_once_and_never_throws()
+    {
+        var logged = new List<Exception>();
+        var was = HeldText.FailureLog;
+        HeldText.FailureLog = logged.Add;
+        try
+        {
+            var calls = 0;
+            var held = HeldText.From(() => ++calls == 1 ? "first" : throw new InvalidOperationException("boom"));
+            Assert.Null(held.Recompose());
+            Assert.Equal("first", held.Compose());
+            Assert.Equal("first", held.Compose());
+            Assert.Single(logged);
+        }
+        finally { HeldText.FailureLog = was; }
+    }
 }
