@@ -2661,4 +2661,826 @@
   <data name="Main_InstallToGame" xml:space="preserve">
     <value>Install to {0}</value>
   </data>
+  <data name="FrameworkRow_EditName" xml:space="preserve">
+    <value>Edit {0} settings</value>
+  </data>
+  <data name="FrameworkRow_UninstallName" xml:space="preserve">
+    <value>Uninstall {0}</value>
+  </data>
+  <data name="ModRow_ToggleLockedName" xml:space="preserve">
+    <value>{0} is part of the game, so 626 won't turn it off</value>
+  </data>
+  <data name="ModRow_DisableName" xml:space="preserve">
+    <value>Disable {0}</value>
+  </data>
+  <data name="ModRow_EnableName" xml:space="preserve">
+    <value>Enable {0}</value>
+  </data>
+  <data name="ModRow_EndorseName" xml:space="preserve">
+    <value>Endorse {0}</value>
+  </data>
+  <data name="ModRow_ReadmeName" xml:space="preserve">
+    <value>Readme for {0}</value>
+  </data>
+  <data name="ModRow_ConfigureName" xml:space="preserve">
+    <value>Configure {0}</value>
+  </data>
+  <data name="ModRow_IniName" xml:space="preserve">
+    <value>Edit INI files for {0}</value>
+  </data>
+  <data name="ModRow_UninstallName" xml:space="preserve">
+    <value>Uninstall {0}</value>
+  </data>
+  <data name="ModRow_ChipGlossaryName" xml:space="preserve">
+    <value>Chip glossary for {0}</value>
+  </data>
+  <data name="ModRow_MpCompatName" xml:space="preserve">
+    <value>Multiplayer compatibility for {0}</value>
+  </data>
+  <data name="ModRow_ModUrlName" xml:space="preserve">
+    <value>{0} page for {1}</value>
+  </data>
+  <data name="ModRow_SourceName" xml:space="preserve">
+    <value>Source for {0}</value>
+  </data>
+  <data name="ModRow_DonateName" xml:space="preserve">
+    <value>Donate for {0}</value>
+  </data>
+  <data name="ModRow_MissingFrameworkName" xml:space="preserve">
+    <value>Install the missing framework for {0}</value>
+  </data>
+  <data name="ModRow_GameFileName" xml:space="preserve">
+    <value>Game file: {0}</value>
+  </data>
+  <data name="ModRow_GameFileTipOn" xml:space="preserve">
+    <value>Part of the game, so 626 won't turn it off.</value>
+  </data>
+  <data name="ModRow_GameFileTipHeld" xml:space="preserve">
+    <value>Your copy, kept while the game's original is in place. Turn it on to bring it back.</value>
+  </data>
+  <data name="ModRow_GameFileTipMoved" xml:space="preserve">
+    <value>Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.</value>
+  </data>
+  <data name="ModRow_NoReadme" xml:space="preserve">
+    <value>No readme available.</value>
+  </data>
+  <data name="ModRow_Author" xml:space="preserve">
+    <value>by {0}</value>
+  </data>
+  <data name="ModRow_HostNexus" xml:space="preserve">
+    <value>Nexus</value>
+  </data>
+  <data name="ModRow_HostCurseForge" xml:space="preserve">
+    <value>CurseForge</value>
+  </data>
+  <data name="ModRow_HostOther" xml:space="preserve">
+    <value>Mod page</value>
+  </data>
+  <data name="ModRow_Downloads" xml:space="preserve">
+    <value>{0:N0} downloads</value>
+  </data>
+  <data name="ModRow_Endorsements" xml:space="preserve">
+    <value>{0:N0} endorsements</value>
+  </data>
+  <data name="ModRow_BadgeSpOnly" xml:space="preserve">
+    <value>SP-ONLY</value>
+  </data>
+  <data name="ModRow_UpdateTip" xml:space="preserve">
+    <value>Nexus has {0} — you have {1}</value>
+  </data>
+  <data name="ModRow_ClassBoth" xml:space="preserve">
+    <value>This mod is active in both your SP and MP loadouts.</value>
+  </data>
+  <data name="ModRow_ClassSp" xml:space="preserve">
+    <value>This mod is active only in your single-player loadout.</value>
+  </data>
+  <data name="ModRow_ClassMp" xml:space="preserve">
+    <value>This mod is active only in your multiplayer loadout.</value>
+  </data>
+  <data name="ModRow_ClassPlugin" xml:space="preserve">
+    <value>ASI plugin — a loose mod in the game root that loads through the ASI loader.</value>
+  </data>
+  <data name="ModRow_ClassShaders" xml:space="preserve">
+    <value>Shader/addon package (ReShade addons, presets, shader toggles).</value>
+  </data>
+  <data name="ModRow_ClassLoader" xml:space="preserve">
+    <value>The proxy DLL other mods inject through — disabling it disables every ASI plugin.</value>
+  </data>
+  <data name="ModRow_ClassGraphics" xml:space="preserve">
+    <value>Graphics/post-processing mod (ReShade and friends).</value>
+  </data>
+  <data name="ModRow_ClassOther" xml:space="preserve">
+    <value>Mod class: {0}</value>
+  </data>
+  <data name="ModRow_MpSafeTip" xml:space="preserve">
+    <value>Author or verified-safe list says this works in MP. Click to override.</value>
+  </data>
+  <data name="ModRow_MpRiskyTip" xml:space="preserve">
+    <value>Flagged as risky in MP (anti-cheat / desync). Click to override.</value>
+  </data>
+  <data name="ModRow_MpSpOnlyTip" xml:space="preserve">
+    <value>Marked SP-only — not in your MP loadout. Click to override.</value>
+  </data>
+  <data name="ModRow_MpUnknownTip" xml:space="preserve">
+    <value>No MP stance claimed. Click to override (MP-safe, MP-risky, or SP-only).</value>
+  </data>
+  <data name="ModRow_MayNeedChip" xml:space="preserve">
+    <value>MAY NEED {0}</value>
+  </data>
+  <data name="ModRow_NeedsChip" xml:space="preserve">
+    <value>NEEDS {0}</value>
+  </data>
+  <data name="ModRow_ConfigOverrideName" xml:space="preserve">
+    <value>Override the config path for {0}</value>
+  </data>
+  <data name="ModRow_ManagedWarning" xml:space="preserve">
+    <value>Managed by {0} — config edits may be overwritten on its next deploy.</value>
+  </data>
+  <data name="ModRow_EndorsedTip" xml:space="preserve">
+    <value>Endorsed — click to retract</value>
+  </data>
+  <data name="ModRow_EndorseTip" xml:space="preserve">
+    <value>Endorse on Nexus</value>
+  </data>
+  <data name="MainVm_NoGame" xml:space="preserve">
+    <value>No game registered.</value>
+  </data>
+  <data name="MainVm_MissingList" xml:space="preserve">
+    <value>Missing: {0}</value>
+  </data>
+  <data name="MainVm_BusyWait" xml:space="preserve">
+    <value>Something else is still running. Give it a moment, then try again.</value>
+  </data>
+  <data name="MainVm_Stopping" xml:space="preserve">
+    <value>Stopping…</value>
+  </data>
+  <data name="MainVm_MpWarning_one" xml:space="preserve">
+    <value>{0} enabled mod may not be co-op-safe</value>
+  </data>
+  <data name="MainVm_MpWarning_other" xml:space="preserve">
+    <value>{0} enabled mods may not be co-op-safe</value>
+  </data>
+  <data name="MainVm_BanRiskWarning" xml:space="preserve">
+    <value>Modding this game for online play can get your account banned.</value>
+  </data>
+  <data name="MainVm_ThemeSwitched" xml:space="preserve">
+    <value>Theme switched to {0}. It was changed outside this window.</value>
+  </data>
+  <data name="MainVm_ThemeUnknown" xml:space="preserve">
+    <value>The theme was changed outside this window to "{0}", which 626 can't open, so {1} is showing.</value>
+  </data>
+  <data name="MainVm_ThemeApplied" xml:space="preserve">
+    <value>{0} applied.</value>
+  </data>
+  <data name="MainVm_ThemeReadability" xml:space="preserve">
+    <value>{0} applied. Readability heads-up: {1}</value>
+  </data>
+  <data name="MainVm_ThemeMorePairs_one" xml:space="preserve">
+    <value>(+{0} more pair)</value>
+  </data>
+  <data name="MainVm_ThemeMorePairs_other" xml:space="preserve">
+    <value>(+{0} more pairs)</value>
+  </data>
+  <data name="MainVm_ThemeFallback" xml:space="preserve">
+    <value>Theme</value>
+  </data>
+  <data name="MainVm_NoGameAdd" xml:space="preserve">
+    <value>No game registered. Add one with + Game.</value>
+  </data>
+  <data name="MainVm_SteamUpdated" xml:space="preserve">
+    <value>Steam updated {0} since you last modded it — your installed mods may need rechecking.</value>
+  </data>
+  <data name="MainVm_Detected_one" xml:space="preserve">
+    <value>Detected {0} mod — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.</value>
+  </data>
+  <data name="MainVm_Detected_other" xml:space="preserve">
+    <value>Detected {0} mods — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.</value>
+  </data>
+  <data name="MainVm_NoModsYet" xml:space="preserve">
+    <value>No mods yet — drop a mod archive to install, or set up Mod Engine 2 for folder-based mods.</value>
+  </data>
+  <data name="MainVm_EnabledCount" xml:space="preserve">
+    <value>{0} of {1} enabled</value>
+  </data>
+  <data name="MainVm_DepHint" xml:space="preserve">
+    <value>. Heads up: this mod needs {0} — get it at {1}.</value>
+  </data>
+  <data name="MainVm_GroupBySource" xml:space="preserve">
+    <value>By source</value>
+  </data>
+  <data name="MainVm_GroupByClass" xml:space="preserve">
+    <value>By class</value>
+  </data>
+  <data name="MainVm_GroupByCategory" xml:space="preserve">
+    <value>By category</value>
+  </data>
+  <data name="MainVm_SecUnrestorable" xml:space="preserve">
+    <value>UNRESTORABLE</value>
+  </data>
+  <data name="MainVm_SecLoaders" xml:space="preserve">
+    <value>LOADERS</value>
+  </data>
+  <data name="MainVm_SecShaders" xml:space="preserve">
+    <value>SHADERS</value>
+  </data>
+  <data name="MainVm_SecPlugins" xml:space="preserve">
+    <value>PLUGINS</value>
+  </data>
+  <data name="MainVm_SecUe4ssBuiltin" xml:space="preserve">
+    <value>UE4SS BUILT-IN</value>
+  </data>
+  <data name="MainVm_SecUncategorized" xml:space="preserve">
+    <value>UNCATEGORIZED</value>
+  </data>
+  <data name="MainVm_SecWorksInMpSp" xml:space="preserve">
+    <value>WORKS IN MP &amp; SP</value>
+  </data>
+  <data name="MainVm_SecSinglePlayer" xml:space="preserve">
+    <value>SINGLE-PLAYER</value>
+  </data>
+  <data name="MainVm_SecMultiplayer" xml:space="preserve">
+    <value>MULTIPLAYER</value>
+  </data>
+  <data name="MainVm_SecUnclassified" xml:space="preserve">
+    <value>UNCLASSIFIED</value>
+  </data>
+  <data name="MainVm_SecMods" xml:space="preserve">
+    <value>MODS</value>
+  </data>
+  <data name="MainVm_SecBundled" xml:space="preserve">
+    <value>BUNDLED WITH UE4SS</value>
+  </data>
+  <data name="MainVm_SecUe4ssScripts" xml:space="preserve">
+    <value>UE4SS SCRIPTS</value>
+  </data>
+  <data name="MainVm_OwnedToggled" xml:space="preserve">
+    <value>Toggled {0} via the loader — managed by {1}, may be overwritten on its next deploy.</value>
+  </data>
+  <data name="MainVm_StillOff" xml:space="preserve">
+    <value>{0} is still off: {1}.</value>
+  </data>
+  <data name="MainVm_ReloadFailed" xml:space="preserve">
+    <value>{0} The list couldn't refresh: {1}</value>
+  </data>
+  <data name="MainVm_VariantCount_one" xml:space="preserve">
+    <value>{0} variant</value>
+  </data>
+  <data name="MainVm_VariantCount_other" xml:space="preserve">
+    <value>{0} variants</value>
+  </data>
+  <data name="MainVm_UninstalledFamily" xml:space="preserve">
+    <value>Uninstalled {0} and {1}.</value>
+  </data>
+  <data name="MainVm_BulkRefusedOn" xml:space="preserve">
+    <value>{0} couldn't be turned on: {1}</value>
+  </data>
+  <data name="MainVm_BulkRefusedOff" xml:space="preserve">
+    <value>{0} couldn't be turned off: {1}</value>
+  </data>
+  <data name="MainVm_NameError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="MainVm_NoMpSpSet" xml:space="preserve">
+    <value>These mods load independently — there is no MP/SP set to apply for this game.</value>
+  </data>
+  <data name="MainVm_RestoreFailed" xml:space="preserve">
+    <value>Couldn't restore mods: {0}</value>
+  </data>
+  <data name="MainVm_ModsBack" xml:space="preserve">
+    <value>Your mods are back.</value>
+  </data>
+  <data name="MainVm_NoReleasePage" xml:space="preserve">
+    <value>No release page to open for this loader.</value>
+  </data>
+  <data name="MainVm_SetAside_one" xml:space="preserve">
+    <value>Set {0} mod aside until it is updated. Turn it back on any time.</value>
+  </data>
+  <data name="MainVm_SetAside_other" xml:space="preserve">
+    <value>Set {0} mods aside until they are updated. Turn them back on any time.</value>
+  </data>
+  <data name="MainVm_SetAsideRefused" xml:space="preserve">
+    <value>Set {0} aside; {1} couldn't be moved ({2}).</value>
+  </data>
+  <data name="MainVm_ChangeCount_one" xml:space="preserve">
+    <value>{0} change</value>
+  </data>
+  <data name="MainVm_ChangeCount_other" xml:space="preserve">
+    <value>{0} changes</value>
+  </data>
+  <data name="MainVm_BackToSetup" xml:space="preserve">
+    <value>Back to your {0} setup: {1}. Launch to check it loads; any mod can be turned back on from its row.</value>
+  </data>
+  <data name="MainVm_PartialBack" xml:space="preserve">
+    <value>Made {0} of {1} changes back to your {2} setup; {3} couldn't be changed ({4}).</value>
+  </data>
+  <data name="MainVm_PutOriginalBack" xml:space="preserve">
+    <value>Put the game's original {0} back. Your copy is kept; turn {0} on to bring it back.</value>
+  </data>
+  <data name="MainVm_PutMissingBack" xml:space="preserve">
+    <value>Put the game's {0} back. "{1}" is still off.</value>
+  </data>
+  <data name="MainVm_TurnedOn" xml:space="preserve">
+    <value>Turned on {0}.</value>
+  </data>
+  <data name="MainVm_TurnOnFailed" xml:space="preserve">
+    <value>626 couldn't turn on {0}: {1}.</value>
+  </data>
+  <data name="MainVm_ApplyFailed" xml:space="preserve">
+    <value>Couldn't apply {0} change(s): {1}</value>
+  </data>
+  <data name="MainVm_TookOver" xml:space="preserve">
+    <value>Took over {0} — you manage it here now.</value>
+  </data>
+  <data name="MainVm_TakeOverFailed" xml:space="preserve">
+    <value>Couldn't take over the folder: {0}</value>
+  </data>
+  <data name="MainVm_FolderCount_one" xml:space="preserve">
+    <value>{0} folder</value>
+  </data>
+  <data name="MainVm_FolderCount_other" xml:space="preserve">
+    <value>{0} folders</value>
+  </data>
+  <data name="MainVm_TookOverGame" xml:space="preserve">
+    <value>Took over {0} for {1} — you manage them here now.</value>
+  </data>
+  <data name="MainVm_ReorderHint" xml:space="preserve">
+    <value>Drag to reorder, or type a position. Top loads first. Apply when done.</value>
+  </data>
+  <data name="MainVm_SecMasters" xml:space="preserve">
+    <value>Masters</value>
+  </data>
+  <data name="MainVm_SecPluginsList" xml:space="preserve">
+    <value>Plugins</value>
+  </data>
+  <data name="MainVm_LoadOrderApplied" xml:space="preserve">
+    <value>Load order applied.</value>
+  </data>
+  <data name="MainVm_LaunchSteam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="MainVm_LaunchOffline" xml:space="preserve">
+    <value>offline</value>
+  </data>
+  <data name="MainVm_LaunchSeamless" xml:space="preserve">
+    <value>Seamless Co-op</value>
+  </data>
+  <data name="MainVm_LaunchModEngine" xml:space="preserve">
+    <value>Mod Engine 2</value>
+  </data>
+  <data name="MainVm_PlayVanilla" xml:space="preserve">
+    <value>Play vanilla</value>
+  </data>
+  <data name="MainVm_PlayVanillaVia" xml:space="preserve">
+    <value>Play vanilla ({0})</value>
+  </data>
+  <data name="MainVm_Play" xml:space="preserve">
+    <value>Play</value>
+  </data>
+  <data name="MainVm_PlayModded" xml:space="preserve">
+    <value>Play (modded)</value>
+  </data>
+  <data name="MainVm_PlayModdedVia" xml:space="preserve">
+    <value>Play modded ({0})</value>
+  </data>
+  <data name="MainVm_LaunchNoAntiCheat" xml:space="preserve">
+    <value>Launch offline, no anti-cheat</value>
+  </data>
+  <data name="MainVm_Launch" xml:space="preserve">
+    <value>Launch</value>
+  </data>
+  <data name="MainVm_LaunchVia" xml:space="preserve">
+    <value>Launch via {0}</value>
+  </data>
+  <data name="MainVm_LauncherMissing" xml:space="preserve">
+    <value>Required launcher not found — install it next to the game to play with mods.</value>
+  </data>
+  <data name="MainVm_StillChecking" xml:space="preserve">
+    <value>Still checking this game. Press Play again in a moment.</value>
+  </data>
+  <data name="MainVm_NoWayToStart" xml:space="preserve">
+    <value>There's no way to start this game without its mod launcher, so nothing launched. Add a Steam or game exe target in game setup.</value>
+  </data>
+  <data name="MainVm_NoLaunchTarget" xml:space="preserve">
+    <value>No launch target configured for this game.</value>
+  </data>
+  <data name="MainVm_SteamWaiting" xml:space="preserve">
+    <value>Waiting for Steam to sign in…</value>
+  </data>
+  <data name="MainVm_SteamStarting" xml:space="preserve">
+    <value>Starting Steam…</value>
+  </data>
+  <data name="MainVm_SteamNotSignedIn" xml:space="preserve">
+    <value>Steam isn't signed in. Sign in, then launch again.</value>
+  </data>
+  <data name="MainVm_SteamNotStarted" xml:space="preserve">
+    <value>Couldn't start Steam. Open Steam, then launch again.</value>
+  </data>
+  <data name="MainVm_VanillaFailed" xml:space="preserve">
+    <value>Couldn't switch to vanilla: {0}</value>
+  </data>
+  <data name="MainVm_VanillaLaunching" xml:space="preserve">
+    <value>Vanilla mode — mods stepped aside. Launching…</value>
+  </data>
+  <data name="MainVm_ModsBackNothingLaunched" xml:space="preserve">
+    <value>Your mods are back. Nothing launched.</value>
+  </data>
+  <data name="MainVm_ModdedLaunching" xml:space="preserve">
+    <value>Modded mode — mods restored. Launching…</value>
+  </data>
+  <data name="MainVm_SaveCopiedUndo" xml:space="preserve">
+    <value>Save copied; to undo, restore "{0}" in Saves.</value>
+  </data>
+  <data name="MainVm_SaveAlreadyCopiedUndo" xml:space="preserve">
+    <value>Your save was already copied; to undo it, restore "{0}" in Saves.</value>
+  </data>
+  <data name="MainVm_NothingLaunched" xml:space="preserve">
+    <value>Nothing launched.</value>
+  </data>
+  <data name="MainVm_NothingCopied" xml:space="preserve">
+    <value>Nothing was copied, so nothing launched.</value>
+  </data>
+  <data name="MainVm_SaveCopied" xml:space="preserve">
+    <value>Copied your {0} save to {1}. Your {2} save is untouched; to undo, restore "{3}" in Saves.</value>
+  </data>
+  <data name="MainVm_SaveCopyFailed" xml:space="preserve">
+    <value>Couldn't copy the save, so nothing launched. Your saves are as they were, and a snapshot of the folder is in Saves if one was taken. {0}</value>
+  </data>
+  <data name="MainVm_AutoBackupFailed" xml:space="preserve">
+    <value>Auto-backup before launch failed: {0}</value>
+  </data>
+  <data name="MainVm_AcOnline" xml:space="preserve">
+    <value>Switched to ONLINE mode (anti-cheat on) — official multiplayer OK, file-based mods blocked.</value>
+  </data>
+  <data name="MainVm_AcOffline" xml:space="preserve">
+    <value>Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.</value>
+  </data>
+  <data name="MainVm_FilledVortex" xml:space="preserve">
+    <value>Filled {0} Vortex mod(s) from Nexus.</value>
+  </data>
+  <data name="MainVm_CfNotResolved" xml:space="preserve">
+    <value>Couldn't resolve this game on CurseForge.</value>
+  </data>
+  <data name="MainVm_CfMatched" xml:space="preserve">
+    <value>Matched {0} of {1} on CurseForge</value>
+  </data>
+  <data name="MainVm_CfVortexTail" xml:space="preserve">
+    <value>, +{0} from Vortex/Nexus.</value>
+  </data>
+  <data name="MainVm_NexusNotConnected" xml:space="preserve">
+    <value>Nexus isn't connected. Connect your account in Settings → Nexus Mods.</value>
+  </data>
+  <data name="MainVm_NexusFinalizing" xml:space="preserve">
+    <value>Secure sign-in is being finalized with Nexus.</value>
+  </data>
+  <data name="MainVm_NexusConnectFirst" xml:space="preserve">
+    <value>Connect your Nexus account first (Settings → Nexus Mods).</value>
+  </data>
+  <data name="MainVm_NoActiveGame" xml:space="preserve">
+    <value>No active game.</value>
+  </data>
+  <data name="MainVm_FrameworkNotInstalled" xml:space="preserve">
+    <value>{0} is not installed for this game.</value>
+  </data>
+  <data name="MainVm_FrameworkUninstalled" xml:space="preserve">
+    <value>Uninstalled {0}.</value>
+  </data>
+  <data name="MainVm_FrameworkUninstallFailed" xml:space="preserve">
+    <value>Couldn't uninstall {0}: {1}</value>
+  </data>
+  <data name="MainVm_ConfigPathSet" xml:space="preserve">
+    <value>Config path set to {0}.</value>
+  </data>
+  <data name="MainVm_OverrideFailed" xml:space="preserve">
+    <value>Couldn't save the override: {0}</value>
+  </data>
+  <data name="MainVm_NexusChipConnect" xml:space="preserve">
+    <value>Connect Nexus</value>
+  </data>
+  <data name="MainVm_NexusChipAccount" xml:space="preserve">
+    <value>Nexus account</value>
+  </data>
+  <data name="MainVm_NexusTipConnect" xml:space="preserve">
+    <value>Connect your Nexus Mods account — click to sign in from Settings.</value>
+  </data>
+  <data name="MainVm_NexusTipSignedIn" xml:space="preserve">
+    <value>Signed in to Nexus Mods as {0} — click to manage in Settings.</value>
+  </data>
+  <data name="MainVm_NexusAccountPremium" xml:space="preserve">
+    <value>{0} (Premium)</value>
+  </data>
+  <data name="MainVm_NexusAccountFree" xml:space="preserve">
+    <value>{0} (Free)</value>
+  </data>
+  <data name="MainVm_NoNexusDomain" xml:space="preserve">
+    <value>This game has no Nexus domain set.</value>
+  </data>
+  <data name="MainVm_NoArchivesInFolder" xml:space="preserve">
+    <value>No .zip/.7z/.rar archives found in that folder.</value>
+  </data>
+  <data name="MainVm_Backfilled_one" xml:space="preserve">
+    <value>Backfilled {0} mod from {1} Nexus archive(s).</value>
+  </data>
+  <data name="MainVm_Backfilled_other" xml:space="preserve">
+    <value>Backfilled {0} mods from {1} Nexus archive(s).</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches" xml:space="preserve">
+    <value>Scanned {0} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).</value>
+  </data>
+  <data name="MainVm_NoIdentifiedToRefresh" xml:space="preserve">
+    <value>No Nexus-identified mods to refresh — backfill metadata first.</value>
+  </data>
+  <data name="MainVm_NexusRateLimit" xml:space="preserve">
+    <value>Nexus rate limit reached — try again later.</value>
+  </data>
+  <data name="MainVm_ModCount_one" xml:space="preserve">
+    <value>{0} mod</value>
+  </data>
+  <data name="MainVm_ModCount_other" xml:space="preserve">
+    <value>{0} mods</value>
+  </data>
+  <data name="MainVm_UpdateCount_one" xml:space="preserve">
+    <value>{0} update</value>
+  </data>
+  <data name="MainVm_UpdateCount_other" xml:space="preserve">
+    <value>{0} updates</value>
+  </data>
+  <data name="MainVm_Refreshed" xml:space="preserve">
+    <value>Refreshed {0}, {1} available.</value>
+  </data>
+  <data name="MainVm_OpGettingDetails" xml:space="preserve">
+    <value>Getting details</value>
+  </data>
+  <data name="MainVm_AllHaveDetails" xml:space="preserve">
+    <value>Every identified mod already has its details.</value>
+  </data>
+  <data name="MainVm_GettingDetailsProgress" xml:space="preserve">
+    <value>Getting details from Nexus — {0} of {1}…</value>
+  </data>
+  <data name="MainVm_DetailsRateLimited" xml:space="preserve">
+    <value>Nexus rate-limited us after {0} of {1}. Run it again later to finish.</value>
+  </data>
+  <data name="MainVm_DetailsStopped" xml:space="preserve">
+    <value>Stopped after {0} of {1}. Run it again to finish the rest.</value>
+  </data>
+  <data name="MainVm_NoExtraDetails" xml:space="preserve">
+    <value>Nexus had no extra details for these mods.</value>
+  </data>
+  <data name="MainVm_FilledDetails_one" xml:space="preserve">
+    <value>Filled in details for {0} mod.</value>
+  </data>
+  <data name="MainVm_FilledDetails_other" xml:space="preserve">
+    <value>Filled in details for {0} mods.</value>
+  </data>
+  <data name="MainVm_NamingProgress" xml:space="preserve">
+    <value>Naming what we found — {0} of {1}…</value>
+  </data>
+  <data name="MainVm_NexusTimeout" xml:space="preserve">
+    <value>Nexus didn't answer in time.</value>
+  </data>
+  <data name="MainVm_NoLooseToIdentify" xml:space="preserve">
+    <value>No loose mods need identifying.</value>
+  </data>
+  <data name="MainVm_SearchRateLimitedEarly" xml:space="preserve">
+    <value>Nexus rate-limited us before anything could be searched. Try again later.</value>
+  </data>
+  <data name="MainVm_SearchRateLimited" xml:space="preserve">
+    <value>Nexus rate-limited us after {0} of {1}. Review what was found, then run it again later for the rest.</value>
+  </data>
+  <data name="MainVm_StoppedBeforeSearch" xml:space="preserve">
+    <value>Stopped before anything was searched. Nothing changed.</value>
+  </data>
+  <data name="MainVm_NoNexusMatches" xml:space="preserve">
+    <value>No matches found on Nexus for these mods.</value>
+  </data>
+  <data name="MainVm_SearchStopped" xml:space="preserve">
+    <value>Stopped after {0} of {1}. Review what was found, or run it again for the rest.</value>
+  </data>
+  <data name="MainVm_NoneApproved" xml:space="preserve">
+    <value>No matches approved — nothing written.</value>
+  </data>
+  <data name="MainVm_LooseModCount_one" xml:space="preserve">
+    <value>{0} loose mod</value>
+  </data>
+  <data name="MainVm_LooseModCount_other" xml:space="preserve">
+    <value>{0} loose mods</value>
+  </data>
+  <data name="MainVm_IdentifiedLoose" xml:space="preserve">
+    <value>Identified {0} of {1}.</value>
+  </data>
+  <data name="MainVm_OpIdentify" xml:space="preserve">
+    <value>Identify</value>
+  </data>
+  <data name="MainVm_LookingThroughFolder" xml:space="preserve">
+    <value>Looking through this game's folder…</value>
+  </data>
+  <data name="MainVm_MatchingDownloads" xml:space="preserve">
+    <value>Matching your downloads folder…</value>
+  </data>
+  <data name="MainVm_SearchingNames" xml:space="preserve">
+    <value>Searching Nexus for names — {0} of {1}…</value>
+  </data>
+  <data name="MainVm_StoppedEarly" xml:space="preserve">
+    <value>Stopped early. Review what was found, or run it again for the rest.</value>
+  </data>
+  <data name="MainVm_DownloadsSkipped" xml:space="preserve">
+    <value>That downloads folder was skipped — matching by file hash needs Nexus connected.</value>
+  </data>
+  <data name="MainVm_NoReadableArchives" xml:space="preserve">
+    <value>No .zip/.7z/.rar archives were readable in that downloads folder.</value>
+  </data>
+  <data name="MainVm_MatchingDownloadsProgress" xml:space="preserve">
+    <value>Matching your downloads folder — {0} of {1}…</value>
+  </data>
+  <data name="MainVm_OpFindingExisting" xml:space="preserve">
+    <value>Finding existing mods</value>
+  </data>
+  <data name="MainVm_NoUnmanaged" xml:space="preserve">
+    <value>No unmanaged mods found in this game's folder.</value>
+  </data>
+  <data name="MainVm_AllAlreadyListed" xml:space="preserve">
+    <value>Every mod in this game's folder is already in your list.</value>
+  </data>
+  <data name="MainVm_NothingAdopted" xml:space="preserve">
+    <value>Nothing adopted.</value>
+  </data>
+  <data name="MainVm_NothingToAdoptNoFile" xml:space="preserve">
+    <value>Nothing to adopt — the matched archive doesn't correspond to an installed file yet.</value>
+  </data>
+  <data name="MainVm_NothingToAdoptIdentified" xml:space="preserve">
+    <value>Nothing to adopt — those mods are already identified.</value>
+  </data>
+  <data name="MainVm_NothingToAdopt" xml:space="preserve">
+    <value>Nothing to adopt.</value>
+  </data>
+  <data name="MainVm_Adopted_one" xml:space="preserve">
+    <value>Adopted {0} mod. Your files were not moved.</value>
+  </data>
+  <data name="MainVm_Adopted_other" xml:space="preserve">
+    <value>Adopted {0} mods. Your files were not moved.</value>
+  </data>
+  <data name="MainVm_ModNotIdentified" xml:space="preserve">
+    <value>This mod isn't identified on Nexus yet.</value>
+  </data>
+  <data name="MainVm_EndorseDeclined" xml:space="preserve">
+    <value>Nexus declined the endorsement.</value>
+  </data>
+  <data name="MainVm_Endorsed" xml:space="preserve">
+    <value>Endorsed "{0}" on Nexus.</value>
+  </data>
+  <data name="MainVm_EndorseRetracted" xml:space="preserve">
+    <value>Retracted endorsement for "{0}".</value>
+  </data>
+  <data name="MainVm_NotAModUrl" xml:space="preserve">
+    <value>That doesn't look like a Nexus or CurseForge mod URL.</value>
+  </data>
+  <data name="MainVm_NoCfId" xml:space="preserve">
+    <value>This game has no CurseForge ID registered — set it in the game's registry first.</value>
+  </data>
+  <data name="MainVm_ModNotFoundOn" xml:space="preserve">
+    <value>Couldn't find that mod on {0}.</value>
+  </data>
+  <data name="MainVm_PastedUrl" xml:space="preserve">
+    <value>the pasted URL</value>
+  </data>
+  <data name="MainVm_MatchedTo" xml:space="preserve">
+    <value>Matched "{0}" to {1}.</value>
+  </data>
+  <data name="MainVm_NexusConnected" xml:space="preserve">
+    <value>Connected to Nexus as {0}.</value>
+  </data>
+  <data name="MainVm_NexusSignInIncomplete" xml:space="preserve">
+    <value>Nexus sign-in didn't complete.</value>
+  </data>
+  <data name="MainVm_NexusConnectFailed" xml:space="preserve">
+    <value>Nexus connect failed: {0}</value>
+  </data>
+  <data name="MainVm_NexusDisconnected" xml:space="preserve">
+    <value>Disconnected from Nexus.</value>
+  </data>
+  <data name="MainVm_NothingInstalled" xml:space="preserve">
+    <value>Nothing was installed.</value>
+  </data>
+  <data name="MainVm_UpdateCancelled" xml:space="preserve">
+    <value>Update cancelled.</value>
+  </data>
+  <data name="MainVm_DropCounts" xml:space="preserve">
+    <value>Updated {0}, added {1}, skipped {2}</value>
+  </data>
+  <data name="MainVm_DropKept" xml:space="preserve">
+    <value>— old versions kept, revert anytime.</value>
+  </data>
+  <data name="MainVm_DropIdentifiedCf" xml:space="preserve">
+    <value>. Identified {0} on CurseForge</value>
+  </data>
+  <data name="MainVm_DropIdentifiedNexus" xml:space="preserve">
+    <value>, {0} on Nexus</value>
+  </data>
+  <data name="MainVm_SaveNotInstalled" xml:space="preserve">
+    <value>{0}: not installed, nothing was written</value>
+  </data>
+  <data name="MainVm_SaveModWorlds_one" xml:space="preserve">
+    <value>Installed {0} save-mod world</value>
+  </data>
+  <data name="MainVm_SaveModWorlds_other" xml:space="preserve">
+    <value>Installed {0} save-mod worlds</value>
+  </data>
+  <data name="MainVm_LuaInstalled" xml:space="preserve">
+    <value>Installed {0} into UE4SS Mods</value>
+  </data>
+  <data name="MainVm_LuaFailed" xml:space="preserve">
+    <value>UE4SS Lua install failed: {0}</value>
+  </data>
+  <data name="MainVm_LuaManual_one" xml:space="preserve">
+    <value>{1} is a UE4SS Lua mod — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+  </data>
+  <data name="MainVm_LuaManual_other" xml:space="preserve">
+    <value>{1} are UE4SS Lua mods — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+  </data>
+  <data name="MainVm_ToolInstalled" xml:space="preserve">
+    <value>Installed {0} as a tool for {1}</value>
+  </data>
+  <data name="MainVm_ToolFailed" xml:space="preserve">
+    <value>Tool install failed: {0}</value>
+  </data>
+  <data name="MainVm_DropCountsLower" xml:space="preserve">
+    <value>updated {0}, added {1}, skipped {2}</value>
+  </data>
+  <data name="MainVm_ToolClosed" xml:space="preserve">
+    <value>{0} closed.</value>
+  </data>
+  <data name="MainVm_ToolClosedSnapshot" xml:space="preserve">
+    <value>{0} closed. Snapshot saved as '{1}'.</value>
+  </data>
+  <data name="MainVm_ToolSnapshotting" xml:space="preserve">
+    <value>Snapshotting save before launching {0}…</value>
+  </data>
+  <data name="MainVm_Launching" xml:space="preserve">
+    <value>Launching {0}…</value>
+  </data>
+  <data name="MainVm_LaunchFailed" xml:space="preserve">
+    <value>Couldn't launch {0}: {1}</value>
+  </data>
+  <data name="MainVm_NoPicker" xml:space="preserve">
+    <value>Couldn't open the picker — main window not ready yet.</value>
+  </data>
+  <data name="MainVm_NoSaveFolder" xml:space="preserve">
+    <value>No save folder configured — set one in Saves first.</value>
+  </data>
+  <data name="MainVm_FrameworkInstallFailed" xml:space="preserve">
+    <value>Couldn't install {0}.</value>
+  </data>
+  <data name="MainVm_FrameworkSkipped" xml:space="preserve">
+    <value>Skipped {0} install</value>
+  </data>
+  <data name="MainVm_FrameworkInstalled" xml:space="preserve">
+    <value>Installed {0} ({1} file(s) to {2})</value>
+  </data>
+  <data name="MainVm_FrameworkInstallError" xml:space="preserve">
+    <value>Couldn't install {0}: {1}</value>
+  </data>
+  <data name="MainVm_ArchiveSkipped" xml:space="preserve">
+    <value>Skipped {0} (looked like a framework)</value>
+  </data>
+  <data name="MainVm_AlreadyInLibrary" xml:space="preserve">
+    <value>{0} is already in your library — switched to it.</value>
+  </data>
+  <data name="MainVm_GameAdded" xml:space="preserve">
+    <value>Added {0}.</value>
+  </data>
+  <data name="MainVm_Rescan_one" xml:space="preserve">
+    <value>Re-scan done — {0} launch option found</value>
+  </data>
+  <data name="MainVm_Rescan_other" xml:space="preserve">
+    <value>Re-scan done — {0} launch options found</value>
+  </data>
+  <data name="MainVm_RescanMe2" xml:space="preserve">
+    <value>, Mod Engine 2 config linked.</value>
+  </data>
+  <data name="MainVm_RescanNone" xml:space="preserve">
+    <value>Re-scan done — no mod launchers found.</value>
+  </data>
+  <data name="MainVm_GameRemoved" xml:space="preserve">
+    <value>Removed game from the launcher.</value>
+  </data>
+  <data name="MainVm_MovingData" xml:space="preserve">
+    <value>Moving launcher data: {0} of {1} files.</value>
+  </data>
+  <data name="MainVm_ModUninstalled" xml:space="preserve">
+    <value>Uninstalled {0}.</value>
+  </data>
+  <data name="MainVm_RemapMissing" xml:space="preserve">
+    <value>Couldn't find {0} to remap (left unchanged).</value>
+  </data>
+  <data name="MainVm_Remapped" xml:space="preserve">
+    <value>Remapped {0} -&gt; {1}. Restart the mod/UE4SS to apply.</value>
+  </data>
+  <data name="MainVm_RemapFailed" xml:space="preserve">
+    <value>Couldn't remap {0}: {1}</value>
+  </data>
+  <data name="MainVm_ConfigSaved" xml:space="preserve">
+    <value>Saved {0} in {1}.</value>
+  </data>
+  <data name="MainVm_ConfigSaveFailed" xml:space="preserve">
+    <value>Couldn't save {0}: {1}</value>
+  </data>
 </root>

@@ -70,6 +70,18 @@ public class SettingsHasNoEnglishTests
             + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
     }
 
+    [Theory]
+    [InlineData("MainViewModel")]
+    [InlineData("ModRowViewModel")]
+    [InlineData("FrameworkRowViewModel")]
+    public void The_main_view_models_hold_no_unkeyed_literal(string viewModel)
+    {
+        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App($"ViewModels/{viewModel}.cs")));
+        Assert.True(left.Count == 0,
+            $"{left.Count} unkeyed literal(s) in {viewModel}.cs:\n"
+            + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
+    }
+
     [Fact]
     public void The_library_view_model_holds_no_unkeyed_literal()
     {
