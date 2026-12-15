@@ -361,7 +361,7 @@ public class GameStateStripTests
         {
             LoadOrderPrefixed = "4 mod files carry a load-order prefix from 626.",
             MpWarning = "2 enabled mods may desync co-op.",
-            HeldBackup = "12 mods and 79 save files",
+            HeldBackup = "12 mods and 79 save files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.",
         });
         Assert.Equal(new[] { "mp-desync", "load-order-prefix", "backup-waiting" }, chips.Select(c => c.Id).ToArray());
         var chip = chips[1];
@@ -404,7 +404,7 @@ public class GameStateStripTests
         MpWarning = "2 enabled mods may desync co-op.",
         VortexReDeployed = true,
         VortexManaged = true,
-        HeldBackup = "12 mods and 79 save files",
+        HeldBackup = "12 mods and 79 save files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so.",
     };
 
     private static GameStateConditions Only(string id) => id switch
@@ -419,7 +419,7 @@ public class GameStateStripTests
         "mp-desync" => new GameStateConditions { MpWarning = "2 enabled mods may desync co-op." },
         "vortex-redeployed" => new GameStateConditions { VortexReDeployed = true },
         "vortex-managed" => new GameStateConditions { VortexManaged = true },
-        "backup-waiting" => new GameStateConditions { HeldBackup = "12 mods and 79 save files" },
+        "backup-waiting" => new GameStateConditions { HeldBackup = "12 mods and 79 save files from an earlier backup are waiting for this game \u2014 nothing is put back until you say so." },
         "load-order-prefix" => new GameStateConditions { LoadOrderPrefixed = PrefixSentence, LoadOrderPrefixBreaks = true },
         _ => throw new ArgumentOutOfRangeException(nameof(id), id, "unknown condition"),
     };

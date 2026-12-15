@@ -166,8 +166,8 @@ public class RestoreReadsTheTableTests : IDisposable
 
     [Theory]
     [InlineData(1, "[Loose Game: \"mods\\loose1.txt\" was not put back: [it is missing from the restore point]]")]
-    [InlineData(2, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\" were not put back: [it is missing from the restore point]]")]
-    [InlineData(6, "[Loose Game: \"mods\\loose1.txt\", \"mods\\loose2.txt\", \"mods\\loose3.txt\", \"mods\\loose4.txt\", \"mods\\loose5.txt\" [and 1 more] were not put back: [it is missing from the restore point]]")]
+    [InlineData(2, "[Loose Game: [\"mods\\loose1.txt\", \"mods\\loose2.txt\"] were not put back: [it is missing from the restore point]]")]
+    [InlineData(6, "[Loose Game: [[\"mods\\loose1.txt\", [\"mods\\loose2.txt\", [\"mods\\loose3.txt\", [\"mods\\loose4.txt\", \"mods\\loose5.txt\"]]]] and 1 more] were not put back: [it is missing from the restore point]]")]
     public async Task The_grouped_not_put_back_line_reads_the_table_at_one_two_and_six_names(int count, string expected)
     {
         var g = LooseFilesGame(count);
@@ -193,7 +193,7 @@ public class RestoreReadsTheTableTests : IDisposable
 
     [Theory]
     [InlineData(1, "\"m1\" is")]
-    [InlineData(2, "\"m2\", \"m1\" are")]
+    [InlineData(2, "[\"m2\", \"m1\"] are")]
     public async Task The_grouped_not_back_on_line_reads_the_table_for_one_and_two_names(int count, string shown)
     {
         var g = BanRiskMods(count);
@@ -492,7 +492,7 @@ public class RestoreReadsTheTableTests : IDisposable
 
         var r = await Under(() => fx.Orch.RestoreAsync(ts, default, "20261017-110000"));
 
-        Assert.Contains($"[Couldn't fully remove 2 older undo snapshots for Palworld: {stuckB}, {stuckA}. 626 will try again later.]", r.Warnings);
+        Assert.Contains($"[Couldn't fully remove 2 older undo snapshots for Palworld: {PseudoText.Plain(stuckB, stuckA)}. 626 will try again later.]", r.Warnings);
     }
 
     [Fact]
@@ -545,6 +545,6 @@ public class RestoreReadsTheTableTests : IDisposable
         var r = await Under(() => VanillaLaunch.StepAsideAsync(DataDir("vl"), ops));
 
         Assert.False(r.Success);
-        Assert.Equal("[injected: loader locked These didn't go back and are still set aside: B, A.]", r.Error);
+        Assert.Equal("[injected: loader locked These didn't go back and are still set aside: [B, A].]", r.Error);
     }
 }

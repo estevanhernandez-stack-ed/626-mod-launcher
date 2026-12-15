@@ -194,10 +194,10 @@ public class PendingRestoreTests
         // tells them what they get back, which is the thing they are actually deciding about.
         HeldGame H(int mods, int saves) => new("g", "G", "p", 4_000_000_000, saves > 0, mods, saves, null);
 
-        Assert.Equal("12 mod files and 79 save files", PendingRestore.Describe(H(12, 79)));
-        Assert.Equal("1 mod file", PendingRestore.Describe(H(1, 0)));
-        Assert.Equal("1 save file", PendingRestore.Describe(H(0, 1)));
-        Assert.Equal("Settings", PendingRestore.Describe(H(0, 0)));
-        Assert.DoesNotContain("GB", PendingRestore.Describe(H(12, 79)));
+        Assert.StartsWith("12 mod files and 79 save files from an earlier backup are waiting", PendingRestore.StripDetail(H(12, 79)));
+        Assert.StartsWith("1 mod file from an earlier backup is waiting", PendingRestore.StripDetail(H(1, 0)));
+        Assert.StartsWith("1 save file from an earlier backup is waiting", PendingRestore.StripDetail(H(0, 1)));
+        Assert.StartsWith("Settings from an earlier backup are waiting", PendingRestore.StripDetail(H(0, 0)));
+        Assert.DoesNotContain("GB", PendingRestore.StripDetail(H(12, 79)));
     }
 }

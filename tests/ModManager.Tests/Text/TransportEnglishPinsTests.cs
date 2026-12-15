@@ -60,11 +60,11 @@ public class TransportEnglishPinsTests
     {
         // WhenMade is local time, so the expected stamp is computed with the same zone the production code reads.
         var made = TimeZoneInfo.ConvertTimeFromUtc(new DateTime(2026, 8, 20, 12, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local)
-            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+            .ToString("g", CultureInfo.InvariantCulture);
 
         Assert.Equal($"2 games, 3 files (1.5 KB), backed up {made}. 1 of them is set up here; 1 is waiting on the game.",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)).Headline);
-        Assert.Matches(@"^2 games, 3 files \(1\.5 KB\), backed up \d{4}-\d{2}-\d{2} \d{2}:\d{2}\. ",
+        Assert.Matches(@"^2 games, 3 files \(1\.5 KB\), backed up \d{2}/\d{2}/\d{4} \d{2}:\d{2}\. ",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)).Headline);
     }
 
@@ -73,7 +73,7 @@ public class TransportEnglishPinsTests
     {
         // The machine's zone, as above: a clean-room stamp, never ProfileReportText.WhenMade.
         var made = TimeZoneInfo.ConvertTimeFromUtc(new DateTime(2026, 8, 20, 12, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local)
-            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+            .ToString("g", CultureInfo.InvariantCulture);
 
         Assert.Equal($"1 game, 1 file (512 B), backed up {made}. You already have all of them.",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512)).Headline);
@@ -106,7 +106,7 @@ public class TransportEnglishPinsTests
 
     [Fact]
     public void Detail_with_one_save_file_still_says_save_files_a_known_bug_kept_byte_identical()
-        => Assert.Equal("1 save files (512 B)", ProfileReportText.DetailFor(Detail(G("a", saves: 1, saveBytes: 512))));
+        => Assert.Equal("1 save file (512 B)", ProfileReportText.DetailFor(Detail(G("a", saves: 1, saveBytes: 512))));
 
     [Fact]
     public void Detail_with_a_thousand_save_files_uses_a_thousands_separator()
@@ -314,7 +314,7 @@ public class TransportEnglishPinsTests
         using var h = Reader.Open(zip);
         var ex = Assert.ThrowsAny<FileNotFoundException>(() => h.Extract("ghost.pak", Path.Combine(dir, "out.pak"), overwrite: true));
 
-        Assert.Equal("Archive entry not found: ghost.pak", ex.Message);
+        Assert.Equal("Archive entry not found: ghost.pak.", ex.Message);
         Assert.Equal($"a file the launcher expected is missing {Dash} the game or another tool may have moved it. Hit Refresh to re-scan.",
             ErrorRemedy.Describe(ex));
     }
@@ -345,26 +345,17 @@ public class TransportEnglishPinsTests
             PersonalDataScan.MessageFor([new BundleNotice("Saves/steam_autocloud.vdf", "steam-account-id")]));
 
     [Fact]
-    public void The_held_backup_chip_detail_with_one_mod_file_reads_are_waiting_a_known_bug_kept_byte_identical()
+    public void The_held_backup_chip_detail_groups_a_thousand_mod_files()
+        => Assert.Equal($"1,000 mod files from an earlier backup are waiting for this game {Dash} nothing is put back until you say so.",
+            PendingRestore.StripDetail(new HeldGame("g", "G", "p", 1, false, ModFileCount: 1000, SaveFileCount: 0, null)));
+
+    [Fact]
+    public void The_held_backup_chip_detail_with_one_mod_file_reads_is_waiting()
     {
         var held = new HeldGame("g", "G", "p", 1, false, ModFileCount: 1, SaveFileCount: 0, null);
 
-        Assert.Equal($"1 mod file from an earlier backup are waiting for this game {Dash} nothing is put back until you say so.",
-            CoreText.Format("StateStrip_BackupDetail", PendingRestore.Describe(held)));
-    }
-
-    [Fact]
-    public void PendingRestore_describe_is_pinned_for_each_part_singular_plural_settings_and_both()
-    {
-        static string D(int mods, int saves) => PendingRestore.Describe(new HeldGame("g", "G", "p", 1, saves > 0, mods, saves, null));
-
-        Assert.Equal("Settings", D(0, 0));
-        Assert.Equal("1 mod file", D(1, 0));
-        Assert.Equal("1,000 mod files", D(1000, 0));
-        Assert.Equal("1 save file", D(0, 1));
-        Assert.Equal("79 save files", D(0, 79));
-        Assert.Equal("12 mod files and 79 save files", D(12, 79));
-        Assert.Equal("1 mod file and 1 save file", D(1, 1));
+        Assert.Equal($"1 mod file from an earlier backup is waiting for this game {Dash} nothing is put back until you say so.",
+            PendingRestore.StripDetail(held));
     }
 
     // --- Themes.ContrastReport ------------------------------------------------------------------------

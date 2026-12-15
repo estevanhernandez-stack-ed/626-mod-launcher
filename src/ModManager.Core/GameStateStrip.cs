@@ -134,8 +134,8 @@ public sealed record GameStateConditions
     /// UPDATED and OLD LOADER chips speak for themselves as before.</summary>
     public PatchDayVerdict? PatchDay { get; init; }
 
-    /// <summary>Non-empty when a profile backup is being held for this game, describing what it
-    /// carries — e.g. "12 mods and 79 save files". Set once the game is registered here, which is the
+    /// <summary>Non-empty when a profile backup is being held for this game: the chip's whole sentence, from
+    /// <c>PendingRestore.StripDetail</c> ("12 mod files and 79 save files from an earlier backup are waiting ..."). Set once the game is registered here, which is the
     /// first moment there is anywhere to put it.</summary>
     public string? HeldBackup { get; init; }
 }
@@ -205,7 +205,7 @@ public static class GameStateStrip
             var detail = first.TurnedOffByGame
                 ? CoreText.Format("StateStrip_MissingMasterTurnedOff", first.Plugin, first.Master)
                 : CoreText.Format("StateStrip_MissingMasterWillTurnOff", first.Plugin, first.Master);
-            if (more > 0) detail += " " + CoreText.Plural("StateStrip_MissingMasterMore", more);
+            if (more > 0) detail = CoreText.Sentences(detail, CoreText.Plural("StateStrip_MissingMasterMore", more));
             chips.Add(new GameStateChip("missing-master", GameStateSeverity.Warning, CoreText.Get("StateStrip_MissingMasterLabel"), detail,
                 first.OffRow is null ? null : CoreText.Format("StateStrip_MissingMasterAction", first.Master), Dismissible: false));
         }
@@ -300,7 +300,7 @@ public static class GameStateStrip
         // when a framework goes missing, so these turn up together more often than either alone.
         if (!string.IsNullOrWhiteSpace(c.HeldBackup))
             chips.Add(new GameStateChip("backup-waiting", GameStateSeverity.Info, CoreText.Get("StateStrip_BackupLabel"),
-                CoreText.Format("StateStrip_BackupDetail", c.HeldBackup!.Trim()),
+                c.HeldBackup!.Trim(),
                 CoreText.Get("StateStrip_BackupAction"), Dismissible: true));
 
         // 9. A takeover was undone behind the user's back — worse than never having taken over.
@@ -358,11 +358,11 @@ public static class GameStateStrip
                     ? TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(stamp, DateTimeKind.Utc), zone ?? TimeZoneInfo.Local)
                         .ToString("MMM d", System.Globalization.CultureInfo.CurrentCulture)
                     : null;
-                detail = (when is null ? CoreText.Format("PatchDay_Updated", game) : CoreText.Format("PatchDay_UpdatedOn", game, when))
-                    + " " + CoreText.Get("PatchDay_LoaderBeforeUpdate");
+                detail = CoreText.Sentences(when is null ? CoreText.Format("PatchDay_Updated", game) : CoreText.Format("PatchDay_UpdatedOn", game, when),
+                    CoreText.Get("PatchDay_LoaderBeforeUpdate"));
                 // 626 can't intercept a launch from Steam; say so once, before a choice is made.
                 if (v.Choice == PatchDayChoice.None)
-                    detail += " " + CoreText.Get("PatchDay_SteamLaunchNote");
+                    detail = CoreText.Sentences(detail, CoreText.Get("PatchDay_SteamLaunchNote"));
                 primary = (vanillaLabel, PatchDayAction.PlayVanilla);
                 secondary = (CoreText.Get("PatchDay_PlayModded"), PatchDayAction.PlayModded);
                 tertiary = (CoreText.Get("PatchDay_Snooze"), PatchDayAction.Snooze);
@@ -373,7 +373,7 @@ public static class GameStateStrip
         {
             // The key beside the stored English reads in the UI language; an older record shows its English as stored.
             var error = v.Record!.RestorePointErrorText?.ShowOr(v.Record.RestorePointError!) ?? v.Record.RestorePointError!;
-            detail += " " + CoreText.Format("PatchDay_RestorePointFailed", error.Trim().TrimEnd('.'));
+            detail = CoreText.Sentences(detail, CoreText.Format("PatchDay_RestorePointFailed", error.Trim()));
         }
 
         return new GameStateChip("patch-day", GameStateSeverity.Warning, CoreText.Get("PatchDay_Label"), detail,

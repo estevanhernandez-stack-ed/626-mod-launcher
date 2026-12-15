@@ -33,7 +33,7 @@ Your mods are preserved. The full setup is saved in your restore point:
 YOUR SAVES
   Your game saves were not touched by this reset — they stay exactly where the game keeps them.
   Location:  C:\Users\fixture\AppData\Roaming\EldenRing\1234
-  Plus 1 save backup the launcher made are preserved in your restore point.
+  Plus 1 save backup the launcher made is preserved in your restore point.
 
 HOW TO START THE GAME
   Your game has been returned to vanilla — launch it the way you normally would (e.g. from Steam).

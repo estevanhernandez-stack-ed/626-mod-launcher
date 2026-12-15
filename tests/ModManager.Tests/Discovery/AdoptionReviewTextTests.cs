@@ -75,7 +75,7 @@ public class AdoptionReviewTextTests
         var src = File.ReadAllText(Path.Combine(dir!.FullName, "src", "ModManager.App", file));
 
         Assert.Contains("AdoptionReviewText.Headline(", src);
-        Assert.Contains("AdoptionReviewText.Detail(", src);
+        Assert.Contains(file.StartsWith("Identify") ? "AdoptionReviewText.DetailWithNameSearch(" : "AdoptionReviewText.Detail(", src);
         Assert.Contains("AdoptionReviewText.PreChecked(", src);
         Assert.Contains("AdoptionReviewText.WillWrite(", src);
         // No second spelling of any line the class owns.

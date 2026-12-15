@@ -149,8 +149,8 @@ public class DiscoveryEnglishPinsTests
     }
 
     [Theory]
-    [InlineData(1, "1 mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.")]
-    [InlineData(2, "2 mod(s) are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.")]
+    [InlineData(1, "1 mod is registered and is not currently placed on disk — it is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling it puts its files back.")]
+    [InlineData(2, "2 mods are registered and none is currently placed on disk — every one is switched off and held aside. Not the same as having no mods, and nothing here is missing: enabling any of them puts its files back.")]
     public void Shape_all_disabled(int mods, string expected)
     {
         var root = TestSupport.TempDir("pin-shape-alldisabled-");
@@ -225,7 +225,7 @@ public class DiscoveryEnglishPinsTests
         Assert.Equal(new[]
         {
             "Loader present: REFramework (dinput8.dll) — sibling mods load from its folder, which the registration does not need to declare.",
-            "No mod is inside a declared location — all 1 file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+            "No mod is inside a declared location — the 1 file was found by the scanner lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.",
         }, shape.Notes);
     }
 
@@ -243,7 +243,7 @@ public class DiscoveryEnglishPinsTests
             $"Declared mod location 'mod' does not exist on disk ({Abs(shape)}).",
             $"Mods resolve under the play folder '{shape.PlayFolder}', not the game root — paths reported relative to the root will look wrong.",
             "Loader present: DLL mod loader — sibling mods load from its folder, which the registration does not need to declare.",
-            "No mod is inside a declared location — all 2 file(s) were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+            "No mod is inside a declared location — all 2 files were found by the direct-inject lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
         }, shape.Notes);
         Assert.Equal(new[] { "DLL mod loader" }, shape.Loaders);
     }
@@ -275,7 +275,7 @@ public class DiscoveryEnglishPinsTests
         Assert.Equal(LocationAlignment.Drifted, shape.Alignment);
         Assert.Equal(new[]
         {
-            "No mod is inside a declared location — all 1 file(s) were found by the Mod Engine 2 config lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+            "No mod is inside a declared location — the 1 file was found by the Mod Engine 2 config lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.",
         }, shape.Notes);
     }
 
@@ -302,7 +302,7 @@ public class DiscoveryEnglishPinsTests
         Assert.Equal(LocationAlignment.Drifted, shape.Alignment);
         Assert.Equal(new[]
         {
-            "No mod is inside a declared location — all 1 file(s) were found by the loose-root lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+            "No mod is inside a declared location — the 1 file was found by the loose-root lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.",
         }, shape.Notes);
     }
 
@@ -443,17 +443,17 @@ public class DiscoveryEnglishPinsTests
 
     [Fact]
     public void Adoption_the_name_search_agrees()
-        => Assert.Equal(" The name search agrees.",
+        => Assert.Equal("The name search agrees.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "alpha", "ALPHA" }));
 
     [Fact]
     public void Adoption_the_name_search_disagrees_with_one_title()
-        => Assert.Equal(" The name search suggested Beta instead; it is listed below if you'd rather use it.",
+        => Assert.Equal("The name search suggested Beta instead; it is listed below if you'd rather use it.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta" }));
 
     [Fact]
     public void Adoption_the_name_search_disagrees_with_two_titles()
-        => Assert.Equal(" The name search suggested Beta, Gamma instead; it is listed below if you'd rather use it.",
+        => Assert.Equal("The name search suggested Beta, Gamma instead; it is listed below if you'd rather use it.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta", "Gamma" }));
 
     [Fact]

@@ -129,7 +129,7 @@ public static class EldenRingSave
                 return (sectionStart, sectionStart - 0x10);
             }
         }
-        var foundNames = string.Join(", ", entries.Select(e => e.Name));
+        var foundNames = CoreTextArg.ListOf(entries.Select(e => e.Name), ListKind.Plain);
         throw new CoreInvalidDataException("EldenRing_NoSaveHeaderEntry", [SaveHeaderEntryNameCurrent, SaveHeaderEntryNameLegacy, foundNames]);
     }
 
@@ -149,7 +149,7 @@ public static class EldenRingSave
         var bytes = File.ReadAllBytes(savePath);
         if (bytes.Length < MinimumFileSize)
         {
-            throw new CoreInvalidDataException("EldenRing_FileTooSmall", [bytes.Length, MinimumFileSize]);
+            throw CoreInvalidDataException.Plural("EldenRing_FileTooSmall", bytes.Length, [MinimumFileSize]);
         }
 
         // Walk the BND4 file table — locate the save-header section + each slot by NAME,
@@ -202,7 +202,7 @@ public static class EldenRingSave
         var bytes = File.ReadAllBytes(savePath);
         if (bytes.Length < MinimumFileSize)
         {
-            throw new CoreInvalidDataException("EldenRing_FileTooSmall", [bytes.Length, MinimumFileSize]);
+            throw CoreInvalidDataException.Plural("EldenRing_FileTooSmall", bytes.Length, [MinimumFileSize]);
         }
 
         // Walk the BND4 file table — resolve the save-header section + this slot by NAME, not
@@ -336,7 +336,7 @@ public static class EldenRingSave
         var verifyBytes = File.ReadAllBytes(savePath);
         if (verifyBytes.Length < MinimumFileSize)
         {
-            throw new CoreInvalidDataException("EldenRing_VerifyFileTooSmall", [verifyBytes.Length, MinimumFileSize]);
+            throw CoreInvalidDataException.Plural("EldenRing_VerifyFileTooSmall", verifyBytes.Length, [MinimumFileSize]);
         }
 
         // 1) Re-parse the slot via the same path the public reader uses (BND4 file-table walk).

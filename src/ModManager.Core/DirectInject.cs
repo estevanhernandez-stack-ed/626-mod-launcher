@@ -688,8 +688,8 @@ public static class DirectInject
         return stranded;
     }
 
-    private static string Names(IReadOnlyList<string> entries)
-        => entries.Count == 1 ? $"\"{entries[0]}\"" : string.Join(", ", entries.Select(e => $"\"{e}\""));
+    private static object Names(IReadOnlyList<string> entries)
+        => CoreTextArg.ListOf(entries.Select(e => $"\"{e}\""), ListKind.Plain);
 
     // ---------- install (drop a zip / files into the exe folder) ----------
 

@@ -20,7 +20,7 @@ public static class SafeClearSummary
     public static string SuccessMessage(SafeClearResult result)
     {
         var parts = new[] { CoreText.Get("SafeClear_Summary_ResetComplete"), RestoreLine(result.RestorePointTimestamp), WarningLine(result.Warnings) };
-        return string.Join(" ", parts.Where(p => !string.IsNullOrEmpty(p)));
+        return CoreText.Sentences(parts);
     }
 
     /// <summary>What to tell the user after a restore that went through but left something to look at
@@ -35,7 +35,7 @@ public static class SafeClearSummary
     }
 
     private const string StampFormat = "yyyyMMdd-HHmmss"; // not-prose: date format
-    private const string ShownFormat = "yyyy-MM-dd HH:mm"; // not-prose: date format
+    private const string ShownFormat = "g"; // not-prose: date format, the short date and time of the current culture
 
     private static string RestoreLine(string? timestamp)
     {
@@ -43,13 +43,13 @@ public static class SafeClearSummary
             return CoreText.Get("SafeClear_Summary_NoRestorePoint");
 
         return DateTime.TryParseExact(timestamp, StampFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
-            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString(ShownFormat, CultureInfo.InvariantCulture))
+            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString(ShownFormat, CultureInfo.CurrentCulture))
             : CoreText.Get("SafeClear_Summary_Saved"); // junk stamp: confirm it exists, never surface the raw value
     }
 
     private static string WarningLine(IReadOnlyList<string>? warnings)
     {
         var real = (warnings ?? Array.Empty<string>()).Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
-        return real.Count == 0 ? "" : CoreText.Format("SafeClear_Summary_Note", string.Join(" ", real));
+        return real.Count == 0 ? "" : CoreText.Format("SafeClear_Summary_Note", CoreText.Sentences([.. real]));
     }
 }

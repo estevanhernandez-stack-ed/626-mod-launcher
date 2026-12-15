@@ -197,8 +197,8 @@ public class MissingGameFileTests : IDisposable
 
         OldTurnOff();
         var usable = MissingGameFile.Offer(Game())!;
-        Assert.StartsWith("[regulation.bin is missing from the game folder, so the game can't start.] [An earlier version of 626", usable.Detail);
-        Assert.EndsWith("turning it on later works as usual.]", usable.Detail);
+        Assert.StartsWith("[[regulation.bin is missing from the game folder, so the game can't start.] [An earlier version of 626", usable.Detail);
+        Assert.EndsWith("turning it on later works as usual.]]", usable.Detail);
         Assert.Equal("[Put the game's original back]", usable.ActionLabel);
         Assert.Equal("[Put the game's original back]", MissingGameFile.ActionText);
 

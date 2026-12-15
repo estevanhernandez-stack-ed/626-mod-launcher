@@ -31,9 +31,9 @@ public class SavesReadTheTableTests
         using var _ = Pseudo();
         const string notice = "[Backups only. This game's saves sync to EA's cloud, so the launcher doesn't write into them yet.]";
         Assert.Equal(notice, SaveWritePolicy.EaNotice);
-        Assert.Equal(notice + " [Nothing was changed.]", SaveWritePolicy.EaRefusal);
+        Assert.Equal("[" + notice + " [Nothing was changed.]]", SaveWritePolicy.EaRefusal);
         Assert.Equal(notice, SaveWritePolicy.Notice(EaGame()));
-        Assert.Equal(notice + " [Nothing was changed.]", SaveWritePolicy.Refusal(EaGame()));
+        Assert.Equal("[" + notice + " [Nothing was changed.]]", SaveWritePolicy.Refusal(EaGame()));
     }
 
     [Fact]
@@ -154,7 +154,7 @@ public class SavesReadTheTableTests
         Assert.Equal("[That name is 13 bytes and this world has room for 5." + tail,
             Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(two, "Much too long")).Message);
         var one = PalworldMetaFixture.World("rt-pal-one-", "", 0);
-        Assert.Equal("[That name is 1 bytes and this world has room for 0." + tail,
+        Assert.Equal("[That name is 1 byte and this world has room for 0." + tail,
             Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(one, "A")).Message);
     }
 
@@ -162,10 +162,10 @@ public class SavesReadTheTableTests
     public void The_save_folder_summary_reads_the_table()
     {
         using var _ = Pseudo();
-        Assert.Equal("[1 world, 1 KB]", SaveFolderSummary.Describe(1, 0, 1024));
-        Assert.Equal("[2 worlds, 1 KB]", SaveFolderSummary.Describe(2, 0, 1024));
-        Assert.Equal("[1 save file, 1 KB]", SaveFolderSummary.Describe(0, 1, 1024));
-        Assert.Equal("[2 save files, 1 KB]", SaveFolderSummary.Describe(0, 2, 1024));
+        Assert.Equal("[1 world, [1 KB]]", SaveFolderSummary.Describe(1, 0, 1024));
+        Assert.Equal("[2 worlds, [1 KB]]", SaveFolderSummary.Describe(2, 0, 1024));
+        Assert.Equal("[1 save file, [1 KB]]", SaveFolderSummary.Describe(0, 1, 1024));
+        Assert.Equal("[2 save files, [1 KB]]", SaveFolderSummary.Describe(0, 2, 1024));
         Assert.Equal("[an empty save folder]", SaveFolderSummary.Describe(0, 0, 0));
     }
 
@@ -218,7 +218,7 @@ public class SavesReadTheTableTests
         Assert.Equal("[BND4 entry 0 name at 0xFF is not null-terminated within the buffer (length 256).]",
             Bnd4Message(Bnd4OneEntry(0, 0, 255)));
         var entries = new List<Bnd4Entry> { new("A", 0x100, 0x10), new("BB", 0x200, 0x10) };
-        Assert.Equal("[BND4 entry 'USER_DATA011' not found. Found entries: A, BB]",
+        Assert.Equal("[BND4 entry 'USER_DATA011' not found. Found entries: " + PseudoText.Plain("A", "BB") + ".]",
             Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011")).Message);
     }
 
@@ -242,7 +242,7 @@ public class SavesReadTheTableTests
 
         var noHeader = new List<Bnd4Entry> { new("USER_DATA000", 0x100, 0x10), new("OTHER", 0x200, 0x10) };
         Assert.Equal("[BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
-            + "Found entries: USER_DATA000, OTHER]",
+            + "Found entries: " + PseudoText.Plain("USER_DATA000", "OTHER") + ".]",
             Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(noHeader)).Message);
 
         var inactive = ErFile("rt-er-inactive-", EldenRingFixture.BuildEmptySave());
@@ -264,7 +264,7 @@ public class SavesReadTheTableTests
     {
         using var _ = Pseudo();
         Assert.Equal("[Post-write verify: file is too small (100 bytes) " + Dash + " expected at least 26608560.]",
-            CoreText.Format("EldenRing_VerifyFileTooSmall", 100, 26608560));
+            CoreText.Plural("EldenRing_VerifyFileTooSmall", 100, 26608560));
         foreach (var field in new[] { "Runes", "Vig", "Mnd", "End", "Str", "Dex", "Int", "Fai", "Arc" })
             Assert.Equal($"[Post-write verify: {field} mismatch " + Dash + " wrote 5, read back 6.]",
                 CoreText.Format("EldenRing_VerifyMismatch", field, 5, 6));
@@ -305,7 +305,7 @@ public class SavesReadTheTableTests
         CpSave(root, "A", "10:00:00, 1.01.2025", 47, 39, payload: false);
         CpSave(root, "B", "10:00:00, 1.01.2024", null, null, payload: false);
 
-        Assert.Equal("[Level 47  \u00b7  Street Cred 39]  \u00b7  [incomplete]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
+        Assert.Equal("[[Level 47  \u00b7  Street Cred 39]  \u00b7  incomplete]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
         Assert.Equal("[Incomplete save]", CyberpunkCharacters.ReadOne(Path.Combine(root, "B"))!.Progress);
     }
 

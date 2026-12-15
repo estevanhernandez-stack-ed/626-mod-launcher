@@ -302,31 +302,31 @@ public sealed record GameShape
 
         foreach (var d in declared.Where(d => !d.Exists))
             notes.Add(d.Declared
-                ? CoreText.Format("Shape_MissingDeclared", d.Path, d.Absolute)
-                  + (d.CorrectedFrom is { } was ? " " + CoreText.Format("Shape_MissingDeclaredCorrected", was) : "")
+                ? CoreText.Sentences(CoreText.Format("Shape_MissingDeclared", d.Path, d.Absolute),
+                    d.CorrectedFrom is { } was ? CoreText.Format("Shape_MissingDeclaredCorrected", was) : "")
                 : CoreText.Format("Shape_MissingDerived", d.Name, d.Absolute));
 
         if (playFolder is not null && !PathEquals(playFolder, gameRoot))
             notes.Add(CoreText.Format("Shape_PlayFolder", playFolder));
 
         if (loaders.Count > 0)
-            notes.Add(CoreText.Format("Shape_LoaderPresent", string.Join(", ", loaders))); // the names joined in code: L6
+            notes.Add(CoreText.Format("Shape_LoaderPresent", CoreText.List(loaders, ListKind.Plain)));
 
         // A17. The same sentence the OLD LOADER chip shows. An agent gets it whether or not the user has
         // marked it checked, with that fact attached, so it can tell "not looked at" from "looked at".
         var checkedNow = stale.CheckedAgainst(loaderCheckedExeUtc);
         foreach (var sentence in stale.Sentences)
-            notes.Add(sentence + (checkedNow ? " " + CoreText.Get("Shape_LoaderChecked") : ""));
+            notes.Add(CoreText.Sentences(sentence, checkedNow ? CoreText.Get("Shape_LoaderChecked") : ""));
 
         notes.Add(alignment switch
         {
             LocationAlignment.NoMods  => CoreText.Get("Shape_NoMods"),
             // Without this case the switch fell through to the drift arm and reported "all 0 file(s)
             // were found by the scanner lane" - a sentence about drift, for a game with no drift.
-            LocationAlignment.AllDisabled => CoreText.Format("Shape_AllDisabled", modCount),
+            LocationAlignment.AllDisabled => CoreText.Plural("Shape_AllDisabled", modCount),
             LocationAlignment.Aligned => CoreText.Get("Shape_Aligned"),
             LocationAlignment.Partial => CoreText.Get("Shape_Partial"),
-            _ => CoreText.Format(DriftKey(mechanism), roots.Sum(r => r.FileCount)),
+            _ => CoreText.Plural(DriftKey(mechanism), roots.Sum(r => r.FileCount)),
         });
 
         return notes;

@@ -474,7 +474,7 @@ public class MultiTreeToggleTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("target folder now owned by another tool", outcome.Reason);
+        Assert.Equal("target folder now owned by another tool.", outcome.Reason);
         Assert.Equal(game, Hashes(GameRoot));
         Assert.Equal(heldTrees, Hashes(HeldTrees));
         Assert.Equal(heldMain, Hashes(HeldMain));
@@ -686,7 +686,7 @@ public class MultiTreeToggleTests : IDisposable
         var outcome = await ModToggle.SetEnabledWithOutcomeAsync(Ctx(), row, enabled: true);
 
         Assert.False(outcome.Applied);
-        Assert.Equal("target folder now owned by another tool", outcome.Reason);
+        Assert.Equal("target folder now owned by another tool.", outcome.Reason);
         Assert.False(ModToggle.IsApplied(Game(), "CoolMod", true));
     }
 

@@ -55,12 +55,12 @@ public sealed record UninstallPreview(IReadOnlyList<UninstallPreviewMod> Mods, I
         var trees = HeldFolders.Where(h => !h.Unreadable).SelectMany(h => h.Trees)
             .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
         if (trees.Count > 0)
-            sentences.Add(CoreText.Plural("ModUninstall_HeldTrees", n, string.Join(", ", trees)));
+            sentences.Add(CoreText.Plural("ModUninstall_HeldTrees", n, CoreText.List(trees, ListKind.Plain)));
         foreach (var h in HeldFolders.Where(h => !h.Unreadable && h.Trees.Count == 0))
             sentences.Add(CoreText.Plural("ModUninstall_HeldFiles", n, h.Path));
         foreach (var h in HeldFolders.Where(h => h.Unreadable))
             sentences.Add(CoreText.Plural("ModUninstall_HeldUnreadable", n, h.Path));
-        return sentences.Count == 0 ? null : string.Join(" ", sentences);
+        return sentences.Count == 0 ? null : CoreText.Sentences([.. sentences]);
     }
 }
 
@@ -321,15 +321,15 @@ public static class ModUninstall
 public sealed class HeldFolderLeftException : IOException, ICoreText
 {
     private readonly long _count;
-    private readonly string _mods;
-    private readonly string _paths;
+    private readonly IReadOnlyList<string> _mods;
+    private readonly IReadOnlyList<string> _paths;
 
     public HeldFolderLeftException(IReadOnlyList<(string Mod, string Path)> left, IReadOnlyList<string> deleted, Exception? inner)
         : base(MessageFor(left), inner)
     {
         _count = left.Count;
-        _mods = JoinAnd(left.Select(l => l.Mod));
-        _paths = JoinAnd(left.Select(l => l.Path));
+        _mods = left.Select(l => l.Mod).ToArray();
+        _paths = left.Select(l => l.Path).ToArray();
         Left = left.Select(l => l.Path).ToArray();
         Deleted = deleted.ToArray();
     }
@@ -344,18 +344,11 @@ public sealed class HeldFolderLeftException : IOException, ICoreText
     public string TextKey => $"ModUninstall_Left_{Plurals.Category(System.Globalization.CultureInfo.InvariantCulture, _count)}";   // not-prose: the table key, composed from the plural category
 
     /// <summary>The count, then the mods and the folders as one English list each, the way <see cref="CoreText.Plural"/> takes them.</summary>
-    public IReadOnlyList<object?> TextArgs => [_count, _mods, _paths];
+    public IReadOnlyList<object?> TextArgs => [_count, CoreTextArg.ListOf(_mods), CoreTextArg.ListOf(_paths)];
 
-    public string EnglishMessage => CoreText.FormatInvariant(TextKey, [.. TextArgs]);
+    public string EnglishMessage => CoreText.FormatInvariant(TextKey, _count, CoreText.ListInvariant(_mods), CoreText.ListInvariant(_paths));
 
     public static string MessageFor(IReadOnlyList<(string Mod, string Path)> left)
         => CoreText.Plural("ModUninstall_Left", left.Count,
-            JoinAnd(left.Select(l => l.Mod)), JoinAnd(left.Select(l => l.Path)));
-
-    // The English joiner ("A, B and C") is left for L6: a list needs the language's own conjunction.
-    private static string JoinAnd(IEnumerable<string> items)
-    {
-        var list = items.ToList();
-        return list.Count <= 1 ? string.Concat(list) : string.Join(", ", list.Take(list.Count - 1)) + " and " + list[^1];
-    }
+            CoreText.List(left.Select(l => l.Mod)), CoreText.List(left.Select(l => l.Path)));
 }

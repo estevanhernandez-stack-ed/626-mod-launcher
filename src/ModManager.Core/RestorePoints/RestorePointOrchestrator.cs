@@ -193,8 +193,8 @@ public sealed class RestorePointOrchestrator
                         // The half-made copy is the launcher's own, inside its own archive: it goes, so the
                         // restore point holds only what its manifest describes.
                         try { var held = Path.Combine(gameArchiveDir, RestorePointEngine.HeldDirName); if (Directory.Exists(held)) Directory.Delete(held, recursive: true); } catch { }
-                        warnings.Add(CoreText.Format("SafeClear_CopyFailed", g.GameName, CoreTextArg.MessageOf(e)) + " "
-                            + CoreText.Format("SafeClear_StillHeld", ctx.DataDir));
+                        warnings.Add(CoreText.Sentences(CoreText.Format("SafeClear_CopyFailed", g.GameName, CoreTextArg.MessageOf(e)),
+                            CoreText.Format("SafeClear_StillHeld", ctx.DataDir)));
                     }
                     var heldFiles = copies?.SelectMany(h => h.Files).ToList() ?? new List<MovedFile>();
                     var next = current with
@@ -219,8 +219,8 @@ public sealed class RestorePointOrchestrator
                         // so the restore point holds only what its manifest says.
                         try { var held = Path.Combine(gameArchiveDir, RestorePointEngine.HeldDirName); if (Directory.Exists(held)) Directory.Delete(held, recursive: true); } catch { }
                         if (copies is { Count: > 0 })
-                            warnings.Add(CoreText.Format("SafeClear_CopiedRecordNotSaved", g.GameName, CoreTextArg.MessageOf(e)) + " "
-                                + CoreText.Format("SafeClear_StillHeld", ctx.DataDir));
+                            warnings.Add(CoreText.Sentences(CoreText.Format("SafeClear_CopiedRecordNotSaved", g.GameName, CoreTextArg.MessageOf(e)),
+                                CoreText.Format("SafeClear_StillHeld", ctx.DataDir)));
                         else
                             warnings.Add(CoreText.Format("SafeClear_RecordNotUpdated", g.GameName, CoreTextArg.MessageOf(e)));
                     }
@@ -583,7 +583,8 @@ public sealed class RestorePointOrchestrator
                     foreach (var grp in replay.RemainderIssues.GroupBy(n => n.Reason))
                     {
                         var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                        var shown = string.Join(", ", names.Take(5)) + (names.Count > 5 ? " " + CoreText.Plural("RestorePoint_Restore_AndMore", names.Count - 5) : "");
+                        var five = CoreText.List(names.Take(5), ListKind.Plain);
+                        var shown = names.Count > 5 ? CoreText.Plural("RestorePoint_Restore_ListAndMore", names.Count - 5, five) : five;
                         // grp.Key is an opaque reason string here; the reasons themselves are keyed later.
                         warnings.Add(CoreText.Plural("RestorePoint_Restore_NotPutBack", names.Count, ga.GameName, shown, grp.Key));
                     }
@@ -592,7 +593,7 @@ public sealed class RestorePointOrchestrator
                     foreach (var grp in replay.NotBackOn.GroupBy(n => n.Reason))
                     {
                         var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                        warnings.Add(CoreText.Plural("RestorePoint_Restore_NotBackOn", names.Count, ga.GameName, string.Join(", ", names), grp.Key));
+                        warnings.Add(CoreText.Plural("RestorePoint_Restore_NotBackOn", names.Count, ga.GameName, CoreText.List(names, ListKind.Plain), grp.Key));
                     }
                 }
             }
@@ -731,7 +732,7 @@ public sealed class RestorePointOrchestrator
             if (removed > 0)
                 notes.Add(CoreText.Plural("RestorePoint_Prune_Removed", removed, gameName, RestorePointRetention.KeepBeforeRestore));
             if (stuck.Count > 0)
-                notes.Add(CoreText.Plural("RestorePoint_Prune_Stuck", stuck.Count, gameName, string.Join(", ", stuck)));
+                notes.Add(CoreText.Plural("RestorePoint_Prune_Stuck", stuck.Count, gameName, CoreText.List(stuck, ListKind.Plain)));
         }
         catch { /* tidying is a courtesy; the restore it follows has already succeeded */ }
     }

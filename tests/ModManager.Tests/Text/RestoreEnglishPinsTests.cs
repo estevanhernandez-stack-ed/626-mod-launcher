@@ -280,7 +280,7 @@ public class RestoreEnglishPinsTests : IDisposable
         finally { RestorePointEngine.BeforeRemainderMoveForTests = null; }
 
         Assert.True(r.Ok);
-        Assert.Contains("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, "
+        Assert.Contains("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, "
             + "e.g. mods\\loose.txt (it was gone before 626 could move it).", r.Warnings);
     }
 
@@ -295,7 +295,7 @@ public class RestoreEnglishPinsTests : IDisposable
         finally { RestorePointEngine.AfterRemainderMoveForTests = null; }
 
         Assert.True(r.Ok);
-        Assert.Contains("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, "
+        Assert.Contains("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, "
             + "e.g. mods\\loose.txt (it changed while 626 was moving it, so it was left in place).", r.Warnings);
     }
 
@@ -308,7 +308,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
     [Fact]
     public void The_summary_with_a_restore_point_names_its_date_and_where_to_find_it()
-        => Assert.Equal("Reset complete. Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.",
+        => Assert.Equal("Reset complete. Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points.",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200")));
 
     [Fact]
@@ -322,7 +322,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
     [Fact]
     public void The_summary_lists_warnings_after_the_note_marker_on_one_line_and_skips_blank_ones()
-        => Assert.Equal("Reset complete. Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points. "
+        => Assert.Equal("Reset complete. Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points. "
                 + "Note: First warning. Second warning.",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200", "First warning.", "  ", "Second warning.")));
 
@@ -335,8 +335,8 @@ public class RestoreEnglishPinsTests : IDisposable
 
     [Fact]
     public void A_restore_with_one_thing_to_look_at_says_the_setup_is_back_and_bullets_it()
-        => Assert.Equal("Your setup is restored. A few things need a look:\n\n- Pak Game: \"alpha\" is not back on: it didn't come back on",
-            SafeClearSummary.RestoreNotes(Restored(true, "Pak Game: \"alpha\" is not back on: it didn't come back on")));
+        => Assert.Equal("Your setup is restored. A few things need a look:\n\n- Pak Game: \"alpha\" is not back on: it didn't come back on.",
+            SafeClearSummary.RestoreNotes(Restored(true, "Pak Game: \"alpha\" is not back on: it didn't come back on.")));
 
     [Fact]
     public void A_restore_with_two_things_to_look_at_bullets_each_on_its_own_line_and_drops_blank_ones()
@@ -498,8 +498,8 @@ public class RestoreEnglishPinsTests : IDisposable
             RestorePointEngine.RemainderKeptForBanRisk);
         Assert.Equal("this game carries a ban risk, so 626 left its mod loader files as they are. Put them back from the launcher, which asks first.",
             RestorePointEngine.FrameworksKeptForBanRisk);
-        Assert.Equal("already on (a different copy), so 626 left it as it is", RestorePointEngine.AlreadyOnDifferentCopy);
-        Assert.Equal("the data folder holds a different copy than the restore point, so 626 left it as it is", RestorePointEngine.DifferentCopy);
+        Assert.Equal("already on (a different copy), so 626 left it as it is.", RestorePointEngine.AlreadyOnDifferentCopy);
+        Assert.Equal("the data folder holds a different copy than the restore point, so 626 left it as it is.", RestorePointEngine.DifferentCopy);
     }
 
     [Theory]
@@ -899,7 +899,7 @@ public class RestoreEnglishPinsTests : IDisposable
         var r = await orch.RestoreAsync(Ts, default);
 
         Assert.True(r.Ok);
-        Assert.Equal("Two Game: \"alpha\" is not back on: already on (a different copy), so 626 left it as it is", Assert.Single(r.Warnings));
+        Assert.Equal("Two Game: \"alpha\" is not back on: already on (a different copy), so 626 left it as it is.", Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -913,7 +913,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Contains(AlphaLine("its copy in the restore point names a path outside the data folder (\"..\\evil.txt\"); nothing was restored for it"), r.Warnings);
+        Assert.Contains(AlphaLine("its copy in the restore point names a path outside the data folder (\"..\\evil.txt\"); nothing was restored for it."), r.Warnings);
     }
 
     [Fact]
@@ -929,7 +929,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Contains(AlphaLine("the data folder holds a different copy than the restore point, so 626 left it as it is"), r.Warnings);
+        Assert.Contains(AlphaLine("the data folder holds a different copy than the restore point, so 626 left it as it is."), r.Warnings);
     }
 
     [Fact]
@@ -940,7 +940,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Contains(AlphaLine($"its copy in the restore point is missing \"{held}\"; nothing was restored for it"), r.Warnings);
+        Assert.Contains(AlphaLine($"its copy in the restore point is missing \"{held}\"; nothing was restored for it."), r.Warnings);
     }
 
     [Fact]
@@ -951,7 +951,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Contains(AlphaLine($"its copy in the restore point is damaged (checksum mismatch on \"{held}\"); nothing was restored for it"), r.Warnings);
+        Assert.Contains(AlphaLine($"its copy in the restore point is damaged (checksum mismatch on \"{held}\"); nothing was restored for it."), r.Warnings);
     }
 
     [Fact]
@@ -964,7 +964,7 @@ public class RestoreEnglishPinsTests : IDisposable
         finally { RestorePointEngine.BeforeHeldPutBackFileForTests = null; }
 
         // Both held mods hit the same failure, so they read as one line.
-        Assert.Contains("Pak Game: \"offmod\", \"alpha\" are not back on: its copy couldn't be put back into the data folder (injected: disk full); nothing was restored for it", r.Warnings);
+        Assert.Contains("Pak Game: \"offmod\", \"alpha\" are not back on: its copy couldn't be put back into the data folder (injected: disk full); nothing was restored for it.", r.Warnings);
     }
 
     [Fact]
@@ -978,7 +978,7 @@ public class RestoreEnglishPinsTests : IDisposable
         try { r = await orch.RestoreAsync(Ts, default); }
         finally { RestorePointEngine.BeforeHeldPutBackFileForTests = null; }
 
-        Assert.Contains(AlphaLine($"its copy couldn't be put back into the data folder (checksum mismatch after copying \"{held}\" back); nothing was restored for it"),
+        Assert.Contains(AlphaLine($"its copy couldn't be put back into the data folder (checksum mismatch after copying \"{held}\" back); nothing was restored for it."),
             r.Warnings);
     }
 
@@ -1004,7 +1004,7 @@ public class RestoreEnglishPinsTests : IDisposable
         var r = await orch.RestoreAsync(Ts, default);
 
         Assert.True(r.Ok);
-        Assert.Equal("DI Game: \"ERSS2 Frame Gen\" is not back on: it didn't come back on", Assert.Single(r.Warnings));
+        Assert.Equal("DI Game: \"ERSS2 Frame Gen\" is not back on: it didn't come back on.", Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -1028,7 +1028,7 @@ public class RestoreEnglishPinsTests : IDisposable
         var r = await orch.RestoreAsync(Ts, default);
 
         Assert.Equal(["MC3: \"mods\\Cool\\extra.txt\" was not put back: it is missing from the restore point",
-            "MC3: \"Cool\" is not back on: some of its files didn't come back from the restore point, so 626 left it off"], r.Warnings);
+            "MC3: \"Cool\" is not back on: some of its files didn't come back from the restore point, so 626 left it off."], r.Warnings);
     }
 
     // =====================================================================================================
@@ -1148,7 +1148,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
         var r = await orch.RestoreAsync(Ts, default);
 
-        Assert.Equal(["Ban Game: \"2 file(s) no mod claims\" was not put back: kept in your restore point because of ban risk; "
+        Assert.Equal(["Ban Game: \"2 files no mod claims\" was not put back: kept in your restore point because of ban risk; "
                 + "restore it after turning mods on with the acknowledgment",
             $"Ban Game: \"m1\" is not back on: {BanRiskReason}"], r.Warnings);
     }
@@ -1212,7 +1212,7 @@ public class RestoreEnglishPinsTests : IDisposable
         PluginsTxtFile.BeforeWriteForTests = _ => { if (++writes == 2) throw new IOException("injected: disk full"); };
         try
         {
-            Assert.Equal("Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since (injected: disk full)",
+            Assert.Equal("Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since (injected: disk full).",
                 RestorePointEngine.RestorePluginsTxt(ga, dir, c));
         }
         finally { PluginsTxtFile.BeforeWriteForTests = null; }

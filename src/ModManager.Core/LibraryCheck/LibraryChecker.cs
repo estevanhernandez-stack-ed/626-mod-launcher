@@ -150,28 +150,23 @@ public static class LibraryChecker
         var proposed = game.CloneShallow();
         proposed.GameRoot = hit.InstallDir;
         var plan = RegistrationChange.Plan(game, proposed);
-        var problem = LibraryCopy.EndsInS(game.GameName)
-            ? CoreText.Format("LibraryCheck_MovedS", game.GameName, game.GameRoot, hit.InstallDir)
-            : CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
+        var problem = CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
         var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
 
         if (!plan.CanSave)
             return new LibraryFinding(game.Id, LibraryFindingKinds.Moved,
-                problem + " " + CoreText.Format("LibraryCheck_MovedBlocked", string.Join(" ", plan.Blockers)), // two whole sentences joined with a space, an L6 carry
+                CoreText.Sentences(problem, CoreText.Format("LibraryCheck_MovedBlocked", CoreText.Sentences([.. plan.Blockers]))),
                 null, LibraryFindingTier.Offered, null, fingerprint);
 
-        var fix = CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir);
-        if (plan.DataDir is { } move)
-            fix += " " + CoreText.Plural("LibraryCheck_MovedData", move.FileCount); // two whole sentences joined with a space, an L6 carry
+        var fix = CoreText.Sentences(CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir),
+            plan.DataDir is { } move ? CoreText.Plural("LibraryCheck_MovedData", move.FileCount) : "");
         return new LibraryFinding(game.Id, LibraryFindingKinds.Moved, problem, fix,
             LibraryFindingTier.Offered, proposed, fingerprint);
     }
 
     private static LibraryFinding Missing(GameEntry game)
         => new(game.Id, LibraryFindingKinds.Missing,
-            LibraryCopy.EndsInS(game.GameName)
-                ? CoreText.Format("LibraryCheck_MissingS", game.GameName, game.GameRoot)
-                : CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
+            CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
             null, LibraryFindingTier.Offered, null,
             string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 

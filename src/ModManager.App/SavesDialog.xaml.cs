@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -213,7 +214,7 @@ public sealed partial class SavesDialog : ContentDialog
         if (dismissed.Count == 0) { SaveOfferDismissedPanel.Visibility = Visibility.Collapsed; return; }
         var labels = dismissed.Select(ext => _saveTypes.FirstOrDefault(t => string.Equals(t.Extension, ext, StringComparison.OrdinalIgnoreCase))?.Label ?? ext);
         SaveOfferDismissedText.Text = Loc.Format("Saves_SaveOfferDismissed",
-            labels.Aggregate((a, b) => Loc.Format("Saves_LabelsOr", a, b)));
+            CoreText.List(labels, ListKind.Or));
         SaveOfferDismissedPanel.Visibility = Visibility.Visible;
     }
 
@@ -418,7 +419,7 @@ public sealed partial class SavesDialog : ContentDialog
                         rows.Add(new CharacterRow(
                             Id: $"{System.IO.Path.GetFileName(savePath)}#{slot.SlotIndex}", // not-prose: row identity
                             Headline: Loc.Format("Saves_CharacterHeadline", slot.Name, st.Label),
-                            Detail: Loc.Format("Saves_CharacterDetail", slot.Level, slot.Runes, string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class),
+                            Detail: Loc.Plural("Saves_CharacterDetail", slot.Runes, slot.Level, string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class),
                             SavePath: savePath,
                             Slot: slot));
                     }
@@ -438,7 +439,7 @@ public sealed partial class SavesDialog : ContentDialog
             }
             else if (filesScanned > 0)
             {
-                CharactersEmpty.Text = Loc.Format("Saves_ScannedNoSlots", filesScanned);
+                CharactersEmpty.Text = Loc.Plural("Saves_ScannedNoSlots", filesScanned);
             }
             else
             {
@@ -572,8 +573,8 @@ public sealed partial class SavesDialog : ContentDialog
         {
             SaveModInstaller.ResetWorld(_saveDir, _savesDir, keptZip,
                 row.Entry.Guid, _saveModPath, _saveModForbidden);
-            StatusText.Text = Loc.Format("Saves_SaveModReset", row.Entry.Name, SaveModSnapshotNote(row.Entry.Guid))
-                + GameCopyNote(row.Entry.Guid);
+            StatusText.Text = CoreText.Sentences(Loc.Format("Saves_SaveModReset", row.Entry.Name, SaveModSnapshotNote(row.Entry.Guid)),
+                GameCopyNote(row.Entry.Guid));
             Refresh();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -617,7 +618,7 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             return SaveModInstallerQueries.WorldInGameSave(_saveDir!, _saveModPath, worldGuid) is { } held
-                ? " " + Loc.Format("Saves_GameHoldsWorld", held)
+                ? Loc.Format("Saves_GameHoldsWorld", held)
                 : "";
         }
         catch { return ""; }
@@ -832,17 +833,17 @@ public sealed partial class SavesDialog : ContentDialog
 
             var left = manifest.Excluded.Count == 0
                 ? ""
-                : " " + Loc.Plural("Saves_SignInLeftOut", manifest.Excluded.Count);
+                : Loc.Plural("Saves_SignInLeftOut", manifest.Excluded.Count);
 
             // What it CARRIES about you, as opposed to what was kept out. Different category, and it
             // needs saying: a user who does not know what is in a file cannot decide who to give it to.
             var carries = PersonalDataScan.MessageFor(manifest.Notices);
 
-            StatusText.Text =
+            StatusText.Text = CoreText.Sentences(
                 Loc.Format("Saves_Packed", Loc.Plural("Saves_FileCount", manifest.FileCount), Human(manifest.Bytes),
-                           Loc.Plural("Saves_ModCount", _mods.Count))
-                + left
-                + (carries.Length > 0 ? " " + carries : "");
+                           Loc.Plural("Saves_ModCount", _mods.Count)),
+                left,
+                carries);
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
     }
@@ -1003,8 +1004,8 @@ public sealed partial class SavesDialog : ContentDialog
 
         var heading = new TextBlock
         {
-            Text = Loc.Format("Saves_ModsBuiltWith", Loc.Plural("Saves_ModCount", total)) + " "
-                 + Loc.Plural("Saves_ModsNotInstalled", missing.Count),
+            Text = CoreText.Sentences(Loc.Format("Saves_ModsBuiltWith", Loc.Plural("Saves_ModCount", total)),
+                 Loc.Plural("Saves_ModsNotInstalled", missing.Count)),
             TextWrapping = TextWrapping.Wrap,
         };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(heading, "SaveBundleMissingMods"); // not-prose: automation id
@@ -1051,7 +1052,7 @@ public sealed partial class SavesDialog : ContentDialog
         if (missing.Count > Shown)
             list.Children.Add(new TextBlock
             {
-                Text = Loc.Format("Saves_AndMore", missing.Count - Shown),
+                Text = Loc.Plural("Saves_AndMore", missing.Count - Shown),
                 Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
             });
 
@@ -1137,7 +1138,7 @@ public sealed partial class SavesDialog : ContentDialog
             if (budgetBytes <= 0) { counter.Text = ""; action.IsEnabled = typed.Length > 0; return; }
             var used = PalworldWorldName.ByteLength(typed);
             var over = used > budgetBytes;
-            counter.Text = over ? Loc.Format("Saves_BudgetOver", used, budgetBytes) : Loc.Format("Saves_BudgetUsed", used, budgetBytes);
+            counter.Text = over ? Loc.Plural("Saves_BudgetOver", budgetBytes, used) : Loc.Plural("Saves_BudgetUsed", budgetBytes, used);
             counter.Foreground = (Microsoft.UI.Xaml.Media.Brush)res[over ? "ThemeDanger" : "ThemeInkDim"]; // not-prose: theme brush key
             action.IsEnabled = !over && typed.Length > 0;
         }

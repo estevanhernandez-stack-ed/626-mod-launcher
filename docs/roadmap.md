@@ -142,6 +142,12 @@ L6. **Translate, lint, verify.** `M`
     Port RoRoRo's pipeline (`lint-translations.py`, `translate-cycle.py`, the generator with a `.resw` writer). The
     deterministic lint gates. Translation Verification judges voice, in chunks per language (it timed out on
     RoRoRo's whole catalog at once). Translations land in the same PR as their keys.
+    L6a, `docs/superpowers/plans/2026-12-15-l6-translate-lint-verify.md`: the grammar carries. 199 rows closed (162 done,
+    37 accepted), in `docs/superpowers/research/2026-12-15-l6-carries.md`. Counted English is plural families, lists and
+    sentence joins read their words from the table (`CoreText.List`, `Sentences`), sizes and relative times are keys,
+    possessives are whole keys, and a reason that fills "{0}: {1}" carries its own period. Fence 9
+    (`ArgumentCountFenceTests`) checks that every `Loc` and `CoreText` call supplies the holes its English value has. L6b,
+    the pipeline, is next.
 L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never

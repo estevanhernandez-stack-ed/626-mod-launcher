@@ -127,7 +127,7 @@
   <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>Save a copy of {0}</value></data>
   <data name="Settings_Credits" xml:space="preserve"><value>Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.</value></data>
   <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>Delete the restore point from {0}</value></data>
-  <data name="Settings_FileCount_one" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_FileCount_one" xml:space="preserve"><value>{0:N0} file</value></data>
   <data name="Settings_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
   <data name="Settings_ImageReadFailed" xml:space="preserve"><value>Couldn't read that image: {0}</value></data>
   <data name="Settings_KindBeforeRestore" xml:space="preserve"><value>Before a restore</value></data>
@@ -151,7 +151,8 @@
   <data name="Settings_LeftoverInsideItself" xml:space="preserve"><value>That destination is inside the folder being copied.</value></data>
   <data name="Settings_LeftoverKeepIt" xml:space="preserve"><value>Keep it</value></data>
   <data name="Settings_LeftoverKeepName" xml:space="preserve"><value>Keep {0}</value></data>
-  <data name="Settings_LeftoverNamesAndMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
+  <data name="Settings_LeftoverNamesAndMore_one" xml:space="preserve"><value>{1}, and {0} more</value></data>
+  <data name="Settings_LeftoverNamesAndMore_other" xml:space="preserve"><value>{1}, and {0} more</value></data>
   <data name="Settings_LeftoverNotLeftOver" xml:space="preserve"><value>{0} isn't left over any more — nothing was removed.</value></data>
   <data name="Settings_LeftoverOpenFailed" xml:space="preserve"><value>Could not open {0}</value></data>
   <data name="Settings_LeftoverReadFailed" xml:space="preserve"><value>Could not read {0}</value></data>
@@ -454,7 +455,8 @@
   <data name="FrameworkInstall_Headline" xml:space="preserve"><value>{0} — install at game root?</value></data>
   <data name="FrameworkInstall_Author" xml:space="preserve"><value>by {0}  ·  {1}</value></data>
   <data name="FrameworkInstall_Location" xml:space="preserve"><value>Install location: {0}</value></data>
-  <data name="FrameworkInstall_OverwriteWarning" xml:space="preserve"><value>{0} existing file(s) will be replaced and backed up to _626mods/&lt;game&gt;/frameworks/{1}/backup/. Replaced: {2}</value></data>
+  <data name="FrameworkInstall_OverwriteWarning_one" xml:space="preserve"><value>{0} existing file will be replaced and backed up to _626mods/&lt;game&gt;/frameworks/{1}/backup/. Replaced: {2}</value></data>
+  <data name="FrameworkInstall_OverwriteWarning_other" xml:space="preserve"><value>{0} existing files will be replaced and backed up to _626mods/&lt;game&gt;/frameworks/{1}/backup/. Replaced: {2}</value></data>
   <data name="IdentifyReview_NoConfidentMatch" xml:space="preserve"><value>{0} — no confident match</value></data>
   <data name="IdentifyReview_Match" xml:space="preserve"><value>{0} → {1}</value></data>
   <data name="IdentifyReview_MatchBy" xml:space="preserve"><value>{0} → {1} · by {2}</value></data>
@@ -752,27 +754,32 @@
     <value>Vortex manages this folder</value>
   </data>
   <data name="NexusCatalog_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
-  <data name="NexusCatalog_ThisGame" xml:space="preserve"><value>this game</value></data>
   <data name="NexusCatalog_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalog_NoModsThisGame" xml:space="preserve"><value>No Nexus mods found for this game.</value></data>
   <data name="NexusCatalog_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
   <data name="NexusCatalog_Initial" xml:space="preserve"><value>Search Nexus for {0} mods.</value></data>
+  <data name="NexusCatalog_InitialThisGame" xml:space="preserve"><value>Search Nexus for this game's mods.</value></data>
   <data name="NexusCatalog_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalog_LoadingThisGame" xml:space="preserve"><value>Loading this game's mods…</value></data>
   <data name="NexusCatalog_Searching" xml:space="preserve"><value>searching…</value></data>
   <data name="NexusCatalogView_By" xml:space="preserve"><value>by {0}</value></data>
   <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
   <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
   <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
   <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Updated {0:MMM d, yyyy}</value></data>
-  <data name="NexusCatalogView_ThisGame" xml:space="preserve"><value>this game</value></data>
   <data name="NexusCatalogView_Title" xml:space="preserve"><value>BROWSE NEXUS — {0}</value></data>
+  <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>BROWSE NEXUS — THIS GAME</value></data>
   <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>Loading…</value></data>
   <data name="NexusCatalogView_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalogView_LoadingThisGame" xml:space="preserve"><value>Loading this game's mods…</value></data>
   <data name="NexusCatalogView_Searching" xml:space="preserve"><value>Searching…</value></data>
   <data name="NexusCatalogView_LoadMore" xml:space="preserve"><value>Load more</value></data>
   <data name="NexusCatalogView_Count" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
   <data name="NexusCatalogView_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
   <data name="NexusCatalogView_NoCategoryMods" xml:space="preserve"><value>No {0} mods found for {1}.</value></data>
+  <data name="NexusCatalogView_NoCategoryModsThisGame" xml:space="preserve"><value>No {0} mods found for this game.</value></data>
   <data name="NexusCatalogView_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalogView_NoModsThisGame" xml:space="preserve"><value>No Nexus mods found for this game.</value></data>
   <data name="NexusCatalogView_AllCategories" xml:space="preserve"><value>All categories</value></data>
   <data name="NexusCatalogView_CategoryLabel" xml:space="preserve"><value>{0} ({1:N0})</value></data>
   <data name="NexusModDetail_LoadFailed" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again.</value></data>
@@ -810,8 +817,10 @@
   <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}, level {1}</value></data>
   <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
   <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>I understand this character may carry {0} items into online play.</value></data>
-  <data name="UpdateMods_AlsoInstall" xml:space="preserve"><value>Will also install {0} new file(s):</value></data>
-  <data name="UpdatesView_Files" xml:space="preserve"><value>{0} files — {1}</value></data>
+  <data name="UpdateMods_AlsoInstall_one" xml:space="preserve"><value>Will also install {0} new file:</value></data>
+  <data name="UpdateMods_AlsoInstall_other" xml:space="preserve"><value>Will also install {0} new files:</value></data>
+  <data name="UpdatesView_Files_one" xml:space="preserve"><value>{0} file — {1}</value></data>
+  <data name="UpdatesView_Files_other" xml:space="preserve"><value>{0} files — {1}</value></data>
   <data name="UpdatesView_NexusFlag" xml:space="preserve"><value>Nexus says a newer file is available</value></data>
   <data name="UpdatesView_InstalledNewer" xml:space="preserve"><value>{0} installed — a newer file is available</value></data>
   <data name="UpdatesView_InstalledEquivalent" xml:space="preserve"><value>{0} installed — Nexus has a newer file</value></data>
@@ -890,7 +899,8 @@
   <data name="Tools_HowToUseTitle" xml:space="preserve"><value>How to use {0}</value></data>
   <data name="Tools_DocsLine" xml:space="preserve"><value>Docs: {0}</value></data>
   <data name="Tools_RemoveTitle" xml:space="preserve"><value>Remove {0}?</value></data>
-  <data name="Tools_RemoveBody" xml:space="preserve"><value>The launcher will undo its own install of {0}: it removes the {1} file(s) it added to {2}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.</value></data>
+  <data name="Tools_RemoveBody_one" xml:space="preserve"><value>The launcher will undo its own install of {1}: it removes the {0} file it added to {2}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.</value></data>
+  <data name="Tools_RemoveBody_other" xml:space="preserve"><value>The launcher will undo its own install of {1}: it removes the {0} files it added to {2}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.</value></data>
   <data name="Tools_RemoveIt" xml:space="preserve"><value>Remove it</value></data>
   <data name="Tools_KeepIt" xml:space="preserve"><value>Keep it</value></data>
   <data name="Tools_EditWhichFile" xml:space="preserve"><value>Edit which settings file in {0}?</value></data>
@@ -898,7 +908,7 @@
   <data name="Tools_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Tools_NoDataDir" xml:space="preserve"><value>No game data dir available — can't snapshot INI history.</value></data>
   <data name="Tools_RunnableNotFound" xml:space="preserve"><value>Runnable not found: {0}. Use 'Open install folder' to reach the tool manually.</value></data>
-  <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}</value></data>
+  <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}.</value></data>
   <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Back</value>
   </data>
@@ -1061,12 +1071,16 @@
   <data name="Library_PatchDayName" xml:space="preserve"><value>{0}: {1}</value></data>
   <data name="Library_RecencyUnknown" xml:space="preserve"><value>Unknown</value></data>
   <data name="Library_RecencyJustNow" xml:space="preserve"><value>Just now</value></data>
-  <data name="Library_RecencyMinutes" xml:space="preserve"><value>{0} min ago</value></data>
-  <data name="Library_RecencyHours" xml:space="preserve"><value>{0} hr ago</value></data>
+  <data name="Library_RecencyMinutes_one" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="Library_RecencyMinutes_other" xml:space="preserve"><value>{0} min ago</value></data>
+  <data name="Library_RecencyHours_one" xml:space="preserve"><value>{0} hr ago</value></data>
+  <data name="Library_RecencyHours_other" xml:space="preserve"><value>{0} hr ago</value></data>
   <data name="Library_RecencyDays_one" xml:space="preserve"><value>{0} day ago</value></data>
   <data name="Library_RecencyDays_other" xml:space="preserve"><value>{0} days ago</value></data>
-  <data name="Library_RecencyMonths" xml:space="preserve"><value>{0} mo ago</value></data>
-  <data name="Library_RecencyYears" xml:space="preserve"><value>{0} yr ago</value></data>
+  <data name="Library_RecencyMonths_one" xml:space="preserve"><value>{0} mo ago</value></data>
+  <data name="Library_RecencyMonths_other" xml:space="preserve"><value>{0} mo ago</value></data>
+  <data name="Library_RecencyYears_one" xml:space="preserve"><value>{0} yr ago</value></data>
+  <data name="Library_RecencyYears_other" xml:space="preserve"><value>{0} yr ago</value></data>
   <data name="Library_PlayName" xml:space="preserve"><value>Play {0}</value></data>
   <data name="Library_OpenName" xml:space="preserve"><value>Open {0}</value></data>
   <data name="Library_StartManagingName" xml:space="preserve"><value>Start managing {0}</value></data>
@@ -1089,7 +1103,8 @@
   <data name="Library_UpdatesEntryTip_other" xml:space="preserve"><value>{0} mods across your library have newer versions. Open the list to see which.</value></data>
   <data name="Library_CheckNotice_one" xml:space="preserve"><value>626 found {0} thing to fix in your library.</value></data>
   <data name="Library_CheckNotice_other" xml:space="preserve"><value>626 found {0} things to fix in your library.</value></data>
-  <data name="Library_CheckFixed_one" xml:space="preserve"><value>626 corrected {0} game: {1}</value></data>
+  <data name="Library_CheckFixedSingle" xml:space="preserve"><value>626 corrected 1 game: {0}</value></data>
+  <data name="Library_CheckFixed_one" xml:space="preserve"><value>626 corrected {0} game: {1}.</value></data>
   <data name="Library_CheckFixed_other" xml:space="preserve"><value>626 corrected {0} games: {1}.</value></data>
   <data name="Library_QuietStoreMismatch" xml:space="preserve"><value>{0} launches through the Xbox app.</value></data>
   <data name="Library_QuietManifestRelink" xml:space="preserve"><value>{0} is linked to its current game definition.</value></data>
@@ -1200,15 +1215,24 @@
   <data name="GameSetup_LocationItem" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="GameSetup_LockIn" xml:space="preserve"><value>lock in your {0}, so future definition updates leave it alone</value></data>
   <data name="GameSetup_Update" xml:space="preserve"><value>update the {0}</value></data>
-  <data name="GameSetup_MoveData" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} files) from {1}</value></data>
-  <data name="GameSetup_FieldFileExtensions" xml:space="preserve"><value>file extensions</value></data>
-  <data name="GameSetup_FieldGroupingRule" xml:space="preserve"><value>grouping rule</value></data>
-  <data name="GameSetup_FieldModFolder" xml:space="preserve"><value>mod folder</value></data>
-  <data name="GameSetup_FieldGameFolder" xml:space="preserve"><value>game folder</value></data>
-  <data name="GameSetup_FieldGameName" xml:space="preserve"><value>game name</value></data>
-  <data name="GameSetup_FieldEngine" xml:space="preserve"><value>engine</value></data>
-  <data name="GameSetup_FieldSteamAppId" xml:space="preserve"><value>Steam App ID</value></data>
-  <data name="GameSetup_FieldRequiredLauncher" xml:space="preserve"><value>required launcher</value></data>
+  <data name="GameSetup_UpdateFileExtensions" xml:space="preserve"><value>update the file extensions</value></data>
+  <data name="GameSetup_UpdateGroupingRule" xml:space="preserve"><value>update the grouping rule</value></data>
+  <data name="GameSetup_UpdateModFolder" xml:space="preserve"><value>update the mod folder</value></data>
+  <data name="GameSetup_UpdateGameFolder" xml:space="preserve"><value>update the game folder</value></data>
+  <data name="GameSetup_UpdateGameName" xml:space="preserve"><value>update the game name</value></data>
+  <data name="GameSetup_UpdateEngine" xml:space="preserve"><value>update the engine</value></data>
+  <data name="GameSetup_UpdateSteamAppId" xml:space="preserve"><value>update the Steam App ID</value></data>
+  <data name="GameSetup_UpdateRequiredLauncher" xml:space="preserve"><value>update the required launcher</value></data>
+  <data name="GameSetup_LockInFileExtensions" xml:space="preserve"><value>lock in your file extensions, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGroupingRule" xml:space="preserve"><value>lock in your grouping rule, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInModFolder" xml:space="preserve"><value>lock in your mod folder, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGameFolder" xml:space="preserve"><value>lock in your game folder, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInGameName" xml:space="preserve"><value>lock in your game name, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInEngine" xml:space="preserve"><value>lock in your engine, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInSteamAppId" xml:space="preserve"><value>lock in your Steam App ID, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_LockInRequiredLauncher" xml:space="preserve"><value>lock in your required launcher, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_MoveData_one" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} file) from {1}</value></data>
+  <data name="GameSetup_MoveData_other" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} files) from {1}</value></data>
   <data name="AddGameDialog.CloseButtonText" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -1354,7 +1378,8 @@
   <data name="AddGame_PromptCopied" xml:space="preserve"><value>Prompt copied — run it in your agent, then paste the JSON back here.</value></data>
   <data name="AddGame_ProfileApplied" xml:space="preserve"><value>Profile applied. {0}</value></data>
   <data name="AddGame_PickOneFirst" xml:space="preserve"><value>Pick at least one Steam game first.</value></data>
-  <data name="AddGame_BatchPromptCopied" xml:space="preserve"><value>Batch prompt copied for {0} games — run it, paste the array back, then Apply all.</value></data>
+  <data name="AddGame_BatchPromptCopied_one" xml:space="preserve"><value>Batch prompt copied for {0} game — run it, paste the array back, then Apply all.</value></data>
+  <data name="AddGame_BatchPromptCopied_other" xml:space="preserve"><value>Batch prompt copied for {0} games — run it, paste the array back, then Apply all.</value></data>
   <data name="AddGame_EmptyArray" xml:space="preserve"><value>Empty array — nothing to apply.</value></data>
   <data name="AddGame_BatchRowNumber" xml:space="preserve"><value>#{0}</value></data>
   <data name="AddGame_BatchSkipped" xml:space="preserve"><value>SKIPPED  {0}</value></data>
@@ -1593,9 +1618,6 @@
   <data name="Saves_SnapshotDetail" xml:space="preserve">
     <value>{0:g}  ·  {1}</value>
   </data>
-  <data name="Saves_LabelsOr" xml:space="preserve">
-    <value>{0} or {1}</value>
-  </data>
   <data name="Saves_SaveOfferDismissed" xml:space="preserve">
     <value>626 won't offer to copy a save over when your {0} save is empty. You said not to ask.</value>
   </data>
@@ -1647,8 +1669,11 @@
   <data name="Saves_CharacterHeadline" xml:space="preserve">
     <value>{0}  ·  {1}</value>
   </data>
-  <data name="Saves_CharacterDetail" xml:space="preserve">
-    <value>Lv {0}  ·  {1:N0} runes  ·  {2}</value>
+  <data name="Saves_CharacterDetail_one" xml:space="preserve">
+    <value>Lv {1}  ·  {0:N0} rune  ·  {2}</value>
+  </data>
+  <data name="Saves_CharacterDetail_other" xml:space="preserve">
+    <value>Lv {1}  ·  {0:N0} runes  ·  {2}</value>
   </data>
   <data name="Saves_ReadFailed" xml:space="preserve">
     <value>Couldn't read {0} — {1}</value>
@@ -1656,8 +1681,11 @@
   <data name="Saves_ReadNone" xml:space="preserve">
     <value>Couldn't read any saves — first error: {0}</value>
   </data>
-  <data name="Saves_ScannedNoSlots" xml:space="preserve">
-    <value>Scanned {0} save file(s) — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.</value>
+  <data name="Saves_ScannedNoSlots_one" xml:space="preserve">
+    <value>Scanned {0} save file — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.</value>
+  </data>
+  <data name="Saves_ScannedNoSlots_other" xml:space="preserve">
+    <value>Scanned {0} save files — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.</value>
   </data>
   <data name="Saves_CharactersNotItemized" xml:space="preserve">
     <value>No editable characters here. If the folder is right, this game's save format isn't itemized yet.</value>
@@ -1782,8 +1810,11 @@
   <data name="Saves_ModsNotInstalled_other" xml:space="preserve">
     <value>{0} are not installed here - the save will still load, but parts of it may not behave until you add them.</value>
   </data>
-  <data name="Saves_AndMore" xml:space="preserve">
-    <value>and {0} more.</value>
+  <data name="Saves_AndMore_one" xml:space="preserve">
+    <value>And {0} more.</value>
+  </data>
+  <data name="Saves_AndMore_other" xml:space="preserve">
+    <value>And {0} more.</value>
   </data>
   <data name="Saves_GetOnNexus" xml:space="preserve">
     <value>Get {0} on Nexus</value>
@@ -1803,11 +1834,17 @@
   <data name="Saves_RenameBlurb" xml:space="preserve">
     <value>This is the name Palworld shows. The save keeps it in a fixed space, so a new one has to fit - and Palworld's own settings screen will not let you change it at all. A name that fills the space exactly is the one that stays changeable.</value>
   </data>
-  <data name="Saves_BudgetUsed" xml:space="preserve">
-    <value>{0} of {1} bytes</value>
+  <data name="Saves_BudgetUsed_one" xml:space="preserve">
+    <value>{1} of {0} byte</value>
   </data>
-  <data name="Saves_BudgetOver" xml:space="preserve">
-    <value>{0} of {1} bytes - too long for the save</value>
+  <data name="Saves_BudgetUsed_other" xml:space="preserve">
+    <value>{1} of {0} bytes</value>
+  </data>
+  <data name="Saves_BudgetOver_one" xml:space="preserve">
+    <value>{1} of {0} byte - too long for the save</value>
+  </data>
+  <data name="Saves_BudgetOver_other" xml:space="preserve">
+    <value>{1} of {0} bytes - too long for the save</value>
   </data>
   <data name="Saves_ClosePalworldRename" xml:space="preserve">
     <value>Close Palworld first - it holds the world open and would undo this on exit.</value>
@@ -2352,7 +2389,10 @@
   <data name="Main_ChooseFile" xml:space="preserve">
     <value>Choose file…</value>
   </data>
-  <data name="Main_BatchAdded" xml:space="preserve">
+  <data name="Main_BatchAdded_one" xml:space="preserve">
+    <value>Added {0} game. Use More -&gt; Find existing mods on it to sweep for hand-installed mods.</value>
+  </data>
+  <data name="Main_BatchAdded_other" xml:space="preserve">
     <value>Added {0} games. Use More -&gt; Find existing mods on each to sweep for hand-installed mods.</value>
   </data>
   <data name="Main_PlayVanilla" xml:space="preserve">
@@ -2499,9 +2539,6 @@
   <data name="Main_Delete" xml:space="preserve">
     <value>Delete</value>
   </data>
-  <data name="Main_ThisGame" xml:space="preserve">
-    <value>this game</value>
-  </data>
   <data name="Main_DownloadsFolderTitle" xml:space="preserve">
     <value>Also check a downloads folder?</value>
   </data>
@@ -2562,18 +2599,25 @@
   <data name="Main_RemoveGameBody" xml:space="preserve">
     <value>Remove "{0}" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value>
   </data>
+  <data name="Main_RemoveGameBodyThisGame" xml:space="preserve"><value>Remove this game from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value></data>
   <data name="Main_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>
   <data name="Main_PutBackTitle" xml:space="preserve">
     <value>Put back {0}?</value>
   </data>
-  <data name="Main_PutBackSavesHeld" xml:space="preserve">
-    <value>{0} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value>
-  </data>
-  <data name="Main_PutBackAll" xml:space="preserve">
-    <value>{0} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value>
-  </data>
+  <data name="Main_PutBackSavesHeldSettings" xml:space="preserve"><value>Settings are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldMods_one" xml:space="preserve"><value>{0:N0} mod file is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldMods_other" xml:space="preserve"><value>{0:N0} mod files are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldSaves_one" xml:space="preserve"><value>{0:N0} save file is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldSaves_other" xml:space="preserve"><value>{0:N0} save files are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackSavesHeldBoth" xml:space="preserve"><value>{0} and {1} are held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Main_PutBackAllSettings" xml:space="preserve"><value>Settings will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllMods_one" xml:space="preserve"><value>{0:N0} mod file will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllMods_other" xml:space="preserve"><value>{0:N0} mod files will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllSaves_one" xml:space="preserve"><value>{0:N0} save file will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllSaves_other" xml:space="preserve"><value>{0:N0} save files will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
+  <data name="Main_PutBackAllBoth" xml:space="preserve"><value>{0} and {1} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.</value></data>
   <data name="Main_PutItBack" xml:space="preserve">
     <value>Put it back</value>
   </data>
@@ -2583,7 +2627,10 @@
   <data name="Main_MoveDataTitle" xml:space="preserve">
     <value>Move this game's launcher data?</value>
   </data>
-  <data name="Main_MoveDataHead" xml:space="preserve">
+  <data name="Main_MoveDataHead_one" xml:space="preserve">
+    <value>You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {0} file at {1}.</value>
+  </data>
+  <data name="Main_MoveDataHead_other" xml:space="preserve">
     <value>You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {0} files at {1}.</value>
   </data>
   <data name="Main_MoveDataChoice" xml:space="preserve">
@@ -2601,8 +2648,11 @@
   <data name="Main_UninstallFamilyTitle" xml:space="preserve">
     <value>Uninstall family?</value>
   </data>
-  <data name="Main_UninstallFamilyBody" xml:space="preserve">
-    <value>Permanently delete "{0}" and all {1} variants? This removes every variant's files and can't be undone.</value>
+  <data name="Main_UninstallFamilyBody_one" xml:space="preserve">
+    <value>Permanently delete "{1}" and its variant? This removes the variant's files and can't be undone.</value>
+  </data>
+  <data name="Main_UninstallFamilyBody_other" xml:space="preserve">
+    <value>Permanently delete "{1}" and all {0} variants? This removes every variant's files and can't be undone.</value>
   </data>
   <data name="Main_UninstallModTitle" xml:space="preserve">
     <value>Uninstall mod?</value>
@@ -2815,10 +2865,10 @@
     <value>Stopping…</value>
   </data>
   <data name="MainVm_MpWarning_one" xml:space="preserve">
-    <value>{0} enabled mod may not be co-op-safe</value>
+    <value>{0} enabled mod may not be co-op-safe.</value>
   </data>
   <data name="MainVm_MpWarning_other" xml:space="preserve">
-    <value>{0} enabled mods may not be co-op-safe</value>
+    <value>{0} enabled mods may not be co-op-safe.</value>
   </data>
   <data name="MainVm_BanRiskWarning" xml:space="preserve">
     <value>Modding this game for online play can get your account banned.</value>
@@ -2863,7 +2913,7 @@
     <value>{0} of {1} enabled</value>
   </data>
   <data name="MainVm_DepHint" xml:space="preserve">
-    <value>. Heads up: this mod needs {0} — get it at {1}.</value>
+    <value>Heads up: this mod needs {0} — get it at {1}.</value>
   </data>
   <data name="MainVm_GroupBySource" xml:space="preserve">
     <value>By source</value>
@@ -2917,7 +2967,7 @@
     <value>Toggled {0} via the loader — managed by {1}, may be overwritten on its next deploy.</value>
   </data>
   <data name="MainVm_StillOff" xml:space="preserve">
-    <value>{0} is still off: {1}.</value>
+    <value>{0} is still off: {1}</value>
   </data>
   <data name="MainVm_ReloadFailed" xml:space="preserve">
     <value>{0} The list couldn't refresh: {1}</value>
@@ -2970,8 +3020,11 @@
   <data name="MainVm_BackToSetup" xml:space="preserve">
     <value>Back to your {0} setup: {1}. Launch to check it loads; any mod can be turned back on from its row.</value>
   </data>
-  <data name="MainVm_PartialBack" xml:space="preserve">
-    <value>Made {0} of {1} changes back to your {2} setup; {3} couldn't be changed ({4}).</value>
+  <data name="MainVm_PartialBack_one" xml:space="preserve">
+    <value>Made {1} of {0} change back to your {2} setup; {3} couldn't be changed ({4}).</value>
+  </data>
+  <data name="MainVm_PartialBack_other" xml:space="preserve">
+    <value>Made {1} of {0} changes back to your {2} setup; {3} couldn't be changed ({4}).</value>
   </data>
   <data name="MainVm_PutOriginalBack" xml:space="preserve">
     <value>Put the game's original {0} back. Your copy is kept; turn {0} on to bring it back.</value>
@@ -2983,10 +3036,13 @@
     <value>Turned on {0}.</value>
   </data>
   <data name="MainVm_TurnOnFailed" xml:space="preserve">
-    <value>626 couldn't turn on {0}: {1}.</value>
+    <value>626 couldn't turn on {0}: {1}</value>
   </data>
-  <data name="MainVm_ApplyFailed" xml:space="preserve">
-    <value>Couldn't apply {0} change(s): {1}</value>
+  <data name="MainVm_ApplyFailed_one" xml:space="preserve">
+    <value>Couldn't apply {0} change: {1}</value>
+  </data>
+  <data name="MainVm_ApplyFailed_other" xml:space="preserve">
+    <value>Couldn't apply {0} changes: {1}</value>
   </data>
   <data name="MainVm_TookOver" xml:space="preserve">
     <value>Took over {0} — you manage it here now.</value>
@@ -3114,17 +3170,20 @@
   <data name="MainVm_AcOffline" xml:space="preserve">
     <value>Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.</value>
   </data>
-  <data name="MainVm_FilledVortex" xml:space="preserve">
-    <value>Filled {0} Vortex mod(s) from Nexus.</value>
+  <data name="MainVm_FilledVortex_one" xml:space="preserve">
+    <value>Filled {0} Vortex mod from Nexus.</value>
+  </data>
+  <data name="MainVm_FilledVortex_other" xml:space="preserve">
+    <value>Filled {0} Vortex mods from Nexus.</value>
   </data>
   <data name="MainVm_CfNotResolved" xml:space="preserve">
     <value>Couldn't resolve this game on CurseForge.</value>
   </data>
   <data name="MainVm_CfMatched" xml:space="preserve">
-    <value>Matched {0} of {1} on CurseForge</value>
+    <value>Matched {0} of {1} on CurseForge.</value>
   </data>
-  <data name="MainVm_CfVortexTail" xml:space="preserve">
-    <value>, +{0} from Vortex/Nexus.</value>
+  <data name="MainVm_CfMatchedVortex" xml:space="preserve">
+    <value>Matched {0} of {1} on CurseForge, +{2} from Vortex/Nexus.</value>
   </data>
   <data name="MainVm_NexusNotConnected" xml:space="preserve">
     <value>Nexus isn't connected. Connect your account in Settings → Nexus Mods.</value>
@@ -3178,13 +3237,22 @@
     <value>No .zip/.7z/.rar archives found in that folder.</value>
   </data>
   <data name="MainVm_Backfilled_one" xml:space="preserve">
-    <value>Backfilled {0} mod from {1} Nexus archive(s).</value>
+    <value>Backfilled {0} mod from {1}.</value>
   </data>
   <data name="MainVm_Backfilled_other" xml:space="preserve">
-    <value>Backfilled {0} mods from {1} Nexus archive(s).</value>
+    <value>Backfilled {0} mods from {1}.</value>
   </data>
-  <data name="MainVm_ScannedNoMatches" xml:space="preserve">
-    <value>Scanned {0} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).</value>
+  <data name="MainVm_NexusArchiveCount_one" xml:space="preserve">
+    <value>{0} Nexus archive</value>
+  </data>
+  <data name="MainVm_NexusArchiveCount_other" xml:space="preserve">
+    <value>{0} Nexus archives</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches_one" xml:space="preserve">
+    <value>Scanned {0} archive — no Nexus matches (must be the ORIGINAL Nexus archive for this game).</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches_other" xml:space="preserve">
+    <value>Scanned {0} archives — no Nexus matches (must be the ORIGINAL Nexus archives for this game).</value>
   </data>
   <data name="MainVm_NoIdentifiedToRefresh" xml:space="preserve">
     <value>No Nexus-identified mods to refresh — backfill metadata first.</value>
@@ -3364,46 +3432,42 @@
     <value>Update cancelled.</value>
   </data>
   <data name="MainVm_DropCounts" xml:space="preserve">
-    <value>Updated {0}, added {1}, skipped {2}</value>
+    <value>Updated {0}, added {1}, skipped {2}.</value>
   </data>
-  <data name="MainVm_DropKept" xml:space="preserve">
-    <value>— old versions kept, revert anytime.</value>
-  </data>
+  <data name="MainVm_DropCountsKept" xml:space="preserve"><value>Updated {0}, added {1}, skipped {2} — old versions kept, revert anytime.</value></data>
   <data name="MainVm_DropIdentifiedCf" xml:space="preserve">
-    <value>. Identified {0} on CurseForge</value>
+    <value>Identified {0} on CurseForge.</value>
   </data>
+  <data name="MainVm_DropIdentifiedBoth" xml:space="preserve"><value>Identified {0} on CurseForge, {1} on Nexus.</value></data>
   <data name="MainVm_DropIdentifiedNexus" xml:space="preserve">
-    <value>, {0} on Nexus</value>
+    <value>Identified {0} on Nexus.</value>
   </data>
   <data name="MainVm_SaveNotInstalled" xml:space="preserve">
-    <value>{0}: not installed, nothing was written</value>
+    <value>{0}: not installed, nothing was written.</value>
   </data>
   <data name="MainVm_SaveModWorlds_one" xml:space="preserve">
-    <value>Installed {0} save-mod world</value>
+    <value>Installed {0} save-mod world.</value>
   </data>
   <data name="MainVm_SaveModWorlds_other" xml:space="preserve">
-    <value>Installed {0} save-mod worlds</value>
+    <value>Installed {0} save-mod worlds.</value>
   </data>
   <data name="MainVm_LuaInstalled" xml:space="preserve">
-    <value>Installed {0} into UE4SS Mods</value>
+    <value>Installed {0} into UE4SS Mods.</value>
   </data>
   <data name="MainVm_LuaFailed" xml:space="preserve">
     <value>UE4SS Lua install failed: {0}</value>
   </data>
   <data name="MainVm_LuaManual_one" xml:space="preserve">
-    <value>{1} is a UE4SS Lua mod — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+    <value>{1} is a UE4SS Lua mod — install UE4SS first, or drop into ue4ss\Mods yourself.</value>
   </data>
   <data name="MainVm_LuaManual_other" xml:space="preserve">
-    <value>{1} are UE4SS Lua mods — install UE4SS first, or drop into ue4ss\Mods yourself</value>
+    <value>{1} are UE4SS Lua mods — install UE4SS first, or drop into ue4ss\Mods yourself.</value>
   </data>
   <data name="MainVm_ToolInstalled" xml:space="preserve">
-    <value>Installed {0} as a tool for {1}</value>
+    <value>Installed {0} as a tool for {1}.</value>
   </data>
   <data name="MainVm_ToolFailed" xml:space="preserve">
     <value>Tool install failed: {0}</value>
-  </data>
-  <data name="MainVm_DropCountsLower" xml:space="preserve">
-    <value>updated {0}, added {1}, skipped {2}</value>
   </data>
   <data name="MainVm_ToolClosed" xml:space="preserve">
     <value>{0} closed.</value>
@@ -3430,16 +3494,19 @@
     <value>Couldn't install {0}.</value>
   </data>
   <data name="MainVm_FrameworkSkipped" xml:space="preserve">
-    <value>Skipped {0} install</value>
+    <value>Skipped {0} install.</value>
   </data>
-  <data name="MainVm_FrameworkInstalled" xml:space="preserve">
-    <value>Installed {0} ({1} file(s) to {2})</value>
+  <data name="MainVm_FrameworkInstalled_one" xml:space="preserve">
+    <value>Installed {1} ({0} file to {2}).</value>
+  </data>
+  <data name="MainVm_FrameworkInstalled_other" xml:space="preserve">
+    <value>Installed {1} ({0} files to {2}).</value>
   </data>
   <data name="MainVm_FrameworkInstallError" xml:space="preserve">
     <value>Couldn't install {0}: {1}</value>
   </data>
   <data name="MainVm_ArchiveSkipped" xml:space="preserve">
-    <value>Skipped {0} (looked like a framework)</value>
+    <value>Skipped {0} (looked like a framework).</value>
   </data>
   <data name="MainVm_AlreadyInLibrary" xml:space="preserve">
     <value>{0} is already in your library — switched to it.</value>
@@ -3448,13 +3515,16 @@
     <value>Added {0}.</value>
   </data>
   <data name="MainVm_Rescan_one" xml:space="preserve">
-    <value>Re-scan done — {0} launch option found</value>
+    <value>Re-scan done — {0} launch option found.</value>
   </data>
   <data name="MainVm_Rescan_other" xml:space="preserve">
-    <value>Re-scan done — {0} launch options found</value>
+    <value>Re-scan done — {0} launch options found.</value>
   </data>
-  <data name="MainVm_RescanMe2" xml:space="preserve">
-    <value>, Mod Engine 2 config linked.</value>
+  <data name="MainVm_RescanMe2_one" xml:space="preserve">
+    <value>Re-scan done — {0} launch option found, Mod Engine 2 config linked.</value>
+  </data>
+  <data name="MainVm_RescanMe2_other" xml:space="preserve">
+    <value>Re-scan done — {0} launch options found, Mod Engine 2 config linked.</value>
   </data>
   <data name="MainVm_RescanNone" xml:space="preserve">
     <value>Re-scan done — no mod launchers found.</value>
@@ -3462,8 +3532,11 @@
   <data name="MainVm_GameRemoved" xml:space="preserve">
     <value>Removed game from the launcher.</value>
   </data>
-  <data name="MainVm_MovingData" xml:space="preserve">
-    <value>Moving launcher data: {0} of {1} files.</value>
+  <data name="MainVm_MovingData_one" xml:space="preserve">
+    <value>Moving launcher data: {1} of {0} file.</value>
+  </data>
+  <data name="MainVm_MovingData_other" xml:space="preserve">
+    <value>Moving launcher data: {1} of {0} files.</value>
   </data>
   <data name="MainVm_ModUninstalled" xml:space="preserve">
     <value>Uninstalled {0}.</value>

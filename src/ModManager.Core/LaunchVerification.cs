@@ -73,33 +73,46 @@ public static class LaunchVerification
 
     public static LoaderOutcome For(DateTime launchedUtc, LoaderEvidence evidence)
     {
-        var name = string.IsNullOrWhiteSpace(evidence.Name) ? CoreText.Get("LaunchVerification_ThisLoader") : evidence.Name;
+        // A loader with no name reads "This loader", and each sentence has its own key for that case: a
+        // translator needs the whole sentence, not a noun phrase to splice in.
+        var unnamed = string.IsNullOrWhiteSpace(evidence.Name);
+        var name = unnamed ? CoreText.Get("LaunchVerification_ThisLoader") : evidence.Name;
 
         // Strongest first: loaded in the process. A module that is mapped has run.
         var loaded = evidence.LoadedModules ?? Array.Empty<string>();
         var wanted = evidence.ModuleFileNames ?? Array.Empty<string>();
         var hit = wanted.FirstOrDefault(w => loaded.Any(l => SameFile(l, w) && !Inside(l, evidence.SystemRoot)));
         if (hit is not null)
-            return new LoaderOutcome(name, LoadVerdict.Ran, CoreText.Format("LaunchVerification_Loaded", name, hit));
+            return new LoaderOutcome(name, LoadVerdict.Ran, unnamed
+                ? CoreText.Format("LaunchVerification_LoadedUnnamed", hit)
+                : CoreText.Format("LaunchVerification_Loaded", name, hit));
 
         // Its own log, second. Written since the launch means it ran this time.
         if (evidence.LogWrittenUtc is { } written)
         {
             if (written >= launchedUtc - Tolerance)
-                return new LoaderOutcome(name, LoadVerdict.Ran, CoreText.Format("LaunchVerification_WroteLog", name));
+                return new LoaderOutcome(name, LoadVerdict.Ran, unnamed
+                    ? CoreText.Get("LaunchVerification_WroteLogUnnamed")
+                    : CoreText.Format("LaunchVerification_WroteLog", name));
 
             // A stale log is only evidence when we know it writes one every run. It does.
             return new LoaderOutcome(name, LoadVerdict.DidNotRun,
-                CoreText.Format("LaunchVerification_StaleLog", name, written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture)));
+                unnamed
+                    ? CoreText.Format("LaunchVerification_StaleLogUnnamed", written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture))
+                    : CoreText.Format("LaunchVerification_StaleLog", name, written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture)));
         }
 
         // No log to read. If we DID read the process and it is not there, that is an answer.
         if (loaded.Count > 0 && wanted.Count > 0)
             return new LoaderOutcome(name, LoadVerdict.DidNotRun,
-                CoreText.Format("LaunchVerification_NotAmongOpen", name));
+                unnamed
+                    ? CoreText.Get("LaunchVerification_NotAmongOpenUnnamed")
+                    : CoreText.Format("LaunchVerification_NotAmongOpen", name));
 
         return new LoaderOutcome(name, LoadVerdict.Unknown,
-            CoreText.Format("LaunchVerification_Unknown", name));
+            unnamed
+                ? CoreText.Get("LaunchVerification_UnknownUnnamed")
+                : CoreText.Format("LaunchVerification_Unknown", name));
     }
 
     public static IReadOnlyList<LoaderOutcome> ForAll(DateTime launchedUtc, IEnumerable<LoaderEvidence>? evidence)
@@ -121,7 +134,7 @@ public static class LaunchVerification
         var all = outcomes ?? Array.Empty<LoaderOutcome>();
         var failed = all.Where(o => o.Verdict == LoadVerdict.DidNotRun).ToList();
         if (failed.Count > 0)
-            return CoreText.Format("LaunchVerification_Started", gameName) + " " + string.Join(" ", failed.Select(f => f.Detail));
+            return CoreText.Sentences([CoreText.Format("LaunchVerification_Started", gameName), .. failed.Select(f => f.Detail)]);
 
         var ran = all.Count(o => o.Verdict == LoadVerdict.Ran);
         if (ran > 0 && all.All(o => o.Verdict == LoadVerdict.Ran))

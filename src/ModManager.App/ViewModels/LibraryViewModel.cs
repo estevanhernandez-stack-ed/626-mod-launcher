@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -117,11 +118,11 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
         var delta = DateTime.UtcNow - t;
         if (delta < TimeSpan.Zero) return Loc.Get("Library_RecencyJustNow");
         if (delta.TotalMinutes < 1) return Loc.Get("Library_RecencyJustNow");
-        if (delta.TotalMinutes < 60) return Loc.Format("Library_RecencyMinutes", (int)delta.TotalMinutes);
-        if (delta.TotalHours < 24) return Loc.Format("Library_RecencyHours", (int)delta.TotalHours);
+        if (delta.TotalMinutes < 60) return Loc.Plural("Library_RecencyMinutes", (int)delta.TotalMinutes);
+        if (delta.TotalHours < 24) return Loc.Plural("Library_RecencyHours", (int)delta.TotalHours);
         if (delta.TotalDays < 30) return Loc.Plural("Library_RecencyDays", (int)delta.TotalDays);
-        if (delta.TotalDays < 365) return Loc.Format("Library_RecencyMonths", (int)(delta.TotalDays / 30));
-        return Loc.Format("Library_RecencyYears", (int)(delta.TotalDays / 365));
+        if (delta.TotalDays < 365) return Loc.Plural("Library_RecencyMonths", (int)(delta.TotalDays / 30));
+        return Loc.Plural("Library_RecencyYears", (int)(delta.TotalDays / 365));
     }
 
     // --- Automation identity -----------------------------------------------------------------
@@ -186,7 +187,7 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     public Visibility LoaderVisibility => HasLoaders ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>Comma-joined detected-loader names for the loader chip.</summary>
-    public string LoaderChip => HasLoaders ? string.Join(", ", DetectedLoaders) : "";
+    public string LoaderChip => HasLoaders ? CoreText.List(DetectedLoaders, ListKind.Plain) : "";
 
     /// <summary>The update badge only renders when there's something known AND pending — never "0" and
     /// never for a game that's never had a Nexus refresh. An absent badge honestly means "nothing
@@ -387,8 +388,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         {
             var fixes = _check.LatestResult.QuietApplied;
             if (fixes.Count == 0) return "";
-            return Loc.Plural("Library_CheckFixed", fixes.Count,
-                fixes.Count == 1 ? QuietSentence(fixes[0]) : string.Join(", ", fixes.Select(f => f.GameName)));
+            if (fixes.Count == 1) return Loc.Format("Library_CheckFixedSingle", QuietSentence(fixes[0]));
+            return Loc.Plural("Library_CheckFixed", fixes.Count, CoreText.List(fixes.Select(f => f.GameName), ListKind.Plain));
         }
     }
 
@@ -471,7 +472,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             var outcome = _check.Undo(n.Fix.Id);
             if (outcome.Status != LibraryCheckUndoStatus.Ok) refusals.Add(outcome.Message);
         }
-        _checkUndoMessage = string.Join(" ", refusals);
+        _checkUndoMessage = CoreText.Sentences([.. refusals]);
         RefreshCheck();
         Load();
     }

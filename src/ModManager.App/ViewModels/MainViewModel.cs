@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -204,7 +205,7 @@ public sealed partial class MainViewModel : ObservableObject
             var byName = _presences.Where(p => !p.IsPresent).ToDictionary(p => p.Dep.Name, StringComparer.Ordinal);
             var parts = StripMissingFrameworks.Select(d =>
                 byName.TryGetValue(d.Name, out var presence) ? presence.Describe() : d.Name);
-            return Loc.Format("MainVm_MissingList", string.Join(", ", parts));
+            return Loc.Format("MainVm_MissingList", CoreText.List(parts, ListKind.Plain));
         }
     }
 
@@ -611,13 +612,13 @@ public sealed partial class MainViewModel : ObservableObject
         LoadOrderPrefixBreaks = _loadOrderPrefixBreaks,
         LoadOrderPrefixStuck = _loadOrderPrefixStuck,
         CoopLauncherMissing = CoopLauncherMissing,
-        MpWarning = MpRiskyEnabledCount > 0 ? MpWarningText + "." : null,
+        MpWarning = MpRiskyEnabledCount > 0 ? MpWarningText : null,
         VortexReDeployed = HasReDeployedLocations,
         VortexManaged = HasOwnedLocations,
         // Step 4. A backup was opened on a machine that did not have this game yet, so its contents
         // were held rather than guessed at a path. The game exists now, which is the first moment
         // there is anywhere to put it.
-        HeldBackup = HeldForActiveGame is { } h ? ModManager.Core.Transport.PendingRestore.Describe(h) : null,
+        HeldBackup = HeldForActiveGame is { } h ? ModManager.Core.Transport.PendingRestore.StripDetail(h) : null,
         GameName = _ctx?.Game.GameName,
         // Only this game's verdict: it is computed in the reload, so a game switch reads null until then.
         PatchDay = _ctx is not null && string.Equals(_patchDayVerdictGameId, _ctx.Game.Id, StringComparison.Ordinal)
@@ -824,8 +825,8 @@ public sealed partial class MainViewModel : ObservableObject
             _outsideThemeStatus = null;
             var contrast = ModManager.Core.Themes.ContrastReport(value);
             if (contrast.Count > 0)
-                StatusText = Loc.Format("MainVm_ThemeReadability", value.Name, contrast[0])
-                    + (contrast.Count > 1 ? " " + Loc.Plural("MainVm_ThemeMorePairs", contrast.Count - 1) : "");
+                StatusText = CoreText.Sentences(Loc.Format("MainVm_ThemeReadability", value.Name, contrast[0]),
+                    contrast.Count > 1 ? Loc.Plural("MainVm_ThemeMorePairs", contrast.Count - 1) : "");
         }
         // Inactive-segment foreground uses the resource-backed ThemeInk brush, so its color tracks
         // the theme via ThemeService.Set's in-place mutation. The ACTIVE segment's brush is
@@ -1422,9 +1423,22 @@ public sealed partial class MainViewModel : ObservableObject
 
     private void UpdateStatus() => StatusText = Loc.Format("MainVm_EnabledCount", _allRows.Count(m => m.Enabled), _allRows.Count);
 
+    private static string DropCountsSentence(int updated, int added, int skipped)
+        => updated > 0 ? Loc.Format("MainVm_DropCountsKept", updated, added, skipped) : Loc.Format("MainVm_DropCounts", updated, added, skipped);
+
+    /// <summary>The "Identified N on ..." sentence: one whole key per shape, empty when nothing matched.</summary>
+    private static string DropIdentifiedSentence(int curseForge, int nexus)
+        => (curseForge, nexus) switch
+        {
+            (> 0, > 0) => Loc.Format("MainVm_DropIdentifiedBoth", curseForge, nexus),
+            (> 0, _) => Loc.Format("MainVm_DropIdentifiedCf", curseForge),
+            (_, > 0) => Loc.Format("MainVm_DropIdentifiedNexus", nexus),
+            _ => "",
+        };
+
     /// <summary>Suffix for the post-drop status line when the active game has a missing framework.
-    /// Empty string when nothing's missing. The drop status line gets ". Heads up: this mod needs X
-    /// — get it at &lt;url&gt;." appended so the user sees the gap the moment they drop.</summary>
+    /// Empty string when nothing's missing. The drop status line gets a sentence, "Heads up: this mod needs X
+    /// — get it at &lt;url&gt;.", joined on so the user sees the gap the moment they drop.</summary>
     private string MissingFrameworkDropSuffix()
     {
         // The strip's list, not every framework off disk: a loose DLL dropped on Elden Ring does not need Mod
@@ -1891,10 +1905,10 @@ public sealed partial class MainViewModel : ObservableObject
         if (saved is not null) StatusText = BulkSnapshot.Reassurance(saved);
         // The rest went through; the ones that refused are named, with the reason 626 gave for each.
         if (directRefused.Count > 0)
-            StatusText = (saved is not null ? StatusText + " " : "")
-                + (on
-                    ? Loc.Format("MainVm_BulkRefusedOn", directRefused.Count, string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))))
-                    : Loc.Format("MainVm_BulkRefusedOff", directRefused.Count, string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))));
+            StatusText = CoreText.Sentences(saved is not null ? StatusText : "",
+                on
+                    ? Loc.Format("MainVm_BulkRefusedOn", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))]))
+                    : Loc.Format("MainVm_BulkRefusedOff", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))])));
     }
 
     /// <summary>Save the current enabled set before a bulk operation, and say where it went.
@@ -2214,7 +2228,7 @@ public sealed partial class MainViewModel : ObservableObject
         var done = rows.Count - refused.Count;
         StatusText = refused.Count == 0
             ? Loc.Plural("MainVm_SetAside", done)
-            : Loc.Format("MainVm_SetAsideRefused", done, string.Join(", ", refused.Select(r => r.Name)), refused[0].Error);
+            : Loc.Format("MainVm_SetAsideRefused", done, CoreText.List(refused.Select(r => r.Name), ListKind.Plain), refused[0].Error);
     }
 
     /// <summary>The LAST GOOD offer for <paramref name="ctx"/>, or null unless its last modded launch this session had a
@@ -2245,7 +2259,7 @@ public sealed partial class MainViewModel : ObservableObject
         var done = plan.Count - failed.Count;
         StatusText = failed.Count == 0
             ? Loc.Format("MainVm_BackToSetup", when, Loc.Plural("MainVm_ChangeCount", done))
-            : Loc.Format("MainVm_PartialBack", done, plan.Count, when, string.Join(", ", failed.Select(f => f.Mod.Name)), failed[0].Error);
+            : Loc.Plural("MainVm_PartialBack", plan.Count, done, when, CoreText.List(failed.Select(f => f.Mod.Name), ListKind.Plain), failed[0].Error);
     }
 
     /// <summary>The EDITED chip's action: the edited copy moves to holding (kept, never deleted) and the game's stashed
@@ -2306,7 +2320,7 @@ public sealed partial class MainViewModel : ObservableObject
             var outcome = await ModToggle.SetEnabledWithOutcomeAsync(_ctx, mod, true);
             await ReloadModsAsync();
             StatusText = PluginsTxtWriteCheck.Redirected(_ctx) ? PluginsTxtWriteCheck.RedirectedMessage
-                : outcome.Applied ? Loc.Format("MainVm_TurnedOn", master) : Loc.Format("MainVm_TurnOnFailed", master, outcome.Reason?.TrimEnd('.'));
+                : outcome.Applied ? Loc.Format("MainVm_TurnedOn", master) : Loc.Format("MainVm_TurnOnFailed", master, outcome.Reason);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -2352,8 +2366,8 @@ public sealed partial class MainViewModel : ObservableObject
         {
             // What did land is real; the list must show it before the dialog reports the rest.
             await ReloadModsAsync();
-            throw new IOException(Loc.Format("MainVm_ApplyFailed", failed.Count,
-                string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))));
+            throw new IOException(Loc.Plural("MainVm_ApplyFailed", failed.Count,
+                CoreText.List(failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)), ListKind.Clauses)));
         }
         return true;
     }
@@ -2818,12 +2832,12 @@ public sealed partial class MainViewModel : ObservableObject
             var r = await VanillaLaunch.StepAsideAsync(_ctx.DataDir, BuildVanillaOps());
             if (!r.Success)
             {
-                StatusText = Loc.Format("MainVm_VanillaFailed", r.Error) + CopiedNote();
+                StatusText = CoreText.Sentences(Loc.Format("MainVm_VanillaFailed", r.Error), CopiedNote());
                 return;
             }
             afterStepAside?.Invoke();   // Patch Day records its choice before the reload draws the strip
             await ReloadModsAsync();
-            StatusText = Loc.Get("MainVm_VanillaLaunching") + CopiedDoneNote();
+            StatusText = CoreText.Sentences(Loc.Get("MainVm_VanillaLaunching"), CopiedDoneNote());
             var target = EffectiveLaunchTarget;
             if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
             else LaunchWithNoTarget(sayLaunched: false);
@@ -2871,10 +2885,10 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var r = await VanillaLaunch.RestoreAsync(_ctx.DataDir, BuildVanillaOps());
-            if (!r.Success) { StatusText = Loc.Format("MainVm_RestoreFailed", r.Error) + CopiedNote(); return; }
+            if (!r.Success) { StatusText = CoreText.Sentences(Loc.Format("MainVm_RestoreFailed", r.Error), CopiedNote()); return; }
             afterRestore?.Invoke();
             await ReloadModsAsync();
-            StatusText = Loc.Get("MainVm_ModdedLaunching") + CopiedDoneNote();
+            StatusText = CoreText.Sentences(Loc.Get("MainVm_ModdedLaunching"), CopiedDoneNote());
             var target = EffectiveLaunchTarget;
             if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
             else LaunchWithNoTarget(sayLaunched: false);
@@ -2888,11 +2902,11 @@ public sealed partial class MainViewModel : ObservableObject
 
     // After a successful copy the launch status replaces the "Copied…" line, so it carries the undo pointer along.
     private string CopiedDoneNote() => _lastSaveOfferSnapshot is { } snap
-        ? " " + Loc.Format("MainVm_SaveCopiedUndo", snap)
+        ? Loc.Format("MainVm_SaveCopiedUndo", snap)
         : "";
 
     private string CopiedNote() => _lastSaveOfferSnapshot is { } snap
-        ? " " + Loc.Format("MainVm_SaveAlreadyCopiedUndo", snap)
+        ? Loc.Format("MainVm_SaveAlreadyCopiedUndo", snap)
         : "";
 
     /// <summary>
@@ -3046,8 +3060,9 @@ public sealed partial class MainViewModel : ObservableObject
             }
             await ReloadModsAsync();
             StatusText = r.GameId is null
-                ? (vtx > 0 ? Loc.Format("MainVm_FilledVortex", vtx) : Loc.Get("MainVm_CfNotResolved"))
-                : Loc.Format("MainVm_CfMatched", r.Matched, r.Total) + (vtx > 0 ? Loc.Format("MainVm_CfVortexTail", vtx) : ".");
+                ? (vtx > 0 ? Loc.Plural("MainVm_FilledVortex", vtx) : Loc.Get("MainVm_CfNotResolved"))
+                : vtx > 0 ? Loc.Format("MainVm_CfMatchedVortex", r.Matched, r.Total, vtx)
+                : Loc.Format("MainVm_CfMatched", r.Matched, r.Total);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -3432,8 +3447,8 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var n = (await Scanner.Md5IdentifyArchivesAsync(_ctx, source, archives)).Matched;
             await RefreshThenSayAsync(n > 0
-                ? Loc.Plural("MainVm_Backfilled", n, archives.Count)
-                : Loc.Format("MainVm_ScannedNoMatches", archives.Count));
+                ? Loc.Plural("MainVm_Backfilled", n, Loc.Plural("MainVm_NexusArchiveCount", archives.Count))
+                : Loc.Plural("MainVm_ScannedNoMatches", archives.Count));
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -4679,7 +4694,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Reload first, or its enabled count replaces this outcome as soon as it is shown.
             if (frameworkOutcome.AnyInstalled) await ReloadModsAsync();
             if (frameworkOutcome.StatusParts.Count > 0)
-                StatusText = string.Join(". ", frameworkOutcome.StatusParts) + ".";
+                StatusText = CoreText.Sentences([.. frameworkOutcome.StatusParts]);
             return;
         }
 
@@ -4722,11 +4737,8 @@ public sealed partial class MainViewModel : ObservableObject
                     if (identified > 0 || nexusIdentified > 0) await ReloadModsAsync();
                 }
 
-                StatusText = Loc.Format("MainVm_DropCounts", r.Updated.Count, r.Added.Count, r.Skipped.Count)
-                    + (r.Updated.Count > 0 ? " " + Loc.Get("MainVm_DropKept") : ".")
-                    + (identified > 0 ? Loc.Format("MainVm_DropIdentifiedCf", identified) : "")
-                    + (nexusIdentified > 0 ? Loc.Format("MainVm_DropIdentifiedNexus", nexusIdentified) : "")
-                    + MissingFrameworkDropSuffix();
+                StatusText = CoreText.Sentences(DropCountsSentence(r.Updated.Count, r.Added.Count, r.Skipped.Count),
+                    DropIdentifiedSentence(identified, nexusIdentified), MissingFrameworkDropSuffix());
             }
             catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
             finally { IsBusy = false; }
@@ -4791,8 +4803,8 @@ public sealed partial class MainViewModel : ObservableObject
                 {
                     if (v.Outcome == SaveModDropOutcome.Installed) { savedCount++; remaining.Remove(v.SourcePath); }
                     else if (v.Outcome is SaveModDropOutcome.Failed or SaveModDropOutcome.AlreadyInstalled or SaveModDropOutcome.WorldExists)
-                    // A save-mod reason is a sentence; the line joins its parts with ". ", so its own period would print "..".
-                    { saveSkipReasons.Add(Loc.Format("MainVm_NameError", Path.GetFileName(v.SourcePath), v.Reason?.TrimEnd('.'))); remaining.Remove(v.SourcePath); }
+                    // A save-mod reason is a whole sentence ending in a period, so the line joins it as is.
+                    { saveSkipReasons.Add(Loc.Format("MainVm_NameError", Path.GetFileName(v.SourcePath), v.Reason)); remaining.Remove(v.SourcePath); }
                 }
             }
 
@@ -4894,22 +4906,20 @@ public sealed partial class MainViewModel : ObservableObject
             if (savedCount > 0) statusParts.Add(Loc.Plural("MainVm_SaveModWorlds", savedCount));
             foreach (var reason in saveSkipReasons) statusParts.Add(reason);
             if (luaInstalled.Count > 0)
-                statusParts.Add(Loc.Format("MainVm_LuaInstalled", string.Join(", ", luaInstalled)));
+                statusParts.Add(Loc.Format("MainVm_LuaInstalled", CoreText.List(luaInstalled, ListKind.Plain)));
             foreach (var fail in luaFailures) statusParts.Add(Loc.Format("MainVm_LuaFailed", fail));
             if (luaNeedsManual.Count > 0)
-                statusParts.Add(Loc.Plural("MainVm_LuaManual", luaNeedsManual.Count, string.Join(", ", luaNeedsManual)));
+                statusParts.Add(Loc.Plural("MainVm_LuaManual", luaNeedsManual.Count, CoreText.List(luaNeedsManual, ListKind.Plain)));
             foreach (var t in installedTools)
                 statusParts.Add(Loc.Format("MainVm_ToolInstalled", t.DisplayName, _ctx.Game.GameName));
             foreach (var fail in toolFailures) statusParts.Add(Loc.Format("MainVm_ToolFailed", fail));
-            statusParts.Add(Loc.Format("MainVm_DropCountsLower", r.Updated.Count, r.Added.Count, r.Skipped.Count));
+            statusParts.Add(DropCountsSentence(r.Updated.Count, r.Added.Count, r.Skipped.Count));
+            statusParts.Add(DropIdentifiedSentence(identified, nexusIdentified));
+            statusParts.Add(MissingFrameworkDropSuffix());
             // Reload first: it resets the status line to the enabled count, which would replace this
             // drop's outcome the moment it was shown (the direct-inject branch already reloads first).
             await ReloadModsAsync();
-            StatusText = string.Join(". ", statusParts)
-                + (r.Updated.Count > 0 ? " " + Loc.Get("MainVm_DropKept") : "")
-                + (identified > 0 ? Loc.Format("MainVm_DropIdentifiedCf", identified) : "")
-                + (nexusIdentified > 0 ? Loc.Format("MainVm_DropIdentifiedNexus", nexusIdentified) : "")
-                + MissingFrameworkDropSuffix();
+            StatusText = CoreText.Sentences([.. statusParts]);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -5061,7 +5071,7 @@ public sealed partial class MainViewModel : ObservableObject
                     var r = FrameworkInstaller.Install(src, fw, _ctx.GameRoot, _ctx.DataDir, relPaths);
                     // Report the real install location, not a hardcoded "game root" — UE4SS lands under
                     // <project>/Binaries/Win64, and saying "game root" there is a lie.
-                    statusParts.Add(Loc.Format("MainVm_FrameworkInstalled", fw.DisplayName, r.InstalledFiles.Count, r.InstallPath));
+                    statusParts.Add(Loc.Plural("MainVm_FrameworkInstalled", r.InstalledFiles.Count, fw.DisplayName, r.InstallPath));
                     anyInstalled = true;
                 }
                 catch (Exception ex)
@@ -5160,10 +5170,9 @@ public sealed partial class MainViewModel : ObservableObject
             var g = _svc.Redetect(ActiveGame.Id);
             await ReloadModsAsync();
             var found = g?.LaunchTargets.Count ?? 0;
-            StatusText = found > 0
-                ? Loc.Plural("MainVm_Rescan", found)
-                + (g!.ModEngineConfig is not null ? Loc.Get("MainVm_RescanMe2") : ".")
-                : Loc.Get("MainVm_RescanNone");
+            StatusText = found == 0 ? Loc.Get("MainVm_RescanNone")
+                : g!.ModEngineConfig is not null ? Loc.Plural("MainVm_RescanMe2", found)
+                : Loc.Plural("MainVm_Rescan", found);
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -5206,7 +5215,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Per-file ticks, no Stop: a data-dir move must not be interruptible mid-flight, and the
             // staging-then-swap design is exactly what makes that safe.
             var progress = new Progress<(int Copied, int Total)>(p =>
-                AmbientStatus(Loc.Format("MainVm_MovingData", p.Copied, p.Total)));
+                AmbientStatus(Loc.Plural("MainVm_MovingData", p.Total, p.Copied)));
 
             var outcome = await repair.SaveAsync(stored, proposed, moveDataDir, progress);
             // Reload FIRST, answer SECOND. LoadAsync ends in UpdateStatus, which assigns StatusText

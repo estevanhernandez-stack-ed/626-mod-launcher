@@ -46,7 +46,9 @@ public static class LoaderIdentity
         var p = Clean(product);
         if (p.Length == 0) return CoreText.Format("LoaderIdentity_Label_Unknown", name);
         var v = Clean(version);
-        return v.Length == 0 ? $"{name} — {p}" : $"{name} — {p} {v}";
+        return v.Length == 0
+            ? CoreText.Format("LoaderIdentity_LabelProduct", name, p)
+            : CoreText.Format("LoaderIdentity_LabelProductVersion", name, p, v);
     }
 
     /// <summary>What disabling it costs, in a sentence. A product we recognise gets the real answer; a
@@ -60,9 +62,7 @@ public static class LoaderIdentity
 
         var match = Known.FirstOrDefault(k => p.Contains(k.Product, StringComparison.OrdinalIgnoreCase));
         var head = CoreText.Format("LoaderIdentity_IsProduct", fileName, p);
-        return match.Product is null
-            ? head + " " + CoreText.Get("LoaderIdentity_NoGuess")
-            : head + " " + match.Consequence();
+        return CoreText.Sentences(head, match.Product is null ? CoreText.Get("LoaderIdentity_NoGuess") : match.Consequence());
     }
 
     /// <summary>What a DLL says about itself, from its version resource. Empty for a file that

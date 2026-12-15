@@ -66,10 +66,10 @@ public class ErrorRemedyTests
     }
 
     [Fact]
-    public void Unpunctuated_unknown_message_gets_a_period()
+    public void An_unpunctuated_unknown_message_is_shown_as_it_is()
     {
         var msg = ErrorRemedy.Describe(new InvalidOperationException("Something odd"));
-        Assert.Contains("Something odd. If it keeps happening", msg);
+        Assert.Contains("Something odd If it keeps happening", msg);
     }
 
     [Fact]

@@ -211,16 +211,15 @@ public static class ModListing
         var head = CoreText.Get("ModListing_LibraryHead");
         var tail = state switch
         {
-            LibraryState.InUse when enabled.Count == 1 => CoreText.Format("ModListing_LibraryInUseOne", enabled[0]),
-            LibraryState.InUse => CoreText.Plural("ModListing_LibraryInUse", enabled.Count, string.Join(", ", enabled)),
+            LibraryState.InUse => CoreText.Plural("ModListing_LibraryInUse", enabled.Count, CoreText.List(enabled, ListKind.Plain)),
             LibraryState.Idle => CoreText.Format("ModListing_LibraryIdle", Names(dependents)),
             _ => CoreText.Get("ModListing_LibraryUnknown"),
         };
-        return head + " " + tail;
+        return CoreText.Sentences(head, tail);
     }
 
     private static string Names(IReadOnlyList<string> xs)
-        => xs.Count == 1 ? xs[0] : string.Join(", ", xs);
+        => CoreText.List(xs, ListKind.Plain);
 
     /// <summary>Mod keys currently stepped aside. A disabled mod's files are in the holding folder, so
     /// without this a disabled PAIRED mod looks like an orphan folder and gets called a library.</summary>

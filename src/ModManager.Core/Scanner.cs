@@ -385,9 +385,10 @@ public static class Scanner
         return new FolderPosture(ownership, owner, isUe4ss, posture);
     }
 
-    // The name a status line gives the tool holding a folder.
-    internal static string ToolName(OwnerTool? owner, string? declared)
-        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? CoreText.Get("LoadOrder_AnotherTool") : declared };
+    // The name a status line gives the tool holding a folder, or "" when nothing names it: the sentence that
+    // reads "another tool" has its own whole key, so no noun phrase is spliced in.
+    internal static string OwnerLabel(OwnerTool? owner, string? declared)
+        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => declared ?? "" };
 
     public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
 
@@ -1056,7 +1057,7 @@ public static class Scanner
             // One whole sentence per branch, so the key the exception carries holds all of it. Each list of names stays
             // joined in code. Two lists can differ in number inside one sentence, so a sentence that holds both picks its
             // family by the extras' form and lets the stranded count choose within it.
-            static string Quoted(List<string> items) => string.Join(", ", items.Select(f => $"\"{f}\""));
+            static object Quoted(List<string> items) => CoreTextArg.ListOf(items.Select(f => $"\"{f}\""), ListKind.Plain);
             var extrasName = Quoted(strandedExtras);
             var msg = CoreTextArg.MessageOf(e);
             throw stuckExtra is null
@@ -1443,7 +1444,7 @@ public static class Scanner
             throw stuck.Count == 0
                 ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, msg], e)
                 : CoreInvalidOperationException.Plural("Scanner_EnableFailedStuck", stuck.Count,
-                    [name, msg, string.Join(", ", stuck.Select(s => $"\"{s}\""))], e);
+                    [name, msg, CoreTextArg.ListOf(stuck.Select(s => $"\"{s}\""), ListKind.Plain)], e);
         }
 
         // All live/mirror copies succeeded — now tear down the holding folder.
@@ -1723,7 +1724,7 @@ public static class Scanner
             // keeps its names; one the owned mirror has no copy of has nothing to desync. Same rule undo uses.
             if (OwnedMirrorHolding(loc, m.Files, c) is { } tool)
             {
-                leftAlone.Add((key, CoreText.Format("LoadOrder_MirrorManaged", tool)));
+                leftAlone.Add((key, LoadOrderUndoItem.MirrorManagedClause(tool)));
                 index++;
                 continue;
             }
@@ -1770,7 +1771,7 @@ public static class Scanner
         {
             if (!names.Any(f => File.Exists(Path.Combine(mp, f)))) continue;
             var folder = PostureOf(loc, mp, c);
-            if (folder.HandsOff) return ToolName(folder.Owner, loc.Managed);
+            if (folder.HandsOff) return OwnerLabel(folder.Owner, loc.Managed);
         }
         return null;
     }
@@ -1782,7 +1783,7 @@ public static class Scanner
         var msg = CoreTextArg.MessageOf(e, trimPeriod: true);
         return stranded.Count == 0
             ? CoreText.Format("LoadOrder_RenameFailed", from, msg)
-            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, string.Join(", ", stranded));
+            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, CoreText.List(stranded, ListKind.Plain));
     }
 
     /// <summary>
@@ -1953,8 +1954,8 @@ public static class Scanner
     {
         var failed = await ApplyProfilePlanAsync(ProfilePlan(name, c), c);
         if (failed.Count > 0)
-            throw new CoreIOException("Scanner_ProfileApplyFailed",
-                [failed.Count, string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))]);
+            throw CoreIOException.Plural("Scanner_ProfileApplyFailed", failed.Count,
+                [CoreTextArg.ListOf(failed.Select(f => $"{f.Mod.Name}: {f.Error}"), ListKind.Clauses)]);
     }
 
     /// <summary>

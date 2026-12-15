@@ -135,7 +135,7 @@ public sealed partial class ToolsPanel : UserControl
                 // them, because the launcher had installed over an existing copy and its snapshot put
                 // that copy back. Correct behaviour, wrong sentence - a user who reads "delete 19" and
                 // then finds 18 still there concludes it failed. Say what it actually does.
-                Text = Loc.Format("Tools_RemoveBody", m.DisplayName, m.InstalledFiles.Count, m.InstallPath),
+                Text = Loc.Plural("Tools_RemoveBody", m.InstalledFiles.Count, m.DisplayName, m.InstallPath),
                 TextWrapping = TextWrapping.Wrap,
             },
             PrimaryButtonText = Loc.Get("Tools_RemoveIt"),

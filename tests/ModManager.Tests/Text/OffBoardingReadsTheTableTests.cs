@@ -66,10 +66,10 @@ public class OffBoardingReadsTheTableTests
         var first = Head(off, active, items > 0)
             + (moved == 0 ? "" : $", and moved {moved} other file{(moved == 1 ? "" : "s")} from the mod folders into your restore point")
             + ".";
-        var expected = "[" + first + "]"
-            + (items == 0 ? "" : items == 1 ? " [1 item 626 can't tell from the game's own files is still in place.]"
-                : $" [{items} items 626 can't tell from the game's own files are still in place.]")
-            + " [" + Tail + "]";
+        var expected = PseudoText.Sentences("[" + first + "]",
+            items == 0 ? "" : items == 1 ? "[1 item 626 can't tell from the game's own files is still in place.]"
+                : $"[{items} items 626 can't tell from the game's own files are still in place.]",
+            "[" + Tail + "]");
 
         Assert.Equal(expected, OffBoardingHydrator.WhatHappened(Counted(off, active, items, moved)));
     }
@@ -190,7 +190,7 @@ public class OffBoardingReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var one = Sheet(Bare() with { SaveBackupCount = 1, TurnedOffCount = 1, CopiedToRestorePoint = 1, RemainderMoved = 1 });
-        Assert.Contains("  [Plus 1 save backup the launcher made are preserved in your restore point.]\n", one);
+        Assert.Contains("  [Plus 1 save backup the launcher made is preserved in your restore point.]\n", one);
         Assert.Contains("  [626 turned off 1 mod.]\n  [1 held in its data folder:]\n", one);
         Assert.Contains("  [A copy of it is saved in your restore point too, so restoring works from that folder or, if it's gone, from the restore point.]\n", one);
         Assert.Contains("  [Restoring this setup turns exactly that 1 back on.]\n", one);

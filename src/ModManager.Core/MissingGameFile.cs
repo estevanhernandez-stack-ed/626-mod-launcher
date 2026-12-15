@@ -35,14 +35,14 @@ public static class MissingGameFile
                     if (File.Exists(slot) || Directory.Exists(slot)) continue;
                     var name = Path.GetFileName(entry);
                     var (original, older) = DirectInject.KeptOriginal(folder, entry);
-                    var missing = CoreText.Format("MissingGameFile_Missing", name) + " ";
+                    var missing = CoreText.Format("MissingGameFile_Missing", name);
                     if (original is not null && !older)
-                        return new MissingGameFileOffer(entry, held.Name, missing
-                            + CoreText.Format("MissingGameFile_PutBack", held.Name, held.Name),
+                        return new MissingGameFileOffer(entry, held.Name,
+                            CoreText.Sentences(missing, CoreText.Format("MissingGameFile_PutBack", held.Name, held.Name)),
                             ActionText);
                     // No usable copy can also follow a current turn-off whose stash was gone, so no build is blamed here.
-                    fallback ??= new MissingGameFileOffer(entry, held.Name, missing
-                        + (original is not null
+                    fallback ??= new MissingGameFileOffer(entry, held.Name,
+                        CoreText.Sentences(missing, original is not null
                             ? CoreText.Format("MissingGameFile_OlderCopy", held.Name)
                             : CoreText.Format("MissingGameFile_NoCopy", held.Name)),
                         null);

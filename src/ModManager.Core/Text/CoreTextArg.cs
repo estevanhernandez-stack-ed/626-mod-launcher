@@ -10,6 +10,19 @@ public static class CoreTextArg
     /// <see cref="CoreTextLog.English"/>, so a keyed inner failure never leaves German inside an English record.</summary>
     public static object MessageOf(Exception e, bool trimPeriod = false) => new EmbeddedMessage(e, trimPeriod);
 
+    /// <summary>A list of names embedded in a sentence an exception keeps as key and arguments. Shown, it is
+    /// <see cref="CoreText.List"/> in the person's language. Composed in English for a log or a file on disk, it is
+    /// <see cref="CoreText.ListInvariant"/>, so a list read from a German table never leaves German inside an English record.</summary>
+    public static object ListOf(IEnumerable<string> items, ListKind kind = ListKind.And) => new EmbeddedList([.. items], kind);
+
+    private sealed class EmbeddedList(IReadOnlyList<string> items, ListKind kind) : IFormattable
+    {
+        public string ToString(string? format, IFormatProvider? provider)
+            => provider is EnglishFormat ? CoreText.ListInvariant(items, kind) : CoreText.List(items, kind);
+
+        public override string ToString() => CoreText.List(items, kind);
+    }
+
     private sealed class EmbeddedMessage(Exception inner, bool trimPeriod) : IFormattable
     {
         public string ToString(string? format, IFormatProvider? provider)

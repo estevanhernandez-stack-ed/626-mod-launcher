@@ -71,7 +71,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("managed by another tool", outcome.Reason);
+        Assert.Equal("managed by another tool.", outcome.Reason);
     }
 
     [Fact]
@@ -81,7 +81,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("no readable disabled metadata", outcome.Reason);
+        Assert.Equal("no readable disabled metadata.", outcome.Reason);
     }
 
     [Fact]
@@ -95,7 +95,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("no readable disabled metadata", outcome.Reason);
+        Assert.Equal("no readable disabled metadata.", outcome.Reason);
     }
 
     [Fact]
@@ -109,7 +109,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("empty disabled metadata", outcome.Reason);
+        Assert.Equal("empty disabled metadata.", outcome.Reason);
     }
 
     [Fact]
@@ -123,7 +123,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("target folder now owned by another tool", outcome.Reason);
+        Assert.Equal("target folder now owned by another tool.", outcome.Reason);
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public class ScannerClauseTextTests : IDisposable
 
         Assert.False(outcome.Enabled);
         Assert.True(outcome.Skipped);
-        Assert.Equal("target folder now owned by another tool", outcome.Reason);
+        Assert.Equal("target folder now owned by another tool.", outcome.Reason);
     }
 
     [Fact]
@@ -249,17 +249,17 @@ public class ScannerClauseTextTests : IDisposable
 
         Put("archive/pc/mod/__folder_managed_by_vortex", "");
         var managed = await Scanner.EnableModWithOutcomeAsync("CoolMod", Ctx());
-        Assert.Equal("[managed by another tool]", managed.Reason);
+        Assert.Equal("[managed by another tool.]", managed.Reason);
         File.Delete(Path.Combine(GameRoot, "archive/pc/mod/__folder_managed_by_vortex"));
 
         var c = Ctx();
-        Assert.Equal("[no readable disabled metadata]", (await Scanner.EnableModWithOutcomeAsync("NeverHeld", c)).Reason);
+        Assert.Equal("[no readable disabled metadata.]", (await Scanner.EnableModWithOutcomeAsync("NeverHeld", c)).Reason);
 
         await Scanner.DisableModAsync("CoolMod", c);
         File.WriteAllText(MetaPath(c), "{ nope");
-        Assert.Equal("[no readable disabled metadata]", (await Scanner.EnableModWithOutcomeAsync("CoolMod", c)).Reason);
+        Assert.Equal("[no readable disabled metadata.]", (await Scanner.EnableModWithOutcomeAsync("CoolMod", c)).Reason);
         File.WriteAllText(MetaPath(c), "null");
-        Assert.Equal("[empty disabled metadata]", (await Scanner.EnableModWithOutcomeAsync("CoolMod", c)).Reason);
+        Assert.Equal("[empty disabled metadata.]", (await Scanner.EnableModWithOutcomeAsync("CoolMod", c)).Reason);
     }
 
     [Fact]
@@ -273,7 +273,7 @@ public class ScannerClauseTextTests : IDisposable
         Put("r6/tweaks/__folder_managed_by_vortex", "");
         var owned = await Scanner.EnableModWithOutcomeAsync("CoolMod", c);
         Assert.True(owned.Skipped);
-        Assert.Equal("[target folder now owned by another tool]", owned.Reason);
+        Assert.Equal("[target folder now owned by another tool.]", owned.Reason);
         File.Delete(Path.Combine(GameRoot, "r6/tweaks/__folder_managed_by_vortex"));
 
         var stray = Path.Combine(HeldTrees, "r6", "old", "CoolMod.txt");
@@ -293,7 +293,7 @@ public class ScannerClauseTextTests : IDisposable
         var e = new IOException("The file is in use.");
 
         Assert.Equal("[couldn't rename A.pak: The file is in use]", Scanner.RenameFailedClause("A.pak", e, []));
-        Assert.Equal("[couldn't rename A.pak: The file is in use; and couldn't put back x, y]",
+        Assert.Equal("[couldn't rename A.pak: The file is in use; and couldn't put back " + PseudoText.Plain("x", "y") + "]",
             Scanner.RenameFailedClause("A.pak", e, ["x", "y"]));
     }
 }

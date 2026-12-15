@@ -22,7 +22,7 @@ namespace ModManager.Tests.Text;
 /// fresh GUID); EldenRingSave.VerifyPostWrite's "file is too small", the nine "{stat} mismatch" lines and the
 /// "unexpected byte drift" line (the file it re-reads is the one it just wrote whole, with its checksums recomputed);
 /// the three "Restore verify failed copying" IOExceptions in RestorePointEngine (a copy whose size differs from its
-/// source); "1 bytes" in the Palworld budget sentence (a one-byte name never meets a world with room for fewer).</para>
+/// source); the Palworld budget sentence at 1 byte now reads "1 byte" (L6 Task 5).</para>
 /// </summary>
 public class SavesEnglishPinsTests
 {
@@ -245,13 +245,13 @@ public class SavesEnglishPinsTests
     }
 
     [Fact]
-    public void Palworld_a_one_byte_name_over_a_zero_byte_budget_reads_1_bytes()
+    public void Palworld_a_one_byte_name_over_a_zero_byte_budget_reads_1_byte()
     {
         var dir = PalworldMetaFixture.World("pin-pal-one-", "", 0);
 
         var ex = Assert.ThrowsAny<InvalidOperationException>(() => PalworldWorldName.Write(dir, "A"));
 
-        Assert.Equal("That name is 1 bytes and this world has room for 0. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.", ex.Message);
+        Assert.Equal("That name is 1 byte and this world has room for 0. Palworld stores the name in a fixed space inside the save, so a new one has to fit it.", ex.Message);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -440,7 +440,7 @@ public class SavesEnglishPinsTests
 
         var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => Bnd4Reader.GetByName(entries, "USER_DATA011"));
 
-        Assert.Equal("BND4 entry 'USER_DATA011' not found. Found entries: A, BB", ex.Message);
+        Assert.Equal("BND4 entry 'USER_DATA011' not found. Found entries: A, BB.", ex.Message);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -464,7 +464,7 @@ public class SavesEnglishPinsTests
         var ex = Assert.ThrowsAny<CoreInvalidDataException>(() => EldenRingSave.ResolveSaveHeaderStart(entries));
 
         Assert.Equal("BND4 entry for the save-header section not found. Tried 'USER_DATA010' (current ER) and 'USER_DATA011' (pre-DLC / fixture). "
-            + "Found entries: USER_DATA000, OTHER", ex.Message);
+            + "Found entries: USER_DATA000, OTHER.", ex.Message);
     }
 
     [Fact]

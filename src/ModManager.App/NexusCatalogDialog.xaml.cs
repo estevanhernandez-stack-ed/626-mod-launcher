@@ -30,14 +30,15 @@ public sealed partial class NexusCatalogDialog : ContentDialog
     }
 
     private readonly MainViewModel _vm;
-    private readonly string _gameName;
+    // Null when the game has no name: each sentence then has its own whole key, never "this game" spliced in.
+    private readonly string? _gameName;
 
-    public NexusCatalogDialog(MainViewModel vm, string gameName)
+    public NexusCatalogDialog(MainViewModel vm, string? gameName)
     {
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
         _vm = vm;
-        _gameName = string.IsNullOrWhiteSpace(gameName) ? Loc.Get("NexusCatalog_ThisGame") : gameName;
+        _gameName = string.IsNullOrWhiteSpace(gameName) ? null : gameName;
         ShowInitial();
         // Auto-load the default (most-endorsed) listing on open — a catalog opens populated, not empty.
         // QueryBox is empty at open, so RunSearchAsync fires a blank query = the listing.
@@ -79,7 +80,7 @@ public sealed partial class NexusCatalogDialog : ContentDialog
         {
             ResultsList.ItemsSource = null;
             StatusLabel.Text = query.Length == 0
-                ? Loc.Format("NexusCatalog_NoMods", _gameName)
+                ? (_gameName is null ? Loc.Get("NexusCatalog_NoModsThisGame") : Loc.Format("NexusCatalog_NoMods", _gameName))
                 : Loc.Format("NexusCatalog_NoResults", query);
             StatusLabel.Visibility = Visibility.Visible;
             return;
@@ -92,14 +93,15 @@ public sealed partial class NexusCatalogDialog : ContentDialog
     private void ShowInitial()
     {
         ResultsList.ItemsSource = null;
-        StatusLabel.Text = Loc.Format("NexusCatalog_Initial", _gameName);
+        StatusLabel.Text = _gameName is null ? Loc.Get("NexusCatalog_InitialThisGame") : Loc.Format("NexusCatalog_Initial", _gameName);
         StatusLabel.Visibility = Visibility.Visible;
     }
 
     private void ShowLoading(string query)
     {
         ResultsList.ItemsSource = null;
-        StatusLabel.Text = query.Length == 0 ? Loc.Format("NexusCatalog_Loading", _gameName) : Loc.Get("NexusCatalog_Searching");
+        StatusLabel.Text = query.Length > 0 ? Loc.Get("NexusCatalog_Searching")
+            : _gameName is null ? Loc.Get("NexusCatalog_LoadingThisGame") : Loc.Format("NexusCatalog_Loading", _gameName);
         StatusLabel.Visibility = Visibility.Visible;
     }
 

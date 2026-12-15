@@ -36,12 +36,5 @@ public static class SaveFolderSummary
 
     /// <summary>Byte size for human eyes. Lives here so the App and any confirm copy share ONE
     /// formatter — the saves panel briefly had two, and they disagreed above a gigabyte.</summary>
-    public static string Human(long bytes) => bytes switch
-    {
-        < 0 => "0 B",
-        < 1024 => $"{bytes} B",
-        < 1024L * 1024 => $"{bytes / 1024.0:0.#} KB",
-        < 1024L * 1024 * 1024 => $"{bytes / 1024.0 / 1024:0.#} MB",
-        _ => $"{bytes / 1024.0 / 1024 / 1024:0.#} GB",
-    };
+    public static string Human(long bytes) => SizeText.Human(bytes);
 }

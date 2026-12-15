@@ -164,8 +164,8 @@ public class SafeClearReadsTheTableTests : IDisposable
         var calls = 0;
         orch.BeforeManifestRewriteForTests = () => { if (++calls == 1) throw new IOException("injected: manifest locked"); };
         var r = await Clear(orch);
-        Assert.Contains("[Pak Game: the restore point's record of the copied mods couldn't be saved (injected: manifest locked).] "
-            + $"[They are still held in {g.DataDir}; keep that folder until you restore.]", r.Warnings);
+        Assert.Contains("[[Pak Game: the restore point's record of the copied mods couldn't be saved (injected: manifest locked).] "
+            + $"[They are still held in {g.DataDir}; keep that folder until you restore.]]", r.Warnings);
     }
 
     [Fact]
@@ -195,8 +195,8 @@ public class SafeClearReadsTheTableTests : IDisposable
         };
         var r = await Clear(Make(new Provider([g])));
         var w = Assert.Single(r.Warnings);
-        Assert.StartsWith("[Dot Game: the turned-off mods couldn't be copied into the restore point (", w);
-        Assert.EndsWith($").] [They are still held in {g.DataDir}; keep that folder until you restore.]", w);
+        Assert.StartsWith("[[Dot Game: the turned-off mods couldn't be copied into the restore point (", w);
+        Assert.EndsWith($").] [They are still held in {g.DataDir}; keep that folder until you restore.]]", w);
     }
 
     [Fact]
@@ -206,16 +206,16 @@ public class SafeClearReadsTheTableTests : IDisposable
         Put(Path.Combine(g.GameRoot, "mods", "loose.txt"), "LOOSE");
         RestorePointEngine.BeforeRemainderMoveForTests = src => { if (src.EndsWith("loose.txt")) File.Delete(src); };
         var r = await Clear(Make(new Provider([g])));
-        Assert.Contains(r.Warnings, w => w.StartsWith("[Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, e.g. mods\\loose.txt (")
+        Assert.Contains(r.Warnings, w => w.StartsWith("[Pak Game: 1 file in the mod folders couldn't be moved and is still in place, e.g. mods\\loose.txt (")
             && w.EndsWith(").]"));
     }
 
     [Fact]
     public void The_files_stayed_family_picks_its_form_from_the_real_count()
     {
-        Assert.Equal("Pak Game: 1 file(s) in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
+        Assert.Equal("Pak Game: 1 file in the mod folders couldn't be moved and is still in place, e.g. a.lua (why).",
             CoreText.Plural("SafeClear_FilesStayed", 1, "Pak Game", "a.lua", "why"));
-        Assert.Equal("Pak Game: 3 file(s) in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
+        Assert.Equal("Pak Game: 3 files in the mod folders couldn't be moved and are still in place, e.g. a.lua (why).",
             CoreText.Plural("SafeClear_FilesStayed", 3, "Pak Game", "a.lua", "why"));
     }
 
@@ -237,10 +237,10 @@ public class SafeClearReadsTheTableTests : IDisposable
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[Reset complete.] [Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.] [Note: First. Second.]",
+        Assert.Equal("[[[Reset complete.] [Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points.]] [Note: [First. Second.]]]",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200", "First.", " ", "Second.")));
-        Assert.Equal("[Reset complete.] [No restore point was created.]", SafeClearSummary.SuccessMessage(Cleared(null)));
-        Assert.Equal("[Reset complete.] [Saved a restore point. Find it in Settings → Restore points.]",
+        Assert.Equal("[[Reset complete.] [No restore point was created.]]", SafeClearSummary.SuccessMessage(Cleared(null)));
+        Assert.Equal("[[Reset complete.] [Saved a restore point. Find it in Settings → Restore points.]]",
             SafeClearSummary.SuccessMessage(Cleared("not-a-stamp")));
     }
 

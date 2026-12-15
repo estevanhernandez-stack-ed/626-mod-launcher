@@ -15,9 +15,8 @@ public class KnownGoodReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var s = new KnownGoodDiff(Noon, true, ["A"], ["B"], ["C"]).Describe()!;
-        Assert.StartsWith("[Since mods last loaded cleanly on Nov 8: ", s);
-        foreach (var part in new[] { "[the game updated]", "[you turned on A]", "[turned off B]", "[removed C]", "[;] " })
-            Assert.Contains(part, s);
+        Assert.Equal("[Since mods last loaded cleanly on Nov 8: " + PseudoText.Clauses(
+            "[the game updated]", "[you turned on A]", "[turned off B]", "[removed C]") + ".]", s);
     }
 
     [Fact]
@@ -27,9 +26,8 @@ public class KnownGoodReadsTheTableTests
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal("A", KnownGood.List(["A"]));
         Assert.Equal("[A and B]", KnownGood.List(["A", "B"]));
-        Assert.Contains("[,] ", KnownGood.List(["A", "B", "C"]));
-        Assert.StartsWith("[", KnownGood.List(["A", "B", "C"]));
-        Assert.Equal("[A[,] B[,] C and 2 more]", KnownGood.List(["A", "B", "C", "D", "E"]));
+        Assert.Equal(PseudoText.And("A", "B", "C"), KnownGood.List(["A", "B", "C"]));
+        Assert.Equal("[" + PseudoText.Plain("A", "B", "C") + " and 2 more]", KnownGood.List(["A", "B", "C", "D", "E"]));
     }
 
     [Fact]

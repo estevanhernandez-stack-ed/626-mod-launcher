@@ -70,7 +70,7 @@ public class SharedSurfacesStayEnglishForTheAgentTests
             Assert.Equal(new[]
             {
                 "Loader present: REFramework (dinput8.dll) — sibling mods load from its folder, which the registration does not need to declare.",
-                "No mod is inside a declared location — all 1 file(s) were found by the scanner lane instead. This is drift, not damage: the mods load normally; the registration simply describes a mechanism this install does not use.",
+                "No mod is inside a declared location — the 1 file was found by the scanner lane instead. This is drift, not damage: the mod loads normally; the registration simply describes a mechanism this install does not use.",
             }, notes);
             Assert.All(notes, n => Assert.DoesNotContain("[", n));
         }

@@ -70,7 +70,10 @@ public class IdentifyReviewOverlapTests
     {
         var a = Adoption("cool.zip", AdoptionEvidence.Md5, AdoptionReach.NamesAMod, "CoolMod");
 
-        Assert.Equal(" The name search agrees.", AdoptionReviewText.NameSearchAlso(a, new[] { "Cool Mod", "cool mod" }));
+        Assert.Equal("The name search agrees.", AdoptionReviewText.NameSearchAlso(a, new[] { "Cool Mod", "cool mod" }));
+        var detail = AdoptionReviewText.Detail(a);
+        Assert.Equal(detail + " The name search agrees.", AdoptionReviewText.DetailWithNameSearch(a, new[] { "Cool Mod", "cool mod" }));
+        Assert.Equal(detail, AdoptionReviewText.DetailWithNameSearch(a, Array.Empty<string>()));
         Assert.Contains("suggested Cool Mod Redux instead", AdoptionReviewText.NameSearchAlso(a, new[] { "Cool Mod Redux" }));
         Assert.Equal("", AdoptionReviewText.NameSearchAlso(a, Array.Empty<string>()));
     }

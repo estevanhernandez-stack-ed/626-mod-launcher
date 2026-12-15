@@ -74,7 +74,7 @@ public class ManifestReasonsStayEnglishTests : IDisposable
         Assert.Equal("still active: it sits in Data, where 626 can't tell the game's own files from mods",
             plan.LeftInPlace.Single(n => n.Path == "MyMod").Reason);
         var folder = plan.LeftInPlace.Single(n => n.Path == "Data");
-        Assert.Equal("626 can't tell the game's own files from mods in Data; 1 files no mod claims are still in place", folder.Reason);
+        Assert.Equal("626 can't tell the game's own files from mods in Data; 1 file no mod claims is still in place", folder.Reason);
         Assert.Equal("Remainder_CantTellFolder", folder.Text!.Key);
         Assert.Equal(1, folder.Text.Count);
         Assert.Equal(new[] { "Data" }, folder.Text.Args);
@@ -275,7 +275,7 @@ public class ManifestReasonsStayEnglishTests : IDisposable
         Assert.StartsWith(RestorePointEngine.CantTellRowPrefix, CoreText.FormatInvariant("Remainder_CantTellRow", "Data"));
         Assert.StartsWith(RestorePointEngine.CantTellRowPrefix, CoreText.FormatInvariant("Remainder_CantTellRowLink", "C:\\x"));
         Assert.Equal(string.Format(RestorePointEngine.CantTellNote, "Data", 191), CoreText.PluralInvariant("Remainder_CantTellFolder", 191, "Data"));
-        Assert.Equal(string.Format(RestorePointEngine.CantTellNote, "Data", 1), CoreText.PluralInvariant("Remainder_CantTellFolder", 1, "Data"));
+        Assert.Equal("626 can't tell the game's own files from mods in Data; 1 file no mod claims is still in place", CoreText.PluralInvariant("Remainder_CantTellFolder", 1, "Data"));
         Assert.Equal(string.Format(RestorePointEngine.CantTellNote, "Data", "any"), CoreText.FormatInvariant("Remainder_CantTellFolderAny", "Data"));
     }
 
@@ -320,7 +320,7 @@ public class ManifestReasonsStayEnglishTests : IDisposable
     [Fact]
     public void The_singular_and_plural_of_the_folder_note_read_alike_in_English()
     {
-        Assert.Equal("626 can't tell the game's own files from mods in Data; 1 files no mod claims are still in place",
+        Assert.Equal("626 can't tell the game's own files from mods in Data; 1 file no mod claims is still in place",
             CoreText.PluralInvariant("Remainder_CantTellFolder", 1, "Data"));
         Assert.Equal("626 can't tell the game's own files from mods in Data; 2 files no mod claims are still in place",
             CoreText.PluralInvariant("Remainder_CantTellFolder", 2, "Data"));

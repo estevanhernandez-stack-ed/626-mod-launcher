@@ -1,3 +1,5 @@
+using ModManager.Core.Text;
+using ModManager.Core.Transport;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -380,7 +382,7 @@ public sealed partial class MainWindow : Window
         string msg;
         if (r.Conflicts.Count > 0)
         {
-            var ids = string.Join(", ", r.Conflicts.Select(c => c.Id));
+            var ids = CoreText.List(r.Conflicts.Select(c => c.Id), ListKind.Plain);
             msg = Loc.Format("Main_RestoreFoldersMoved", ids);
         }
         else
@@ -1147,7 +1149,7 @@ public sealed partial class MainWindow : Window
             // Point at the manual re-run instead of running it N times unattended.
             foreach (var (input, resolvedSaveDir) in dialog.BatchApproved)
                 await ViewModel.AddGameAsync(input, resolvedSaveDir, sweep: false);
-            ViewModel.StatusText = Loc.Format("Main_BatchAdded", dialog.BatchApproved.Count);
+            ViewModel.StatusText = Loc.Plural("Main_BatchAdded", dialog.BatchApproved.Count);
         }
         else
         {
@@ -1682,7 +1684,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"))
+        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name)
         {
             XamlRoot = Content.XamlRoot,
         };
@@ -1693,7 +1695,7 @@ public sealed partial class MainWindow : Window
     // carry over from a previous game or session; Back empties the host again, releasing the thumbnails.
     private void ShowCatalog()
     {
-        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"));
+        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name);
         view.BackRequested += (_, _) => HideCatalog();
         CatalogHost.Children.Clear();
         CatalogHost.Children.Add(view);
@@ -1891,11 +1893,11 @@ public sealed partial class MainWindow : Window
 
     private async void OnRemoveGame(object sender, RoutedEventArgs e)
     {
-        var name = ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame");
+        var name = ViewModel.ActiveGame?.Name;
         var dialog = new ContentDialog
         {
             Title = Loc.Get("Main_RemoveGameTitle"),
-            Content = Loc.Format("Main_RemoveGameBody", name),
+            Content = name is null ? Loc.Get("Main_RemoveGameBodyThisGame") : Loc.Format("Main_RemoveGameBody", name),
             PrimaryButtonText = Loc.Get("Main_Remove"),
             CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
@@ -1954,6 +1956,27 @@ public sealed partial class MainWindow : Window
         }
     }
 
+    /// <summary>The put-back sentence for what this backup carries: one whole key per shape, so the noun and the verb agree.</summary>
+    private static string PutBackAllText(HeldGame held)
+        => PendingRestore.Shape(held) switch
+        {
+            HeldShape.Settings => Loc.Get("Main_PutBackAllSettings"),
+            HeldShape.Mods => Loc.Plural("Main_PutBackAllMods", held.ModFileCount),
+            HeldShape.Saves => Loc.Plural("Main_PutBackAllSaves", held.SaveFileCount),
+            HeldShape.Both => Loc.Format("Main_PutBackAllBoth", PendingRestore.ModFilesPhrase(held), PendingRestore.SaveFilesPhrase(held)),
+            _ => throw new ArgumentOutOfRangeException(nameof(held)),
+        };
+
+    /// <summary>The put-back sentence for what this backup carries: one whole key per shape, so the noun and the verb agree.</summary>
+    private static string PutBackSavesHeldText(HeldGame held)
+        => PendingRestore.Shape(held) switch
+        {
+            HeldShape.Settings => Loc.Get("Main_PutBackSavesHeldSettings"),
+            HeldShape.Mods => Loc.Plural("Main_PutBackSavesHeldMods", held.ModFileCount),
+            HeldShape.Saves => Loc.Plural("Main_PutBackSavesHeldSaves", held.SaveFileCount),
+            HeldShape.Both => Loc.Format("Main_PutBackSavesHeldBoth", PendingRestore.ModFilesPhrase(held), PendingRestore.SaveFilesPhrase(held)),
+            _ => throw new ArgumentOutOfRangeException(nameof(held)),
+        };
 
     /// <summary>
     /// The BACKUP chip's action: put back what has been waiting for this game.
@@ -1985,9 +2008,7 @@ public sealed partial class MainWindow : Window
         var d = new ContentDialog
         {
             Title = Loc.Format("Main_PutBackTitle", held.GameName),
-            Content = savesStayHeld
-                ? Loc.Format("Main_PutBackSavesHeld", ModManager.Core.Transport.PendingRestore.Describe(held))
-                : Loc.Format("Main_PutBackAll", ModManager.Core.Transport.PendingRestore.Describe(held)),
+            Content = savesStayHeld ? PutBackSavesHeldText(held) : PutBackAllText(held),
             PrimaryButtonText = Loc.Get("Main_PutItBack"),
             CloseButtonText = Loc.Get("Main_NotNow"),
             DefaultButton = ContentDialogButton.Primary,
@@ -2088,7 +2109,7 @@ public sealed partial class MainWindow : Window
             var confirm = new ContentDialog
             {
                 Title = Loc.Get("Main_MoveDataTitle"),
-                Content = Loc.Format("Main_MoveDataHead", plan.FileCount, plan.From) + "\n\n"
+                Content = Loc.Plural("Main_MoveDataHead", plan.FileCount, plan.From) + "\n\n"
                           + Loc.Get("Main_MoveDataChoice") + "\n\n"
                           + Loc.Get("Main_MoveDataCancel"),
                 PrimaryButtonText = Loc.Get("Main_MoveIt"),
@@ -2139,7 +2160,7 @@ public sealed partial class MainWindow : Window
         if (ViewModel.PreviewUninstall(row) is not { } preview) return;
         var (title, content) = row.HasVariantOptions
             ? (Loc.Get("Main_UninstallFamilyTitle"),
-               Loc.Format("Main_UninstallFamilyBody", row.DisplayName, row.VariantOptions.Count))
+               Loc.Plural("Main_UninstallFamilyBody", row.VariantOptions.Count, row.DisplayName))
             : (Loc.Get("Main_UninstallModTitle"),
                Loc.Format("Main_UninstallModBody", row.DisplayName));
         if (preview.HeldSentence() is { } held) content += " " + held;
@@ -2472,7 +2493,7 @@ public sealed partial class MainWindow : Window
     // Only the first sentence fits that register; the rest is detail the empty state already carries
     // once the drop is refused and the user looks at the mod list itself (F9).
     private static string NoModLaneDragCaption =>
-        ModManager.Core.ModListEmptyState.NoModLane.Split('.')[0] + ".";
+        ModManager.Core.ModListEmptyState.NoModLaneCaption;
 
     private void OnDragOver(object sender, DragEventArgs e)
     {

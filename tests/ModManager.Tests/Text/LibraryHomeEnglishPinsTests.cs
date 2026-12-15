@@ -113,10 +113,10 @@ public class LibraryHomeEnglishPinsTests : IDisposable
         => Assert.Equal("None of your 27 mods are marked MP. Switch the loadout back to All to see them.",
             ModListEmptyState.MessageFor(true, 27, 0, null, "mp"));
 
-    // The bug is kept on purpose: the count's plural is fixed, so one mod reads "1 mods are".
+    // One mod reads in the singular (L6 Task 5): "1 mod is", "see it".
     [Fact]
-    public void ModList_none_marked_with_1_mod_keeps_its_plural_bug()
-        => Assert.Equal("None of your 1 mods are marked MP. Switch the loadout back to All to see them.",
+    public void ModList_none_marked_with_1_mod_reads_in_the_singular()
+        => Assert.Equal("None of your 1 mod is marked MP. Switch the loadout back to All to see it.",
             ModListEmptyState.MessageFor(true, 1, 0, null, "mp"));
 
     [Fact]
@@ -322,7 +322,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
     public void LibraryCheck_moved_with_an_s_no_data_files()
     {
         var (f, oldRoot, newRoot) = Moved("Monster Hunter Wilds", "2246340", 0);
-        Assert.Equal($"Monster Hunter Wilds' folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
+        Assert.Equal($"Monster Hunter Wilds's folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
         Assert.Equal($"Point it at {newRoot}.", f.Fix);
     }
 
@@ -330,7 +330,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
     public void LibraryCheck_moved_with_an_s_one_data_file()
     {
         var (f, oldRoot, newRoot) = Moved("Monster Hunter Wilds", "2246340", 1);
-        Assert.Equal($"Monster Hunter Wilds' folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
+        Assert.Equal($"Monster Hunter Wilds's folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
         Assert.Equal($"Point it at {newRoot}. Its launcher data (1 file) moves with it.", f.Fix);
     }
 
@@ -338,7 +338,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
     public void LibraryCheck_moved_with_an_s_two_data_files()
     {
         var (f, oldRoot, newRoot) = Moved("Monster Hunter Wilds", "2246340", 2);
-        Assert.Equal($"Monster Hunter Wilds' folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
+        Assert.Equal($"Monster Hunter Wilds's folder is gone from {oldRoot}, but it is installed at {newRoot}.", f.Problem);
         Assert.Equal($"Point it at {newRoot}. Its launcher data (2 files) moves with it.", f.Fix);
     }
 
@@ -361,7 +361,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
     {
         var (f, oldRoot, newRoot) = Moved("Monster Hunter Wilds", "2246340", 1, blocked: true);
         Assert.Equal(
-            $"Monster Hunter Wilds' folder is gone from {oldRoot}, but it is installed at {newRoot}. 626 can't point it there yet: {Blocker}",
+            $"Monster Hunter Wilds's folder is gone from {oldRoot}, but it is installed at {newRoot}. 626 can't point it there yet: {Blocker}",
             f.Problem);
         Assert.Null(f.Fix);
     }
@@ -387,7 +387,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
     public void LibraryCheck_missing_with_an_s()
     {
         var f = Missing("Monster Hunter Wilds", "2246340");
-        Assert.Equal($"626 can't find Monster Hunter Wilds' folder at {Path.Combine(_root, "gone-2246340", "Monster Hunter Wilds")}.", f.Problem);
+        Assert.Equal($"626 can't find Monster Hunter Wilds's folder at {Path.Combine(_root, "gone-2246340", "Monster Hunter Wilds")}.", f.Problem);
     }
 
     // ---------- LibraryCheckApply.Undo ----------
@@ -491,7 +491,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
 
     [Fact]
     public async Task CurseForge_a_403_message_whole()
-        => Assert.Equal("CurseForge request failed (403)", (await Forbidden()).Message);
+        => Assert.Equal("CurseForge request failed (403).", (await Forbidden()).Message);
 
     [Fact]
     public async Task CurseForge_a_403_through_ErrorRemedy_whole()
@@ -500,7 +500,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
         const string english = "CurseForge request failed (403). If it keeps happening, try again after a Refresh.";
         Assert.Equal(english, ErrorRemedy.Describe(e));
         Assert.Equal(english, ErrorRemedy.DescribeEnglish(e));
-        Assert.Equal("CurseForge request failed (403)", CoreTextLog.English(e));
+        Assert.Equal("CurseForge request failed (403).", CoreTextLog.English(e));
     }
 
     // ---------- FirstRunHints, English whole ----------

@@ -83,7 +83,11 @@ public sealed record LoadOrderUndoItem(string Location, string From, string To, 
     public bool Blocked => Collision || MirrorHeldBy is not null;
 
     /// <summary>Why it is left, in the words the status line uses.</summary>
-    public string WhyLeft => Collision ? CoreText.Format("LoadOrder_AlreadyExists", Taken ?? To) : CoreText.Format("LoadOrder_MirrorManaged", MirrorHeldBy);
+    public string WhyLeft => Collision ? CoreText.Format("LoadOrder_AlreadyExists", Taken ?? To) : MirrorManagedClause(MirrorHeldBy ?? "");
+
+    /// <summary>"a mirror folder is managed by Vortex", or by "another tool" when nothing names the owner (an empty name).</summary>
+    internal static string MirrorManagedClause(string tool)
+        => tool.Length == 0 ? CoreText.Get("LoadOrder_MirrorManagedAnotherTool") : CoreText.Format("LoadOrder_MirrorManaged", tool);
 }
 
 /// <summary>What undoing 626's load order would do, before anything moves.</summary>
@@ -129,16 +133,15 @@ public sealed record LoadOrderUndoResult(
     {
         var parts = new List<string>();
         if (Renamed > 0) parts.Add(CoreText.Plural("LoadOrder_PrefixRemoved", Renamed));
-        var left = LeftAlone.Select(i => $"{i.From} ({i.WhyLeft})")
-            .Concat(Failures.Select(f => $"{f.File} ({f.Error.TrimEnd('.')})"))
+        var left = LeftAlone.Select(i => CoreText.Format("LoadOrder_ItemReason", i.From, i.WhyLeft))
+            .Concat(Failures.Select(f => CoreText.Format("LoadOrder_ItemReason", f.File, f.Error)))
             .ToList();
         if (left.Count > 0)
-        {
-            var lead = left.Count == 1 ? CoreText.Get("LoadOrder_LeftThis") : CoreText.Get("LoadOrder_LeftThese");
-            parts.Add(lead + " " + string.Join(", ", left) + ".");
-        }
+            parts.Add(left.Count == 1
+                ? CoreText.Format("LoadOrder_LeftThis", CoreText.List(left, ListKind.Plain))
+                : CoreText.Format("LoadOrder_LeftThese", CoreText.List(left, ListKind.Plain)));
         if (parts.Count == 0) parts.Add(CoreText.Get("LoadOrder_NoPrefix"));
-        return string.Join(" ", parts);
+        return CoreText.Sentences([.. parts]);
     }
 }
 
@@ -164,7 +167,7 @@ public sealed record LoadOrderApplyResult(
     {
         if (Refusal is not null) return Refusal;
         if (!Supported) return Reason ?? LoadOrderSupport.IndependentReason;
-        var list = string.Join(", ", LeftAlone.Select(x => $"{x.Mod} ({x.Why.TrimEnd('.')})"));
+        var list = CoreText.List(LeftAlone.Select(x => CoreText.Format("LoadOrder_ItemReason", x.Mod, x.Why)), ListKind.Plain);
         if (!Saved) return CoreText.Format("LoadOrder_NotApplied", list);
         if (LeftAlone.Count == 0) return CoreText.Get("LoadOrder_Applied");
         return LeftAlone.Count == 1

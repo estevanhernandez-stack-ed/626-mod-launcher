@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Text;
 using ModManager.Core.Frameworks;
@@ -20,8 +21,8 @@ public sealed partial class FrameworkInstallDialog : ContentDialog
         LocationText.Text = Loc.Format("FrameworkInstall_Location", installLocation);
         if (filesThatWillBeReplaced.Count > 0)
         {
-            OverwriteWarning.Text = Loc.Format("FrameworkInstall_OverwriteWarning",
-                filesThatWillBeReplaced.Count, framework.FrameworkId, string.Join(", ", filesThatWillBeReplaced));
+            OverwriteWarning.Text = Loc.Plural("FrameworkInstall_OverwriteWarning",
+                filesThatWillBeReplaced.Count, framework.FrameworkId, CoreText.List(filesThatWillBeReplaced, ListKind.Plain));
             OverwriteWarning.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
         }
     }

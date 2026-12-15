@@ -181,9 +181,9 @@ public class RegistrationReadsTheTableTests
 
         // The head and the blocked sentence read the table too: the blocker sits bracketed inside the bracketed sentence.
         Assert.Equal(
-            $"[ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}.] "
-            + "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
-            + Dash + " merging two data folders would leave no way to tell the two games' files apart.]]",
+            PseudoText.Sentences($"[ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}.]",
+                "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
+                + Dash + " merging two data folders would leave no way to tell the two games' files apart.]]"),
             f.Problem);
     }
 
@@ -196,7 +196,7 @@ public class RegistrationReadsTheTableTests
         using var _ = new UiCultureScope("de-DE");
 
         Assert.Equal(
-            @"[Moving 40,960 MB to D:\ needs 45,056 MB free, and there is 2,048 MB. Free up some space and try again.]",
+            @"[Moving [40,960 MB] to D:\ needs [45,056 MB] free, and there is [2,048 MB]. Free up some space and try again.]",
             DataDirMove.SpaceRefusal(payload, space));
     }
 
@@ -488,7 +488,7 @@ public class RegistrationReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal(
-            "[Unknown engine 'quake'. Allowed: ue-pak, bethesda, minecraft, bepinex, smapi, source, melonloader, fromsoft, decima, custom, frostbite.]",
+            "[Unknown engine 'quake'. Allowed: " + PseudoText.Plain("ue-pak", "bethesda", "minecraft", "bepinex", "smapi", "source", "melonloader", "fromsoft", "decima", "custom", "frostbite") + ".]",
             OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"quake\",\"saveRoot\":\"AppData\",\"saveSubPath\":\"G\"}")));
     }
 
@@ -498,7 +498,7 @@ public class RegistrationReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal(
-            "[Unknown saveRoot 'Desktop'. Allowed: DocumentsMyGames, AppData, LocalAppData, SteamUserData, GameInstall.]",
+            "[Unknown saveRoot 'Desktop'. Allowed: " + PseudoText.Plain("DocumentsMyGames", "AppData", "LocalAppData", "SteamUserData", "GameInstall") + ".]",
             OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"custom\",\"saveRoot\":\"Desktop\",\"saveSubPath\":\"G\"}")));
     }
 

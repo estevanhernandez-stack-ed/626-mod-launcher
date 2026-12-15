@@ -79,7 +79,7 @@ public static class Bnd4Reader
 
         if (bytes.Length < MinHeaderBytes)
         {
-            throw new CoreInvalidDataException("Bnd4_BufferTooSmall", [bytes.Length, MinHeaderBytes]);
+            throw CoreInvalidDataException.Plural("Bnd4_BufferTooSmall", bytes.Length, [MinHeaderBytes]);
         }
 
         // Magic check.
@@ -180,7 +180,7 @@ public static class Bnd4Reader
             }
         }
 
-        var foundNames = string.Join(", ", entries.Select(e => e.Name));
+        var foundNames = CoreTextArg.ListOf(entries.Select(e => e.Name), ListKind.Plain);
         throw new CoreInvalidDataException("Bnd4_EntryNotFound", [name, foundNames]);
     }
 

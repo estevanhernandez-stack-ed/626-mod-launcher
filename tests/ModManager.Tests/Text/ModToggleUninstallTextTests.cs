@@ -129,17 +129,17 @@ public class ModToggleUninstallTextTests
             new UninstallHeldFolder("A", @"D:\h\A", ["r6/scripts"], false),
             new UninstallHeldFolder("A", @"D:\h\B", [], false),
             new UninstallHeldFolder("A", @"D:\h\C", [], true)]);
-        Assert.Equal(@"[626 is also holding some of its files in r6/scripts, and will delete those too.] "
-                     + @"[626 is also holding files for it in D:\h\B and will delete those too.] "
-                     + @"[626 couldn't read D:\h\C to see what it's holding for it; anything there will be deleted too.]", one.HeldSentence());
+        Assert.Equal(PseudoText.Sentences(@"[626 is also holding some of its files in r6/scripts, and will delete those too.]",
+                     @"[626 is also holding files for it in D:\h\B and will delete those too.]",
+                     @"[626 couldn't read D:\h\C to see what it's holding for it; anything there will be deleted too.]"), one.HeldSentence());
 
         var many = Several(
             new UninstallHeldFolder("A", @"D:\h\A", ["r6/scripts"], false),
             new UninstallHeldFolder("A", @"D:\h\B", [], false),
             new UninstallHeldFolder("B", @"D:\h\C", [], true));
-        Assert.Equal(@"[626 is also holding some of their files in r6/scripts, and will delete those too.] "
-                     + @"[626 is also holding files for them in D:\h\B and will delete those too.] "
-                     + @"[626 couldn't read D:\h\C to see what it's holding for them; anything there will be deleted too.]", many.HeldSentence());
+        Assert.Equal(PseudoText.Sentences(@"[626 is also holding some of their files in r6/scripts, and will delete those too.]",
+                     @"[626 is also holding files for them in D:\h\B and will delete those too.]",
+                     @"[626 couldn't read D:\h\C to see what it's holding for them; anything there will be deleted too.]"), many.HeldSentence());
     }
 
     [Fact]
@@ -154,7 +154,7 @@ public class ModToggleUninstallTextTests
         Assert.Equal("ModUninstall_Left_one", one.TextKey);
 
         var two = new HeldFolderLeftException([("A", @"D:\h\A"), ("B", @"D:\h\B")], [], null);
-        Assert.StartsWith("[A and B were uninstalled,", two.Message);
+        Assert.StartsWith("[[A and B] were uninstalled,", two.Message);
         Assert.StartsWith("A and B were uninstalled,", CoreTextLog.English(two));
         Assert.Equal("ModUninstall_Left_other", two.TextKey);
     }
