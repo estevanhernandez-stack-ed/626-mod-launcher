@@ -1096,4 +1096,117 @@
   <data name="Library_CheckMatches" xml:space="preserve"><value>Your library matches the disk.</value></data>
   <data name="Library_CheckFailed" xml:space="preserve"><value>Couldn't check the library</value></data>
   <data name="Library_RemoveFailed" xml:space="preserve"><value>Couldn't remove that game, so nothing was changed</value></data>
+  <data name="GameSetupConsequencesHeading.Text" xml:space="preserve">
+    <value>Saving will:</value>
+  </data>
+  <data name="GameSetupDeclaredLabel.Text" xml:space="preserve">
+    <value>Set to look in</value>
+  </data>
+  <data name="GameSetupEditExpander.Header" xml:space="preserve">
+    <value>Edit setup…</value>
+  </data>
+  <data name="GameSetupEngine.Text" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="GameSetupFileExtensionsComma.Text" xml:space="preserve">
+    <value>File extensions (comma separated)</value>
+  </data>
+  <data name="GameSetupGAMESETUP.Text" xml:space="preserve">
+    <value>GAME // SETUP</value>
+  </data>
+  <data name="GameSetupGameFolder.Text" xml:space="preserve">
+    <value>Game folder</value>
+  </data>
+  <data name="GameSetupGameName.Text" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="GameSetupGroupingRule.Text" xml:space="preserve">
+    <value>Grouping rule</value>
+  </data>
+  <data name="GameSetupLivingInLabel.Text" xml:space="preserve">
+    <value>Living in</value>
+  </data>
+  <data name="GameSetupLoadedByLabel.Text" xml:space="preserve">
+    <value>Loaded by</value>
+  </data>
+  <data name="GameSetupModPathLabel.Text" xml:space="preserve">
+    <value>Mod folder (relative to the game folder)</value>
+  </data>
+  <data name="GameSetupModsFound.Text" xml:space="preserve">
+    <value>Mods found</value>
+  </data>
+  <data name="GameSetupNotesHeading.Text" xml:space="preserve">
+    <value>Also worth knowing:</value>
+  </data>
+  <data name="GameSetupRequiredLauncherRelative.Text" xml:space="preserve">
+    <value>Required launcher (relative to the game folder)</value>
+  </data>
+  <data name="GameSetupDialog.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="GameSetupDialog.PrimaryButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="GameSetupDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Setup</value>
+  </data>
+  <data name="GameSetupTitle.Text" xml:space="preserve">
+    <value>Setup</value>
+  </data>
+  <data name="GameSetupSteamAppID.Text" xml:space="preserve">
+    <value>Steam App ID</value>
+  </data>
+  <data name="SetupBrowseButton.Content" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="SetupEngineBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Engine</value>
+  </data>
+  <data name="SetupExtensionsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>File extensions</value>
+  </data>
+  <data name="SetupFolderBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Game folder</value>
+  </data>
+  <data name="SetupGroupingBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Grouping rule</value>
+  </data>
+  <data name="SetupLauncherBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Required launcher</value>
+  </data>
+  <data name="SetupModLocationBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Which mod folder</value>
+  </data>
+  <data name="SetupModPathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mod folder</value>
+  </data>
+  <data name="SetupNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Game name</value>
+  </data>
+  <data name="SetupSteamAppIdBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Steam App ID</value>
+  </data>
+  <data name="GameSetup_ModsNone" xml:space="preserve"><value>None.</value></data>
+  <data name="GameSetup_ModCount_one" xml:space="preserve"><value>{0} mod.</value></data>
+  <data name="GameSetup_ModCount_other" xml:space="preserve"><value>{0} mods.</value></data>
+  <data name="GameSetup_TheGameFolder" xml:space="preserve"><value>the game folder</value></data>
+  <data name="GameSetup_NoneDeclared" xml:space="preserve"><value>None declared.</value></data>
+  <data name="GameSetup_LocationAdded" xml:space="preserve"><value>{0} (added by the launcher, not declared)</value></data>
+  <data name="GameSetup_LocationAddedMissing" xml:space="preserve"><value>{0} (added by the launcher, not declared) (this folder doesn't exist)</value></data>
+  <data name="GameSetup_LocationCorrected" xml:space="preserve"><value>{0} (corrected from {1} by the game's definition)</value></data>
+  <data name="GameSetup_LocationCorrectedMissing" xml:space="preserve"><value>{0} (corrected from {1} by the game's definition) (this folder doesn't exist)</value></data>
+  <data name="GameSetup_LocationMissing" xml:space="preserve"><value>{0} (this folder doesn't exist)</value></data>
+  <data name="GameSetup_ModPathLabelMany" xml:space="preserve"><value>Mod folder (relative to the game folder) — this game has {0}; pick one to edit</value></data>
+  <data name="GameSetup_LocationItem" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="GameSetup_LockIn" xml:space="preserve"><value>lock in your {0}, so future definition updates leave it alone</value></data>
+  <data name="GameSetup_Update" xml:space="preserve"><value>update the {0}</value></data>
+  <data name="GameSetup_MoveData" xml:space="preserve"><value>ask whether to move this game's launcher data ({0} files) from {1}</value></data>
+  <data name="GameSetup_FieldFileExtensions" xml:space="preserve"><value>file extensions</value></data>
+  <data name="GameSetup_FieldGroupingRule" xml:space="preserve"><value>grouping rule</value></data>
+  <data name="GameSetup_FieldModFolder" xml:space="preserve"><value>mod folder</value></data>
+  <data name="GameSetup_FieldGameFolder" xml:space="preserve"><value>game folder</value></data>
+  <data name="GameSetup_FieldGameName" xml:space="preserve"><value>game name</value></data>
+  <data name="GameSetup_FieldEngine" xml:space="preserve"><value>engine</value></data>
+  <data name="GameSetup_FieldSteamAppId" xml:space="preserve"><value>Steam App ID</value></data>
+  <data name="GameSetup_FieldRequiredLauncher" xml:space="preserve"><value>required launcher</value></data>
 </root>

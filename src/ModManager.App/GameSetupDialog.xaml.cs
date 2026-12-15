@@ -2,6 +2,7 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core;
 using ModManager.Core.Discovery;
 
@@ -51,12 +52,9 @@ public sealed partial class GameSetupDialog : ContentDialog
 
     private void RenderDiagnosis()
     {
-        ModsFoundText.Text = _shape.ModCount switch
-        {
-            0 => "None.",
-            1 => "1 mod.",
-            _ => $"{_shape.ModCount} mods.",
-        };
+        ModsFoundText.Text = _shape.ModCount == 0
+            ? Loc.Get("GameSetup_ModsNone")
+            : Loc.Plural("GameSetup_ModCount", _shape.ModCount);
 
         // A loader explains why sibling mods load from a folder the registration never mentions —
         // without it named, the drift below reads as misconfiguration with no cause.
@@ -66,7 +64,7 @@ public sealed partial class GameSetupDialog : ContentDialog
         LoadedByText.Text = string.Join(", ", _shape.Loaders);
 
         var roots = _shape.ContentRoots
-            .Select(r => string.IsNullOrEmpty(r.RelativePath) ? "the game folder" : r.RelativePath)
+            .Select(r => string.IsNullOrEmpty(r.RelativePath) ? Loc.Get("GameSetup_TheGameFolder") : r.RelativePath)
             .ToList();
         LivingInLabel.Visibility = roots.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         LivingInText.Visibility = roots.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -87,17 +85,26 @@ public sealed partial class GameSetupDialog : ContentDialog
         // exactly this shape.
         DeclaredText.Text = _shape.DeclaredLocations.Count > 0
             ? string.Join(", ", _shape.DeclaredLocations.Select(Describe))
-            : "None declared.";
+            : Loc.Get("GameSetup_NoneDeclared");
 
         // A location the game's definition corrected is still the registration's own: it shows the
         // path the launcher actually looks in, and says what the registration stored (B1 - it used to
         // read as "added by the launcher", which it never was).
         static string Describe(DeclaredLocation d)
         {
-            var text = d.Declared ? d.Path : $"{d.Path} (added by the launcher, not declared)";
-            if (d.Declared && d.CorrectedFrom is { } was) text += $" (corrected from {was} by the game's definition)";
-            if (!d.Exists) text += " (this folder doesn't exist)";
-            return text;
+            // One whole-sentence key per branch: not declared, or declared and corrected or not, each with or
+            // without the missing-folder clause. A corrected location is always a declared one.
+            if (!d.Declared)
+                return d.Exists
+                    ? Loc.Format("GameSetup_LocationAdded", d.Path)
+                    : Loc.Format("GameSetup_LocationAddedMissing", d.Path);
+            if (d.CorrectedFrom is { } was)
+                return d.Exists
+                    ? Loc.Format("GameSetup_LocationCorrected", d.Path, was)
+                    : Loc.Format("GameSetup_LocationCorrectedMissing", d.Path, was);
+            return d.Exists
+                ? d.Path
+                : Loc.Format("GameSetup_LocationMissing", d.Path);
         }
 
         // Rendered verbatim: GameShape already states whether drift is a problem, and re-wording it
@@ -135,8 +142,8 @@ public sealed partial class GameSetupDialog : ContentDialog
         ModPathBox.Text = _locationPaths.Length > 0 ? _locationPaths[0] : "";
         if (_game.ModLocations.Count > 1)
         {
-            ModPathLabel.Text = $"Mod folder (relative to the game folder) — this game has {_game.ModLocations.Count}; pick one to edit";
-            ModLocationBox.ItemsSource = _game.ModLocations.Select(l => $"{l.Label} ({l.Name})").ToList();
+            ModPathLabel.Text = Loc.Format("GameSetup_ModPathLabelMany", _game.ModLocations.Count);
+            ModLocationBox.ItemsSource = _game.ModLocations.Select(l => Loc.Format("GameSetup_LocationItem", l.Label, l.Name)).ToList();
             ModLocationBox.SelectedIndex = 0;
             ModLocationBox.Visibility = Visibility.Visible;
         }
@@ -275,16 +282,16 @@ public sealed partial class GameSetupDialog : ContentDialog
 
         foreach (var f in plan.FieldsChanged)
             lines.Add(pinning.Contains(f) && !alreadyPinned.Contains(f)
-                ? $"lock in your {Human(f)}, so future definition updates leave it alone"
-                : $"update the {Human(f)}");
+                ? Loc.Format("GameSetup_LockIn", Human(f))
+                : Loc.Format("GameSetup_Update", Human(f)));
 
         // Kept a separate loop over a separate list on purpose: OtherChanges is what merely saves,
         // FieldsChanged is what can get locked in. Merging them would lose that distinction.
         foreach (var f in plan.OtherChanges)
-            lines.Add($"update the {Human(f)}");
+            lines.Add(Loc.Format("GameSetup_Update", Human(f)));
 
         if (plan.DataDir is { } move)
-            lines.Add($"ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}");
+            lines.Add(Loc.Format("GameSetup_MoveData", move.FileCount, move.From));
 
         var hasLines = lines.Count > 0;
         ConsequencesHeading.Visibility = hasLines ? Visibility.Visible : Visibility.Collapsed;
@@ -311,14 +318,14 @@ public sealed partial class GameSetupDialog : ContentDialog
 
     private static string Human(string field) => field switch
     {
-        GameEntry.UserSetFileExtensions => "file extensions",
-        GameEntry.UserSetGroupingRule => "grouping rule",
-        GameEntry.UserSetModLocations => "mod folder",
-        GameEntry.UserSetGameRoot => "game folder",
-        GameEntry.FieldGameName => "game name",
-        GameEntry.FieldEngine => "engine",
-        GameEntry.FieldSteamAppId => "Steam App ID",
-        GameEntry.FieldRequiredLauncher => "required launcher",
+        GameEntry.UserSetFileExtensions => Loc.Get("GameSetup_FieldFileExtensions"),
+        GameEntry.UserSetGroupingRule => Loc.Get("GameSetup_FieldGroupingRule"),
+        GameEntry.UserSetModLocations => Loc.Get("GameSetup_FieldModFolder"),
+        GameEntry.UserSetGameRoot => Loc.Get("GameSetup_FieldGameFolder"),
+        GameEntry.FieldGameName => Loc.Get("GameSetup_FieldGameName"),
+        GameEntry.FieldEngine => Loc.Get("GameSetup_FieldEngine"),
+        GameEntry.FieldSteamAppId => Loc.Get("GameSetup_FieldSteamAppId"),
+        GameEntry.FieldRequiredLauncher => Loc.Get("GameSetup_FieldRequiredLauncher"),
         _ => field,
     };
 

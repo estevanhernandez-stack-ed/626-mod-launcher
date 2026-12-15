@@ -39,6 +39,7 @@ public class XUidKeyPropertyTests
         ["ToggleSwitch"] = ["Header", "OnContent", "OffContent"],
         // Only the attached forms are keyed on these today.
         ["ComboBox"] = ["Header"],
+        ["Expander"] = ["Header"],
         ["StackPanel"] = [],
     };
 

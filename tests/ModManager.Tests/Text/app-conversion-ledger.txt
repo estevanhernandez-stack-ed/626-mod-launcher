@@ -622,3 +622,58 @@ Library_QuietManifestRelink	{n.GameName} is linked to its current game definitio
 Library_CheckMatches	Your library matches the disk.
 Library_CheckFailed	Couldn't check the library
 Library_RemoveFailed	Couldn't remove that game, so nothing was changed
+# src/ModManager.App/GameSetupDialog.xaml
+GameSetupDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Setup
+GameSetupDialog.PrimaryButtonText	Save
+GameSetupDialog.CloseButtonText	Close
+GameSetupGAMESETUP.Text	GAME // SETUP
+GameSetupTitle.Text	Setup
+GameSetupModsFound.Text	Mods found
+GameSetupLoadedByLabel.Text	Loaded by
+GameSetupLivingInLabel.Text	Living in
+GameSetupDeclaredLabel.Text	Set to look in
+GameSetupEditExpander.Header	Edit setup…
+GameSetupGameName.Text	Game name
+SetupNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game name
+GameSetupGameFolder.Text	Game folder
+SetupFolderBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game folder
+SetupBrowseButton.Content	Browse…
+GameSetupEngine.Text	Engine
+SetupEngineBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Engine
+GameSetupModPathLabel.Text	Mod folder (relative to the game folder)
+SetupModLocationBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Which mod folder
+SetupModPathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mod folder
+GameSetupFileExtensionsComma.Text	File extensions (comma separated)
+SetupExtensionsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	File extensions
+GameSetupGroupingRule.Text	Grouping rule
+SetupGroupingBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Grouping rule
+GameSetupSteamAppID.Text	Steam App ID
+SetupSteamAppIdBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Steam App ID
+GameSetupRequiredLauncherRelative.Text	Required launcher (relative to the game folder)
+SetupLauncherBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Required launcher
+GameSetupConsequencesHeading.Text	Saving will:
+GameSetupNotesHeading.Text	Also worth knowing:
+# src/ModManager.App/GameSetupDialog.xaml.cs
+GameSetup_ModsNone	None.
+GameSetup_ModCount_one	{_shape.ModCount} mod.
+GameSetup_ModCount_other	{_shape.ModCount} mods.
+GameSetup_TheGameFolder	the game folder
+GameSetup_NoneDeclared	None declared.
+GameSetup_LocationAdded	{d.Path} (added by the launcher, not declared)
+GameSetup_LocationAddedMissing	{d.Path} (added by the launcher, not declared) (this folder doesn't exist)
+GameSetup_LocationCorrected	{d.Path} (corrected from {was} by the game's definition)
+GameSetup_LocationCorrectedMissing	{d.Path} (corrected from {was} by the game's definition) (this folder doesn't exist)
+GameSetup_LocationMissing	{d.Path} (this folder doesn't exist)
+GameSetup_ModPathLabelMany	Mod folder (relative to the game folder) — this game has {_game.ModLocations.Count}; pick one to edit
+GameSetup_LocationItem	{l.Label} ({l.Name})
+GameSetup_LockIn	lock in your {Human(f)}, so future definition updates leave it alone
+GameSetup_Update	update the {Human(f)}
+GameSetup_MoveData	ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}
+GameSetup_FieldFileExtensions	file extensions
+GameSetup_FieldGroupingRule	grouping rule
+GameSetup_FieldModFolder	mod folder
+GameSetup_FieldGameFolder	game folder
+GameSetup_FieldGameName	game name
+GameSetup_FieldEngine	engine
+GameSetup_FieldSteamAppId	Steam App ID
+GameSetup_FieldRequiredLauncher	required launcher

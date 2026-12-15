@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentDialog
+<ContentDialog x:Uid="GameSetupDialog"
     x:Class="ModManager.App.GameSetupDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    AutomationProperties.Name="Setup"
-    PrimaryButtonText="Save"
-    CloseButtonText="Close"
     DefaultButton="Close"
     PrimaryButtonClick="OnSave"
     IsPrimaryButtonEnabled="False">
@@ -15,11 +12,11 @@
         <StackPanel Spacing="6">
             <Border Height="3" Background="{StaticResource ThemeAccent}" Margin="-24,0,-24,4"
                     AutomationProperties.AccessibilityView="Raw" />
-            <TextBlock Text="GAME // SETUP" FontFamily="{StaticResource MonoFontFamily}"
+            <TextBlock x:Uid="GameSetupGAMESETUP" FontFamily="{StaticResource MonoFontFamily}"
                        AutomationProperties.AccessibilityView="Raw"
                        FontSize="{StaticResource TagFontSize}" CharacterSpacing="80"
                        Foreground="{StaticResource ThemeInkDim}" />
-            <TextBlock Text="Setup" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
+            <TextBlock x:Uid="GameSetupTitle" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
         </StackPanel>
     </ContentDialog.Title>
 
@@ -42,18 +39,18 @@
                         <RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
                     </Grid.RowDefinitions>
 
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Mods found" Foreground="{StaticResource ThemeInkDim}" />
+                    <TextBlock x:Uid="GameSetupModsFound" Grid.Row="0" Grid.Column="0" Foreground="{StaticResource ThemeInkDim}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" x:Name="ModsFoundText" TextWrapping="Wrap" />
 
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Loaded by" Foreground="{StaticResource ThemeInkDim}"
+                    <TextBlock x:Uid="GameSetupLoadedByLabel" Grid.Row="1" Grid.Column="0" Foreground="{StaticResource ThemeInkDim}"
                                x:Name="LoadedByLabel" />
                     <TextBlock Grid.Row="1" Grid.Column="1" x:Name="LoadedByText" TextWrapping="Wrap" />
 
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Living in" Foreground="{StaticResource ThemeInkDim}"
+                    <TextBlock x:Uid="GameSetupLivingInLabel" Grid.Row="2" Grid.Column="0" Foreground="{StaticResource ThemeInkDim}"
                                x:Name="LivingInLabel" />
                     <TextBlock Grid.Row="2" Grid.Column="1" x:Name="LivingInText" TextWrapping="Wrap" />
 
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Set to look in" Foreground="{StaticResource ThemeInkDim}"
+                    <TextBlock x:Uid="GameSetupDeclaredLabel" Grid.Row="3" Grid.Column="0" Foreground="{StaticResource ThemeInkDim}"
                                x:Name="DeclaredLabel" />
                     <TextBlock Grid.Row="3" Grid.Column="1" x:Name="DeclaredText" TextWrapping="Wrap" />
                 </Grid>
@@ -61,49 +58,49 @@
                 <!-- The verdict, in the launcher's own words (GameShape.Notes). -->
                 <TextBlock x:Name="VerdictText" TextWrapping="Wrap" Foreground="{StaticResource ThemeInkDim}" />
 
-                <Expander x:Name="EditExpander" Header="Edit setup…" HorizontalAlignment="Stretch"
+                <Expander x:Uid="GameSetupEditExpander" x:Name="EditExpander" HorizontalAlignment="Stretch"
                           HorizontalContentAlignment="Stretch">
                     <StackPanel Spacing="8">
-                        <TextBlock Text="Game name" Foreground="{StaticResource ThemeInkDim}" />
-                        <TextBox AutomationProperties.AutomationId="SetupNameBox" AutomationProperties.Name="Game name" x:Name="NameBox" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Uid="GameSetupGameName" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBox x:Uid="SetupNameBox" AutomationProperties.AutomationId="SetupNameBox" x:Name="NameBox" TextChanged="OnFieldChanged" />
 
-                        <TextBlock Text="Game folder" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBlock x:Uid="GameSetupGameFolder" Foreground="{StaticResource ThemeInkDim}" />
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
-                            <TextBox AutomationProperties.AutomationId="SetupFolderBox" AutomationProperties.Name="Game folder" x:Name="FolderBox" Grid.Column="0" TextChanged="OnFieldChanged" />
-                            <Button AutomationProperties.AutomationId="SetupBrowseButton" x:Name="BrowseButton" Grid.Column="1" Content="Browse…" Click="OnBrowse" />
+                            <TextBox x:Uid="SetupFolderBox" AutomationProperties.AutomationId="SetupFolderBox" x:Name="FolderBox" Grid.Column="0" TextChanged="OnFieldChanged" />
+                            <Button x:Uid="SetupBrowseButton" AutomationProperties.AutomationId="SetupBrowseButton" x:Name="BrowseButton" Grid.Column="1" Click="OnBrowse" />
                         </Grid>
 
-                        <TextBlock Text="Engine" Foreground="{StaticResource ThemeInkDim}" />
-                        <ComboBox AutomationProperties.AutomationId="SetupEngineBox" AutomationProperties.Name="Engine" x:Name="EngineBox" HorizontalAlignment="Stretch"
+                        <TextBlock x:Uid="GameSetupEngine" Foreground="{StaticResource ThemeInkDim}" />
+                        <ComboBox x:Uid="SetupEngineBox" AutomationProperties.AutomationId="SetupEngineBox" x:Name="EngineBox" HorizontalAlignment="Stretch"
                                   SelectionChanged="OnEngineChanged" DisplayMemberPath="Label" />
 
                         <!-- Label text is restated in SeedFields when the game declares more than one mod
                              location: the box edits whichever the picker below names, and the read-only half
                              above renders all of them, so an unqualified "Mod folder" would read as covering
                              all three. -->
-                        <TextBlock x:Name="ModPathLabel" Text="Mod folder (relative to the game folder)"
+                        <TextBlock x:Uid="GameSetupModPathLabel" x:Name="ModPathLabel"
                                    Foreground="{StaticResource ThemeInkDim}" />
                         <!-- Which declared location the box below edits. Shown only for a game with more
                              than one; each keeps its own typed path while you switch (A6). -->
-                        <ComboBox AutomationProperties.AutomationId="SetupModLocationBox" AutomationProperties.Name="Which mod folder"
+                        <ComboBox x:Uid="SetupModLocationBox" AutomationProperties.AutomationId="SetupModLocationBox"
                                   x:Name="ModLocationBox" HorizontalAlignment="Stretch" Visibility="Collapsed"
                                   SelectionChanged="OnModLocationChanged" />
-                        <TextBox AutomationProperties.AutomationId="SetupModPathBox" AutomationProperties.Name="Mod folder" x:Name="ModPathBox" TextChanged="OnFieldChanged" />
+                        <TextBox x:Uid="SetupModPathBox" AutomationProperties.AutomationId="SetupModPathBox" x:Name="ModPathBox" TextChanged="OnFieldChanged" />
 
-                        <TextBlock Text="File extensions (comma separated)" Foreground="{StaticResource ThemeInkDim}" />
-                        <TextBox AutomationProperties.AutomationId="SetupExtensionsBox" AutomationProperties.Name="File extensions" x:Name="ExtensionsBox" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Uid="GameSetupFileExtensionsComma" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBox x:Uid="SetupExtensionsBox" AutomationProperties.AutomationId="SetupExtensionsBox" x:Name="ExtensionsBox" TextChanged="OnFieldChanged" />
 
-                        <TextBlock Text="Grouping rule" Foreground="{StaticResource ThemeInkDim}" />
-                        <TextBox AutomationProperties.AutomationId="SetupGroupingBox" AutomationProperties.Name="Grouping rule" x:Name="GroupingBox" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Uid="GameSetupGroupingRule" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBox x:Uid="SetupGroupingBox" AutomationProperties.AutomationId="SetupGroupingBox" x:Name="GroupingBox" TextChanged="OnFieldChanged" />
 
-                        <TextBlock Text="Steam App ID" Foreground="{StaticResource ThemeInkDim}" />
-                        <TextBox AutomationProperties.AutomationId="SetupSteamAppIdBox" AutomationProperties.Name="Steam App ID" x:Name="SteamBox" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Uid="GameSetupSteamAppID" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBox x:Uid="SetupSteamAppIdBox" AutomationProperties.AutomationId="SetupSteamAppIdBox" x:Name="SteamBox" TextChanged="OnFieldChanged" />
 
-                        <TextBlock Text="Required launcher (relative to the game folder)" Foreground="{StaticResource ThemeInkDim}" />
-                        <TextBox AutomationProperties.AutomationId="SetupLauncherBox" AutomationProperties.Name="Required launcher" x:Name="LauncherBox" TextChanged="OnFieldChanged" />
+                        <TextBlock x:Uid="GameSetupRequiredLauncherRelative" Foreground="{StaticResource ThemeInkDim}" />
+                        <TextBox x:Uid="SetupLauncherBox" AutomationProperties.AutomationId="SetupLauncherBox" x:Name="LauncherBox" TextChanged="OnFieldChanged" />
 
                         <!-- Consequences, live. FieldsChanged and OtherChanges answer different questions,
                              so they are rendered as separate lines rather than one merged list. -->
@@ -111,13 +108,13 @@
                                 Background="{StaticResource ThemeBarBg}" BorderBrush="{StaticResource ThemeBorder}"
                                 BorderThickness="1" Padding="10" CornerRadius="0">
                             <StackPanel Spacing="4">
-                                <TextBlock x:Name="ConsequencesHeading" Text="Saving will:" FontWeight="SemiBold" />
+                                <TextBlock x:Uid="GameSetupConsequencesHeading" x:Name="ConsequencesHeading" FontWeight="SemiBold" />
                                 <TextBlock x:Name="ConsequencesText" TextWrapping="Wrap" />
 
                                 <!-- Notes are advisories about the edit, not things saving does, and they
                                      arrive as full sentences. Bulleted under "Saving will:" they read as
                                      broken grammar, so they get their own heading below the list. -->
-                                <TextBlock x:Name="NotesHeading" Text="Also worth knowing:" FontWeight="SemiBold"
+                                <TextBlock x:Uid="GameSetupNotesHeading" x:Name="NotesHeading" FontWeight="SemiBold"
                                            Margin="0,4,0,0" Visibility="Collapsed" />
                                 <TextBlock x:Name="NotesText" TextWrapping="Wrap" Visibility="Collapsed" />
                             </StackPanel>
