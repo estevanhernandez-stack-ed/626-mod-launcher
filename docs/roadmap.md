@@ -152,6 +152,11 @@ L6. **Translate, lint, verify.** `M`
     Verification tool cannot read a local dataset and has no UI-copy rubric, plural handling or `zh` code (it waits on
     translation-verification #13). Fence 8 (`StaleTranslationFenceTests`) fails on a stale translation or a
     hand-edited generated table. L6c to L6e, one culture each, are next.
+    L6c, German (`de-DE`): 2,375 keys (1,531 App, 844 Core) in 20 chunks. Sonnet translated 19 chunks and Opus the
+    safety-critical Core chunk. Every chunk had an Opus fix pass and an independent Opus verdict review (route opus),
+    then one round over the 17 fields a cross-chunk term sweep changed. 15 blockers fixed, all rule 1 or wrong meaning,
+    among them "Registry", which German reads as the Windows registry. Log: `docs/l10n/de-DE/review-log.md`. Carried to
+    L7: month-first date formats under `de-DE` and two long Nexus sort labels.
 L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
