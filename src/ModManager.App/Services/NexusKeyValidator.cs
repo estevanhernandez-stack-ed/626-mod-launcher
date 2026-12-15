@@ -49,7 +49,8 @@ internal static class NexusKeyValidator
 
         // Empty name -> null, matching the deleted NexusRequests.Str/Z() coercion so ConnectedUser stays
         // strictly equivalent (an empty Nexus name surfaces as "not named", never as a blank string).
-        var name = root.TryGetProperty("name", out var n) // not-prose: a JSON property name && n.ValueKind == JsonValueKind.String
+        var name = root.TryGetProperty("name", out var n) // not-prose: a JSON property name
+            && n.ValueKind == JsonValueKind.String
             && n.GetString() is { Length: > 0 } s ? s : null;
         var premium = root.TryGetProperty("is_premium", out var p) && p.ValueKind == JsonValueKind.True; // not-prose: a JSON property name
         return (name, premium);
