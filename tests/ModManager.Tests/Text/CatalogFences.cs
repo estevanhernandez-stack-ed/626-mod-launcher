@@ -30,18 +30,32 @@ internal static class CatalogFences
             .ToList();
     }
 
-    /// <summary>Fence 3: a culture holds exactly English's keys.</summary>
+    private static readonly string[] PluralCategories = ["zero", "one", "two", "few", "many", "other"];
+
+    /// <summary>A plural key belongs to its family by base name; fence 5 checks which categories a culture needs.</summary>
+    private static string Unit(string key)
+    {
+        var i = key.LastIndexOf('_');
+        return i > 0 && PluralCategories.Contains(key[(i + 1)..], StringComparer.Ordinal) ? key[..i] : key;
+    }
+
+    /// <summary>
+    /// Fence 3: a culture holds exactly English's keys. A plural family counts once, by base name, in both directions;
+    /// which categories it holds is fence 5's question.
+    /// </summary>
     public static IReadOnlyList<string> MissingKeys(
         IReadOnlyDictionary<string, string> english,
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, string>> cultures)
     {
         var problems = new List<string>();
+        var enUnits = english.Keys.Select(Unit).ToHashSet(StringComparer.Ordinal);
         foreach (var (culture, table) in Translations(cultures))
         {
-            foreach (var k in english.Keys.Where(k => !table.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal))
-                problems.Add($"{culture} is missing key {k}.");
-            foreach (var k in table.Keys.Where(k => !english.ContainsKey(k)).OrderBy(k => k, StringComparer.Ordinal))
-                problems.Add($"{culture} has key {k}, which English does not.");
+            var units = table.Keys.Select(Unit).ToHashSet(StringComparer.Ordinal);
+            foreach (var u in enUnits.Where(u => !units.Contains(u)).OrderBy(u => u, StringComparer.Ordinal))
+                problems.Add($"{culture} is missing {(english.ContainsKey(u) ? "key" : "plural family")} {u}.");
+            foreach (var u in units.Where(u => !enUnits.Contains(u)).OrderBy(u => u, StringComparer.Ordinal))
+                problems.Add($"{culture} has {(table.ContainsKey(u) ? "key" : "plural family")} {u}, which English does not.");
         }
         return problems;
     }

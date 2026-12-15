@@ -34,6 +34,32 @@ public class XamlProseFenceTests
         => Assert.Equal(0, Count(fragment));
 
     [Fact]
+    public void CountAll_sees_a_one_word_label_that_Count_cannot()
+    {
+        const string label = "<Button Content=\"Apply\" />";
+        Assert.Equal(0, Count(label));
+        Assert.Equal(1, XamlProseScanner.CountAll(string.Format(Root, label)));
+    }
+
+    [Theory]
+    [InlineData("<TextBlock Text=\"{x:Bind Name}\" />")]
+    [InlineData("<TextBlock Text=\"\u2014\" />")]
+    [InlineData("<TextBlock Text=\"12\" />")]
+    [InlineData("<Border Tag=\"Apply\" />")]
+    public void CountAll_skips_bindings_and_values_with_no_letters(string fragment)
+        => Assert.Equal(0, XamlProseScanner.CountAll(string.Format(Root, fragment)));
+
+    [Fact]
+    public void CountAll_counts_a_sentence_too()
+        => Assert.Equal(1, XamlProseScanner.CountAll(string.Format(Root, "<TextBlock>Two words here</TextBlock>")));
+
+    // L3c's done-check expects 5 here: the credit literals the spec keeps (SettingsDialog.xaml Run text).
+    [Fact]
+    public void Settings_holds_77_display_literals_today()
+        => Assert.Equal(77, XamlProseScanner.CountAll(
+            File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "SettingsDialog.xaml"))));
+
+    [Fact]
     public void The_scanner_reads_x_Uid_values()
         => Assert.Equal(new[] { "Foo", "Bar" },
             XamlProseScanner.Uids(string.Format(Root, "<TextBlock x:Uid=\"Foo\" /><Button x:Uid=\"Bar\" />")));

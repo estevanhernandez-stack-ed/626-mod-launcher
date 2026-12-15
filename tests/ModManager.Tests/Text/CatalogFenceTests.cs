@@ -54,6 +54,42 @@ public class CatalogFenceTests
     }
 
     [Fact]
+    public void A_complete_ru_table_passes_fences_3_and_5_together()
+    {
+        var en = T(("Name", "n"), ("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"));
+        var ru = T(("Name", "и"), ("Mods_one", "a"), ("Mods_few", "b"), ("Mods_many", "c"));
+        var set = Cultures(("en-US", en), ("ru-RU", ru));
+        Assert.Empty(CatalogFences.MissingKeys(en, set));
+        Assert.Empty(CatalogFences.MissingPluralForms(en, set));
+    }
+
+    [Fact]
+    public void A_zh_table_with_only_other_passes_fences_3_and_5_together()
+    {
+        var en = T(("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"));
+        var zh = T(("Mods_other", "{0}"));
+        var set = Cultures(("en-US", en), ("zh-CN", zh));
+        Assert.Empty(CatalogFences.MissingKeys(en, set));
+        Assert.Empty(CatalogFences.MissingPluralForms(en, set));
+    }
+
+    [Fact]
+    public void A_culture_missing_a_whole_plural_family_is_a_fence_3_problem()
+    {
+        var en = T(("Name", "n"), ("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"));
+        var p = Assert.Single(CatalogFences.MissingKeys(en, Cultures(("ru-RU", T(("Name", "и"))))));
+        Assert.Contains("Mods", p);
+    }
+
+    [Fact]
+    public void A_culture_with_an_extra_plural_family_is_a_fence_3_problem()
+    {
+        var en = T(("Name", "n"));
+        var p = Assert.Single(CatalogFences.MissingKeys(en, Cultures(("ru-RU", T(("Name", "и"), ("Mods_one", "a"))))));
+        Assert.Contains("Mods", p);
+    }
+
+    [Fact]
     public void Cultures_come_from_the_disk_not_a_list()
     {
         var root = Path.Combine(Path.GetTempPath(), "mmb-catalogs-" + Guid.NewGuid().ToString("N"));
@@ -94,7 +130,7 @@ public class CatalogFenceTests
 
     [Fact]
     public void An_escaped_brace_is_not_a_token()
-        => Assert.Empty(CatalogFences.TokenMismatches(T(("K", "{{literal}} {0}")), Cultures(("de-DE", T(("K", "{0} wörtlich"))))));
+        => Assert.Empty(CatalogFences.TokenMismatches(T(("K", "{{0}} {0}")), Cultures(("de-DE", T(("K", "{0}"))))));
 
     // Fence 5
 

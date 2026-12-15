@@ -29,3 +29,5 @@ Fences 3 to 6 run on both the App's tables and Core's.
   its line in the same commit, and never adds one. `MMB_UPDATE_BASELINE=1` regenerates it, for inspection only. CI never sets it.
 - The scanner counts display attributes (`Text`, `Content`, `Header`, `AutomationProperties.Name` and kin) and the text of `TextBlock`,
   `Run` and `Hyperlink`. A value starting `{` is a binding and never counts.
+- Fence 1 counts prose shape only and cannot see one-word labels, so a zero line does not mean a surface is done. A surface is done when
+  `XamlProseScanner.CountAll` reaches its kept literals (Settings: 77 today, 5 credit names and licenses when done).

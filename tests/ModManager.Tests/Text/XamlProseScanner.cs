@@ -26,19 +26,34 @@ internal static class XamlProseScanner
         return v.Length > 0 && !v.StartsWith('{') && CoreProseScanner.LooksLikeProse(v);
     }
 
-    public static int Count(string xaml)
+    /// <summary>Prose-shaped display literals. This is what fence 1 holds at the baseline; it cannot see one-word labels.</summary>
+    public static int Count(string xaml) => Scan(xaml, IsProse);
+
+    /// <summary>
+    /// Every display literal the scanner reads that is not a binding and holds at least one letter, with no shape filter.
+    /// A surface is done when this reaches its kept literals.
+    /// </summary>
+    public static int CountAll(string xaml) => Scan(xaml, IsLiteral);
+
+    private static bool IsLiteral(string value)
+    {
+        var v = value.Trim();
+        return v.Length > 0 && !v.StartsWith('{') && v.Any(char.IsLetter);
+    }
+
+    private static int Scan(string xaml, Func<string, bool> counts)
     {
         var count = 0;
         foreach (var e in XDocument.Parse(xaml).Descendants())
         {
             // An attached property has no XML namespace, so its local name is the whole dotted string.
             foreach (var a in e.Attributes())
-                if (DisplayAttributes.Contains(a.Name.LocalName) && IsProse(a.Value)) count++;
+                if (DisplayAttributes.Contains(a.Name.LocalName) && counts(a.Value)) count++;
 
             if (TextElements.Contains(e.Name.LocalName))
             {
                 var text = string.Concat(e.Nodes().OfType<XText>().Select(t => t.Value));
-                if (IsProse(text)) count++;
+                if (counts(text)) count++;
             }
         }
         return count;
