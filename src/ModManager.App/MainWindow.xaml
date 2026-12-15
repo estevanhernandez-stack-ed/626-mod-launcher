@@ -6,6 +6,7 @@
     xmlns:vm="using:ModManager.App.ViewModels"
     xmlns:local="using:ModManager.App"
     xmlns:tools="using:ModManager.App.Tools"
+    xmlns:controls="using:ModManager.App.Controls"
     xmlns:shapes="using:Microsoft.UI.Xaml.Shapes"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -402,9 +403,12 @@
                          See .claude/rules/automation-ids.md. -->
                     <ItemsControl x:Uid="GameStateStrip" AutomationProperties.AutomationId="GameStateStrip"
                                   ItemsSource="{x:Bind ViewModel.StateChips, Mode=OneWay}">
+                        <!-- Wraps, so a game with several chips, or a long translation (Russian
+                             СЛОМАЛОСЬ ПОСЛЕ ОБНОВЛЕНИЯ), never runs a chip off the window's edge. On one
+                             line it lays out as the horizontal StackPanel it replaced. -->
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>
-                                <StackPanel Orientation="Horizontal" Spacing="6" />
+                                <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="6" />
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                         <ItemsControl.ItemTemplate>

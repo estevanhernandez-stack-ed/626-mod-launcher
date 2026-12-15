@@ -88,7 +88,7 @@ public static class BrokenModLogs
         if (broken.Count == 0) return null;
         var names = CoreText.List(broken.Select(b => b.RowName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase), ListKind.Plain);
         return exeUtc is { } e
-            ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, e.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture))
+            ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, DisplayDates.MonthDay(e.ToLocalTime(), CultureInfo.CurrentCulture))
             : CoreText.Plural("BrokenMods_Summary", broken.Count, names);
     }
 }

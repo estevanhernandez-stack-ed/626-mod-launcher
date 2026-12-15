@@ -766,7 +766,7 @@
   <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
   <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
   <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Aktualisiert {0:MMM d, yyyy}</value></data>
+  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Aktualisiert {0}</value></data>
   <data name="NexusCatalogView_Title" xml:space="preserve"><value>NEXUS DURCHSUCHEN — {0}</value></data>
   <data name="NexusCatalogView_TitleThisGame" xml:space="preserve"><value>NEXUS DURCHSUCHEN — DIESES SPIEL</value></data>
   <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>Wird geladen…</value></data>
@@ -802,7 +802,7 @@
   <data name="NexusModDetail_By" xml:space="preserve"><value>von {0}</value></data>
   <data name="NexusModDetail_ByUploaded" xml:space="preserve"><value>von {0}  ·  hochgeladen von {1}</value></data>
   <data name="NexusModDetail_Version" xml:space="preserve"><value>v{0}</value></data>
-  <data name="NexusModDetail_Updated" xml:space="preserve"><value>Aktualisiert {0:MMM d, yyyy}</value></data>
+  <data name="NexusModDetail_Updated" xml:space="preserve"><value>Aktualisiert {0}</value></data>
   <data name="Profiles_LoadName" xml:space="preserve"><value>Profil {0} laden</value></data>
   <data name="Profiles_DeleteName" xml:space="preserve"><value>Profil {0} löschen</value></data>
   <data name="Profiles_EnterName" xml:space="preserve"><value>Gib zuerst einen Namen ein.</value></data>
@@ -813,7 +813,7 @@
   <data name="SaveOffer_Title" xml:space="preserve"><value>Noch keine Charaktere für {0}</value></data>
   <data name="SaveOffer_SentenceOne" xml:space="preserve"><value>Deine Charaktere liegen in deinem Spielstand für {0}. {1} liest im Modus {2} eine andere Datei, du würdest also mit einem leeren Titelbildschirm starten.</value></data>
   <data name="SaveOffer_SentenceMany" xml:space="preserve"><value>Du hast Charaktere in mehr als einem Spielstand, aber nicht im Spielstand für {0}. {1} liest im Modus {2} eine eigene Datei, du würdest also mit einem leeren Titelbildschirm starten. Wähle den Spielstand aus, der herüberkopiert werden soll.</value></data>
-  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}: {1}, zuletzt gespielt: {2:MMM d}</value></data>
+  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}: {1}, zuletzt gespielt: {2}</value></data>
   <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}, Level {1}</value></data>
   <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0} und {1} weitere</value></data>
   <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>Ich verstehe, dass dieser Charakter Gegenstände aus {0} ins Online-Spiel mitnehmen könnte.</value></data>

@@ -2255,7 +2255,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (plan.Any(p => p.Enable) && !await GateBanRiskEnableAsync()) return;
         var failed = await Scanner.ApplyProfilePlanAsync(plan, ctx);
         await ReloadModsAsync();
-        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", System.Globalization.CultureInfo.CurrentCulture); // not-prose: date format
+        var when = DisplayDates.MonthDay(then.StampedUtc.ToLocalTime(), System.Globalization.CultureInfo.CurrentCulture);
         var done = plan.Count - failed.Count;
         StatusText = failed.Count == 0
             ? Loc.Format("MainVm_BackToSetup", when, Loc.Plural("MainVm_ChangeCount", done))

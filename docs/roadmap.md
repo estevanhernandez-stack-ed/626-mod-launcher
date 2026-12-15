@@ -172,6 +172,11 @@ L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
     tested: font fallback and line breaking.
+    Done. `scripts/measure-layout.ps1` measures 6 surfaces in 4 cultures at 2 sizes (48 reports) and `L10n layout-check`
+    compares them with a baseline. The first run found 87 raw findings: 52 `font`, 18 `outside`, 17 `trimmed`. Layout fixes
+    cleared them (a WrapPanel for the state strip and the Saves actions, wrapping rows, `Microsoft YaHei UI` for Han text).
+    The final run exits 0: the 16 raw `trimmed` findings are game names on the baseline. 24 surfaces stay unmeasured, with
+    reasons (they write files or need sign-in). Rule: `.claude/rules/layout-lane.md`.
 L8a. **Switch the language live.** `M`
     Este's ruling: restart is fine during the sweep, live ships before the Store does. Picking a language in Settings
     reloads every open surface in place, the main window, the library and any open dialog, without a restart. It

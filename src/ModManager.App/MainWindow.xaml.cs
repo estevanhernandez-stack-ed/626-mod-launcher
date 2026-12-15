@@ -286,6 +286,10 @@ public sealed partial class MainWindow : Window
     {
         if (_loaded) return;
         _loaded = true;
+#if DEBUG
+        // L7: the layout harness's probe. Does nothing unless MMB_LAYOUT_PROBE names a folder.
+        Diagnostics.LayoutProbe.Start(this);
+#endif
 
         var rp = App.AppHost.Services.GetRequiredService<Services.RestorePointService>();
         // A recovery that throws must never keep the library from loading: it is logged and shown, and the
@@ -1433,7 +1437,11 @@ public sealed partial class MainWindow : Window
         var content = new StackPanel { Spacing = 8 };
         void Add(string chip, string explain)
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            // A Grid, not a horizontal StackPanel: a StackPanel gives the sentence endless width, so it never wrapped
+            // and ran past the dialog's edge in every language (L7).
+            var row = new Grid { ColumnSpacing = 8 };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             var pill = new Border
             {
                 CornerRadius = new CornerRadius(0),
@@ -1443,19 +1451,21 @@ public sealed partial class MainWindow : Window
                 Child = new TextBlock
                 {
                     Text = chip,
-                    FontFamily = new FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontFamily = new FontFamily("Cascadia Mono, Consolas, Microsoft YaHei UI"), // not-prose: font family, as MonoFontFamily
                     FontSize = (double)Application.Current.Resources["MetaFontSize"], // not-prose: resource key
                     MinWidth = 56,
                     TextAlignment = TextAlignment.Center,
                 },
             };
             row.Children.Add(pill);
-            row.Children.Add(new TextBlock
+            var sentence = new TextBlock
             {
                 Text = explain,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center,
-            });
+            };
+            Grid.SetColumn(sentence, 1);
+            row.Children.Add(sentence);
             content.Children.Add(row);
         }
         Add(Loc.Get("Main_ChipBoth"), Loc.Get("Main_ChipBothExplain"));

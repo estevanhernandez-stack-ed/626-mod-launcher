@@ -4,6 +4,7 @@
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:ModManager.App"
+    xmlns:controls="using:ModManager.App.Controls"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
@@ -47,12 +48,19 @@
                    TextWrapping="Wrap" Visibility="Collapsed" />
 
         <!-- The save-type offer's "Don't ask for this game", undone here: the copy and its undo snapshot live here too. -->
-        <StackPanel x:Name="SaveOfferDismissedPanel" Orientation="Horizontal" Spacing="12" Visibility="Collapsed">
+        <!-- A Grid, not a horizontal StackPanel: a StackPanel gives the sentence endless width, so it never
+             wrapped and ran past the dialog's edge in every language. -->
+        <Grid x:Name="SaveOfferDismissedPanel" ColumnSpacing="12" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
             <TextBlock x:Name="SaveOfferDismissedText" AutomationProperties.AutomationId="SavesSaveOfferDismissed"
                        Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}"
                        TextWrapping="Wrap" VerticalAlignment="Center" />
-            <Button x:Uid="SavesSaveOfferAskAgain" AutomationProperties.AutomationId="SavesSaveOfferAskAgain" Click="OnSaveOfferAskAgain" />
-        </StackPanel>
+            <Button x:Uid="SavesSaveOfferAskAgain" AutomationProperties.AutomationId="SavesSaveOfferAskAgain" Grid.Column="1"
+                    VerticalAlignment="Center" Click="OnSaveOfferAskAgain" />
+        </Grid>
 
         <Grid ColumnSpacing="8">
             <Grid.ColumnDefinitions>
@@ -114,11 +122,17 @@
                   x:Name="WorldList" MaxHeight="220" SelectionMode="None" Visibility="Collapsed">
             <ListView.ItemTemplate>
                 <DataTemplate x:DataType="local:SaveWorldRow">
-                    <Grid ColumnSpacing="8" Padding="0,4">
+                    <!-- The world's actions sit on their own line and wrap: five buttons beside the title left
+                         the title about 20 DIPs in English and ran past the dialog's 480 in Russian. -->
+                    <Grid ColumnSpacing="8" RowSpacing="4" Padding="0,4">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
                         <StackPanel Grid.Column="0" VerticalAlignment="Center">
                             <StackPanel Orientation="Horizontal" Spacing="8">
                                 <TextBlock Foreground="{StaticResource ThemeInk}" Text="{x:Bind Title}" FontWeight="SemiBold" />
@@ -126,12 +140,13 @@
                                            FontSize="{StaticResource BodyFontSize}" VerticalAlignment="Center" />
                             </StackPanel>
                             <TextBlock Text="{x:Bind Detail}" Foreground="{StaticResource ThemeInkDim}"
-                                       FontSize="{StaticResource BodyFontSize}" />
+                                       FontSize="{StaticResource BodyFontSize}" TextWrapping="Wrap" />
                         </StackPanel>
-                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
-                            <TextBlock Text="{x:Bind Size}" VerticalAlignment="Center"
-                                       Foreground="{StaticResource ThemeInkSoft}" FontFamily="{StaticResource MonoFontFamily}"
-                                       FontSize="{StaticResource MetaFontSize}" Margin="0,0,4,0" />
+                        <TextBlock Grid.Column="1" Text="{x:Bind Size}" VerticalAlignment="Center"
+                                   Foreground="{StaticResource ThemeInkSoft}" FontFamily="{StaticResource MonoFontFamily}"
+                                   FontSize="{StaticResource MetaFontSize}" />
+                        <controls:WrapPanel Grid.Row="1" Grid.ColumnSpan="2" HorizontalAlignment="Right"
+                                            HorizontalSpacing="6" VerticalSpacing="6">
                             <Button x:Uid="SavesRename" AutomationProperties.AutomationId="{x:Bind RenameAutomationId}"
                                     AutomationProperties.Name="{x:Bind RenameAutomationName}"
                                     Click="OnRenameWorld" Tag="{x:Bind}" VerticalAlignment="Center" />
@@ -149,7 +164,7 @@
                                     AutomationProperties.Name="{x:Bind RestoreAutomationName}"
                                     Click="OnRestoreWorld" Tag="{x:Bind}" VerticalAlignment="Center"
                                     Visibility="{x:Bind HasBackupsVisibility}" />
-                        </StackPanel>
+                        </controls:WrapPanel>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>

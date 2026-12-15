@@ -3499,8 +3499,8 @@
       "en": "sha256:e5f4348a25835426d3970ee1ae2c239064bf7a4eba0471c30c15d5451b3e8e05"
     },
     "NexusCatalogView_Updated": {
-      "text": "更新于 {0:MMM d, yyyy}",
-      "en": "sha256:0b3761105d866b5a90cccdb29fbe1b4a6ddc960e8f39e2116f1ad609db1e9608"
+      "text": "更新于 {0}",
+      "en": "sha256:38a186bb32684c5648cccfaa65c8d85ce0afe710abe3d76379f7b85825836a93"
     },
     "NexusCatalogView_Version": {
       "text": "v{0}",
@@ -3687,8 +3687,8 @@
       "en": "sha256:0de1925d4efad87fd721cfae58d187075c9c2f1fd98b1be9bdc05122a836508c"
     },
     "NexusModDetail_Updated": {
-      "text": "更新于 {0:MMM d, yyyy}",
-      "en": "sha256:0b3761105d866b5a90cccdb29fbe1b4a6ddc960e8f39e2116f1ad609db1e9608"
+      "text": "更新于 {0}",
+      "en": "sha256:38a186bb32684c5648cccfaa65c8d85ce0afe710abe3d76379f7b85825836a93"
     },
     "NexusModDetail_UploadedBy": {
       "text": "上传者：{0}",
@@ -4115,8 +4115,8 @@
       "en": "sha256:69b0dbce1e5168a6e62c0732317f30130af6a684d5dc8a11ef96399f84e61f1f"
     },
     "SaveOffer_SourceLabel": {
-      "text": "{0}：{1}，上次游玩 {2:MMM d}",
-      "en": "sha256:cebe5c50c86cb8123f622024a02d55b7560fb74ddd059b331a193fa32d51ebb8"
+      "text": "{0}：{1}，上次游玩 {2}",
+      "en": "sha256:b421462eb961fc70cb6f86c276c343fe0838ea1785b4ca8f70f24c76a4a5c2c3"
     },
     "SaveOffer_Title": {
       "text": "还没有 {0} 角色",

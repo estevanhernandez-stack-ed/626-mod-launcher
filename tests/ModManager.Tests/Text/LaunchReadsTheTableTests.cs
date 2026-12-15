@@ -89,7 +89,7 @@ public class LaunchReadsTheTableTests : IDisposable
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        var date = StaleAt.ToLocalTime().ToString("d MMMM", System.Globalization.CultureInfo.CurrentCulture);
+        var date = DisplayDates.MonthDay(StaleAt.ToLocalTime(), System.Globalization.CultureInfo.CurrentCulture);
 
         Assert.Equal("[UE4SS is loaded in the game (UE4SS.dll).]",
             LaunchVerification.For(LaunchAt, Ev("UE4SS", loaded: new[] { @"C:\game\UE4SS.dll" })).Detail);

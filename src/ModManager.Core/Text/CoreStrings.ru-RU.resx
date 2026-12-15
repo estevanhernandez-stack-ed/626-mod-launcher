@@ -79,7 +79,7 @@
   <data name="PatchDay_LoaderUpdatedDetail" xml:space="preserve"><value>Ваш загрузчик теперь новее игры. Вернуть ваши моды?</value></data>
   <data name="PatchDay_ModdedDetail" xml:space="preserve"><value>{0}: после обновления вы решили играть с модами. Ваш загрузчик может не заработать.</value></data>
   <data name="PatchDay_Updated" xml:space="preserve"><value>{0}: обновлено.</value></data>
-  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{0}: обновлено {1}.</value></data>
+  <data name="PatchDay_UpdatedOn" xml:space="preserve"><value>{1} игра {0} получила обновление.</value></data>
   <data name="PatchDay_LoaderBeforeUpdate" xml:space="preserve"><value>Ваш загрузчик модов выпущен до этого обновления и, вероятно, пока не заработает.</value></data>
   <data name="PatchDay_SteamLaunchNote" xml:space="preserve"><value>Если вы запускаете игру из Steam, ваши моды загружаются как есть.</value></data>
   <data name="PatchDay_RestorePointFailed" xml:space="preserve"><value>Не удалось сохранить точку возврата: {0}</value></data>
@@ -766,8 +766,8 @@
   <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>Этот загрузчик загружен в игре ({0}).</value></data>
   <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>Загрузчик {0} записал свой журнал во время этого запуска.</value></data>
   <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>Этот загрузчик записал свой журнал во время этого запуска.</value></data>
-  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>Загрузчик {0} не загрузился — в последний раз он работал {1}.</value></data>
-  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Этот загрузчик не загрузился — в последний раз он работал {0}.</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>Загрузчик {0} не загрузился — {1} он работал в последний раз.</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Этот загрузчик не загрузился — {0} он работал в последний раз.</value></data>
   <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>Загрузчик {0} не загрузился — его нет среди файлов, которые открыла игра.</value></data>
   <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>Этот загрузчик не загрузился — его нет среди файлов, которые открыла игра.</value></data>
   <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Не удалось определить, загрузился ли загрузчик {0}.</value></data>

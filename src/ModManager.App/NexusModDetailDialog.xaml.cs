@@ -6,6 +6,7 @@ using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core;
 using ModManager.Core.Nexus;
+using ModManager.Core.Text;
 using ModManager.Plugins.Abstractions;
 
 namespace ModManager.App;
@@ -407,7 +408,7 @@ public sealed partial class NexusModDetailDialog : ContentDialog
         var parts = new List<string>(3);
         if (!string.IsNullOrWhiteSpace(detail.Category)) parts.Add(detail.Category!.Trim());
         if (!string.IsNullOrWhiteSpace(detail.Version)) parts.Add(Loc.Format("NexusModDetail_Version", detail.Version!.Trim().TrimStart('v', 'V')));
-        if (detail.UpdatedAt is { } updated) parts.Add(Loc.Format("NexusModDetail_Updated", updated.ToLocalTime()));
+        if (detail.UpdatedAt is { } updated) parts.Add(Loc.Format("NexusModDetail_Updated", DisplayDates.Date(updated.LocalDateTime, CultureInfo.CurrentCulture)));
         return string.Join("  ·  ", parts);
     }
 

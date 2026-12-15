@@ -115,9 +115,13 @@
                  stencil family is plain "Bahnschrift" — the SemiBold/Condensed axes are driven
                  by FontWeight/FontStretch at the usage sites, because named variable-font
                  instances ("Bahnschrift SemiBold Condensed") don't reliably resolve as families
-                 and would silently fall back to Segoe at the wrong weight. -->
-            <FontFamily x:Key="StencilFontFamily">Bahnschrift, Segoe UI</FontFamily>
-            <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas</FontFamily>
+                 and would silently fall back to Segoe at the wrong weight.
+                 Microsoft YaHei UI closes each list (L7): neither face draws Chinese, so zh-Hans text
+                 names its CJK face instead of leaving it to system fallback. Latin and Cyrillic
+                 never reach it, so English renders as before. The face applies in every culture:
+                 Han text in data (a Japanese mod or game name) renders in YaHei's Simplified shapes. -->
+            <FontFamily x:Key="StencilFontFamily">Bahnschrift, Segoe UI, Microsoft YaHei UI</FontFamily>
+            <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
 
             <!-- Type ramp (wave 2, F-010) — the six steps from the design language.
                  Chrome/eyebrow role sits at the tag step (10) with +.08em tracking

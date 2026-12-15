@@ -355,8 +355,9 @@ public static class GameStateStrip
                     break;
                 }
                 var when = (v.GameExeUtc ?? v.Record?.DetectedUtc) is { } stamp
-                    ? TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(stamp, DateTimeKind.Utc), zone ?? TimeZoneInfo.Local)
-                        .ToString("MMM d", System.Globalization.CultureInfo.CurrentCulture)
+                    ? DisplayDates.MonthDay(
+                        TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(stamp, DateTimeKind.Utc), zone ?? TimeZoneInfo.Local),
+                        System.Globalization.CultureInfo.CurrentCulture)
                     : null;
                 detail = CoreText.Sentences(when is null ? CoreText.Format("PatchDay_Updated", game) : CoreText.Format("PatchDay_UpdatedOn", game, when),
                     CoreText.Get("PatchDay_LoaderBeforeUpdate"));

@@ -30,7 +30,7 @@ public sealed record KnownGoodDiff(
         if (TurnedOff.Count > 0) parts.Add(CoreText.Format("KnownGood_TurnedOff", KnownGood.List(TurnedOff)));
         if (Removed.Count > 0) parts.Add(CoreText.Format("KnownGood_Removed", KnownGood.List(Removed)));
         if (parts.Count == 0) return null;
-        var when = StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
+        var when = DisplayDates.MonthDay(StampedUtc.ToLocalTime(), CultureInfo.CurrentCulture);
         return CoreText.Format("KnownGood_Since", when, CoreText.List(parts, ListKind.Clauses));
     }
 }
@@ -128,7 +128,7 @@ public static class KnownGood
                 diff.Removed.Count == 1 ? diff.Removed[0] : List(diff.Removed)));
         if (diff.GameUpdated)
             sentences.Add(CoreText.Get("KnownGood_GameUpdatedSince"));
-        var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
+        var when = DisplayDates.MonthDay(then.StampedUtc.ToLocalTime(), CultureInfo.CurrentCulture);
         return new KnownGoodOffer(CoreText.Sentences([.. sentences]), CoreText.Format("KnownGood_GoBackAction", when));
     }
 

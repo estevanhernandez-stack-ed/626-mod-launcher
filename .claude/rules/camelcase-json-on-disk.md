@@ -181,4 +181,6 @@ The string-contains assertion is what protects you — without it, the round-tri
 
 - `docs/l10n/glossary.json` (`{ schemaVersion, keepEnglish: [...], terms: { "<term>": { "de-DE", "ru-RU", "zh-Hans" } } }`, the translators' term list, tool-input only, never shipped; covered by `GlossaryTests.The_glossary_round_trips_as_camelCase`)
 
+- `LayoutReport`, a layout probe's report (`src/ModManager.Core/Diagnostics/LayoutReport.cs` — `<MMB_LAYOUT_PROBE>/<culture>/<surface>.<size>.json`, written via `AtomicJson`, a torn file loads as null; covered by `LayoutReportTests.Report_round_trips_as_camelCase`)
+
 If you're adding a new on-disk shape and it isn't in this list, add it.

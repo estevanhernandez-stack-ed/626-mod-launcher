@@ -692,8 +692,8 @@ gehe zu Einstellungen -&gt; Sicherungspunkte.</value></data>
   <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>Dieser Loader ist im Spiel geladen ({0}).</value></data>
   <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>{0} hat bei diesem Start sein Log geschrieben.</value></data>
   <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>Dieser Loader hat bei diesem Start sein Log geschrieben.</value></data>
-  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} wurde nicht geladen — zuletzt lief es am {1}.</value></data>
-  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Dieser Loader wurde nicht geladen — zuletzt lief er am {0}.</value></data>
+  <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} wurde nicht geladen — am {1} lief es zuletzt.</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>Dieser Loader wurde nicht geladen — am {0} lief er zuletzt.</value></data>
   <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>{0} wurde nicht geladen — es gehört nicht zu den Dateien, die das Spiel geöffnet hat.</value></data>
   <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>Dieser Loader wurde nicht geladen — er gehört nicht zu den Dateien, die das Spiel geöffnet hat.</value></data>
   <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Ob {0} geladen wurde, ließ sich nicht feststellen.</value></data>

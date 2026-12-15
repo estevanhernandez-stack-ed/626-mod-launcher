@@ -444,11 +444,26 @@ function Test-ModalOpen {
                 # covers nothing. Red for a false reason is the safe direction to be wrong in, and it
                 # still cost two runs and a wrong first diagnosis ("stuck picker broker") to clear.
                 if ($e.Current.IsOffscreen) { continue }
+                # An ON-screen tooltip is not a modal either: a pointer resting where a button lands after a
+                # resize shows one, and the layout harness read it as "a modal is open ('Popup')".
+                if (Test-TooltipOnly $e) { continue }
                 return $e.Current.Name
             }
         } catch {}
     }
     return $null
+}
+
+function Test-TooltipOnly {
+    <#.SYNOPSIS True when a Window's control-view children are all ToolTips (a Popup hosting one).#>
+    param($Element)
+    $c = $script:Walker.GetFirstChild($Element)
+    if ($null -eq $c) { return $false }
+    while ($null -ne $c) {
+        if ($c.Current.ControlType.ProgrammaticName -ne 'ControlType.ToolTip') { return $false }
+        $c = $script:Walker.GetNextSibling($c)
+    }
+    return $true
 }
 
 function Assert-NoModal {

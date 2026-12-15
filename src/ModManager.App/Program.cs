@@ -56,6 +56,16 @@ public static class Program
     {
         try
         {
+#if DEBUG
+            // L7: the layout harness picks the culture without reading or writing app-settings.json, and
+            // past UiLanguage.Shipped, which still holds only en-US. Release builds never read the variable.
+            if (ModManager.Core.Text.UiLanguage.ParseOverride(Environment.GetEnvironmentVariable("MMB_UI_LANGUAGE")) is { } forced)
+            {
+                ModManager.Core.Text.UiLanguage.Apply(forced);
+                SetResourceLanguage(forced);
+                return;
+            }
+#endif
             var setting = ModManager.Core.AppSettingsFile.Read(ModManager.App.Services.AppSettingsService.DefaultPath).Language;
             var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, WindowsLanguages(), ModManager.Core.Text.UiLanguage.Shipped);
             ModManager.Core.Text.UiLanguage.Apply(tag);

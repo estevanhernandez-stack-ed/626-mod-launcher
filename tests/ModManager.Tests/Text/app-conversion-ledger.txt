@@ -435,7 +435,7 @@ NexusModDetail_UploadedBy	Uploaded by {uploader}
 NexusModDetail_By	by {author}
 NexusModDetail_ByUploaded	by {author}  ·  uploaded by {uploader}
 NexusModDetail_Version	v{detail.Version!.Trim().TrimStart('v', 'V')}
-NexusModDetail_Updated	Updated {updated.ToLocalTime():MMM d, yyyy}
+NexusModDetail_Updated	Updated {updated.LocalDateTime}
 # src/ModManager.App/ProfilesDialog.xaml.cs
 Profiles_LoadName	Load profile {Name}
 Profiles_DeleteName	Delete profile {Name}
@@ -448,7 +448,7 @@ Profiles_Deleted	Deleted '{name}'.
 SaveOffer_Title	No {target} characters yet
 SaveOffer_SentenceOne	Your characters are in your {plan.Sources[0].Type.Label} save. {gameName} in {target} mode reads a different file, so you'd start with an empty title screen.
 SaveOffer_SentenceMany	You have characters in more than one save, but not in {target}. {gameName} in {target} mode reads its own file, so you'd start with an empty title screen. Pick the save to copy over.
-SaveOffer_SourceLabel	{s.Type.Label}: {Who(s)}, last played {s.File.LastWriteUtc.ToLocalTime():MMM d}
+SaveOffer_SourceLabel	{s.Type.Label}: {Who(s)}, last played {s.File.LastWriteUtc.ToLocalTime()}
 SaveOffer_WhoLevel	{name}, level {lvl}
 SaveOffer_WhoMore	{lead}, and {f.Characters - 1} more
 SaveOffer_Acknowledge	I understand this character may carry {_chosen.Type.Label} items into online play.
@@ -539,7 +539,7 @@ NexusCatalogView_By	by {Hit.Author}
 NexusCatalogView_Endorsements	♥ {n:N0}
 NexusCatalogView_Downloads	↓ {n:N0}
 NexusCatalogView_Version	v{Hit.Version!.TrimStart('v', 'V')}
-NexusCatalogView_Updated	Updated {u.ToLocalTime():MMM d, yyyy}
+NexusCatalogView_Updated	Updated {u.LocalDateTime}
 NexusCatalogView_Title	BROWSE NEXUS — {_gameName.ToUpperInvariant()}
 NexusCatalogView_LoadingMore	Loading…
 NexusCatalogView_Loading	Loading {_gameName} mods…

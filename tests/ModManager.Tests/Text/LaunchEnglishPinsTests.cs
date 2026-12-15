@@ -64,12 +64,27 @@ public class LaunchEnglishPinsTests : IDisposable
             LaunchVerification.For(Launch, Ev("UE4SS", log: Launch)).Detail);
 
     [Fact]
-    public void Stale_log_detail_is_pinned_whole_with_the_date_as_d_MMMM()
+    public void Stale_log_detail_is_pinned_whole_with_the_date_as_month_then_day()
     {
         var o = LaunchVerification.For(Launch, Ev("UE4SS", log: StaleWritten));
 
         Assert.Equal(LoadVerdict.DidNotRun, o.Verdict);
-        Assert.Equal("UE4SS did not load \u2014 the last time it ran was 14 August.", o.Detail);
+        Assert.Equal("UE4SS did not load \u2014 the last time it ran was Aug 14.", o.Detail);
+    }
+
+    [Theory]
+    [InlineData("de-DE", "14. Aug.")]
+    [InlineData("zh-Hans", "8月14日")]
+    public void Stale_log_date_follows_the_formatting_culture(string culture, string date)
+    {
+        var was = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+            Assert.Contains($"the last time it ran was {date}", LaunchVerification.For(Launch, Ev("UE4SS", log: StaleWritten)).Detail);
+            Assert.Contains($"the last time it ran was {date}", LaunchVerification.For(Launch, Ev(" ", log: StaleWritten)).Detail);
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = was; }
     }
 
     [Fact]
@@ -87,7 +102,7 @@ public class LaunchEnglishPinsTests : IDisposable
         Assert.Equal("This loader is loaded in the game (UE4SS.dll).",
             LaunchVerification.For(Launch, Ev(" ", loaded: new[] { @"C:\game\UE4SS.dll" })).Detail);
         Assert.Equal("This loader wrote its log during this launch.", LaunchVerification.For(Launch, Ev("", log: Launch)).Detail);
-        Assert.Equal("This loader did not load \u2014 the last time it ran was 14 August.",
+        Assert.Equal("This loader did not load \u2014 the last time it ran was Aug 14.",
             LaunchVerification.For(Launch, Ev(" ", log: StaleWritten)).Detail);
         Assert.Equal("This loader did not load \u2014 it is not among the files the game has open.",
             LaunchVerification.For(Launch, Ev(" ", loaded: new[] { @"C:\game\other.dll" })).Detail);

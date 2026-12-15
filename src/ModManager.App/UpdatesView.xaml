@@ -96,8 +96,11 @@
                                                     <TextBlock Text="{x:Bind ModName}"
                                                                TextTrimming="CharacterEllipsis"
                                                                Foreground="{StaticResource ThemeInk}" />
+                                                    <!-- Wraps, never trims: this line exists so the files a
+                                                         grouped row stands for stay readable (L7: Russian
+                                                         trimmed them at 1024 DIPs). -->
                                                     <TextBlock Text="{x:Bind FilesText}" Visibility="{x:Bind FilesVisibility}"
-                                                               TextTrimming="CharacterEllipsis" Margin="0,2,0,0"
+                                                               TextWrapping="Wrap" Margin="0,2,0,0"
                                                                FontSize="{StaticResource MetaFontSize}"
                                                                Foreground="{StaticResource ThemeInkSoft}" />
                                                 </StackPanel>
