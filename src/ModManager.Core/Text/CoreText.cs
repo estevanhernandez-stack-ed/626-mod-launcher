@@ -3,6 +3,9 @@ using System.Resources;
 
 namespace ModManager.Core.Text;
 
+/// <summary>Which joining word a list takes: "a, b and c", "a, b or c", or only separators.</summary>
+public enum ListKind { And, Or, Plain }
+
 /// <summary>Where Core's sentences come from: a table, by key, in the language the process asks for.</summary>
 internal interface ITextTable
 {
@@ -83,6 +86,40 @@ public static class CoreText
     /// <summary>The English sentence, whatever the culture: for logs, never for a person.</summary>
     public static string FormatInvariant(string key, params object?[] args)
         => string.Format(EnglishFormat.Instance, Lookup(key, CultureInfo.InvariantCulture), args);
+
+    /// <summary>Items joined by the table's list patterns (CLDR start, middle, end and two forms), so each language
+    /// picks its own words and punctuation.</summary>
+    public static string List(IEnumerable<string> items, ListKind kind = ListKind.And)
+        => ComposeList(items, kind, Format);
+
+    /// <summary>The same list in English, whatever the culture: for logs and disk.</summary>
+    public static string ListInvariant(IEnumerable<string> items, ListKind kind = ListKind.And)
+        => ComposeList(items, kind, FormatInvariant);
+
+    private static string ComposeList(IEnumerable<string> items, ListKind kind, Func<string, object?[], string> format)
+    {
+        var list = items.ToList();
+        if (list.Count == 0) return "";
+        if (list.Count == 1) return list[0];
+        var (two, start, middle, end) = kind switch
+        {
+            ListKind.Or => ("List_Or_Two", "List_Or_Start", "List_Or_Middle", "List_Or_End"),
+            ListKind.Plain => ("List_Plain_Two", "List_Plain_Start", "List_Plain_Middle", "List_Plain_End"),
+            _ => ("List_And_Two", "List_And_Start", "List_And_Middle", "List_And_End"),
+        };
+        if (list.Count == 2) return format(two, [list[0], list[1]]);
+        var tail = format(end, [list[^2], list[^1]]);
+        for (var i = list.Count - 3; i >= 1; i--) tail = format(middle, [list[i], tail]);
+        return format(start, [list[0], tail]);
+    }
+
+    /// <summary>Whole sentences joined in the reader's language; empty parts are skipped.</summary>
+    public static string Sentences(params string[] parts)
+        => parts.Where(p => p.Length > 0).Aggregate("", (a, b) => a.Length == 0 ? b : Format("Sentence_Join", a, b));
+
+    /// <summary>The same join in English, whatever the culture: for logs and disk.</summary>
+    public static string SentencesInvariant(params string[] parts)
+        => parts.Where(p => p.Length > 0).Aggregate("", (a, b) => a.Length == 0 ? b : FormatInvariant("Sentence_Join", a, b));
 
     /// <summary>Tests only: read from <paramref name="table"/> on this async flow until disposed.</summary>
     internal static IDisposable UseTable(ITextTable table)

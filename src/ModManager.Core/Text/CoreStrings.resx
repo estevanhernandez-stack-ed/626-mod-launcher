@@ -811,4 +811,17 @@ Settings -&gt; Restore points.</value></data>
   <data name="LibraryCheck_UndoGameGone" xml:space="preserve"><value>That game isn't in the library any more, so there is nothing to undo.</value></data>
   <data name="LibraryCheck_UndoChangedSince" xml:space="preserve"><value>Someone changed {0} after 626 fixed it, so 626 left it alone.</value></data>
   <data name="LibraryCheck_UndoDone" xml:space="preserve"><value>Put {0} back the way it was.</value></data>
+  <data name="List_And_Two" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="List_And_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_And_End" xml:space="preserve"><value>{0} and {1}</value></data>
+  <data name="List_Or_Two" xml:space="preserve"><value>{0} or {1}</value></data>
+  <data name="List_Or_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Or_End" xml:space="preserve"><value>{0} or {1}</value></data>
+  <data name="List_Plain_Two" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Start" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Plain_End" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
 </root>
