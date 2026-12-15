@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "dryRun": true,
+  "resw": "src/ModManager.App/Strings/en-US/Resources.resw",
+  "rows": [
+    {
+      "key": "HintBarGuideLink.Content",
+      "literal": "Learn more",
+      "file": "src/ModManager.App/HintBar.xaml",
+      "line": 18,
+      "kind": "xaml-text",
+      "property": "Content"
+    },
+    {
+      "key": "HintBarDismissButton.Content",
+      "literal": "Got it",
+      "file": "src/ModManager.App/HintBar.xaml",
+      "line": 19,
+      "kind": "xaml-text",
+      "property": "Content"
+    },
+    {
+      "key": "CharacterEditSaveEdit.PrimaryButtonText",
+      "literal": "Save edit",
+      "file": "src/ModManager.App/CharacterEditDialog.xaml",
+      "line": 2,
+      "kind": "xaml-text",
+      "property": "PrimaryButtonText"
+    },
+    {
+      "key": "CharacterEditSaveEdit.CloseButtonText",
+      "literal": "Cancel",
+      "file": "src/ModManager.App/CharacterEditDialog.xaml",
+      "line": 2,
+      "kind": "xaml-text",
+      "property": "CloseButtonText"
+    },
+    {
+      "key": "CharacterEditSaveEdit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
+      "literal": "Edit character",
+      "file": "src/ModManager.App/CharacterEditDialog.xaml",
+      "line": 2,
+      "kind": "aria-label",
+      "property": "AutomationProperties.Name"
+    },
+    {
+      "key": "MenuRedetect.Text",
+      "literal": "Re-detect launchers &amp; frameworks",
+      "file": "src/ModManager.App/MainWindow.xaml",
+      "line": 104,
+      "kind": "xaml-text",
+      "property": "Text"
+    },
+    {
+      "key": "ToolsTOOLS.Text",
+      "literal": "TOOLS",
+      "file": "src/ModManager.App/Tools/ToolsPanel.xaml",
+      "line": 23,
+      "kind": "xaml-text",
+      "property": "Text"
+    },
+    {
+      "key": "ToolsConfigure.Text",
+      "literal": "Configure…",
+      "file": "src/ModManager.App/Tools/ToolsPanel.xaml",
+      "line": 43,
+      "kind": "xaml-text",
+      "property": "Text"
+    }
+  ],
+  "staged": {
+    "total": 3,
+    "byReason": {
+      "uid-collision": 3
+    },
+    "items": [
+      {
+        "file": "src/ModManager.App/GameSetupDialog.xaml",
+        "line": 22,
+        "kind": "xaml-text",
+        "text": "Setup",
+        "reason": "uid-collision"
+      },
+      {
+        "file": "src/ModManager.App/LibraryView.xaml",
+        "line": 83,
+        "kind": "aria-label",
+        "text": "Modding this game for online play can get your account banned",
+        "reason": "uid-collision"
+      },
+      {
+        "file": "src/ModManager.App/Tools/ToolsPanel.xaml",
+        "line": 116,
+        "kind": "xaml-text",
+        "text": "Click to launch.",
+        "reason": "uid-collision"
+      }
+    ]
+  }
+}
