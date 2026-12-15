@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -451,7 +452,7 @@ public sealed partial class AddGameDialog : ContentDialog
         }
         else
         {
-            SteamSelectionStatus.Text = Loc.Format("AddGame_Adding", string.Join(", ", picked.Select(p => p.Input.Name)));
+            SteamSelectionStatus.Text = Loc.Format("AddGame_Adding", CoreText.List(picked.Select(p => p.Input.Name ?? ""), ListKind.Plain));
             SteamSelectionStatus.Visibility = Visibility.Visible;
             PrimaryButtonText = Loc.Plural("AddGame_AddGames", n);
         }

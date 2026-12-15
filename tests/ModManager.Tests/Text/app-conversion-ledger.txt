@@ -819,7 +819,6 @@ Saves_SaveFolderReady	Save folder ready.
 Saves_Unlabeled	(unlabeled)
 Saves_SnapshotAuto	auto · {label}
 Saves_SnapshotDetail	{s.TakenUtc.ToLocalTime():g}  ·  {Human(s.SizeBytes)}
-Saves_LabelsOr	{a} or {b}
 Saves_SaveOfferDismissed	626 won't offer to copy a save over when your {labels} save is empty. You said not to ask.
 Saves_OfferAgain	626 will offer again the next time a save you launch is empty.
 Saves_FileCount_one	{count} file

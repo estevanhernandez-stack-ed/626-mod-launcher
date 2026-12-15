@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using ModManager.Core.Transport;
@@ -169,7 +170,7 @@ public sealed partial class SettingsDialog : ContentDialog
             var carries = ModManager.Core.Transport.PersonalDataScan.MessageFor(manifest.Notices);
             if (carries.Length > 0) sentences.Add(carries);
 
-            ArchiveStatusText.Text = string.Join(" ", sentences);
+            ArchiveStatusText.Text = CoreText.Sentences([.. sentences]);
         }
         catch (Exception ex) { ArchiveStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
         finally { ArchiveCreateButton.IsEnabled = true; }
@@ -383,7 +384,7 @@ public sealed partial class SettingsDialog : ContentDialog
             {
                 var tb = new TextBlock
                 {
-                    Text = Loc.Format("Settings_ArchiveLeftOut", string.Join(", ", bits)),
+                    Text = Loc.Format("Settings_ArchiveLeftOut", CoreText.List(bits, ListKind.Plain)),
                     TextWrapping = TextWrapping.Wrap,
                     Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
                     Margin = new Thickness(0, 6, 0, 0),
@@ -545,7 +546,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
                     holdStatus.Text = kept == 0
                         ? Loc.Get("Settings_ArchiveNothingKept")
-                        : string.Join(" ",
+                        : CoreText.Sentences(
                             Loc.Plural("Settings_ArchiveKept", kept, ProfileReportText.Human(bytes)),
                             Loc.Get("Settings_ArchiveKeptNext"),
                             Loc.Get("Settings_ArchiveKeptClose"));
@@ -628,7 +629,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
             var text = result.Summary;
             if (unresolved.Count > 0)
-                text += " " + Loc.Format("Settings_ArchiveUnresolved", unresolved.Count, string.Join(", ", unresolved));
+                text = CoreText.Sentences(text, Loc.Format("Settings_ArchiveUnresolved", unresolved.Count, CoreText.List(unresolved, ListKind.Plain)));
             status.Text = text;
 
             if (result.TotalFiles > 0) RestoreHappened = true;
@@ -1010,7 +1011,7 @@ public sealed partial class SettingsDialog : ContentDialog
         RestorePointsList.ItemsSource = pts
             .Select(p => new RestorePointRow(
                 Timestamp: p.Timestamp,
-                Detail: Loc.Format("Settings_RestorePointDetail", KindLabel(p.Kind), string.Join(", ", p.GameNames), FormatSize(p.TotalBytes)),
+                Detail: Loc.Format("Settings_RestorePointDetail", KindLabel(p.Kind), CoreText.List(p.GameNames, ListKind.Plain), FormatSize(p.TotalBytes)),
                 Id: p.Timestamp))
             .ToList();
         NoRestorePointsText.Visibility = pts.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -1096,7 +1097,7 @@ public sealed partial class SettingsDialog : ContentDialog
     /// folder whose two files are a profile and a mod somebody spent an evening on.</summary>
     private static string DescribeLeftover(LeftoverHolding h)
     {
-        var names = string.Join(", ", h.TopLevelNames.Take(4));
+        var names = CoreText.List(h.TopLevelNames.Take(4), ListKind.Plain);
         var what = h.TopLevelNames.Count == 0
             ? Loc.Get("Settings_LeftoverEmpty")
             : h.TopLevelNames.Count > 4

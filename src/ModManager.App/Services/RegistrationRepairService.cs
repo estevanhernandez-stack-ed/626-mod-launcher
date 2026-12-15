@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using ModManager.Core;
 using ModManager.Core.Discovery;
 using ModManager.App.Text;
@@ -52,7 +53,7 @@ public sealed class RegistrationRepairService
         // whole data dir, and the caller awaits from the dispatcher.
         var plan = await Task.Run(() => Preview(stored, proposed));
         if (!plan.CanSave)
-            return new RepairSaveOutcome(false, string.Join(" ", plan.Blockers));
+            return new RepairSaveOutcome(false, CoreText.Sentences([.. plan.Blockers]));
 
         var movedTo = (string?)null;
         var movedFrom = (string?)null;
@@ -207,7 +208,7 @@ public sealed class RegistrationRepairService
                     break;
             }
         }
-        return notes.Count == 0 ? null : string.Join(" ", notes);
+        return notes.Count == 0 ? null : CoreText.Sentences([.. notes]);
     }
 
     // DataDirMove.Norm is internal to Core (visible only to the test assembly), so the read-back does

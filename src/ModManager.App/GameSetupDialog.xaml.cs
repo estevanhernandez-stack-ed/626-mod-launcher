@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
@@ -61,14 +62,14 @@ public sealed partial class GameSetupDialog : ContentDialog
         var hasLoaders = _shape.Loaders.Count > 0;
         LoadedByLabel.Visibility = hasLoaders ? Visibility.Visible : Visibility.Collapsed;
         LoadedByText.Visibility = hasLoaders ? Visibility.Visible : Visibility.Collapsed;
-        LoadedByText.Text = string.Join(", ", _shape.Loaders);
+        LoadedByText.Text = CoreText.List(_shape.Loaders, ListKind.Plain);
 
         var roots = _shape.ContentRoots
             .Select(r => string.IsNullOrEmpty(r.RelativePath) ? Loc.Get("GameSetup_TheGameFolder") : r.RelativePath)
             .ToList();
         LivingInLabel.Visibility = roots.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
         LivingInText.Visibility = roots.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-        LivingInText.Text = string.Join(", ", roots);
+        LivingInText.Text = CoreText.List(roots, ListKind.Plain);
 
         // This row is never collapsed, unlike the loader/content-root rows above: an empty
         // declared-location list is exactly the condition this dialog exists to surface — a
@@ -84,7 +85,7 @@ public sealed partial class GameSetupDialog : ContentDialog
         // under "Set to look in" attributes a launcher-owned folder to the user's setup. Windrose is
         // exactly this shape.
         DeclaredText.Text = _shape.DeclaredLocations.Count > 0
-            ? string.Join(", ", _shape.DeclaredLocations.Select(Describe))
+            ? CoreText.List(_shape.DeclaredLocations.Select(Describe), ListKind.Plain)
             : Loc.Get("GameSetup_NoneDeclared");
 
         // A location the game's definition corrected is still the registration's own: it shows the
@@ -109,7 +110,7 @@ public sealed partial class GameSetupDialog : ContentDialog
 
         // Rendered verbatim: GameShape already states whether drift is a problem, and re-wording it
         // here would let the dialog and the MCP tool tell the user two different stories.
-        VerdictText.Text = string.Join(" ", _shape.Notes);
+        VerdictText.Text = CoreText.Sentences([.. _shape.Notes]);
     }
 
     /// <summary>The edited entry, or null when the user closed without saving. Read by MainWindow.</summary>
@@ -304,11 +305,11 @@ public sealed partial class GameSetupDialog : ContentDialog
         var hasNotes = plan.Notes.Count > 0;
         NotesHeading.Visibility = hasNotes ? Visibility.Visible : Visibility.Collapsed;
         NotesText.Visibility = hasNotes ? Visibility.Visible : Visibility.Collapsed;
-        NotesText.Text = string.Join(" ", plan.Notes);
+        NotesText.Text = CoreText.Sentences([.. plan.Notes]);
 
         ConsequencesPanel.Visibility = hasLines || hasNotes ? Visibility.Visible : Visibility.Collapsed;
 
-        BlockerText.Text = string.Join(" ", plan.Blockers);
+        BlockerText.Text = CoreText.Sentences([.. plan.Blockers]);
         BlockerText.Visibility = plan.Blockers.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
         // Nothing to save is as good a reason to disable Save as a blocker is.

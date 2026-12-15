@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using System.Collections.ObjectModel;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
@@ -204,7 +205,7 @@ public sealed partial class MainViewModel : ObservableObject
             var byName = _presences.Where(p => !p.IsPresent).ToDictionary(p => p.Dep.Name, StringComparer.Ordinal);
             var parts = StripMissingFrameworks.Select(d =>
                 byName.TryGetValue(d.Name, out var presence) ? presence.Describe() : d.Name);
-            return Loc.Format("MainVm_MissingList", string.Join(", ", parts));
+            return Loc.Format("MainVm_MissingList", CoreText.List(parts, ListKind.Plain));
         }
     }
 
@@ -824,8 +825,8 @@ public sealed partial class MainViewModel : ObservableObject
             _outsideThemeStatus = null;
             var contrast = ModManager.Core.Themes.ContrastReport(value);
             if (contrast.Count > 0)
-                StatusText = Loc.Format("MainVm_ThemeReadability", value.Name, contrast[0])
-                    + (contrast.Count > 1 ? " " + Loc.Plural("MainVm_ThemeMorePairs", contrast.Count - 1) : "");
+                StatusText = CoreText.Sentences(Loc.Format("MainVm_ThemeReadability", value.Name, contrast[0]),
+                    contrast.Count > 1 ? Loc.Plural("MainVm_ThemeMorePairs", contrast.Count - 1) : "");
         }
         // Inactive-segment foreground uses the resource-backed ThemeInk brush, so its color tracks
         // the theme via ThemeService.Set's in-place mutation. The ACTIVE segment's brush is
@@ -1891,10 +1892,10 @@ public sealed partial class MainViewModel : ObservableObject
         if (saved is not null) StatusText = BulkSnapshot.Reassurance(saved);
         // The rest went through; the ones that refused are named, with the reason 626 gave for each.
         if (directRefused.Count > 0)
-            StatusText = (saved is not null ? StatusText + " " : "")
-                + (on
-                    ? Loc.Format("MainVm_BulkRefusedOn", directRefused.Count, string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))))
-                    : Loc.Format("MainVm_BulkRefusedOff", directRefused.Count, string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))));
+            StatusText = CoreText.Sentences(saved is not null ? StatusText : "",
+                on
+                    ? Loc.Format("MainVm_BulkRefusedOn", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))]))
+                    : Loc.Format("MainVm_BulkRefusedOff", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))])));
     }
 
     /// <summary>Save the current enabled set before a bulk operation, and say where it went.
@@ -2214,7 +2215,7 @@ public sealed partial class MainViewModel : ObservableObject
         var done = rows.Count - refused.Count;
         StatusText = refused.Count == 0
             ? Loc.Plural("MainVm_SetAside", done)
-            : Loc.Format("MainVm_SetAsideRefused", done, string.Join(", ", refused.Select(r => r.Name)), refused[0].Error);
+            : Loc.Format("MainVm_SetAsideRefused", done, CoreText.List(refused.Select(r => r.Name), ListKind.Plain), refused[0].Error);
     }
 
     /// <summary>The LAST GOOD offer for <paramref name="ctx"/>, or null unless its last modded launch this session had a
@@ -2245,7 +2246,7 @@ public sealed partial class MainViewModel : ObservableObject
         var done = plan.Count - failed.Count;
         StatusText = failed.Count == 0
             ? Loc.Format("MainVm_BackToSetup", when, Loc.Plural("MainVm_ChangeCount", done))
-            : Loc.Format("MainVm_PartialBack", done, plan.Count, when, string.Join(", ", failed.Select(f => f.Mod.Name)), failed[0].Error);
+            : Loc.Format("MainVm_PartialBack", done, plan.Count, when, CoreText.List(failed.Select(f => f.Mod.Name), ListKind.Plain), failed[0].Error);
     }
 
     /// <summary>The EDITED chip's action: the edited copy moves to holding (kept, never deleted) and the game's stashed
@@ -2818,12 +2819,12 @@ public sealed partial class MainViewModel : ObservableObject
             var r = await VanillaLaunch.StepAsideAsync(_ctx.DataDir, BuildVanillaOps());
             if (!r.Success)
             {
-                StatusText = Loc.Format("MainVm_VanillaFailed", r.Error) + CopiedNote();
+                StatusText = CoreText.Sentences(Loc.Format("MainVm_VanillaFailed", r.Error), CopiedNote());
                 return;
             }
             afterStepAside?.Invoke();   // Patch Day records its choice before the reload draws the strip
             await ReloadModsAsync();
-            StatusText = Loc.Get("MainVm_VanillaLaunching") + CopiedDoneNote();
+            StatusText = CoreText.Sentences(Loc.Get("MainVm_VanillaLaunching"), CopiedDoneNote());
             var target = EffectiveLaunchTarget;
             if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
             else LaunchWithNoTarget(sayLaunched: false);
@@ -2871,10 +2872,10 @@ public sealed partial class MainViewModel : ObservableObject
         try
         {
             var r = await VanillaLaunch.RestoreAsync(_ctx.DataDir, BuildVanillaOps());
-            if (!r.Success) { StatusText = Loc.Format("MainVm_RestoreFailed", r.Error) + CopiedNote(); return; }
+            if (!r.Success) { StatusText = CoreText.Sentences(Loc.Format("MainVm_RestoreFailed", r.Error), CopiedNote()); return; }
             afterRestore?.Invoke();
             await ReloadModsAsync();
-            StatusText = Loc.Get("MainVm_ModdedLaunching") + CopiedDoneNote();
+            StatusText = CoreText.Sentences(Loc.Get("MainVm_ModdedLaunching"), CopiedDoneNote());
             var target = EffectiveLaunchTarget;
             if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
             else LaunchWithNoTarget(sayLaunched: false);
@@ -2888,11 +2889,11 @@ public sealed partial class MainViewModel : ObservableObject
 
     // After a successful copy the launch status replaces the "Copied…" line, so it carries the undo pointer along.
     private string CopiedDoneNote() => _lastSaveOfferSnapshot is { } snap
-        ? " " + Loc.Format("MainVm_SaveCopiedUndo", snap)
+        ? Loc.Format("MainVm_SaveCopiedUndo", snap)
         : "";
 
     private string CopiedNote() => _lastSaveOfferSnapshot is { } snap
-        ? " " + Loc.Format("MainVm_SaveAlreadyCopiedUndo", snap)
+        ? Loc.Format("MainVm_SaveAlreadyCopiedUndo", snap)
         : "";
 
     /// <summary>
@@ -4894,10 +4895,10 @@ public sealed partial class MainViewModel : ObservableObject
             if (savedCount > 0) statusParts.Add(Loc.Plural("MainVm_SaveModWorlds", savedCount));
             foreach (var reason in saveSkipReasons) statusParts.Add(reason);
             if (luaInstalled.Count > 0)
-                statusParts.Add(Loc.Format("MainVm_LuaInstalled", string.Join(", ", luaInstalled)));
+                statusParts.Add(Loc.Format("MainVm_LuaInstalled", CoreText.List(luaInstalled, ListKind.Plain)));
             foreach (var fail in luaFailures) statusParts.Add(Loc.Format("MainVm_LuaFailed", fail));
             if (luaNeedsManual.Count > 0)
-                statusParts.Add(Loc.Plural("MainVm_LuaManual", luaNeedsManual.Count, string.Join(", ", luaNeedsManual)));
+                statusParts.Add(Loc.Plural("MainVm_LuaManual", luaNeedsManual.Count, CoreText.List(luaNeedsManual, ListKind.Plain)));
             foreach (var t in installedTools)
                 statusParts.Add(Loc.Format("MainVm_ToolInstalled", t.DisplayName, _ctx.Game.GameName));
             foreach (var fail in toolFailures) statusParts.Add(Loc.Format("MainVm_ToolFailed", fail));

@@ -1,3 +1,4 @@
+using ModManager.Core.Text;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI;
 using Microsoft.UI.Xaml;
@@ -380,7 +381,7 @@ public sealed partial class MainWindow : Window
         string msg;
         if (r.Conflicts.Count > 0)
         {
-            var ids = string.Join(", ", r.Conflicts.Select(c => c.Id));
+            var ids = CoreText.List(r.Conflicts.Select(c => c.Id), ListKind.Plain);
             msg = Loc.Format("Main_RestoreFoldersMoved", ids);
         }
         else

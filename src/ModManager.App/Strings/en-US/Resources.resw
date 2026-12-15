@@ -1593,9 +1593,6 @@
   <data name="Saves_SnapshotDetail" xml:space="preserve">
     <value>{0:g}  ·  {1}</value>
   </data>
-  <data name="Saves_LabelsOr" xml:space="preserve">
-    <value>{0} or {1}</value>
-  </data>
   <data name="Saves_SaveOfferDismissed" xml:space="preserve">
     <value>626 won't offer to copy a save over when your {0} save is empty. You said not to ask.</value>
   </data>
