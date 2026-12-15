@@ -7,16 +7,24 @@
 
     For each culture the harness starts the Debug App with MMB_UI_LANGUAGE (the culture) and MMB_LAYOUT_PROBE (the -Out
     folder) set on that process only. It checks the culture took, then for each size resizes the window and, per
-    measurable surface: opens it by AutomationId, writes <Out>/request.json, waits up to 10 seconds for the probe's
-    report at <Out>/<culture>/<surface>.<size>.json, and closes the surface. The app is closed with
-    WindowPattern.Close() in a finally. Then `L10n layout-check --in <Out>` compares every report with the baseline.
+    measurable surface: opens it by AutomationId, asks the probe for a report (<Out>/<culture>/<surface>.<size>.json),
+    scrolls every vertically scrollable container inside the surface a viewport at a time and asks the probe to append
+    each step, then closes the surface. The app is closed with WindowPattern.Close() in a finally. Then
+    `L10n layout-check --in <Out>` compares every report with the baseline.
 
     Measurable surfaces come from scripts/walk-surfaces.psd1: kinds settings, dialog, overlay and window, plus entries
     with LayoutOpen. Every other surface goes to <Out>/unmeasured.txt with its reason, so absence is said out loud.
 
-    Language-free on purpose: nothing is matched by a title or a button name. Surfaces open by AutomationId, a dialog is
-    detected with Test-ModalOpen and closed with Escape, and dialog titles appear only in the log. Nothing inside a
-    surface is pressed. Opening a game (GameRow.<id>) sets it as the active game, as the text walk does.
+    No keyboard, no focus. The harness never sends a keystroke and never brings a window to the front, so a person can
+    keep working while it runs. A ContentDialog closes through the probe's close action (it calls Hide()); an overlay
+    closes by its CloseId. A native file picker is a failure: the harness closes it through UIA and fails the run.
+
+    Language-free: nothing is matched by a title or a button name. Dialog titles appear only in the log.
+
+    The active game. Opening a game (GameRow.<id>) writes it as the active game in games.json. The default game is the
+    active game, so opening it writes the same value. With -GameId naming another game, the harness opens the original
+    game again at the end. It reads games.json (never writes it) at the start and the end, and fails when the active game
+    moved.
 
     Exit 0: clean. Exit 1: a failure or a new finding. Exit 2: refused to start (626 already running, bad arguments).
 
@@ -27,7 +35,8 @@
     Window sizes in DIPs, WIDTHxHEIGHT. Default 1280x800 and 1024x700.
 
 .PARAMETER GameId
-    The game whose mod view the game-view surfaces are measured in. Default: the first game in the library list.
+    The game whose mod view the game-view surfaces are measured in. Default: the active game in games.json, else the
+    first game in the library list.
 
 .PARAMETER Exe
     The App to start. Default: the local Debug x64 build.
@@ -56,7 +65,6 @@ if (@(Get-Process ModManager.App -ErrorAction SilentlyContinue).Count -gt 0) {
 }
 
 . (Join-Path $PSScriptRoot 'uia-lib.ps1')
-Add-Type -AssemblyName System.Windows.Forms
 if (-not ('LayoutDpi' -as [type])) {
     Add-Type @'
 using System;
@@ -93,6 +101,8 @@ $Out = (Resolve-Path $Out).Path
 $table = Import-PowerShellDataFile (Join-Path $PSScriptRoot 'walk-surfaces.psd1')
 $measurable = New-Object System.Collections.Generic.List[object]
 $unmeasured = New-Object System.Collections.Generic.List[string]
+# Settings first, then windows and overlays, then the other dialogs: the order a -NoProbe run reaches them.
+$kindOrder = @{ settings = 0; window = 1; overlay = 2; dialog = 3 }
 foreach ($name in ([string[]]@($table.Keys) | Sort-Object -Culture ([System.Globalization.CultureInfo]::InvariantCulture))) {
     $spec = $table[$name]
     if ($spec.Kind -in @('settings', 'dialog', 'overlay', 'window')) {
@@ -109,6 +119,7 @@ foreach ($name in ([string[]]@($table.Keys) | Sort-Object -Culture ([System.Glob
         $unmeasured.Add("$name`t$($spec.Kind)`t$($spec.Reason)")
     }
 }
+$measurable = @($measurable | Sort-Object { $kindOrder[$_.Kind] }, Name)
 foreach ($m in $measurable) {
     if ($m.Needs -notin @('library', 'game-view')) { Write-Host "Surface $($m.Name) needs '$($m.Needs)', which the harness cannot reach."; exit 2 }
 }
@@ -121,10 +132,20 @@ $settingsKey = 'SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationPro
 $enSettingsName = ($enTable.root.data | Where-Object { $_.name -eq $settingsKey } | Select-Object -First 1).value
 if (-not $enSettingsName) { Write-Host "The en-US table has no $settingsKey."; exit 2 }
 
+# The active game, read only. Never written by this script.
+$gamesFile = Join-Path $env:APPDATA 'ModManagerBuilder/games.json'
+function Read-ActiveGame {
+    if (-not (Test-Path -LiteralPath $gamesFile)) { return $null }
+    return (Get-Content -LiteralPath $gamesFile -Raw -Encoding UTF8 | ConvertFrom-Json).activeGameId
+}
+$startActive = Read-ActiveGame
+Write-Host "activeGameId at start: '$startActive'"
+
 # ---------- helpers ----------
 
 $script:Failures = New-Object System.Collections.Generic.List[string]
 $script:RunLines = New-Object System.Collections.Generic.List[string]
+$script:PickerSeen = $false
 function Fail([string]$Line) { $script:Failures.Add($Line); Write-Host "FAIL: $Line" }
 function Log([string]$Line) { Write-Host $Line }
 
@@ -140,9 +161,8 @@ function Wait-Until {
 }
 
 function Get-ModalElement {
-    # The element Test-ModalOpen names, so Escape can be aimed at it. Same rule: an on-screen Window or Dialog that is not
-    # the app's own window.
-    # A ContentDialog surfaces as two windows (the smoke layer, then the dialog), so the LAST one is the dialog.
+    # The element Test-ModalOpen names. A ContentDialog surfaces as two windows (the smoke layer, then the dialog), so
+    # the LAST one is the dialog.
     param($Root)
     $hit = $null
     foreach ($e in (Get-Tree $Root)) {
@@ -169,25 +189,33 @@ function Get-ModalNames {
     return ($names -join ', ')
 }
 
+function Send-Request {
+    # Atomic: a temp file in the same folder, then a rename. The temp name is not *.json, so layout-check never reads it.
+    param([System.Collections.IDictionary]$Body)
+    $tmp = Join-Path $Out 'request.tmp'
+    [System.IO.File]::WriteAllText($tmp, ($Body | ConvertTo-Json -Compress), (New-Object System.Text.UTF8Encoding($false)))
+    Move-Item -LiteralPath $tmp -Destination (Join-Path $Out 'request.json') -Force
+}
+
 function Close-Modal {
-    # Escape on the modal, never a button: a ContentDialog's Escape returns None and runs no button handler, and a
-    # native picker's Escape is Cancel.
-    param($Root, [IntPtr]$Hwnd)
-    for ($try = 0; $try -lt 3; $try++) {
-        $title = Test-ModalOpen -Root $Root
-        if (-not $title) { return }
-        $el = Get-ModalElement $Root
-        # A native dialog (a file picker) has its own window: Escape must go there, not to the app's window.
-        $target = $Hwnd
-        if ($el) { try { if ($el.Current.NativeWindowHandle -ne 0) { $target = [IntPtr]$el.Current.NativeWindowHandle } } catch {} }
-        [void][Win32Windows]::BringWindowToTop($target)
-        [void][Win32Windows]::SetForegroundWindow($target)
-        if ($el) { try { $el.SetFocus() } catch {} }
-        Start-Sleep -Milliseconds 300
-        [System.Windows.Forms.SendKeys]::SendWait('{ESC}')
-        [void](Wait-Until { -not (Test-ModalOpen -Root $Root) } 5 400)
+    # No keystroke. A native picker is closed through UIA and fails the run; a ContentDialog is hidden by the probe.
+    param($Root)
+    if (-not (Test-ModalOpen -Root $Root)) { return }
+    $el = Get-ModalElement $Root
+    $native = $false
+    if ($el) { try { $native = $el.Current.ClassName -eq '#32770' } catch {} }
+    if ($native) {
+        $script:PickerSeen = $true
+        Fail "a native picker was open: $(Get-ModalNames $Root)"
+        try { $el.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() } catch { Fail "closing the picker failed: $($_.Exception.Message)" }
     }
-    Assert-NoModal -Root $Root
+    else {
+        Send-Request ([ordered]@{ action = 'close' })
+    }
+    if (-not (Wait-Until { -not (Test-ModalOpen -Root $Root) } 10 400)) {
+        Remove-Item -LiteralPath (Join-Path $Out 'request.json') -Force -ErrorAction SilentlyContinue
+        throw "a modal did not close: $(Get-ModalNames $Root)"
+    }
 }
 
 function Get-FirstGameId {
@@ -200,8 +228,7 @@ function Get-FirstGameId {
         $icp = $null
         if (-not $p.TryGetCurrentPattern([System.Windows.Automation.ItemContainerPattern]::Pattern, [ref]$icp)) { continue }
         foreach ($item in (Get-ItemsInOrder $p 200)) {
-            $ids = @($item) + @(Get-Tree $item -MaxDepth 3 -Budget 50)
-            foreach ($x in $ids) {
+            foreach ($x in (@($item) + @(Get-Tree $item -MaxDepth 3 -Budget 50))) {
                 $aid = ''; try { $aid = $x.Current.AutomationId } catch {}
                 if ($aid -like 'GameRow.*') { $script:GamePickedBy = 'Get-ItemsInOrder'; return $aid.Substring(8) }
             }
@@ -220,8 +247,7 @@ function Enter-GameView {
     Invoke-Node $row
     if (-not (Wait-Until { Find-ById (Get-Tree $Root) 'HomeButton' } 20 500)) { throw "the game view for $Id did not open (no HomeButton)" }
     [void](Wait-Ready $Root -TimeoutSec 20)
-    $m = Test-ModalOpen -Root $Root
-    if ($m) { throw "a modal opened with the game view: $(Get-ModalNames $Root)" }
+    if (Test-ModalOpen -Root $Root) { throw "a modal opened with the game view: $(Get-ModalNames $Root)" }
 }
 
 function Exit-GameView {
@@ -233,52 +259,104 @@ function Exit-GameView {
     [void](Wait-Ready $Root -TimeoutSec 15)
 }
 
+function Get-LogCount {
+    $log = Join-Path $Out 'probe-log.txt'
+    if (-not (Test-Path -LiteralPath $log)) { return 0 }
+    return @(Get-Content -LiteralPath $log).Count
+}
+
+function Show-ProbeError {
+    $err = Join-Path $Out 'probe-error.txt'
+    if (Test-Path -LiteralPath $err) { Get-Content -LiteralPath $err | Select-Object -First 15 | ForEach-Object { Write-Host "    $_" } }
+}
+
 function Request-Report {
-    # Atomic: write a temp file in the same folder, then rename. Returns $true when the report arrived without an error.
-    param([string]$Surface, [string]$Size, [string]$CultureDir)
+    # Returns $true when the report arrived without an error. An append request merges into the existing report, so it
+    # waits for the probe's log line instead of the file.
+    param([string]$Surface, [string]$Size, [string]$CultureDir, [switch]$Append)
     $report = Join-Path $CultureDir "$Surface.$Size.json"
     $err = Join-Path $Out 'probe-error.txt'
-    Remove-Item -LiteralPath $report, $err -Force -ErrorAction SilentlyContinue
-    $tmp = Join-Path $Out 'request.tmp'
-    $json = [ordered]@{ surface = $Surface; size = $Size } | ConvertTo-Json -Compress
-    [System.IO.File]::WriteAllText($tmp, $json, (New-Object System.Text.UTF8Encoding($false)))
-    Move-Item -LiteralPath $tmp -Destination (Join-Path $Out 'request.json') -Force
+    Remove-Item -LiteralPath $err -Force -ErrorAction SilentlyContinue
+    if (-not $Append) { Remove-Item -LiteralPath $report -Force -ErrorAction SilentlyContinue }
+    $logBefore = Get-LogCount
+    $body = [ordered]@{ surface = $Surface; size = $Size }
+    if ($Append) { $body.append = $true }
+    Send-Request $body
+    $what = if ($Append) { "$Surface ($Size, a scroll step)" } else { "$Surface ($Size)" }
 
     $deadline = [datetime]::UtcNow.AddSeconds(10)
     while ([datetime]::UtcNow -lt $deadline) {
-        if (Test-Path -LiteralPath $report) {
+        $done = if ($Append) { (Get-LogCount) -gt $logBefore } else { Test-Path -LiteralPath $report }
+        if ($done) {
             # The probe writes a per-element error just after the report: give it a moment.
             Start-Sleep -Milliseconds 600
-            if (Test-Path -LiteralPath $err) {
-                Fail "probe error for $Surface $Size (the report was written):"
-                Get-Content -LiteralPath $err | Select-Object -First 15 | ForEach-Object { Write-Host "    $_" }
-                return $false
-            }
+            if (Test-Path -LiteralPath $err) { Fail "probe error for $what (the report was written):"; Show-ProbeError; return $false }
             return $true
         }
         if (Test-Path -LiteralPath $err) {
             Start-Sleep -Milliseconds 300
-            if (-not (Test-Path -LiteralPath $report)) {
-                Fail "probe error for $Surface $Size (no report):"
-                Get-Content -LiteralPath $err | Select-Object -First 15 | ForEach-Object { Write-Host "    $_" }
-                return $false
-            }
+            Fail "probe error for ${what}:"; Show-ProbeError; return $false
         }
         Start-Sleep -Milliseconds 200
     }
-    Fail "no report for $Surface ($Size)"
-    if (Test-Path -LiteralPath $err) { Get-Content -LiteralPath $err | Select-Object -First 15 | ForEach-Object { Write-Host "    $_" } }
-    # A request the probe never read must not answer the next surface.
+    Fail "no report for $what"
+    Show-ProbeError
+    # A request the probe never read must not answer the next one.
     Remove-Item -LiteralPath (Join-Path $Out 'request.json') -Force -ErrorAction SilentlyContinue
     return $false
 }
 
+function Get-ScrollContainers {
+    # On-screen elements under $Scope that scroll vertically, at most 3.
+    param($Scope)
+    $hits = @()
+    foreach ($e in (@($Scope) + @(Get-Tree $Scope))) {
+        if ($hits.Count -ge 3) { break }
+        try {
+            if ($e.Current.IsOffscreen) { continue }
+            $sp = $null
+            if (-not $e.TryGetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern, [ref]$sp)) { continue }
+            if ($sp.Current.VerticallyScrollable) { $hits += $e }
+        } catch {}
+    }
+    return $hits
+}
+
+function Measure-Scrolled {
+    # Each container a viewport at a time, top to bottom, an append request per step, then back where it was.
+    param($Scope, $S, $Size, [string]$CultureDir)
+    $notes = @()
+    foreach ($c in (Get-ScrollContainers $Scope)) {
+        $sp = $c.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
+        $orig = $sp.Current.VerticalScrollPercent
+        $view = [math]::Max(1.0, $sp.Current.VerticalViewSize)
+        $label = "$($c.Current.ClassName)$(if ($c.Current.AutomationId) { '#' + $c.Current.AutomationId })"
+        $steps = 0
+        try {
+            $p = 0.0
+            while ($steps -lt 40 -and $p -lt 100) {
+                $p = [math]::Min(100.0, $p + $view)
+                $sp.SetScrollPercent(-1, $p)
+                Wait-Idle 700
+                $steps++
+                [void](Request-Report $S.Name $Size.Text $CultureDir -Append)
+            }
+        }
+        finally {
+            try { $sp.SetScrollPercent(-1, $orig); Wait-Idle 400 } catch { Fail "$($S.Name): could not scroll $label back: $($_.Exception.Message)" }
+        }
+        $notes += "$label $steps steps (view $([math]::Round($view, 1))%)"
+    }
+    $script:RunLines.Add("$($CultureDir | Split-Path -Leaf) $($Size.Text) $($S.Name) scrolled: $(if ($notes) { $notes -join '; ' } else { 'none' })")
+    Log "  scrolled: $(if ($notes) { $notes -join '; ' } else { 'none' })"
+}
+
 function Measure-Surface {
-    param($Root, [IntPtr]$Hwnd, $S, $Size, [string]$CultureDir)
-    $m = Test-ModalOpen -Root $Root
-    if ($m) { throw "a modal is open before $($S.Name): $(Get-ModalNames $Root)" }
+    param($Root, $S, $Size, [string]$CultureDir)
+    if (Test-ModalOpen -Root $Root) { throw "a modal is open before $($S.Name): $(Get-ModalNames $Root)" }
     $opened = $false
     try {
+        $scope = $Root
         if ($S.Kind -eq 'window') {
             if (-not (Find-ById (Get-Tree $Root) $S.Ready)) { throw "$($S.Ready) not found: $($S.Name) is not on screen" }
         }
@@ -292,14 +370,17 @@ function Measure-Surface {
                 [void](Wait-Ready $Root -TimeoutSec 15)
             }
             else {
-                $title = Wait-Until { Test-ModalOpen -Root $Root } 10 400
-                if (-not $title) { throw "$($S.Name) did not open (no modal after $($S.Opener))" }
-                $dlgEl = Get-ModalElement $Root
-                Log "  opened $($S.Name): '$(if ($dlgEl) { $dlgEl.Current.Name } else { $title })'"
+                if (-not (Wait-Until { Test-ModalOpen -Root $Root } 10 400)) { throw "$($S.Name) did not open (no modal after $($S.Opener))" }
                 Wait-Idle 1500
+                $scope = Get-ModalElement $Root
+                Log "  opened $($S.Name): '$($scope.Current.Name)'"
+                if ($scope.Current.ClassName -eq '#32770') { throw "$($S.Opener) opened a native picker" }
             }
         }
-        if (Request-Report $S.Name $Size.Text $CultureDir) { Log "  report $($S.Name).$($Size.Text)" }
+        if (Request-Report $S.Name $Size.Text $CultureDir) {
+            Log "  report $($S.Name).$($Size.Text)"
+            Measure-Scrolled $scope $S $Size $CultureDir
+        }
     }
     finally {
         if ($opened) {
@@ -309,7 +390,7 @@ function Measure-Surface {
                 if (-not (Wait-Until { -not (Find-ById (Get-Tree $Root) $S.Ready) } 10 400)) { throw "$($S.Name) did not close" }
                 [void](Wait-Ready $Root -TimeoutSec 15)
             }
-            else { Close-Modal $Root $Hwnd }
+            else { Close-Modal $Root }
         }
         Assert-NoModal -Root $Root
     }
@@ -340,6 +421,7 @@ $script:RunLines.Add("probe $(if ($NoProbe) { 'off (-NoProbe)' } else { 'on' })"
 $script:RunLines.Add("cultures $($Cultures -join ',')")
 $script:RunLines.Add("sizes $($Sizes -join ',') (DIPs)")
 $script:RunLines.Add("measured $(($measurable | ForEach-Object { "$($_.Name)[$($_.Needs)]" }) -join ', ')")
+$script:RunLines.Add("activeGameId at start '$startActive'")
 
 foreach ($c in $Cultures) {
     $cname = $cultureNames[$c]
@@ -356,7 +438,7 @@ foreach ($c in $Cultures) {
     $psi.Environment['MMB_UI_LANGUAGE'] = $c
     if ($NoProbe) { [void]$psi.Environment.Remove('MMB_LAYOUT_PROBE') } else { $psi.Environment['MMB_LAYOUT_PROBE'] = $Out }
     $proc = [System.Diagnostics.Process]::Start($psi)
-    $root = $null; $hwnd = [IntPtr]::Zero
+    $root = $null; $gid = $null; $libraryShown = $false
     try {
         $hwnd = Wait-Until { $proc.Refresh(); if ($proc.HasExited) { throw "the App exited at start (code $($proc.ExitCode))" }
                              if ($proc.MainWindowHandle -ne 0) { $proc.MainWindowHandle } } 60 500
@@ -371,21 +453,26 @@ foreach ($c in $Cultures) {
             if ($shown -eq $enSettingsName) { throw "culture $c did not take" }
             Log "  culture took: SettingsButton reads '$shown'"
         }
-        $m = Test-ModalOpen -Root $root
-        if ($m) { throw "a modal is open at start ('$m')" }
+        if (Test-ModalOpen -Root $root) { throw "a modal is open at start: $(Get-ModalNames $root)" }
         if (-not (Find-ById (Get-Tree $root) 'LibrarySearchBox')) { throw 'the App did not start on the library' }
+        $libraryShown = $true
 
         $scale = [LayoutDpi]::GetDpiForWindow($hwnd) / 96.0
         $script:RunLines.Add("$c scale $scale (GetDpiForWindow/96)")
         Log "  scale $scale"
 
-        $gid = $GameId
-        if (-not $gid -and @($measurable | Where-Object Needs -eq 'game-view').Count -gt 0) {
-            $gid = Get-FirstGameId $root
-            if (-not $gid) { throw 'the library lists no game, so no game-view surface can be measured' }
-            $script:RunLines.Add("$c game $gid (picked by $script:GamePickedBy)")
+        if (@($measurable | Where-Object Needs -eq 'game-view').Count -gt 0) {
+            if ($GameId) { $gid = $GameId; $by = '-GameId' }
+            elseif ($startActive -and (Find-ById (Get-Tree $root) ('GameRow.' + $startActive))) { $gid = $startActive; $by = 'the active game' }
+            else {
+                $gid = Get-FirstGameId $root
+                if (-not $gid) { throw 'the library lists no game, so no game-view surface can be measured' }
+                $by = $script:GamePickedBy
+                Write-Host "WARNING: no active game to keep; opening $gid makes it the active game."
+                $script:RunLines.Add("WARNING: there was no active game; the run leaves $gid as the active game")
+            }
+            $script:RunLines.Add("$c game $gid (picked by $by)")
         }
-        elseif ($gid) { $script:RunLines.Add("$c game $gid (-GameId)") }
 
         foreach ($size in $parsedSizes) {
             $got = Set-WindowSize $root $size $scale
@@ -398,18 +485,19 @@ foreach ($c in $Cultures) {
                     try { Enter-GameView $root $gid }
                     catch {
                         Fail "game view ($c $($size.Text)): $($_.Exception.Message)"
-                        Close-Modal $root $hwnd
+                        Close-Modal $root
                         foreach ($s in $group) { Fail "not measured: $($s.Name) ($c $($size.Text)), the game view did not open" }
                         Exit-GameView $root
                         continue
                     }
                 }
                 foreach ($s in $group) {
-                    try { Measure-Surface $root $hwnd $s $size $cultureDir }
+                    try { Measure-Surface $root $s $size $cultureDir }
                     catch {
                         Fail "$($s.Name) ($c $($size.Text)): $($_.Exception.Message)"
-                        Close-Modal $root $hwnd   # throws when a modal cannot be closed: the culture stops
+                        Close-Modal $root   # throws when a modal cannot be closed: the culture stops
                     }
+                    if ($script:PickerSeen) { throw 'a native picker opened; the run stops' }
                 }
                 if ($needs -eq 'game-view') { Exit-GameView $root }
             }
@@ -420,7 +508,16 @@ foreach ($c in $Cultures) {
     }
     finally {
         if ($null -ne $root -and -not $proc.HasExited) {
-            try { Close-Modal $root $hwnd } catch { Fail "$c could not close a modal: $($_.Exception.Message)" }
+            try { Close-Modal $root } catch { Fail "$c could not close a modal: $($_.Exception.Message)" }
+            # Put the active game back when this run opened another one.
+            if ($libraryShown -and $gid -and $startActive -and $gid -ne $startActive) {
+                try {
+                    Exit-GameView $root
+                    Enter-GameView $root $startActive
+                    Exit-GameView $root
+                    Log "  reopened $startActive to keep the active game"
+                } catch { Fail "$c could not reopen the active game ${startActive}: $($_.Exception.Message)" }
+            }
             try { $root.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() }
             catch { Fail "$c WindowPattern.Close failed: $($_.Exception.Message)" }
         }
@@ -435,6 +532,11 @@ foreach ($c in $Cultures) {
         break
     }
 }
+
+$endActive = Read-ActiveGame
+Write-Host "activeGameId at start: '$startActive', at end: '$endActive'"
+$script:RunLines.Add("activeGameId at end '$endActive'")
+if ($startActive -and $endActive -ne $startActive) { Fail "the active game moved from '$startActive' to '$endActive'" }
 
 [System.IO.File]::WriteAllText((Join-Path $Out 'run.txt'), (($script:RunLines -join "`n") + "`n"),
     (New-Object System.Text.UTF8Encoding($false)))

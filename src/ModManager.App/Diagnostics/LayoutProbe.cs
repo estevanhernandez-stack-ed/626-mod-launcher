@@ -45,7 +45,13 @@ internal static class LayoutProbe
     private static string _folder = string.Empty;
     private static int _queued;
 
-    private sealed record ProbeRequest(string? Surface, string? Size);
+    private const string CloseAction = "close"; // not-prose: developer diagnostics
+
+    /// <summary>
+    /// A request. <c>action: "close"</c> hides every open ContentDialog and measures nothing. <c>append: true</c> merges
+    /// this run into the existing report (a scrolled surface measured in steps) instead of replacing it.
+    /// </summary>
+    private sealed record ProbeRequest(string? Surface, string? Size, string? Action, bool Append);
 
     public static void Start(Window window)
     {
@@ -95,25 +101,46 @@ internal static class LayoutProbe
             // Consumed at once: a harness that writes its next request when it sees this report must never lose it.
             File.Delete(request);
             consumed = true;
+            if (req?.Action is { } action)
+            {
+                if (!string.Equals(action, CloseAction, StringComparison.Ordinal))
+                    throw new InvalidDataException($"Unknown probe action '{action}'."); // not-prose: developer diagnostics
+                var hidden = CloseDialogs(_window!);
+                AppendLog(string.Create(CultureInfo.InvariantCulture,
+                    $"{DateTime.UtcNow:O} close: {hidden} ContentDialogs hidden")); // not-prose: developer diagnostics
+                return;
+            }
             var surface = Checked(req?.Surface);
             var size = Checked(req?.Size);
 
             var culture = CultureInfo.CurrentUICulture.Name;
             if (culture.Length == 0) culture = "invariant"; // not-prose: developer diagnostics
             var file = Path.Combine(_folder, culture, $"{surface}.{size}.json"); // not-prose: developer diagnostics
-            TryDelete(file); // a stale report must not answer this request
+            var append = req!.Append;
+            if (!append) TryDelete(file); // a stale report must not answer this request
 
             var stats = new Stats();
             var findings = Measure(_window!, string.Equals(culture, ChineseCulture, StringComparison.OrdinalIgnoreCase), stats);
-            if (stats.Measured == 0)
+            if (stats.Measured == 0 && !append)
                 throw new InvalidOperationException(string.Create(CultureInfo.InvariantCulture, $"The layout probe measured 0 TextBlocks ({stats.Covered} covered, {stats.Offscreen} off-screen, {stats.Failed} failed), so no report was written.")); // not-prose: developer diagnostics
 
+            var counts = new ProbeCounts(stats.Measured, stats.Covered, stats.Offscreen, stats.Failed, stats.ZeroClones);
+            if (append)
+            {
+                // A step of a scrolled surface: the report from the first step must be there to merge into.
+                var prior = LayoutReport.Load(file)
+                    ?? throw new InvalidOperationException($"An append request found no report to merge into at {file}."); // not-prose: developer diagnostics
+                findings = Merge(prior.Findings, findings);
+                if (ReadCounts(file) is { } before)
+                    counts = new ProbeCounts(before.Measured + counts.Measured, before.Covered + counts.Covered,
+                        before.Offscreen + counts.Offscreen, before.Failed + counts.Failed, before.ZeroClones + counts.ZeroClones);
+            }
+
             // LayoutReport's own fields plus the probe's counts. LayoutReport.Load ignores the extra key.
-            AtomicJson.WriteJsonAtomic(file, new ProbeReport(culture, surface, size, findings,
-                new ProbeCounts(stats.Measured, stats.Covered, stats.Offscreen, stats.Failed, stats.ZeroClones)));
+            AtomicJson.WriteJsonAtomic(file, new ProbeReport(culture, surface, size, findings, counts));
             watch.Stop();
             AppendLog(string.Create(CultureInfo.InvariantCulture,
-                $"{DateTime.UtcNow:O} {culture} {surface}.{size}: {stats.Measured} TextBlocks measured, {stats.Covered} covered, {stats.Offscreen} off-screen, {stats.Failed} failed, {findings.Count} findings, {stats.ZeroClones} clones measured 0 wide, {watch.ElapsedMilliseconds} ms, default fonts [{stats.Defaults}]")); // not-prose: developer diagnostics
+                $"{DateTime.UtcNow:O} {culture} {surface}.{size}{(append ? " append" : "")}: {stats.Measured} TextBlocks measured, {stats.Covered} covered, {stats.Offscreen} off-screen, {stats.Failed} failed, {findings.Count} findings, {stats.ZeroClones} clones measured 0 wide, {watch.ElapsedMilliseconds} ms, default fonts [{stats.Defaults}]")); // not-prose: developer diagnostics
             if (stats.Failed > 0)
                 File.WriteAllText(Path.Combine(_folder, ErrorName), string.Create(CultureInfo.InvariantCulture,
                     $"{stats.Failed} TextBlocks failed to measure; the report omits them. First failure:{Environment.NewLine}{stats.FirstFailure}")); // not-prose: developer diagnostics
@@ -124,6 +151,49 @@ internal static class LayoutProbe
             // Once consumed, request.json may already be the harness's NEXT request: leave it.
             if (!consumed) TryDelete(request);
         }
+    }
+
+    /// <summary>Hides every open ContentDialog: the harness closes a dialog with no keystroke. Returns how many.</summary>
+    private static int CloseDialogs(Window window)
+    {
+        if (window.Content?.XamlRoot is not { } xr) return 0;
+        var dialogs = new List<ContentDialog>();
+        foreach (var popup in VisualTreeHelper.GetOpenPopupsForXamlRoot(xr))
+        {
+            if (popup.Child is null) continue;
+            var stack = new Stack<DependencyObject>();
+            stack.Push(popup.Child);
+            while (stack.Count > 0)
+            {
+                var node = stack.Pop();
+                if (node is ContentDialog cd) { dialogs.Add(cd); continue; }
+                var count = VisualTreeHelper.GetChildrenCount(node);
+                for (var i = 0; i < count; i++) stack.Push(VisualTreeHelper.GetChild(node, i));
+            }
+        }
+        foreach (var d in dialogs) d.Hide();
+        return dialogs.Count;
+    }
+
+    /// <summary>Two runs' findings as one: the same kind, id and text once, with the larger needed width.</summary>
+    private static List<LayoutFinding> Merge(IReadOnlyList<LayoutFinding> prior, IReadOnlyList<LayoutFinding> now)
+    {
+        var merged = new Dictionary<(string, string, string), LayoutFinding>();
+        foreach (var f in prior.Concat(now))
+        {
+            var key = (f.Kind, f.Id, f.Text);
+            if (!merged.TryGetValue(key, out var have) || f.Needed > have.Needed) merged[key] = f;
+        }
+        return merged.Values.ToList();
+    }
+
+    private sealed record CountsOnly(ProbeCounts? Probe);
+
+    private static ProbeCounts? ReadCounts(string file)
+    {
+        try { return JsonSerializer.Deserialize<CountsOnly>(File.ReadAllText(file), JsonOpts)?.Probe; }
+        catch (JsonException) { return null; }
+        catch (IOException) { return null; }
     }
 
     private static ProbeRequest? ReadRequest(string request)
