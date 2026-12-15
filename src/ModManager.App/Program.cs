@@ -61,38 +61,21 @@ public static class Program
             // past UiLanguage.Shipped, which still holds only en-US. Release builds never read the variable.
             if (ModManager.Core.Text.UiLanguage.ParseOverride(Environment.GetEnvironmentVariable("MMB_UI_LANGUAGE")) is { } forced)
             {
-                ModManager.Core.Text.UiLanguage.Apply(forced);
-                SetResourceLanguage(forced);
+                ModManager.App.Services.LanguageApply.Apply(forced);
                 return;
             }
 #endif
             var setting = ModManager.Core.AppSettingsFile.Read(ModManager.App.Services.AppSettingsService.DefaultPath).Language;
-            var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, WindowsLanguages(), ModManager.Core.Text.UiLanguage.Shipped);
-            ModManager.Core.Text.UiLanguage.Apply(tag);
-            SetResourceLanguage(tag);
+            var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, ModManager.App.Services.LanguageApply.WindowsLanguages(),
+                ModManager.App.Services.LanguageApply.Available());
+            ModManager.App.Services.LanguageApply.Apply(tag);
         }
         catch (Exception e)
         {
             ModManager.App.Services.AppDiagnostics.Log("language", e);
             try { ModManager.Core.Text.UiLanguage.Apply(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
-            try { SetResourceLanguage(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
+            try { ModManager.App.Services.LanguageApply.SetResourceLanguage(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
         }
-    }
-
-    // The MRT half, which x:Uid and ResourceLoader resolve against. Packaged and unpackaged keep the override in
-    // different places (L1 trap 2).
-    private static void SetResourceLanguage(string tag)
-    {
-        if (ModManager.App.Services.AgentToolService.PackageFamilyName() is not null)
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
-        else
-            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
-    }
-
-    private static IReadOnlyList<string> WindowsLanguages()
-    {
-        try { return Windows.System.UserProfile.GlobalizationPreferences.Languages.ToList(); }
-        catch { return [System.Globalization.CultureInfo.CurrentUICulture.Name]; }
     }
 
     /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
