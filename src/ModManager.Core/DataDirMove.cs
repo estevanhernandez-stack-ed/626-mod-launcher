@@ -321,7 +321,7 @@ public static class DataDirMove
             Mb(payloadBytes), space.VolumeRoot, Mb(space.RequiredBytes), Mb(space.AvailableBytes));
     }
 
-    private static string Mb(long bytes) => $"{bytes / 1024.0 / 1024.0:N0} MB";
+    private static string Mb(long bytes) => SizeText.WholeMegabytes(bytes);
 
     internal static string Norm(string? p)
     {

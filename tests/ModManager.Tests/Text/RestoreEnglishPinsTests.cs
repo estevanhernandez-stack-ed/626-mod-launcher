@@ -308,7 +308,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
     [Fact]
     public void The_summary_with_a_restore_point_names_its_date_and_where_to_find_it()
-        => Assert.Equal("Reset complete. Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.",
+        => Assert.Equal("Reset complete. Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points.",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200")));
 
     [Fact]
@@ -322,7 +322,7 @@ public class RestoreEnglishPinsTests : IDisposable
 
     [Fact]
     public void The_summary_lists_warnings_after_the_note_marker_on_one_line_and_skips_blank_ones()
-        => Assert.Equal("Reset complete. Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points. "
+        => Assert.Equal("Reset complete. Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points. "
                 + "Note: First warning. Second warning.",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200", "First warning.", "  ", "Second warning.")));
 

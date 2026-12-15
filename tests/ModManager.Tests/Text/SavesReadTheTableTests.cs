@@ -162,10 +162,10 @@ public class SavesReadTheTableTests
     public void The_save_folder_summary_reads_the_table()
     {
         using var _ = Pseudo();
-        Assert.Equal("[1 world, 1 KB]", SaveFolderSummary.Describe(1, 0, 1024));
-        Assert.Equal("[2 worlds, 1 KB]", SaveFolderSummary.Describe(2, 0, 1024));
-        Assert.Equal("[1 save file, 1 KB]", SaveFolderSummary.Describe(0, 1, 1024));
-        Assert.Equal("[2 save files, 1 KB]", SaveFolderSummary.Describe(0, 2, 1024));
+        Assert.Equal("[1 world, [1 KB]]", SaveFolderSummary.Describe(1, 0, 1024));
+        Assert.Equal("[2 worlds, [1 KB]]", SaveFolderSummary.Describe(2, 0, 1024));
+        Assert.Equal("[1 save file, [1 KB]]", SaveFolderSummary.Describe(0, 1, 1024));
+        Assert.Equal("[2 save files, [1 KB]]", SaveFolderSummary.Describe(0, 2, 1024));
         Assert.Equal("[an empty save folder]", SaveFolderSummary.Describe(0, 0, 0));
     }
 

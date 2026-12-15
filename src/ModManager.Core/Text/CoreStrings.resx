@@ -849,4 +849,10 @@ Settings -&gt; Restore points.</value></data>
   <data name="List_Clauses_End" xml:space="preserve"><value>{0}; {1}</value></data>
   <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
   <data name="Detail_Join" xml:space="preserve"><value>{0}  ·  {1}</value></data>
+  <data name="Size_B" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Size_KB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Size_MB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Size_GB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Size_TB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Size_MBWhole" xml:space="preserve"><value>{0:N0} MB</value></data>
 </root>

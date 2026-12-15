@@ -105,20 +105,13 @@ public static class ProfileInspector
 /// <summary>Phrasing shared by the report and whatever renders it.</summary>
 public static class ProfileReportText
 {
-    public static string Human(long bytes)
-    {
-        string[] units = { "B", "KB", "MB", "GB", "TB" };
-        double v = bytes;
-        var i = 0;
-        while (v >= 1024 && i < units.Length - 1) { v /= 1024; i++; }
-        return $"{v:0.#} {units[i]}";
-    }
+    public static string Human(long bytes) => SizeText.Human(bytes);
 
     /// <summary>When the archive was made, in local time, or empty when it does not say. Round-trip
     /// parsed — the manifest writes ISO 8601 and a locale-sensitive read would drift.</summary>
     public static string WhenMade(string? createdUtc)
         => DateTime.TryParse(createdUtc, null, System.Globalization.DateTimeStyles.RoundtripKind, out var t)
-            ? t.ToLocalTime().ToString("yyyy-MM-dd HH:mm") // not-prose: a date format
+            ? t.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentCulture) // not-prose: a date format
             : "";
 
     /// <summary>One line per game, for the list.</summary>

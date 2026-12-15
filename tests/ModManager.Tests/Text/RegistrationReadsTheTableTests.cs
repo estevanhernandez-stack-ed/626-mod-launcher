@@ -196,7 +196,7 @@ public class RegistrationReadsTheTableTests
         using var _ = new UiCultureScope("de-DE");
 
         Assert.Equal(
-            @"[Moving 40,960 MB to D:\ needs 45,056 MB free, and there is 2,048 MB. Free up some space and try again.]",
+            @"[Moving [40,960 MB] to D:\ needs [45,056 MB] free, and there is [2,048 MB]. Free up some space and try again.]",
             DataDirMove.SpaceRefusal(payload, space));
     }
 

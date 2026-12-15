@@ -35,7 +35,7 @@ public static class SafeClearSummary
     }
 
     private const string StampFormat = "yyyyMMdd-HHmmss"; // not-prose: date format
-    private const string ShownFormat = "yyyy-MM-dd HH:mm"; // not-prose: date format
+    private const string ShownFormat = "g"; // not-prose: date format, the short date and time of the current culture
 
     private static string RestoreLine(string? timestamp)
     {
@@ -43,7 +43,7 @@ public static class SafeClearSummary
             return CoreText.Get("SafeClear_Summary_NoRestorePoint");
 
         return DateTime.TryParseExact(timestamp, StampFormat, CultureInfo.InvariantCulture, DateTimeStyles.None, out var dt)
-            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString(ShownFormat, CultureInfo.InvariantCulture))
+            ? CoreText.Format("SafeClear_Summary_SavedAt", dt.ToString(ShownFormat, CultureInfo.CurrentCulture))
             : CoreText.Get("SafeClear_Summary_Saved"); // junk stamp: confirm it exists, never surface the raw value
     }
 

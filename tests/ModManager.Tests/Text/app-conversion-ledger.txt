@@ -583,12 +583,16 @@ LibraryPlayUnmanaged.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	La
 Library_PatchDayName	{Name}: {PatchDayLine}
 Library_RecencyUnknown	Unknown
 Library_RecencyJustNow	Just now
-Library_RecencyMinutes	{(int)delta.TotalMinutes} min ago
-Library_RecencyHours	{(int)delta.TotalHours} hr ago
+Library_RecencyMinutes_one	{(int)delta.TotalMinutes} min ago
+Library_RecencyMinutes_other	{(int)delta.TotalMinutes} min ago
+Library_RecencyHours_one	{(int)delta.TotalHours} hr ago
+Library_RecencyHours_other	{(int)delta.TotalHours} hr ago
 Library_RecencyDays_one	{n} day ago
 Library_RecencyDays_other	{n} days ago
-Library_RecencyMonths	{(int)(delta.TotalDays / 30)} mo ago
-Library_RecencyYears	{(int)(delta.TotalDays / 365)} yr ago
+Library_RecencyMonths_one	{(int)(delta.TotalDays / 30)} mo ago
+Library_RecencyMonths_other	{(int)(delta.TotalDays / 30)} mo ago
+Library_RecencyYears_one	{(int)(delta.TotalDays / 365)} yr ago
+Library_RecencyYears_other	{(int)(delta.TotalDays / 365)} yr ago
 Library_PlayName	Play {Name}
 Library_OpenName	Open {Name}
 Library_StartManagingName	Start managing {Name}

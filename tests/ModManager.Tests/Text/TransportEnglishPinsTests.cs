@@ -60,11 +60,11 @@ public class TransportEnglishPinsTests
     {
         // WhenMade is local time, so the expected stamp is computed with the same zone the production code reads.
         var made = TimeZoneInfo.ConvertTimeFromUtc(new DateTime(2026, 8, 20, 12, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local)
-            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+            .ToString("g", CultureInfo.InvariantCulture);
 
         Assert.Equal($"2 games, 3 files (1.5 KB), backed up {made}. 1 of them is set up here; 1 is waiting on the game.",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)).Headline);
-        Assert.Matches(@"^2 games, 3 files \(1\.5 KB\), backed up \d{4}-\d{2}-\d{2} \d{2}:\d{2}\. ",
+        Assert.Matches(@"^2 games, 3 files \(1\.5 KB\), backed up \d{2}/\d{2}/\d{4} \d{2}:\d{2}\. ",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)).Headline);
     }
 
@@ -73,7 +73,7 @@ public class TransportEnglishPinsTests
     {
         // The machine's zone, as above: a clean-room stamp, never ProfileReportText.WhenMade.
         var made = TimeZoneInfo.ConvertTimeFromUtc(new DateTime(2026, 8, 20, 12, 0, 0, DateTimeKind.Utc), TimeZoneInfo.Local)
-            .ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+            .ToString("g", CultureInfo.InvariantCulture);
 
         Assert.Equal($"1 game, 1 file (512 B), backed up {made}. You already have all of them.",
             Report("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512)).Headline);

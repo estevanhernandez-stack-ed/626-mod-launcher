@@ -189,7 +189,7 @@ SafeClear_RemainderRecordNotSaved	{g.GameName}: the restore point's record of th
 # SafeClearSummary.cs
 SafeClear_Summary_ResetComplete	Reset complete.
 SafeClear_Summary_NoRestorePoint	No restore point was created.
-SafeClear_Summary_SavedAt	Saved a restore point from {dt.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)}. Find it in Settings → Restore points.
+SafeClear_Summary_SavedAt	Saved a restore point from {dt.ToString(ShownFormat, CultureInfo.CurrentCulture)}. Find it in Settings → Restore points.
 SafeClear_Summary_Saved	Saved a restore point. Find it in Settings → Restore points.
 SafeClear_Summary_RestoredHeading	Your setup is restored. A few things need a look:
 # RestorePointEngine.cs
@@ -723,3 +723,12 @@ LibraryCheck_UndoMovedRefused	That fix moved the game's data on disk, so it can'
 LibraryCheck_UndoGameGone	That game isn't in the library any more, so there is nothing to undo.
 LibraryCheck_UndoChangedSince	Someone changed {entry.GameName} after 626 fixed it, so 626 left it alone.
 LibraryCheck_UndoDone	Put {entry.GameName} back the way it was.
+# SaveFolderSummary.cs
+Size_B	{v:0.#} B
+Size_KB	{bytes / 1024.0:0.#} KB
+Size_MB	{bytes / 1024.0 / 1024:0.#} MB
+Size_GB	{bytes / 1024.0 / 1024 / 1024:0.#} GB
+# ProfileReport.cs
+Size_TB	{v:0.#} TB
+# DataDirMove.cs (Mb)
+Size_MBWhole	{bytes / 1024.0 / 1024.0:N0} MB

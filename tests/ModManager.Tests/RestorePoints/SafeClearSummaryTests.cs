@@ -18,7 +18,7 @@ public class SafeClearSummaryTests
     {
         var msg = SafeClearSummary.SuccessMessage(Ok("20260530-143200"));
 
-        Assert.Contains("2026-05-30 14:32", msg);                 // friendly, not the raw stamp
+        Assert.Contains("05/30/2026 14:32", msg);                 // friendly, not the raw stamp
         Assert.DoesNotContain("20260530-143200", msg);            // raw stamp never shown
         Assert.Contains("Settings", msg);
         Assert.Contains("Restore points", msg);                   // canonical pointer

@@ -118,11 +118,11 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
         var delta = DateTime.UtcNow - t;
         if (delta < TimeSpan.Zero) return Loc.Get("Library_RecencyJustNow");
         if (delta.TotalMinutes < 1) return Loc.Get("Library_RecencyJustNow");
-        if (delta.TotalMinutes < 60) return Loc.Format("Library_RecencyMinutes", (int)delta.TotalMinutes);
-        if (delta.TotalHours < 24) return Loc.Format("Library_RecencyHours", (int)delta.TotalHours);
+        if (delta.TotalMinutes < 60) return Loc.Plural("Library_RecencyMinutes", (int)delta.TotalMinutes);
+        if (delta.TotalHours < 24) return Loc.Plural("Library_RecencyHours", (int)delta.TotalHours);
         if (delta.TotalDays < 30) return Loc.Plural("Library_RecencyDays", (int)delta.TotalDays);
-        if (delta.TotalDays < 365) return Loc.Format("Library_RecencyMonths", (int)(delta.TotalDays / 30));
-        return Loc.Format("Library_RecencyYears", (int)(delta.TotalDays / 365));
+        if (delta.TotalDays < 365) return Loc.Plural("Library_RecencyMonths", (int)(delta.TotalDays / 30));
+        return Loc.Plural("Library_RecencyYears", (int)(delta.TotalDays / 365));
     }
 
     // --- Automation identity -----------------------------------------------------------------

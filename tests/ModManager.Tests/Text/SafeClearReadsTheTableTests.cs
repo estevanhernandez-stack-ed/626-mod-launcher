@@ -237,7 +237,7 @@ public class SafeClearReadsTheTableTests : IDisposable
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[[[Reset complete.] [Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.]] [Note: [First. Second.]]]",
+        Assert.Equal("[[[Reset complete.] [Saved a restore point from 05/30/2026 14:32. Find it in Settings → Restore points.]] [Note: [First. Second.]]]",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200", "First.", " ", "Second.")));
         Assert.Equal("[[Reset complete.] [No restore point was created.]]", SafeClearSummary.SuccessMessage(Cleared(null)));
         Assert.Equal("[[Reset complete.] [Saved a restore point. Find it in Settings → Restore points.]]",
