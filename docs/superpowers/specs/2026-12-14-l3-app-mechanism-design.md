@@ -241,7 +241,7 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    outside `TryGet`, log once as "loc", and prove the Resources section reaches the .pri when the first key lands. The
    17 one-word labels in Settings convert by hand. The Velopack and Store smokes in `docs/smoke-tests/pending.md` (ICU
    from L3a, the language bootstrap from L3b) run before the next tag.
-3. **L3c. Settings.** Convert it end to end. The XAML baseline's Settings line goes to zero. Verify live with a UIA
+3. **L3c. Settings.** Convert it end to end. Settings is done when `XamlProseScanner.CountAll` reaches 5, the credit names and licenses kept literal. Fence 1's shape count can reach 0 with one-word labels left, so 0 alone is not proof. Verify live with a UIA
    walk.
 
 Ruling E still holds: `S` items from Next can run between these PRs.
@@ -293,7 +293,7 @@ are translated.
   startup. This is proven on the unpackaged, Velopack and Store builds.
 - `Loc`, `Resources.resw` and all 6 fences are in, each fence with a planted floor.
 - The manifest, the trim list and the shipped list agree, by test. The built Store manifest is checked in CI.
-- Settings holds no English literal. Its XAML baseline line is zero, and a UIA walk shows the same English as before
+- Settings holds no English literal beyond the 5 credit names and licenses. Its `XamlProseScanner.CountAll` is 5 (fence 1's shape count at 0 is not proof), and a UIA walk shows the same English as before
   L3c.
 - English is byte-identical everywhere, except date and time strings that now follow `en-US` where they followed the
   invariant culture. Each such site is listed in L3a's PR. L3a's search found three: `RestoreJournal.cs:91`,
