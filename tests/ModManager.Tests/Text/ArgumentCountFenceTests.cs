@@ -11,7 +11,12 @@ public class ArgumentCountFenceTests
         ["A_Silent_one"] = "A copy of it.",
         ["A_Silent_other"] = "A copy of each.",
     };
-    private static readonly Dictionary<string, string> Core = new() { ["C_One"] = "Found {0}." };
+    private static readonly Dictionary<string, string> Core = new()
+    {
+        ["C_One"] = "Found {0}.",
+        ["C_Plain_one"] = "{0} thing {1}",
+        ["C_Plain_other"] = "{0} things {1}",
+    };
 
     private static List<string> Check(string src) =>
         ArgumentCountScanner.Problems(ArgumentCountScanner.Sites("x.cs", src), App, Core);
@@ -30,6 +35,18 @@ public class ArgumentCountFenceTests
     [Fact] public void A_spread_is_skipped_not_counted() => Assert.Empty(Check("""var s = Loc.Format("A_Two", ..parts);"""));
     [Fact] public void A_keyed_exception_with_a_collection_counts_its_items() =>
         Assert.Single(Check("""throw new CoreUserException("C_One", [a, b]);"""));
+
+    [Fact] public void A_qualified_receiver_is_scanned()
+    {
+        Assert.Single(Check("""var s = Text.CoreText.Format("C_One");"""));
+        Assert.Single(Check("""var s = ModManager.App.Loc.Plural("A_Count", n);"""));
+    }
+    [Fact] public void A_keyed_exception_plural_is_scanned()
+    {
+        Assert.Empty(Check("""throw CoreInvalidOperationException.Plural("C_Plain", n, [a], e);"""));
+        Assert.Single(Check("""throw HeldCopyCollisionException.Plural("C_Plain", n, [a, b]);"""));
+        Assert.Single(Check("""throw CoreInvalidOperationException.Plural("C_Plain", n, [a, b, c], e);"""));
+    }
 
     [Fact]
     public void The_real_tree_has_no_mismatch()

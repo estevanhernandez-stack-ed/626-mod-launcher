@@ -15,6 +15,9 @@ internal static class ArgumentCountScanner
     private static readonly Regex Call = new(
         @"\G\b(?<api>Loc|CoreText)\s*\.\s*(?<m>Format|Plural|FormatInvariant|PluralInvariant)\s*\(",
         RegexOptions.Compiled);
+    private static readonly Regex ExceptionPlural = new(
+        @"\G\b(?<t>CoreInvalidOperationException|HeldCopyCollisionException)\s*\.\s*Plural\s*\(",
+        RegexOptions.Compiled);
     private static readonly Regex Thrown = new(
         @"\G\bnew\s+(?<t>Core\w*Exception)\s*\(\s*""(?<key>[A-Za-z0-9_.]+)""\s*,\s*\[",
         RegexOptions.Compiled);
@@ -30,7 +33,23 @@ internal static class ArgumentCountScanner
             var skip = SkipNonCode(source, i);
             if (skip > i) { i = skip; continue; }
             var c = source[i];
-            if ((c == 'L' || c == 'C') && (i == 0 || !IsWord(source[i - 1])))
+            if ((c == 'H' || c == 'C') && (i == 0 || !IsIdent(source[i - 1])) && ExceptionPlural.Match(source, i) is { Success: true } xp)
+            {
+                // (key, n, object?[] args, inner?): the third argument is a collection expression, and the count is {0}.
+                var xargs = SplitArgs(source, xp.Index + xp.Length - 1, out _);
+                var k = xargs.Count >= 3 ? KeyLiteral.Match(xargs[0].Trim()) : null;
+                var third = xargs.Count >= 3 ? xargs[2].Trim() : "";
+                if (k is { Success: true } && third.StartsWith('['))
+                {
+                    var items = SplitArgs(third, 0, out _);
+                    var spread = items.Any(a => a.TrimStart().StartsWith("..", StringComparison.Ordinal));
+                    yield return new CallSite(path, LineOf(source, xp.Index), xp.Groups["t"].Value, k.Groups["key"].Value,
+                        true, true, items.Count + 1, spread);
+                }
+                i = xp.Index + xp.Length;
+                continue;
+            }
+            if ((c == 'L' || c == 'C') && (i == 0 || !IsIdent(source[i - 1])))
             {
                 var m = Call.Match(source, i);
                 if (m.Success)
@@ -50,8 +69,7 @@ internal static class ArgumentCountScanner
                 if (m.Success)
                 {
                     var items = SplitArgs(source, m.Index + m.Length - 1, out _);
-                    var skipped = items.Count == 1 && items[0].TrimStart().StartsWith("..", StringComparison.Ordinal)
-                                  || items.Any(a => a.TrimStart().StartsWith("..", StringComparison.Ordinal));
+                    var skipped = items.Any(a => a.TrimStart().StartsWith("..", StringComparison.Ordinal));
                     yield return new CallSite(path, LineOf(source, m.Index), m.Groups["t"].Value, m.Groups["key"].Value,
                         false, true, items.Count, skipped);
                     i = m.Index + m.Length;
@@ -139,7 +157,9 @@ internal static class ArgumentCountScanner
         return dir.FullName;
     }
 
-    private static bool IsWord(char c) => char.IsLetterOrDigit(c) || c == '_' || c == '.';
+    // A dot is not part of an identifier: Text.CoreText.Format is a site, so a qualified receiver reaches the match.
+    private static bool IsIdent(char c) => char.IsLetterOrDigit(c) || c == '_';
+    private static bool IsWord(char c) => IsIdent(c) || c == '.';
 
     private static int LineOf(string s, int index)
     {
