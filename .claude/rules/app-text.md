@@ -33,13 +33,16 @@ Fences 3 to 6 run on both the App's tables and Core's.
 - The scanner counts display attributes (`Text`, `Content`, `Header`, `AutomationProperties.Name` and kin) and the text of `TextBlock`,
   `Run` and `Hyperlink`. A value starting `{` is a binding and never counts.
 
-## The App's three fences beside the six
+## The App's four fences beside the six
 
 - `AppProseFenceTests`: English sentences in App `.cs`, per file, equal `app-prose-baseline.txt`. A `// not-prose: <why>` line is skipped.
 - `AppLocKeysTests`: every `Loc` key is in the English table, every `Loc.Plural` has `_one` and `_other`, no dot-free key is dead, and a
   key that is not a string literal fails. Keys with a dot belong to fence 2.
 - `AppConversionLedgerTests`: `app-conversion-ledger.txt` holds `Key<TAB>literal` under a `# <file>` header, and the table reproduces it.
   A dotted key's literal is the XAML value, XML-decoded. A plural family ledgers each form by hand.
+- Fence 9, `ArgumentCountFenceTests` (scanner: `ArgumentCountScanner`): every `Loc.Format`, `Loc.Plural` and `Core*` call with a literal key
+  supplies as many arguments as the English value's highest `{n}` plus 1. A plural counts the count as `{0}`. A lone `args` pass-through
+  or a `..` spread is skipped. It reads both tables, so Core's calls are held too.
 - Done-test: a surface is done when `XamlProseScanner.CountAll` and `AppCodeScanner.Unkeyed` both reach its kept literals, 0 for
   most. Fence 1 alone cannot see one-word labels. `SettingsHasNoEnglishTests` is the per-surface done-test: one row per surface in its
   `Surfaces` table (Settings and the nine small dialogs so far). Settings credits are built from `Settings_Credits`.

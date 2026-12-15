@@ -77,3 +77,19 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
 - CI runs Release, where a missing key returns its own name; Debug throws. Code that must tell whether a key exists
   checks `CoreText.Has`, never catches `KeyNotFoundException`. Run a converted surface's filter in Release locally
   too (`-c Release --artifacts-path <scratch folder>`), because `ModManager.Mcp` holds the Release DLLs open.
+
+## Joins, units, periods, possessives and fence 9 (L6a)
+
+- A list goes through `CoreText.List(items, ListKind.And|Or|Plain|Clauses)`. It reads `List_<Kind>_{Two,Start,Middle,End}` from the
+  table. Never `string.Join` with a word or a separator a person reads.
+- Sentences joined for a person go through `CoreText.Sentences(params string[])`. It reads `Sentence_Join`. Never `" "` or `". "` in code.
+- Logs, disk and the agent tool use `ListInvariant` and `SentencesInvariant`, which stay English. A keyed exception's list argument is
+  `CoreTextArg.ListOf(items)`, so the log gets the English.
+- A size goes through Core's `SizeText` (`Size_*` keys, current culture). A relative time ("min", "hr", "mo", "yr") is a plural family.
+- A reason that fills "{0}: {1}" carries its own final period in the table. Code never adds or trims a period. `LastFragmentsPinsTests`
+  holds the test, with its exemptions and the reason for each. Read it before adding a reason.
+- A possessive is a whole key with "{0}'s". No English morphology in code (`EndsInS` is gone).
+- Fence 9, `ArgumentCountFenceTests` with `ArgumentCountScanner`: every `Loc` or `CoreText` `Format`, `Plural`, `FormatInvariant` and
+  `PluralInvariant` call with a literal key, every keyed `Core*Exception` throw with a collection, and every `*Exception.Plural(...)`
+  factory supplies as many arguments as the English value's highest `{n}` plus 1. A plural counts the count as `{0}`. A lone `args`
+  pass-through or a `..` spread is skipped.
