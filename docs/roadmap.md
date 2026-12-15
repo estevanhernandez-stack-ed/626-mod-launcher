@@ -163,6 +163,11 @@ L6. **Translate, lint, verify.** `M`
     final round over the 46 fields the sweeps and fence fixes changed. 31 blockers fixed, all rule 1 or wrong meaning,
     among them three uninstall lines that softened a permanent delete. Log: `docs/l10n/ru-RU/review-log.md`. Carried to
     L7: date formats under `ru-RU` and long chip and button labels.
+    L6e, Simplified Chinese (`zh-Hans`): 2,201 fields (1,450 App, 751 Core) in 16 chunks; one plural form (`_other`),
+    which must read right at 1. Sonnet translated 15 chunks and Opus the safety-critical Core chunk, each with an Opus
+    fix pass and an independent Opus verdict review. The cross-chunk sweeps ran before the verdicts, which found 0
+    blockers. The fix passes caught the main risk: «移除» (remove) on actions that delete files for good, now «删除».
+    Log: `docs/l10n/zh-Hans/review-log.md`. Carried to L7: date formats under `zh-Hans`. L6 is complete.
 L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
