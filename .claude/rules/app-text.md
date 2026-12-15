@@ -6,7 +6,7 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - XAML uses `x:Uid`. Keys are `<Uid>.<Property>`. An attached property's key names its namespace, and both forms apply live
   (proven 2026-12-14, Settings): `<Uid>.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name` and
   `<Uid>.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip`.
-- An `x:Uid` is dot-free and equals the dot-free `AutomationId` of its control, so `<Uid>.Content` and the id name one thing.
+- An `x:Uid` is dot-free. Where its control has a dot-free `AutomationId`, the `x:Uid` equals it; otherwise it is `Settings<Thing>`.
 - Code uses `Loc.Get`, `Loc.Format` and `Loc.Plural`. A code key is `<Surface>_<Thing>`, with no dots, since dots are `x:Uid`'s.
   `Loc` fails loudly: if the table cannot load, Debug throws and Release logs once and returns keys.
 - A sentence lives in the layer that composes it: Core's in `CoreStrings.resx`, the App's in `Resources.resw`.
