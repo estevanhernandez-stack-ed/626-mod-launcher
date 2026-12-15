@@ -193,4 +193,60 @@ public class TodoMergeTests
         }
         finally { Clean(root); }
     }
+
+    [Fact]
+    public void Merge_keeps_existing_entries()
+    {
+        var root = Root();
+        var stub = Path.Combine(root, "work.json");
+        try
+        {
+            L10nFixture.Complete(root, Cat.App, De, [("Settings_Backdrop", "Backdrop", "Hintergrund")]);
+            Todo.WriteStub(Todo.For(root, De, "MainSearch").Where(i => i.Key == "MainSearch.Header").ToList(), stub);
+            File.WriteAllText(stub, File.ReadAllText(stub).Replace("\"text\": \"\"", "\"text\": \"Suche\""));
+
+            var r = Merge.Into(root, De, stub);
+            Assert.Equal(1, r.Merged);
+            var file = CatalogFile.Load(Paths.Json(root, De, Cat.App));
+            Assert.Equal(2, file.Entries.Count);
+            Assert.Equal("Hintergrund", file.Entries["Settings_Backdrop"].Text);
+            Assert.Equal("Suche", file.Entries["MainSearch.Header"].Text);
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void Editing_English_other_marks_every_ru_category_stale()
+    {
+        // The rule: ru _few and _many answer English's _other, so they go stale with it. _one answers English's _one and stays fresh.
+        var root = Root();
+        try
+        {
+            L10nFixture.Complete(root, Cat.Core, "ru-RU",
+                [("Core_One", "One", "x"), ("Mods_one", "{0} mod", "a"), ("Mods_few", "{0} mods", "b"), ("Mods_many", "{0} mods", "c")]);
+            Assert.Empty(Todo.For(root, "ru-RU", "Mods"));
+
+            var path = Paths.English(root, Cat.Core);
+            File.WriteAllText(path, File.ReadAllText(path).Replace("<value>{0} mods</value>", "<value>{0} many mods</value>"));
+            var items = Todo.For(root, "ru-RU", "Mods");
+            Assert.Equal(["Mods_few", "Mods_many"], items.Select(i => i.Key).Order(StringComparer.Ordinal));
+            Assert.All(items, i => { Assert.Equal("stale", i.Status); Assert.Equal(Hash.Of("{0} many mods"), i.En); });
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void Context_returns_at_most_two_locations()
+    {
+        var root = Root();
+        try
+        {
+            Directory.CreateDirectory(Path.Combine(root, "src", "ModManager.App"));
+            File.WriteAllText(Path.Combine(root, "src", "ModManager.App", "Uses.cs"),
+                "var a = Loc.Get(\"Settings_Backdrop\");\nvar b = Loc.Get(\"Settings_Backdrop\");\nvar c = Loc.Get(\"Settings_Backdrop\");\n");
+            var ctx = Todo.For(root, De, "Settings").Single().Context;
+            Assert.Equal(2, ctx.Count);
+        }
+        finally { Clean(root); }
+    }
 }

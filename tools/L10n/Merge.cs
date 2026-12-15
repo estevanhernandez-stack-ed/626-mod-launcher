@@ -7,6 +7,7 @@ public static class Merge
     /// <summary>
     /// Takes a filled work file into the culture's catalogs. An empty text is skipped; an item whose hash is not today's expected
     /// hash for its key is refused, so work done against an older English never lands. Creates a catalog file when the culture has none.
+    /// Contract: valid items are saved even when others are refused, and the CLI then exits 1. Run again after fixing the refused ones.
     /// </summary>
     public static MergeResult Into(string root, string culture, string stubPath)
     {
