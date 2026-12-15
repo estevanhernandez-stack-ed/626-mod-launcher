@@ -1,6 +1,6 @@
 # L4: a WinUI writer for the XAML sweep
 
-Status: draft for Este's review. Roadmap step L4. The writer's own design lives in Vibe-Lingual:
+Status: done. The dry-run record is `docs/superpowers/research/2026-12-14-l4-winui-dry-run.md`; it measured `CountAll` at 492, not the 493 below. Roadmap step L4. The writer's own design lives in Vibe-Lingual:
 `Vibe-Lingual/docs/2026-12-14-winui-stack-design.md` (KTD-8). This spec covers 626's side.
 
 ## The result
