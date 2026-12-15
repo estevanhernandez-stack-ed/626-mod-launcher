@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using ModManager.Core;
 using ModManager.Core.AgentTool;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -11,7 +12,7 @@ internal static class AgentToolService
 {
     internal sealed record Outcome(bool Ok, string Message);
 
-    private static string PackagedServer => Path.Combine(AppContext.BaseDirectory, "mcp", AgentToolInstall.ServerExe);
+    private static string PackagedServer => Path.Combine(AppContext.BaseDirectory, "mcp", AgentToolInstall.ServerExe); // not-prose: a folder name
     private static string Home => AgentToolInstall.HomeDir(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile));
 
     public static bool IsBundled => File.Exists(PackagedServer);
@@ -31,11 +32,9 @@ internal static class AgentToolService
     {
         try
         {
-            if (!IsBundled) return new(false, "This build of 626 doesn't include the agent tool.");
+            if (!IsBundled) return new(false, Loc.Get("AgentTool_NotBundled"));
             if (!AgentToolInstall.CmdCanStart(LauncherPath))
-                return new(false, "626 can't set up the agent tool for this Windows account. The account's folder name "
-                                  + "has an & or ^ (or brackets with no space), and Claude can't start a program from a "
-                                  + "folder named that way.");
+                return new(false, Loc.Get("AgentTool_CmdCannotStart"));
 
             var stamp = AgentToolInstall.StampName(
                 FileVersionInfo.GetVersionInfo(PackagedServer).FileVersion, File.GetLastWriteTimeUtc(PackagedServer));
@@ -48,24 +47,24 @@ internal static class AgentToolService
             var localAppData = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
             var vars = new List<(string, string)>
             {
-                ("USERPROFILE", userProfile),
-                ("APPDATA", appData),
-                ("LOCALAPPDATA", localAppData),
+                ("USERPROFILE", userProfile), // not-prose: environment variable names
+                ("APPDATA", appData), // not-prose: environment variable names
+                ("LOCALAPPDATA", localAppData), // not-prose: environment variable names
             };
             var family = PackageFamilyName();
             var data = DataRootProbe.Resolve(
-                Path.Combine(appData, "ModManagerBuilder"),
-                family is null ? null : DataRootProbe.CacheCounterpart(localAppData, family, "Roaming"));
+                Path.Combine(appData, "ModManagerBuilder"), // not-prose: a folder name
+                family is null ? null : DataRootProbe.CacheCounterpart(localAppData, family, "Roaming")); // not-prose: a folder name
             var local = DataRootProbe.Resolve(
-                Path.Combine(localAppData, "ModManagerBuilder"),
-                family is null ? null : DataRootProbe.CacheCounterpart(localAppData, family, "Local"));
+                Path.Combine(localAppData, "ModManagerBuilder"), // not-prose: a folder name
+                family is null ? null : DataRootProbe.CacheCounterpart(localAppData, family, "Local")); // not-prose: a folder name
             foreach (var note in new[] { data.Note, local.Note })
-                if (note is not null) AppDiagnostics.Log("agent-tool", note);
+                if (note is not null) AppDiagnostics.Log("agent-tool", note); // not-prose: a log source tag
 
             var bytes = AgentToolInstall.LauncherBytes(stamp,
                 AgentToolInstall.ToEnvForm(data.Root, vars), AgentToolInstall.ToEnvForm(local.Root, vars));
             if (bytes is null)
-                return new(false, "626 couldn't write the launcher: a data folder's path has characters it can't put in one yet.");
+                return new(false, Loc.Get("AgentTool_LauncherUnwritable"));
 
             // Rewrite only when it changed: a client session may be running this very file.
             var launcher = LauncherPath;
@@ -73,14 +72,14 @@ internal static class AgentToolService
                 AtomicJson.WriteTextAtomic(launcher, System.Text.Encoding.ASCII.GetString(bytes));
 
             foreach (var old in AgentToolInstall.PruneCandidates(
-                         Directory.GetDirectories(versions).Where(d => !d.Contains(".partial-")), target))
+                         Directory.GetDirectories(versions).Where(d => !d.Contains(".partial-")), target)) // not-prose: a folder name marker
                 AgentToolInstall.TryRemoveVersionDir(old); // a copy a session still runs stays for next time
 
-            return new(true, "The agent tool is set up. Add it to Claude with the command below.");
+            return new(true, Loc.Get("AgentTool_SetUp"));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            AppDiagnostics.Log("agent-tool", ex);
+            AppDiagnostics.Log("agent-tool", ex); // not-prose: a log source tag
             return new(false, ErrorRemedy.Describe(ex));
         }
     }
@@ -96,7 +95,7 @@ internal static class AgentToolService
             if (!IsSetUp) return; // removed while this waited
             r = SetUpLocked();
         }
-        if (!r.Ok) AppDiagnostics.Log("agent-tool", "refresh: " + r.Message);
+        if (!r.Ok) AppDiagnostics.Log("agent-tool", "refresh: " + r.Message); // not-prose: a log line
     }
 
     public static Outcome Remove()
@@ -114,18 +113,16 @@ internal static class AgentToolService
             if (Directory.Exists(versions))
                 foreach (var d in Directory.GetDirectories(versions))
                     if (!AgentToolInstall.TryRemoveVersionDir(d)) held++;
-            foreach (var dir in new[] { Path.Combine(Home, "bin"), versions, Home })
+            foreach (var dir in new[] { Path.Combine(Home, "bin"), versions, Home }) // not-prose: a folder name
                 if (Directory.Exists(dir) && !Directory.EnumerateFileSystemEntries(dir).Any()) Directory.Delete(dir);
 
-            var tail = $" Claude still lists {AgentToolInstall.ServerName} until you remove it there: "
-                       + $"claude mcp remove --scope user {AgentToolInstall.ServerName}.";
             return held == 0
-                ? new(true, "The agent tool is removed." + tail)
-                : new(true, "The agent tool is removed. One copy is still open in a Claude session and goes the next time you set up or remove." + tail);
+                ? new(true, Loc.Format("AgentTool_Removed", AgentToolInstall.ServerName, AgentToolInstall.ServerName))
+                : new(true, Loc.Format("AgentTool_RemovedOneHeld", AgentToolInstall.ServerName, AgentToolInstall.ServerName));
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            AppDiagnostics.Log("agent-tool", ex);
+            AppDiagnostics.Log("agent-tool", ex); // not-prose: a log source tag
             return new(false, ErrorRemedy.Describe(ex));
         }
     }

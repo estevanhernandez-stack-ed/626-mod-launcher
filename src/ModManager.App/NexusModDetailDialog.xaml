@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentDialog
+<ContentDialog x:Uid="NexusModDetailClose"
     x:Class="ModManager.App.NexusModDetailDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives"
-    CloseButtonText="Close" DefaultButton="Close"
-    AutomationProperties.Name="Mod details">
+    xmlns:primitives="using:Microsoft.UI.Xaml.Controls.Primitives" DefaultButton="Close">
 
     <!-- Dialog shell (vibe-glow F-008): 3px accent rail + mono-caps stencil eyebrow + title,
          per the design language's dialog rules. Rail bleeds toward the dialog edges. -->
@@ -13,10 +11,10 @@
         <StackPanel Spacing="6">
             <Border Height="3" Background="{StaticResource ThemeAccent}" Margin="-24,0,-24,4"
                     AutomationProperties.AccessibilityView="Raw" />
-            <TextBlock Text="NEXUS // MOD DETAIL" FontFamily="{StaticResource MonoFontFamily}" AutomationProperties.AccessibilityView="Raw"
+            <TextBlock x:Uid="NexusModDetailNEXUSMODDETAIL" FontFamily="{StaticResource MonoFontFamily}" AutomationProperties.AccessibilityView="Raw"
                        FontSize="{StaticResource TagFontSize}" CharacterSpacing="80"
                        Foreground="{StaticResource ThemeInkDim}" />
-            <TextBlock Text="Mod details" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
+            <TextBlock x:Uid="NexusModDetailModDetails" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
         </StackPanel>
     </ContentDialog.Title>
 
@@ -30,16 +28,15 @@
 
         <StackPanel x:Name="LoadingPanel" Orientation="Horizontal" Spacing="10" Margin="0,18,0,18">
             <ProgressRing IsActive="True" Width="18" Height="18" VerticalAlignment="Center" Foreground="{StaticResource ThemeAccent}" />
-            <TextBlock Text="Loading this mod from Nexus…" Foreground="{StaticResource ThemeInkSoft}" VerticalAlignment="Center" />
+            <TextBlock x:Uid="NexusModDetailLoadingThisMod" Foreground="{StaticResource ThemeInkSoft}" VerticalAlignment="Center" />
         </StackPanel>
 
         <!-- Failure still offers the browser: a detail fetch that fell over must not strand the user with
              a dead dialog when the mod page itself is one click away. -->
         <StackPanel x:Name="FailurePanel" Spacing="10" Visibility="Collapsed" Margin="0,12,0,4">
             <TextBlock x:Name="FailureLabel" TextWrapping="Wrap" Foreground="{StaticResource ThemeInkSoft}" />
-            <Button AutomationProperties.AutomationId="FailureOpenButton" x:Name="FailureOpenButton" Content="Open on Nexus" Click="OnOpenOnNexus"
-                    HorizontalAlignment="Left" Visibility="Collapsed"
-                    ToolTipService.ToolTip="Opens this mod's page on Nexus in your browser." />
+            <Button x:Uid="FailureOpenButton" AutomationProperties.AutomationId="FailureOpenButton" x:Name="FailureOpenButton" Click="OnOpenOnNexus"
+                    HorizontalAlignment="Left" Visibility="Collapsed" />
         </StackPanel>
 
         <!-- HorizontalScrollBarVisibility="Disabled" is load-bearing, not cosmetic: without it the
@@ -81,14 +78,11 @@
                      surface, they hit the user's real Nexus account, and they fire from these clicks and
                      nowhere else — never on open, load, or retry. -->
                 <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Button AutomationProperties.AutomationId="OpenOnNexusButton" x:Name="OpenButton" Content="Open on Nexus" Click="OnOpenOnNexus"
-                            ToolTipService.ToolTip="Opens this mod's page on Nexus in your browser. The launcher never downloads mod files itself." />
-                    <primitives:ToggleButton x:Name="EndorseToggle" Click="OnEndorseClick"
-                                             Visibility="Collapsed"
-                                             ToolTipService.ToolTip="Endorse this mod on your Nexus account." />
-                    <primitives:ToggleButton x:Name="TrackToggle" Click="OnTrackClick"
-                                             Visibility="Collapsed"
-                                             ToolTipService.ToolTip="Track this mod on your Nexus account." />
+                    <Button x:Uid="OpenOnNexusButton" AutomationProperties.AutomationId="OpenOnNexusButton" x:Name="OpenButton" Click="OnOpenOnNexus" />
+                    <primitives:ToggleButton x:Uid="NexusModDetailEndorseToggle" x:Name="EndorseToggle" Click="OnEndorseClick"
+                                             Visibility="Collapsed" />
+                    <primitives:ToggleButton x:Uid="NexusModDetailTrackToggle" x:Name="TrackToggle" Click="OnTrackClick"
+                                             Visibility="Collapsed" />
                 </StackPanel>
 
                 <TextBlock x:Name="ActionMessage" Visibility="Collapsed" FontSize="{StaticResource BodyFontSize}" TextWrapping="Wrap"
@@ -98,7 +92,7 @@
                            TextWrapping="Wrap" IsTextSelectionEnabled="True" />
 
                 <StackPanel x:Name="DescriptionSection" Spacing="4" Visibility="Collapsed">
-                    <TextBlock Text="Description" FontSize="{StaticResource BodyFontSize}" FontWeight="SemiBold"
+                    <TextBlock x:Uid="NexusModDetailDescription" FontSize="{StaticResource BodyFontSize}" FontWeight="SemiBold"
                                Foreground="{StaticResource ThemeInk}" />
                     <!-- Always the converted text, never the raw Nexus body: descriptions are BBCode and
                          HTML mixed together. -->
@@ -107,7 +101,7 @@
                 </StackPanel>
 
                 <StackPanel x:Name="RequirementsSection" Spacing="4" Visibility="Collapsed">
-                    <TextBlock Text="Requirements" FontSize="{StaticResource BodyFontSize}" FontWeight="SemiBold"
+                    <TextBlock x:Uid="NexusModDetailRequirements" FontSize="{StaticResource BodyFontSize}" FontWeight="SemiBold"
                                Foreground="{StaticResource ThemeInk}" />
                     <ItemsControl x:Name="RequirementList">
                         <ItemsControl.ItemTemplate>

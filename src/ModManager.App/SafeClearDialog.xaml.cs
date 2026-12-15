@@ -1,7 +1,9 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core.RestorePoints;
+using ModManager.Core.Text;
 
 namespace ModManager.App;
 
@@ -51,7 +53,7 @@ public sealed partial class SafeClearDialog : ContentDialog
         CreateRestorePoint = CreateRestorePointBox.IsChecked == true,
         // When the switch is hidden (Nexus not connected), always pass true — nothing to keep/delete.
         KeepNexus = KeepNexusSwitch.Visibility != Visibility.Visible || KeepNexusSwitch.IsOn,
-        DefaultEndState = EndStateBox.SelectedIndex == 1 ? "modsActive" : "vanilla",
+        DefaultEndState = EndStateBox.SelectedIndex == 1 ? "modsActive" : "vanilla", // not-prose: end-state ids
     };
 
     private async void OnPrimary(ContentDialog sender, ContentDialogButtonClickEventArgs args)
@@ -71,7 +73,7 @@ public sealed partial class SafeClearDialog : ContentDialog
             if (!result.Ok)
             {
                 ResultBar.Severity = InfoBarSeverity.Error;
-                ResultBar.Message = result.RefusedReason ?? "Couldn't reset.";
+                ResultBar.Message = result.RefusedReason ?? Loc.Get("SafeClear_ResetFallback");
                 ResultBar.IsOpen = true;
                 args.Cancel = true;         // keep the dialog open so the user can fix + retry
                 IsPrimaryButtonEnabled = true;
@@ -86,14 +88,14 @@ public sealed partial class SafeClearDialog : ContentDialog
             ResultBar.Severity = InfoBarSeverity.Success;
             ResultBar.Message = SafeClearSummary.SuccessMessage(result);
             ResultBar.IsOpen = true;
-            sender.PrimaryButtonText = "Done";
+            sender.PrimaryButtonText = Loc.Get("SafeClear_Done");
             args.Cancel = true;
             IsPrimaryButtonEnabled = true;
         }
         catch (Exception ex)
         {
             ResultBar.Severity = InfoBarSeverity.Error;
-            ResultBar.Message = $"Reset failed: {ex.Message}";
+            ResultBar.Message = Loc.Format("SafeClear_ResetFailed", CoreTextArg.MessageOf(ex));
             ResultBar.IsOpen = true;
             args.Cancel = true;
             IsPrimaryButtonEnabled = true;

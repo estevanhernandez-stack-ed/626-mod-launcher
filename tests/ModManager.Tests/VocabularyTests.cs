@@ -41,6 +41,16 @@ public class VocabularyTests
     private static string Read(params string[] parts)
         => File.ReadAllText(Path.Combine(new[] { RepoRoot() }.Concat(parts).ToArray()));
 
+    /// <summary>The English table's values for the x:Uid keys (a key with a dot): the words XAML used to hold itself,
+    /// which moved to Resources.resw with the main window (L5). Keys are identity and never read here.</summary>
+    private static string UidTableText()
+    {
+        var resw = Read("src", "ModManager.App", "Strings", "en-US", "Resources.resw");
+        return string.Join("\n", Regex.Matches(resw, "<data name=\"([^\"]+)\"[^>]*>\\s*<value>(.*?)</value>", RegexOptions.Singleline)
+            .Where(m => m.Groups[1].Value.Contains('.'))
+            .Select(m => m.Groups[2].Value));
+    }
+
     /// <summary>Strip the attributes that carry automation IDENTITY, which is deliberately frozen and
     /// must not be dragged along by a copy change.</summary>
     private static string DisplayTextOnly(string xaml)
@@ -52,6 +62,8 @@ public class VocabularyTests
         // renaming ids to chase a copy change is the exact mistake that rule exists to prevent.
         xaml = Regex.Replace(xaml, @"AutomationProperties\.AutomationId=""[^""]*""", "");
         xaml = Regex.Replace(xaml, @"x:Name=""[^""]*""", "");
+        // An x:Uid names a row of the English table, and is identity too: LoadoutAllSegment is the uid of a segment that reads "All".
+        xaml = Regex.Replace(xaml, @"x:Uid=""[^""]*""", "");
         // Comments explain the history on purpose — "was headed LOADOUT" has to stay sayable.
         xaml = Regex.Replace(xaml, @"<!--.*?-->", "", RegexOptions.Singleline);
         return xaml;
@@ -68,6 +80,7 @@ public class VocabularyTests
             var text = DisplayTextOnly(Read("src", "ModManager.App", file));
             Assert.DoesNotContain("loadout", text, StringComparison.OrdinalIgnoreCase);
         }
+        Assert.DoesNotContain("loadout", UidTableText(), StringComparison.OrdinalIgnoreCase);
     }
 
     [Fact]
@@ -86,11 +99,11 @@ public class VocabularyTests
         // SHOW decides which rows are listed; GROUP BY decides how they are stacked. The heading on
         // the right used to read VIEW, which says neither, and would have become a synonym for SHOW
         // the moment SHOW arrived.
-        var main = Read("src", "ModManager.App", "MainWindow.xaml");
+        var table = Read("src", "ModManager.App", "Strings", "en-US", "Resources.resw");
 
-        Assert.Contains("Text=\"SHOW\"", main);
-        Assert.Contains("Text=\"GROUP BY\"", main);
-        Assert.DoesNotContain("Text=\"VIEW\"", main);
+        Assert.Matches(@"name=""MainSHOW\.Text""[^>]*>\s*<value>SHOW</value>", table);
+        Assert.Matches(@"name=""MainGROUPBY\.Text""[^>]*>\s*<value>GROUP BY</value>", table);
+        Assert.DoesNotContain("<value>VIEW</value>", table);
     }
 
     [Fact]
@@ -119,11 +132,11 @@ public class VocabularyTests
     public void A_profile_is_described_the_same_way_wherever_it_is_described()
     {
         // Five labels for two words was the original count. These are the two the user actually reads.
-        var dialog = Read("src", "ModManager.App", "ProfilesDialog.xaml");
+        var dialog = Read("src", "ModManager.App", "Strings", "en-US", "Resources.resw"); // the words moved to the table with ProfilesDialog (L5)
         var main = Read("src", "ModManager.App", "MainWindow.xaml");
 
         Assert.Contains("A profile saves which mods are on and which are off", dialog);
-        Assert.Contains("Saved profiles", main);
+        Assert.Contains("Saved profiles", dialog); // the main window's words moved to the table too (L5)
     }
 
     [Fact]
@@ -196,7 +209,7 @@ public class VocabularyTests
         // An accelerator nobody can discover is a shortcut for the person who wrote it. The app hides
         // the automatic accelerator tooltip (KeyboardAcceleratorPlacementMode="Hidden"), so the key
         // has to be said in the control's own tooltip or it is said nowhere.
-        var main = Read("src", "ModManager.App", "MainWindow.xaml");
+        var main = Read("src", "ModManager.App", "MainWindow.xaml") + UidTableText(); // the tooltips live in the table (L5)
 
         Assert.Contains(combo, main);
     }

@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core;
 
 namespace ModManager.App;
@@ -26,15 +27,15 @@ public sealed partial class HintBar : UserControl
         Root.Visibility = h is null ? Visibility.Collapsed : Visibility.Visible;
         // The slot's singleton id goes on the TextBlock (a Text element reaches the UIA tree; the Grid
         // does not). An element has one AutomationId, so the fact id Hint.<id> rides in ItemType.
-        AutomationProperties.SetAutomationId(HintText, $"{SlotName}Hint");
-        AutomationProperties.SetAutomationId(DismissButton, $"{SlotName}HintDismiss");
-        AutomationProperties.SetAutomationId(GuideLink, $"{SlotName}HintGuide");
+        AutomationProperties.SetAutomationId(HintText, $"{SlotName}Hint"); // not-prose: automation id
+        AutomationProperties.SetAutomationId(DismissButton, $"{SlotName}HintDismiss"); // not-prose: automation id
+        AutomationProperties.SetAutomationId(GuideLink, $"{SlotName}HintGuide"); // not-prose: automation id
         if (h is null) return;
         HintText.Text = h.Text;
         AutomationProperties.SetName(HintText, h.Text);
-        AutomationProperties.SetItemType(HintText, $"Hint.{h.Id}");
-        AutomationProperties.SetName(DismissButton, "Got it, hide this tip");
-        AutomationProperties.SetName(GuideLink, "Learn more in the guide");
+        AutomationProperties.SetItemType(HintText, $"Hint.{h.Id}"); // not-prose: hint id for the harness
+        AutomationProperties.SetName(DismissButton, Loc.Get("HintBar_DismissName"));
+        AutomationProperties.SetName(GuideLink, Loc.Get("HintBar_GuideName"));
         GuideLink.Visibility = h.GuidePage is null ? Visibility.Collapsed : Visibility.Visible;
     }
 

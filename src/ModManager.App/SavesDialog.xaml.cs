@@ -2,6 +2,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core;
 using ModManager.Core.Transport;
 using Windows.Storage.Pickers;
@@ -35,8 +36,8 @@ public sealed record SaveWorldRow(string Id, string Title, string Kind, string D
     /// NEEDS ___ chip again. See the transport plan.</summary>
     public Visibility ShareVisibility => CanShare ? Visibility.Visible : Visibility.Collapsed;
 
-    public string ShareAutomationId => $"SaveUnitShare.{Id}";
-    public string ShareAutomationName => $"Share world {Id}";
+    public string ShareAutomationId => $"SaveUnitShare.{Id}"; // not-prose: automation id
+    public string ShareAutomationName => Loc.Format("Saves_ShareWorldName", Id);
 
     public Visibility HasBackupsVisibility => BackupCount > 0 ? Visibility.Visible : Visibility.Collapsed;
 
@@ -54,11 +55,8 @@ public sealed record SaveWorldRow(string Id, string Title, string Kind, string D
     /// in-game - we just cannot change it from here any more.</para>
     /// </summary>
     public string WhyNotInGame => HasOwnSave
-        ? "Palworld has re-saved this world since it was last named, and its own copy of the name is no "
-          + "longer in a form the launcher can change. It still shows correctly in-game. The name you "
-          + "type here is the launcher's."
-        : "This world has no save of its own - it is hosted on someone else's machine. The name you type "
-          + "here is the launcher's, and Palworld will not see it.";
+        ? Loc.Get("Saves_WhyNotInGameOwnSave")
+        : Loc.Get("Saves_WhyNotInGameHosted");
 
     // FROZEN IDENTITY, per .claude/rules/automation-ids.md. Bound off the world's folder id, which is
     // the one thing here that never changes - not the title (the user renames it at will) and not the
@@ -69,23 +67,23 @@ public sealed record SaveWorldRow(string Id, string Title, string Kind, string D
     // element and would never reach the tree an agent walks - the same trap as putting one on a
     // Border. The three action buttons carry per-row identity instead, and a walk confirms they
     // surface. Verified: 6 SaveUnit* ids for two worlds.
-    public string RenameAutomationId    => $"SaveUnitRename.{Id}";
-    public string DuplicateAutomationId => $"SaveUnitDuplicate.{Id}";
-    public string BackupAutomationId    => $"SaveUnitBackup.{Id}";
-    public string RestoreAutomationId   => $"SaveUnitRestore.{Id}";
+    public string RenameAutomationId    => $"SaveUnitRename.{Id}"; // not-prose: automation id
+    public string DuplicateAutomationId => $"SaveUnitDuplicate.{Id}"; // not-prose: automation id
+    public string BackupAutomationId    => $"SaveUnitBackup.{Id}"; // not-prose: automation id
+    public string RestoreAutomationId   => $"SaveUnitRestore.{Id}"; // not-prose: automation id
 
     // And the accessibility labels, which are what a screen reader announces and ARE allowed to
     // follow the copy. Different job from the ids above - both belong.
-    public string RenameAutomationName    => $"Rename world {Id}";
-    public string DuplicateAutomationName => $"Duplicate world {Id}";
-    public string BackupAutomationName    => $"Back up world {Id}";
-    public string RestoreAutomationName   => $"Restore world {Id}";
+    public string RenameAutomationName    => Loc.Format("Saves_RenameWorldName", Id);
+    public string DuplicateAutomationName => Loc.Format("Saves_DuplicateWorldName", Id);
+    public string BackupAutomationName    => Loc.Format("Saves_BackUpWorldName", Id);
+    public string RestoreAutomationName   => Loc.Format("Saves_RestoreWorldName", Id);
 }
 
 /// <summary>A save-file row: its name + type, and the other types it can be cloned to.</summary>
 public sealed record SaveFileRow(string Name, string TypeLabel, IReadOnlyList<SaveCloneTarget> Targets)
 {
-    public string CloneAutomationName => $"Clone {Name} to another type"; // per-item UIA name (F-065)
+    public string CloneAutomationName => Loc.Format("Saves_CloneName", Name); // per-item UIA name (F-065)
 
     // No targets means nothing to clone to (a named EA save, or writes refused): no button that can
     // only open a menu saying so.
@@ -96,12 +94,12 @@ public sealed record SaveFileRow(string Name, string TypeLabel, IReadOnlyList<Sa
 public sealed record SaveModRow(SaveModEntry Entry, string Title, string Detail, string? WorldTag = null)
 {
     // Row identity for an agent (automation-ids rule): a stable key off the world's id, never the display name.
-    public string RowAutomationId => $"SaveModRow.{Entry.Guid}";
+    public string RowAutomationId => $"SaveModRow.{Entry.Guid}"; // not-prose: automation id
     // Two worlds can share a title (both installed from a World.zip). Then the names carry the short
     // world id too, so pressing "Reset <title>" can never reach the other world.
-    public string ResetAutomationName => $"Reset {ButtonSubject}";
-    public string RemoveAutomationName => $"Remove {ButtonSubject}";
-    private string ButtonSubject => WorldTag is null ? Title : $"{Title} (world {WorldTag})";
+    public string ResetAutomationName => Loc.Format("Saves_ResetName", ButtonSubject);
+    public string RemoveAutomationName => Loc.Format("Saves_RemoveName", ButtonSubject);
+    private string ButtonSubject => WorldTag is null ? Title : Loc.Format("Saves_SaveModSubjectWorld", Title, WorldTag);
 
     // The list item's UIA name falls back to this, and the record's own would be the whole kept-zip path.
     public override string ToString() => Title;
@@ -127,8 +125,8 @@ public sealed record CharacterRow(
 
     // Frozen identity off the character's own key, never the display line - see
     // .claude/rules/automation-ids.md.
-    public string EditAutomationId => $"CharacterEdit.{Id}";
-    public string EditAutomationName => $"Edit {Headline}";
+    public string EditAutomationId => $"CharacterEdit.{Id}"; // not-prose: automation id
+    public string EditAutomationName => Loc.Format("Saves_EditName", Headline);
 }
 
 public sealed partial class SavesDialog : ContentDialog
@@ -173,7 +171,7 @@ public sealed partial class SavesDialog : ContentDialog
         _saveModForbidden = ctx.Game.SaveModForbidden;
         AutoBackupCheck.IsChecked = ctx.Game.AutoBackupOnLaunch;
         KeepBox.Value = ctx.Game.SaveAutoKeep ?? 25;
-        if (!string.IsNullOrEmpty(_saveDir)) StatusText.Text = "Save folder ready.";
+        if (!string.IsNullOrEmpty(_saveDir)) StatusText.Text = Loc.Get("Saves_SaveFolderReady");
         if (_writeRefusal is not null)
         {
             ReadOnlyNotice.Text = SaveWritePolicy.EaNotice;
@@ -193,13 +191,19 @@ public sealed partial class SavesDialog : ContentDialog
     {
         var rows = SaveManager.ListSnapshots(_savesDir)
             .Select(s => new SaveRow(s,
-                (s.IsAuto ? "auto · " : "") + (s.Label.Length > 0 ? s.Label : "(unlabeled)"),
-                $"{s.TakenUtc.ToLocalTime():g}  ·  {Human(s.SizeBytes)}",
+                SnapshotTitle(s),
+                Loc.Format("Saves_SnapshotDetail", s.TakenUtc.ToLocalTime(), Human(s.SizeBytes)),
                 Restorable: _writeRefusal is null))
             .ToList();
         SnapshotList.ItemsSource = rows;
         EmptyText.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         BackupButton.IsEnabled = !string.IsNullOrEmpty(_saveDir);
+    }
+
+    private static string SnapshotTitle(SaveSnapshot s)
+    {
+        var label = s.Label.Length > 0 ? s.Label : Loc.Get("Saves_Unlabeled");
+        return s.IsAuto ? Loc.Format("Saves_SnapshotAuto", label) : label;
     }
 
     // "Don't ask for this game" from the save-type offer at Play, shown with a way back.
@@ -208,7 +212,8 @@ public sealed partial class SavesDialog : ContentDialog
         var dismissed = _game.SaveOfferDismissed ?? Array.Empty<string>();
         if (dismissed.Count == 0) { SaveOfferDismissedPanel.Visibility = Visibility.Collapsed; return; }
         var labels = dismissed.Select(ext => _saveTypes.FirstOrDefault(t => string.Equals(t.Extension, ext, StringComparison.OrdinalIgnoreCase))?.Label ?? ext);
-        SaveOfferDismissedText.Text = $"626 won't offer to copy a save over when your {string.Join(" or ", labels)} save is empty. You said not to ask.";
+        SaveOfferDismissedText.Text = Loc.Format("Saves_SaveOfferDismissed",
+            labels.Aggregate((a, b) => Loc.Format("Saves_LabelsOr", a, b)));
         SaveOfferDismissedPanel.Visibility = Visibility.Visible;
     }
 
@@ -219,7 +224,7 @@ public sealed partial class SavesDialog : ContentDialog
             _svc.ClearSaveOfferDismissals(_gameId);
             _game.SaveOfferDismissed = null;   // the same entry the main window probes at Play
             RefreshSaveOfferDismissed();
-            StatusText.Text = "626 will offer again the next time a save you launch is empty.";
+            StatusText.Text = Loc.Get("Saves_OfferAgain");
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
     }
@@ -267,8 +272,8 @@ public sealed partial class SavesDialog : ContentDialog
             w.Name,
             labels.Display(w.Name, i + 1, w.GameName),
             w.RoleLabel,
-            $"Last played {w.LastWriteUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {w.FileCount} file{(w.FileCount == 1 ? "" : "s")}  ·  {w.Name}"
-                + (w.RoleCaveat.Length > 0 ? $"{Environment.NewLine}{w.RoleCaveat}" : ""),
+            Loc.Format("Saves_WorldDetail", w.LastWriteUtc.ToLocalTime(), Loc.Plural("Saves_FileCount", w.FileCount), w.Name)
+                + (w.RoleCaveat.Length > 0 ? $"{Environment.NewLine}{w.RoleCaveat}" : ""), // not-prose: separator and Core text
             Human(w.Bytes),
             SaveManager.ListWorldSnapshots(_savesDir, w.Name).Count,
             w.NameBudgetBytes,
@@ -309,13 +314,13 @@ public sealed partial class SavesDialog : ContentDialog
             var exists = !string.IsNullOrEmpty(_saveDir) && File.Exists(System.IO.Path.Combine(_saveDir, baseName + t.Ext));
             var item = new MenuFlyoutItem
             {
-                Text = exists ? $"Replace {t.TypeLabel} (snapshots first)" : $"Clone to {t.TypeLabel}",
+                Text = exists ? Loc.Format("Saves_CloneReplace", t.TypeLabel) : Loc.Format("Saves_CloneTo", t.TypeLabel),
                 Tag = (row.Name, t.Ext, exists),
             };
             item.Click += OnCloneTo;
             menu.Items.Add(item);
         }
-        if (menu.Items.Count == 0) menu.Items.Add(new MenuFlyoutItem { Text = "No other save types", IsEnabled = false });
+        if (menu.Items.Count == 0) menu.Items.Add(new MenuFlyoutItem { Text = Loc.Get("Saves_NoOtherTypes"), IsEnabled = false });
     }
 
     private void OnCloneTo(object sender, RoutedEventArgs e)
@@ -323,20 +328,20 @@ public sealed partial class SavesDialog : ContentDialog
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not MenuFlyoutItem { Tag: ValueTuple<string, string, bool> t }) return;
         var (name, ext, replace) = t;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             if (replace)
             {
                 SaveManager.Backup(_saveDir, _savesDir, SaveOfferCopy.SnapshotLabel, auto: false); // reversible; a user snapshot so retention never prunes the only undo
                 var created = SaveManager.CloneToType(_saveDir, name, ext, overwrite: true);
-                StatusText.Text = $"Snapshotted, then replaced → {created}.";
+                StatusText.Text = Loc.Format("Saves_SnapshottedReplaced", created);
                 Refresh();
             }
             else
             {
                 var created = SaveManager.CloneToType(_saveDir, name, ext);
-                StatusText.Text = $"Cloned {name} → {created}. Your original is untouched.";
+                StatusText.Text = Loc.Format("Saves_Cloned", name, created);
             }
             RefreshSaveFiles();
         }
@@ -350,7 +355,7 @@ public sealed partial class SavesDialog : ContentDialog
             .Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var rows = entries
             .Select(e => new SaveModRow(e, e.Name,
-                $"{e.InstalledUtc.ToLocalTime():g}  ·  world {Short(e.Guid)}  ·  {System.IO.Path.GetFileName(e.SourceZip)}",
+                Loc.Format("Saves_SaveModDetail", e.InstalledUtc.ToLocalTime(), Short(e.Guid), System.IO.Path.GetFileName(e.SourceZip)),
                 sharedTitles.Contains(e.Name) ? Short(e.Guid) : null))
             .OrderByDescending(r => r.Entry.InstalledUtc)
             .ToList();
@@ -377,8 +382,8 @@ public sealed partial class SavesDialog : ContentDialog
             CharacterList.ItemsSource = rows;
             CharactersEmpty.Visibility = rows.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (rows.Count == 0)
-                CharactersEmpty.Text = "No saved characters found in this folder.";
-            EditorCredit.Text = "Read from the game's own save metadata. Nothing here is written.";
+                CharactersEmpty.Text = Loc.Get("Saves_NoCharacters");
+            EditorCredit.Text = Loc.Get("Saves_ReadFromMetadata");
             return;
         }
 
@@ -404,16 +409,16 @@ public sealed partial class SavesDialog : ContentDialog
                         // Log every failure to Debug for dev-build visibility; keep iterating so partial reads still populate.
                         var fileName = System.IO.Path.GetFileName(savePath);
                         // Debug keeps the CLR type for root-causing; the user-facing copy doesn't (F-063).
-                        System.Diagnostics.Debug.WriteLine($"[SavesDialog] ReadCharacters failed: {fileName}: {ModManager.Core.Text.CoreTextLog.Describe(ex)}");
-                        firstReadError ??= $"Couldn't read {fileName} — {ex.Message}";
+                        System.Diagnostics.Debug.WriteLine($"[SavesDialog] ReadCharacters failed: {fileName}: {ModManager.Core.Text.CoreTextLog.Describe(ex)}"); // not-prose: debug log
+                        firstReadError ??= Loc.Format("Saves_ReadFailed", fileName, ModManager.Core.Text.CoreTextArg.MessageOf(ex));
                         continue;
                     }
                     foreach (var slot in slots)
                     {
                         rows.Add(new CharacterRow(
-                            Id: $"{System.IO.Path.GetFileName(savePath)}#{slot.SlotIndex}",
-                            Headline: $"{slot.Name}  ·  {st.Label}",
-                            Detail: $"Lv {slot.Level}  ·  {slot.Runes:N0} runes  ·  {(string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class)}",
+                            Id: $"{System.IO.Path.GetFileName(savePath)}#{slot.SlotIndex}", // not-prose: row identity
+                            Headline: Loc.Format("Saves_CharacterHeadline", slot.Name, st.Label),
+                            Detail: Loc.Format("Saves_CharacterDetail", slot.Level, slot.Runes, string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class),
                             SavePath: savePath,
                             Slot: slot));
                     }
@@ -429,16 +434,15 @@ public sealed partial class SavesDialog : ContentDialog
             //  (c) folder picked, files found, none threw but all slots skipped → "scanned N, no editable slots"
             if (firstReadError is not null)
             {
-                CharactersEmpty.Text = $"Couldn't read any saves — first error: {firstReadError}";
+                CharactersEmpty.Text = Loc.Format("Saves_ReadNone", firstReadError);
             }
             else if (filesScanned > 0)
             {
-                CharactersEmpty.Text = $"Scanned {filesScanned} save file(s) — no editable character slots found. "
-                    + "Slots are skipped when the MD5 doesn't match or every stat is zero.";
+                CharactersEmpty.Text = Loc.Format("Saves_ScannedNoSlots", filesScanned);
             }
             else
             {
-                CharactersEmpty.Text = "No editable characters here. If the folder is right, this game's save format isn't itemized yet.";
+                CharactersEmpty.Text = Loc.Get("Saves_CharactersNotItemized");
             }
             CharactersEmpty.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
         }
@@ -447,8 +451,8 @@ public sealed partial class SavesDialog : ContentDialog
             CharactersEmpty.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
         }
         // Mirror the first read error into StatusText too — the dialog's main status line is the spot the user reads.
-        if (firstReadError is not null) StatusText.Text = $"Save read error: {firstReadError}";
-        EditorCredit.Text = "Save format support based on community reverse-engineering — see Settings → About for credits.";
+        if (firstReadError is not null) StatusText.Text = Loc.Format("Saves_ReadError", firstReadError);
+        EditorCredit.Text = Loc.Get("Saves_EditorCredit");
     }
 
     /// <summary>Whether a save write needs to ask first: this game is high-risk and the write-saves
@@ -472,13 +476,13 @@ public sealed partial class SavesDialog : ContentDialog
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[SavesDialog] anti-cheat prompt failed: {ex.GetType().Name}: {ex.Message}");
-            StatusText.Text = $"Couldn't open the anti-cheat prompt — {ex.Message}. Nothing was written.";
+            System.Diagnostics.Debug.WriteLine($"[SavesDialog] anti-cheat prompt failed: {ex.GetType().Name}: {ex.Message}"); // not-prose: debug log
+            StatusText.Text = Loc.Format("Saves_PromptFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex));
             return false;
         }
         if (!proceed)
         {
-            StatusText.Text = "Nothing was written.";
+            StatusText.Text = Loc.Get("Saves_NothingWritten");
             return false;
         }
         if (dontAsk) BanRiskAckStore.Ack(_dataDir, _game.Id, BanRiskAck.WriteSaves);
@@ -519,8 +523,8 @@ public sealed partial class SavesDialog : ContentDialog
         catch (Exception ex)
         {
             // Debug keeps the CLR type for chasing non-nested-dialog causes; user copy doesn't (F-063).
-            System.Diagnostics.Debug.WriteLine($"[SavesDialog] editor open failed: {ex.GetType().Name}: {ex.Message}");
-            statusAfter = $"Couldn't open the editor — {ex.Message}";
+            System.Diagnostics.Debug.WriteLine($"[SavesDialog] editor open failed: {ex.GetType().Name}: {ex.Message}"); // not-prose: debug log
+            statusAfter = Loc.Format("Saves_EditorOpenFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex));
             result = Microsoft.UI.Xaml.Controls.ContentDialogResult.None;
         }
 
@@ -528,7 +532,7 @@ public sealed partial class SavesDialog : ContentDialog
         {
             if (!dialog.IsValid())
             {
-                statusAfter = "Name must be 1–16 characters. Edit was NOT applied.";
+                statusAfter = Loc.Get("Saves_NameLength");
             }
             else
             {
@@ -539,7 +543,7 @@ public sealed partial class SavesDialog : ContentDialog
                     var snap = svc.EditCharacter(
                         saveDir: _saveDir!, snapshotsDir: _savesDir, savePath: savePath,
                         slotIndex: slot.SlotIndex, beforeEdit: slot, edit: edit);
-                    statusAfter = $"Edited \"{slot.Name}\" → \"{edit.Name}\". Snapshot taken: {snap.Label}.";
+                    statusAfter = Loc.Format("Saves_Edited", slot.Name, edit.Name, snap.Label);
                 }
                 catch (Exception ex) { statusAfter = ModManager.Core.ErrorRemedy.Describe(ex); }
             }
@@ -557,18 +561,18 @@ public sealed partial class SavesDialog : ContentDialog
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not FrameworkElement fe || fe.DataContext is not SaveModRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         // The kept copy, or an older build's copy that still holds this world (Core decides, as for the agent).
         if (SaveModStore.KeptZip(_dataDir, row.Entry) is not { } keptZip)
         {
-            StatusText.Text = $"{row.Entry.Name} can't be reset: the zip it was installed from is gone. Nothing was changed.";
+            StatusText.Text = Loc.Format("Saves_ZipGone", row.Entry.Name);
             return;
         }
         try
         {
             SaveModInstaller.ResetWorld(_saveDir, _savesDir, keptZip,
                 row.Entry.Guid, _saveModPath, _saveModForbidden);
-            StatusText.Text = $"Reset {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}"
+            StatusText.Text = Loc.Format("Saves_SaveModReset", row.Entry.Name, SaveModSnapshotNote(row.Entry.Guid))
                 + GameCopyNote(row.Entry.Guid);
             Refresh();
         }
@@ -579,13 +583,13 @@ public sealed partial class SavesDialog : ContentDialog
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not FrameworkElement fe || fe.DataContext is not SaveModRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             SaveModInstaller.RemoveWorld(_saveDir, _savesDir, row.Entry.Guid,
                 _saveModPath, _saveModForbidden);
             SaveModStore.Forget(_dataDir, row.Entry.Guid);   // unlisted, and its kept zip with it
-            StatusText.Text = $"Removed {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}";
+            StatusText.Text = Loc.Format("Saves_SaveModRemoved", row.Entry.Name, SaveModSnapshotNote(row.Entry.Guid));
             Refresh();
             RefreshSaveMods();
         }
@@ -601,9 +605,9 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             return SaveModSnapshots.UndoNoteFor(_saveDir!, _savesDir, _saveModPath, _saveModForbidden, worldGuid)
-                   ?? "Previous state snapshotted first.";
+                   ?? Loc.Get("Saves_SnapshottedFirst");
         }
-        catch { return "Previous state snapshotted first."; }
+        catch { return Loc.Get("Saves_SnapshottedFirst"); }
     }
 
     // The game imports a world into its own store and plays it there (Windrose: RocksDB_v2). Reset replaces only the
@@ -613,7 +617,7 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             return SaveModInstallerQueries.WorldInGameSave(_saveDir!, _saveModPath, worldGuid) is { } held
-                ? $" The game also holds this world ({held}); if the reset doesn't show in-game, delete the world in-game too."
+                ? " " + Loc.Format("Saves_GameHoldsWorld", held)
                 : "";
         }
         catch { return ""; }
@@ -627,27 +631,27 @@ public sealed partial class SavesDialog : ContentDialog
         menu.Items.Clear();
         if (_writeRefusal is not null)
         {
-            menu.Items.Add(new MenuFlyoutItem { Text = "Restoring is off for this game", IsEnabled = false });
+            menu.Items.Add(new MenuFlyoutItem { Text = Loc.Get("Saves_RestoringOff"), IsEnabled = false });
             return;
         }
         foreach (var t in SaveManager.TypesInSnapshot(row.Snap.Path, _saveTypes))
         {
-            var item = new MenuFlyoutItem { Text = "Restore only " + t.Label, Tag = (row.Snap.Path, t.Extension) };
+            var item = new MenuFlyoutItem { Text = Loc.Format("Saves_RestoreOnly", t.Label), Tag = (row.Snap.Path, t.Extension) };
             item.Click += OnRestoreType;
             menu.Items.Add(item);
         }
-        if (menu.Items.Count == 0) menu.Items.Add(new MenuFlyoutItem { Text = "No typed saves in this snapshot", IsEnabled = false });
+        if (menu.Items.Count == 0) menu.Items.Add(new MenuFlyoutItem { Text = Loc.Get("Saves_NoTypedSaves"), IsEnabled = false });
     }
 
     private void OnRestoreType(object sender, RoutedEventArgs e)
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not MenuFlyoutItem { Tag: ValueTuple<string, string> pair }) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             SaveManager.RestoreType(pair.Item1, _saveDir, _savesDir, pair.Item2);
-            StatusText.Text = "Restored that save type. Your previous state was snapshotted first.";
+            StatusText.Text = Loc.Get("Saves_RestoredType");
             Refresh();
             RefreshSaveFiles();
             RefreshWorlds();
@@ -693,12 +697,12 @@ public sealed partial class SavesDialog : ContentDialog
 
     private void OnBackup(object sender, RoutedEventArgs e)
     {
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             var snap = SaveManager.Backup(_saveDir, _savesDir, LabelBox.Text);
             LabelBox.Text = "";
-            StatusText.Text = $"Snapshot saved: {snap.FileName}";
+            StatusText.Text = Loc.Format("Saves_SnapshotSaved", snap.FileName);
             Refresh();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -708,15 +712,14 @@ public sealed partial class SavesDialog : ContentDialog
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not FrameworkElement fe || fe.DataContext is not SaveRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
 
         // Reversible, but it replaces EVERYTHING - and the undo is only useful to someone who knows
         // before-restore exists. This is where they find that out.
         ShowConfirm(fe,
-            "Replace your saves with this snapshot?",
-            $"Everything in the save folder is replaced - {DescribeSaveFolder()}.\n\n"
-            + "Your current saves are snapshotted as 'before-restore' first, so this is undoable.",
-            "Replace", "ConfirmRestoreButton", () => DoRestore(row));
+            Loc.Get("Saves_RestoreConfirmTitle"),
+            Loc.Format("Saves_RestoreConfirmHead", DescribeSaveFolder()) + "\n\n" + Loc.Get("Saves_RestoreConfirmBody"),
+            Loc.Get("Saves_Replace"), "ConfirmRestoreButton", () => DoRestore(row)); // not-prose: automation id
     }
 
     private void DoRestore(SaveRow row)
@@ -725,7 +728,7 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             SaveManager.Restore(row.Snap.Path, _saveDir!, _savesDir);
-            StatusText.Text = "Restored. Your previous save was snapshotted as 'before-restore' first.";
+            StatusText.Text = Loc.Get("Saves_Restored");
             Refresh();
             RefreshSaveFiles();
             RefreshWorlds();
@@ -751,8 +754,8 @@ public sealed partial class SavesDialog : ContentDialog
 
         var confirm = new Button { Content = confirmLabel };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(confirm, confirmId);
-        var cancel = new Button { Content = "Cancel" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(cancel, "ConfirmCancelButton");
+        var cancel = new Button { Content = Loc.Get("Saves_Cancel") };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(cancel, "ConfirmCancelButton"); // not-prose: automation id
 
         // Filled danger, and it has to survive the visual states. A Style that only sets Background
         // wins at rest and loses the moment the pointer arrives, because the stock template
@@ -761,12 +764,12 @@ public sealed partial class SavesDialog : ContentDialog
         // button using the SAME live brush instances ThemeService.Apply mutates, never new ones.
         // See .claude/rules/vsm-danger-buttons.md.
         var res = Application.Current.Resources;
-        confirm.Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"];
-        confirm.Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"];
-        confirm.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"];
-        confirm.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"];
-        confirm.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"];
-        confirm.Resources["ButtonForegroundPressed"] = res["ThemeBg"];
+        confirm.Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"]; // not-prose: theme brush key
+        confirm.Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"]; // not-prose: theme brush key
+        confirm.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"]; // not-prose: theme brush key
+        confirm.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"]; // not-prose: resource key
+        confirm.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"]; // not-prose: theme brush key
+        confirm.Resources["ButtonForegroundPressed"] = res["ThemeBg"]; // not-prose: resource key
 
         var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
         row.Children.Add(confirm);
@@ -785,7 +788,7 @@ public sealed partial class SavesDialog : ContentDialog
     private string DescribeSaveFolder()
     {
         if (string.IsNullOrEmpty(_saveDir) || !System.IO.Directory.Exists(_saveDir))
-            return "an empty save folder";
+            return Loc.Get("Saves_EmptySaveFolder");
         long bytes = 0;
         var files = 0;
         try
@@ -810,18 +813,18 @@ public sealed partial class SavesDialog : ContentDialog
     /// </summary>
     private async void OnExportBundle(object sender, RoutedEventArgs e)
     {
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop };
-            picker.FileTypeChoices.Add("626 save bundle", new List<string> { SaveBundle.Extension });
-            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{_game.Id}-save-{DateTime.Now:yyyyMMdd-HHmm}");
+            picker.FileTypeChoices.Add(Loc.Get("Saves_BundleTypeName"), new List<string> { SaveBundle.Extension });
+            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"{_game.Id}-save-{DateTime.Now:yyyyMMdd-HHmm}"); // not-prose: file name
             WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
 
             var file = await picker.PickSaveFileAsync();
             if (file is null) return;
 
-            StatusText.Text = "Packing…";
+            StatusText.Text = Loc.Get("Saves_Packing");
             var manifest = await Task.Run(() => SaveBundle.Create(
                 _saveDir!, file.Path,
                 new BundleGame(_game.Id, _game.SteamAppId, _game.GameName),
@@ -829,16 +832,16 @@ public sealed partial class SavesDialog : ContentDialog
 
             var left = manifest.Excluded.Count == 0
                 ? ""
-                : $" {manifest.Excluded.Count} sign-in file{(manifest.Excluded.Count == 1 ? " was" : "s were")} left out - "
-                  + "those are account tokens, not save data.";
+                : " " + Loc.Plural("Saves_SignInLeftOut", manifest.Excluded.Count);
 
             // What it CARRIES about you, as opposed to what was kept out. Different category, and it
             // needs saying: a user who does not know what is in a file cannot decide who to give it to.
             var carries = PersonalDataScan.MessageFor(manifest.Notices);
 
             StatusText.Text =
-                $"Packed {manifest.FileCount} file{(manifest.FileCount == 1 ? "" : "s")} ({Human(manifest.Bytes)}) "
-                + $"and {_mods.Count} mod{(_mods.Count == 1 ? "" : "s")}.{left}"
+                Loc.Format("Saves_Packed", Loc.Plural("Saves_FileCount", manifest.FileCount), Human(manifest.Bytes),
+                           Loc.Plural("Saves_ModCount", _mods.Count))
+                + left
                 + (carries.Length > 0 ? " " + carries : "");
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -854,7 +857,7 @@ public sealed partial class SavesDialog : ContentDialog
     private async void OnImportBundle(object sender, RoutedEventArgs e)
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             var picker = new FileOpenPicker { SuggestedStartLocation = PickerLocationId.Desktop };
@@ -867,7 +870,7 @@ public sealed partial class SavesDialog : ContentDialog
             var manifest = SaveBundle.ReadManifest(file.Path);
             if (manifest is null)
             {
-                StatusText.Text = "That file is not a save bundle. Nothing was changed.";
+                StatusText.Text = Loc.Get("Saves_NotABundle");
                 return;
             }
             ShowImportConfirm(sender as FrameworkElement ?? ImportBundleButton, file.Path, manifest);
@@ -883,7 +886,7 @@ public sealed partial class SavesDialog : ContentDialog
 
         panel.Children.Add(new TextBlock
         {
-            Text = "Replace this game's saves?",
+            Text = Loc.Get("Saves_ImportTitle"),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
         });
@@ -892,12 +895,11 @@ public sealed partial class SavesDialog : ContentDialog
             System.Globalization.DateTimeStyles.RoundtripKind, out var made);
         panel.Children.Add(new TextBlock
         {
-            Text = $"{manifest.FileCount} file{(manifest.FileCount == 1 ? "" : "s")} ({Human(manifest.Bytes)})"
-                 + (made == default ? "" : $", packed {made.ToLocalTime():yyyy-MM-dd HH:mm}")
-                 + ". Everything in your save folder is replaced, and your current save is snapshotted "
-                 + "as 'before-restore' first.",
+            Text = made == default
+                ? Loc.Format("Saves_ImportDetail", Loc.Plural("Saves_FileCount", manifest.FileCount), Human(manifest.Bytes))
+                : Loc.Format("Saves_ImportDetailPacked", Loc.Plural("Saves_FileCount", manifest.FileCount), Human(manifest.Bytes), made.ToLocalTime()),
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
         });
 
         // The reason a mod manager is the right place for this. A save built on mods you do not have
@@ -906,16 +908,16 @@ public sealed partial class SavesDialog : ContentDialog
 
         var go = new Button
         {
-            Content = "Replace my saves",
-            Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"],
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"],
+            Content = Loc.Get("Saves_ReplaceMySaves"),
+            Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"], // not-prose: theme brush key
+            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"], // not-prose: theme brush key
         };
         // Filled danger has to survive the visual states - see .claude/rules/vsm-danger-buttons.md.
-        go.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"];
-        go.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"];
-        go.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"];
-        go.Resources["ButtonForegroundPressed"] = res["ThemeBg"];
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(go, "SaveBundleImportConfirmButton");
+        go.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"]; // not-prose: theme brush key
+        go.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"]; // not-prose: resource key
+        go.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"]; // not-prose: theme brush key
+        go.Resources["ButtonForegroundPressed"] = res["ThemeBg"]; // not-prose: resource key
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(go, "SaveBundleImportConfirmButton"); // not-prose: automation id
         panel.Children.Add(go);
 
         var flyout = new Flyout { Content = panel };
@@ -924,7 +926,7 @@ public sealed partial class SavesDialog : ContentDialog
             flyout.Hide();
             if (GameIsRunning())
             {
-                StatusText.Text = $"Close {_game.GameName} first - it would overwrite this on exit.";
+                StatusText.Text = Loc.Format("Saves_CloseFirstOverwrite", _game.GameName);
                 return;
             }
 
@@ -947,7 +949,7 @@ public sealed partial class SavesDialog : ContentDialog
             try
             {
                 SaveBundle.Restore(bundlePath, _saveDir!, _savesDir, _game.Id);
-                StatusText.Text = "Save brought in. Your previous save was snapshotted as 'before-restore' first.";
+                StatusText.Text = Loc.Get("Saves_BroughtIn");
                 Refresh();
                 RefreshSaveFiles();
                 RefreshWorlds();
@@ -992,21 +994,20 @@ public sealed partial class SavesDialog : ContentDialog
         {
             panel.Children.Add(new TextBlock
             {
-                Text = $"Built with {total} mod{(total == 1 ? "" : "s")}, and you have all of them.",
+                Text = Loc.Format("Saves_ModsAllInstalled", Loc.Plural("Saves_ModCount", total)),
                 TextWrapping = TextWrapping.Wrap,
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
             });
             return;
         }
 
         var heading = new TextBlock
         {
-            Text = $"Built with {total} mod{(total == 1 ? "" : "s")}. {missing.Count} "
-                 + $"{(missing.Count == 1 ? "is" : "are")} not installed here - the save will still "
-                 + "load, but parts of it may not behave until you add them.",
+            Text = Loc.Format("Saves_ModsBuiltWith", Loc.Plural("Saves_ModCount", total)) + " "
+                 + Loc.Plural("Saves_ModsNotInstalled", missing.Count),
             TextWrapping = TextWrapping.Wrap,
         };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(heading, "SaveBundleMissingMods");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(heading, "SaveBundleMissingMods"); // not-prose: automation id
         panel.Children.Add(heading);
 
         var domain = NexusDomains.Effective(_game);
@@ -1018,7 +1019,7 @@ public sealed partial class SavesDialog : ContentDialog
         foreach (var mod in missing.Take(Shown))
         {
             var url = SaveBundle.NexusUrlFor(mod, domain);
-            var label = mod.Name + (string.IsNullOrWhiteSpace(mod.Version) ? "" : $"  ({mod.Version})");
+            var label = mod.Name + (string.IsNullOrWhiteSpace(mod.Version) ? "" : $"  ({mod.Version})"); // not-prose: mod name and version
 
             if (url is not null && SafeUrl.IsHttpUrl(url))
             {
@@ -1028,8 +1029,8 @@ public sealed partial class SavesDialog : ContentDialog
                     NavigateUri = new Uri(url),
                     Padding = new Thickness(0),
                 };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(link, $"MissingMod.{mod.Name}");
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(link, $"Get {mod.Name} on Nexus");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(link, $"MissingMod.{mod.Name}"); // not-prose: automation id
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(link, Loc.Format("Saves_GetOnNexus", mod.Name));
                 list.Children.Add(link);
             }
             else
@@ -1040,9 +1041,9 @@ public sealed partial class SavesDialog : ContentDialog
                 {
                     Text = label,
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkSoft"],
+                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkSoft"], // not-prose: theme brush key
                 };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(tb, $"MissingMod.{mod.Name}");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(tb, $"MissingMod.{mod.Name}"); // not-prose: automation id
                 list.Children.Add(tb);
             }
         }
@@ -1050,8 +1051,8 @@ public sealed partial class SavesDialog : ContentDialog
         if (missing.Count > Shown)
             list.Children.Add(new TextBlock
             {
-                Text = $"and {missing.Count - Shown} more.",
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                Text = Loc.Format("Saves_AndMore", missing.Count - Shown),
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
             });
 
         panel.Children.Add(list);
@@ -1070,7 +1071,7 @@ public sealed partial class SavesDialog : ContentDialog
     private async void OnShareWorld(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement fe || fe.Tag is not SaveWorldRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
 
         var seam = SaveSeamCatalog.For(_game);
         if (seam.Count == 0) return;      // the button should not exist; belt and braces
@@ -1078,14 +1079,14 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop };
-            picker.FileTypeChoices.Add("626 save bundle", new List<string> { SaveBundle.Extension });
-            picker.SuggestedFileName = $"{Slug(row.Title)}-world";
+            picker.FileTypeChoices.Add(Loc.Get("Saves_BundleTypeName"), new List<string> { SaveBundle.Extension });
+            picker.SuggestedFileName = $"{Slug(row.Title)}-world"; // not-prose: file name
             WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
 
             var file = await picker.PickSaveFileAsync();
             if (file is null) return;
 
-            StatusText.Text = "Packing…";
+            StatusText.Text = Loc.Get("Saves_Packing");
             var worldDir = System.IO.Path.Combine(_saveDir!, row.Id);
             var manifest = await Task.Run(() => SaveBundle.Create(
                 worldDir, file.Path,
@@ -1093,11 +1094,8 @@ public sealed partial class SavesDialog : ContentDialog
                 DateTime.UtcNow, BundleScope.Shareable, _mods, seam));
 
             var dropped = manifest.Excluded.Count;
-            StatusText.Text =
-                $"Packed {row.Title} to share - {manifest.FileCount} file"
-                + $"{(manifest.FileCount == 1 ? "" : "s")} ({Human(manifest.Bytes)}). "
-                + $"Your character was left out ({dropped} file{(dropped == 1 ? "" : "s")}), "
-                + "so whoever loads this starts in your world as themselves.";
+            StatusText.Text = Loc.Format("Saves_SharePacked", row.Title, Loc.Plural("Saves_FileCount", manifest.FileCount),
+                Human(manifest.Bytes), Loc.Plural("Saves_FileCount", dropped));
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
     }
@@ -1108,7 +1106,7 @@ public sealed partial class SavesDialog : ContentDialog
         var chars = s.Trim().Select(c => char.IsLetterOrDigit(c) ? char.ToLowerInvariant(c) : '-').ToArray();
         var slug = new string(chars).Trim('-');
         while (slug.Contains("--")) slug = slug.Replace("--", "-");
-        return slug.Length == 0 ? "world" : slug;
+        return slug.Length == 0 ? "world" : slug; // not-prose: file name
     }
 
     /// <summary>
@@ -1139,8 +1137,8 @@ public sealed partial class SavesDialog : ContentDialog
             if (budgetBytes <= 0) { counter.Text = ""; action.IsEnabled = typed.Length > 0; return; }
             var used = PalworldWorldName.ByteLength(typed);
             var over = used > budgetBytes;
-            counter.Text = $"{used} of {budgetBytes} bytes" + (over ? " - too long for the save" : "");
-            counter.Foreground = (Microsoft.UI.Xaml.Media.Brush)res[over ? "ThemeDanger" : "ThemeInkDim"];
+            counter.Text = over ? Loc.Format("Saves_BudgetOver", used, budgetBytes) : Loc.Format("Saves_BudgetUsed", used, budgetBytes);
+            counter.Foreground = (Microsoft.UI.Xaml.Media.Brush)res[over ? "ThemeDanger" : "ThemeInkDim"]; // not-prose: theme brush key
             action.IsEnabled = !over && typed.Length > 0;
         }
         box.TextChanged += (_, _) => Recount();
@@ -1159,29 +1157,25 @@ public sealed partial class SavesDialog : ContentDialog
     private void OnRenameWorld(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement fe || fe.Tag is not SaveWorldRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
 
         var res = Application.Current.Resources;
-        var box = new TextBox { PlaceholderText = "e.g. Ridgeline Base", Text = row.Title, MinWidth = 260 };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(box, "WorldNameBox");
+        var box = new TextBox { PlaceholderText = Loc.Get("Saves_RenamePlaceholder"), Text = row.Title, MinWidth = 260 };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(box, "WorldNameBox"); // not-prose: automation id
 
         var counter = new TextBlock { FontSize = 12 };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(counter, "WorldNameBudget");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(counter, "WorldNameBudget"); // not-prose: automation id
 
-        var save = new Button { Content = "Save" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(save, "WorldNameSaveButton");
+        var save = new Button { Content = Loc.Get("Saves_Save") };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(save, "WorldNameSaveButton"); // not-prose: automation id
 
         var panel = new StackPanel { Spacing = 8, MaxWidth = 320 };
-        panel.Children.Add(new TextBlock { Text = "Name this world", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
+        panel.Children.Add(new TextBlock { Text = Loc.Get("Saves_NameThisWorld"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
         panel.Children.Add(new TextBlock
         {
-            Text = row.CanRenameInGame
-                ? "This is the name Palworld shows. The save keeps it in a fixed space, so a new one has "
-                  + "to fit - and Palworld's own settings screen will not let you change it at all. A "
-                  + "name that fills the space exactly is the one that stays changeable."
-                : row.WhyNotInGame,
+            Text = row.CanRenameInGame ? Loc.Get("Saves_RenameBlurb") : row.WhyNotInGame,
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
         });
         panel.Children.Add(box);
         panel.Children.Add(counter);
@@ -1200,7 +1194,7 @@ public sealed partial class SavesDialog : ContentDialog
                 {
                     if (GameIsRunning())
                     {
-                        StatusText.Text = "Close Palworld first - it holds the world open and would undo this on exit.";
+                        StatusText.Text = Loc.Get("Saves_ClosePalworldRename");
                         return;
                     }
                     PalworldWorldName.Write(System.IO.Path.Combine(_saveDir!, row.Id), name,
@@ -1210,12 +1204,12 @@ public sealed partial class SavesDialog : ContentDialog
                     // padding away - and the panel must not lose the name at that point. The label is
                     // the durable record; the bytes in the save are what Palworld reads.
                     WorldLabels.Save(_dataDir, WorldLabels.Load(_dataDir).With(row.Id, name));
-                    StatusText.Text = $"Renamed to \"{name}\". Palworld shows this too.";
+                    StatusText.Text = Loc.Format("Saves_Renamed", name);
                 }
                 else
                 {
                     WorldLabels.Save(_dataDir, WorldLabels.Load(_dataDir).With(row.Id, name));
-                    StatusText.Text = $"Named it \"{name}\" here. Palworld will not see this one.";
+                    StatusText.Text = Loc.Format("Saves_Named", name);
                 }
                 RefreshWorlds();
             }
@@ -1236,38 +1230,36 @@ public sealed partial class SavesDialog : ContentDialog
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not FrameworkElement fe || fe.Tag is not SaveWorldRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
 
         var res = Application.Current.Resources;
         var suggested = row.CanRenameInGame
-            ? TruncateToBytes($"Copy of {row.Title}", row.NameBudgetBytes)
-            : $"Copy of {row.Title}";
+            ? TruncateToBytes(Loc.Format("Saves_CopyOf", row.Title), row.NameBudgetBytes)
+            : Loc.Format("Saves_CopyOf", row.Title);
 
         var box = new TextBox { Text = suggested, MinWidth = 260 };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(box, "DuplicateWorldNameBox");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(box, "DuplicateWorldNameBox"); // not-prose: automation id
 
         var counter = new TextBlock { FontSize = 12 };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(counter, "DuplicateWorldBudget");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(counter, "DuplicateWorldBudget"); // not-prose: automation id
 
-        var go = new Button { Content = "Duplicate" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(go, "DuplicateWorldConfirmButton");
+        var go = new Button { Content = Loc.Get("Saves_Duplicate") };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(go, "DuplicateWorldConfirmButton"); // not-prose: automation id
 
         var panel = new StackPanel { Spacing = 8, MaxWidth = 340 };
         panel.Children.Add(new TextBlock
         {
-            Text = $"Duplicate {row.Title}",
+            Text = Loc.Format("Saves_DuplicateTitle", row.Title),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
         });
         panel.Children.Add(new TextBlock
         {
             Text = row.CanRenameInGame
-                ? "The copy is a whole separate world you can play or wreck without touching this one. "
-                  + "Give it a different name now - Palworld shows both, and two worlds under one name "
-                  + "is how people delete the wrong thing."
-                : "The copy is a separate world. " + row.WhyNotInGame,
+                ? Loc.Get("Saves_DuplicateBlurb")
+                : Loc.Format("Saves_DuplicateBlurbHosted", row.WhyNotInGame),
             TextWrapping = TextWrapping.Wrap,
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
         });
         panel.Children.Add(box);
         panel.Children.Add(counter);
@@ -1280,7 +1272,7 @@ public sealed partial class SavesDialog : ContentDialog
             flyout.Hide();
             if (GameIsRunning())
             {
-                StatusText.Text = "Close Palworld first - it would undo the new world on exit.";
+                StatusText.Text = Loc.Get("Saves_ClosePalworldDuplicate");
                 return;
             }
             try
@@ -1291,7 +1283,7 @@ public sealed partial class SavesDialog : ContentDialog
                 // the copy must not lose the name that is the entire point of making it.
                 if (name.Length > 0)
                     WorldLabels.Save(_dataDir, WorldLabels.Load(_dataDir).With(id, name));
-                StatusText.Text = $"Duplicated. \"{name}\" is a separate world now - {row.Title} is untouched.";
+                StatusText.Text = Loc.Format("Saves_Duplicated", name, row.Title);
                 RefreshWorlds();
             }
             catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -1312,11 +1304,11 @@ public sealed partial class SavesDialog : ContentDialog
     private void OnBackupWorld(object sender, RoutedEventArgs e)
     {
         if (sender is not FrameworkElement fe || fe.Tag is not SaveWorldRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
         try
         {
             var snap = SaveManager.BackupWorld(_saveDir, row.Id, _savesDir, row.Title);
-            StatusText.Text = $"Backed up {row.Title} — {Human(snap.SizeBytes)}.";
+            StatusText.Text = Loc.Format("Saves_BackedUp", row.Title, Human(snap.SizeBytes));
             RefreshWorlds();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -1334,20 +1326,19 @@ public sealed partial class SavesDialog : ContentDialog
     {
         if (WritesRefused()) return;   // EA cloud-synced saves: see SaveWritePolicy
         if (sender is not FrameworkElement fe || fe.Tag is not SaveWorldRow row) return;
-        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = "Set a save folder first."; return; }
+        if (string.IsNullOrEmpty(_saveDir)) { StatusText.Text = Loc.Get("Saves_SetFolderFirst"); return; }
 
         var snaps = SaveManager.ListWorldSnapshots(_savesDir, row.Id);
         var panel = new StackPanel { Spacing = 8, MaxWidth = 380 };
         panel.Children.Add(new TextBlock
         {
-            Text = $"Replace {row.Title}?",
+            Text = Loc.Format("Saves_ReplaceWorldTitle", row.Title),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             TextWrapping = TextWrapping.Wrap,
         });
         panel.Children.Add(new TextBlock
         {
-            Text = "Everything in this world is replaced. Your other worlds are not touched, and this "
-                 + "world is snapshotted as 'before-restore' first.",
+            Text = Loc.Get("Saves_ReplaceWorldBody"),
             TextWrapping = TextWrapping.Wrap,
         });
 
@@ -1357,18 +1348,18 @@ public sealed partial class SavesDialog : ContentDialog
         {
             var b = new Button
             {
-                Content = $"{snap.TakenUtc.ToLocalTime():yyyy-MM-dd HH:mm}"
-                        + (snap.Label.Length > 0 ? $"  ·  {snap.Label}" : "")
-                        + $"  ·  {Human(snap.SizeBytes)}",
+                Content = snap.Label.Length > 0
+                    ? Loc.Format("Saves_WorldSnapshotLabeled", snap.TakenUtc.ToLocalTime(), snap.Label, Human(snap.SizeBytes))
+                    : Loc.Format("Saves_WorldSnapshot", snap.TakenUtc.ToLocalTime(), Human(snap.SizeBytes)),
                 HorizontalAlignment = HorizontalAlignment.Stretch,
-                Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"],
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"],
+                Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"], // not-prose: theme brush key
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBg"], // not-prose: theme brush key
             };
             // Filled danger has to survive the visual states - see .claude/rules/vsm-danger-buttons.md.
-            b.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"];
-            b.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"];
-            b.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"];
-            b.Resources["ButtonForegroundPressed"] = res["ThemeBg"];
+            b.Resources["ButtonBackgroundPointerOver"] = res["ThemeDanger"]; // not-prose: theme brush key
+            b.Resources["ButtonBackgroundPressed"] = res["ThemeDanger"]; // not-prose: resource key
+            b.Resources["ButtonForegroundPointerOver"] = res["ThemeBg"]; // not-prose: theme brush key
+            b.Resources["ButtonForegroundPressed"] = res["ThemeBg"]; // not-prose: resource key
             var chosen = snap;
             b.Click += (_, _) => { flyout.Hide(); DoRestoreWorld(row, chosen); };
             panel.Children.Add(b);
@@ -1382,7 +1373,7 @@ public sealed partial class SavesDialog : ContentDialog
         try
         {
             SaveManager.RestoreWorld(snap.Path, _saveDir!, row.Id, _savesDir);
-            StatusText.Text = $"Restored {row.Title}. Its previous state was snapshotted as 'before-restore' first.";
+            StatusText.Text = Loc.Format("Saves_WorldRestored", row.Title);
             RefreshWorlds();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -1397,16 +1388,15 @@ public sealed partial class SavesDialog : ContentDialog
         // the same row as Restore, so the misclick is "I meant to go back to my last good save and
         // instead permanently destroyed it".
         ShowConfirm(fe,
-            "Delete this snapshot?",
-            $"{row.Title}  -  {row.Detail}\n\n"
-            + "This one is gone for good; snapshots are the only copy the launcher keeps.",
-            "Delete it", "ConfirmDeleteButton", () => DoDelete(row));
+            Loc.Get("Saves_DeleteConfirmTitle"),
+            Loc.Format("Saves_DeleteConfirmHead", row.Title, row.Detail) + "\n\n" + Loc.Get("Saves_DeleteConfirmBody"),
+            Loc.Get("Saves_DeleteIt"), "ConfirmDeleteButton", () => DoDelete(row)); // not-prose: automation id
     }
 
     private void DoDelete(SaveRow row)
     {
         SaveManager.Delete(row.Snap.Path);
-        StatusText.Text = $"Deleted {row.Snap.FileName}.";
+        StatusText.Text = Loc.Format("Saves_Deleted", row.Snap.FileName);
         Refresh();
     }
 

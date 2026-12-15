@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 
 namespace ModManager.App;
 
@@ -11,6 +12,6 @@ public sealed partial class ManualMatchDialog : ContentDialog
     {
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
-        IntroText.Text = $"Pick a Nexus or CurseForge mod page for \"{displayName}\".";
+        IntroText.Text = Loc.Format("ManualMatch_Intro", displayName);
     }
 }

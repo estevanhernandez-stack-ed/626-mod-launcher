@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -18,20 +19,18 @@ public static class SaveWriteRiskPrompt
         var body = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Text = "This game carries a ban risk, and its publisher's rules can treat a modified save as a reason "
-                 + "to ban an account. The launcher snapshots the save first, so you can put it back. It can't "
-                 + "tell you whether an edited save is safe to take online, and it won't guess.",
+            Text = Loc.Get("SaveWriteRisk_Body"),
         };
-        AutomationProperties.SetAutomationId(body, "SaveWriteRiskBody");
+        AutomationProperties.SetAutomationId(body, "SaveWriteRiskBody"); // not-prose: an AutomationId
 
         var cloud = new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Text = "If your saves sync to the cloud, the edited one syncs too.",
+            Text = Loc.Get("SaveWriteRisk_Cloud"),
         };
 
-        var dontAsk = new CheckBox { Content = "Don't ask again for this game's saves", Margin = new Thickness(0, 12, 0, 0) };
-        AutomationProperties.SetAutomationId(dontAsk, "SaveWriteRiskDontAsk");
+        var dontAsk = new CheckBox { Content = Loc.Get("SaveWriteRisk_DontAsk"), Margin = new Thickness(0, 12, 0, 0) };
+        AutomationProperties.SetAutomationId(dontAsk, "SaveWriteRiskDontAsk"); // not-prose: an AutomationId
 
         var panel = new StackPanel { Spacing = 8 };
         panel.Children.Add(body);
@@ -40,10 +39,10 @@ public static class SaveWriteRiskPrompt
 
         var dialog = new ContentDialog
         {
-            Title = $"Write to a save on {gameName}?",
+            Title = Loc.Format("SaveWriteRisk_Title", gameName),
             Content = panel,
-            PrimaryButtonText = "Write the save",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = Loc.Get("SaveWriteRisk_Write"),
+            CloseButtonText = Loc.Get("SaveWriteRisk_Cancel"),
             DefaultButton = ContentDialogButton.Close, // cancel is the safe default
             XamlRoot = root,
         };

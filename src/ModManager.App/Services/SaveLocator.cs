@@ -99,22 +99,22 @@ public static class SaveLocator
     {
         var tokens = new Dictionary<string, string>
         {
-            ["home"] = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
-            ["winLocalAppData"] = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            ["winAppData"] = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            ["winDocuments"] = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            ["winProgramData"] = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData),
-            ["winPublic"] = Environment.GetEnvironmentVariable("PUBLIC") ?? @"C:\Users\Public",
-            ["winDir"] = Environment.GetEnvironmentVariable("WINDIR") ?? @"C:\Windows",
-            ["osUserName"] = Environment.UserName,
+            ["home"] = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), // not-prose: a save-path template token
+            ["winLocalAppData"] = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), // not-prose: a save-path template token
+            ["winAppData"] = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), // not-prose: a save-path template token
+            ["winDocuments"] = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), // not-prose: a save-path template token
+            ["winProgramData"] = Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), // not-prose: a save-path template token
+            ["winPublic"] = Environment.GetEnvironmentVariable("PUBLIC") ?? @"C:\Users\Public", // not-prose: a save-path template token
+            ["winDir"] = Environment.GetEnvironmentVariable("WINDIR") ?? @"C:\Windows", // not-prose: a save-path template token
+            ["osUserName"] = Environment.UserName, // not-prose: a save-path template token
         };
         // Only set storeUserId when we actually have one — leaving the key absent lets the
         // template-resolver's "unknown token = fail" guard reject ER's template cleanly and fall
         // through to the heuristic for users not signed into Steam.
-        if (!string.IsNullOrEmpty(steamUserId)) tokens["storeUserId"] = steamUserId;
+        if (!string.IsNullOrEmpty(steamUserId)) tokens["storeUserId"] = steamUserId; // not-prose: a save-path template token
         // Likewise <base>: with no game root, an empty value would turn "<base>/saves" into a path
         // relative to wherever the launcher happens to be running. Absent, the template fails cleanly.
-        if (!string.IsNullOrEmpty(gameRoot)) tokens["base"] = gameRoot;
+        if (!string.IsNullOrEmpty(gameRoot)) tokens["base"] = gameRoot; // not-prose: a save-path template token
         return tokens;
     }
 
@@ -141,7 +141,7 @@ public static class SaveLocator
         try
         {
             foreach (var sub in Directory.GetDirectories(gameRoot))
-                if (Directory.Exists(Path.Combine(sub, "Content")))
+                if (Directory.Exists(Path.Combine(sub, "Content"))) // not-prose: a folder name
                     names.Add(Path.GetFileName(sub));
             names.Add(Path.GetFileName(gameRoot.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)));
         }

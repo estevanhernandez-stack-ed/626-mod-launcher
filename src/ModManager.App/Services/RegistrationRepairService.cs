@@ -1,5 +1,6 @@
 using ModManager.Core;
 using ModManager.Core.Discovery;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -81,7 +82,7 @@ public sealed class RegistrationRepairService
                 if (!result.Moved)
                 {
                     DataDirMoveJournal.Clear(LauncherService.DataRoot, proposed.Id);   // nothing moved
-                    return new RepairSaveOutcome(false, result.Error ?? "The launcher data could not be moved.");
+                    return new RepairSaveOutcome(false, result.Error ?? Loc.Get("RegistrationRepair_MoveFailed"));
                 }
                 movedFrom = move.From;
                 movedTo = move.To;
@@ -116,7 +117,7 @@ public sealed class RegistrationRepairService
         {
             if (movedTo is null || movedFrom is null)
                 return new RepairSaveOutcome(false,
-                    ErrorRemedy.Describe(e, "Couldn't save your settings, so nothing was changed"));
+                    ErrorRemedy.Describe(e, Loc.Get("RegistrationRepair_SaveFailed")));
 
             // The data is at the new location and the registration still points at the old one — the
             // orphaning this whole feature exists to prevent. Put it back. A fresh plan, not a stored
@@ -131,7 +132,7 @@ public sealed class RegistrationRepairService
             {
                 DataDirMoveJournal.Clear(LauncherService.DataRoot, proposed.Id);   // put back: nothing to finish
                 return new RepairSaveOutcome(false,
-                    ErrorRemedy.Describe(e, "Couldn't save your settings, so nothing was changed"));
+                    ErrorRemedy.Describe(e, Loc.Get("RegistrationRepair_SaveFailed")));
             }
 
             // THE OLD COPY MAY STILL BE THERE. CopyVerifyDelete reports SourceRemoved false when the

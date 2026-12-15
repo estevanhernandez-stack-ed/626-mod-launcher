@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Media;
 using ModManager.Core;
 using Windows.UI;
 using CoreThemes = ModManager.Core.Themes;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -33,7 +34,7 @@ public sealed class ThemeService
     public Theme Default => CoreThemes.PickActive(_themes, null).Active;
 
     private static string UserDir =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder", "themes");
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder", "themes"); // not-prose: folder names
 
     private static List<Theme> BuildList()
         => CoreThemes.BuildThemeList(CoreThemes.BuiltinThemes, LoadUserThemes()).ToList();
@@ -47,12 +48,12 @@ public sealed class ThemeService
     public Theme ImportUserTheme(string json)
     {
         var raw = CoreThemes.ParseRawTheme(json);
-        var name = raw.Tokens.TryGetValue("name", out var n) && !string.IsNullOrWhiteSpace(n) ? n : "Custom";
+        var name = raw.Tokens.TryGetValue("name", out var n) && !string.IsNullOrWhiteSpace(n) ? n : "Custom"; // not-prose: a default theme name, written to disk as the theme id
         var id = EnginePresets.Slugify(name);
         var normalized = CoreThemes.NormalizeTheme(id, raw)
-            ?? throw new InvalidOperationException("That JSON isn't a complete theme — it's missing required color fields.");
+            ?? throw new InvalidOperationException(Loc.Get("Theme_JsonIncomplete"));
         Directory.CreateDirectory(UserDir);
-        File.WriteAllText(Path.Combine(UserDir, id + ".json"), json);
+        File.WriteAllText(Path.Combine(UserDir, id + ".json"), json); // not-prose: a file extension
         Reload();
         return _themes.FirstOrDefault(t => t.Id == id) ?? normalized;
     }
@@ -60,156 +61,156 @@ public sealed class ThemeService
     public void Apply(Theme t)
     {
         var res = Application.Current.Resources;
-        Set(res, "ThemeBg", t["bg"]);
-        Set(res, "ThemeTitleBg", t["title_bg"]);
-        Set(res, "ThemeBarBg", t["bar_bg"]);
-        Set(res, "ThemeFooterBg", t["footer_bg"]);
-        Set(res, "ThemePanel", t["glass"]);
-        Set(res, "ThemeBorder", t["border"]);
-        Set(res, "ThemeAccent", t["accent"]);
-        Set(res, "ThemeDanger", t["danger"]);
-        Set(res, "ThemeWarning", t["warning"]);
-        Set(res, "ThemeInk", t["text"]);
-        Set(res, "ThemeInkSoft", t["text_secondary"]);
-        Set(res, "ThemeInkMuted", t["text_muted"]);
-        Set(res, "ThemeInkDim", t["text_dim"]);
-        Set(res, "ThemeInfo", t["info"]);
+        Set(res, "ThemeBg", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeTitleBg", t["title_bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeBarBg", t["bar_bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeFooterBg", t["footer_bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemePanel", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeBorder", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeAccent", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeDanger", t["danger"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeWarning", t["warning"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeInk", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeInkSoft", t["text_secondary"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeInkMuted", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeInkDim", t["text_dim"]); // not-prose: a theme resource key and token name
+        Set(res, "ThemeInfo", t["info"]); // not-prose: a theme resource key and token name
 
         // Presenter-generated text (wave 3, F-047): button/checkbox content, ComboBox display,
         // TextBox input/header/placeholder — reached via system keys, not TextBlock styles.
-        Set(res, "ButtonForeground", t["text"]);
-        Set(res, "ButtonForegroundPointerOver", t["text"]);
-        Set(res, "ButtonForegroundPressed", t["text_secondary"]);
-        Set(res, "CheckBoxForegroundUnchecked", t["text"]);
-        Set(res, "CheckBoxForegroundUncheckedPointerOver", t["text"]);
-        Set(res, "CheckBoxForegroundUncheckedPressed", t["text"]);
-        Set(res, "CheckBoxForegroundChecked", t["text"]);
-        Set(res, "CheckBoxForegroundCheckedPointerOver", t["text"]);
-        Set(res, "CheckBoxForegroundCheckedPressed", t["text"]);
-        Set(res, "ComboBoxForeground", t["text"]);
-        Set(res, "ComboBoxForegroundPointerOver", t["text"]);
-        Set(res, "ComboBoxForegroundPressed", t["text"]);
-        Set(res, "ComboBoxForegroundFocused", t["text"]);
-        Set(res, "ComboBoxForegroundFocusedPressed", t["text"]);
-        Set(res, "ComboBoxHeaderForeground", t["text_secondary"]);
-        Set(res, "ComboBoxPlaceHolderForeground", t["text_muted"]);
-        Set(res, "ComboBoxPlaceHolderForegroundPointerOver", t["text_muted"]);
-        Set(res, "ComboBoxPlaceHolderForegroundPressed", t["text_muted"]);
-        Set(res, "ComboBoxPlaceHolderForegroundFocused", t["text_muted"]);
-        Set(res, "ComboBoxPlaceHolderForegroundFocusedPressed", t["text_muted"]);
-        Set(res, "CheckBoxForegroundIndeterminate", t["text"]);
-        Set(res, "CheckBoxForegroundIndeterminatePointerOver", t["text"]);
-        Set(res, "CheckBoxForegroundIndeterminatePressed", t["text"]);
-        Set(res, "TextControlForeground", t["text"]);
-        Set(res, "TextControlForegroundPointerOver", t["text"]);
-        Set(res, "TextControlForegroundFocused", t["text"]);
-        Set(res, "TextControlPlaceholderForeground", t["text_muted"]);
-        Set(res, "TextControlPlaceholderForegroundPointerOver", t["text_muted"]);
-        Set(res, "TextControlPlaceholderForegroundFocused", t["text_muted"]);
-        Set(res, "TextControlHeaderForeground", t["text_secondary"]);
+        Set(res, "ButtonForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ButtonForegroundPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ButtonForegroundPressed", t["text_secondary"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundUnchecked", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundUncheckedPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundUncheckedPressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundChecked", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundCheckedPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundCheckedPressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxForegroundPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxForegroundPressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxForegroundFocused", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxForegroundFocusedPressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxHeaderForeground", t["text_secondary"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxPlaceHolderForeground", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxPlaceHolderForegroundPointerOver", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxPlaceHolderForegroundPressed", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxPlaceHolderForegroundFocused", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxPlaceHolderForegroundFocusedPressed", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundIndeterminate", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundIndeterminatePointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxForegroundIndeterminatePressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlForegroundPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlForegroundFocused", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlPlaceholderForeground", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlPlaceholderForegroundPointerOver", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlPlaceholderForegroundFocused", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlHeaderForeground", t["text_secondary"]); // not-prose: a theme resource key and token name
 
         // ContentDialog + AccentButton resource overrides (declared in App.xaml). Same in-place
         // mutation pattern: WinUI's default popup templates look up these specific keys, and
         // because we re-color them in lockstep with the rest of the theme, every dialog in the
         // app re-themes live without needing an explicit RequestedTheme on each one.
-        Set(res, "ContentDialogBackground", t["bg"]);
-        Set(res, "ContentDialogForeground", t["text"]);
-        Set(res, "ContentDialogBorderBrush", t["border"]);
-        Set(res, "ContentDialogTopOverlay", t["glass"]);
-        Set(res, "ContentDialogSeparatorBorderBrush", t["border"]);
+        Set(res, "ContentDialogBackground", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ContentDialogForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ContentDialogBorderBrush", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ContentDialogTopOverlay", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ContentDialogSeparatorBorderBrush", t["border"]); // not-prose: a theme resource key and token name
 
-        Set(res, "AccentButtonBackground", t["accent"]);
-        Set(res, "AccentButtonBackgroundPointerOver", t["accent"]);
-        Set(res, "AccentButtonBackgroundPressed", t["accent"]);
-        Set(res, "AccentButtonBackgroundDisabled", t["border"]);
-        Set(res, "AccentButtonForeground", t["bg"]);
-        Set(res, "AccentButtonForegroundPointerOver", t["bg"]);
-        Set(res, "AccentButtonForegroundPressed", t["bg"]);
-        Set(res, "AccentButtonForegroundDisabled", t["text_secondary"]);
+        Set(res, "AccentButtonBackground", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonBackgroundPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonBackgroundPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonBackgroundDisabled", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonForeground", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonForegroundPointerOver", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonForegroundPressed", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentButtonForegroundDisabled", t["text_secondary"]); // not-prose: a theme resource key and token name
 
         // Wave-1 system-brush overrides (plain app-level instances; dialogs additionally get the
         // same instances element-scoped via DialogTheming — see App.xaml field notes).
-        Set(res, "AccentFillColorDefaultBrush", t["accent"]);
-        Set(res, "AccentFillColorSecondaryBrush", t["accent"]);
-        Set(res, "AccentFillColorTertiaryBrush", t["accent"]);
-        Set(res, "TextOnAccentFillColorPrimaryBrush", t["bg"]);
-        Set(res, "ToggleSwitchFillOn", t["accent"]);
-        Set(res, "ToggleSwitchFillOnPointerOver", t["accent"]);
-        Set(res, "ToggleSwitchFillOnPressed", t["accent"]);
-        Set(res, "ToggleSwitchStrokeOn", t["accent"]);
-        Set(res, "ToggleSwitchStrokeOnPointerOver", t["accent"]);
-        Set(res, "ToggleSwitchStrokeOnPressed", t["accent"]);
-        Set(res, "ToggleSwitchKnobFillOn", t["bg"]);
-        Set(res, "ToggleSwitchKnobFillOnPointerOver", t["bg"]);
-        Set(res, "ToggleSwitchKnobFillOnPressed", t["bg"]);
-        Set(res, "ToggleButtonBackgroundChecked", t["accent"]);
-        Set(res, "ToggleButtonBackgroundCheckedPointerOver", t["accent"]);
-        Set(res, "ToggleButtonBackgroundCheckedPressed", t["accent"]);
-        Set(res, "ToggleButtonForegroundChecked", t["bg"]);
-        Set(res, "ToggleButtonForegroundCheckedPointerOver", t["bg"]);
-        Set(res, "ToggleButtonForegroundCheckedPressed", t["bg"]);
-        Set(res, "CheckBoxCheckBackgroundFillChecked", t["accent"]);
-        Set(res, "CheckBoxCheckBackgroundFillCheckedPointerOver", t["accent"]);
-        Set(res, "CheckBoxCheckBackgroundFillCheckedPressed", t["accent"]);
-        Set(res, "CheckBoxCheckBackgroundStrokeChecked", t["accent"]);
-        Set(res, "CheckBoxCheckBackgroundStrokeCheckedPointerOver", t["accent"]);
-        Set(res, "CheckBoxCheckBackgroundStrokeCheckedPressed", t["accent"]);
-        Set(res, "CheckBoxCheckGlyphForegroundChecked", t["bg"]);
-        Set(res, "CheckBoxCheckGlyphForegroundCheckedPointerOver", t["bg"]);
-        Set(res, "CheckBoxCheckGlyphForegroundCheckedPressed", t["bg"]);
-        Set(res, "TextControlBorderBrushFocused", t["accent"]);
-        Set(res, "TextControlSelectionHighlightColor", t["accent"]);
-        Set(res, "HyperlinkButtonForeground", t["accent"]);
-        Set(res, "HyperlinkButtonForegroundPointerOver", t["info"]);
-        Set(res, "HyperlinkButtonForegroundPressed", t["accent"]);
-        Set(res, "HyperlinkButtonForegroundDisabled", t["text_muted"]);
-        Set(res, "TextFillColorPrimaryBrush", t["text"]);
-        Set(res, "TextFillColorSecondaryBrush", t["text_secondary"]);
+        Set(res, "AccentFillColorDefaultBrush", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentFillColorSecondaryBrush", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "AccentFillColorTertiaryBrush", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "TextOnAccentFillColorPrimaryBrush", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchFillOn", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchFillOnPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchFillOnPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchStrokeOn", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchStrokeOnPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchStrokeOnPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchKnobFillOn", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchKnobFillOnPointerOver", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleSwitchKnobFillOnPressed", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonBackgroundChecked", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonBackgroundCheckedPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonBackgroundCheckedPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonForegroundChecked", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonForegroundCheckedPointerOver", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "ToggleButtonForegroundCheckedPressed", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundFillChecked", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundFillCheckedPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundFillCheckedPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundStrokeChecked", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundStrokeCheckedPointerOver", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckBackgroundStrokeCheckedPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckGlyphForegroundChecked", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckGlyphForegroundCheckedPointerOver", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "CheckBoxCheckGlyphForegroundCheckedPressed", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlBorderBrushFocused", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "TextControlSelectionHighlightColor", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "HyperlinkButtonForeground", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "HyperlinkButtonForegroundPointerOver", t["info"]); // not-prose: a theme resource key and token name
+        Set(res, "HyperlinkButtonForegroundPressed", t["accent"]); // not-prose: a theme resource key and token name
+        Set(res, "HyperlinkButtonForegroundDisabled", t["text_muted"]); // not-prose: a theme resource key and token name
+        Set(res, "TextFillColorPrimaryBrush", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "TextFillColorSecondaryBrush", t["text_secondary"]); // not-prose: a theme resource key and token name
 
         // ComboBox flyout (game picker + VIEW dropdown).
-        Set(res, "ComboBoxDropDownBackground", t["glass"]);
-        Set(res, "ComboBoxDropDownBackgroundPointerOver", t["glass"]);
-        Set(res, "ComboBoxDropDownBackgroundPointerPressed", t["glass"]);
-        Set(res, "ComboBoxDropDownBorderBrush", t["border"]);
-        Set(res, "ComboBoxDropDownForeground", t["text"]);
-        Set(res, "ComboBoxItemBackgroundSelected", t["border"]);
-        Set(res, "ComboBoxItemBackgroundSelectedPointerOver", t["border"]);
-        Set(res, "ComboBoxItemBackgroundSelectedPressed", t["border"]);
-        Set(res, "ComboBoxItemBackgroundPointerOver", t["border"]);
-        Set(res, "ComboBoxItemForegroundSelected", t["text"]);
-        Set(res, "ComboBoxItemForegroundSelectedPointerOver", t["text"]);
-        Set(res, "ComboBoxItemForegroundPointerOver", t["text"]);
+        Set(res, "ComboBoxDropDownBackground", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxDropDownBackgroundPointerOver", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxDropDownBackgroundPointerPressed", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxDropDownBorderBrush", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxDropDownForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemBackgroundSelected", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemBackgroundSelectedPointerOver", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemBackgroundSelectedPressed", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemBackgroundPointerOver", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemForegroundSelected", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemForegroundSelectedPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "ComboBoxItemForegroundPointerOver", t["text"]); // not-prose: a theme resource key and token name
 
         // MenuFlyout (THEME dropdown, ... More menu, per-row right-click menus).
-        Set(res, "MenuFlyoutPresenterBackground", t["glass"]);
-        Set(res, "MenuFlyoutPresenterBorderBrush", t["border"]);
-        Set(res, "MenuFlyoutItemForeground", t["text"]);
-        Set(res, "MenuFlyoutItemBackgroundPointerOver", t["border"]);
-        Set(res, "MenuFlyoutItemBackgroundPressed", t["border"]);
-        Set(res, "MenuFlyoutItemForegroundPointerOver", t["text"]);
-        Set(res, "MenuFlyoutItemForegroundPressed", t["text"]);
-        Set(res, "MenuFlyoutSeparatorBackground", t["border"]);
+        Set(res, "MenuFlyoutPresenterBackground", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutPresenterBorderBrush", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutItemForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutItemBackgroundPointerOver", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutItemBackgroundPressed", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutItemForegroundPointerOver", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutItemForegroundPressed", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "MenuFlyoutSeparatorBackground", t["border"]); // not-prose: a theme resource key and token name
 
         // InfoBar error severity (F-049) — panel body, danger badge, themed text.
-        Set(res, "InfoBarErrorSeverityBackgroundBrush", t["glass"]);
-        Set(res, "InfoBarErrorSeverityIconBackground", t["danger"]);
-        Set(res, "InfoBarErrorSeverityIconForeground", t["bg"]);
-        Set(res, "InfoBarTitleForeground", t["text"]);
-        Set(res, "InfoBarMessageForeground", t["text_secondary"]);
+        Set(res, "InfoBarErrorSeverityBackgroundBrush", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "InfoBarErrorSeverityIconBackground", t["danger"]); // not-prose: a theme resource key and token name
+        Set(res, "InfoBarErrorSeverityIconForeground", t["bg"]); // not-prose: a theme resource key and token name
+        Set(res, "InfoBarTitleForeground", t["text"]); // not-prose: a theme resource key and token name
+        Set(res, "InfoBarMessageForeground", t["text_secondary"]); // not-prose: a theme resource key and token name
 
         // Row hover glass (F-023).
-        Set(res, "ListViewItemBackgroundPointerOver", t["glass"]);
-        Set(res, "ListViewItemBackgroundPressed", t["glass"]);
+        Set(res, "ListViewItemBackgroundPointerOver", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ListViewItemBackgroundPressed", t["glass"]); // not-prose: a theme resource key and token name
 
         // Button hover glass (Este's flash catch): hover = glass, pressed = border tone.
-        Set(res, "ButtonBackgroundPointerOver", t["glass"]);
-        Set(res, "ButtonBackgroundPressed", t["border"]);
-        Set(res, "ButtonBorderBrushPointerOver", t["border"]);
-        Set(res, "ButtonBorderBrushPressed", t["border"]);
+        Set(res, "ButtonBackgroundPointerOver", t["glass"]); // not-prose: a theme resource key and token name
+        Set(res, "ButtonBackgroundPressed", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ButtonBorderBrushPointerOver", t["border"]); // not-prose: a theme resource key and token name
+        Set(res, "ButtonBorderBrushPressed", t["border"]); // not-prose: a theme resource key and token name
 
         // Glow rule (F-002): restyle every attached bloom from this theme's accent_bloom token.
         // A theme with alpha 0 reads flat — that's the token doing its job, not a bug.
-        Bloom.OnThemeChanged(Parse(t["accent"]), Parse(t["danger"]), t.AccentBloom.Blur, t.AccentBloom.Alpha);
+        Bloom.OnThemeChanged(Parse(t["accent"]), Parse(t["danger"]), t.AccentBloom.Blur, t.AccentBloom.Alpha); // not-prose: theme token names
     }
 
     private static void Set(ResourceDictionary res, string key, string hex)

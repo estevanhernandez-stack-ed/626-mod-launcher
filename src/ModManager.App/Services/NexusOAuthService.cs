@@ -6,6 +6,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using ModManager.App.Text;
 using ModManager.Core.Nexus;
 
 namespace ModManager.App.Services;
@@ -32,7 +33,7 @@ public sealed class NexusOAuthService(HttpClient http, NexusService nexus)
     public async Task<NexusConnectResult> ConnectAsync(CancellationToken ct)
     {
         if (!Config.IsConfigured)
-            return new(false, null, "Secure sign-in is being finalized with Nexus. Try again shortly.");
+            return new(false, null, Loc.Get("NexusOAuth_NotConfigured"));
 
         var (listener, redirectUri) = StartListener();
         try
@@ -48,25 +49,25 @@ public sealed class NexusOAuthService(HttpClient http, NexusService nexus)
 
             var ctx = await listener.GetContextAsync().WaitAsync(TimeSpan.FromMinutes(3), ct).ConfigureAwait(false);
             var query = ctx.Request.QueryString;
-            RespondAndClose(ctx, "You can return to 626 Mod Launcher now.");
+            RespondAndClose(ctx, "You can return to 626 Mod Launcher now."); // not-prose: served to the browser during OAuth
 
             // Validate CSRF state BEFORE the code is read or exchanged — a mismatch aborts without exchange.
-            var returnedState = query["state"] ?? "";
+            var returnedState = query["state"] ?? ""; // not-prose: the OAuth query key
             if (!NexusPkce.StateMatches(state, returnedState))
-                return new(false, null, "Sign-in could not be verified (state mismatch). Please try again.");
+                return new(false, null, Loc.Get("NexusOAuth_StateMismatch"));
 
-            var code = query["code"];
+            var code = query["code"]; // not-prose: the OAuth query key
             if (string.IsNullOrEmpty(code))
-                return new(false, null, query["error"] ?? "Sign-in was cancelled.");
+                return new(false, null, query["error"] ?? Loc.Get("NexusOAuth_Cancelled")); // not-prose: "error" is the OAuth query key
 
             var tokens = await ExchangeAsync(code!, redirectUri, verifier, ct).ConfigureAwait(false);
-            if (tokens is null) return new(false, null, "Could not complete sign-in with Nexus.");
+            if (tokens is null) return new(false, null, Loc.Get("NexusOAuth_ExchangeFailed"));
 
             var (user, premium) = NexusJwtClaims.ReadIdentity(tokens.AccessToken);
             nexus.SaveTokens(tokens, user, premium);
             return new(true, user, null);
         }
-        catch (OperationCanceledException) { return new(false, null, "Sign-in timed out."); }
+        catch (OperationCanceledException) { return new(false, null, Loc.Get("NexusOAuth_TimedOut")); }
         catch (Exception ex) { return new(false, null, ex.Message); }
         finally { listener.Stop(); }
     }
@@ -125,7 +126,7 @@ public sealed class NexusOAuthService(HttpClient http, NexusService nexus)
             try
             {
                 int actual = port == 0 ? GetFreePort() : port;
-                var prefix = $"http://127.0.0.1:{actual}/callback/";
+                var prefix = $"http://127.0.0.1:{actual}/callback/"; // not-prose: the loopback redirect URI
                 var l = new HttpListener();
                 l.Prefixes.Add(prefix);
                 l.Start();
@@ -133,7 +134,7 @@ public sealed class NexusOAuthService(HttpClient http, NexusService nexus)
             }
             catch (HttpListenerException) { /* try next */ }
         }
-        throw new InvalidOperationException("Could not bind a loopback callback port.");
+        throw new InvalidOperationException(Loc.Get("NexusOAuth_NoPort"));
     }
 
     private static int GetFreePort()
@@ -147,8 +148,8 @@ public sealed class NexusOAuthService(HttpClient http, NexusService nexus)
 
     private static void RespondAndClose(HttpListenerContext ctx, string message)
     {
-        var html = Encoding.UTF8.GetBytes($"<html><body style='font-family:sans-serif;background:#0f1f31;color:#fff;text-align:center;padding-top:80px'>{message}</body></html>");
-        ctx.Response.ContentType = "text/html";
+        var html = Encoding.UTF8.GetBytes($"<html><body style='font-family:sans-serif;background:#0f1f31;color:#fff;text-align:center;padding-top:80px'>{message}</body></html>"); // not-prose: the page served to the browser during OAuth
+        ctx.Response.ContentType = "text/html"; // not-prose: a content type
         ctx.Response.OutputStream.Write(html, 0, html.Length);
         ctx.Response.Close();
     }

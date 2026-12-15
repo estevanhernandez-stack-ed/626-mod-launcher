@@ -169,3 +169,1353 @@ Settings_LeftoverRemoving	Removing {name}…
 Settings_LeftoverNotLeftOver	{name} isn't left over any more — nothing was removed.
 Settings_LeftoverRemoved	Removed {name}.
 Settings_LeftoverRemoveFailed	Could not remove {name}
+# src/ModManager.App/CharacterEditDialog.xaml
+CharacterEditSaveEdit.PrimaryButtonText	Save edit
+CharacterEditSaveEdit.CloseButtonText	Cancel
+CharacterEditSaveEdit.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Edit character
+CharacterEditSAVEEDITORSNAPSHOT.Text	SAVE EDITOR // SNAPSHOT FIRST
+CharacterEditEditCharacter.Text	Edit character
+CharacterNameBox.Header	Name
+CharacterNameBox.PlaceholderText	Character name (max 16)
+RunesBox.Header	Runes
+CharacterEditAttributes.Text	Attributes
+VigBox.Header	VIG
+MndBox.Header	MND
+EndBox.Header	END
+StrBox.Header	STR
+DexBox.Header	DEX
+IntBox.Header	INT
+FaiBox.Header	FAI
+ArcBox.Header	ARC
+CharacterEditSavingCreatesA.Text	Saving creates a snapshot first. The previous state stays restorable from the Snapshots list — even if something goes wrong.
+# src/ModManager.App/DiscoveryReviewDialog.xaml
+DiscoveryReviewAdopt.PrimaryButtonText	Adopt
+DiscoveryReviewAdopt.CloseButtonText	Cancel
+DiscoveryReviewAdopt.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mods already installed
+DiscoveryReviewLIBRARYALREADYINSTALLED.Text	LIBRARY // ALREADY INSTALLED
+DiscoveryReviewHeadingText.Text	Mods already installed
+DiscoveryReviewBlurb.Text	These look like mods you already installed by hand. Adopting them lists them here so you can turn them on and off — your files are not moved.
+# src/ModManager.App/Frameworks/FrameworkInstallDialog.xaml
+FrameworkInstallInstall.PrimaryButtonText	Install
+FrameworkInstallInstall.CloseButtonText	Cancel
+FrameworkInstallInstall.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Install framework
+FrameworkInstallFRAMEWORKVALIDATETHEN.Text	FRAMEWORK // VALIDATE THEN EXTRACT
+FrameworkInstallInstallFramework.Text	Install framework
+FrameworkInstallFilesThatWill.Text	Files that will be installed:
+FrameworkInstallReversibleRemoveIt.Text	Reversible — remove it from its chip in the tools row. The launcher snapshots replaced files before extraction and puts them back.
+# src/ModManager.App/Frameworks/FrameworkUnrecognizedNudgeDialog.xaml
+FrameworkUnrecognizedNudgeContinueAsMod.PrimaryButtonText	Continue as mod
+FrameworkUnrecognizedNudgeContinueAsMod.SecondaryButtonText	Open feedback link
+FrameworkUnrecognizedNudgeContinueAsMod.CloseButtonText	Cancel
+FrameworkUnrecognizedNudgeContinueAsMod.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Looks like a framework
+FrameworkUnrecognizedNudgeFRAMEWORKUNRECOGNIZED.Text	FRAMEWORK // UNRECOGNIZED
+FrameworkUnrecognizedNudgeLooksLikeA.Text	Looks like a framework
+FrameworkUnrecognizedNudgeThisZipLooks.Text	This zip looks like a game framework or loader (it has a proxy DLL at its root), but it isn't in our catalog yet. We can't safely auto-install frameworks we don't recognize — but if you've used this one before, we'd love to add it.
+FrameworkUnrecognizedNudgeIfYouWant.Text	If you want to install it anyway, the launcher will route it through regular mod intake (extracts to your mods folder). This usually doesn't work for frameworks but is sometimes correct.
+# src/ModManager.App/IdentifyReviewDialog.xaml
+IdentifyReviewApply.PrimaryButtonText	Apply
+IdentifyReviewApply.CloseButtonText	Cancel
+IdentifyReviewApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Identify my mods
+IdentifyReviewLIBRARYIDENTIFY.Text	LIBRARY // IDENTIFY
+IdentifyReviewIdentifyMyMods.Text	Identify my mods
+IdentifyReviewBlurb.Text	Here's what we found. No identity is saved until you apply, and no file is moved either way.
+IdentifyReviewNewHeader.Text	NEW TO YOUR LIST
+IdentifyReviewIdentifiedHeader.Text	NOW IDENTIFIED
+# src/ModManager.App/IniEdit/IniEditorDialog.xaml
+IniEditorSave.PrimaryButtonText	Save
+IniEditorSave.SecondaryButtonText	Restore previous
+IniEditorSave.CloseButtonText	Cancel
+IniEditorSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Edit INI
+IniEditorINISNAPSHOTFIRST.Text	INI // SNAPSHOT FIRST
+IniEditorEditINI.Text	Edit INI
+IniEditorSavingTakesA.Text	Saving takes a snapshot of this file first. Restore previous puts back the last snapshot.
+# src/ModManager.App/LibraryCheckDialog.xaml
+LibraryCheckLibraryCheck.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Library check
+LibraryCheckLIBRARYCHECK.Text	LIBRARY // CHECK
+LibraryCheckHeadingText.Text	Fix your library
+LibraryCheckYourModFiles.Text	Your mod files stay on disk. This only stops 626 managing the game, and any disabled mods stay in the launcher's data folder.
+LibraryCheckApply.Content	Apply
+LibraryCheckRemoveFrom626.Content	Remove from 626
+LibraryCheckRemove.Content	Remove
+LibraryCheckSkip.Content	Skip
+LibraryCheckApplyAll.Content	Apply all
+LibraryCheckApplyAll.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Apply all fixes
+LibraryCheckClose.Content	Close
+LibraryCheckClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Close
+# src/ModManager.App/ManualMatchDialog.xaml
+ManualMatchApply.PrimaryButtonText	Apply
+ManualMatchApply.CloseButtonText	Close
+ManualMatchApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Match to a mod
+ManualMatchNEXUSMANUALMATCH.Text	NEXUS // MANUAL MATCH
+ManualMatchMatchToA.Text	Match to a mod
+ManualMatchUrlBox.Header	Mod page URL
+ManualMatchUrlBox.PlaceholderText	https://www.nexusmods.com/eldenring/mods/510 or https://www.curseforge.com/.../mods/...
+ManualMatchPasteTheURL.Text	Paste the URL from the mod's Nexus or CurseForge page. We'll pull the title, author, downloads, and icon. The match locks — future rescans won't override it.
+# src/ModManager.App/NewThemeDialog.xaml
+NewThemeImport.PrimaryButtonText	Import
+NewThemeImport.CloseButtonText	Close
+NewThemeImport.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	New theme
+NewThemeTHEMEAIASSISTED.Text	THEME // AI-ASSISTED
+NewThemeNewTheme.Text	New theme
+NewThemeDescribeAVibe.Text	Describe a vibe, copy the prompt into any AI chat, paste the JSON it returns below, then Import.
+ThemeVibeBox.Header	Vibe
+ThemeVibeBox.PlaceholderText	e.g. deep ocean bioluminescence
+CopyThemePromptButton.Content	Copy prompt
+ThemeJsonBox.Header	Pasted JSON
+ThemeJsonBox.PlaceholderText	Paste the JSON the AI returned
+# src/ModManager.App/CharacterEditDialog.xaml.cs
+CharacterEdit_Intro	Editing \"{slot.Name}\", currently Lv {slot.Level}.
+CharacterEdit_IntroWithClass	Editing \"{slot.Name}\" — {slot.Class}, currently Lv {slot.Level}.
+CharacterEdit_LevelRecomputed	→ Level {sum - 79} (recomputed from stats)
+# src/ModManager.App/DiscoveryReviewDialog.xaml.cs
+DiscoveryReview_LoadersBlurb	These are mod loaders — the piece other mods ride on. Adopting one tracks it here; your files are not moved.
+DiscoveryReview_DownloadedHeading	Mods you've downloaded
+DiscoveryReview_DownloadedBlurb	These are downloads sitting in this game's folders — none of them is installed, so there's nothing for 626 to name yet. Drop them on the window and it'll install them, and they'll show up in the list.
+DiscoveryReview_AdoptMods_one	Adopt {n} mod
+DiscoveryReview_AdoptMods_other	Adopt {n} mods
+DiscoveryReview_AdoptLoaders_one	Adopt {n} loader
+DiscoveryReview_AdoptLoaders_other	Adopt {n} loaders
+DiscoveryReview_InstallDownloads_one	Install {installable} download
+DiscoveryReview_InstallDownloads_other	Install {installable} downloads
+DiscoveryReview_ApproveName	Approve {Headline}
+# src/ModManager.App/Frameworks/FrameworkInstallDialog.xaml.cs
+FrameworkInstall_Headline	{framework.DisplayName} — install at game root?
+FrameworkInstall_Author	by {framework.Author}  ·  {framework.GetUrl}
+FrameworkInstall_Location	Install location: {installLocation}
+FrameworkInstall_OverwriteWarning	{filesThatWillBeReplaced.Count} existing file(s) will be replaced and backed up to _626mods/<game>/frameworks/{framework.FrameworkId}/backup/. Replaced: {string.Join(", ", filesThatWillBeReplaced)}
+# src/ModManager.App/IdentifyReviewDialog.xaml.cs
+IdentifyReview_NoConfidentMatch	{p.CleanQuery} — no confident match
+IdentifyReview_Match	{p.CleanQuery} → {p.Match.Name}
+IdentifyReview_MatchBy	{p.CleanQuery} → {p.Match.Name} · by {p.Match.Author}
+IdentifyReview_Apply_one	Apply {n} change
+IdentifyReview_Apply_other	Apply {n} changes
+IdentifyReview_ApproveName	Approve the match for {Headline}
+# src/ModManager.App/IniEdit/IniEditorDialog.xaml.cs
+IniEditor_Saved	Saved {Path.GetFileName(_iniPath)}. Previous version kept in INI history.
+IniEditor_SaveFailed	Couldn't save {Path.GetFileName(_iniPath)}: {ex.Message}
+IniEditor_NoPrevious	No previous version of {Path.GetFileName(_iniPath)} to restore.
+IniEditor_LoadedPrevious	Loaded previous version of {Path.GetFileName(_iniPath)} — hit Save to commit.
+# src/ModManager.App/LibraryCheckDialog.xaml.cs
+LibraryCheck_ApplyName	Apply {GameName}
+LibraryCheck_SkipName	Skip {GameName}
+LibraryCheck_RemoveName	Remove {GameName}
+LibraryCheck_ConfirmRemoveName	Confirm remove {GameName}
+LibraryCheck_RemoveConfirm	Remove {GameName} from 626? Your mod files stay on disk.
+# src/ModManager.App/ManualMatchDialog.xaml.cs
+ManualMatch_Intro	Pick a Nexus or CurseForge mod page for \"{displayName}\".
+# src/ModManager.App/NewThemeDialog.xaml.cs
+NewTheme_PromptCopied	Prompt copied — paste it into any AI chat, then bring the JSON back here.
+NewTheme_ImportedWarning	Theme imported. Readability heads-up: {warnings[0]}
+# src/ModManager.App/HintBar.xaml
+HintBarGuideLink.Content	Learn more
+HintBarDismissButton.Content	Got it
+# src/ModManager.App/NexusCatalogDialog.xaml
+NexusCatalogClose.CloseButtonText	Close
+NexusCatalogClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Browse Nexus
+NexusCatalogNEXUSBROWSE.Text	NEXUS // BROWSE
+NexusCatalogBrowseNexus.Text	Browse Nexus
+CatalogQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search mods
+CatalogQueryBox.PlaceholderText	Search mods…
+CatalogSearchButton.Content	Search
+NexusCatalogGet.Content	Get
+NexusCatalogGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this mod's page on Nexus to download
+# src/ModManager.App/NexusModDetailDialog.xaml
+NexusModDetailClose.CloseButtonText	Close
+NexusModDetailClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mod details
+NexusModDetailNEXUSMODDETAIL.Text	NEXUS // MOD DETAIL
+NexusModDetailModDetails.Text	Mod details
+NexusModDetailLoadingThisMod.Text	Loading this mod from Nexus…
+FailureOpenButton.Content	Open on Nexus
+FailureOpenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Opens this mod's page on Nexus in your browser.
+OpenOnNexusButton.Content	Open on Nexus
+OpenOnNexusButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Opens this mod's page on Nexus in your browser. The launcher never downloads mod files itself.
+NexusModDetailEndorseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Endorse this mod on your Nexus account.
+NexusModDetailTrackToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Track this mod on your Nexus account.
+NexusModDetailDescription.Text	Description
+NexusModDetailRequirements.Text	Requirements
+# src/ModManager.App/PatchDayDialog.xaml
+PatchDayTheGameUpdated.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	The game updated
+PatchDayPATCHDAYPLAY.Text	PATCH DAY // PLAY
+PatchDayBeforeYouPlay.Text	Before you play
+PatchDayNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Not now
+PatchDayNotNow.Content	Not now
+# src/ModManager.App/ProfilesDialog.xaml
+ProfilesClose.CloseButtonText	Close
+ProfilesClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Profiles
+ProfilesAPPPROFILES.Text	APP // PROFILES
+ProfilesProfiles.Text	Profiles
+ProfilesAProfileSaves.Text	A profile saves which mods are on and which are off. Save the set you have now, then switch between saved sets.
+ProfileNameBox.Header	Save the mods you have on now as
+ProfileNameBox.PlaceholderText	e.g. Hardcore
+SaveProfileButton.Content	Save
+ProfileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Saved profiles
+ProfilesLoad.Content	Load
+ProfilesDeleteProfile.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Delete profile
+ProfilesEmptyText.Text	No profiles yet.
+# src/ModManager.App/SafeClearDialog.xaml
+SafeClearResetLauncher.PrimaryButtonText	Reset launcher
+SafeClearResetLauncher.CloseButtonText	Cancel
+SafeClearResetLauncher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Reset launcher
+SafeClearRESETRESTOREPOINT.Text	RESET // RESTORE POINT FIRST
+SafeClearTitle.Text	Reset launcher
+SafeClearYourModsAre.Text	Your mods are kept. This archives your current setup to a restore point you can return to, then resets the launcher to first-run.
+SafeClearAfterTheReset.Text	After the reset:
+EndStateBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	End state
+SafeClearReturnToVanilla.Content	Return to vanilla (restorable)
+SafeClearLeaveModsActive.Content	Leave mods active
+CreateRestorePointBox.Content	Create a restore point (recommended)
+KeepNexusSwitch.Header	Keep Nexus connection
+# src/ModManager.App/SaveOfferDialog.xaml
+SaveOfferNoCharactersIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	No characters in this save yet
+SaveOfferSAVESPLAY.Text	SAVES // PLAY
+SaveOfferWarning.Text	This character goes online with anti-cheat on. If it picked up anything a mod added, that could flag your account.
+SaveOfferCopyAndPlay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Copy and play
+SaveOfferCopyAndPlay.Content	Copy and play
+SaveOfferPlayWithout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Play without copying
+SaveOfferPlayWithout.Content	Play without copying
+SaveOfferDontAsk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Don't ask for this game
+SaveOfferDontAsk.Content	Don't ask for this game
+# src/ModManager.App/Tools/ToolConfigureDialog.xaml
+ToolConfigureSave.PrimaryButtonText	Save
+ToolConfigureSave.SecondaryButtonText	Uninstall
+ToolConfigureSave.CloseButtonText	Cancel
+ToolConfigureSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Configure tool
+ToolConfigureTOOLCONFIGURE.Text	TOOL // CONFIGURE
+ToolConfigureConfigureTool.Text	Configure tool
+ToolConfigureDisplayNameBox.Header	Display name
+ToolConfigureRunnableBox.Header	Runnable
+ToolConfigureEditsSavesBox.Content	Edits saves (snapshot before launch)
+ToolConfigureOpenInstallFolder.Content	Open install folder
+# src/ModManager.App/UpdateModsDialog.xaml
+UpdateModsApply.PrimaryButtonText	Apply
+UpdateModsApply.CloseButtonText	Cancel
+UpdateModsApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Update installed mods?
+UpdateModsNEXUSUPDATES.Text	NEXUS // UPDATES
+UpdateModsUpdateInstalledMods.Text	Update installed mods?
+UpdateModsTheseFilesAre.Text	These files are already installed. Check the ones to replace — the old version is kept and can be reverted.
+ReplaceAllBox.Content	Replace all
+# src/ModManager.App/UpdatesView.xaml
+UpdatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back
+UpdatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to your library
+UpdatesBack.Text	Back
+UpdatesUPDATES.Text	UPDATES
+UpdatesOpenGame.Content	Open game
+UpdatesOpenGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this game's mods, where the update chips and Refresh live
+UpdatesGetUpdate.Content	Get update
+# src/ModManager.App/Vortex/VortexTakeoverDialog.xaml
+VortexTakeoverTakeOverFolder.PrimaryButtonText	Take over folder
+VortexTakeoverTakeOverFolder.CloseButtonText	Not now
+VortexTakeoverTakeOverFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Vortex manages this folder
+VortexTakeoverVORTEXTAKEOVER.Text	VORTEX // TAKE OVER
+VortexTakeoverVortexManagesThis.Text	Vortex manages this folder
+VortexTakeoverAfterThisManage.Text	After this, manage these mods in the launcher — re-deploying in Vortex may undo your changes.
+# src/ModManager.App/NexusCatalogDialog.xaml.cs
+NexusCatalog_Endorsements	♥ {n:N0}
+NexusCatalog_ThisGame	this game
+NexusCatalog_NoMods	No Nexus mods found for {_gameName}.
+NexusCatalog_NoResults	No results for '{query}'.
+NexusCatalog_Initial	Search Nexus for {_gameName} mods.
+NexusCatalog_Loading	Loading {_gameName} mods…
+NexusCatalog_Searching	searching…
+# src/ModManager.App/NexusModDetailDialog.xaml.cs
+NexusModDetail_LoadFailed	Couldn't load this mod's details from Nexus. Check your connection and try again.
+NexusModDetail_LoadFailedBrowser	Couldn't load this mod's details from Nexus. Check your connection and try again — you can still open the mod page in your browser.
+NexusModDetail_Endorsements	♥ {endorsements:N0}
+NexusModDetail_Downloads	↓ {downloads:N0}
+NexusModDetail_UnnamedRequirement	Unnamed requirement
+NexusModDetail_OffSite	Off-site link
+NexusModDetail_LinkTipExternal	Opens this requirement's page in your browser.
+NexusModDetail_LinkTipNexus	Opens this mod's page on Nexus in your browser.
+NexusModDetail_EndorseFailed	Couldn't endorse this on Nexus. Nothing changed.
+NexusModDetail_UnendorseFailed	Couldn't remove your endorsement on Nexus. Nothing changed.
+NexusModDetail_TrackFailed	Couldn't track this on Nexus. Nothing changed.
+NexusModDetail_UntrackFailed	Couldn't stop tracking this on Nexus. Nothing changed.
+NexusModDetail_Endorsed	♥ Endorsed
+NexusModDetail_Endorse	♥ Endorse
+NexusModDetail_Tracked	Tracked
+NexusModDetail_Track	Track
+NexusModDetail_UploadedBy	Uploaded by {uploader}
+NexusModDetail_By	by {author}
+NexusModDetail_ByUploaded	by {author}  ·  uploaded by {uploader}
+NexusModDetail_Version	v{detail.Version!.Trim().TrimStart('v', 'V')}
+NexusModDetail_Updated	Updated {updated.ToLocalTime():MMM d, yyyy}
+# src/ModManager.App/ProfilesDialog.xaml.cs
+Profiles_LoadName	Load profile {Name}
+Profiles_DeleteName	Delete profile {Name}
+Profiles_EnterName	Enter a name first.
+Profiles_Saved	Saved '{name}'.
+Profiles_LoadCancelled	Load cancelled.
+Profiles_Loaded	Loaded '{name}'.
+Profiles_Deleted	Deleted '{name}'.
+# src/ModManager.App/SaveOfferDialog.xaml.cs
+SaveOffer_Title	No {target} characters yet
+SaveOffer_SentenceOne	Your characters are in your {plan.Sources[0].Type.Label} save. {gameName} in {target} mode reads a different file, so you'd start with an empty title screen.
+SaveOffer_SentenceMany	You have characters in more than one save, but not in {target}. {gameName} in {target} mode reads its own file, so you'd start with an empty title screen. Pick the save to copy over.
+SaveOffer_SourceLabel	{s.Type.Label}: {Who(s)}, last played {s.File.LastWriteUtc.ToLocalTime():MMM d}
+SaveOffer_WhoLevel	{name}, level {lvl}
+SaveOffer_WhoMore	{lead}, and {f.Characters - 1} more
+SaveOffer_Acknowledge	I understand this character may carry {_chosen.Type.Label} items into online play.
+# src/ModManager.App/UpdateModsDialog.xaml.cs
+UpdateMods_AlsoInstall	Will also install {adds.Count} new file(s):
+# src/ModManager.App/UpdatesView.xaml.cs
+UpdatesView_Files	{Group.Members.Count} files — {string.Join(", ", Group.MemberKeys)}
+UpdatesView_NexusFlag	Nexus says a newer file is available
+UpdatesView_InstalledNewer	{Pending.InstalledVersion} installed — a newer file is available
+UpdatesView_InstalledEquivalent	{Pending.InstalledVersion} installed — Nexus has a newer file
+UpdatesView_Versions	{Pending.InstalledVersion} → {Pending.LatestVersion}
+UpdatesView_InstalledListed	{Pending.InstalledVersion} installed · Nexus lists {Pending.LatestVersion}
+UpdatesView_GetName	Get {ModName}
+UpdatesView_OpenGameName	Open {GameName}
+UpdatesView_NoUpdates	No updates found.
+UpdatesView_EmptyAllCurrent	Every game 626 has checked is on its latest known version.
+UpdatesView_NoneChecked	No games have been checked yet.
+UpdatesView_NoneCheckedBody	This page reports what earlier Nexus refreshes already found — it never checks on its own. Open a game and hit Refresh, and whatever it learns shows up here.
+# src/ModManager.App/Vortex/VortexTakeoverDialog.xaml.cs
+VortexTakeover_Body	\"{modName}\" lives in a folder Vortex used to deploy. Take it over so you can manage it here?
+# src/ModManager.App/HintBar.xaml.cs
+HintBar_DismissName	Got it, hide this tip
+HintBar_GuideName	Learn more in the guide
+# src/ModManager.App/SafeClearDialog.xaml.cs
+SafeClear_ResetFallback	Couldn't reset.
+SafeClear_Done	Done
+SafeClear_ResetFailed	Reset failed: {ex.Message}
+# src/ModManager.App/Tools/ToolsPanel.xaml
+ToolsTOOLS.Text	TOOLS
+ToolsConfigure.Text	Configure…
+ToolsCatalogMetadataOnly.Text	Catalog metadata only — never bundled.
+ToolsClickToLaunch.Text	Click to launch. Right-click (or Shift+F10) to configure or uninstall.
+ToolsOpenTheDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open the download page in your browser
+ToolsLOADERS.Text	LOADERS
+ToolsBanSafeMod.Text	Ban-safe mod loader — launches the game via its own entry point.
+ToolsLoaderClickToLaunch.Text	Click to launch.
+InstallToolButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Install a tool
+InstallToolButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Install a tool from a zip
+ToolsNoToolsYet.Text	No tools yet. Drop a zip to install, or click +.
+ToolsFRAMEWORKS.Text	FRAMEWORKS
+ToolsHowToUse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	How to use this — click for the in-game keys + mods folder
+ToolsEditThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit this framework's settings (e.g. enable the UE4SS console)
+ToolsRemoveThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Remove this framework — the launcher reverses its own install
+# src/ModManager.App/Tools/ToolsPanel.xaml.cs
+Tools_HowToUseTitle	How to use {usage.DisplayName}
+Tools_DocsLine	Docs: {usage.DocsUrl}
+Tools_RemoveTitle	Remove {m.DisplayName}?
+Tools_RemoveBody	The launcher will undo its own install of {m.DisplayName}: it removes the {m.InstalledFiles.Count} file(s) it added to {m.InstallPath}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.
+Tools_RemoveIt	Remove it
+Tools_KeepIt	Keep it
+Tools_EditWhichFile	Edit which settings file in {m.DisplayName}?
+Tools_Open	Open
+Tools_Cancel	Cancel
+Tools_NoDataDir	No game data dir available — can't snapshot INI history.
+Tools_LaunchVia	Launch via {name}
+# src/ModManager.App/Tools/ToolLauncher.cs
+Tools_RunnableNotFound	Runnable not found: {exePath}. Use 'Open install folder' to reach the tool manually.
+Tools_FailedToStart	Failed to start process: {exePath}
+# src/ModManager.App/NexusCatalogView.xaml
+NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back
+NexusBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to this game's mods
+NexusCatalogBack.Text	Back
+NexusQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search mods
+NexusQueryBox.PlaceholderText	Search mods…
+NexusSearchButton.Content	Search
+NexusSortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Sort
+NexusSortBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Change how the listing is ordered
+NexusCatalogMostEndorsed.Content	Most endorsed
+NexusCatalogMostDownloaded.Content	Most downloaded
+NexusCatalogRecentlyUpdated.Content	Recently updated
+NexusCatalogRecentlyAdded.Content	Recently added
+NexusCategoryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Category
+NexusCategoryBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the listing to one mod category
+NexusCatalogYouHaveThis.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have this mod and the author has published a newer version
+NexusCatalogYouHaveAlready.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have already downloaded this mod on Nexus
+NexusCatalogYouHaveEndorsed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have endorsed this mod
+NexusLoadMoreButton.Content	Load more
+NexusLoadMoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Fetch the next page of results
+NexusCatalogViewEndorsedBadge.Text	♥ Endorsed
+NexusCatalogViewEndorsedBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have endorsed this mod
+NexusCatalogViewGet.Content	Get
+NexusCatalogViewGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this mod's page on Nexus to download
+NexusCatalogViewInstalledBadge.Text	Installed
+NexusCatalogViewInstalledBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have already downloaded this mod on Nexus
+NexusCatalogViewUpdateBadge.Text	Update available
+NexusCatalogViewUpdateBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have this mod and the author has published a newer version
+# src/ModManager.App/NexusCatalogView.xaml.cs
+NexusCatalogView_By	by {Hit.Author}
+NexusCatalogView_Endorsements	♥ {n:N0}
+NexusCatalogView_Downloads	↓ {n:N0}
+NexusCatalogView_Version	v{Hit.Version!.TrimStart('v', 'V')}
+NexusCatalogView_Updated	Updated {u.ToLocalTime():MMM d, yyyy}
+NexusCatalogView_ThisGame	this game
+NexusCatalogView_Title	BROWSE NEXUS — {_gameName.ToUpperInvariant()}
+NexusCatalogView_LoadingMore	Loading…
+NexusCatalogView_Loading	Loading {_gameName} mods…
+NexusCatalogView_Searching	Searching…
+NexusCatalogView_LoadMore	Load more
+NexusCatalogView_Count	{Cards.Count:N0} of {_total:N0}
+NexusCatalogView_NoResults	No results for '{_query}'.
+NexusCatalogView_NoCategoryMods	No {c} mods found for {_gameName}.
+NexusCatalogView_NoMods	No Nexus mods found for {_gameName}.
+NexusCatalogView_AllCategories	All categories
+NexusCatalogView_CategoryLabel	{c.Name} ({c.Count:N0})
+# src/ModManager.App/LibraryView.xaml
+LibraryOpenThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this game's mods
+LibraryModdingThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Modding this game for online play can get your account banned
+LibraryModLoadersDetected.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Mod loaders detected in this game's folder
+LibraryPlay.Content	Play
+LibraryPlay.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Launch this game
+LibraryNotManagedBy.Text	Not managed by 626
+LibraryStartManaging.Content	Start managing
+LibraryStartManaging.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Add this game to 626 so you can mod it
+LibraryYourLibraryIs.Text	Your library is empty
+LibraryNoInstalledGames.Text	No installed games turned up here either — use + Game up top to point 626 at one yourself.
+LibraryJUMPBACKIN.Text	JUMP BACK IN
+LibraryCheckReview.Content	Review
+LibraryCheckReview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Review library check findings
+LibraryCheckUndo.Content	Undo
+LibraryCheckUndo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Undo library check fixes
+LibraryALLGAMES.Text	ALL GAMES
+LibraryCheckRun.Content	Check my library
+LibraryCheckRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Check my library
+LibraryCheckRun.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Compare your library against what is on disk and fix what drifted.
+LibrarySearchBox.PlaceholderText	Search games…
+LibrarySearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search games
+LibraryBanRisk.Text	BAN RISK
+LibraryBanRisk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Modding this game for online play can get your account banned
+LibraryLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Mod loaders detected in this game's folder
+LibraryPlayUnmanaged.Content	Play
+LibraryPlayUnmanaged.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Launch this game through its store
+# src/ModManager.App/ViewModels/LibraryViewModel.cs
+Library_PatchDayName	{Name}: {PatchDayLine}
+Library_RecencyUnknown	Unknown
+Library_RecencyJustNow	Just now
+Library_RecencyMinutes	{(int)delta.TotalMinutes} min ago
+Library_RecencyHours	{(int)delta.TotalHours} hr ago
+Library_RecencyDays_one	{n} day ago
+Library_RecencyDays_other	{n} days ago
+Library_RecencyMonths	{(int)(delta.TotalDays / 30)} mo ago
+Library_RecencyYears	{(int)(delta.TotalDays / 365)} yr ago
+Library_PlayName	Play {Name}
+Library_OpenName	Open {Name}
+Library_StartManagingName	Start managing {Name}
+Library_NoMods	No mods
+Library_ModState_one	{n} mod · {EnabledCount} on
+Library_ModState_other	{n} mods · {EnabledCount} on
+Library_TierCurated	Curated
+Library_TierNexus	Nexus
+Library_TierUnknown	Unknown
+Library_TierCuratedTip	626 has a curated engine profile for this game — full per-engine mod tooling.
+Library_TierNexusTip	No curated engine profile, but Nexus knows this game — Nexus-only tooling applies.
+Library_TierUnknownTip	No curated engine and no Nexus domain — basic file-drop management only.
+Library_UpdateBadge_one	{n} UPDATE
+Library_UpdateBadge_other	{n} UPDATES
+Library_UpdateBadgeTip_one	{n} mod has an update available. Open the game to review it.
+Library_UpdateBadgeTip_other	{n} mods have updates available. Open the game to review them.
+Library_UpdatesEntry_one	{n} update
+Library_UpdatesEntry_other	{n} updates
+Library_UpdatesEntryTip_one	{n} mod across your library has a newer version. Open the list to see which.
+Library_UpdatesEntryTip_other	{n} mods across your library have newer versions. Open the list to see which.
+Library_CheckNotice_one	626 found {n} thing to fix in your library.
+Library_CheckNotice_other	626 found {n} things to fix in your library.
+Library_CheckFixed_one	626 corrected {n} game: {sentence}
+Library_CheckFixed_other	626 corrected {n} games: {names}.
+Library_QuietStoreMismatch	{n.GameName} launches through the Xbox app.
+Library_QuietManifestRelink	{n.GameName} is linked to its current game definition.
+Library_CheckMatches	Your library matches the disk.
+Library_CheckFailed	Couldn't check the library
+Library_RemoveFailed	Couldn't remove that game, so nothing was changed
+# src/ModManager.App/GameSetupDialog.xaml
+GameSetupDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Setup
+GameSetupDialog.PrimaryButtonText	Save
+GameSetupDialog.CloseButtonText	Close
+GameSetupGAMESETUP.Text	GAME // SETUP
+GameSetupTitle.Text	Setup
+GameSetupModsFound.Text	Mods found
+GameSetupLoadedByLabel.Text	Loaded by
+GameSetupLivingInLabel.Text	Living in
+GameSetupDeclaredLabel.Text	Set to look in
+GameSetupEditExpander.Header	Edit setup…
+GameSetupGameName.Text	Game name
+SetupNameBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game name
+GameSetupGameFolder.Text	Game folder
+SetupFolderBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game folder
+SetupBrowseButton.Content	Browse…
+GameSetupEngine.Text	Engine
+SetupEngineBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Engine
+GameSetupModPathLabel.Text	Mod folder (relative to the game folder)
+SetupModLocationBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Which mod folder
+SetupModPathBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mod folder
+GameSetupFileExtensionsComma.Text	File extensions (comma separated)
+SetupExtensionsBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	File extensions
+GameSetupGroupingRule.Text	Grouping rule
+SetupGroupingBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Grouping rule
+GameSetupSteamAppID.Text	Steam App ID
+SetupSteamAppIdBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Steam App ID
+GameSetupRequiredLauncherRelative.Text	Required launcher (relative to the game folder)
+SetupLauncherBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Required launcher
+GameSetupConsequencesHeading.Text	Saving will:
+GameSetupNotesHeading.Text	Also worth knowing:
+# src/ModManager.App/GameSetupDialog.xaml.cs
+GameSetup_ModsNone	None.
+GameSetup_ModCount_one	{_shape.ModCount} mod.
+GameSetup_ModCount_other	{_shape.ModCount} mods.
+GameSetup_TheGameFolder	the game folder
+GameSetup_NoneDeclared	None declared.
+GameSetup_LocationAdded	{d.Path} (added by the launcher, not declared)
+GameSetup_LocationAddedMissing	{d.Path} (added by the launcher, not declared) (this folder doesn't exist)
+GameSetup_LocationCorrected	{d.Path} (corrected from {was} by the game's definition)
+GameSetup_LocationCorrectedMissing	{d.Path} (corrected from {was} by the game's definition) (this folder doesn't exist)
+GameSetup_LocationMissing	{d.Path} (this folder doesn't exist)
+GameSetup_ModPathLabelMany	Mod folder (relative to the game folder) — this game has {_game.ModLocations.Count}; pick one to edit
+GameSetup_LocationItem	{l.Label} ({l.Name})
+GameSetup_LockIn	lock in your {Human(f)}, so future definition updates leave it alone
+GameSetup_Update	update the {Human(f)}
+GameSetup_MoveData	ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}
+GameSetup_FieldFileExtensions	file extensions
+GameSetup_FieldGroupingRule	grouping rule
+GameSetup_FieldModFolder	mod folder
+GameSetup_FieldGameFolder	game folder
+GameSetup_FieldGameName	game name
+GameSetup_FieldEngine	engine
+GameSetup_FieldSteamAppId	Steam App ID
+GameSetup_FieldRequiredLauncher	required launcher
+# src/ModManager.App/AddGameDialog.xaml
+AddGameDialog.PrimaryButtonText	Add
+AddGameDialog.CloseButtonText	Cancel
+AddGameDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Add a game
+AddGameLIBRARYADDGAME.Text	LIBRARY // ADD GAME
+AddGameAddAGame.Text	Add a game
+AddGameQuickAddFrom.Text	Quick add from Steam
+AddGameCheckTheGames.Text	Check the games to add — engine, folder, and saves are detected for you. Then click Add.
+SteamFilterBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Filter detected games
+SteamFilterBox.PlaceholderText	Filter detected games…
+SteamFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the detected list — checked games stay checked while you filter
+SteamGamesList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Detected games
+AddGameSteamEmptyNote.Text	No installed Steam games detected.
+AddGameSteamSetupHeader.Text	Set up (engine not detected)
+SteamSetupButton.Content	Set up
+PopularGamesBox.Header	Curated game (optional)
+PopularGamesBox.PlaceholderText	Pick one to fill in what we know
+AddGameAiExpander.Header	Add with AI
+AddGameTypeTheGame.Text	Type the game name, copy the prompt into any AI chat, paste the JSON it returns, then Apply to pre-fill the wizard.
+AiGameNameBox.Header	Game name
+AiGameNameBox.PlaceholderText	e.g. Elden Ring
+CopyProfilePromptButton.Content	Copy prompt
+AiJsonBox.Header	Pasted JSON
+AiJsonBox.PlaceholderText	Paste the JSON the agent returned
+ApplyProfileButton.Content	Apply definition
+AddGameBatchExpander.Header	Batch from Steam (multiple games)
+AddGamePickTheSteam.Text	Pick the Steam games you want to onboard, copy the batch prompt into your agent, paste the JSON array back, then Apply all. Definitions that pass register on Add; the rest are skipped.
+CopyBatchPromptButton.Content	Copy batch prompt
+BatchJsonBox.Header	Pasted JSON array
+BatchJsonBox.PlaceholderText	Paste the JSON array the agent returned
+ApplyBatchButton.Content	Apply all
+AddGameOrAddOne.Text	Or add one manually
+GameNameBox.Header	Game name
+GameNameBox.PlaceholderText	e.g. Windrose
+EngineBox.Header	Engine
+EngineBox.PlaceholderText	Select engine…
+AddGameEngineHint.Text	Auto-detected from the game folder — change if it's wrong.
+RequestGameLink.Content	Can't find the engine? Request this game
+FolderBox.Header	Game folder
+FolderBox.PlaceholderText	C:\...\steamapps\common\YourGame
+BrowseButton.Content	Browse
+ModPathBox.Header	Mod folder (relative to the game folder)
+SteamAppIdBox.Header	Steam App ID (optional — enables Launch)
+SaveRootBox.Header	Save root (optional)
+SaveRootBox.PlaceholderText	Where saves live
+SaveSubPathBox.Header	Save subfolder (relative to the save root, optional)
+RequiredLauncherBox.Header	Required launcher (relative exe, optional)
+AddGameErrorText.Text	Name, game folder, and engine are required.
+# src/ModManager.App/AddGameDialog.xaml.cs
+AddGame_SteamRowDisplay	{g.Name}  ·  {label}
+AddGame_PromptCopied	Prompt copied — run it in your agent, then paste the JSON back here.
+AddGame_ProfileApplied	Profile applied. {summary}
+AddGame_PickOneFirst	Pick at least one Steam game first.
+AddGame_BatchPromptCopied	Batch prompt copied for {picked.Count} games — run it, paste the array back, then Apply all.
+AddGame_EmptyArray	Empty array — nothing to apply.
+AddGame_BatchRowNumber	#{i + 1}
+AddGame_BatchSkipped	SKIPPED  {name}
+AddGame_BatchNeedsFolder	NEEDS FOLDER  {name}
+AddGame_BatchNoFolder	Could not resolve install folder. {summary}
+AddGame_BatchReady	READY  {name}
+AddGame_BatchSummary	{ok} of {results.Count} ready to register. Click Add to commit; cancel to abandon.
+AddGame_CheckPass	OK {c.Label}
+AddGame_CheckWarn	! {c.Label}
+AddGame_Add	Add
+AddGame_Adding	Adding: {names}
+# src/ModManager.App/SavesDialog.xaml
+SavesDialog.CloseButtonText	Close
+SavesDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Save snapshots
+SavesSAVESSNAPSHOTGUARDED.Text	SAVES // SNAPSHOT-GUARDED
+SavesSaveSnapshots.Text	Save snapshots
+SavesFolderBox.Header	Save folder
+SavesFolderBox.PlaceholderText	Set the game's save folder to enable snapshots
+OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Open save folder
+OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open save folder in Explorer
+ChangeSaveFolderButton.Content	Change…
+SavesSaveOfferAskAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Offer again
+SavesSaveOfferAskAgain.Content	Offer again
+SnapshotLabelBox.Header	Label (optional)
+SnapshotLabelBox.PlaceholderText	e.g. before raid
+BackupNowButton.Content	Back up now
+SaveBundleExportButton.Content	Move to another PC…
+SaveBundleExportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pack this save, and the list of mods it was made with, into one file
+SaveBundleImportButton.Content	Bring a save in…
+SaveBundleImportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Restore a save packed on another machine
+AutoBackupCheck.Content	Auto-backup before launch
+AutoBackupCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Snapshot the save automatically each time you press Play (older auto snapshots are pruned; your named backups are kept).
+SavesKeep.Text	keep
+KeepCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Snapshots to keep
+KeepCountBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	How many auto snapshots to keep before pruning the oldest. Your named backups are never pruned.
+SavesSaveFilesHeading.Text	Save files
+SaveFileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Save files
+SavesCloneTo.Content	Clone to…
+SavesCloneTo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Copy this save to another type — safe, never overwrites
+SavesWorldsHeading.Text	Worlds
+WorldList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Worlds
+SavesRename.Content	Rename
+SavesDuplicate.Content	Duplicate
+SavesDuplicate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Copy this world so you can experiment on the copy
+SavesShare.Content	Share…
+SavesShare.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pack this world without your character, to give to someone else
+SavesBackUp.Content	Back up
+SavesBackUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Snapshot just this world
+SavesRestore.Content	Restore…
+SavesRestore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Put this world back from one of its own snapshots
+SavesCharacters.Text	Characters
+CharacterList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Characters
+SavesMADEWITHMODS.Text	MADE WITH MODS
+SavesEdit.Content	Edit
+SavesEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit stats, runes, name — snapshots before applying
+SavesCharactersEmpty.Text	No editable characters here. If the folder is right, this game's save format isn't itemized yet.
+SavesInstalledSaveMods.Text	Installed save mods
+SaveModList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Installed save mods
+SavesReset.Content	Reset
+SavesReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-install from the kept source zip — snapshots first
+SavesRemoveSaveMod.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Remove from the save tree — snapshots first
+SavesSaveModEmpty.Text	No save mods installed. Drop a world zip to install.
+SavesSnapshots.Text	Snapshots
+SavesRestoreTakesA.Text	Restore takes a snapshot of your current save first, labeled 'before-restore'.
+SnapshotList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Snapshots
+SavesRestoreOneType.Content	Restore one type
+SavesRestoreOneType.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Restore just one save type from this snapshot
+SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Delete snapshot
+SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Delete snapshot
+SavesEmptyText.Text	No snapshots yet. Hit Back up now to make one.
+SavesRestoreSnapshot.Content	Restore
+# src/ModManager.App/SavesDialog.xaml.cs
+Saves_WhyNotInGameOwnSave	Palworld has re-saved this world since it was last named, and its own copy of the name is no longer in a form the launcher can change. It still shows correctly in-game. The name you type here is the launcher's.
+Saves_WhyNotInGameHosted	This world has no save of its own - it is hosted on someone else's machine. The name you type here is the launcher's, and Palworld will not see it.
+Saves_ShareWorldName	Share world {Id}
+Saves_RenameWorldName	Rename world {Id}
+Saves_DuplicateWorldName	Duplicate world {Id}
+Saves_BackUpWorldName	Back up world {Id}
+Saves_RestoreWorldName	Restore world {Id}
+Saves_CloneName	Clone {Name} to another type
+Saves_ResetName	Reset {ButtonSubject}
+Saves_RemoveName	Remove {ButtonSubject}
+Saves_SaveModSubjectWorld	{Title} (world {WorldTag})
+Saves_EditName	Edit {Headline}
+Saves_SaveFolderReady	Save folder ready.
+Saves_Unlabeled	(unlabeled)
+Saves_SnapshotAuto	auto · {label}
+Saves_SnapshotDetail	{s.TakenUtc.ToLocalTime():g}  ·  {Human(s.SizeBytes)}
+Saves_LabelsOr	{a} or {b}
+Saves_SaveOfferDismissed	626 won't offer to copy a save over when your {labels} save is empty. You said not to ask.
+Saves_OfferAgain	626 will offer again the next time a save you launch is empty.
+Saves_FileCount_one	{count} file
+Saves_FileCount_other	{count} files
+Saves_ModCount_one	{count} mod
+Saves_ModCount_other	{count} mods
+Saves_WorldDetail	Last played {w.LastWriteUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {files}  ·  {w.Name}
+Saves_CloneReplace	Replace {t.TypeLabel} (snapshots first)
+Saves_CloneTo	Clone to {t.TypeLabel}
+Saves_NoOtherTypes	No other save types
+Saves_SetFolderFirst	Set a save folder first.
+Saves_SnapshottedReplaced	Snapshotted, then replaced → {created}.
+Saves_Cloned	Cloned {name} → {created}. Your original is untouched.
+Saves_SaveModDetail	{e.InstalledUtc.ToLocalTime():g}  ·  world {Short(e.Guid)}  ·  {System.IO.Path.GetFileName(e.SourceZip)}
+Saves_NoCharacters	No saved characters found in this folder.
+Saves_ReadFromMetadata	Read from the game's own save metadata. Nothing here is written.
+Saves_CharacterHeadline	{slot.Name}  ·  {st.Label}
+Saves_CharacterDetail	Lv {slot.Level}  ·  {slot.Runes:N0} runes  ·  {slot.Class}
+Saves_ReadFailed	Couldn't read {fileName} — {ex.Message}
+Saves_ReadNone	Couldn't read any saves — first error: {firstReadError}
+Saves_ScannedNoSlots	Scanned {filesScanned} save file(s) — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.
+Saves_CharactersNotItemized	No editable characters here. If the folder is right, this game's save format isn't itemized yet.
+Saves_ReadError	Save read error: {firstReadError}
+Saves_EditorCredit	Save format support based on community reverse-engineering — see Settings → About for credits.
+Saves_PromptFailed	Couldn't open the anti-cheat prompt — {ex.Message}. Nothing was written.
+Saves_NothingWritten	Nothing was written.
+Saves_EditorOpenFailed	Couldn't open the editor — {ex.Message}
+Saves_NameLength	Name must be 1–16 characters. Edit was NOT applied.
+Saves_Edited	Edited \"{slot.Name}\" → \"{edit.Name}\". Snapshot taken: {snap.Label}.
+Saves_ZipGone	{row.Entry.Name} can't be reset: the zip it was installed from is gone. Nothing was changed.
+Saves_SaveModReset	Reset {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}
+Saves_SaveModRemoved	Removed {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}
+Saves_SnapshottedFirst	Previous state snapshotted first.
+Saves_GameHoldsWorld	The game also holds this world ({held}); if the reset doesn't show in-game, delete the world in-game too.
+Saves_RestoringOff	Restoring is off for this game
+Saves_RestoreOnly	Restore only {t.Label}
+Saves_NoTypedSaves	No typed saves in this snapshot
+Saves_RestoredType	Restored that save type. Your previous state was snapshotted first.
+Saves_SnapshotSaved	Snapshot saved: {snap.FileName}
+Saves_RestoreConfirmTitle	Replace your saves with this snapshot?
+Saves_RestoreConfirmHead	Everything in the save folder is replaced - {DescribeSaveFolder()}.
+Saves_RestoreConfirmBody	Your current saves are snapshotted as 'before-restore' first, so this is undoable.
+Saves_Replace	Replace
+Saves_Restored	Restored. Your previous save was snapshotted as 'before-restore' first.
+Saves_Cancel	Cancel
+Saves_EmptySaveFolder	an empty save folder
+Saves_BundleTypeName	626 save bundle
+Saves_Packing	Packing…
+Saves_SignInLeftOut_one	{manifest.Excluded.Count} sign-in file was left out - those are account tokens, not save data.
+Saves_SignInLeftOut_other	{manifest.Excluded.Count} sign-in files were left out - those are account tokens, not save data.
+Saves_Packed	Packed {files} ({Human(manifest.Bytes)}) and {mods}.
+Saves_NotABundle	That file is not a save bundle. Nothing was changed.
+Saves_ImportTitle	Replace this game's saves?
+Saves_ImportDetail	{files} ({Human(manifest.Bytes)}). Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.
+Saves_ImportDetailPacked	{files} ({Human(manifest.Bytes)}), packed {made.ToLocalTime():yyyy-MM-dd HH:mm}. Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.
+Saves_ReplaceMySaves	Replace my saves
+Saves_CloseFirstOverwrite	Close {_game.GameName} first - it would overwrite this on exit.
+Saves_BroughtIn	Save brought in. Your previous save was snapshotted as 'before-restore' first.
+Saves_ModsAllInstalled	Built with {mods}, and you have all of them.
+Saves_ModsBuiltWith	Built with {mods}.
+Saves_ModsNotInstalled_one	{missing.Count} is not installed here - the save will still load, but parts of it may not behave until you add them.
+Saves_ModsNotInstalled_other	{missing.Count} are not installed here - the save will still load, but parts of it may not behave until you add them.
+Saves_AndMore	and {missing.Count - Shown} more.
+Saves_GetOnNexus	Get {mod.Name} on Nexus
+Saves_SharePacked	Packed {row.Title} to share - {files} ({Human(manifest.Bytes)}). Your character was left out ({dropped}), so whoever loads this starts in your world as themselves.
+Saves_NameThisWorld	Name this world
+Saves_RenamePlaceholder	e.g. Ridgeline Base
+Saves_Save	Save
+Saves_RenameBlurb	This is the name Palworld shows. The save keeps it in a fixed space, so a new one has to fit - and Palworld's own settings screen will not let you change it at all. A name that fills the space exactly is the one that stays changeable.
+Saves_BudgetUsed	{used} of {budgetBytes} bytes
+Saves_BudgetOver	{used} of {budgetBytes} bytes - too long for the save
+Saves_ClosePalworldRename	Close Palworld first - it holds the world open and would undo this on exit.
+Saves_Renamed	Renamed to \"{name}\". Palworld shows this too.
+Saves_Named	Named it \"{name}\" here. Palworld will not see this one.
+Saves_CopyOf	Copy of {row.Title}
+Saves_Duplicate	Duplicate
+Saves_DuplicateTitle	Duplicate {row.Title}
+Saves_DuplicateBlurb	The copy is a whole separate world you can play or wreck without touching this one. Give it a different name now - Palworld shows both, and two worlds under one name is how people delete the wrong thing.
+Saves_DuplicateBlurbHosted	The copy is a separate world. {row.WhyNotInGame}
+Saves_ClosePalworldDuplicate	Close Palworld first - it would undo the new world on exit.
+Saves_Duplicated	Duplicated. \"{name}\" is a separate world now - {row.Title} is untouched.
+Saves_BackedUp	Backed up {row.Title} — {Human(snap.SizeBytes)}.
+Saves_ReplaceWorldTitle	Replace {row.Title}?
+Saves_ReplaceWorldBody	Everything in this world is replaced. Your other worlds are not touched, and this world is snapshotted as 'before-restore' first.
+Saves_WorldSnapshotLabeled	{snap.TakenUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {snap.Label}  ·  {Human(snap.SizeBytes)}
+Saves_WorldSnapshot	{snap.TakenUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {Human(snap.SizeBytes)}
+Saves_WorldRestored	Restored {row.Title}. Its previous state was snapshotted as 'before-restore' first.
+Saves_DeleteConfirmTitle	Delete this snapshot?
+Saves_DeleteConfirmHead	{row.Title}  -  {row.Detail}
+Saves_DeleteConfirmBody	This one is gone for good; snapshots are the only copy the launcher keeps.
+Saves_DeleteIt	Delete it
+Saves_Deleted	Deleted {row.Snap.FileName}.
+# src/ModManager.App/MainWindow.xaml
+Main626ModLauncher.Text	626 Mod Launcher
+HomeButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Home
+HomeButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to your library
+GamePicker.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Active game
+GamePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Switch game
+GameOptionsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Game options
+GameOptionsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Game options — find mods, fetch metadata, generate a theme, more
+MainMore.Text	More
+MenuIdentifyMods.Text	Identify my mods…
+MenuIdentifyMods.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Locate mods already installed that this launcher isn't tracking yet, and name the ones it can't identify. Nothing is moved.
+MenuRedetect.Text	Re-detect launchers &amp; frameworks
+MenuRedetect.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-check which mod loaders and launch options this game has
+MainAdvanced.Text	Advanced
+MenuNexusBackfill.Text	Match against my downloads folder…
+MenuNexusBackfill.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Match installed mods against a folder of downloaded archives, by file hash.
+MenuEnrichMetadata.Text	Refresh details from Nexus
+MenuEnrichMetadata.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-fetch descriptions and cover art for mods we've already identified.
+MenuCheckCurseForge.Text	Check CurseForge
+MenuCheckCurseForge.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Name-search CurseForge for every mod (best-effort).
+MenuCheckSetup.Text	Check setup…
+MenuCheckSetup.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	See what this game's setup says, next to what the launcher actually found.
+MenuHelpGuide.Text	Help and guide
+MenuHelpGuide.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open the getting-started guide in your browser.
+MenuRemoveGame.Text	Remove this game…
+SettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+SettingsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	App settings — avatar / theme / window transparency / Nexus account
+AddGameButton.Content	+ Game
+LaunchSplitButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Click to run the target shown — open the menu to switch between modded / vanilla / alt launchers
+MainMODS.Text	MODS
+EnableAllButton.Content	Enable all
+DisableAllButton.Content	Disable all
+FindModsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Find mods in browser
+FindModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open Nexus Mods or CurseForge in your browser, searched for this game
+MainFindModsIn.Text	Find mods in browser
+MenuFindOnNexus.Text	Find mods on Nexus Mods
+MenuFindOnCurseForge.Text	Find mods on CurseForge
+AddModsButton.Content	+ Add mods
+AddModsButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Add mod archives or folders (Ctrl+O)
+ModFilterBox.PlaceholderText	Filter mods…
+ModFilterBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the list by mod name, author, or file key
+MainSHOW.Text	SHOW
+LoadoutAllSegment.Content	All
+LoadoutAllSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show every mod (Ctrl+1)
+LoadoutMpSegment.Content	MP
+LoadoutMpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show only mods marked multiplayer-safe (Ctrl+2)
+LoadoutSpSegment.Content	SP
+LoadoutSpSegment.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Show only single-player mods (Ctrl+3)
+MainMANAGE.Text	MANAGE
+RefreshButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Refresh
+RefreshButton.Content	↻ Refresh
+RefreshButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-scan the game folder for mod changes, and refresh Nexus stats (endorsements, downloads, update flags) when connected
+ReorderButton.Content	Reorder
+ReorderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Drag rows to set the load order
+ProfilesButton.Content	Profiles
+ProfilesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Saved profiles - sets of mods you can switch between (Ctrl+P)
+SavesButton.Content	Saves
+SavesButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Save snapshots + installed save mods
+StopButton.Content	Stop
+StopButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Stop searching. Anything already found is kept for review.
+MainLoadOrderDrag.Text	Load order — drag rows or type a position.
+ApplyOrderButton.Content	Apply order
+CancelOrderButton.Content	Cancel
+MainGROUPBY.Text	GROUP BY
+GroupModeCombo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Group the mod list
+GroupModeCombo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Group the mod list
+MainTHEME.Text	THEME
+ThemePicker.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pick a theme or generate a new one
+StatusBarSettingsButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+GameStateStrip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	What is true about this game
+StateChipDismiss.Content	Dismiss
+ModListView.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mods
+MainWhatDoThe.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	What do the chips and icons mean?
+MainMatchToA.Text	Match to a mod…
+MainSource.Content	Source
+MainDonate.Content	Donate
+MainRemovedFromNexus.Text	Removed from Nexus
+MainSameModDifferent.Text	Same mod, different levels — pick one (turning one on turns the others off). Drop in more anytime; they won't collide.
+MainManagedByAnother.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Managed by another mod tool — shown read-only here
+MainShipsWithUE4SS.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Ships with UE4SS — framework mod, not a downloaded mod
+MainGAMEFILE.Text	GAME FILE
+MainTheModLoader.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on
+MainUPDATE.Text	UPDATE
+MainOneOfSeveral.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	One of several variants of the same mod — toggle whichever you want
+MainActiveVariantOf.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Active variant of this mod. Click another in the family to switch.
+MainMarkMPSafe.Text	Mark MP-safe
+MainMarkMPRisky.Text	Mark MP-risky
+MainMarkSPOnly.Text	Mark SP-only
+MainAutoClear.Text	Auto (clear)
+MainEndorse.Text	endorse
+MainReadme.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Readme
+MainConfigCockpitEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Config cockpit — edit settings, view keybinds &amp; commands
+MainConfig.Text	config
+MainEditINIFiles.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit INI files in this mod (snapshots before save)
+MainINI.Text	INI
+MainPointTheLauncher.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Point the launcher at this mod's config file, if it isn't where the catalog expects
+MainPath.Text	path
+MainUninstallPermanent.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Uninstall (permanent)
+MainUninstall.Text	uninstall
+ModListEmptyGuide.Content	Where do mods come from?
+OpenGameFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Open game folder
+OpenGameFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open game folder in Explorer
+MainManagedByAnotherChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Managed by another mod tool — shown read-only here
+MainUE4SSBuiltIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Ships with UE4SS — framework mod, not a downloaded mod
+MainUE4SSBuiltIn.Text	UE4SS BUILT-IN
+MainLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	The mod loader (dinput8.dll) — toggling it turns the whole modded setup off or on
+MainLoaderChip.Text	LOADER
+MainVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	One of several variants of the same mod — toggle whichever you want
+MainVariantChip.Text	VARIANT
+MainActiveVariantChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Active variant of this mod. Click another in the family to switch.
+MainReadmeLabel.Text	readme
+# src/ModManager.App/MainWindow.xaml.cs
+Main_TrayTooltip	626 Mod Launcher
+Main_RecoveryFailed	Couldn't finish the recovery from the last session
+Main_InterruptedMoveCheckFailed	Couldn't check for an interrupted folder change
+Main_InterruptedMoveTitle	An interrupted folder change
+Main_Ok	OK
+Main_NexusReconnectTitle	Reconnect your Nexus account
+Main_NexusReconnectBody	Nexus now uses secure sign-in. Your old API key was removed — open Settings and click Connect Nexus account to reconnect.
+Main_RestoreFoldersMoved	Some game folders have moved since this restore point was created ({ids}). Update those game registrations and try again.
+Main_RestoreFailedBody	Restore failed.
+Main_RestoreFailedTitle	Restore failed
+Main_RestoredWithNotes	Restored, with notes
+Main_InterruptedRestoreName	Interrupted restore
+Main_GotIt	Got it
+Main_InterruptedRestoreGotItName	Got it, stop reminding me
+Main_InterruptedRestoreTitle	A restore didn't finish
+Main_RemindNextTime	Remind me next time
+Main_ResetUnfinishedTitle	A reset didn't finish
+Main_ResetSealedBody	A previous reset was interrupted, but your setup was safely archived. Restore your saved setup now?
+Main_Restore	Restore
+Main_NotNow	Not now
+Main_ResetPartialBody	A previous reset was interrupted before it could be saved. Your setup is intact. Discard the incomplete archive?
+Main_Discard	Discard
+Main_Keep	Keep
+Main_AnotherTool	ANOTHER TOOL
+Main_OwnedToggleBepInExOn	\"{row.DisplayName}\" is managed by {owner}. Turning it on here renames the plugin's .dll, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleBepInExOff	\"{row.DisplayName}\" is managed by {owner}. Turning it off here renames the plugin's .dll, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleUe4ssOn	\"{row.DisplayName}\" is managed by {owner}. Turning it on here changes the UE4SS manifest, but {owner} may overwrite that on its next deploy.
+Main_OwnedToggleUe4ssOff	\"{row.DisplayName}\" is managed by {owner}. Turning it off here changes the UE4SS manifest, but {owner} may overwrite that on its next deploy.
+Main_OwnedRestoreBepInEx	BepInEx plugins (.dll files) are typically tracked, so the rename is the most likely thing to be undone.
+Main_OwnedRestoreUe4ss	Mods enabled via an enabled.txt file are the most likely to be restored.
+Main_DontWarnSession	Don't warn me again this session
+Main_ManagedByOwner	Managed by {owner}
+Main_TurnOnAnyway	Turn on anyway
+Main_TurnOffAnyway	Turn off anyway
+Main_Cancel	Cancel
+Main_LooseLoaderTitle	This mod is a loader
+Main_DisableAnyway	Disable anyway
+Main_DontWarnGame	Don't warn me again for this game
+Main_BanRiskBody	Modding this game for online play can get your account banned. Disabling is always reversible.
+Main_SafeWayToMod	The safe way to mod this game:
+Main_LaunchLoader	Launch {opt.DisplayName}
+Main_GetLoader	Get {opt.DisplayName}
+Main_EnableModsOn	Enable mods on {gameName}?
+Main_EnableAnyway	Enable anyway
+Main_ConnectNexusTitle	Connect Nexus and install the Nexus add-on?
+Main_ConnectNexusBody	To use Nexus features, 626 needs to (1) sign you in to Nexus in your browser, and (2) download a small signed add-on (the Nexus plugin) from the 626 plugin feed. Nothing is installed until you agree.
+Main_ConnectAndInstall	Connect and install
+Main_OpenSettings	Open settings
+Main_WhichConfigFile	Which config file for {row.DisplayName}?
+Main_ChooseFile	Choose file…
+Main_BatchAdded	Added {dialog.BatchApproved.Count} games. Use More -> Find existing mods on each to sweep for hand-installed mods.
+Main_PlayVanilla	Play vanilla (no mods)
+Main_PlayModded	Play modded (restore mods)
+Main_BringModsBack	Bring my mods back (don't launch)
+Main_NoLaunchOptions	No launch options for this game
+Main_VanillaWontLoadTitle	Mods won't load this way
+Main_VanillaWontLoadBody	Your enabled mods/co-op won't load through a vanilla launch.
+Main_UseLauncherNamed	Use {launcher.Label}
+Main_UseLauncher	Use launcher
+Main_LaunchVanillaAnyway	Launch vanilla anyway
+Main_DllCrashTitle	This will crash — DLL mods are loaded
+Main_DllCrashBody	Your enabled DLL mods (dinput8 / Seamless Co-op / ReShade) load into any program started from the game folder, including a plain Steam launch — and they crash a vanilla start. Disable them to run vanilla.
+Main_LaunchAnyway	Launch anyway
+Main_ChipBoth	BOTH
+Main_ChipBothExplain	Safe in both single-player and multiplayer.
+Main_ChipSp	SP
+Main_ChipSpExplain	Active only in your single-player loadout.
+Main_ChipMp	MP
+Main_ChipMpExplain	Active only in your multiplayer loadout.
+Main_ChipMpSafe	MP-SAFE
+Main_ChipMpSafeExplain	Author or verified-safe list says this works in MP.
+Main_ChipMpRisky	MP-RISKY
+Main_ChipMpRiskyExplain	Flagged risky in MP (anti-cheat / desync). Use with care.
+Main_ChipMpUnknown	MP?
+Main_ChipMpUnknownExplain	No MP stance claimed. Right-click the badge to set one.
+Main_ChipLevel	[N]x
+Main_ChipLevelExplain	Active level of a variant family (the number is the level — e.g. 5x, 10x, 20x). Click another in the family to switch.
+Main_ChipVariant	VARIANT
+Main_ChipVariantExplain	One of several variants of the same mod — pick whichever fits.
+Main_ChipPlugin	PLUGIN
+Main_ChipPluginExplain	Loose ASI plugin in the game root — loads through the ASI loader.
+Main_ChipShaders	SHADERS
+Main_ChipShadersExplain	Shader/addon package (ReShade addons and presets).
+Main_ChipLoader	LOADER
+Main_ChipLoaderExplain	The DLL other mods load through — turning it off turns off every mod that injects through it.
+Main_ChipReadme	readme
+Main_ChipReadmeExplain	Open the mod's bundled readme.
+Main_ChipConfig	config
+Main_ChipConfigExplain	Open the config cockpit (UE4SS keybinds + settings).
+Main_ChipUninstall	uninstall
+Main_ChipUninstallExplain	Permanently remove the mod from disk.
+Main_ChipGlossaryTitle	What do these mean?
+Main_NewTheme	+ New theme…
+Main_RestoreSetupTitle	Restore this setup?
+Main_RestoreSetupReset	Your current launcher state will be replaced with the archived setup.
+Main_RestoreSetupOverlay	626 saves your current setup first, then puts this snapshot's mod loader files and launcher data back. Which mods are switched on stays as it is, and you can restore the saved setup to go back.
+Main_DeleteRestorePointTitle	Delete this restore point?
+Main_DeleteRestorePointBody	The archived setup will be permanently removed.
+Main_Delete	Delete
+Main_ThisGame	this game
+Main_DownloadsFolderTitle	Also check a downloads folder?
+Main_DownloadsFolderBody	If you have a folder of downloaded mod archives, we can match them exactly by file hash. Otherwise we'll match by name, which is a good guess but still a guess.
+Main_ChooseFolder	Choose folder
+Main_Skip	Skip
+Main_CoopLauncherMissingTitle	Seamless Co-op — launcher missing
+Main_CoopLauncherMissingWhat	Seamless Co-op's mod files are installed, but its launcher (launch_elden_ring_seamlesscoop.exe / ersc_launcher.exe) isn't here — and co-op only starts through that launcher, not the bare DLL.
+Main_CoopLauncherMissingFix	Download the full Seamless Co-op mod, drop it on this window (or into the game folder), then Re-scan. A \"Play (Seamless Co-op)\" option will appear, and everyone in your group sets the same password in ersc_settings.ini.
+Main_LaunchOptionsTitle	Launch options
+Main_Close	Close
+Main_NoResearchedOptions	No researched launch options for this game yet.
+Main_PlayThis	Play this
+Main_SteamOptionsHow	Add this in Steam → right-click the game → Properties → General → Launch Options:
+Main_Copy	Copy
+Main_AntiCheatFilesMissing	Couldn't find the game files to toggle anti-cheat.
+Main_AntiCheatOnline	Currently in ONLINE mode (anti-cheat on) — official multiplayer works, file-based mods are blocked.
+Main_AntiCheatOffline	Currently in OFFLINE mode (anti-cheat off) — Play loads mods. No official online until you switch back.
+Main_SwitchToOffline	Switch to offline mode (anti-cheat off)
+Main_SwitchToOnline	Switch to online mode (anti-cheat on)
+Main_RemoveGameTitle	Remove game?
+Main_RemoveGameBody	Remove \"{name}\" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.
+Main_Remove	Remove
+Main_PutBackTitle	Put back {held.GameName}?
+Main_PutBackSavesHeld	{ModManager.Core.Transport.PendingRestore.Describe(held)} is held for this game. Its mods and settings will be put back, added over what is there rather than clearing it. Its saves stay held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Main_PutBackAll	{ModManager.Core.Transport.PendingRestore.Describe(held)} will be put back into this install. Your saves are snapshotted first, and mods are added over what is there rather than clearing it — nothing is deleted.
+Main_PutItBack	Put it back
+Main_PutBackSummarySavesHeld	{result.Summary} Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Main_MoveDataTitle	Move this game's launcher data?
+Main_MoveDataHead	You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {plan.FileCount} files at {plan.From}.
+Main_MoveDataChoice	Move it next to the new folder, or leave it where it is. Leaving it works fine; nothing is lost either way — it records this folder in the game's setup, so the launcher keeps using it from here on.
+Main_MoveDataCancel	Cancel abandons the whole edit, including the other fields you changed.
+Main_MoveIt	Move it
+Main_LeaveIt	Leave it
+Main_UninstallFamilyTitle	Uninstall family?
+Main_UninstallFamilyBody	Permanently delete \"{row.DisplayName}\" and all {row.VariantOptions.Count} variants? This removes every variant's files and can't be undone.
+Main_UninstallModTitle	Uninstall mod?
+Main_UninstallModBody	Permanently delete \"{row.DisplayName}\"? This removes the mod's files and can't be undone.
+Main_Uninstall	Uninstall
+Main_EditWhichIni	Edit which INI in {row.DisplayName}?
+Main_Open	Open
+Main_NoGameDataDir	No game data dir available — can't snapshot INI history.
+Main_NoConfigFiles	No config files or Lua registrations found in this mod folder.
+Main_NoParseableEntries	No parseable entries.
+Main_Save	Save
+Main_ConfigSaveFailed	Config save failed: {ex.Message}
+Main_Keybinds	Keybinds
+Main_KeybindConflict	Conflict: another bind uses the same key combo.
+Main_Set	Set
+Main_ConsoleCommands	Console commands
+Main_CockpitTitle	{row.DisplayName} — Config
+Main_DropCloseStore	Close the store to install mods
+Main_DropOpenGame	Open a game first to install mods
+Main_InstallToActive	Install to active game
+Main_InstallToGame	Install to {game}
+# src/ModManager.App/ViewModels/FrameworkRowViewModel.cs
+FrameworkRow_EditName	Edit {Manifest.DisplayName} settings
+FrameworkRow_UninstallName	Uninstall {Manifest.DisplayName}
+# src/ModManager.App/ViewModels/ModRowViewModel.cs
+ModRow_ToggleLockedName	{DisplayName} is part of the game, so 626 won't turn it off
+ModRow_DisableName	Disable {DisplayName}
+ModRow_EnableName	Enable {DisplayName}
+ModRow_EndorseName	Endorse {DisplayName}
+ModRow_ReadmeName	Readme for {DisplayName}
+ModRow_ConfigureName	Configure {DisplayName}
+ModRow_IniName	Edit INI files for {DisplayName}
+ModRow_UninstallName	Uninstall {DisplayName}
+ModRow_ChipGlossaryName	Chip glossary for {DisplayName}
+ModRow_MpCompatName	Multiplayer compatibility for {DisplayName}
+ModRow_ModUrlName	{ModUrlLabel} page for {DisplayName}
+ModRow_SourceName	Source for {DisplayName}
+ModRow_DonateName	Donate for {DisplayName}
+ModRow_MissingFrameworkName	Install the missing framework for {DisplayName}
+ModRow_GameFileName	Game file: {DisplayName}
+ModRow_GameFileTipOn	Part of the game, so 626 won't turn it off.
+ModRow_GameFileTipHeld	Your copy, kept while the game's original is in place. Turn it on to bring it back.
+ModRow_GameFileTipMoved	Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.
+ModRow_NoReadme	No readme available.
+ModRow_Author	by {Mod.Author}
+ModRow_HostNexus	Nexus
+ModRow_HostCurseForge	CurseForge
+ModRow_HostOther	Mod page
+ModRow_Downloads	{Mod.Downloads:N0} downloads
+ModRow_Endorsements	{Mod.EndorsementCount:N0} endorsements
+ModRow_BadgeSpOnly	SP-ONLY
+ModRow_UpdateTip	Nexus has {Mod.NexusLatestVersion} — you have {Mod.Version}
+ModRow_ClassBoth	This mod is active in both your SP and MP loadouts.
+ModRow_ClassSp	This mod is active only in your single-player loadout.
+ModRow_ClassMp	This mod is active only in your multiplayer loadout.
+ModRow_ClassPlugin	ASI plugin — a loose mod in the game root that loads through the ASI loader.
+ModRow_ClassShaders	Shader/addon package (ReShade addons, presets, shader toggles).
+ModRow_ClassLoader	The proxy DLL other mods inject through — disabling it disables every ASI plugin.
+ModRow_ClassGraphics	Graphics/post-processing mod (ReShade and friends).
+ModRow_ClassOther	Mod class: {ClassChip}
+ModRow_MpSafeTip	Author or verified-safe list says this works in MP. Click to override.
+ModRow_MpRiskyTip	Flagged as risky in MP (anti-cheat / desync). Click to override.
+ModRow_MpSpOnlyTip	Marked SP-only — not in your MP loadout. Click to override.
+ModRow_MpUnknownTip	No MP stance claimed. Click to override (MP-safe, MP-risky, or SP-only).
+ModRow_MayNeedChip	MAY NEED {MissingFrameworkName.ToUpperInvariant()}
+ModRow_NeedsChip	NEEDS {MissingFrameworkName.ToUpperInvariant()}
+ModRow_ConfigOverrideName	Override the config path for {DisplayName}
+ModRow_ManagedWarning	Managed by {Mod.Managed!.ToUpperInvariant()} — config edits may be overwritten on its next deploy.
+ModRow_EndorsedTip	Endorsed — click to retract
+ModRow_EndorseTip	Endorse on Nexus
+# src/ModManager.App/ViewModels/MainViewModel.cs
+MainVm_NoGame	No game registered.
+MainVm_MissingList	Missing: {string.Join(", ", parts)}
+MainVm_BusyWait	Something else is still running. Give it a moment, then try again.
+MainVm_Stopping	Stopping…
+MainVm_MpWarning_one	{n} enabled mod may not be co-op-safe
+MainVm_MpWarning_other	{n} enabled mods may not be co-op-safe
+MainVm_BanRiskWarning	Modding this game for online play can get your account banned.
+MainVm_ThemeSwitched	Theme switched to {showing.Name}. It was changed outside this window.
+MainVm_ThemeUnknown	The theme was changed outside this window to \"{savedId}\", which 626 can't open, so {showing.Name} is showing.
+MainVm_ThemeApplied	{value.Name} applied.
+MainVm_ThemeReadability	{value.Name} applied. Readability heads-up: {contrast[0]}
+MainVm_ThemeMorePairs_one	(+{n} more pair)
+MainVm_ThemeMorePairs_other	(+{n} more pairs)
+MainVm_ThemeFallback	Theme
+MainVm_NoGameAdd	No game registered. Add one with + Game.
+MainVm_SteamUpdated	Steam updated {_ctx.Game.GameName} since you last modded it — your installed mods may need rechecking.
+MainVm_Detected_one	Detected {n} mod — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.
+MainVm_Detected_other	Detected {n} mods — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.
+MainVm_NoModsYet	No mods yet — drop a mod archive to install, or set up Mod Engine 2 for folder-based mods.
+MainVm_EnabledCount	{_allRows.Count(m => m.Enabled)} of {_allRows.Count} enabled
+MainVm_DepHint	. Heads up: this mod needs {dep.Name} — get it at {host}.
+MainVm_GroupBySource	By source
+MainVm_GroupByClass	By class
+MainVm_GroupByCategory	By category
+MainVm_SecUnrestorable	UNRESTORABLE
+MainVm_SecLoaders	LOADERS
+MainVm_SecShaders	SHADERS
+MainVm_SecPlugins	PLUGINS
+MainVm_SecUe4ssBuiltin	UE4SS BUILT-IN
+MainVm_SecUncategorized	UNCATEGORIZED
+MainVm_SecWorksInMpSp	WORKS IN MP & SP
+MainVm_SecSinglePlayer	SINGLE-PLAYER
+MainVm_SecMultiplayer	MULTIPLAYER
+MainVm_SecUnclassified	UNCLASSIFIED
+MainVm_SecMods	MODS
+MainVm_SecBundled	BUNDLED WITH UE4SS
+MainVm_SecUe4ssScripts	UE4SS SCRIPTS
+MainVm_OwnedToggled	Toggled {row.Mod.Name} via the loader — managed by {row.Mod.Managed.ToUpperInvariant()}, may be overwritten on its next deploy.
+MainVm_StillOff	{row.Mod.Name} is still off: {outcome.Reason}.
+MainVm_ReloadFailed	{status} The list couldn't refresh: {ErrorRemedy.Describe(reloadFailure)}
+MainVm_VariantCount_one	{n} variant
+MainVm_VariantCount_other	{n} variants
+MainVm_UninstalledFamily	Uninstalled {row.DisplayName} and {Loc.Plural("MainVm_VariantCount", row.VariantOptions.Count)}.
+MainVm_BulkRefusedOn	{directRefused.Count} couldn't be turned on: {string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))}
+MainVm_BulkRefusedOff	{directRefused.Count} couldn't be turned off: {string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))}
+MainVm_NameError	{r.Name}: {r.Error}
+MainVm_NoMpSpSet	These mods load independently — there is no MP/SP set to apply for this game.
+MainVm_RestoreFailed	Couldn't restore mods: {r.Error}
+MainVm_ModsBack	Your mods are back.
+MainVm_NoReleasePage	No release page to open for this loader.
+MainVm_SetAside_one	Set {done} mod aside until it is updated. Turn it back on any time.
+MainVm_SetAside_other	Set {done} mods aside until they are updated. Turn them back on any time.
+MainVm_SetAsideRefused	Set {done} aside; {string.Join(", ", refused.Select(r => r.Name))} couldn't be moved ({refused[0].Error}).
+MainVm_ChangeCount_one	{n} change
+MainVm_ChangeCount_other	{n} changes
+MainVm_BackToSetup	Back to your {when} setup: {Loc.Plural("MainVm_ChangeCount", done)}. Launch to check it loads; any mod can be turned back on from its row.
+MainVm_PartialBack	Made {done} of {plan.Count} changes back to your {when} setup; {string.Join(", ", failed.Select(f => f.Mod.Name))} couldn't be changed ({failed[0].Error}).
+MainVm_PutOriginalBack	Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.
+MainVm_PutMissingBack	Put the game's {Path.GetFileName(offer.Entry)} back. \"{offer.ModName}\" is still off.
+MainVm_TurnedOn	Turned on {master}.
+MainVm_TurnOnFailed	626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.
+MainVm_ApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))}
+MainVm_TookOver	Took over {System.IO.Path.GetFileName(folderAbs.TrimEnd('\\', '/'))} — you manage it here now.
+MainVm_TakeOverFailed	Couldn't take over the folder: {r.Error}
+MainVm_FolderCount_one	{n} folder
+MainVm_FolderCount_other	{n} folders
+MainVm_TookOverGame	Took over {Loc.Plural("MainVm_FolderCount", ok)} for {_ctx.Game.GameName} — you manage them here now.
+MainVm_ReorderHint	Drag to reorder, or type a position. Top loads first. Apply when done.
+MainVm_SecMasters	Masters
+MainVm_SecPluginsList	Plugins
+MainVm_LoadOrderApplied	Load order applied.
+MainVm_LaunchSteam	Steam
+MainVm_LaunchOffline	offline
+MainVm_LaunchSeamless	Seamless Co-op
+MainVm_LaunchModEngine	Mod Engine 2
+MainVm_PlayVanilla	Play vanilla
+MainVm_PlayVanillaVia	Play vanilla ({how})
+MainVm_Play	Play
+MainVm_PlayModded	Play (modded)
+MainVm_PlayModdedVia	Play modded ({how})
+MainVm_LaunchNoAntiCheat	Launch offline, no anti-cheat
+MainVm_Launch	Launch
+MainVm_LaunchVia	Launch via {how}
+MainVm_LauncherMissing	Required launcher not found — install it next to the game to play with mods.
+MainVm_StillChecking	Still checking this game. Press Play again in a moment.
+MainVm_NoWayToStart	There's no way to start this game without its mod launcher, so nothing launched. Add a Steam or game exe target in game setup.
+MainVm_NoLaunchTarget	No launch target configured for this game.
+MainVm_SteamWaiting	Waiting for Steam to sign in…
+MainVm_SteamStarting	Starting Steam…
+MainVm_SteamNotSignedIn	Steam isn't signed in. Sign in, then launch again.
+MainVm_SteamNotStarted	Couldn't start Steam. Open Steam, then launch again.
+MainVm_VanillaFailed	Couldn't switch to vanilla: {r.Error}
+MainVm_VanillaLaunching	Vanilla mode — mods stepped aside. Launching…
+MainVm_ModsBackNothingLaunched	Your mods are back. Nothing launched.
+MainVm_ModdedLaunching	Modded mode — mods restored. Launching…
+MainVm_SaveCopiedUndo	Save copied; to undo, restore \"{snap}\" in Saves.
+MainVm_SaveAlreadyCopiedUndo	Your save was already copied; to undo it, restore \"{snap}\" in Saves.
+MainVm_NothingLaunched	Nothing launched.
+MainVm_NothingCopied	Nothing was copied, so nothing launched.
+MainVm_SaveCopied	Copied your {source.Type.Label} save to {plan.Target.Label}. Your {source.Type.Label} save is untouched; to undo, restore \"{snapshot.FileName}\" in Saves.
+MainVm_SaveCopyFailed	Couldn't copy the save, so nothing launched. Your saves are as they were, and a snapshot of the folder is in Saves if one was taken. {ErrorRemedy.Describe(e)}
+MainVm_AutoBackupFailed	Auto-backup before launch failed: {e.Message}
+MainVm_AcOnline	Switched to ONLINE mode (anti-cheat on) — official multiplayer OK, file-based mods blocked.
+MainVm_AcOffline	Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.
+MainVm_FilledVortex	Filled {vtx} Vortex mod(s) from Nexus.
+MainVm_CfNotResolved	Couldn't resolve this game on CurseForge.
+MainVm_CfMatched	Matched {r.Matched} of {r.Total} on CurseForge
+MainVm_CfVortexTail	, +{vtx} from Vortex/Nexus.
+MainVm_NexusNotConnected	Nexus isn't connected. Connect your account in Settings → Nexus Mods.
+MainVm_NexusFinalizing	Secure sign-in is being finalized with Nexus.
+MainVm_NexusConnectFirst	Connect your Nexus account first (Settings → Nexus Mods).
+MainVm_NoActiveGame	No active game.
+MainVm_FrameworkNotInstalled	{frameworkId} is not installed for this game.
+MainVm_FrameworkUninstalled	Uninstalled {match.DisplayName}.
+MainVm_FrameworkUninstallFailed	Couldn't uninstall {frameworkId}: {ex.Message}
+MainVm_ConfigPathSet	Config path set to {absolutePath}.
+MainVm_OverrideFailed	Couldn't save the override: {ex.Message}
+MainVm_NexusChipConnect	Connect Nexus
+MainVm_NexusChipAccount	Nexus account
+MainVm_NexusTipConnect	Connect your Nexus Mods account — click to sign in from Settings.
+MainVm_NexusTipSignedIn	Signed in to Nexus Mods as {NexusAccountLine} — click to manage in Settings.
+MainVm_NexusAccountPremium	{_nexus.ConnectedUser} (Premium)
+MainVm_NexusAccountFree	{_nexus.ConnectedUser} (Free)
+MainVm_NoNexusDomain	This game has no Nexus domain set.
+MainVm_NoArchivesInFolder	No .zip/.7z/.rar archives found in that folder.
+MainVm_Backfilled_one	Backfilled {n} mod from {archives.Count} Nexus archive(s).
+MainVm_Backfilled_other	Backfilled {n} mods from {archives.Count} Nexus archive(s).
+MainVm_ScannedNoMatches	Scanned {archives.Count} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).
+MainVm_NoIdentifiedToRefresh	No Nexus-identified mods to refresh — backfill metadata first.
+MainVm_NexusRateLimit	Nexus rate limit reached — try again later.
+MainVm_ModCount_one	{n} mod
+MainVm_ModCount_other	{n} mods
+MainVm_UpdateCount_one	{n} update
+MainVm_UpdateCount_other	{n} updates
+MainVm_Refreshed	Refreshed {Loc.Plural("MainVm_ModCount", result.Refreshed)}, {Loc.Plural("MainVm_UpdateCount", result.UpdatesAvailable)} available.
+MainVm_OpGettingDetails	Getting details
+MainVm_AllHaveDetails	Every identified mod already has its details.
+MainVm_GettingDetailsProgress	Getting details from Nexus — {p.Completed} of {p.Total}…
+MainVm_DetailsRateLimited	Nexus rate-limited us after {writes.Count} of {candidates.Count}. Run it again later to finish.
+MainVm_DetailsStopped	Stopped after {writes.Count} of {candidates.Count}. Run it again to finish the rest.
+MainVm_NoExtraDetails	Nexus had no extra details for these mods.
+MainVm_FilledDetails_one	Filled in details for {writes.Count} mod.
+MainVm_FilledDetails_other	Filled in details for {writes.Count} mods.
+MainVm_NamingProgress	Naming what we found — {p.Completed} of {p.Total}…
+MainVm_NexusTimeout	Nexus didn't answer in time.
+MainVm_NoLooseToIdentify	No loose mods need identifying.
+MainVm_SearchRateLimitedEarly	Nexus rate-limited us before anything could be searched. Try again later.
+MainVm_SearchRateLimited	Nexus rate-limited us after {proposals.Count} of {candidates.Count}. Review what was found, then run it again later for the rest.
+MainVm_StoppedBeforeSearch	Stopped before anything was searched. Nothing changed.
+MainVm_NoNexusMatches	No matches found on Nexus for these mods.
+MainVm_SearchStopped	Stopped after {proposals.Count} of {candidates.Count}. Review what was found, or run it again for the rest.
+MainVm_NoneApproved	No matches approved — nothing written.
+MainVm_LooseModCount_one	{n} loose mod
+MainVm_LooseModCount_other	{n} loose mods
+MainVm_IdentifiedLoose	Identified {approved.Count} of {Loc.Plural("MainVm_LooseModCount", proposalCount)}.
+MainVm_OpIdentify	Identify
+MainVm_LookingThroughFolder	Looking through this game's folder…
+MainVm_MatchingDownloads	Matching your downloads folder…
+MainVm_SearchingNames	Searching Nexus for names — {p.Completed} of {p.Total}…
+MainVm_StoppedEarly	Stopped early. Review what was found, or run it again for the rest.
+MainVm_DownloadsSkipped	That downloads folder was skipped — matching by file hash needs Nexus connected.
+MainVm_NoReadableArchives	No .zip/.7z/.rar archives were readable in that downloads folder.
+MainVm_MatchingDownloadsProgress	Matching your downloads folder — {checkedCount} of {Math.Min(archives.Count, DownloadsMd5Cap)}…
+MainVm_OpFindingExisting	Finding existing mods
+MainVm_NoUnmanaged	No unmanaged mods found in this game's folder.
+MainVm_AllAlreadyListed	Every mod in this game's folder is already in your list.
+MainVm_NothingAdopted	Nothing adopted.
+MainVm_NothingToAdoptNoFile	Nothing to adopt — the matched archive doesn't correspond to an installed file yet.
+MainVm_NothingToAdoptIdentified	Nothing to adopt — those mods are already identified.
+MainVm_NothingToAdopt	Nothing to adopt.
+MainVm_Adopted_one	Adopted {adoptedCount} mod. Your files were not moved.
+MainVm_Adopted_other	Adopted {adoptedCount} mods. Your files were not moved.
+MainVm_ModNotIdentified	This mod isn't identified on Nexus yet.
+MainVm_EndorseDeclined	Nexus declined the endorsement.
+MainVm_Endorsed	Endorsed \"{name}\" on Nexus.
+MainVm_EndorseRetracted	Retracted endorsement for \"{name}\".
+MainVm_NotAModUrl	That doesn't look like a Nexus or CurseForge mod URL.
+MainVm_NoCfId	This game has no CurseForge ID registered — set it in the game's registry first.
+MainVm_ModNotFoundOn	Couldn't find that mod on {parts.Provider}.
+MainVm_PastedUrl	the pasted URL
+MainVm_MatchedTo	Matched \"{row.DisplayName}\" to {hit.Title ?? "the pasted URL"}.
+MainVm_NexusConnected	Connected to Nexus as {NexusAccountLine}.
+MainVm_NexusSignInIncomplete	Nexus sign-in didn't complete.
+MainVm_NexusConnectFailed	Nexus connect failed: {e.Message}
+MainVm_NexusDisconnected	Disconnected from Nexus.
+MainVm_NothingInstalled	Nothing was installed.
+MainVm_UpdateCancelled	Update cancelled.
+MainVm_DropCounts	Updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
+MainVm_DropKept	— old versions kept, revert anytime.
+MainVm_DropIdentifiedCf	. Identified {identified} on CurseForge
+MainVm_DropIdentifiedNexus	, {nexusIdentified} on Nexus
+MainVm_SaveNotInstalled	{Path.GetFileName(v.SourcePath)}: not installed, nothing was written
+MainVm_SaveModWorlds_one	Installed {savedCount} save-mod world
+MainVm_SaveModWorlds_other	Installed {savedCount} save-mod worlds
+MainVm_LuaInstalled	Installed {string.Join(", ", luaInstalled)} into UE4SS Mods
+MainVm_LuaFailed	UE4SS Lua install failed: {fail}
+MainVm_ToolInstalled	Installed {t.DisplayName} as a tool for {_ctx.Game.GameName}
+MainVm_ToolFailed	Tool install failed: {fail}
+MainVm_DropCountsLower	updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
+MainVm_ToolClosed	{entry.DisplayName} closed.
+MainVm_ToolClosedSnapshot	{entry.DisplayName} closed. Snapshot saved as '{snapLabel}'.
+MainVm_ToolSnapshotting	Snapshotting save before launching {entry.DisplayName}…
+MainVm_Launching	Launching {entry.DisplayName}…
+MainVm_LaunchFailed	Couldn't launch {entry.DisplayName}: {ex.Message}
+MainVm_NoPicker	Couldn't open the picker — main window not ready yet.
+MainVm_NoSaveFolder	No save folder configured — set one in Saves first.
+MainVm_FrameworkInstallFailed	Couldn't install {fw.DisplayName}.
+MainVm_FrameworkSkipped	Skipped {fw.DisplayName} install
+MainVm_FrameworkInstalled	Installed {fw.DisplayName} ({r.InstalledFiles.Count} file(s) to {r.InstallPath})
+MainVm_FrameworkInstallError	Couldn't install {fw.DisplayName}: {ex.Message}
+MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework)
+MainVm_AlreadyInLibrary	{entry.GameName} is already in your library — switched to it.
+MainVm_GameAdded	Added {entry.GameName}.
+MainVm_Rescan_one	Re-scan done — {found} launch option found
+MainVm_Rescan_other	Re-scan done — {found} launch options found
+MainVm_RescanMe2	, Mod Engine 2 config linked.
+MainVm_RescanNone	Re-scan done — no mod launchers found.
+MainVm_GameRemoved	Removed game from the launcher.
+MainVm_MovingData	Moving launcher data: {p.Copied} of {p.Total} files.
+MainVm_ModUninstalled	Uninstalled {row.DisplayName}.
+MainVm_RemapMissing	Couldn't find {bind.Key} to remap (left unchanged).
+MainVm_Remapped	Remapped {bind.Key} -> {newKey.Trim().ToUpperInvariant()}. Restart the mod/UE4SS to apply.
+MainVm_RemapFailed	Couldn't remap {bind.Key}: {e.Message}
+MainVm_ConfigSaved	Saved {key} in {System.IO.Path.GetFileName(configPath)}.
+MainVm_ConfigSaveFailed	Couldn't save {key}: {e.Message}
+# src/ModManager.App/Services/NexusOAuthService.cs
+NexusOAuth_NotConfigured	Secure sign-in is being finalized with Nexus. Try again shortly.
+NexusOAuth_StateMismatch	Sign-in could not be verified (state mismatch). Please try again.
+NexusOAuth_Cancelled	Sign-in was cancelled.
+NexusOAuth_ExchangeFailed	Could not complete sign-in with Nexus.
+NexusOAuth_TimedOut	Sign-in timed out.
+NexusOAuth_NoPort	Could not bind a loopback callback port.
+# src/ModManager.App/Services/AgentToolService.cs
+AgentTool_NotBundled	This build of 626 doesn't include the agent tool.
+AgentTool_CmdCannotStart	626 can't set up the agent tool for this Windows account. The account's folder name has an & or ^ (or brackets with no space), and Claude can't start a program from a folder named that way.
+AgentTool_LauncherUnwritable	626 couldn't write the launcher: a data folder's path has characters it can't put in one yet.
+AgentTool_SetUp	The agent tool is set up. Add it to Claude with the command below.
+AgentTool_Removed	The agent tool is removed. Claude still lists {AgentToolInstall.ServerName} until you remove it there: claude mcp remove --scope user {AgentToolInstall.ServerName}.
+AgentTool_RemovedOneHeld	The agent tool is removed. One copy is still open in a Claude session and goes the next time you set up or remove. Claude still lists {AgentToolInstall.ServerName} until you remove it there: claude mcp remove --scope user {AgentToolInstall.ServerName}.
+# src/ModManager.App/Services/GameDefinitionResolver.cs
+GameDef_InstallFolder	Install folder
+GameDef_ModFolder	Mod folder
+GameDef_SaveFolder	Save folder
+GameDef_RequiredLauncher	Required launcher
+GameDef_NotResolved	not resolved
+GameDef_NotFoundYet	not found on disk yet
+# src/ModManager.App/Services/LaunchVerifier.cs
+LaunchVerify_TheGame	The game
+# src/ModManager.App/Services/LibraryCheckService.cs
+LibraryCheck_CannotFixMissing	626 can't fix a missing folder. Use Remove from 626 if the game is gone for good.
+LibraryCheck_GameGone	That game isn't in your library any more.
+LibraryCheck_GameRunning	{stored.GameName} is running. Close it, then try again.
+LibraryCheck_CannotMoveHere	626 can't move games from here yet. Use Game setup.
+LibraryCheck_Busy	Something else is still running. Give it a moment, then try again.
+LibraryCheck_FolderBack	{stored.GameName}'s folder is back where it was, so there is nothing to move.
+LibraryCheck_NewFolderGone	626 can't find {stored.GameName} at {newRoot} any more.
+LibraryCheck_MoveDidNotHappen	The move didn't happen. The status line says why.
+LibraryCheck_NothingToChange	Nothing needed changing.
+LibraryCheck_ApplyFailed	Couldn't apply that fix, so nothing was changed
+# src/ModManager.App/Services/PluginFeedSource.cs
+PluginFeed_AlreadyRunning	already running
+PluginFeed_NotConnected	not connected
+PluginFeed_UpdatesOff	keep-plugins-updated is off
+PluginFeed_Debounce	debounce active
+PluginFeed_LoadFailed	plugin installed but failed to load
+PluginFeed_Unverified	couldn't reach or verify the plugin feed
+PluginFeed_NeedsLauncher	this plugin needs launcher v{need} — update the launcher
+PluginFeed_Unreachable	couldn't reach the plugin feed
+PluginFeed_TimedOut	plugin feed request timed out
+PluginFeed_FetchFailed	plugin fetch failed
+# src/ModManager.App/Services/PluginsTxtWriteCheck.cs
+PluginsTxt_Redirected	626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it.
+# src/ModManager.App/Services/RegistrationRepairService.cs
+RegistrationRepair_MoveFailed	The launcher data could not be moved.
+RegistrationRepair_SaveFailed	Couldn't save your settings, so nothing was changed
+# src/ModManager.App/Services/SaveEditorService.cs
+SaveEditor_SnapshotFailed	Couldn't snapshot the save before editing ({CoreTextArg.MessageOf(e)}). Edit was NOT applied.
+SaveEditor_EditFailed	Edit failed ({CoreTextArg.MessageOf(e)}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.
+# src/ModManager.App/Services/SaveWriteRiskPrompt.cs
+SaveWriteRisk_Body	This game carries a ban risk, and its publisher's rules can treat a modified save as a reason to ban an account. The launcher snapshots the save first, so you can put it back. It can't tell you whether an edited save is safe to take online, and it won't guess.
+SaveWriteRisk_Cloud	If your saves sync to the cloud, the edited one syncs too.
+SaveWriteRisk_DontAsk	Don't ask again for this game's saves
+SaveWriteRisk_Title	Write to a save on {gameName}?
+SaveWriteRisk_Write	Write the save
+SaveWriteRisk_Cancel	Cancel
+# src/ModManager.App/Services/ThemeService.cs
+Theme_JsonIncomplete	That JSON isn't a complete theme — it's missing required color fields.
+# src/ModManager.App/Services/TrayIcon.cs
+TrayIcon_WindowFailed	Couldn't create the tray icon's window (error {Marshal.GetLastWin32Error()}).
+TrayIcon_AddFailed	Couldn't add the launcher's icon to the notification area.
+TrayIcon_Open	Open 626 Mod Launcher
+TrayIcon_Quit	Quit

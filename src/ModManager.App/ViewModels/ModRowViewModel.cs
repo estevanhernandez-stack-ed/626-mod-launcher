@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using ModManager.App.Text;
 using ModManager.Core;
 
 namespace ModManager.App.ViewModels;
@@ -28,25 +29,25 @@ public sealed partial class ModRowViewModel : ObservableObject
     // Screen-reader names carry the mod's identity — 27 rows must never announce as 27
     // identical "toggle switch" / "uninstall" controls (vibe-glow F-034).
     public string ToggleAutomationName => BaseLocked
-        ? $"{DisplayName} is part of the game, so 626 won't turn it off"
-        : (ToggleIsOn ? "Disable " : "Enable ") + DisplayName;
-    public string EndorseAutomationName => "Endorse " + DisplayName;
-    public string ReadmeAutomationName => "Readme for " + DisplayName;
-    public string ConfigAutomationName => "Configure " + DisplayName;
-    public string IniAutomationName => "Edit INI files for " + DisplayName;
-    public string UninstallAutomationName => "Uninstall " + DisplayName;
-    public string ChipGlossaryAutomationName => "Chip glossary for " + DisplayName;
-    public string MpCompatAutomationName => "Multiplayer compatibility for " + DisplayName;
-    public string ModUrlAutomationName => ModUrlLabel + " page for " + DisplayName;
-    public string SourceAutomationName => "Source for " + DisplayName;
-    public string DonateAutomationName => "Donate for " + DisplayName;
-    public string MissingFrameworkAutomationName => "Install the missing framework for " + DisplayName;
+        ? Loc.Format("ModRow_ToggleLockedName", DisplayName)
+        : ToggleIsOn ? Loc.Format("ModRow_DisableName", DisplayName) : Loc.Format("ModRow_EnableName", DisplayName);
+    public string EndorseAutomationName => Loc.Format("ModRow_EndorseName", DisplayName);
+    public string ReadmeAutomationName => Loc.Format("ModRow_ReadmeName", DisplayName);
+    public string ConfigAutomationName => Loc.Format("ModRow_ConfigureName", DisplayName);
+    public string IniAutomationName => Loc.Format("ModRow_IniName", DisplayName);
+    public string UninstallAutomationName => Loc.Format("ModRow_UninstallName", DisplayName);
+    public string ChipGlossaryAutomationName => Loc.Format("ModRow_ChipGlossaryName", DisplayName);
+    public string MpCompatAutomationName => Loc.Format("ModRow_MpCompatName", DisplayName);
+    public string ModUrlAutomationName => Loc.Format("ModRow_ModUrlName", ModUrlLabel, DisplayName);
+    public string SourceAutomationName => Loc.Format("ModRow_SourceName", DisplayName);
+    public string DonateAutomationName => Loc.Format("ModRow_DonateName", DisplayName);
+    public string MissingFrameworkAutomationName => Loc.Format("ModRow_MissingFrameworkName", DisplayName);
 
     /// <summary>Stable automation id for this row. Keyed on <c>Mod.Name</c> — the on-disk name — and
     /// deliberately NOT on <see cref="DisplayName"/>, which is a title that Nexus metadata can rewrite
     /// underneath a running app. A harness that pinned itself to the pretty name would go red the
     /// first time an identify pass improved a title, which is the opposite of a regression.</summary>
-    public string RowAutomationId => $"ModRow.{Mod.Name}";
+    public string RowAutomationId => $"ModRow.{Mod.Name}"; // not-prose: automation id
     // Busy disables the toggle while the file move + rescan runs; WinUI's disabled visual state
     // carries the dimming (vibe-glow F-016). CanInteract folds in the static CanToggle gate.
     [ObservableProperty]
@@ -61,13 +62,13 @@ public sealed partial class ModRowViewModel : ObservableObject
     public bool IsBase => Mod.IsBase;
     private bool BaseLocked => Mod.IsBase && Enabled;
     public Visibility GameFileChipVisibility => Mod.IsBase ? Visibility.Visible : Visibility.Collapsed;
-    public string GameFileChipAutomationId => $"GameFileChip.{Mod.Name}";
-    public string GameFileChipAutomationName => $"Game file: {DisplayName}";
+    public string GameFileChipAutomationId => $"GameFileChip.{Mod.Name}"; // not-prose: automation id
+    public string GameFileChipAutomationName => Loc.Format("ModRow_GameFileName", DisplayName);
     public string GameFileTooltip => Enabled
-        ? "Part of the game, so 626 won't turn it off."
+        ? Loc.Get("ModRow_GameFileTipOn")
         : Mod.HeldOverOriginal
-            ? "Your copy, kept while the game's original is in place. Turn it on to bring it back."
-            : "Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.";
+            ? Loc.Get("ModRow_GameFileTipHeld")
+            : Loc.Get("ModRow_GameFileTipMoved");
 
     // Load-order mode: show the position number (editable), hide the normal row controls/art.
     [ObservableProperty]
@@ -111,9 +112,9 @@ public sealed partial class ModRowViewModel : ObservableObject
     /// OneWay bindings pick the change up live once they exist.</summary>
     public void NotifyEndorseChanged()
     {
-        OnPropertyChanged("IsEndorsed");
-        OnPropertyChanged("EndorseGlyph");
-        OnPropertyChanged("EndorseTooltip");
+        OnPropertyChanged("IsEndorsed"); // not-prose: property name
+        OnPropertyChanged("EndorseGlyph"); // not-prose: property name
+        OnPropertyChanged("EndorseTooltip"); // not-prose: property name
     }
 
     // A multi-variant family row shows the BASE title (e.g. "Faster Ships"); the per-level distinction
@@ -147,12 +148,12 @@ public sealed partial class ModRowViewModel : ObservableObject
             try { var t = System.IO.File.ReadAllText(ReadmeFilePath); if (!string.IsNullOrWhiteSpace(t)) return t; }
             catch { /* fall through to the description / empty state */ }
         }
-        return string.IsNullOrWhiteSpace(Mod.Description) ? "No readme available." : Mod.Description!;
+        return string.IsNullOrWhiteSpace(Mod.Description) ? Loc.Get("ModRow_NoReadme") : Mod.Description!;
     }
 
     // Author credit line — visible, clickable attribution (honor the builders). Each link opens
     // in the browser via HyperlinkButton.NavigateUri; SafeUrl guards to http(s) only.
-    public string AuthorText => string.IsNullOrEmpty(Mod.Author) ? "" : $"by {Mod.Author}";
+    public string AuthorText => string.IsNullOrEmpty(Mod.Author) ? "" : Loc.Format("ModRow_Author", Mod.Author);
     public Visibility AuthorVisibility => string.IsNullOrEmpty(Mod.Author) ? Visibility.Collapsed : Visibility.Visible;
 
     public Uri? ModUri => SafeUrl.IsHttpUrl(Mod.ModUrl) ? new Uri(Mod.ModUrl!) : null;
@@ -164,9 +165,9 @@ public sealed partial class ModRowViewModel : ObservableObject
         get
         {
             var host = ModUri?.Host ?? "";
-            if (host.Contains("nexusmods", StringComparison.OrdinalIgnoreCase)) return "Nexus";
-            if (host.Contains("curseforge", StringComparison.OrdinalIgnoreCase)) return "CurseForge";
-            return "Mod page";
+            if (host.Contains("nexusmods", StringComparison.OrdinalIgnoreCase)) return Loc.Get("ModRow_HostNexus"); // not-prose: host name matched by code
+            if (host.Contains("curseforge", StringComparison.OrdinalIgnoreCase)) return Loc.Get("ModRow_HostCurseForge"); // not-prose: host name matched by code
+            return Loc.Get("ModRow_HostOther");
         }
     }
 
@@ -176,10 +177,10 @@ public sealed partial class ModRowViewModel : ObservableObject
     public Uri? DonateUri => SafeUrl.IsHttpUrl(Mod.Donate) ? new Uri(Mod.Donate!) : null;
     public Visibility DonateVisibility => DonateUri is null ? Visibility.Collapsed : Visibility.Visible;
 
-    public string DownloadsText => Mod.Downloads is > 0 ? $"{Mod.Downloads:N0} downloads" : "";
+    public string DownloadsText => Mod.Downloads is > 0 ? Loc.Format("ModRow_Downloads", Mod.Downloads) : "";
     public Visibility DownloadsVisibility => Mod.Downloads is > 0 ? Visibility.Visible : Visibility.Collapsed;
 
-    public string EndorsementsText => Mod.EndorsementCount is > 0 ? $"{Mod.EndorsementCount:N0} endorsements" : "";
+    public string EndorsementsText => Mod.EndorsementCount is > 0 ? Loc.Format("ModRow_Endorsements", Mod.EndorsementCount) : "";
     public Visibility EndorsementsVisibility => Mod.EndorsementCount is > 0 ? Visibility.Visible : Visibility.Collapsed;
     public Visibility RemovedFromNexusVisibility => Mod.Available == false ? Visibility.Visible : Visibility.Collapsed;
 
@@ -202,16 +203,16 @@ public sealed partial class ModRowViewModel : ObservableObject
     public MpRisk EffectiveMp => MpCompat.Effective(MpCompat.InferAll(Mod.Class, Mod.Description), MpOverride);
     public string MpBadge => EffectiveMp switch
     {
-        MpRisk.Safe => "MP-SAFE",
-        MpRisk.Risky => "MP-RISKY",
-        MpRisk.SpOnly => "SP-ONLY",
-        _ => "MP?",
+        MpRisk.Safe => Loc.Get("Main_ChipMpSafe"),
+        MpRisk.Risky => Loc.Get("Main_ChipMpRisky"),
+        MpRisk.SpOnly => Loc.Get("ModRow_BadgeSpOnly"),
+        _ => Loc.Get("Main_ChipMpUnknown"),
     };
     public Brush? MpBadgeBrush => EffectiveMp switch
     {
-        MpRisk.Safe => Res("ThemeAccent"),
-        MpRisk.Risky or MpRisk.SpOnly => Res("ThemeDanger"),
-        _ => Res("ThemeInkSoft"),
+        MpRisk.Safe => Res("ThemeAccent"), // not-prose: theme resource key
+        MpRisk.Risky or MpRisk.SpOnly => Res("ThemeDanger"), // not-prose: theme resource key
+        _ => Res("ThemeInkSoft"), // not-prose: theme resource key
     };
     public double MpBadgeOpacity => EffectiveMp == MpRisk.Unknown ? 0.5 : 1.0;
     private static Brush? Res(string key) => Application.Current.Resources.TryGetValue(key, out var v) ? v as Brush : null;
@@ -268,7 +269,7 @@ public sealed partial class ModRowViewModel : ObservableObject
     // Version). Surfaced as an UPDATE chip. Computed in Core (Mod.UpdateAvailable); the chip is purely
     // display. OneTime is correct — the row VM is rebuilt on every rescan, so this never goes stale.
     public Visibility UpdateAvailableVisibility => Mod.UpdateAvailable ? Visibility.Visible : Visibility.Collapsed;
-    public string UpdateTooltip => $"Nexus has {Mod.NexusLatestVersion} — you have {Mod.Version}";
+    public string UpdateTooltip => Loc.Format("ModRow_UpdateTip", Mod.NexusLatestVersion, Mod.Version);
 
     // Another tool (e.g. Vortex) manages this mod's folder — we surface it read-only with a badge
     // so the picture is complete, but the toggle is disabled and there's no uninstall (honor the law).
@@ -293,7 +294,7 @@ public sealed partial class ModRowViewModel : ObservableObject
     public bool HasVariant => !string.IsNullOrEmpty(Mod.Variant);
     public Visibility VariantVisibility => HasVariant ? Visibility.Visible : Visibility.Collapsed;
     public string VariantChip => Mod.Variant ?? "";
-    public string ClassChip => (Mod.Class ?? "both").ToUpperInvariant();
+    public string ClassChip => (Mod.Class ?? "both").ToUpperInvariant(); // not-prose: Mod.Class value, shown as the chip
 
     /// <summary>Human-friendly explainer for the class chip (BOTH/SP/MP). Used as a hover tooltip;
     /// the chip text itself stays terse. Switch is on the chip's literal value, which the VM derives
@@ -302,27 +303,27 @@ public sealed partial class ModRowViewModel : ObservableObject
     /// mode picks up the right value at first render and never goes stale.</summary>
     public string ClassChipTooltip => ClassChip switch
     {
-        "BOTH" => "This mod is active in both your SP and MP loadouts.",
-        "SP"   => "This mod is active only in your single-player loadout.",
-        "MP"   => "This mod is active only in your multiplayer loadout.",
+        "BOTH" => Loc.Get("ModRow_ClassBoth"), // not-prose: Mod.Class value
+        "SP"   => Loc.Get("ModRow_ClassSp"), // not-prose: Mod.Class value
+        "MP"   => Loc.Get("ModRow_ClassMp"), // not-prose: Mod.Class value
         // Loose-root / direct-inject rows carry the detector's KIND in Class — nature, not loadout.
-        "PLUGIN"   => "ASI plugin — a loose mod in the game root that loads through the ASI loader.",
-        "SHADERS"  => "Shader/addon package (ReShade addons, presets, shader toggles).",
-        "LOADER"   => "The proxy DLL other mods inject through — disabling it disables every ASI plugin.",
-        "GRAPHICS" => "Graphics/post-processing mod (ReShade and friends).",
-        _      => $"Mod class: {ClassChip}",
+        "PLUGIN"   => Loc.Get("ModRow_ClassPlugin"), // not-prose: Mod.Class value
+        "SHADERS"  => Loc.Get("ModRow_ClassShaders"), // not-prose: Mod.Class value
+        "LOADER"   => Loc.Get("ModRow_ClassLoader"), // not-prose: Mod.Class value
+        "GRAPHICS" => Loc.Get("ModRow_ClassGraphics"), // not-prose: Mod.Class value
+        _      => Loc.Format("ModRow_ClassOther", ClassChip),
     };
 
-    /// <summary>Human-friendly explainer for the MP-safety badge. Switches on the badge text the VM
-    /// renders (MP-SAFE / MP-RISKY / SP-ONLY / MP?). Replaces the previous static "click to set" line
-    /// with state-aware help.</summary>
-    public string MpBadgeTooltip => MpBadge switch
+    /// <summary>Human-friendly explainer for the MP-safety badge. Switches on the effective risk, not on the
+    /// badge text, which is now read from the table. Replaces the previous static "click to set" line
+    /// with state-aware help. The old fifth arm ("Multiplayer safety — click to set.") was dead: the badge
+    /// always reads one of the four.</summary>
+    public string MpBadgeTooltip => EffectiveMp switch
     {
-        "MP-SAFE"  => "Author or verified-safe list says this works in MP. Click to override.",
-        "MP-RISKY" => "Flagged as risky in MP (anti-cheat / desync). Click to override.",
-        "SP-ONLY"  => "Marked SP-only — not in your MP loadout. Click to override.",
-        "MP?"      => "No MP stance claimed. Click to override (MP-safe, MP-risky, or SP-only).",
-        _          => "Multiplayer safety — click to set.",
+        MpRisk.Safe => Loc.Get("ModRow_MpSafeTip"),
+        MpRisk.Risky => Loc.Get("ModRow_MpRiskyTip"),
+        MpRisk.SpOnly => Loc.Get("ModRow_MpSpOnlyTip"),
+        _ => Loc.Get("ModRow_MpUnknownTip"),
     };
 
     /// <summary>Display name of the framework this mod's engine is missing ("UE4SS"); empty when
@@ -347,17 +348,19 @@ public sealed partial class ModRowViewModel : ObservableObject
     /// <summary>Chip label: "NEEDS UE4SS" (required) or "MAY NEED ELDEN MOD LOADER" (conditional).
     /// Uppercased to match the existing chip convention.</summary>
     public string MissingFrameworkChip => HasMissingFramework
-        ? (LoaderHintIsSoft ? "MAY NEED " : "NEEDS ") + MissingFrameworkName.ToUpperInvariant()
+        ? (LoaderHintIsSoft
+            ? Loc.Format("ModRow_MayNeedChip", MissingFrameworkName.ToUpperInvariant())
+            : Loc.Format("ModRow_NeedsChip", MissingFrameworkName.ToUpperInvariant()))
         : "";
 
     /// <summary>Chip color: amber (warning) for a conditional hint, red (danger) for a required one.</summary>
-    public Brush? MissingFrameworkBrush => Res(LoaderHintIsSoft ? "ThemeWarning" : "ThemeDanger");
+    public Brush? MissingFrameworkBrush => Res(LoaderHintIsSoft ? "ThemeWarning" : "ThemeDanger"); // not-prose: theme resource keys
 
     public Uri? MissingFrameworkUri => SafeUrl.IsHttpUrl(MissingFrameworkUrl) ? new Uri(MissingFrameworkUrl!) : null;
 
     /// <summary>Stable id for the chip, keyed on the on-disk name for the same reason
     /// <see cref="RowAutomationId"/> is.</summary>
-    public string MissingFrameworkAutomationId => $"ModNeeds.{Mod.Name}";
+    public string MissingFrameworkAutomationId => $"ModNeeds.{Mod.Name}"; // not-prose: automation id
 
     // ---- Direct-inject config override (wave 9) --------------------------------------------------
     // This lived in Settings as a catalog browser: every KnownDirectInjectMod with a config path,
@@ -373,8 +376,8 @@ public sealed partial class ModRowViewModel : ObservableObject
 
     public bool HasConfigOverride => DirectInjectModId.Length > 0 && DirectInjectConfigRelPaths.Count > 0;
     public Visibility ConfigOverrideVisibility => HasConfigOverride ? Visibility.Visible : Visibility.Collapsed;
-    public string ConfigOverrideAutomationId => $"ModConfigOverride.{Mod.Name}";
-    public string ConfigOverrideAutomationName => $"Override the config path for {DisplayName}";
+    public string ConfigOverrideAutomationId => $"ModConfigOverride.{Mod.Name}"; // not-prose: automation id
+    public string ConfigOverrideAutomationName => Loc.Format("ModRow_ConfigOverrideName", DisplayName);
 
     /// <summary>What the chip offers when pressed (wave 8, item 5). It was a HyperlinkButton to a
     /// GitHub releases page - so the app's answer to "you need UE4SS" was a list of files a first-time
@@ -403,7 +406,7 @@ public sealed partial class ModRowViewModel : ObservableObject
 
     public string OwnedConfigWarning =>
         Mod.ReadOnly && !string.IsNullOrEmpty(Mod.Managed)
-            ? $"Managed by {Mod.Managed!.ToUpperInvariant()} — config edits may be overwritten on its next deploy."
+            ? Loc.Format("ModRow_ManagedWarning", Mod.Managed!.ToUpperInvariant())
             : "";
     public Visibility OwnedConfigWarningVisibility =>
         string.IsNullOrEmpty(OwnedConfigWarning) ? Visibility.Collapsed : Visibility.Visible;
@@ -453,8 +456,8 @@ public sealed partial class ModRowViewModel : ObservableObject
     /// <summary>Segoe MDL2 heart: filled (HeartFill, U+EB52) when endorsed, outline (Heart, U+EB51)
     /// otherwise. Bound OneWay so the glyph flips in place after a toggle writes a new
     /// <see cref="Mod.Endorsed"/>. C# escapes keep the PUA codepoints portable in source.</summary>
-    public string EndorseGlyph => IsEndorsed ? "\uEB52" : "\uEB51";
+    public string EndorseGlyph => IsEndorsed ? "\uEB52" : "\uEB51"; // not-prose: Segoe MDL2 glyph codepoints
 
     /// <summary>Hover copy — terse, builder-to-builder. Bound OneWay to track the toggle.</summary>
-    public string EndorseTooltip => IsEndorsed ? "Endorsed — click to retract" : "Endorse on Nexus";
+    public string EndorseTooltip => IsEndorsed ? Loc.Get("ModRow_EndorsedTip") : Loc.Get("ModRow_EndorseTip");
 }

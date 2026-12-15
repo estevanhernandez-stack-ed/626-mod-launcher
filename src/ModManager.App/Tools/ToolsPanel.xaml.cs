@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core.Frameworks;
 using ModManager.Core.Tools;
@@ -27,6 +28,9 @@ public sealed partial class ToolsPanel : UserControl
     /// (HasTools / HasMissingTools / ToolsEmptyHintVisibility / ToolsRowVisible) flow from
     /// MainViewModel — they fire at every <c>ReloadModsAsync</c> tick.</summary>
     public MainViewModel? ViewModel { get; set; }
+
+    /// <summary>The loader chip's label, bound from the row template.</summary>
+    public static string LaunchLabel(string name) => Loc.Format("Tools_LaunchVia", name);
 
     // Snapshot-then-launch lives on the VM. The handler reads the tool entry off the button's Tag
     // (Task 8 convention — the slim row uses Tag rather than CommandParameter) and delegates.
@@ -97,9 +101,9 @@ public sealed partial class ToolsPanel : UserControl
         if (sender is not FrameworkElement el || el.Tag is not FrameworkInstallManifest m) return;
 
         var usage = MainViewModel.FrameworkUsageFor(m);
-        UsageTip.Title = $"How to use {usage.DisplayName}";
+        UsageTip.Title = Loc.Format("Tools_HowToUseTitle", usage.DisplayName);
         UsageTip.Subtitle = string.Join("\n", usage.Lines)
-            + (usage.DocsUrl is not null ? $"\n\nDocs: {usage.DocsUrl}" : "");
+            + (usage.DocsUrl is not null ? "\n\n" + Loc.Format("Tools_DocsLine", usage.DocsUrl) : "");
         UsageTip.Target = el;
         UsageTip.IsOpen = true;
     }
@@ -123,7 +127,7 @@ public sealed partial class ToolsPanel : UserControl
 
         var dialog = new ContentDialog
         {
-            Title = $"Remove {m.DisplayName}?",
+            Title = Loc.Format("Tools_RemoveTitle", m.DisplayName),
             Content = new TextBlock
             {
                 // "will delete N files" was measured against reality on the rig and found to be a lie in
@@ -131,14 +135,11 @@ public sealed partial class ToolsPanel : UserControl
                 // them, because the launcher had installed over an existing copy and its snapshot put
                 // that copy back. Correct behaviour, wrong sentence - a user who reads "delete 19" and
                 // then finds 18 still there concludes it failed. Say what it actually does.
-                Text = $"The launcher will undo its own install of {m.DisplayName}: it removes the "
-                       + $"{m.InstalledFiles.Count} file(s) it added to {m.InstallPath}, and puts back "
-                       + "anything it replaced when it installed. Mods that need it will stop loading "
-                       + "until you install it again. Nothing else in the game folder is touched.",
+                Text = Loc.Format("Tools_RemoveBody", m.DisplayName, m.InstalledFiles.Count, m.InstallPath),
                 TextWrapping = TextWrapping.Wrap,
             },
-            PrimaryButtonText = "Remove it",
-            CloseButtonText = "Keep it",
+            PrimaryButtonText = Loc.Get("Tools_RemoveIt"),
+            CloseButtonText = Loc.Get("Tools_KeepIt"),
             XamlRoot = XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog);
@@ -165,10 +166,10 @@ public sealed partial class ToolsPanel : UserControl
             var list = new ListView { ItemsSource = inis, SelectionMode = ListViewSelectionMode.Single };
             var picker = new ContentDialog
             {
-                Title = $"Edit which settings file in {m.DisplayName}?",
+                Title = Loc.Format("Tools_EditWhichFile", m.DisplayName),
                 Content = list,
-                PrimaryButtonText = "Open",
-                CloseButtonText = "Cancel",
+                PrimaryButtonText = Loc.Get("Tools_Open"),
+                CloseButtonText = Loc.Get("Tools_Cancel"),
                 IsPrimaryButtonEnabled = false,
                 XamlRoot = this.XamlRoot,
             };
@@ -181,7 +182,7 @@ public sealed partial class ToolsPanel : UserControl
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = "No game data dir available — can't snapshot INI history.";
+            ViewModel.StatusText = Loc.Get("Tools_NoDataDir");
             return;
         }
 

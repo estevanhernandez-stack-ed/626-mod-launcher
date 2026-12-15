@@ -111,8 +111,8 @@ public class XamlProseFenceTests
             .Select(l => l.Split('\t'))
             .ToDictionary(p => p[0], p => int.Parse(p[1]), StringComparer.Ordinal);
 
-        // Today's truth: L5 drives the sum to 0, and then this floor becomes an exempt-file floor like Core's.
-        Assert.True(baseline.Values.Sum() > 0, "The baseline is empty; XAML still holds English, or the scanner is blind.");
+        // The exit: L5 drove the sum to 0 with the main window. A blind scanner is caught by the planted-sentence
+        // theories above, so an empty baseline now means the XAML holds no English, and the diff below holds it there.
 
         var diffs = actual.Keys.Union(baseline.Keys)
             .Select(k => (k, now: actual.GetValueOrDefault(k), was: baseline.GetValueOrDefault(k)))

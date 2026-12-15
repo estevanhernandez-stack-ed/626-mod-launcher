@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 
 namespace ModManager.App.Vortex;
 
@@ -8,6 +9,6 @@ public sealed partial class VortexTakeoverDialog : ContentDialog
     {
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
-        BodyText.Text = $"\"{modName}\" lives in a folder Vortex used to deploy. Take it over so you can manage it here?";
+        BodyText.Text = Loc.Format("VortexTakeover_Body", modName);
     }
 }

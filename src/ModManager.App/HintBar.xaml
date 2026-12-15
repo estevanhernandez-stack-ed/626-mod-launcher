@@ -15,7 +15,7 @@
         </Grid.ColumnDefinitions>
         <TextBlock x:Name="HintText" Grid.Column="0" TextWrapping="Wrap" VerticalAlignment="Center"
                    Foreground="{StaticResource ThemeInk}" />
-        <HyperlinkButton x:Name="GuideLink" Grid.Column="1" Content="Learn more" Click="OnGuide" />
-        <Button x:Name="DismissButton" Grid.Column="2" Content="Got it" Click="OnDismiss" />
+        <HyperlinkButton x:Uid="HintBarGuideLink" x:Name="GuideLink" Grid.Column="1" Click="OnGuide" />
+        <Button x:Uid="HintBarDismissButton" x:Name="DismissButton" Grid.Column="2" Click="OnDismiss" />
     </Grid>
 </UserControl>

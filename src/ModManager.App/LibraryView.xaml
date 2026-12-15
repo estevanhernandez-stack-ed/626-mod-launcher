@@ -17,13 +17,12 @@
                 <!-- The whole row opens the game (OnManage -> OpenGameCommand). A panel-styled
                      Button gives hover/pressed/keyboard for free; the inner Play button
                      handles its own click so it won't also open the game. -->
-                <Button Click="OnManage" Tag="{x:Bind}" Margin="0,0,0,6"
+                <Button x:Uid="LibraryOpenThisGame" Click="OnManage" Tag="{x:Bind}" Margin="0,0,0,6"
                         AutomationProperties.AutomationId="{x:Bind RowAutomationId}"
                         AutomationProperties.Name="{x:Bind Name}"
                         HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
                         Background="{StaticResource ThemePanel}" BorderThickness="0"
-                        Padding="0" CornerRadius="0"
-                        ToolTipService.ToolTip="Open this game's mods">
+                        Padding="0" CornerRadius="0">
                 <Grid Padding="10,10" ColumnSpacing="14">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -76,18 +75,16 @@
                                 <TextBlock AutomationProperties.HelpText="{x:Bind UpdateBadgeTooltip}" Text="{x:Bind UpdateBadgeText}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}"
                                            Foreground="{StaticResource ThemeAccent}" />
                             </Border>
-                            <Border CornerRadius="0" Padding="6,2" Background="{StaticResource ThemeBarBg}"
+                            <Border x:Uid="LibraryModdingThisGame" CornerRadius="0" Padding="6,2" Background="{StaticResource ThemeBarBg}"
                                     BorderThickness="1" BorderBrush="{StaticResource ThemeDanger}"
-                                    ToolTipService.ToolTip="Modding this game for online play can get your account banned"
                                     Visibility="{x:Bind BanRiskVisibility}">
-                                <TextBlock AutomationProperties.HelpText="Modding this game for online play can get your account banned" Text="BAN RISK" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}"
+                                <TextBlock x:Uid="LibraryBanRisk" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}"
                                            Foreground="{StaticResource ThemeDanger}" />
                             </Border>
-                            <Border CornerRadius="0" Padding="6,2" Background="{StaticResource ThemeBarBg}"
+                            <Border x:Uid="LibraryModLoadersDetected" CornerRadius="0" Padding="6,2" Background="{StaticResource ThemeBarBg}"
                                     BorderThickness="1" BorderBrush="{StaticResource ThemeAccent}"
-                                    ToolTipService.ToolTip="Mod loaders detected in this game's folder"
                                     Visibility="{x:Bind LoaderVisibility}">
-                                <TextBlock AutomationProperties.HelpText="Mod loaders detected in this game's folder" Text="{x:Bind LoaderChip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}"
+                                <TextBlock x:Uid="LibraryLoaderChip" Text="{x:Bind LoaderChip}" FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource MetaFontSize}"
                                            Foreground="{StaticResource ThemeAccent}" />
                             </Border>
                         </StackPanel>
@@ -95,12 +92,10 @@
 
                     <!-- Play: launch the game's current on-disk state. The vanilla/modded
                          toggle lives in the game view, coupled to the active context. -->
-                    <Button Grid.Column="2" VerticalAlignment="Center"
-                            Content="Play" Foreground="{StaticResource ThemeBg}"
+                    <Button x:Uid="LibraryPlay" Grid.Column="2" VerticalAlignment="Center" Foreground="{StaticResource ThemeBg}"
                             Background="{StaticResource ThemeAccent}"
                             Click="OnPlay" Tag="{x:Bind}"
-                            AutomationProperties.Name="{x:Bind PlayAutomationName}"
-                            ToolTipService.ToolTip="Launch this game" />
+                            AutomationProperties.Name="{x:Bind PlayAutomationName}" />
 
                 </Grid>
                 </Button>
@@ -139,19 +134,17 @@
                         <TextBlock Text="{x:Bind SourceBadge}" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
                         <TextBlock Text="{x:Bind RecencyText}" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkDim}" />
                     </StackPanel>
-                    <TextBlock Text="Not managed by 626" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkDim}" />
+                    <TextBlock x:Uid="LibraryNotManagedBy" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkDim}" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
-                    <Button Content="Start managing" Click="OnStartManaging" Tag="{x:Bind}"
-                            AutomationProperties.Name="{x:Bind ManageAutomationName}"
-                            ToolTipService.ToolTip="Add this game to 626 so you can mod it" />
-                    <Button Content="Play" Foreground="{StaticResource ThemeBg}"
+                    <Button x:Uid="LibraryStartManaging" Click="OnStartManaging" Tag="{x:Bind}"
+                            AutomationProperties.Name="{x:Bind ManageAutomationName}" />
+                    <Button x:Uid="LibraryPlayUnmanaged" Foreground="{StaticResource ThemeBg}"
                             Background="{StaticResource ThemeAccent}"
                             Click="OnPlayUnmanaged" Tag="{x:Bind}"
                             Visibility="{x:Bind PlayVisibility}"
-                            AutomationProperties.Name="{x:Bind PlayAutomationName}"
-                            ToolTipService.ToolTip="Launch this game through its store" />
+                            AutomationProperties.Name="{x:Bind PlayAutomationName}" />
                 </StackPanel>
             </Grid>
         </DataTemplate>
@@ -168,9 +161,9 @@
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="8" MaxWidth="420"
                     AutomationProperties.AutomationId="LibraryEmptyState"
                     Visibility="{x:Bind ViewModel.EmptyVisibility, Mode=OneWay}">
-            <TextBlock Text="Your library is empty" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold"
+            <TextBlock x:Uid="LibraryYourLibraryIs" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold"
                        HorizontalAlignment="Center" Foreground="{StaticResource ThemeInk}" />
-            <TextBlock Text="No installed games turned up here either — use + Game up top to point 626 at one yourself."
+            <TextBlock x:Uid="LibraryNoInstalledGames"
                        TextWrapping="Wrap" TextAlignment="Center" Foreground="{StaticResource ThemeInkSoft}" />
         </StackPanel>
 
@@ -181,7 +174,7 @@
                 <!-- Recent strip: big cover cards, most-recently-played first. Gone entirely when
                      nothing is managed — there is nothing to jump back into yet. -->
                 <StackPanel Spacing="8" Visibility="{x:Bind ViewModel.RecentVisibility, Mode=OneWay}">
-                    <TextBlock Text="JUMP BACK IN" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
+                    <TextBlock x:Uid="LibraryJUMPBACKIN" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
                                Foreground="{StaticResource ThemeInkSoft}" />
                     <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled"
                                   HorizontalScrollMode="Enabled" VerticalScrollMode="Disabled">
@@ -236,9 +229,8 @@
                                    VerticalAlignment="Center" Foreground="{StaticResource ThemeInk}"
                                    AutomationProperties.AutomationId="LibraryCheckNotice"
                                    AutomationProperties.Name="{x:Bind ViewModel.CheckNoticeText, Mode=OneWay}" />
-                        <Button Grid.Column="1" Content="Review" Click="OnReviewLibraryCheck"
-                                AutomationProperties.AutomationId="LibraryCheckReview"
-                                AutomationProperties.Name="Review library check findings" />
+                        <Button x:Uid="LibraryCheckReview" Grid.Column="1" Click="OnReviewLibraryCheck"
+                                AutomationProperties.AutomationId="LibraryCheckReview" />
                     </Grid>
                     <Grid ColumnSpacing="8" Visibility="{x:Bind ViewModel.CheckFixedVisibility, Mode=OneWay}">
                         <Grid.ColumnDefinitions>
@@ -249,9 +241,8 @@
                                    VerticalAlignment="Center" Foreground="{StaticResource ThemeInkSoft}"
                                    AutomationProperties.AutomationId="LibraryCheckFixed"
                                    AutomationProperties.Name="{x:Bind ViewModel.CheckFixedText, Mode=OneWay}" />
-                        <Button Grid.Column="1" Content="Undo" Click="OnUndoLibraryCheck"
-                                AutomationProperties.AutomationId="LibraryCheckUndo"
-                                AutomationProperties.Name="Undo library check fixes" />
+                        <Button x:Uid="LibraryCheckUndo" Grid.Column="1" Click="OnUndoLibraryCheck"
+                                AutomationProperties.AutomationId="LibraryCheckUndo" />
                     </Grid>
                     <TextBlock Text="{x:Bind ViewModel.CheckUndoMessage, Mode=OneWay}" TextWrapping="Wrap"
                                Foreground="{StaticResource ThemeInkSoft}"
@@ -282,7 +273,7 @@
                             <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="ALL GAMES" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
+                        <TextBlock x:Uid="LibraryALLGAMES" Grid.Column="0" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
                                    VerticalAlignment="Center" Foreground="{StaticResource ThemeInkSoft}" />
                         <!-- Cross-game Updates entry point. Present ONLY when something is actually
                              pending — an empty or never-checked library keeps the home clean rather
@@ -294,15 +285,11 @@
                                 Content="{x:Bind ViewModel.UpdatesEntryText, Mode=OneWay}"
                                 Visibility="{x:Bind ViewModel.UpdatesEntryVisibility, Mode=OneWay}"
                                 ToolTipService.ToolTip="{x:Bind ViewModel.UpdatesEntryTooltip, Mode=OneWay}" />
-                        <Button Grid.Column="2" Click="OnRunLibraryCheck" VerticalAlignment="Center"
-                                Content="Check my library"
+                        <Button x:Uid="LibraryCheckRun" Grid.Column="2" Click="OnRunLibraryCheck" VerticalAlignment="Center"
                                 IsEnabled="{x:Bind ViewModel.CheckRunEnabled, Mode=OneWay}"
-                                AutomationProperties.AutomationId="LibraryCheckRun"
-                                AutomationProperties.Name="Check my library"
-                                ToolTipService.ToolTip="Compare your library against what is on disk and fix what drifted." />
-                        <TextBox Grid.Column="3" Width="220" PlaceholderText="Search games…"
+                                AutomationProperties.AutomationId="LibraryCheckRun" />
+                        <TextBox x:Uid="LibrarySearchBox" Grid.Column="3" Width="220"
                                  AutomationProperties.AutomationId="LibrarySearchBox"
-                                 AutomationProperties.Name="Search games"
                                  Text="{x:Bind ViewModel.SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                     </Grid>
 

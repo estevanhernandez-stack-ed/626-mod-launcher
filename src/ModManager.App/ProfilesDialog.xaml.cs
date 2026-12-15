@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core;
 
@@ -9,8 +10,8 @@ namespace ModManager.App;
 /// x:String template cannot.</summary>
 public sealed record ProfileRow(string Name)
 {
-    public string LoadAutomationName => $"Load profile {Name}";
-    public string DeleteAutomationName => $"Delete profile {Name}";
+    public string LoadAutomationName => Loc.Format("Profiles_LoadName", Name);
+    public string DeleteAutomationName => Loc.Format("Profiles_DeleteName", Name);
 }
 
 public sealed partial class ProfilesDialog : ContentDialog
@@ -41,12 +42,12 @@ public sealed partial class ProfilesDialog : ContentDialog
     private async void OnSave(object sender, RoutedEventArgs e)
     {
         var name = NameBox.Text?.Trim();
-        if (string.IsNullOrEmpty(name)) { StatusText.Text = "Enter a name first."; return; }
+        if (string.IsNullOrEmpty(name)) { StatusText.Text = Loc.Get("Profiles_EnterName"); return; }
         try
         {
             await Scanner.SaveProfileAsync(name, _ctx);
             NameBox.Text = "";
-            StatusText.Text = $"Saved '{name}'.";
+            StatusText.Text = Loc.Format("Profiles_Saved", name);
             await Refresh();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -59,9 +60,9 @@ public sealed partial class ProfilesDialog : ContentDialog
         {
             // Route through the VM so the ban-risk gate runs once before any mod gets enabled.
             // On cancel (un-acked high-risk game), the profile is not applied and nothing is enabled.
-            if (!await _vm.LoadProfileAsync(name)) { StatusText.Text = "Load cancelled."; return; }
+            if (!await _vm.LoadProfileAsync(name)) { StatusText.Text = Loc.Get("Profiles_LoadCancelled"); return; }
             Changed = true;
-            StatusText.Text = $"Loaded '{name}'.";
+            StatusText.Text = Loc.Format("Profiles_Loaded", name);
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
     }
@@ -72,7 +73,7 @@ public sealed partial class ProfilesDialog : ContentDialog
         try
         {
             await Scanner.DeleteProfileAsync(name, _ctx);
-            StatusText.Text = $"Deleted '{name}'.";
+            StatusText.Text = Loc.Format("Profiles_Deleted", name);
             await Refresh();
         }
         catch (Exception ex) { StatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }

@@ -3335,3 +3335,53 @@ single spaces between the names, and the `CreditsText` AutomationId. The package
    backed-up file count, below), never
    "1 games" and never a raw key such as `Settings_...`. `Settings_FileCount` reads "files" in both forms by design (it is a counted phrase,
    not a sentence).
+
+## Nine small dialogs in Loc (L5, item 5)
+
+None of these nine opens read-only, so the proof is the conversion ledger plus the English pins, and no walk was run. When you next
+open each one, read it against the words below. Expected: the same words as before, never a raw key such as `CharacterEdit_...`.
+
+- Character edit (save editor, Edit on a character): the intro line reads `Editing "<name>", currently Lv <n>.` (with `— <class>` after the
+  name when a class is set), and the level line under the stats reads `→ Level <n> (recomputed from stats)` and follows the stat boxes.
+- Discovery review (adopt what's already installed): the Adopt button counts live ("Adopt 1 mod", "Adopt 2 mods", "Adopt 1 loader");
+  a download-only sweep reads "Mods you've downloaded" with its blurb and shows "Install N download(s)". Each row's checkbox name reads "Approve <headline>".
+- Framework install: the headline reads `<framework> — install at game root?`, the byline `by <author>  ·  <url>`, and a replace warning reads
+  `N existing file(s) will be replaced and backed up to ...`.
+- Framework unrecognized nudge: title, both paragraphs and the three buttons (Continue as mod, Open feedback link, Cancel) read as before.
+- Identify review: "Apply N change(s)" counts live; rows read `<query> → <name> · by <author>` or `<query> — no confident match`; a loaders-only
+  run shows the loaders blurb, the same one Discovery review shows.
+- INI editor: Save, then Restore previous, then Save on a throwaway INI. The status bar reads "Saved <file>. Previous version kept in INI history.",
+  "Loaded previous version of <file> — hit Save to commit." and, with no history, "No previous version of <file> to restore."
+- Library check: each finding row keeps its Apply, Skip and Remove from 626 buttons and their per-game names (`Apply <game>` and so on); the
+  Remove confirmation reads "Remove <game> from 626? Your mod files stay on disk."; Apply all and Close keep their names.
+- Manual match: the intro line reads `Pick a Nexus or CurseForge mod page for "<name>".`; the URL box shows its header and placeholder.
+- New theme: Copy prompt reads "Prompt copied — paste it into any AI chat, then bring the JSON back here."; importing a low-contrast theme reads
+  "Theme imported. Readability heads-up: ..." with " (+N more pair(s))" when more than one pair warns, and "pair" for exactly 1 more.
+
+## Eleven more surfaces in Loc (L5, item 6)
+
+Profiles and the Updates directory open read-only and were walked before and after (byte-identical). The other nine open only from a write
+flow, an update or the network, so their proof is the conversion ledger plus the English pins, and no walk was run. When you next open each
+one, read it against the words below. Expected: the same words as before, never a raw key such as `NexusCatalog_...`.
+
+- Nexus catalog dialog: the status line reads "Search Nexus for <game> mods.", then "Loading <game> mods…" (or "searching…" with a query), then
+  "No results for '<query>'." or "No Nexus mods found for <game>."; each row shows "♥ <n>" for endorsements.
+- Nexus mod detail: by-line reads "by <author>  ·  uploaded by <uploader>" (or "Uploaded by <uploader>"), the meta line "v<version>  ·  Updated <date>",
+  the counts "♥ <n>" and "↓ <n>", and the toggles "♥ Endorse"/"♥ Endorsed" and "Track"/"Tracked". A failed endorse or track reads "... Nothing changed."
+- Patch Day dialog: the sentence and the three buttons come from the chip (Core), unchanged; "Not now" keeps its name.
+- Profiles dialog: saving a profile reads "Saved '<name>'.", loading "Loaded '<name>'.", deleting "Deleted '<name>'.", an empty name "Enter a name first."
+  (the empty and idle states were walked; the actions were not pressed).
+- Safe Clear (never opened by a walk): the title, eyebrow, three controls and the two buttons read as before; after a clear the primary button reads "Done"
+  and the danger fill still holds on hover and press.
+- Save offer: title "No <mode> characters yet"; one source reads "Copy your <type> save over? <name>, level <n>, and <k> more comes with it ..." (a save with 2 or
+  more characters says "come"); several sources show one radio each, "<type>: <who>, last played <date>"; the acknowledgment line names the type.
+- Tool configure: the display name box, "Runnable" box, saves checkbox and "Open install folder" link read as before.
+- Update mods: the header reads "Will also install N new file(s):" and hides with no new files.
+- Vortex takeover: the body reads `"<mod>" lives in a folder Vortex used to deploy. Take it over so you can manage it here?`
+- Hint bar: with a hint up, the dismiss button is named "Got it, hide this tip" and the guide link "Learn more in the guide" (UIA names).
+- Tools panel (not walkable): the TOOLS, LOADERS and FRAMEWORKS labels; chip tooltips; "Configure…"; the empty hint "No tools yet. Drop a zip to install, or click +."; a loader chip reads "Launch via <name>" with its tooltip; the framework "How to use <name>" tip with "Docs: <url>"; the remove confirm "Remove <name>?" with "Remove it" and "Keep it"; the settings-file picker "Edit which settings file in <name>?" with "Open" and "Cancel". Read as before.
+- Nexus catalog view (not walkable, opening it calls Nexus): the title reads "BROWSE NEXUS — <GAME>", the search box "Search mods…", the sort list (Most endorsed, Most downloaded, Recently updated, Recently added) and "All categories"; the count reads "20 of 1,234"; a card reads "by <author>", "♥ n", "↓ n", "<category>  ·  v1.2  ·  Updated Mon d, yyyy", and the chips "Update available", "Installed" and "♥ Endorsed" with their tooltips; "Get" and "Load more" (reads "Loading…" while fetching); the empty lines read "No results for '<query>'.", "No <category> mods found for <game>." and "No Nexus mods found for <game>.".
+- Game setup dialog (not walkable, it edits a game's registration): the eyebrow "GAME // SETUP", title "Setup", the rows "Mods found" (reads "None.", "1 mod." or "N mods."), "Loaded by", "Living in", "Set to look in" ("None declared." or paths with "(added by the launcher, not declared)", "(corrected from X by the game's definition)" and "(this folder doesn't exist)"); "Edit setup…" opens the fields Game name, Game folder ("Browse…"), Engine, Mod folder (a game with 3 locations reads "... this game has 3; pick one to edit"), File extensions, Grouping rule, Steam App ID, Required launcher. An edit shows "Saving will:" with lines "update the game name" or "lock in your mod folder, so future definition updates leave it alone", and "Also worth knowing:". Buttons Save and Close. Read as before, never a raw key such as `GameSetup_...`.
+- Add a game dialog (not walkable, it registers a game): the eyebrow "LIBRARY // ADD GAME", title "Add a game", "Quick add from Steam" with its sentence, the filter box "Filter detected games…" and its tooltip, "No installed Steam games detected.", "Set up (engine not detected)" with "Set up" buttons, the curated picker "Curated game (optional)", the expanders "Add with AI" ("Copy prompt", "Apply definition", status "Prompt copied — run it in your agent, then paste the JSON back here." and "Profile applied. OK <label> ...") and "Batch from Steam (multiple games)" ("Copy batch prompt", "Apply all", rows "READY  <name>", "SKIPPED  <name>", "NEEDS FOLDER  <name>", status "N of M ready to register. Click Add to commit; cancel to abandon."), then "Or add one manually" with Game name, Engine ("Select engine…"), "Auto-detected from the game folder — change if it's wrong.", "Can't find the engine? Request this game", Game folder with "Browse", Mod folder, Steam App ID, Save root, Save subfolder, Required launcher, and the error "Name, game folder, and engine are required.". Checking Steam games reads "Adding: <names>" and the button "Add 1 game" or "Add N games"; unchecked it reads "Add". Buttons "Add" and "Cancel". Read as before, never a raw key such as `AddGame_...`.
+- Saves dialog (not walkable, it reads the active game's save tree and its buttons restore, reset and remove saves): the eyebrow "SAVES // SNAPSHOT-GUARDED", title "Save snapshots", Save folder with "Change…" and the Explorer button tooltip, "Label (optional)" with "Back up now", "Move to another PC…" and "Bring a save in…" with their tooltips, "Auto-backup before launch" with "keep", the lists "Save files" ("Clone to…" menu: "Clone to <type>", "Replace <type> (snapshots first)", "No other save types"), "Worlds" (a row reads "Last played yyyy-MM-dd HH:mm  ·  N files  ·  <id>" with Rename, Duplicate, Share…, Back up, Restore…), "Characters" ("MADE WITH MODS", "Lv N  ·  N runes  ·  <class>", Edit), "Installed save mods" ("Reset", the remove icon) and "Snapshots" (a row reads "auto · <label>" or "(unlabeled)", "Restore one type", "Restore", delete). Confirms: "Replace your saves with this snapshot?" with "Replace" and "Cancel", "Delete this snapshot?" with "Delete it", "Replace this game's saves?" with "Replace my saves". Status lines read "Set a save folder first.", "Snapshot saved: <file>", "Packed N files (size) and N mods.", "1 sign-in file was left out ...". Read as before, never a raw key such as `Saves_...` or `SavesDialog...`.
+- Main window (the library walk is byte-identical before and after; the game view, dialogs and menus are not walked): in a game view the title bar reads "Home", the game picker ("Active game", tooltip "Switch game"), "Game options" with its flyout (Find mods in browser, Identify my mods…, Re-detect launchers & frameworks, Advanced, Check setup…, Help and guide, Remove this game…), "+ Game", the Launch menu ("Play vanilla (no mods)" or "Play modded (restore mods)" with "Bring my mods back (don't launch)", or "No launch options for this game"); the mod toolbar reads + Add mods, Enable all, Disable all, Profiles, Saves, Reorder, "↻ Refresh", the SHOW segments All/MP/SP with tooltips, "Filter mods…", GROUP BY and THEME; a row's chips (MP badge flyout "Mark MP-safe"…, "readme", "config", "INI", "path", "uninstall") keep their tooltips; the chip glossary reads "What do these mean?" with its 14 rows; dialogs: "Uninstall mod?" / "Uninstall family?", "Remove game?", "Enable mods on <game>?", "Managed by <TOOL>", the interrupted-restore notice ("A restore didn't finish", "Got it", "Remind me next time"), the Launch options and Config cockpit dialogs, and the drag captions ("Install to <game>").

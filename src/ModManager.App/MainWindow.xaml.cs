@@ -3,6 +3,7 @@ using Microsoft.UI;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Pickers;
@@ -20,7 +21,7 @@ public sealed partial class MainWindow : Window
 
     private bool _loaded;
     // The bundled icon: the window's, the taskbar's fallback, and the tray's.
-    private static readonly string BundledIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "icon.ico");
+    private static readonly string BundledIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "icon.ico"); // not-prose: file path
 
     // Close to tray (B1): the icon while the setting is on, and whether the next close is a real one.
     private Services.TrayIcon? _tray;
@@ -49,7 +50,7 @@ public sealed partial class MainWindow : Window
         // Active nav glow (F-077): a segment is lit exactly while its fill IS the shared accent
         // brush instance — the same signal the VM uses to mark it active. Reference equality is
         // deliberate: SegmentBrushFor returns the app's ThemeAccent instance or TransparentBrush.
-        var accentBrush = Application.Current.Resources["ThemeAccent"];
+        var accentBrush = Application.Current.Resources["ThemeAccent"]; // not-prose: resource key
         void WireSegment(Border host, Button segment) =>
             Services.Bloom.AttachStateGlow(host, segment, Services.BloomToken.Accent,
                 () => ReferenceEquals(segment.Background, accentBrush), Button.BackgroundProperty);
@@ -205,7 +206,7 @@ public sealed partial class MainWindow : Window
         // title bar / command bar / footer keep their own opaque backgrounds either way - only the
         // central list area becomes translucent, matching how Win11 apps with Mica typically look.
         RootGrid.Background = kind == Services.WindowBackdropKind.Solid
-            ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeBg"]
+            ? (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeBg"] // not-prose: resource key
             : new Microsoft.UI.Xaml.Media.SolidColorBrush(Microsoft.UI.Colors.Transparent);
     }
 
@@ -221,7 +222,7 @@ public sealed partial class MainWindow : Window
         if (_tray is not null) return;
         try
         {
-            var tray = new Services.TrayIcon(BundledIconPath, "626 Mod Launcher");
+            var tray = new Services.TrayIcon(BundledIconPath, Loc.Get("Main_TrayTooltip"));
             // Through the dispatcher, never inline: the tray raises these from inside its window
             // procedure (and the menu's modal loop), which is no place to re-enter WinUI.
             tray.OpenRequested += () => DispatcherQueue.TryEnqueue(ShowFromTray);
@@ -234,7 +235,7 @@ public sealed partial class MainWindow : Window
         catch (Exception ex)
         {
             // No icon means no way back to a hidden window, so the close stays a close.
-            ModManager.App.Services.AppDiagnostics.Log("tray", ex);
+            ModManager.App.Services.AppDiagnostics.Log("tray", ex); // not-prose: log category
             _tray = null;
             return;
         }
@@ -243,7 +244,7 @@ public sealed partial class MainWindow : Window
         // so it claims the key here, not only at startup: a window that turned the setting on after
         // launching is still the one that hides. A key another tray window already holds stays theirs.
         try { Microsoft.Windows.AppLifecycle.AppInstance.FindOrRegisterForKey(App.InstanceKey); }
-        catch (Exception ex) { ModManager.App.Services.AppDiagnostics.Log("tray", ex); }
+        catch (Exception ex) { ModManager.App.Services.AppDiagnostics.Log("tray", ex); } // not-prose: log category
     }
 
     // Let go of the relaunch key, so a launch no longer comes here: when the tray is turned off (this
@@ -269,7 +270,7 @@ public sealed partial class MainWindow : Window
         SetForegroundWindow(WinRT.Interop.WindowNative.GetWindowHandle(this));
     }
 
-    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    [System.Runtime.InteropServices.DllImport("user32.dll")] // not-prose: library name
     private static extern bool SetForegroundWindow(IntPtr hwnd);
 
     private void QuitFromTray()
@@ -299,11 +300,11 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Services.AppDiagnostics.Log("ui", ex);
+            Services.AppDiagnostics.Log("ui", ex); // not-prose: log category
             try
             {
                 await ShowRestoreFailedAsync(new ModManager.Core.RestorePoints.RestoreResult(false,
-                    ModManager.Core.ErrorRemedy.Describe(ex, "Couldn't finish the recovery from the last session"),
+                    ModManager.Core.ErrorRemedy.Describe(ex, Loc.Get("Main_RecoveryFailed")),
                     Array.Empty<ModManager.Core.RestorePoints.RestoreConflict>(), Array.Empty<string>()));
             }
             catch (Exception) { /* a dialog that can't show must not stop the library loading */ }
@@ -318,7 +319,7 @@ public sealed partial class MainWindow : Window
             var repair = App.AppHost.Services.GetRequiredService<Services.RegistrationRepairService>();
             moveNote = await Task.Run(repair.RecoverInterruptedMoves);
         }
-        catch (Exception ex) { moveNote = ModManager.Core.ErrorRemedy.Describe(ex, "Couldn't check for an interrupted folder change"); }
+        catch (Exception ex) { moveNote = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Get("Main_InterruptedMoveCheckFailed")); }
 
         await ViewModel.LoadAsync();
 
@@ -328,9 +329,9 @@ public sealed partial class MainWindow : Window
         {
             var d = new ContentDialog
             {
-                Title = "An interrupted folder change",
+                Title = Loc.Get("Main_InterruptedMoveTitle"),
                 Content = new TextBlock { Text = moveNote, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
-                CloseButtonText = "OK",
+                CloseButtonText = Loc.Get("Main_Ok"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -349,14 +350,13 @@ public sealed partial class MainWindow : Window
         {
             var legacy = new ContentDialog
             {
-                Title = "Reconnect your Nexus account",
+                Title = Loc.Get("Main_NexusReconnectTitle"),
                 Content = new TextBlock
                 {
                     TextWrapping = TextWrapping.Wrap,
-                    Text = "Nexus now uses secure sign-in. Your old API key was removed — open Settings and "
-                           + "click Connect Nexus account to reconnect.",
+                    Text = Loc.Get("Main_NexusReconnectBody"),
                 },
-                CloseButtonText = "OK",
+                CloseButtonText = Loc.Get("Main_Ok"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -376,23 +376,22 @@ public sealed partial class MainWindow : Window
     private async Task ShowRestoreFailedAsync(ModManager.Core.RestorePoints.RestoreResult r)
     {
         // A restore that stopped partway returns rather than throws, so its English detail is logged here.
-        if (r.LogDetail is { } detail) Services.AppDiagnostics.Log("restore", detail);
+        if (r.LogDetail is { } detail) Services.AppDiagnostics.Log("restore", detail); // not-prose: log category
         string msg;
         if (r.Conflicts.Count > 0)
         {
             var ids = string.Join(", ", r.Conflicts.Select(c => c.Id));
-            msg = $"Some game folders have moved since this restore point was created ({ids}). " +
-                  "Update those game registrations and try again.";
+            msg = Loc.Format("Main_RestoreFoldersMoved", ids);
         }
         else
         {
-            msg = r.RefusedReason ?? "Restore failed.";
+            msg = r.RefusedReason ?? Loc.Get("Main_RestoreFailedBody");
         }
         var err = new ContentDialog
         {
-            Title = "Restore failed",
+            Title = Loc.Get("Main_RestoreFailedTitle"),
             Content = msg,
-            CloseButtonText = "OK",
+            CloseButtonText = Loc.Get("Main_Ok"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(err); // vibe-glow wave 1: popup-scope theme brushes
@@ -407,13 +406,13 @@ public sealed partial class MainWindow : Window
         if (ModManager.Core.RestorePoints.SafeClearSummary.RestoreNotes(result) is not { } notes) return;
         var d = new ContentDialog
         {
-            Title = "Restored, with notes",
+            Title = Loc.Get("Main_RestoredWithNotes"),
             Content = new ScrollViewer
             {
                 MaxHeight = 360,
                 Content = new TextBlock { Text = notes, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
             },
-            CloseButtonText = "OK",
+            CloseButtonText = Loc.Get("Main_Ok"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(d); // vibe-glow wave 1: popup-scope theme brushes
@@ -432,12 +431,12 @@ public sealed partial class MainWindow : Window
             TextWrapping = TextWrapping.Wrap,
             IsTextSelectionEnabled = true,
         };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(message, "InterruptedRestoreMessage");
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(message, "Interrupted restore");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(message, "InterruptedRestoreMessage"); // not-prose: automation id
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(message, Loc.Get("Main_InterruptedRestoreName"));
         var note = new TextBlock { Text = ModManager.Core.RestorePoints.RestoreJournal.AcknowledgeNote, TextWrapping = TextWrapping.Wrap };
-        var gotIt = new Button { Content = "Got it" };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gotIt, "InterruptedRestoreAcknowledgeButton");
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(gotIt, "Got it, stop reminding me");
+        var gotIt = new Button { Content = Loc.Get("Main_GotIt") };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gotIt, "InterruptedRestoreAcknowledgeButton"); // not-prose: automation id
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(gotIt, Loc.Get("Main_InterruptedRestoreGotItName"));
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(message);
         panel.Children.Add(note);
@@ -445,14 +444,14 @@ public sealed partial class MainWindow : Window
 
         var d = new ContentDialog
         {
-            Title = "A restore didn't finish",
+            Title = Loc.Get("Main_InterruptedRestoreTitle"),
             Content = panel,
-            CloseButtonText = "Remind me next time",
+            CloseButtonText = Loc.Get("Main_RemindNextTime"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(d, "InterruptedRestoreDialog");
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(d, "A restore didn't finish");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(d, "InterruptedRestoreDialog"); // not-prose: automation id
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(d, Loc.Get("Main_InterruptedRestoreTitle"));
         gotIt.Click += (_, _) => { acknowledged = true; d.Hide(); };
         ModManager.App.Services.DialogTheming.Apply(d);
         await d.ShowAsync();
@@ -467,11 +466,11 @@ public sealed partial class MainWindow : Window
             // removes only the lock (Core: SafeClearLock.Acknowledge), so the reminder stops and the point stays.
             var n = new ContentDialog
             {
-                Title = "A reset didn't finish",
+                Title = Loc.Get("Main_ResetUnfinishedTitle"),
                 Content = ModManager.Core.RestorePoints.RestorePointOrchestrator.InterruptedNewerMessage + "\n\n"
                     + ModManager.Core.RestorePoints.RestorePointOrchestrator.InterruptedNewerAcknowledge,
-                PrimaryButtonText = "Got it",
-                CloseButtonText = "Remind me next time",
+                PrimaryButtonText = Loc.Get("Main_GotIt"),
+                CloseButtonText = Loc.Get("Main_RemindNextTime"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -483,10 +482,10 @@ public sealed partial class MainWindow : Window
         {
             var d = new ContentDialog
             {
-                Title = "A reset didn't finish",
-                Content = "A previous reset was interrupted, but your setup was safely archived. Restore your saved setup now?",
-                PrimaryButtonText = "Restore",
-                CloseButtonText = "Not now",
+                Title = Loc.Get("Main_ResetUnfinishedTitle"),
+                Content = Loc.Get("Main_ResetSealedBody"),
+                PrimaryButtonText = Loc.Get("Main_Restore"),
+                CloseButtonText = Loc.Get("Main_NotNow"),
                 DefaultButton = ContentDialogButton.Primary,
                 XamlRoot = Content.XamlRoot,
             };
@@ -502,10 +501,10 @@ public sealed partial class MainWindow : Window
         {
             var d = new ContentDialog
             {
-                Title = "A reset didn't finish",
-                Content = "A previous reset was interrupted before it could be saved. Your setup is intact. Discard the incomplete archive?",
-                PrimaryButtonText = "Discard",
-                CloseButtonText = "Keep",
+                Title = Loc.Get("Main_ResetUnfinishedTitle"),
+                Content = Loc.Get("Main_ResetPartialBody"),
+                PrimaryButtonText = Loc.Get("Main_Discard"),
+                CloseButtonText = Loc.Get("Main_Keep"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -604,9 +603,9 @@ public sealed partial class MainWindow : Window
         if (ViewModel.SetModeCommand.CanExecute(mode)) { ViewModel.SetModeCommand.Execute(mode); args.Handled = true; }
     }
 
-    private void OnShowAllAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("all", args);
-    private void OnShowMpAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("mp", args);
-    private void OnShowSpAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("sp", args);
+    private void OnShowAllAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("all", args); // not-prose: mode id
+    private void OnShowMpAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("mp", args); // not-prose: mode id
+    private void OnShowSpAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args) => SetShowMode("sp", args); // not-prose: mode id
 
     private void OnEscapeAccelerator(Microsoft.UI.Xaml.Input.KeyboardAccelerator sender, Microsoft.UI.Xaml.Input.KeyboardAcceleratorInvokedEventArgs args)
     {
@@ -755,7 +754,7 @@ public sealed partial class MainWindow : Window
         // Owned loader-driven mods (UE4SS manifest flip / BepInEx .dll rename): the managing tool
         // (Vortex/MO2) may overwrite the change on its next deploy. Warn before applying; cancel
         // reverts the switch.
-        if (row.Mod.ReadOnly && row.Mod.Loader is "ue4ss" or "bepinex" && !_suppressOwnedToggleWarning)
+        if (row.Mod.ReadOnly && row.Mod.Loader is "ue4ss" or "bepinex" && !_suppressOwnedToggleWarning) // not-prose: loader ids
         {
             if (!await ConfirmOwnedToggleAsync(row, turningOn: sw.IsOn))
             {
@@ -807,28 +806,32 @@ public sealed partial class MainWindow : Window
     /// A "don't warn again" check sets a session-level opt-out.</summary>
     private async Task<bool> ConfirmOwnedToggleAsync(ModRowViewModel row, bool turningOn)
     {
-        var owner = string.IsNullOrEmpty(row.Mod.Managed) ? "ANOTHER TOOL" : row.Mod.Managed!.ToUpperInvariant();
-        // Describe the actual mechanism for each loader so the warning matches reality.
-        var (mechanism, restoreNote) = row.Mod.Loader switch
+        var owner = string.IsNullOrEmpty(row.Mod.Managed) ? Loc.Get("Main_AnotherTool") : row.Mod.Managed!.ToUpperInvariant();
+        // Describe the actual mechanism for each loader so the warning matches reality. One whole sentence per
+        // branch (loader, on or off), so a translator never splices a mechanism into the middle of one.
+        var bepinex = row.Mod.Loader is "bepinex"; // not-prose: loader id
+        var sentence = (bepinex, turningOn) switch
         {
-            "bepinex" => ("renames the plugin's .dll", "BepInEx plugins (.dll files) are typically tracked, so the rename is the most likely thing to be undone."),
-            _         => ("changes the UE4SS manifest", "Mods enabled via an enabled.txt file are the most likely to be restored."),
+            (true, true) => Loc.Format("Main_OwnedToggleBepInExOn", row.DisplayName, owner, owner),
+            (true, false) => Loc.Format("Main_OwnedToggleBepInExOff", row.DisplayName, owner, owner),
+            (false, true) => Loc.Format("Main_OwnedToggleUe4ssOn", row.DisplayName, owner, owner),
+            (false, false) => Loc.Format("Main_OwnedToggleUe4ssOff", row.DisplayName, owner, owner),
         };
-        var dontAsk = new CheckBox { Content = "Don't warn me again this session", Margin = new Thickness(0, 12, 0, 0) };
+        var restoreNote = bepinex ? Loc.Get("Main_OwnedRestoreBepInEx") : Loc.Get("Main_OwnedRestoreUe4ss");
+        var dontAsk = new CheckBox { Content = Loc.Get("Main_DontWarnSession"), Margin = new Thickness(0, 12, 0, 0) };
         var body = new StackPanel { Spacing = 8 };
         body.Children.Add(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Text = $"\"{row.DisplayName}\" is managed by {owner}. Turning it {(turningOn ? "on" : "off")} here " +
-                   $"{mechanism}, but {owner} may overwrite that on its next deploy. " + restoreNote,
+            Text = sentence + " " + restoreNote,
         });
         body.Children.Add(dontAsk);
         var dialog = new ContentDialog
         {
-            Title = $"Managed by {owner}",
+            Title = Loc.Format("Main_ManagedByOwner", owner),
             Content = body,
-            PrimaryButtonText = turningOn ? "Turn on anyway" : "Turn off anyway",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = turningOn ? Loc.Get("Main_TurnOnAnyway") : Loc.Get("Main_TurnOffAnyway"),
+            CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
@@ -846,10 +849,10 @@ public sealed partial class MainWindow : Window
     {
         var dialog = new ContentDialog
         {
-            Title = "This mod is a loader",
+            Title = Loc.Get("Main_LooseLoaderTitle"),
             Content = consequence,
-            PrimaryButtonText = "Disable anyway",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = Loc.Get("Main_DisableAnyway"),
+            CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
@@ -867,12 +870,12 @@ public sealed partial class MainWindow : Window
         string gameName,
         IReadOnlyList<ViewModels.BanSafeLoaderOption> safeLoaders)
     {
-        var dontWarn = new CheckBox { Content = "Don't warn me again for this game", Margin = new Thickness(0, 12, 0, 0) };
+        var dontWarn = new CheckBox { Content = Loc.Get("Main_DontWarnGame"), Margin = new Thickness(0, 12, 0, 0) };
         var body = new StackPanel { Spacing = 8 };
         body.Children.Add(new TextBlock
         {
             TextWrapping = TextWrapping.Wrap,
-            Text = "Modding this game for online play can get your account banned. Disabling is always reversible.",
+            Text = Loc.Get("Main_BanRiskBody"),
         });
 
         // Safe-loader guidance: "The safe way to mod this game:" + one button per safe loader.
@@ -883,7 +886,7 @@ public sealed partial class MainWindow : Window
             body.Children.Add(new TextBlock
             {
                 TextWrapping = TextWrapping.Wrap,
-                Text = "The safe way to mod this game:",
+                Text = Loc.Get("Main_SafeWayToMod"),
                 Margin = new Thickness(0, 8, 0, 0),
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
             });
@@ -892,7 +895,7 @@ public sealed partial class MainWindow : Window
             {
                 var btn = new Button
                 {
-                    Content = opt.LauncherPath is not null ? $"Launch {opt.DisplayName}" : $"Get {opt.DisplayName}",
+                    Content = opt.LauncherPath is not null ? Loc.Format("Main_LaunchLoader", opt.DisplayName) : Loc.Format("Main_GetLoader", opt.DisplayName),
                     Tag = opt,
                 };
                 btn.Click += (_, _) =>
@@ -929,10 +932,10 @@ public sealed partial class MainWindow : Window
         body.Children.Add(dontWarn);
         var dialog = new ContentDialog
         {
-            Title = $"Enable mods on {gameName}?",
+            Title = Loc.Format("Main_EnableModsOn", gameName),
             Content = body,
-            PrimaryButtonText = "Enable anyway",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = Loc.Get("Main_EnableAnyway"),
+            CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close, // cancel is the safe default
             XamlRoot = Content.XamlRoot,
         };
@@ -951,16 +954,14 @@ public sealed partial class MainWindow : Window
     {
         var dialog = new ContentDialog
         {
-            Title = "Connect Nexus and install the Nexus add-on?",
+            Title = Loc.Get("Main_ConnectNexusTitle"),
             Content = new TextBlock
             {
                 TextWrapping = TextWrapping.Wrap,
-                Text = "To use Nexus features, 626 needs to (1) sign you in to Nexus in your browser, and "
-                       + "(2) download a small signed add-on (the Nexus plugin) from the 626 plugin feed. "
-                       + "Nothing is installed until you agree.",
+                Text = Loc.Get("Main_ConnectNexusBody"),
             },
-            PrimaryButtonText = "Connect and install",
-            CloseButtonText = "Not now",
+            PrimaryButtonText = Loc.Get("Main_ConnectAndInstall"),
+            CloseButtonText = Loc.Get("Main_NotNow"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = Content.XamlRoot,
         };
@@ -1010,7 +1011,7 @@ public sealed partial class MainWindow : Window
             Title = offer.Title,
             Content = new TextBlock { Text = offer.Consequence, TextWrapping = TextWrapping.Wrap },
             PrimaryButtonText = offer.InstallLabel,
-            CloseButtonText = "Not now",
+            CloseButtonText = Loc.Get("Main_NotNow"),
             XamlRoot = Content.XamlRoot,
         };
         if (offer.GetLabel is not null) dialog.SecondaryButtonText = offer.GetLabel;
@@ -1049,8 +1050,8 @@ public sealed partial class MainWindow : Window
         {
             Title = ModManager.Core.ModBrowseRules.InAppLabel,
             Content = new TextBlock { Text = ViewModel.BrowseButtonDetail, TextWrapping = TextWrapping.Wrap },
-            PrimaryButtonText = "Open settings",
-            CloseButtonText = "Not now",
+            PrimaryButtonText = Loc.Get("Main_OpenSettings"),
+            CloseButtonText = Loc.Get("Main_NotNow"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog);
@@ -1085,10 +1086,10 @@ public sealed partial class MainWindow : Window
             };
             var pick = new ContentDialog
             {
-                Title = $"Which config file for {row.DisplayName}?",
+                Title = Loc.Format("Main_WhichConfigFile", row.DisplayName),
                 Content = list,
-                PrimaryButtonText = "Choose file…",
-                CloseButtonText = "Cancel",
+                PrimaryButtonText = Loc.Get("Main_ChooseFile"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 XamlRoot = Content.XamlRoot,
             };
             ModManager.App.Services.DialogTheming.Apply(pick);
@@ -1099,7 +1100,7 @@ public sealed partial class MainWindow : Window
 
         var picker = new FileOpenPicker();
         WinRT.Interop.InitializeWithWindow.Initialize(picker, WinRT.Interop.WindowNative.GetWindowHandle(this));
-        foreach (var ext in new[] { ".ini", ".toml", ".cfg", "*" }) picker.FileTypeFilter.Add(ext);
+        foreach (var ext in new[] { ".ini", ".toml", ".cfg", "*" }) picker.FileTypeFilter.Add(ext); // not-prose: file extensions
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
 
@@ -1146,8 +1147,7 @@ public sealed partial class MainWindow : Window
             // Point at the manual re-run instead of running it N times unattended.
             foreach (var (input, resolvedSaveDir) in dialog.BatchApproved)
                 await ViewModel.AddGameAsync(input, resolvedSaveDir, sweep: false);
-            ViewModel.StatusText = $"Added {dialog.BatchApproved.Count} games. "
-                + "Use More -> Find existing mods on each to sweep for hand-installed mods.";
+            ViewModel.StatusText = Loc.Format("Main_BatchAdded", dialog.BatchApproved.Count);
         }
         else
         {
@@ -1197,21 +1197,21 @@ public sealed partial class MainWindow : Window
         {
             if (ViewModel.CurrentLaunchMode == ModManager.Core.LaunchMode.Modded)
             {
-                var vanilla = new MenuFlyoutItem { Text = "Play vanilla (no mods)" };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(vanilla, "LaunchMenuPlayVanilla");
+                var vanilla = new MenuFlyoutItem { Text = Loc.Get("Main_PlayVanilla") };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(vanilla, "LaunchMenuPlayVanilla"); // not-prose: automation id
                 vanilla.Click += OnPlayVanilla;
                 menu.Items.Add(vanilla);
             }
             else
             {
-                var modded = new MenuFlyoutItem { Text = "Play modded (restore mods)" };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(modded, "LaunchMenuPlayModded");
+                var modded = new MenuFlyoutItem { Text = Loc.Get("Main_PlayModded") };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(modded, "LaunchMenuPlayModded"); // not-prose: automation id
                 modded.Click += OnPlayModded;
                 menu.Items.Add(modded);
                 // Getting your mods back shouldn't require starting the game. Outside Patch Day this was the only
                 // way out of vanilla mode (found on the 2026-11-07 save-offer smoke).
-                var back = new MenuFlyoutItem { Text = "Bring my mods back (don't launch)" };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(back, "LaunchMenuBringModsBack");
+                var back = new MenuFlyoutItem { Text = Loc.Get("Main_BringModsBack") };
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(back, "LaunchMenuBringModsBack"); // not-prose: automation id
                 back.Click += OnBringModsBack;
                 menu.Items.Add(back);
             }
@@ -1232,7 +1232,7 @@ public sealed partial class MainWindow : Window
             menu.Items.Add(item);
         }
         if (ViewModel.LaunchTargets.Count == 0 && menu.Items.Count == 0)
-            menu.Items.Add(new MenuFlyoutItem { Text = "No launch options for this game", IsEnabled = false });
+            menu.Items.Add(new MenuFlyoutItem { Text = Loc.Get("Main_NoLaunchOptions"), IsEnabled = false });
     }
 
     private async void OnPlayVanilla(object sender, RoutedEventArgs e)
@@ -1243,8 +1243,8 @@ public sealed partial class MainWindow : Window
     // A stable key per launch target, never the label: "steam" for a Steam target, else the executable's (or script's)
     // file name without extension, e.g. LaunchMenuTarget.ersc_launcher.
     private static string LaunchMenuTargetId(ModManager.Core.LaunchTarget t)
-        => "LaunchMenuTarget." + (string.Equals(t.Kind, "steam", StringComparison.OrdinalIgnoreCase)
-            ? "steam"
+        => "LaunchMenuTarget." + (string.Equals(t.Kind, "steam", StringComparison.OrdinalIgnoreCase) // not-prose: automation id and target kind
+            ? "steam" // not-prose: automation id key
             : System.IO.Path.GetFileNameWithoutExtension(t.Target.Replace('/', '\\').Split('\\').Last()));
 
     private async void OnBringModsBack(object sender, RoutedEventArgs e)
@@ -1268,11 +1268,11 @@ public sealed partial class MainWindow : Window
             var launcher = ViewModel.RequiredLauncherTarget();
             var dialog = new ContentDialog
             {
-                Title = "Mods won't load this way",
-                Content = "Your enabled mods/co-op won't load through a vanilla launch.",
-                PrimaryButtonText = launcher is not null ? $"Use {launcher.Label}" : "Use launcher",
-                SecondaryButtonText = "Launch vanilla anyway",
-                CloseButtonText = "Cancel",
+                Title = Loc.Get("Main_VanillaWontLoadTitle"),
+                Content = Loc.Get("Main_VanillaWontLoadBody"),
+                PrimaryButtonText = launcher is not null ? Loc.Format("Main_UseLauncherNamed", launcher.Label) : Loc.Get("Main_UseLauncher"),
+                SecondaryButtonText = Loc.Get("Main_LaunchVanillaAnyway"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
                 XamlRoot = Content.XamlRoot,
             };
@@ -1298,10 +1298,10 @@ public sealed partial class MainWindow : Window
         {
             var dialog = new ContentDialog
             {
-                Title = "This will crash — DLL mods are loaded",
-                Content = "Your enabled DLL mods (dinput8 / Seamless Co-op / ReShade) load into any program started from the game folder, including a plain Steam launch — and they crash a vanilla start. Disable them to run vanilla.",
-                PrimaryButtonText = "Launch anyway",
-                CloseButtonText = "Cancel",
+                Title = Loc.Get("Main_DllCrashTitle"),
+                Content = Loc.Get("Main_DllCrashBody"),
+                PrimaryButtonText = Loc.Get("Main_LaunchAnyway"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -1320,9 +1320,9 @@ public sealed partial class MainWindow : Window
         if (sender is not MenuFlyoutItem { Tag: string tag } item || item.DataContext is not ModRowViewModel row) return;
         ModManager.Core.MpRisk? value = tag switch
         {
-            "Safe" => ModManager.Core.MpRisk.Safe,
-            "Risky" => ModManager.Core.MpRisk.Risky,
-            "SpOnly" => ModManager.Core.MpRisk.SpOnly,
+            "Safe" => ModManager.Core.MpRisk.Safe, // not-prose: tag id
+            "Risky" => ModManager.Core.MpRisk.Risky, // not-prose: tag id
+            "SpOnly" => ModManager.Core.MpRisk.SpOnly, // not-prose: tag id
             _ => null, // Auto / clear
         };
         ViewModel.SetMpOverride(row, value);
@@ -1436,13 +1436,13 @@ public sealed partial class MainWindow : Window
             {
                 CornerRadius = new CornerRadius(0),
                 Padding = new Thickness(6, 2, 6, 2),
-                Background = (Brush)Application.Current.Resources["ThemePanel"],
+                Background = (Brush)Application.Current.Resources["ThemePanel"], // not-prose: resource key
                 VerticalAlignment = VerticalAlignment.Center,
                 Child = new TextBlock
                 {
                     Text = chip,
-                    FontFamily = new FontFamily("Cascadia Mono, Consolas"),
-                    FontSize = (double)Application.Current.Resources["MetaFontSize"],
+                    FontFamily = new FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontSize = (double)Application.Current.Resources["MetaFontSize"], // not-prose: resource key
                     MinWidth = 56,
                     TextAlignment = TextAlignment.Center,
                 },
@@ -1456,25 +1456,25 @@ public sealed partial class MainWindow : Window
             });
             content.Children.Add(row);
         }
-        Add("BOTH",     "Safe in both single-player and multiplayer.");
-        Add("SP",       "Active only in your single-player loadout.");
-        Add("MP",       "Active only in your multiplayer loadout.");
-        Add("MP-SAFE",  "Author or verified-safe list says this works in MP.");
-        Add("MP-RISKY", "Flagged risky in MP (anti-cheat / desync). Use with care.");
-        Add("MP?",      "No MP stance claimed. Right-click the badge to set one.");
-        Add("[N]x",     "Active level of a variant family (the number is the level — e.g. 5x, 10x, 20x). Click another in the family to switch.");
-        Add("VARIANT",  "One of several variants of the same mod — pick whichever fits.");
-        Add("PLUGIN",   "Loose ASI plugin in the game root — loads through the ASI loader.");
-        Add("SHADERS",  "Shader/addon package (ReShade addons and presets).");
-        Add("LOADER",   "The DLL other mods load through — turning it off turns off every mod that injects through it.");
-        Add("readme",   "Open the mod's bundled readme.");
-        Add("config",    "Open the config cockpit (UE4SS keybinds + settings).");
-        Add("uninstall", "Permanently remove the mod from disk.");
+        Add(Loc.Get("Main_ChipBoth"), Loc.Get("Main_ChipBothExplain"));
+        Add(Loc.Get("Main_ChipSp"), Loc.Get("Main_ChipSpExplain"));
+        Add(Loc.Get("Main_ChipMp"), Loc.Get("Main_ChipMpExplain"));
+        Add(Loc.Get("Main_ChipMpSafe"), Loc.Get("Main_ChipMpSafeExplain"));
+        Add(Loc.Get("Main_ChipMpRisky"), Loc.Get("Main_ChipMpRiskyExplain"));
+        Add(Loc.Get("Main_ChipMpUnknown"), Loc.Get("Main_ChipMpUnknownExplain"));
+        Add(Loc.Get("Main_ChipLevel"), Loc.Get("Main_ChipLevelExplain"));
+        Add(Loc.Get("Main_ChipVariant"), Loc.Get("Main_ChipVariantExplain"));
+        Add(Loc.Get("Main_ChipPlugin"), Loc.Get("Main_ChipPluginExplain"));
+        Add(Loc.Get("Main_ChipShaders"), Loc.Get("Main_ChipShadersExplain"));
+        Add(Loc.Get("Main_ChipLoader"), Loc.Get("Main_ChipLoaderExplain"));
+        Add(Loc.Get("Main_ChipReadme"), Loc.Get("Main_ChipReadmeExplain"));
+        Add(Loc.Get("Main_ChipConfig"), Loc.Get("Main_ChipConfigExplain"));
+        Add(Loc.Get("Main_ChipUninstall"), Loc.Get("Main_ChipUninstallExplain"));
 
         var dialog = new ContentDialog
         {
-            Title = "What do these mean?",
-            CloseButtonText = "Got it",
+            Title = Loc.Get("Main_ChipGlossaryTitle"),
+            CloseButtonText = Loc.Get("Main_GotIt"),
             DefaultButton = ContentDialogButton.Close,
             Content = new ScrollViewer { Content = content, MaxHeight = 420 },
             XamlRoot = Content.XamlRoot,
@@ -1512,7 +1512,7 @@ public sealed partial class MainWindow : Window
         menu.Items.Add(new MenuFlyoutSeparator());
         var newItem = new MenuFlyoutItem
         {
-            Text = "+ New theme…",
+            Text = Loc.Get("Main_NewTheme"),
             Icon = new FontIcon { Glyph = "" }, // paint brush (matches the old menu item)
         };
         newItem.Click += OnNewTheme;
@@ -1606,13 +1606,12 @@ public sealed partial class MainWindow : Window
             var restoreKind = rp.ListRestorePoints().FirstOrDefault(p => p.Timestamp == rts)?.Kind;
             var confirm = new ContentDialog
             {
-                Title = "Restore this setup?",
+                Title = Loc.Get("Main_RestoreSetupTitle"),
                 Content = restoreKind is null
-                    ? "Your current launcher state will be replaced with the archived setup."
-                    : "626 saves your current setup first, then puts this snapshot's mod loader files and launcher data back. "
-                      + "Which mods are switched on stays as it is, and you can restore the saved setup to go back.",
-                PrimaryButtonText = "Restore",
-                CloseButtonText = "Cancel",
+                    ? Loc.Get("Main_RestoreSetupReset")
+                    : Loc.Get("Main_RestoreSetupOverlay"),
+                PrimaryButtonText = Loc.Get("Main_Restore"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 DefaultButton = ContentDialogButton.Primary,
                 XamlRoot = Content.XamlRoot,
             };
@@ -1634,10 +1633,10 @@ public sealed partial class MainWindow : Window
         {
             var confirm = new ContentDialog
             {
-                Title = "Delete this restore point?",
-                Content = "The archived setup will be permanently removed.",
-                PrimaryButtonText = "Delete",
-                CloseButtonText = "Cancel",
+                Title = Loc.Get("Main_DeleteRestorePointTitle"),
+                Content = Loc.Get("Main_DeleteRestorePointBody"),
+                PrimaryButtonText = Loc.Get("Main_Delete"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 DefaultButton = ContentDialogButton.Close,
                 XamlRoot = Content.XamlRoot,
             };
@@ -1683,7 +1682,7 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name ?? "this game")
+        var dlg = new NexusCatalogDialog(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"))
         {
             XamlRoot = Content.XamlRoot,
         };
@@ -1694,7 +1693,7 @@ public sealed partial class MainWindow : Window
     // carry over from a previous game or session; Back empties the host again, releasing the thumbnails.
     private void ShowCatalog()
     {
-        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name ?? "this game");
+        var view = new NexusCatalogView(ViewModel, ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame"));
         view.BackRequested += (_, _) => HideCatalog();
         CatalogHost.Children.Clear();
         CatalogHost.Children.Add(view);
@@ -1742,11 +1741,10 @@ public sealed partial class MainWindow : Window
 
         var ask = new ContentDialog
         {
-            Title = "Also check a downloads folder?",
-            Content = "If you have a folder of downloaded mod archives, we can match them exactly by file hash. "
-                      + "Otherwise we'll match by name, which is a good guess but still a guess.",
-            PrimaryButtonText = "Choose folder",
-            CloseButtonText = "Skip",
+            Title = Loc.Get("Main_DownloadsFolderTitle"),
+            Content = Loc.Get("Main_DownloadsFolderBody"),
+            PrimaryButtonText = Loc.Get("Main_ChooseFolder"),
+            CloseButtonText = Loc.Get("Main_Skip"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
@@ -1775,17 +1773,13 @@ public sealed partial class MainWindow : Window
     {
         var dialog = new ContentDialog
         {
-            Title = "Seamless Co-op — launcher missing",
+            Title = Loc.Get("Main_CoopLauncherMissingTitle"),
             Content = new TextBlock
             {
-                Text = "Seamless Co-op's mod files are installed, but its launcher "
-                       + "(launch_elden_ring_seamlesscoop.exe / ersc_launcher.exe) isn't here — and co-op only "
-                       + "starts through that launcher, not the bare DLL.\n\nDownload the full Seamless Co-op mod, "
-                       + "drop it on this window (or into the game folder), then Re-scan. A \"Play (Seamless Co-op)\" "
-                       + "option will appear, and everyone in your group sets the same password in ersc_settings.ini.",
+                Text = Loc.Get("Main_CoopLauncherMissingWhat") + "\n\n" + Loc.Get("Main_CoopLauncherMissingFix"),
                 TextWrapping = TextWrapping.Wrap,
             },
-            CloseButtonText = "Got it",
+            CloseButtonText = Loc.Get("Main_GotIt"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog); // vibe-glow wave 1: popup-scope theme brushes
@@ -1799,27 +1793,27 @@ public sealed partial class MainWindow : Window
         var panel = new StackPanel { Spacing = 12 };
         var dialog = new ContentDialog
         {
-            Title = "Launch options",
+            Title = Loc.Get("Main_LaunchOptionsTitle"),
             Content = new ScrollViewer { Content = panel, MaxHeight = 460 },
-            CloseButtonText = "Close",
+            CloseButtonText = Loc.Get("Main_Close"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog); // vibe-glow wave 1: popup-scope theme brushes
 
-        var panelBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemePanel"];
+        var panelBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemePanel"]; // not-prose: resource key
 
         void Build()
         {
             panel.Children.Clear();
             var options = ViewModel.ActiveLaunchOptions;
             if (options.Count == 0)
-                panel.Children.Add(new TextBlock { Text = "No researched launch options for this game yet.", TextWrapping = TextWrapping.Wrap });
+                panel.Children.Add(new TextBlock { Text = Loc.Get("Main_NoResearchedOptions"), TextWrapping = TextWrapping.Wrap });
 
             foreach (var opt in options)
             {
                 var card = new StackPanel { Spacing = 6 };
-                card.Children.Add(new TextBlock { Text = opt.Title, FontSize = (double)Application.Current.Resources["RowTitleFontSize"], FontWeight = Microsoft.UI.Text.FontWeights.SemiBold });
-                card.Children.Add(new TextBlock { Text = opt.Detail, TextWrapping = TextWrapping.Wrap, Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"] });
+                card.Children.Add(new TextBlock { Text = opt.Title, FontSize = (double)Application.Current.Resources["RowTitleFontSize"], FontWeight = Microsoft.UI.Text.FontWeights.SemiBold }); // not-prose: resource key
+                card.Children.Add(new TextBlock { Text = opt.Detail, TextWrapping = TextWrapping.Wrap, Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"] }); // not-prose: resource key
 
                 switch (opt.Kind)
                 {
@@ -1832,7 +1826,7 @@ public sealed partial class MainWindow : Window
 #endif
 
                     case ModManager.Core.LaunchOptionKind.Internal:
-                        var run = new Button { Content = "Play this", Margin = new Thickness(0, 2, 0, 0) };
+                        var run = new Button { Content = Loc.Get("Main_PlayThis"), Margin = new Thickness(0, 2, 0, 0) };
                         run.Click += async (_, _) => { dialog.Hide(); await ViewModel.RunInternalOption(opt); };
                         card.Children.Add(run);
                         break;
@@ -1840,11 +1834,11 @@ public sealed partial class MainWindow : Window
                     default: // External
                         card.Children.Add(new TextBlock
                         {
-                            Text = "Add this in Steam → right-click the game → Properties → General → Launch Options:",
-                            TextWrapping = TextWrapping.Wrap, Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"],
+                            Text = Loc.Get("Main_SteamOptionsHow"),
+                            TextWrapping = TextWrapping.Wrap, Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], // not-prose: resource key
                         });
                         card.Children.Add(new TextBox { Text = opt.SteamOptions ?? "", IsReadOnly = true, IsSpellCheckEnabled = false });
-                        var copy = new Button { Content = "Copy" };
+                        var copy = new Button { Content = Loc.Get("Main_Copy") };
                         copy.Click += (_, _) => { var dp = new DataPackage(); dp.SetText(opt.SteamOptions ?? ""); Clipboard.SetContent(dp); };
                         card.Children.Add(copy);
                         break;
@@ -1867,7 +1861,7 @@ public sealed partial class MainWindow : Window
         var state = ViewModel.AntiCheatStateOf(opt);
         if (state == ModManager.Core.AntiCheatState.Unsupported)
         {
-            card.Children.Add(new TextBlock { Text = "Couldn't find the game files to toggle anti-cheat.", Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], TextWrapping = TextWrapping.Wrap });
+            card.Children.Add(new TextBlock { Text = Loc.Get("Main_AntiCheatFilesMissing"), Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], TextWrapping = TextWrapping.Wrap }); // not-prose: resource key
             return;
         }
 
@@ -1878,17 +1872,17 @@ public sealed partial class MainWindow : Window
         card.Children.Add(new TextBlock
         {
             Text = on
-                ? "Currently in ONLINE mode (anti-cheat on) — official multiplayer works, file-based mods are blocked."
-                : "Currently in OFFLINE mode (anti-cheat off) — Play loads mods. No official online until you switch back.",
-            Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0),
+                ? Loc.Get("Main_AntiCheatOnline")
+                : Loc.Get("Main_AntiCheatOffline"),
+            Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 2, 0, 0), // not-prose: resource key
         });
         var toggle = new Button
         {
             Content = on
-                ? "Switch to offline mode (anti-cheat off)"
-                : "Switch to online mode (anti-cheat on)",
-            Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeBg"],
-            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeAccent"],
+                ? Loc.Get("Main_SwitchToOffline")
+                : Loc.Get("Main_SwitchToOnline"),
+            Foreground = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeBg"], // not-prose: resource key
+            Background = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeAccent"], // not-prose: resource key
         };
         toggle.Click += (_, _) => { ViewModel.SetAntiCheat(opt, turnOn: !on); rebuild(); };
         card.Children.Add(toggle);
@@ -1897,14 +1891,13 @@ public sealed partial class MainWindow : Window
 
     private async void OnRemoveGame(object sender, RoutedEventArgs e)
     {
-        var name = ViewModel.ActiveGame?.Name ?? "this game";
+        var name = ViewModel.ActiveGame?.Name ?? Loc.Get("Main_ThisGame");
         var dialog = new ContentDialog
         {
-            Title = "Remove game?",
-            Content = $"Remove \"{name}\" from the launcher? Your mod files stay on disk — this only stops "
-                      + "managing it here. Any disabled mods remain in the launcher's data folder.",
-            PrimaryButtonText = "Remove",
-            CloseButtonText = "Cancel",
+            Title = Loc.Get("Main_RemoveGameTitle"),
+            Content = Loc.Format("Main_RemoveGameBody", name),
+            PrimaryButtonText = Loc.Get("Main_Remove"),
+            CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
@@ -1933,31 +1926,31 @@ public sealed partial class MainWindow : Window
         var e = new RoutedEventArgs();
         switch (chipId)
         {
-            case "launch-options": OnLaunchOptions(this, e); break;
-            case "coop-launcher": OnCoopHint(this, e); break;
-            case "setup-drift": OnCheckSetup(this, e); break;
-            case "vortex-managed":
-            case "vortex-redeployed": OnTakeOverGame(this, e); break;
+            case "launch-options": OnLaunchOptions(this, e); break; // not-prose: chip id
+            case "coop-launcher": OnCoopHint(this, e); break; // not-prose: chip id
+            case "setup-drift": OnCheckSetup(this, e); break; // not-prose: chip id
+            case "vortex-managed": // not-prose: chip id
+            case "vortex-redeployed": OnTakeOverGame(this, e); break; // not-prose: chip id
             // An ACTION, not a dismissal: it re-records the build baseline the warning compares to.
-            case "steam-updated": ViewModel.DismissBuildWarningCommand.Execute(null); break;
+            case "steam-updated": ViewModel.DismissBuildWarningCommand.Execute(null); break; // not-prose: chip id
             // The same kind of action: it records the executable the loaders were checked against.
-            case "stale-loader": ViewModel.MarkLoadersCheckedCommand.Execute(null); break;
+            case "stale-loader": ViewModel.MarkLoadersCheckedCommand.Execute(null); break; // not-prose: chip id
             // Sets the mods whose logs failed after the update aside; the reversible toggle, on the user's click only.
-            case "broke-on-update": ViewModel.SetAsideBrokenModsCommand.Execute(null); break;
+            case "broke-on-update": ViewModel.SetAsideBrokenModsCommand.Execute(null); break; // not-prose: chip id
             // Back to the last setup where every loader ran; the loadout path's reversible toggles, on the user's click only.
-            case "last-good": ViewModel.GoBackToKnownGoodCommand.Execute(null); break;
+            case "last-good": ViewModel.GoBackToKnownGoodCommand.Execute(null); break; // not-prose: chip id
             // Swaps the game's kept original back in over a file edited in place; the edited copy is held, not deleted.
-            case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break;
-            case "missing-game-file": ViewModel.PutMissingGameFileBackCommand.Execute(null); break;
+            case "edited-game-file": ViewModel.PutGameOriginalBackCommand.Execute(null); break; // not-prose: chip id
+            case "missing-game-file": ViewModel.PutMissingGameFileBackCommand.Execute(null); break; // not-prose: chip id
             // Turns on the 626 row that holds the master this plugin needs; the reversible toggle, on the user's click only.
-            case "missing-master": ViewModel.TurnOnMissingMasterCommand.Execute(null); break;
+            case "missing-master": ViewModel.TurnOnMissingMasterCommand.Execute(null); break; // not-prose: chip id
             // Strips 626's own load-order prefixes back off; reversible, never overwrites.
-            case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break;
-            case "framework-missing": _ = OfferMissingFrameworkAsync(); break;
-            case "backup-waiting": _ = PutHeldBackupBackAsync(); break;
+            case "load-order-prefix": ViewModel.UndoLoadOrderPrefixesCommand.Execute(null); break; // not-prose: chip id
+            case "framework-missing": _ = OfferMissingFrameworkAsync(); break; // not-prose: chip id
+            case "backup-waiting": _ = PutHeldBackupBackAsync(); break; // not-prose: chip id
             // PATCH DAY routes on the chip's action KEYS inside the view-model, never the button text; the
             // second and third buttons bind straight to their commands.
-            case "patch-day": _ = ViewModel.RunPatchDayPrimaryActionAsync(); break;
+            case "patch-day": _ = ViewModel.RunPatchDayPrimaryActionAsync(); break; // not-prose: chip id
         }
     }
 
@@ -1991,17 +1984,12 @@ public sealed partial class MainWindow : Window
 
         var d = new ContentDialog
         {
-            Title = $"Put back {held.GameName}?",
+            Title = Loc.Format("Main_PutBackTitle", held.GameName),
             Content = savesStayHeld
-                ? ModManager.Core.Transport.PendingRestore.Describe(held)
-                    + " is held for this game. Its mods and settings will be put back, added over what is "
-                    + "there rather than clearing it. Its saves stay held: this game's saves sync to EA's "
-                    + "cloud, so the launcher doesn't write into them yet."
-                : ModManager.Core.Transport.PendingRestore.Describe(held)
-                    + " will be put back into this install. Your saves are snapshotted first, and "
-                    + "mods are added over what is there rather than clearing it — nothing is deleted.",
-            PrimaryButtonText = "Put it back",
-            CloseButtonText = "Not now",
+                ? Loc.Format("Main_PutBackSavesHeld", ModManager.Core.Transport.PendingRestore.Describe(held))
+                : Loc.Format("Main_PutBackAll", ModManager.Core.Transport.PendingRestore.Describe(held)),
+            PrimaryButtonText = Loc.Get("Main_PutItBack"),
+            CloseButtonText = Loc.Get("Main_NotNow"),
             DefaultButton = ContentDialogButton.Primary,
             XamlRoot = Content.XamlRoot,
         };
@@ -2043,7 +2031,7 @@ public sealed partial class MainWindow : Window
             // count instead - the confirmation replaced by a fact nobody asked for. Caught by the
             // smoke run, which read the status line the user would have read.
             ViewModel.StatusText = savesStayHeld
-                ? result.Summary + " Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet."
+                ? Loc.Format("Main_PutBackSummarySavesHeld", result.Summary)
                 : result.Summary;
         }
         catch (Exception ex) { ViewModel.StatusText = ModManager.Core.ErrorRemedy.Describe(ex); }
@@ -2068,7 +2056,7 @@ public sealed partial class MainWindow : Window
         => _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ModManager.Core.GuideLinks.Index));
 
     private void OnModListEmptyGuide(object sender, RoutedEventArgs e)
-        => _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ModManager.Core.GuideLinks.For("your-first-mod.md")));
+        => _ = Windows.System.Launcher.LaunchUriAsync(new Uri(ModManager.Core.GuideLinks.For("your-first-mod.md"))); // not-prose: guide page name
 
     private async void OnCheckSetup(object sender, RoutedEventArgs e)
     {
@@ -2099,16 +2087,13 @@ public sealed partial class MainWindow : Window
         {
             var confirm = new ContentDialog
             {
-                Title = "Move this game's launcher data?",
-                Content = $"You changed the game folder. This game's launcher data — disabled mods, "
-                          + $"profiles, saves, installed tools — is {plan.FileCount} files at {plan.From}.\n\n"
-                          + "Move it next to the new folder, or leave it where it is. Leaving it works "
-                          + "fine; nothing is lost either way — it records this folder in the game's "
-                          + "setup, so the launcher keeps using it from here on.\n\n"
-                          + "Cancel abandons the whole edit, including the other fields you changed.",
-                PrimaryButtonText = "Move it",
-                SecondaryButtonText = "Leave it",
-                CloseButtonText = "Cancel",
+                Title = Loc.Get("Main_MoveDataTitle"),
+                Content = Loc.Format("Main_MoveDataHead", plan.FileCount, plan.From) + "\n\n"
+                          + Loc.Get("Main_MoveDataChoice") + "\n\n"
+                          + Loc.Get("Main_MoveDataCancel"),
+                PrimaryButtonText = Loc.Get("Main_MoveIt"),
+                SecondaryButtonText = Loc.Get("Main_LeaveIt"),
+                CloseButtonText = Loc.Get("Main_Cancel"),
                 DefaultButton = ContentDialogButton.Secondary,
                 XamlRoot = Content.XamlRoot,
             };
@@ -2153,18 +2138,17 @@ public sealed partial class MainWindow : Window
         // it's going to do and let them cancel or proceed. One directory walk before a modal, so inline.
         if (ViewModel.PreviewUninstall(row) is not { } preview) return;
         var (title, content) = row.HasVariantOptions
-            ? ("Uninstall family?",
-               $"Permanently delete \"{row.DisplayName}\" and all {row.VariantOptions.Count} variants? " +
-               "This removes every variant's files and can't be undone.")
-            : ("Uninstall mod?",
-               $"Permanently delete \"{row.DisplayName}\"? This removes the mod's files and can't be undone.");
+            ? (Loc.Get("Main_UninstallFamilyTitle"),
+               Loc.Format("Main_UninstallFamilyBody", row.DisplayName, row.VariantOptions.Count))
+            : (Loc.Get("Main_UninstallModTitle"),
+               Loc.Format("Main_UninstallModBody", row.DisplayName));
         if (preview.HeldSentence() is { } held) content += " " + held;
         var dialog = new ContentDialog
         {
             Title = title,
             Content = content,
-            PrimaryButtonText = "Uninstall",
-            CloseButtonText = "Cancel",
+            PrimaryButtonText = Loc.Get("Main_Uninstall"),
+            CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close,
             XamlRoot = Content.XamlRoot,
         };
@@ -2183,7 +2167,7 @@ public sealed partial class MainWindow : Window
         {
             Title = row.DisplayName,
             Content = ReadmeRenderer.Build(row.GetReadmeMarkdown()),
-            CloseButtonText = "Close",
+            CloseButtonText = Loc.Get("Main_Close"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog); // vibe-glow wave 1: popup-scope theme brushes
@@ -2220,10 +2204,10 @@ public sealed partial class MainWindow : Window
             var list = new ListView { ItemsSource = row.IniFiles, SelectionMode = ListViewSelectionMode.Single };
             var picker = new ContentDialog
             {
-                Title = $"Edit which INI in {row.DisplayName}?",
+                Title = Loc.Format("Main_EditWhichIni", row.DisplayName),
                 Content = list,
-                CloseButtonText = "Cancel",
-                PrimaryButtonText = "Open",
+                CloseButtonText = Loc.Get("Main_Cancel"),
+                PrimaryButtonText = Loc.Get("Main_Open"),
                 IsPrimaryButtonEnabled = false,
                 XamlRoot = Content.XamlRoot,
             };
@@ -2237,7 +2221,7 @@ public sealed partial class MainWindow : Window
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = "No game data dir available — can't snapshot INI history.";
+            ViewModel.StatusText = Loc.Get("Main_NoGameDataDir");
             return;
         }
 
@@ -2251,10 +2235,10 @@ public sealed partial class MainWindow : Window
         var (configs, keybinds, commands) = ViewModel.BuildCockpit(row.ModFolderAbs);
         var conflicts = ModManager.Core.Hotkeys.Conflicts(keybinds);
 
-        var panelBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemePanel"];
-        var accentBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeAccent"];
-        var dangerBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeDanger"];
-        var inkSoftBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeInkSoft"];
+        var panelBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemePanel"]; // not-prose: resource key
+        var accentBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeAccent"]; // not-prose: resource key
+        var dangerBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeDanger"]; // not-prose: resource key
+        var inkSoftBrush = (Microsoft.UI.Xaml.Media.Brush)Application.Current.Resources["ThemeInkSoft"]; // not-prose: resource key
 
         var root = new StackPanel { Spacing = 12, MinWidth = 480 };
 
@@ -2275,7 +2259,7 @@ public sealed partial class MainWindow : Window
         // Config files
         if (configs.Count == 0 && keybinds.Count == 0 && commands.Count == 0)
         {
-            root.Children.Add(new TextBlock { Text = "No config files or Lua registrations found in this mod folder.", Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkDim"], TextWrapping = TextWrapping.Wrap });
+            root.Children.Add(new TextBlock { Text = Loc.Get("Main_NoConfigFiles"), Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkDim"], TextWrapping = TextWrapping.Wrap }); // not-prose: resource key
         }
 
         foreach (var cfg in configs)
@@ -2286,13 +2270,13 @@ public sealed partial class MainWindow : Window
             {
                 Text = cfg.FileName,  // filename from our own file scan, safe
                 FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
-                FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
             };
             section.Children.Add(header);
 
             if (cfg.Entries.Count == 0)
             {
-                section.Children.Add(new TextBlock { Text = "No parseable entries.", Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkDim"] });
+                section.Children.Add(new TextBlock { Text = Loc.Get("Main_NoParseableEntries"), Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkDim"] }); // not-prose: resource key
             }
 
             foreach (var entry in cfg.Entries)
@@ -2306,8 +2290,8 @@ public sealed partial class MainWindow : Window
                 {
                     Text = entry.Key,   // key from parsed config — textContent only
                     VerticalAlignment = VerticalAlignment.Center,
-                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                    FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
                     TextTrimming = TextTrimming.CharacterEllipsis,
                 };
                 if (!string.IsNullOrEmpty(entry.Description))
@@ -2318,8 +2302,8 @@ public sealed partial class MainWindow : Window
                 {
                     Text = entry.Value,  // value from parsed config — text binding only
                     IsSpellCheckEnabled = false,
-                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                    FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
                 };
                 Grid.SetColumn(valueBox, 1);
 
@@ -2329,11 +2313,11 @@ public sealed partial class MainWindow : Window
                 var capturedKey = entry.Key;
                 var capturedBox = valueBox;
 
-                var saveBtn = new Button { Content = "Save", VerticalAlignment = VerticalAlignment.Center };
+                var saveBtn = new Button { Content = Loc.Get("Main_Save"), VerticalAlignment = VerticalAlignment.Center };
                 saveBtn.Click += async (_, _) =>
                 {
                     try { await ViewModel.SaveConfigValueAsync(capturedCfgPath, capturedSection, capturedKey, capturedBox.Text); }
-                    catch (Exception ex) { ViewModel.StatusText = "Config save failed: " + ex.Message; }
+                    catch (Exception ex) { ViewModel.StatusText = Loc.Format("Main_ConfigSaveFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex)); }
                 };
                 Grid.SetColumn(saveBtn, 2);
 
@@ -2355,7 +2339,7 @@ public sealed partial class MainWindow : Window
         if (keybinds.Count > 0)
         {
             var kbSection = new StackPanel { Spacing = 6 };
-            kbSection.Children.Add(new TextBlock { Text = "Keybinds", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = (double)Application.Current.Resources["BodyFontSize"] });
+            kbSection.Children.Add(new TextBlock { Text = Loc.Get("Main_Keybinds"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = (double)Application.Current.Resources["BodyFontSize"] }); // not-prose: resource key
 
             foreach (var bind in keybinds)
             {
@@ -2370,8 +2354,8 @@ public sealed partial class MainWindow : Window
                     chip.Child = new TextBlock
                     {
                         Text = modText + bind.Key,   // key/modifier names from Lua regex scan — textContent
-                        FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                        FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                        FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                        FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
                     };
                     kbSection.Children.Add(chip);
                 }
@@ -2387,9 +2371,9 @@ public sealed partial class MainWindow : Window
                         {
                             Text = modText,   // modifier names from Lua regex — textContent
                             VerticalAlignment = VerticalAlignment.Center,
-                            FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                            FontSize = (double)Application.Current.Resources["BodyFontSize"],
-                            Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"],
+                            FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                            FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
+                            Foreground = (Microsoft.UI.Xaml.Media.SolidColorBrush)Microsoft.UI.Xaml.Application.Current.Resources["ThemeInkSoft"], // not-prose: resource key
                         });
                     }
 
@@ -2400,8 +2384,8 @@ public sealed partial class MainWindow : Window
                         Text = bind.Key,    // key name from Lua regex scan — text property only
                         Width = 80,
                         IsSpellCheckEnabled = false,
-                        FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                        FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                        FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                        FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
                         VerticalAlignment = VerticalAlignment.Center,
                     };
                     bindRow.Children.Add(keyBox);
@@ -2415,14 +2399,14 @@ public sealed partial class MainWindow : Window
                             Foreground = dangerBrush,
                             FontWeight = Microsoft.UI.Text.FontWeights.Bold,
                             VerticalAlignment = VerticalAlignment.Center,
-                            FontSize = (double)Application.Current.Resources["RowTitleFontSize"],
+                            FontSize = (double)Application.Current.Resources["RowTitleFontSize"], // not-prose: resource key
                         };
-                        ToolTipService.SetToolTip(conflictMark, "Conflict: another bind uses the same key combo.");
+                        ToolTipService.SetToolTip(conflictMark, Loc.Get("Main_KeybindConflict"));
                         bindRow.Children.Add(conflictMark);
                     }
 
                     var capturedKeyBox = keyBox;
-                    var setBtn = new Button { Content = "Set", Padding = new Thickness(6, 2, 6, 2), VerticalAlignment = VerticalAlignment.Center };
+                    var setBtn = new Button { Content = Loc.Get("Main_Set"), Padding = new Thickness(6, 2, 6, 2), VerticalAlignment = VerticalAlignment.Center };
                     setBtn.Click += async (_, _) =>
                     {
                         await ViewModel.RemapKeyBindAsync(capturedBind, capturedKeyBox.Text);
@@ -2443,7 +2427,7 @@ public sealed partial class MainWindow : Window
         if (commands.Count > 0)
         {
             var cmdSection = new StackPanel { Spacing = 6 };
-            cmdSection.Children.Add(new TextBlock { Text = "Console commands", FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = (double)Application.Current.Resources["BodyFontSize"] });
+            cmdSection.Children.Add(new TextBlock { Text = Loc.Get("Main_ConsoleCommands"), FontWeight = Microsoft.UI.Text.FontWeights.SemiBold, FontSize = (double)Application.Current.Resources["BodyFontSize"] }); // not-prose: resource key
             foreach (var cmd in commands)
             {
                 var row3 = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
@@ -2451,10 +2435,10 @@ public sealed partial class MainWindow : Window
                 chip.Child = new TextBlock
                 {
                     Text = cmd.Name,  // command name from Lua regex scan — textContent
-                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"),
-                    FontSize = (double)Application.Current.Resources["BodyFontSize"],
+                    FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontSize = (double)Application.Current.Resources["BodyFontSize"], // not-prose: resource key
                 };
-                var copyBtn = new Button { Content = "Copy", Padding = new Thickness(6, 2, 6, 2) };
+                var copyBtn = new Button { Content = Loc.Get("Main_Copy"), Padding = new Thickness(6, 2, 6, 2) };
                 var capturedCmdName = cmd.Name;
                 copyBtn.Click += (_, _) => { var dp = new Windows.ApplicationModel.DataTransfer.DataPackage(); dp.SetText(capturedCmdName); Windows.ApplicationModel.DataTransfer.Clipboard.SetContent(dp); };
                 row3.Children.Add(chip);
@@ -2466,9 +2450,9 @@ public sealed partial class MainWindow : Window
 
         var dialog = new ContentDialog
         {
-            Title = $"{row.DisplayName} — Config",
+            Title = Loc.Format("Main_CockpitTitle", row.DisplayName),
             Content = new ScrollViewer { Content = root, MaxHeight = 560, VerticalScrollBarVisibility = ScrollBarVisibility.Auto },
-            CloseButtonText = "Close",
+            CloseButtonText = Loc.Get("Main_Close"),
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog); // vibe-glow wave 1: popup-scope theme brushes
@@ -2497,7 +2481,7 @@ public sealed partial class MainWindow : Window
         {
             e.AcceptedOperation = DataPackageOperation.None;
             if (e.DragUIOverride is not null) e.DragUIOverride.Caption = CatalogHost.Visibility == Microsoft.UI.Xaml.Visibility.Visible
-                    ? "Close the store to install mods" : "Open a game first to install mods";
+                    ? Loc.Get("Main_DropCloseStore") : Loc.Get("Main_DropOpenGame");
             return;
         }
         if (ViewModel.HasNoModLane)
@@ -2511,7 +2495,7 @@ public sealed partial class MainWindow : Window
         e.AcceptedOperation = DataPackageOperation.Copy;
         var game = ViewModel.ActiveGame?.Name;
         if (e.DragUIOverride is not null)
-            e.DragUIOverride.Caption = string.IsNullOrEmpty(game) ? "Install to active game" : $"Install to {game}";
+            e.DragUIOverride.Caption = string.IsNullOrEmpty(game) ? Loc.Get("Main_InstallToActive") : Loc.Format("Main_InstallToGame", game);
     }
 
     private async void OnDrop(object sender, DragEventArgs e)

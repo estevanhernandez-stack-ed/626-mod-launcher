@@ -13,7 +13,7 @@ namespace ModManager.App.Services;
 public sealed class EaLibrary : IStoreLibrary
 {
     // The registry parent is the publisher, and varies by title.
-    private static readonly string[] Publishers = { "EA Sports", "EA Games", "Electronic Arts" };
+    private static readonly string[] Publishers = { "EA Sports", "EA Games", "Electronic Arts" }; // not-prose: registry publisher key names
 
     public string StoreKind => EaInstallScan.StoreKind;
 
@@ -44,7 +44,7 @@ public sealed class EaLibrary : IStoreLibrary
                         try
                         {
                             using var k = parent.OpenSubKey(title);
-                            found.Add(new EaRegistryInstall(k?.GetValue("DisplayName") as string, k?.GetValue("Install Dir") as string));
+                            found.Add(new EaRegistryInstall(k?.GetValue("DisplayName") as string, k?.GetValue("Install Dir") as string)); // not-prose: registry value names
                         }
                         catch { /* one unreadable key does not hide the rest */ }
                     }

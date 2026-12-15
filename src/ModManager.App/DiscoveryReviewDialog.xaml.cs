@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core.Discovery;
 
 namespace ModManager.App;
@@ -69,22 +70,20 @@ public sealed partial class DiscoveryReviewDialog : ContentDialog
         // copy that matches what's actually on screen — the stock blurb promises "mods you
         // installed by hand", which describes none of them.
         if (_rows.Count > 0 && _rows.All(r => r.Proposal.Candidate.Kind == DiscoveryKind.ProxyLoader))
-            Blurb.Text = "These are mod loaders — the piece other mods ride on. Adopting one tracks it here; your files are not moved.";
+            Blurb.Text = Loc.Get("DiscoveryReview_LoadersBlurb");
 
         // Every row is a download that was never installed — the Fluffy / downloads-folder case,
         // and the one the stock copy described worst. Say what these actually are and what would
         // help, rather than heading a list of inert archives with "Mods already installed".
         else if (_rows.Count > 0 && _rows.All(r => !r.WillWrite))
         {
-            HeadingText.Text = "Mods you've downloaded";
+            HeadingText.Text = Loc.Get("DiscoveryReview_DownloadedHeading");
             // Nothing here is adoptable, so the only action on offer is Install and pre-ticking
             // cannot inflate an adopt count. In a MIXED sweep they stay unticked — there the ticks
             // mean "adopt", and pre-ticking rows that adoption cannot write for is the thing that
             // produced "Adopt 13 mods" in the first place.
             foreach (var row in _rows.Where(r => r.CanInstall)) row.Approve = true;
-            Blurb.Text = "These are downloads sitting in this game's folders — none of them is installed, so "
-                         + "there's nothing for 626 to name yet. Drop them on the window and it'll install them, "
-                         + "and they'll show up in the list.";
+            Blurb.Text = Loc.Get("DiscoveryReview_DownloadedBlurb");
         }
 
         RowList.ItemsSource = _rows;
@@ -112,10 +111,10 @@ public sealed partial class DiscoveryReviewDialog : ContentDialog
         // tickable — the user may know something we do not — but it never inflates the promise.
         var approved = _rows.Where(r => r.Approve && r.WillWrite).ToList();
         var n = approved.Count;
-        var noun = n > 0 && approved.All(r => r.Proposal.Candidate.Kind == DiscoveryKind.ProxyLoader)
-            ? "loader"
-            : "mod";
-        PrimaryButtonText = $"Adopt {n} {noun}{(n == 1 ? "" : "s")}";
+        var loaders = n > 0 && approved.All(r => r.Proposal.Candidate.Kind == DiscoveryKind.ProxyLoader);
+        PrimaryButtonText = loaders
+            ? Loc.Plural("DiscoveryReview_AdoptLoaders", n)
+            : Loc.Plural("DiscoveryReview_AdoptMods", n);
         IsPrimaryButtonEnabled = n > 0;
 
         // The second action, offered only when there is something it could do. A dialog that shows
@@ -123,7 +122,7 @@ public sealed partial class DiscoveryReviewDialog : ContentDialog
         var installable = _rows.Count(r => r.Approve && r.CanInstall);
         SecondaryButtonText = installable == 0
             ? ""
-            : $"Install {installable} download{(installable == 1 ? "" : "s")}";
+            : Loc.Plural("DiscoveryReview_InstallDownloads", installable);
         IsSecondaryButtonEnabled = installable > 0;
     }
 }
@@ -138,7 +137,7 @@ public sealed partial class DiscoveryReviewDialog : ContentDialog
 /// </summary>
 public sealed class DiscoveryReviewRow
 {
-    public string ApproveAutomationName => "Approve " + Headline;
+    public string ApproveAutomationName => Loc.Format("DiscoveryReview_ApproveName", Headline);
 
     public AdoptionProposal Proposal { get; init; } = null!;
     public string Headline { get; init; } = "";

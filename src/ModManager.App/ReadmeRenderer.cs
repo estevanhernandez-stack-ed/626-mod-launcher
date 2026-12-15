@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using ModManager.Core;
+using ModManager.App.Text;
 
 namespace ModManager.App;
 
@@ -16,7 +17,7 @@ namespace ModManager.App;
 /// </summary>
 public static class ReadmeRenderer
 {
-    private static readonly FontFamily Mono = new("Cascadia Mono, Consolas");
+    private static readonly FontFamily Mono = new("Cascadia Mono, Consolas"); // not-prose: a font family list
 
     public static FrameworkElement Build(string markdown)
     {
@@ -30,7 +31,7 @@ public static class ReadmeRenderer
                 MdBlockKind.Heading => Heading(block),
                 MdBlockKind.Code => Code(block.Text),
                 MdBlockKind.BulletItem => ListItem("•  ", block.Spans),
-                MdBlockKind.NumberItem => ListItem($"{++number}.  ", block.Spans),
+                MdBlockKind.NumberItem => ListItem($"{++number}.  ", block.Spans), // not-prose: a list marker
                 _ => Para(block.Spans),
             });
         }
@@ -62,7 +63,7 @@ public static class ReadmeRenderer
     private static Paragraph Code(string text)
     {
         var p = new Paragraph { Margin = new Thickness(0, 4, 0, 4) };
-        p.Inlines.Add(new Run { Text = text, FontFamily = Mono, FontSize = (double)Application.Current.Resources["BodyFontSize"] });
+        p.Inlines.Add(new Run { Text = text, FontFamily = Mono, FontSize = (double)Application.Current.Resources["BodyFontSize"] }); // not-prose: a resource key
         return p;
     }
 
