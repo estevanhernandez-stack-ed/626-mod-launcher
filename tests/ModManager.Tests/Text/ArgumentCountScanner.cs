@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 
 namespace ModManager.Tests.Text;
 
-/// <summary>One Loc / CoreText Format or Plural call, or one keyed Core exception throw.</summary>
+/// <summary>One Loc / CoreText Format or Plural call, a FindingText.Of or StoredText.Of / PluralOf call, or one keyed Core exception throw.</summary>
 internal sealed record CallSite(string Path, int Line, string Api, string Key, bool Plural, bool Thrown, int Supplied, bool Skipped);
 
 /// <summary>
@@ -13,7 +13,7 @@ internal sealed record CallSite(string Path, int Line, string Api, string Key, b
 internal static class ArgumentCountScanner
 {
     private static readonly Regex Call = new(
-        @"\G\b(?<api>Loc|CoreText)\s*\.\s*(?<m>Format|Plural|FormatInvariant|PluralInvariant)\s*\(",
+        @"\G\b(?:(?<api>Loc|CoreText)\s*\.\s*(?<m>Format|Plural|FormatInvariant|PluralInvariant)|(?<api>FindingText|StoredText)\s*\.\s*(?<m>Of|PluralOf))\s*\(",
         RegexOptions.Compiled);
     private static readonly Regex ExceptionPlural = new(
         @"\G\b(?<t>CoreInvalidOperationException|HeldCopyCollisionException|CoreIOException|CoreInvalidDataException)\s*\.\s*Plural\s*\(",
@@ -49,7 +49,7 @@ internal static class ArgumentCountScanner
                 i = xp.Index + xp.Length;
                 continue;
             }
-            if ((c == 'L' || c == 'C') && (i == 0 || !IsIdent(source[i - 1])))
+            if ((c == 'L' || c == 'C' || c == 'F' || c == 'S') && (i == 0 || !IsIdent(source[i - 1])))
             {
                 var m = Call.Match(source, i);
                 if (m.Success)
