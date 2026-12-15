@@ -31,9 +31,19 @@ public class UiLanguageTests
     [InlineData("xx-YY")]        // ICU makes this up instead of throwing
     [InlineData("xx-garbage")]
     [InlineData("!!")]
-    [InlineData("de_DE")]        // underscore, a common hand-edit
     public void A_setting_that_names_nothing_shipped_falls_through_to_Windows(string? setting)
         => Assert.Equal("de-DE", UiLanguage.Resolve(setting, ["fr-FR", "de-CH"], Wave));
+
+    [Fact]
+    public void An_underscore_setting_is_accepted_by_ICU_and_wins()
+        => Assert.Equal("de-DE", UiLanguage.Resolve("de_DE", ["fr-FR"], Wave));
+
+    [Fact]
+    public void Simplified_never_resolves_to_a_shipped_Traditional_and_back()
+    {
+        Assert.Equal("en-US", UiLanguage.Resolve("zh-Hant", NoWindows, Wave));
+        Assert.Equal("en-US", UiLanguage.Resolve("zh-Hans", NoWindows, ["en-US", "zh-Hant"]));
+    }
 
     [Fact]
     public void A_very_long_setting_is_ignored()

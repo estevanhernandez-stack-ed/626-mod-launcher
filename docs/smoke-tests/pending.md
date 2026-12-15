@@ -3301,7 +3301,7 @@ closed cleanly on Neb on 2026-12-14, and a scratch program proved the pin from a
 not run. Don't change the Windows region to test this.
 
 1. Install the Velopack build. Expected: it starts, the library shows, and `%LOCALAPPDATA%\ModManagerBuilder\app-errors.log`
-   gains no `culture-pin` entry.
+   gains no `language` entry.
 2. Start the Store build. Expected: the same.
 3. Open a game whose Saves dialog lists a snapshot or an installed save mod. Expected: the time reads in 12-hour form
    (`12/14/2026 5:05 PM`), not 24-hour (`12/14/2026 17:05`). This change is accepted.

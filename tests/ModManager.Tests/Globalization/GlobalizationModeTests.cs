@@ -38,7 +38,7 @@ public class GlobalizationModeTests
     }
 
     [Fact]
-    public void The_app_pins_its_cultures_before_anything_formats()
+    public void The_app_applies_its_language_before_anything_formats()
     {
         var program = File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "Program.cs"));
         var velopack = program.IndexOf("VelopackApp.Build()", StringComparison.Ordinal);

@@ -19,7 +19,7 @@ public class ServerInfoToolTests
     }
 
     [Fact]
-    public void It_reports_the_folders_it_answers_from_and_catalog_8()
+    public void It_reports_the_folders_it_answers_from_and_catalog_10()
     {
         var (data, local) = (McpConfig.DataRoot, McpConfig.LocalRoot);
         try

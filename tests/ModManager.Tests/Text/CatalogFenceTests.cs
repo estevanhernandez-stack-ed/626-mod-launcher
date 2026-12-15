@@ -54,13 +54,35 @@ public class CatalogFenceTests
     }
 
     [Fact]
-    public void A_complete_ru_table_passes_fences_3_and_5_together()
+    public void A_complete_ru_table_passes_fences_3_to_6_together()
     {
         var en = T(("Name", "n"), ("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"));
-        var ru = T(("Name", "и"), ("Mods_one", "a"), ("Mods_few", "b"), ("Mods_many", "c"));
+        var ru = T(("Name", "и"), ("Mods_one", "{0} a"), ("Mods_few", "{0} b"), ("Mods_many", "{0} c"));
         var set = Cultures(("en-US", en), ("ru-RU", ru));
         Assert.Empty(CatalogFences.MissingKeys(en, set));
+        Assert.Empty(CatalogFences.TokenMismatches(en, set));
         Assert.Empty(CatalogFences.MissingPluralForms(en, set));
+        Assert.Empty(CatalogFences.TranslatedNouns(en, set));
+    }
+
+    [Fact]
+    public void A_plural_form_English_lacks_is_token_checked_against_other()
+    {
+        var en = T(("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"));
+        var ru = T(("Mods_one", "{0} a"), ("Mods_few", "b"), ("Mods_many", "{0} c"));
+        var p = Assert.Single(CatalogFences.TokenMismatches(en, Cultures(("ru-RU", ru))));
+        Assert.Contains("Mods_few", p);
+        Assert.Contains("ru-RU", p);
+    }
+
+    [Fact]
+    public void A_plural_form_English_lacks_keeps_the_product_name_from_other()
+    {
+        var en = T(("Mods_one", "{0} Steam mod"), ("Mods_other", "{0} Steam mods"));
+        var ru = T(("Mods_one", "{0} Steam a"), ("Mods_few", "{0} Steam b"), ("Mods_many", "{0} Пар модов"));
+        var p = Assert.Single(CatalogFences.TranslatedNouns(en, Cultures(("ru-RU", ru))));
+        Assert.Contains("Mods_many", p);
+        Assert.Contains("Steam", p);
     }
 
     [Fact]

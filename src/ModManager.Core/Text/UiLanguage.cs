@@ -47,8 +47,11 @@ public static class UiLanguage
         return null;
     }
 
-    // The tag and its parents, most specific first, without the invariant culture. A chain of 3 or more levels has
-    // a script level (zh-TW -> zh-Hant -> zh), and its bare language is dropped, so Traditional never matches
+    private static bool HasScript(string name)
+        => name.Split('-').Any(seg => seg.Length == 4 && seg.All(char.IsLetter));
+
+    // The tag and its parents, most specific first, without the invariant culture. A chain with a script level (a
+    // 4-letter subtag: zh-TW -> zh-Hant -> zh, or zh-Hant -> zh) drops its bare language, so Traditional never matches
     // Simplified through "zh". Never throws: a tag ICU rejects is an empty chain, and one ICU makes up matches nothing.
     private static List<string> Chain(string? tag)
     {
@@ -58,7 +61,7 @@ public static class UiLanguage
         try { c = CultureInfo.GetCultureInfo(tag.Trim()); }
         catch { return names; }
         for (; !string.IsNullOrEmpty(c.Name); c = c.Parent) names.Add(c.Name);
-        if (names.Count >= 3) names.RemoveAt(names.Count - 1);
+        if (names.Any(HasScript)) names.RemoveAt(names.Count - 1);
         return names;
     }
 }

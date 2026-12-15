@@ -60,6 +60,14 @@ internal static class CatalogFences
         return problems;
     }
 
+    /// <summary>English's value for a key. A plural form English lacks (ru Mods_few) is compared against the family's _other.</summary>
+    private static bool EnglishFor(IReadOnlyDictionary<string, string> english, string key, out string value)
+    {
+        if (english.TryGetValue(key, out value!)) return true;
+        var unit = Unit(key);
+        return unit != key && english.TryGetValue(unit + "_other", out value!);
+    }
+
     private static List<string> Tokens(string value)
         => Token.Matches(value.Replace("{{", "").Replace("}}", "")).Select(m => m.Value).OrderBy(t => t, StringComparer.Ordinal).ToList();
 
@@ -72,7 +80,7 @@ internal static class CatalogFences
         foreach (var (culture, table) in Translations(cultures))
             foreach (var (key, value) in table.OrderBy(kv => kv.Key, StringComparer.Ordinal))
             {
-                if (!english.TryGetValue(key, out var en)) continue;
+                if (!EnglishFor(english, key, out var en)) continue;
                 var want = Tokens(en);
                 var got = Tokens(value);
                 if (!want.SequenceEqual(got))
@@ -119,7 +127,7 @@ internal static class CatalogFences
         foreach (var (culture, table) in Translations(cultures))
             foreach (var (key, value) in table.OrderBy(kv => kv.Key, StringComparer.Ordinal))
             {
-                if (!english.TryGetValue(key, out var en)) continue;
+                if (!EnglishFor(english, key, out var en)) continue;
                 foreach (var noun in ProtectedNouns)
                     if (en.Contains(noun, StringComparison.Ordinal) && !value.Contains(noun, StringComparison.Ordinal))
                         problems.Add($"{culture} key {key} does not keep the product name {noun}.");
