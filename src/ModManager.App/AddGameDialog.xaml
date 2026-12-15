@@ -52,7 +52,10 @@
                                     Background="{ThemeResource ControlElevationBorderBrush}">
                                 <Image Source="{Binding Cover}" Stretch="UniformToFill" />
                             </Border>
-                            <TextBlock Foreground="{StaticResource ThemeInk}" Grid.Column="1" Text="{Binding Display}" VerticalAlignment="Center" />
+                            <!-- Wraps: the line is the game's name and its engine from the table, and a
+                                 long pair ran past the list's edge with no ellipsis (L7, in every language). -->
+                            <TextBlock Foreground="{StaticResource ThemeInk}" Grid.Column="1" Text="{Binding Display}" VerticalAlignment="Center"
+                                       TextWrapping="Wrap" />
                         </Grid>
                     </DataTemplate>
                 </ListView.ItemTemplate>
