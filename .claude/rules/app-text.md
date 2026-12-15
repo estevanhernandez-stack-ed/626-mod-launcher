@@ -12,6 +12,8 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - Settings' code keys are `Settings_<Thing>` (a surface prefix, no dot). An `x:Uid` is dot-free and equals the dot-free `AutomationId` of
   its control, so the key `<Uid>.Content` and the id name one thing.
 - `Loc` fails loudly: if the resource table cannot load, Debug throws and Release logs once and returns keys.
+- Both attached-property key forms are proven live (2026-12-14, Settings): `<Uid>.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name`
+  and `<Uid>.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip`. A tooltip read through UIA shows the English from the table.
 - `AutomationId`s are identity and never move to a table.
 - Product nouns stay English (fence 6). 626's own feature names are translated (Este, 2026-12-14).
 

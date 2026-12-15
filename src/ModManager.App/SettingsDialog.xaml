@@ -5,11 +5,9 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:core="using:ModManager.Core.Tools"
     xmlns:local="using:ModManager.App"
-    PrimaryButtonText="Apply"
-    CloseButtonText="Close"
+    x:Uid="SettingsDialog"
     DefaultButton="Primary"
-    PrimaryButtonClick="OnApply"
-    AutomationProperties.Name="Settings">
+    PrimaryButtonClick="OnApply">
 
     <!-- Dialog shell (vibe-glow F-008): 3px accent rail + mono-caps stencil eyebrow + title,
          per the design language's dialog rules. Rail bleeds toward the dialog edges. -->
@@ -92,8 +90,7 @@
                      launcher LOOKS on the desktop. Applies immediately (no Apply button needed). -->
                 <StackPanel Orientation="Vertical" Spacing="2" Margin="0,8,0,0">
                     <TextBlock Text="Window transparency" FontWeight="SemiBold" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
-                    <ComboBox AutomationProperties.AutomationId="BackdropBox" AutomationProperties.Name="Window transparency" x:Name="BackdropBox" SelectionChanged="OnBackdropChanged"
-                              ToolTipService.ToolTip="Solid keeps your theme's background opaque. Mica lets a hint of the desktop tint show through. Acrylic is more translucent.">
+                    <ComboBox x:Uid="BackdropBox" AutomationProperties.AutomationId="BackdropBox" AutomationProperties.Name="Window transparency" x:Name="BackdropBox" SelectionChanged="OnBackdropChanged">
                         <ComboBoxItem Content="Solid" Tag="solid" />
                         <ComboBoxItem Content="Mica (subtle)" Tag="mica" />
                         <ComboBoxItem Content="Acrylic (more translucent)" Tag="acrylic" />

@@ -55,8 +55,8 @@ public class XamlProseFenceTests
 
     // L3c's done-check expects 5 here: the credit literals the spec keeps (SettingsDialog.xaml Run text).
     [Fact]
-    public void Settings_holds_77_display_literals_today()
-        => Assert.Equal(77, XamlProseScanner.CountAll(
+    public void Settings_holds_73_display_literals_today()
+        => Assert.Equal(73, XamlProseScanner.CountAll(
             File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "SettingsDialog.xaml"))));
 
     [Fact]

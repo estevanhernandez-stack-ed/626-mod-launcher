@@ -4,3 +4,8 @@
 # A key without a dot is a code key: the literal is the C# string body as written, without the quotes and the $ prefix,
 # escapes and holes as written. A plural family ledgers each form by hand.
 # Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.
+# src/ModManager.App/SettingsDialog.xaml
+SettingsDialog.PrimaryButtonText	Apply
+SettingsDialog.CloseButtonText	Close
+SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Solid keeps your theme's background opaque. Mica lets a hint of the desktop tint show through. Acrylic is more translucent.
