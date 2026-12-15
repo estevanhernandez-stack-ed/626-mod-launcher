@@ -479,3 +479,34 @@ HintBar_GuideName	Learn more in the guide
 SafeClear_ResetFallback	Couldn't reset.
 SafeClear_Done	Done
 SafeClear_ResetFailed	Reset failed: {ex.Message}
+# src/ModManager.App/Tools/ToolsPanel.xaml
+ToolsTOOLS.Text	TOOLS
+ToolsConfigure.Text	Configure…
+ToolsCatalogMetadataOnly.Text	Catalog metadata only — never bundled.
+ToolsClickToLaunch.Text	Click to launch. Right-click (or Shift+F10) to configure or uninstall.
+ToolsOpenTheDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open the download page in your browser
+ToolsLOADERS.Text	LOADERS
+ToolsBanSafeMod.Text	Ban-safe mod loader — launches the game via its own entry point.
+ToolsLoaderClickToLaunch.Text	Click to launch.
+InstallToolButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Install a tool
+InstallToolButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Install a tool from a zip
+ToolsNoToolsYet.Text	No tools yet. Drop a zip to install, or click +.
+ToolsFRAMEWORKS.Text	FRAMEWORKS
+ToolsHowToUse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	How to use this — click for the in-game keys + mods folder
+ToolsEditThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit this framework's settings (e.g. enable the UE4SS console)
+ToolsRemoveThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Remove this framework — the launcher reverses its own install
+# src/ModManager.App/Tools/ToolsPanel.xaml.cs
+Tools_HowToUseTitle	How to use {usage.DisplayName}
+Tools_DocsLine	Docs: {usage.DocsUrl}
+Tools_RemoveTitle	Remove {m.DisplayName}?
+Tools_RemoveBody	The launcher will undo its own install of {m.DisplayName}: it removes the {m.InstalledFiles.Count} file(s) it added to {m.InstallPath}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.
+Tools_RemoveIt	Remove it
+Tools_KeepIt	Keep it
+Tools_EditWhichFile	Edit which settings file in {m.DisplayName}?
+Tools_Open	Open
+Tools_Cancel	Cancel
+Tools_NoDataDir	No game data dir available — can't snapshot INI history.
+Tools_LaunchVia	Launch via {name}
+# src/ModManager.App/Tools/ToolLauncher.cs
+Tools_RunnableNotFound	Runnable not found: {exePath}. Use 'Open install folder' to reach the tool manually.
+Tools_FailedToStart	Failed to start process: {exePath}

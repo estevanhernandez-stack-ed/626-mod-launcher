@@ -824,4 +824,62 @@
   <data name="UpdatesView_Unchecked_other" xml:space="preserve"><value>{0} games have never been checked, so they aren't listed here. Open one and hit Refresh to find out.</value></data>
   <data name="UpdatesView_EmptyUnchecked_one" xml:space="preserve"><value>Every game 626 has checked is on its latest known version. {0} game has never been checked — open one and hit Refresh to include it.</value></data>
   <data name="UpdatesView_EmptyUnchecked_other" xml:space="preserve"><value>Every game 626 has checked is on its latest known version. {0} games have never been checked — open one and hit Refresh to include it.</value></data>
+  <data name="InstallToolButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Install a tool</value>
+  </data>
+  <data name="InstallToolButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Install a tool from a zip</value>
+  </data>
+  <data name="ToolsBanSafeMod.Text" xml:space="preserve">
+    <value>Ban-safe mod loader — launches the game via its own entry point.</value>
+  </data>
+  <data name="ToolsCatalogMetadataOnly.Text" xml:space="preserve">
+    <value>Catalog metadata only — never bundled.</value>
+  </data>
+  <data name="ToolsClickToLaunch.Text" xml:space="preserve">
+    <value>Click to launch. Right-click (or Shift+F10) to configure or uninstall.</value>
+  </data>
+  <data name="ToolsConfigure.Text" xml:space="preserve">
+    <value>Configure…</value>
+  </data>
+  <data name="ToolsEditThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Edit this framework's settings (e.g. enable the UE4SS console)</value>
+  </data>
+  <data name="ToolsFRAMEWORKS.Text" xml:space="preserve">
+    <value>FRAMEWORKS</value>
+  </data>
+  <data name="ToolsHowToUse.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>How to use this — click for the in-game keys + mods folder</value>
+  </data>
+  <data name="ToolsLOADERS.Text" xml:space="preserve">
+    <value>LOADERS</value>
+  </data>
+  <data name="ToolsLoaderClickToLaunch.Text" xml:space="preserve">
+    <value>Click to launch.</value>
+  </data>
+  <data name="ToolsNoToolsYet.Text" xml:space="preserve">
+    <value>No tools yet. Drop a zip to install, or click +.</value>
+  </data>
+  <data name="ToolsOpenTheDownload.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open the download page in your browser</value>
+  </data>
+  <data name="ToolsRemoveThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Remove this framework — the launcher reverses its own install</value>
+  </data>
+  <data name="ToolsTOOLS.Text" xml:space="preserve">
+    <value>TOOLS</value>
+  </data>
+  <data name="Tools_LaunchVia" xml:space="preserve"><value>Launch via {0}</value></data>
+  <data name="Tools_HowToUseTitle" xml:space="preserve"><value>How to use {0}</value></data>
+  <data name="Tools_DocsLine" xml:space="preserve"><value>Docs: {0}</value></data>
+  <data name="Tools_RemoveTitle" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="Tools_RemoveBody" xml:space="preserve"><value>The launcher will undo its own install of {0}: it removes the {1} file(s) it added to {2}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.</value></data>
+  <data name="Tools_RemoveIt" xml:space="preserve"><value>Remove it</value></data>
+  <data name="Tools_KeepIt" xml:space="preserve"><value>Keep it</value></data>
+  <data name="Tools_EditWhichFile" xml:space="preserve"><value>Edit which settings file in {0}?</value></data>
+  <data name="Tools_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tools_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Tools_NoDataDir" xml:space="preserve"><value>No game data dir available — can't snapshot INI history.</value></data>
+  <data name="Tools_RunnableNotFound" xml:space="preserve"><value>Runnable not found: {0}. Use 'Open install folder' to reach the tool manually.</value></data>
+  <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}</value></data>
 </root>

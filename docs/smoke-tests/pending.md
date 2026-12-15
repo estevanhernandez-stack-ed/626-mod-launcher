@@ -3379,3 +3379,4 @@ one, read it against the words below. Expected: the same words as before, never 
 - Update mods: the header reads "Will also install N new file(s):" and hides with no new files.
 - Vortex takeover: the body reads `"<mod>" lives in a folder Vortex used to deploy. Take it over so you can manage it here?`
 - Hint bar: with a hint up, the dismiss button is named "Got it, hide this tip" and the guide link "Learn more in the guide" (UIA names).
+- Tools panel (not walkable): the TOOLS, LOADERS and FRAMEWORKS labels; chip tooltips; "Configure…"; the empty hint "No tools yet. Drop a zip to install, or click +."; a loader chip reads "Launch via <name>" with its tooltip; the framework "How to use <name>" tip with "Docs: <url>"; the remove confirm "Remove <name>?" with "Remove it" and "Keep it"; the settings-file picker "Edit which settings file in <name>?" with "Open" and "Cancel". Read as before.

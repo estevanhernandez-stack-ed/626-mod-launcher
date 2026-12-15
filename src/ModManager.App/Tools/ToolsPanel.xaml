@@ -6,6 +6,7 @@
     xmlns:core="using:ModManager.Core.Tools"
     xmlns:fw="using:ModManager.Core.Frameworks"
     xmlns:vm="using:ModManager.App.ViewModels"
+    xmlns:local="using:ModManager.App.Tools"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
@@ -20,7 +21,7 @@
             Padding="12,6">
         <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
 
-            <TextBlock Text="TOOLS"
+            <TextBlock x:Uid="ToolsTOOLS"
                        Foreground="{StaticResource ThemeInkSoft}"
                        FontSize="{StaticResource TagFontSize}"
                        FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
@@ -40,7 +41,7 @@
                                  names the path so it's discoverable, not a guess. -->
                             <Button.ContextFlyout>
                                 <MenuFlyout>
-                                    <MenuFlyoutItem AutomationProperties.Name="{x:Bind DisplayName}" Text="Configure…" Click="OnToolConfigureClick" Tag="{x:Bind}">
+                                    <MenuFlyoutItem x:Uid="ToolsConfigure" AutomationProperties.Name="{x:Bind DisplayName}" Click="OnToolConfigureClick" Tag="{x:Bind}">
                                         <MenuFlyoutItem.Icon>
                                             <FontIcon Glyph="&#xE713;" />
                                         </MenuFlyoutItem.Icon>
@@ -52,9 +53,9 @@
                                     <TextBlock Foreground="{StaticResource ThemeInk}">
                                         <Run Text="{x:Bind DisplayName}" FontWeight="SemiBold" />
                                         <LineBreak/>
-                                        <Run Text="Catalog metadata only — never bundled." />
+                                        <Run x:Uid="ToolsCatalogMetadataOnly" />
                                         <LineBreak/>
-                                        <Run Text="Click to launch. Right-click (or Shift+F10) to configure or uninstall." />
+                                        <Run x:Uid="ToolsClickToLaunch" />
                                     </TextBlock>
                                 </ToolTip>
                             </ToolTipService.ToolTip>
@@ -70,10 +71,9 @@
                 </ItemsRepeater.Layout>
                 <ItemsRepeater.ItemTemplate>
                     <DataTemplate x:DataType="core:KnownTool">
-                        <HyperlinkButton Padding="10,4"
+                        <HyperlinkButton x:Uid="ToolsOpenTheDownload" Padding="10,4"
                                          AutomationProperties.Name="{x:Bind DisplayName}" Click="OnGetToolClick"
-                                         Tag="{x:Bind}"
-                                         ToolTipService.ToolTip="Open the download page in your browser">
+                                         Tag="{x:Bind}">
                             <!-- Style x:Null restores Foreground inheritance from the
                                  HyperlinkButton (the app-wide implicit TextBlock style
                                  would otherwise pin this to ThemeInk and kill the
@@ -91,7 +91,7 @@
                  primary safe path since the EAC offline toggle is unavailable there. -->
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                         Visibility="{x:Bind ViewModel.HasLoaders, Mode=OneWay}">
-                <TextBlock Text="LOADERS"
+                <TextBlock x:Uid="ToolsLOADERS"
                            Foreground="{StaticResource ThemeInkSoft}"
                            FontSize="{StaticResource TagFontSize}"
                            FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
@@ -111,29 +111,25 @@
                                         <TextBlock Foreground="{StaticResource ThemeInk}">
                                             <Run Text="{x:Bind DisplayName}" FontWeight="SemiBold" />
                                             <LineBreak/>
-                                            <Run Text="Ban-safe mod loader — launches the game via its own entry point." />
+                                            <Run x:Uid="ToolsBanSafeMod" />
                                             <LineBreak/>
-                                            <Run Text="Click to launch." />
+                                            <Run x:Uid="ToolsLoaderClickToLaunch" />
                                         </TextBlock>
                                     </ToolTip>
                                 </ToolTipService.ToolTip>
-                                <TextBlock Style="{x:Null}">
-                                    <Run Text="Launch via " />
-                                    <Run Text="{x:Bind DisplayName}" />
-                                </TextBlock>
+                                <TextBlock Style="{x:Null}" Text="{x:Bind local:ToolsPanel.LaunchLabel(DisplayName)}" />
                             </Button>
                         </DataTemplate>
                     </ItemsRepeater.ItemTemplate>
                 </ItemsRepeater>
             </StackPanel>
 
-            <Button Padding="8,4"
-                    AutomationProperties.AutomationId="InstallToolButton" AutomationProperties.Name="Install a tool" Click="OnAddToolClick"
-                    ToolTipService.ToolTip="Install a tool from a zip">
+            <Button x:Uid="InstallToolButton" Padding="8,4"
+                    AutomationProperties.AutomationId="InstallToolButton" Click="OnAddToolClick">
                 <SymbolIcon Symbol="Add" />
             </Button>
 
-            <TextBlock Text="No tools yet. Drop a zip to install, or click +."
+            <TextBlock x:Uid="ToolsNoToolsYet"
                        VerticalAlignment="Center"
                        Foreground="{StaticResource ThemeInkSoft}"
                        Visibility="{x:Bind ViewModel.ToolsEmptyHintVisibility, Mode=OneWay}" />
@@ -143,7 +139,7 @@
                  section is collapsed when no framework is installed for the active game. -->
             <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                         Visibility="{x:Bind ViewModel.HasInstalledFrameworks, Mode=OneWay}">
-                <TextBlock Text="FRAMEWORKS"
+                <TextBlock x:Uid="ToolsFRAMEWORKS"
                            Foreground="{StaticResource ThemeInkSoft}"
                            FontSize="{StaticResource TagFontSize}"
                            FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80"
@@ -165,27 +161,24 @@
                                  Settings version never had, because a chip in the main window is a much
                                  easier thing to hit by accident than a button at the bottom of a dialog. -->
                             <StackPanel Orientation="Horizontal" Spacing="2">
-                                <Button Padding="10,4"
+                                <Button x:Uid="ToolsHowToUse" Padding="10,4"
                                         AutomationProperties.AutomationId="{x:Bind ChipAutomationId}"
                                         AutomationProperties.Name="{x:Bind DisplayName}" Click="OnFrameworkClick"
-                                        Tag="{x:Bind Manifest}"
-                                        ToolTipService.ToolTip="How to use this — click for the in-game keys + mods folder">
+                                        Tag="{x:Bind Manifest}">
                                     <TextBlock Foreground="{StaticResource ThemeInk}" Text="{x:Bind DisplayName}" />
                                 </Button>
-                                <Button Padding="6,4"
+                                <Button x:Uid="ToolsEditThisFramework" Padding="6,4"
                                         AutomationProperties.Name="{x:Bind EditAutomationName}" Click="OnEditFrameworkConfigClick"
                                         Tag="{x:Bind Manifest}"
-                                        Visibility="{x:Bind ConfigVisibility}"
-                                        ToolTipService.ToolTip="Edit this framework's settings (e.g. enable the UE4SS console)">
+                                        Visibility="{x:Bind ConfigVisibility}">
                                     <FontIcon Glyph="&#xE70F;" FontSize="{StaticResource BodyFontSize}" />
                                 </Button>
-                                <Button Padding="6,4"
+                                <Button x:Uid="ToolsRemoveThisFramework" Padding="6,4"
                                         AutomationProperties.AutomationId="{x:Bind UninstallAutomationId}"
                                         AutomationProperties.Name="{x:Bind UninstallAutomationName}"
                                         Click="OnUninstallFrameworkClick"
                                         Tag="{x:Bind Manifest}"
-                                        Foreground="{StaticResource ThemeDanger}"
-                                        ToolTipService.ToolTip="Remove this framework — the launcher reverses its own install">
+                                        Foreground="{StaticResource ThemeDanger}">
                                     <FontIcon Glyph="&#xE74D;" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeDanger}" />
                                 </Button>
                             </StackPanel>
