@@ -8,7 +8,6 @@ src/ModManager.App/Services/LibraryCheckService.cs	10
 src/ModManager.App/Services/ModNameIndexSource.cs	1
 src/ModManager.App/Services/ModSites.cs	3
 src/ModManager.App/Services/NexusKeyValidator.cs	1
-src/ModManager.App/Services/NexusOAuthService.cs	9
 src/ModManager.App/Services/NexusUpdatePoll.cs	1
 src/ModManager.App/Services/PluginFeedSource.cs	10
 src/ModManager.App/Services/PluginHost.cs	1

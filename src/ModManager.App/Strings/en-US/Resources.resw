@@ -3483,4 +3483,22 @@
   <data name="MainVm_ConfigSaveFailed" xml:space="preserve">
     <value>Couldn't save {0}: {1}</value>
   </data>
+  <data name="NexusOAuth_NotConfigured" xml:space="preserve">
+    <value>Secure sign-in is being finalized with Nexus. Try again shortly.</value>
+  </data>
+  <data name="NexusOAuth_StateMismatch" xml:space="preserve">
+    <value>Sign-in could not be verified (state mismatch). Please try again.</value>
+  </data>
+  <data name="NexusOAuth_Cancelled" xml:space="preserve">
+    <value>Sign-in was cancelled.</value>
+  </data>
+  <data name="NexusOAuth_ExchangeFailed" xml:space="preserve">
+    <value>Could not complete sign-in with Nexus.</value>
+  </data>
+  <data name="NexusOAuth_TimedOut" xml:space="preserve">
+    <value>Sign-in timed out.</value>
+  </data>
+  <data name="NexusOAuth_NoPort" xml:space="preserve">
+    <value>Could not bind a loopback callback port.</value>
+  </data>
 </root>

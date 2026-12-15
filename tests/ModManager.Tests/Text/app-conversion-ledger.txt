@@ -1452,3 +1452,10 @@ MainVm_Remapped	Remapped {bind.Key} -> {newKey.Trim().ToUpperInvariant()}. Resta
 MainVm_RemapFailed	Couldn't remap {bind.Key}: {e.Message}
 MainVm_ConfigSaved	Saved {key} in {System.IO.Path.GetFileName(configPath)}.
 MainVm_ConfigSaveFailed	Couldn't save {key}: {e.Message}
+# src/ModManager.App/Services/NexusOAuthService.cs
+NexusOAuth_NotConfigured	Secure sign-in is being finalized with Nexus. Try again shortly.
+NexusOAuth_StateMismatch	Sign-in could not be verified (state mismatch). Please try again.
+NexusOAuth_Cancelled	Sign-in was cancelled.
+NexusOAuth_ExchangeFailed	Could not complete sign-in with Nexus.
+NexusOAuth_TimedOut	Sign-in timed out.
+NexusOAuth_NoPort	Could not bind a loopback callback port.
