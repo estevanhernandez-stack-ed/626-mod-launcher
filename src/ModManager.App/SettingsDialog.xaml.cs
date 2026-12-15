@@ -26,9 +26,9 @@ namespace ModManager.App;
 /// and total size so the XAML template binds a plain string, no converter needed.</summary>
 public sealed record RestorePointRow(string Timestamp, string Detail, string Id)
 {
-    public string RowAutomationId => $"RestorePoint.{Id}";
-    public string RestoreAutomationName => "Restore the point from " + Timestamp;
-    public string DeleteAutomationName => "Delete the restore point from " + Timestamp;
+    public string RowAutomationId => $"RestorePoint.{Id}"; // not-prose: AutomationId
+    public string RestoreAutomationName => Loc.Format("Settings_RestoreAutomationName", Timestamp);
+    public string DeleteAutomationName => Loc.Format("Settings_DeleteAutomationName", Timestamp);
 }
 
 
@@ -37,10 +37,10 @@ public sealed record RestorePointRow(string Timestamp, string Detail, string Id)
 /// a stable key, never off display copy.</summary>
 public sealed record LeftoverRow(string Path, string FolderName, string Detail)
 {
-    public string RowAutomationId => $"Leftover.{FolderName}";
-    public string ShowAutomationName => $"Show files for {FolderName}";
-    public string CopyAutomationName => $"Save a copy of {FolderName}";
-    public string RemoveAutomationName => $"Remove {FolderName}";
+    public string RowAutomationId => $"Leftover.{FolderName}"; // not-prose: AutomationId
+    public string ShowAutomationName => Loc.Format("Settings_ShowFilesAutomationName", FolderName);
+    public string CopyAutomationName => Loc.Format("Settings_CopyFolderAutomationName", FolderName);
+    public string RemoveAutomationName => Loc.Format("Settings_RemoveFolderAutomationName", FolderName);
 }
 
 
@@ -125,8 +125,8 @@ public sealed partial class SettingsDialog : ContentDialog
         try
         {
             var picker = new FileSavePicker { SuggestedStartLocation = PickerLocationId.Desktop };
-            picker.FileTypeChoices.Add("626 profile archive", new List<string> { ProfileArchive.Extension });
-            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"626-profile-{DateTime.Now:yyyyMMdd}");
+            picker.FileTypeChoices.Add(Loc.Get("Settings_ArchiveFileType"), new List<string> { ProfileArchive.Extension });
+            picker.SuggestedFileName = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"626-profile-{DateTime.Now:yyyyMMdd}"); // not-prose: file name
             WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
 
             var file = await picker.PickSaveFileAsync();
@@ -134,11 +134,11 @@ public sealed partial class SettingsDialog : ContentDialog
 
             var withHistory = ArchiveIncludeHistoryCheck.IsChecked == true;
             ArchiveCreateButton.IsEnabled = false;
-            ArchiveStatusText.Text = "Looking at what you have…";
+            ArchiveStatusText.Text = Loc.Get("Settings_ArchiveLooking");
 
             // Gathering walks every game's mods and the write copies gigabytes. Both belong off the
             // UI thread, and the per-game callback is what stops a four-minute operation looking hung.
-            var progress = new Progress<string>(name => ArchiveStatusText.Text = $"Packing {name}…");
+            var progress = new Progress<string>(name => ArchiveStatusText.Text = Loc.Format("Settings_ArchivePacking", name));
             var version = System.Reflection.Assembly.GetExecutingAssembly()
                                 .GetName().Version?.ToString() ?? "0.0.0";
 
@@ -148,17 +148,19 @@ public sealed partial class SettingsDialog : ContentDialog
                 return ProfileArchive.Create(sources, file.Path, DateTime.UtcNow, version, withHistory);
             });
 
-            var left = manifest.Excluded.Count == 0
-                ? ""
-                : $" {manifest.Excluded.Count} sign-in file{(manifest.Excluded.Count == 1 ? " was" : "s were")} left out.";
+            // Whole sentences, joined with a space. The file count is its own counted phrase (an L6 carry).
+            var sentences = new List<string>
+            {
+                Loc.Plural("Settings_ArchiveBackedUp", manifest.Games.Count,
+                    Loc.Format("Settings_FileCount", manifest.TotalFiles), Human(manifest.TotalBytes)),
+            };
+            if (!withHistory) sentences.Add(Loc.Get("Settings_ArchiveHistoryLeftOut"));
+            if (manifest.Excluded.Count > 0)
+                sentences.Add(Loc.Plural("Settings_ArchiveSignInLeftOut", manifest.Excluded.Count));
             var carries = ModManager.Core.Transport.PersonalDataScan.MessageFor(manifest.Notices);
+            if (carries.Length > 0) sentences.Add(carries);
 
-            ArchiveStatusText.Text =
-                $"Backed up {manifest.Games.Count} game{(manifest.Games.Count == 1 ? "" : "s")} - "
-                + $"{manifest.TotalFiles:N0} files, {Human(manifest.TotalBytes)}."
-                + (withHistory ? "" : " Snapshot history was left out.")
-                + left
-                + (carries.Length > 0 ? " " + carries : "");
+            ArchiveStatusText.Text = string.Join(" ", sentences);
         }
         catch (Exception ex) { ArchiveStatusText.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
         finally { ArchiveCreateButton.IsEnabled = true; }
@@ -185,11 +187,11 @@ public sealed partial class SettingsDialog : ContentDialog
             var file = await picker.PickSingleFileAsync();
             if (file is null) return;
 
-            ArchiveStatusText.Text = "Reading…";
+            ArchiveStatusText.Text = Loc.Get("Settings_ArchiveReading");
             var manifest = await Task.Run(() => ProfileArchive.ReadManifest(file.Path));
             if (manifest is null)
             {
-                ArchiveStatusText.Text = "That file is not a 626 backup, or its description could not be read.";
+                ArchiveStatusText.Text = Loc.Get("Settings_ArchiveNotBackup");
                 return;
             }
 
@@ -225,11 +227,11 @@ public sealed partial class SettingsDialog : ContentDialog
 
         panel.Children.Add(new TextBlock
         {
-            Text = "What is in this backup",
+            Text = Loc.Get("Settings_ArchiveReportTitle"),
             FontWeight = Microsoft.UI.Text.FontWeights.SemiBold,
         });
         var head = new TextBlock { Text = report.Headline, TextWrapping = TextWrapping.Wrap };
-        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(head, "ArchiveReportHeadline");
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(head, "ArchiveReportHeadline"); // not-prose: AutomationId
         panel.Children.Add(head);
 
         // Ticked per game, per part. Only games this machine actually has get boxes - there is
@@ -273,17 +275,17 @@ public sealed partial class SettingsDialog : ContentDialog
                 {
                     Text = string.IsNullOrWhiteSpace(g.Game.Game.Name) ? g.Game.Game.Id : g.Game.Game.Name!,
                 };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gameName, $"ArchiveGame.{g.Game.Game.Id}");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(gameName, $"ArchiveGame.{g.Game.Game.Id}"); // not-prose: AutomationId
                 row.Children.Add(gameName);
 
                 var detail = new TextBlock
                 {
                     Text = ProfileReportText.DetailFor(g),
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
                     FontSize = 12,
                 };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(detail, $"ArchiveGameDetail.{g.Game.Game.Id}");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(detail, $"ArchiveGameDetail.{g.Game.Game.Id}"); // not-prose: AutomationId
                 row.Children.Add(detail);
 
                 if (offerRestore)
@@ -302,9 +304,9 @@ public sealed partial class SettingsDialog : ContentDialog
                         if (!present) return;
                         var box = new CheckBox { Content = label, IsChecked = true, MinWidth = 0 };
                         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(
-                            box, $"ArchiveRestorePart.{g.Game.Game.Id}.{part.ToString().ToLowerInvariant()}");
+                            box, $"ArchiveRestorePart.{g.Game.Game.Id}.{part.ToString().ToLowerInvariant()}"); // not-prose: AutomationId
                         Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(
-                            box, $"{label} for {g.Game.Game.Name ?? g.Game.Game.Id}");
+                            box, Loc.Format("Settings_ArchivePartFor", label, g.Game.Game.Name ?? g.Game.Game.Id));
                         parts.Children.Add(box);
                         picks.Add((g.Game.Game.Id, part, box));
                     }
@@ -312,21 +314,21 @@ public sealed partial class SettingsDialog : ContentDialog
                     var savesRefused = g.Game.SaveIncluded
                         && registered.TryGetValue(g.Game.Game.Id, out var local)
                         && SaveWritePolicy.Refusal(local) is not null;
-                    Part("Saves", RestoreParts.Saves, g.Game.SaveIncluded && !savesRefused);
-                    Part("Mods", RestoreParts.Mods, g.Game.ModFileCount > 0);
-                    Part("Settings", RestoreParts.Settings, g.Game.DataFileCount > 0);
+                    Part(Loc.Get("Settings_ArchivePartSaves"), RestoreParts.Saves, g.Game.SaveIncluded && !savesRefused);
+                    Part(Loc.Get("Settings_ArchivePartMods"), RestoreParts.Mods, g.Game.ModFileCount > 0);
+                    Part(Loc.Get("Settings_ArchivePartSettings"), RestoreParts.Settings, g.Game.DataFileCount > 0);
 
                     if (parts.Children.Count > 0) row.Children.Add(parts);
                     if (savesRefused)
                     {
                         var kept = new TextBlock
                         {
-                            Text = "Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.",
+                            Text = Loc.Get("Settings_ArchiveSavesKept"),
                             TextWrapping = TextWrapping.Wrap,
-                            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                            Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
                             FontSize = 12,
                         };
-                        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(kept, $"ArchiveSavesKept.{g.Game.Game.Id}");
+                        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(kept, $"ArchiveSavesKept.{g.Game.Game.Id}"); // not-prose: AutomationId
                         row.Children.Add(kept);
                     }
                 }
@@ -334,15 +336,15 @@ public sealed partial class SettingsDialog : ContentDialog
                 {
                     var box = new CheckBox
                     {
-                        Content = "Hold for later",
+                        Content = Loc.Get("Settings_ArchiveHoldBox"),
                         IsChecked = false,
                         MinWidth = 0,
                         Margin = new Thickness(0, 2, 0, 4),
                     };
                     Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(
-                        box, $"ArchiveHold.{g.Game.Game.Id}");
+                        box, $"ArchiveHold.{g.Game.Game.Id}"); // not-prose: AutomationId
                     Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(
-                        box, $"Hold {g.Game.Game.Name ?? g.Game.Game.Id} for later");
+                        box, Loc.Format("Settings_ArchiveHoldBoxName", g.Game.Game.Name ?? g.Game.Game.Id));
                     row.Children.Add(box);
                     holds.Add((g.Game.Game.Id, box));
                 }
@@ -352,8 +354,8 @@ public sealed partial class SettingsDialog : ContentDialog
             panel.Children.Add(list);
         }
 
-        Section("Set up on this machine", report.Here, "ArchiveGamesHere", offerRestore: true);
-        Section("Waiting on the game", report.NotHere, "ArchiveGamesNotHere", offerHold: true);
+        Section(Loc.Get("Settings_ArchiveSectionHere"), report.Here, "ArchiveGamesHere", offerRestore: true); // not-prose: AutomationId
+        Section(Loc.Get("Settings_ArchiveSectionNotHere"), report.NotHere, "ArchiveGamesNotHere", offerHold: true); // not-prose: AutomationId
 
         // What was deliberately left out, and what it carries about its owner. Both were decided when
         // the archive was written; this is where somebody finally reads them.
@@ -361,22 +363,23 @@ public sealed partial class SettingsDialog : ContentDialog
         if (left.Count > 0)
         {
             var bits = new List<string>();
-            if (left.TryGetValue("credential", out var c))
-                bits.Add($"{c} sign-in file{(c == 1 ? "" : "s")} (account tokens, not save data)");
-            if (left.TryGetValue("character", out var ch))
-                bits.Add($"{ch} character file{(ch == 1 ? "" : "s")}");
-            if (left.TryGetValue("personal", out var p))
-                bits.Add($"{p} identifying file{(p == 1 ? "" : "s")}");
+            // One counted-phrase key per item, joined with ", " below (the join is an L6 carry).
+            if (left.TryGetValue("credential", out var c)) // not-prose: exclusion reason key
+                bits.Add(Loc.Plural("Settings_ArchiveLeftCredential", c));
+            if (left.TryGetValue("character", out var ch)) // not-prose: exclusion reason key
+                bits.Add(Loc.Plural("Settings_ArchiveLeftCharacter", ch));
+            if (left.TryGetValue("personal", out var p)) // not-prose: exclusion reason key
+                bits.Add(Loc.Plural("Settings_ArchiveLeftPersonal", p));
             if (bits.Count > 0)
             {
                 var tb = new TextBlock
                 {
-                    Text = "Left out on purpose: " + string.Join(", ", bits) + ".",
+                    Text = Loc.Format("Settings_ArchiveLeftOut", string.Join(", ", bits)),
                     TextWrapping = TextWrapping.Wrap,
-                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                    Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
                     Margin = new Thickness(0, 6, 0, 0),
                 };
-                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(tb, "ArchiveReportExcluded");
+                Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(tb, "ArchiveReportExcluded"); // not-prose: AutomationId
                 panel.Children.Add(tb);
             }
         }
@@ -387,7 +390,7 @@ public sealed partial class SettingsDialog : ContentDialog
             {
                 Text = carries,
                 TextWrapping = TextWrapping.Wrap,
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
             });
 
         // ---- putting it back -------------------------------------------------------------------
@@ -398,17 +401,15 @@ public sealed partial class SettingsDialog : ContentDialog
             panel.Children.Add(new Border
             {
                 Height = 1,
-                Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBorder"],
+                Background = (Microsoft.UI.Xaml.Media.Brush)res["ThemeBorder"], // not-prose: theme resource key
                 Margin = new Thickness(0, 10, 0, 4),
             });
 
             panel.Children.Add(new TextBlock
             {
-                Text = "Nothing here deletes. Saves are snapshotted before they are replaced, and mods "
-                     + "are added over what is there rather than clearing it — a mod folder holds the "
-                     + "game's own content too.",
+                Text = Loc.Get("Settings_ArchiveNothingDeletes"),
                 TextWrapping = TextWrapping.Wrap,
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"],
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme resource key
                 FontSize = 12,
             });
 
@@ -418,7 +419,7 @@ public sealed partial class SettingsDialog : ContentDialog
                 Visibility = Visibility.Collapsed,
                 Margin = new Thickness(0, 2, 0, 0),
             };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(status, "ArchiveRestoreStatus");
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(status, "ArchiveRestoreStatus"); // not-prose: AutomationId
 
             // Outlined danger at the entry, per .claude/rules/vsm-danger-buttons.md - filled danger is
             // sanctioned only inside a confirm, and Settings IS a ContentDialog so a second one cannot
@@ -426,13 +427,13 @@ public sealed partial class SettingsDialog : ContentDialog
             // it is about to act on, so an accidental first click cannot become an overwrite.
             var restore = new Button
             {
-                Content = "Put chosen parts back…",
-                BorderBrush = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"],
-                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"],
+                Content = Loc.Get("Settings_ArchivePutBack"),
+                BorderBrush = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"], // not-prose: theme resource key
+                Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeDanger"], // not-prose: theme resource key
                 BorderThickness = new Thickness(1),
                 Margin = new Thickness(0, 6, 0, 0),
             };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(restore, "ArchiveRestoreButton");
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(restore, "ArchiveRestoreButton"); // not-prose: AutomationId
             // Outlined danger loses its foreground and border to the PointerOver state unless the
             // state keys are element-scoped with the live brushes. Same helper the leftovers row uses.
             Services.DialogTheming.KeepDangerOutlined(restore);
@@ -444,9 +445,9 @@ public sealed partial class SettingsDialog : ContentDialog
                 if (chosen.Count == 0)
                 {
                     armed = false;
-                    restore.Content = "Put chosen parts back…";
+                    restore.Content = Loc.Get("Settings_ArchivePutBack");
                     status.Visibility = Visibility.Visible;
-                    status.Text = "Nothing is ticked, so there is nothing to put back.";
+                    status.Text = Loc.Get("Settings_ArchiveNothingTicked");
                     return;
                 }
 
@@ -454,12 +455,12 @@ public sealed partial class SettingsDialog : ContentDialog
                 {
                     armed = true;
                     var n = chosen.Select(c => c.GameId).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-                    restore.Content = $"Confirm — overwrite files for {n} game{(n == 1 ? "" : "s")}";
+                    restore.Content = Loc.Plural("Settings_ArchiveConfirmOverwrite", n);
                     return;
                 }
 
                 armed = false;
-                restore.Content = "Put chosen parts back…";
+                restore.Content = Loc.Get("Settings_ArchivePutBack");
                 await PutBackAsync(archivePath, chosen, status, restore);
             };
 
@@ -471,7 +472,7 @@ public sealed partial class SettingsDialog : ContentDialog
                 {
                     if (!armed) return;
                     armed = false;
-                    restore.Content = "Put chosen parts back…";
+                    restore.Content = Loc.Get("Settings_ArchivePutBack");
                 }
                 box.Checked += Disarm;
                 box.Unchecked += Disarm;
@@ -484,8 +485,7 @@ public sealed partial class SettingsDialog : ContentDialog
         {
             panel.Children.Add(new TextBlock
             {
-                Text = "None of these games are set up on this machine yet, so there is nowhere to put "
-                     + "them back — tick the ones you want kept until they are.",
+                Text = Loc.Get("Settings_ArchiveNoGamesHere"),
                 TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 6, 0, 0),
             });
@@ -502,22 +502,22 @@ public sealed partial class SettingsDialog : ContentDialog
                 Visibility = Visibility.Collapsed,
                 Margin = new Thickness(0, 2, 0, 0),
             };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(holdStatus, "ArchiveHoldStatus");
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(holdStatus, "ArchiveHoldStatus"); // not-prose: AutomationId
 
-            var hold = new Button { Content = "Hold ticked games for later", Margin = new Thickness(0, 6, 0, 0) };
-            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(hold, "ArchiveHoldButton");
+            var hold = new Button { Content = Loc.Get("Settings_ArchiveHoldButton"), Margin = new Thickness(0, 6, 0, 0) };
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(hold, "ArchiveHoldButton"); // not-prose: AutomationId
             hold.Click += async (_, _) =>
             {
                 var chosen = holds.Where(h => h.Box.IsChecked == true).Select(h => h.GameId).ToList();
                 holdStatus.Visibility = Visibility.Visible;
                 if (chosen.Count == 0)
                 {
-                    holdStatus.Text = "Nothing is ticked, so nothing was kept.";
+                    holdStatus.Text = Loc.Get("Settings_ArchiveNothingHeld");
                     return;
                 }
 
                 hold.IsEnabled = false;
-                holdStatus.Text = "Keeping…";
+                holdStatus.Text = Loc.Get("Settings_ArchiveKeeping");
                 try
                 {
                     var svc = App.AppHost.Services.GetRequiredService<HeldBackupsService>();
@@ -535,10 +535,11 @@ public sealed partial class SettingsDialog : ContentDialog
                     });
 
                     holdStatus.Text = kept == 0
-                        ? "Nothing could be kept from this backup."
-                        : $"Kept {kept} game{(kept == 1 ? "" : "s")} ({ProfileReportText.Human(bytes)}). "
-                          + "When you add one of them, its game screen will offer to put it back. "
-                          + "You can close this backup now.";
+                        ? Loc.Get("Settings_ArchiveNothingKept")
+                        : string.Join(" ",
+                            Loc.Plural("Settings_ArchiveKept", kept, ProfileReportText.Human(bytes)),
+                            Loc.Get("Settings_ArchiveKeptNext"),
+                            Loc.Get("Settings_ArchiveKeptClose"));
                 }
                 catch (Exception ex) { holdStatus.Text = ModManager.Core.ErrorRemedy.Describe(ex); }
                 finally { hold.IsEnabled = true; }
@@ -604,7 +605,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
         button.IsEnabled = false;
         status.Visibility = Visibility.Visible;
-        status.Text = "Putting things back…";
+        status.Text = Loc.Get("Settings_ArchivePuttingBack");
         try
         {
             var probe = new GameProcessProbe();
@@ -618,8 +619,7 @@ public sealed partial class SettingsDialog : ContentDialog
 
             var text = result.Summary;
             if (unresolved.Count > 0)
-                text += $" {unresolved.Count} could not be located on this machine: "
-                      + string.Join(", ", unresolved) + ".";
+                text += " " + Loc.Format("Settings_ArchiveUnresolved", unresolved.Count, string.Join(", ", unresolved));
             status.Text = text;
 
             if (result.TotalFiles > 0) RestoreHappened = true;
@@ -630,11 +630,18 @@ public sealed partial class SettingsDialog : ContentDialog
 
     private static string Human(long bytes)
     {
-        string[] units = { "B", "KB", "MB", "GB", "TB" };
         double v = bytes;
         var i = 0;
-        while (v >= 1024 && i < units.Length - 1) { v /= 1024; i++; }
-        return $"{v:0.#} {units[i]}";
+        while (v >= 1024 && i < 4) { v /= 1024; i++; }
+        // A whole-value key per unit, so a language can put the unit where it belongs.
+        return i switch
+        {
+            0 => Loc.Format("Settings_SizeB", v),
+            1 => Loc.Format("Settings_SizeKB", v),
+            2 => Loc.Format("Settings_SizeMB", v),
+            3 => Loc.Format("Settings_SizeGB", v),
+            _ => Loc.Format("Settings_SizeTB", v),
+        };
     }
 
     // ============ Agent tool ============

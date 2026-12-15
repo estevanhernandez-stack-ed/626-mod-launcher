@@ -77,3 +77,44 @@ SettingsFooter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Abo
 SettingsAboutHeading.Text	About
 # Composed row: Settings_Credits is built in code (SettingsDialog.BuildCredits) from this one sentence; the literal below is the original credits runs joined, with the 3 repository names written as {0}..{2}.
 Settings_Credits	Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.
+# src/ModManager.App/SettingsDialog.xaml.cs (first half: the archive, restore and hold text, and Human). The plural families (_one/_other) cannot be ledgered by hole position; SettingsTextTests pins them. Rows marked (composed) join a concatenation or name the parts of a split sentence.
+Settings_RestoreAutomationName	Restore the point from {Timestamp}
+Settings_DeleteAutomationName	Delete the restore point from {Timestamp}
+Settings_ShowFilesAutomationName	Show files for {FolderName}
+Settings_CopyFolderAutomationName	Save a copy of {FolderName}
+Settings_RemoveFolderAutomationName	Remove {FolderName}
+Settings_ArchiveFileType	626 profile archive
+Settings_ArchiveLooking	Looking at what you have…
+Settings_ArchivePacking	Packing {name}…
+Settings_FileCount	{manifest.TotalFiles:N0} files
+Settings_ArchiveHistoryLeftOut	Snapshot history was left out.
+Settings_ArchiveReading	Reading…
+Settings_ArchiveNotBackup	That file is not a 626 backup, or its description could not be read.
+Settings_ArchiveReportTitle	What is in this backup
+Settings_ArchivePartSaves	Saves
+Settings_ArchivePartMods	Mods
+Settings_ArchivePartSettings	Settings
+Settings_ArchivePartFor	{label} for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchiveSavesKept	Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Settings_ArchiveHoldBox	Hold for later
+Settings_ArchiveHoldBoxName	Hold {g.Game.Game.Name ?? g.Game.Game.Id} for later
+Settings_ArchiveSectionHere	Set up on this machine
+Settings_ArchiveSectionNotHere	Waiting on the game
+Settings_ArchiveLeftOut	Left out on purpose: {joined}.
+Settings_ArchiveNothingDeletes	Nothing here deletes. Saves are snapshotted before they are replaced, and mods are added over what is there rather than clearing it — a mod folder holds the game's own content too.
+Settings_ArchivePutBack	Put chosen parts back…
+Settings_ArchiveNothingTicked	Nothing is ticked, so there is nothing to put back.
+Settings_ArchiveNoGamesHere	None of these games are set up on this machine yet, so there is nowhere to put them back — tick the ones you want kept until they are.
+Settings_ArchiveHoldButton	Hold ticked games for later
+Settings_ArchiveNothingHeld	Nothing is ticked, so nothing was kept.
+Settings_ArchiveKeeping	Keeping…
+Settings_ArchiveNothingKept	Nothing could be kept from this backup.
+Settings_ArchiveKeptNext	When you add one of them, its game screen will offer to put it back.
+Settings_ArchiveKeptClose	You can close this backup now.
+Settings_ArchivePuttingBack	Putting things back…
+Settings_ArchiveUnresolved	{unresolved.Count} could not be located on this machine: {joined}.
+Settings_SizeB	{v:0.#} B
+Settings_SizeKB	{v:0.#} KB
+Settings_SizeMB	{v:0.#} MB
+Settings_SizeGB	{v:0.#} GB
+Settings_SizeTB	{v:0.#} TB

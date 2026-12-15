@@ -71,7 +71,61 @@
   <data name="SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bring back the one-time tips you dismissed.</value></data>
   <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
   <data name="SettingsTransparencyHeading.Text" xml:space="preserve"><value>Window transparency</value></data>
+  <data name="Settings_ArchiveBackedUp_one" xml:space="preserve"><value>Backed up {0} game - {1}, {2}.</value></data>
+  <data name="Settings_ArchiveBackedUp_other" xml:space="preserve"><value>Backed up {0} games - {1}, {2}.</value></data>
+  <data name="Settings_ArchiveConfirmOverwrite_one" xml:space="preserve"><value>Confirm — overwrite files for {0} game</value></data>
+  <data name="Settings_ArchiveConfirmOverwrite_other" xml:space="preserve"><value>Confirm — overwrite files for {0} games</value></data>
+  <data name="Settings_ArchiveFileType" xml:space="preserve"><value>626 profile archive</value></data>
+  <data name="Settings_ArchiveHistoryLeftOut" xml:space="preserve"><value>Snapshot history was left out.</value></data>
+  <data name="Settings_ArchiveHoldBox" xml:space="preserve"><value>Hold for later</value></data>
+  <data name="Settings_ArchiveHoldBoxName" xml:space="preserve"><value>Hold {0} for later</value></data>
+  <data name="Settings_ArchiveHoldButton" xml:space="preserve"><value>Hold ticked games for later</value></data>
+  <data name="Settings_ArchiveKeeping" xml:space="preserve"><value>Keeping…</value></data>
+  <data name="Settings_ArchiveKeptClose" xml:space="preserve"><value>You can close this backup now.</value></data>
+  <data name="Settings_ArchiveKeptNext" xml:space="preserve"><value>When you add one of them, its game screen will offer to put it back.</value></data>
+  <data name="Settings_ArchiveKept_one" xml:space="preserve"><value>Kept {0} game ({1}).</value></data>
+  <data name="Settings_ArchiveKept_other" xml:space="preserve"><value>Kept {0} games ({1}).</value></data>
+  <data name="Settings_ArchiveLeftCharacter_one" xml:space="preserve"><value>{0} character file</value></data>
+  <data name="Settings_ArchiveLeftCharacter_other" xml:space="preserve"><value>{0} character files</value></data>
+  <data name="Settings_ArchiveLeftCredential_one" xml:space="preserve"><value>{0} sign-in file (account tokens, not save data)</value></data>
+  <data name="Settings_ArchiveLeftCredential_other" xml:space="preserve"><value>{0} sign-in files (account tokens, not save data)</value></data>
+  <data name="Settings_ArchiveLeftOut" xml:space="preserve"><value>Left out on purpose: {0}.</value></data>
+  <data name="Settings_ArchiveLeftPersonal_one" xml:space="preserve"><value>{0} identifying file</value></data>
+  <data name="Settings_ArchiveLeftPersonal_other" xml:space="preserve"><value>{0} identifying files</value></data>
+  <data name="Settings_ArchiveLooking" xml:space="preserve"><value>Looking at what you have…</value></data>
+  <data name="Settings_ArchiveNoGamesHere" xml:space="preserve"><value>None of these games are set up on this machine yet, so there is nowhere to put them back — tick the ones you want kept until they are.</value></data>
+  <data name="Settings_ArchiveNotBackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read.</value></data>
+  <data name="Settings_ArchiveNothingDeletes" xml:space="preserve"><value>Nothing here deletes. Saves are snapshotted before they are replaced, and mods are added over what is there rather than clearing it — a mod folder holds the game's own content too.</value></data>
+  <data name="Settings_ArchiveNothingHeld" xml:space="preserve"><value>Nothing is ticked, so nothing was kept.</value></data>
+  <data name="Settings_ArchiveNothingKept" xml:space="preserve"><value>Nothing could be kept from this backup.</value></data>
+  <data name="Settings_ArchiveNothingTicked" xml:space="preserve"><value>Nothing is ticked, so there is nothing to put back.</value></data>
+  <data name="Settings_ArchivePacking" xml:space="preserve"><value>Packing {0}…</value></data>
+  <data name="Settings_ArchivePartFor" xml:space="preserve"><value>{0} for {1}</value></data>
+  <data name="Settings_ArchivePartMods" xml:space="preserve"><value>Mods</value></data>
+  <data name="Settings_ArchivePartSaves" xml:space="preserve"><value>Saves</value></data>
+  <data name="Settings_ArchivePartSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_ArchivePutBack" xml:space="preserve"><value>Put chosen parts back…</value></data>
+  <data name="Settings_ArchivePuttingBack" xml:space="preserve"><value>Putting things back…</value></data>
+  <data name="Settings_ArchiveReading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Settings_ArchiveReportTitle" xml:space="preserve"><value>What is in this backup</value></data>
+  <data name="Settings_ArchiveSavesKept" xml:space="preserve"><value>Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Settings_ArchiveSectionHere" xml:space="preserve"><value>Set up on this machine</value></data>
+  <data name="Settings_ArchiveSectionNotHere" xml:space="preserve"><value>Waiting on the game</value></data>
+  <data name="Settings_ArchiveSignInLeftOut_one" xml:space="preserve"><value>{0} sign-in file was left out.</value></data>
+  <data name="Settings_ArchiveSignInLeftOut_other" xml:space="preserve"><value>{0} sign-in files were left out.</value></data>
+  <data name="Settings_ArchiveUnresolved" xml:space="preserve"><value>{0} could not be located on this machine: {1}.</value></data>
+  <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>Save a copy of {0}</value></data>
   <data name="Settings_Credits" xml:space="preserve"><value>Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.</value></data>
+  <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>Delete the restore point from {0}</value></data>
+  <data name="Settings_FileCount" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_RemoveFolderAutomationName" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Settings_RestoreAutomationName" xml:space="preserve"><value>Restore the point from {0}</value></data>
+  <data name="Settings_ShowFilesAutomationName" xml:space="preserve"><value>Show files for {0}</value></data>
+  <data name="Settings_SizeB" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Settings_SizeGB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Settings_SizeKB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Settings_SizeMB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Settings_SizeTB" xml:space="preserve"><value>{0:0.#} TB</value></data>
   <data name="ThemeNameBox.Header" xml:space="preserve"><value>Theme name</value></data>
   <data name="ThemeNameBox.Text" xml:space="preserve"><value>From avatar</value></data>
   <data name="UseAsIconCheck.Content" xml:space="preserve"><value>Use this image as the launcher's icon</value></data>
