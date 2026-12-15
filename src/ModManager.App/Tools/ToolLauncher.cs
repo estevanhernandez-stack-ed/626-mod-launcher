@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.IO;
+using ModManager.App.Text;
 using ModManager.Core.Tools;
 
 namespace ModManager.App.Tools;
@@ -44,8 +45,7 @@ public static class ToolLauncher
 
         var exePath = Path.Combine(entry.InstallDir, entry.Runnable);
         if (!File.Exists(exePath))
-            throw new FileNotFoundException(
-                $"Runnable not found: {exePath}. Use 'Open install folder' to reach the tool manually.");
+            throw new FileNotFoundException(Loc.Format("Tools_RunnableNotFound", exePath));
 
         var psi = new ProcessStartInfo
         {
@@ -55,7 +55,7 @@ public static class ToolLauncher
         };
 
         var proc = Process.Start(psi)
-            ?? throw new InvalidOperationException($"Failed to start process: {exePath}");
+            ?? throw new InvalidOperationException(Loc.Format("Tools_FailedToStart", exePath));
 
         proc.EnableRaisingEvents = true;
         proc.Exited += (_, _) => onExit(snapshotLabel);

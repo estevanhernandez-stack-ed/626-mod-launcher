@@ -42,6 +42,7 @@ public class SettingsHasNoEnglishTests
         ["UpdateModsDialog", 0],
         ["UpdatesView", 0],
         ["Vortex/VortexTakeoverDialog", 0],
+        ["Tools/ToolsPanel", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]
@@ -51,6 +52,15 @@ public class SettingsHasNoEnglishTests
         var left = AppCodeScanner.Unkeyed(File.ReadAllText(App(surface + ".xaml.cs")));
         Assert.True(left.Count == 0,
             $"{left.Count} unkeyed literal(s) in {surface}.xaml.cs:\n"
+            + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
+    }
+
+    [Fact]
+    public void The_tool_launcher_holds_no_unkeyed_literal()
+    {
+        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App("Tools/ToolLauncher.cs")));
+        Assert.True(left.Count == 0,
+            $"{left.Count} unkeyed literal(s) in ToolLauncher.cs:\n"
             + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
     }
 

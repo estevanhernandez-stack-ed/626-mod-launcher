@@ -69,7 +69,7 @@ public class DesignLawTests
         // no legitimate non-token fractional opacity in code today; add an allowlist if one appears.
         => Regex.Matches(text, @"Opacity\s*=\s*0?\.\d+").Select(m => m.Value);
 
-    internal static IEnumerable<string> FindUnnamedIconOnlyButtons(string text)
+    internal static IEnumerable<string> FindUnnamedIconOnlyButtons(string text, ISet<string>? uidNamed = null)
     {
         // A Button whose visible content is icon-only (FontIcon/SymbolIcon, no TextBlock/Run and
         // no string Content=) must carry AutomationProperties.Name — tooltips do not feed the UIA
@@ -107,7 +107,11 @@ public class DesignLawTests
             var hasIcon = glyphContent || Regex.IsMatch(inner, "<(FontIcon|SymbolIcon)\\b");
             var hasText = inner.Contains("<TextBlock") || inner.Contains("<Run")
                           || (!glyphContent && Regex.IsMatch(openTag, "Content=\"[^\"{]"));
-            if (hasIcon && !hasText && !openTag.Contains("AutomationProperties.Name"))
+            // L5: a name that moved to the table rides in on x:Uid. It counts only when the English table holds
+            // <Uid>.[using:...Automation]AutomationProperties.Name for that uid.
+            var uid = Regex.Match(openTag, "x:Uid=\"([^\"]+)\"");
+            var namedByTable = uid.Success && uidNamed is not null && uidNamed.Contains(uid.Groups[1].Value);
+            if (hasIcon && !hasText && !openTag.Contains("AutomationProperties.Name") && !namedByTable)
                 found.Add(openTag);
         }
     }
@@ -181,6 +185,7 @@ public class DesignLawTests
         new object[] { "template-ink", "<DataTemplate><TextBlock Text=\"x\" /></DataTemplate>", "<DataTemplate><TextBlock Text=\"x\" Foreground=\"{StaticResource ThemeInk}\" /></DataTemplate><DataTemplate><TextBlock Style=\"{x:Null}\" /></DataTemplate><TextBlock Text=\"outside\" />" },
         new object[] { "icon-only-name", "<Button Click=\"X\"><FontIcon Glyph=\"&#xE713;\" /></Button>", "<Button Click=\"X\" AutomationProperties.Name=\"Settings\"><FontIcon Glyph=\"&#xE713;\" /></Button><Button Click=\"Y\"><StackPanel><FontIcon Glyph=\"&#xE721;\" /><TextBlock Text=\"Find\" /></StackPanel></Button><Button Content=\"Plain\" /><Button.Flyout><FontIcon Glyph=\"&#xE700;\" /></Button.Flyout>" },
         new object[] { "icon-only-name-nested", "<Button Click=\"Outer\" AutomationProperties.Name=\"Card\"><Grid><TextBlock Text=\"Game\" /><Button Click=\"Inner\"><FontIcon Glyph=\"&#xE768;\" /></Button></Grid></Button>", "<Button Click=\"Outer\" AutomationProperties.Name=\"Card\"><Grid><TextBlock Text=\"Game\" /><Button Click=\"Inner\" AutomationProperties.Name=\"Play\"><FontIcon Glyph=\"&#xE768;\" /></Button></Grid></Button>" },
+        new object[] { "icon-only-name-uid", "<Button x:Uid=\"Unnamed\" Click=\"X\"><FontIcon Glyph=\"&#xE713;\" /></Button>", "<Button x:Uid=\"Named\" Click=\"X\"><FontIcon Glyph=\"&#xE713;\" /></Button>" },
         new object[] { "icon-only-name-glyph-content", "<Button Click=\"X\" Content=\"&#xE74D;\" />", "<Button Click=\"X\" Content=\"&#xE74D;\" AutomationProperties.Name=\"Uninstall\" /><Button Click=\"Y\" Content=\"Plain words\" />" },
         new object[] { "opacity-dim-carriers", "<FontIcon Glyph=\"&#xE838;\" Opacity=\"0.7\" /><HyperlinkButton Content=\"x\" Opacity=\"0.75\" />", "<FontIcon Glyph=\"&#xE838;\" Foreground=\"{StaticResource ThemeInkSoft}\" /><HyperlinkButton Content=\"x\" Foreground=\"{StaticResource ThemeAccent}\" /><Border Opacity=\"0.5\" />" },
         new object[] { "style-exemption", "<DataTemplate><TextBlock Text=\"x\" Style=\"{StaticResource NotAnInkStyle}\" /></DataTemplate>", "<DataTemplate><TextBlock Text=\"x\" Style=\"{x:Null}\" /></DataTemplate>" },
@@ -201,6 +206,7 @@ public class DesignLawTests
         "template-ink" => FindUninkedTemplateText(sample).ToList(),
         "style-exemption" => FindUninkedTemplateText(sample, new HashSet<string>()).ToList(), // empty ink set: only x:Null passes
         "icon-only-name" or "icon-only-name-nested" or "icon-only-name-glyph-content" => FindUnnamedIconOnlyButtons(sample).ToList(),
+        "icon-only-name-uid" => FindUnnamedIconOnlyButtons(sample, new HashSet<string> { "Named" }).ToList(),
         "glyph-allowlist" => FindDisallowedGlyphs(sample).ToList(),
         "dead-string" => sample == "DEADSTRING-SAMPLE"
             ? FindDeadXamlStrings("<TextBlock x:Name=\"Foo\" Text=\"literal\" />", "Foo.Text = \"other\";", new HashSet<string>()).ToList()
@@ -277,7 +283,16 @@ public class DesignLawTests
 
     [Fact]
     public void A11y_law_icon_only_buttons_carry_a_name()
-        => Assert.Empty(Scan("*.xaml", t => FindUnnamedIconOnlyButtons(t)));
+    {
+        var table = Path.Combine(AppRoot(), "Strings", "en-US", "Resources.resw");
+        const string Suffix = ".[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name";
+        var named = System.Xml.Linq.XDocument.Load(table).Descendants("data")
+            .Select(d => (string?)d.Attribute("name") ?? "")
+            .Where(n => n.EndsWith(Suffix, StringComparison.Ordinal))
+            .Select(n => n[..^Suffix.Length])
+            .ToHashSet(StringComparer.Ordinal);
+        Assert.Empty(Scan("*.xaml", t => FindUnnamedIconOnlyButtons(t, named)));
+    }
 
     [Fact]
     public void Copy_law_glyphs_stay_on_the_allowlist() // F-074

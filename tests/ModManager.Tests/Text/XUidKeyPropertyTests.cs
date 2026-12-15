@@ -23,6 +23,8 @@ public class XUidKeyPropertyTests
     internal static readonly IReadOnlyDictionary<string, string[]> Legal = new Dictionary<string, string[]>(StringComparer.Ordinal)
     {
         ["TextBlock"] = ["Text"],
+        ["Run"] = ["Text"],
+        ["MenuFlyoutItem"] = ["Text"],
         ["Button"] = ["Content"],
         ["CheckBox"] = ["Content"],
         ["RadioButton"] = ["Content"],
