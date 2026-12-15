@@ -1,0 +1,1 @@
+# culture	surface	kind	id	reason. "*" as culture matches all. A sentence from the table never goes here.
