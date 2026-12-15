@@ -32,7 +32,8 @@
   </Dependencies>
 
   <Resources>
-    <Resource Language="x-generate" />
+    <!-- The UI languages 626 ships, never x-generate (L1 trap 1). Must equal UiLanguage.Shipped and ShippedUiLanguage. -->
+    <Resource Language="en-US" />
   </Resources>
 
   <Applications>
