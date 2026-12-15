@@ -146,8 +146,12 @@ L6. **Translate, lint, verify.** `M`
     37 accepted), in `docs/superpowers/research/2026-12-15-l6-carries.md`. Counted English is plural families, lists and
     sentence joins read their words from the table (`CoreText.List`, `Sentences`), sizes and relative times are keys,
     possessives are whole keys, and a reason that fills "{0}: {1}" carries its own period. Fence 9
-    (`ArgumentCountFenceTests`) checks that every `Loc` and `CoreText` call supplies the holes its English value has. L6b,
-    the pipeline, is next.
+    (`ArgumentCountFenceTests`) checks that every `Loc` and `CoreText` call supplies the holes its English value has.
+    L6b, the pipeline: `tools/L10n` has five commands (`todo`, `merge`, `export`, `apply`, `generate`) and a runbook at
+    `docs/l10n/README.md`. The verifier probe ruled for the Opus fallback in all three cultures, because the Translation
+    Verification tool cannot read a local dataset and has no UI-copy rubric, plural handling or `zh` code (it waits on
+    translation-verification #13). Fence 8 (`StaleTranslationFenceTests`) fails on a stale translation or a
+    hand-edited generated table. L6c to L6e, one culture each, are next.
 L7. **Measure layout in every language.** `M`
     A harness lane that walks each surface with `uia-lib` in each culture and fails on clipped or overflowing text.
     German and Polish clipped all over RoRoRo, and only after translation. Simplified Chinese adds what RoRoRo never
