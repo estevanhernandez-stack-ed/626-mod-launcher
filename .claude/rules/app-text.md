@@ -25,6 +25,7 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 | 4 | Whole tokens (`{0}`, `{0:N0}`) match, order free | same, `TokenMismatches` |
 | 5 | Every plural category in `Plurals.Required` is present | same, `MissingPluralForms` |
 | 6 | The 23 product nouns survive translation, case-sensitive | same, `TranslatedNouns` |
+| 8 | No translation is stale against its English, and no generated culture table was hand-edited | `StaleTranslationFenceTests.The_real_tree_has_no_stale_translation` via `StaleTranslationFence.Problems` |
 
 Fences 3 to 6 run on both the App's tables and Core's.
 
