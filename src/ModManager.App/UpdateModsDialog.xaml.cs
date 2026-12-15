@@ -29,7 +29,7 @@ public sealed partial class UpdateModsDialog : ContentDialog
         foreach (var c in plan.Collisions) _rows.Add(new Row { Name = c.Name, RelPath = c.RelPath, Replace = true });
         CollisionList.ItemsSource = _rows;
         var adds = plan.ToAdd.Select(a => "+ " + a.RelPath).ToList();
-        AddsHeader.Text = adds.Count > 0 ? Loc.Format("UpdateMods_AlsoInstall", adds.Count) : "";
+        AddsHeader.Text = adds.Count > 0 ? Loc.Plural("UpdateMods_AlsoInstall", adds.Count) : "";
         AddsList.ItemsSource = adds;
         // Set state in code, not XAML: this WinUI 3 build throws XamlParseException assigning a literal
         // bool to the nullable IsChecked. Tri-state master so it can show "some selected" (indeterminate).

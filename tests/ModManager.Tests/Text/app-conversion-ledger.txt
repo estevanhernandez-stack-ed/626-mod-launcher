@@ -86,7 +86,6 @@ Settings_RemoveFolderAutomationName	Remove {FolderName}
 Settings_ArchiveFileType	626 profile archive
 Settings_ArchiveLooking	Looking at what you have…
 Settings_ArchivePacking	Packing {name}…
-Settings_FileCount_one	{manifest.TotalFiles:N0} files
 Settings_FileCount_other	{manifest.TotalFiles:N0} files
 Settings_ArchiveHistoryLeftOut	Snapshot history was left out.
 Settings_ArchiveReading	Reading…
@@ -282,7 +281,7 @@ DiscoveryReview_ApproveName	Approve {Headline}
 FrameworkInstall_Headline	{framework.DisplayName} — install at game root?
 FrameworkInstall_Author	by {framework.Author}  ·  {framework.GetUrl}
 FrameworkInstall_Location	Install location: {installLocation}
-FrameworkInstall_OverwriteWarning	{filesThatWillBeReplaced.Count} existing file(s) will be replaced and backed up to _626mods/<game>/frameworks/{framework.FrameworkId}/backup/. Replaced: {string.Join(", ", filesThatWillBeReplaced)}
+FrameworkInstall_OverwriteWarning_other	{filesThatWillBeReplaced.Count} existing files will be replaced and backed up to _626mods/<game>/frameworks/{framework.FrameworkId}/backup/. Replaced: {string.Join(", ", filesThatWillBeReplaced)}
 # src/ModManager.App/IdentifyReviewDialog.xaml.cs
 IdentifyReview_NoConfidentMatch	{p.CleanQuery} — no confident match
 IdentifyReview_Match	{p.CleanQuery} → {p.Match.Name}
@@ -456,9 +455,9 @@ SaveOffer_WhoLevel	{name}, level {lvl}
 SaveOffer_WhoMore	{lead}, and {f.Characters - 1} more
 SaveOffer_Acknowledge	I understand this character may carry {_chosen.Type.Label} items into online play.
 # src/ModManager.App/UpdateModsDialog.xaml.cs
-UpdateMods_AlsoInstall	Will also install {adds.Count} new file(s):
+UpdateMods_AlsoInstall_other	Will also install {adds.Count} new files:
 # src/ModManager.App/UpdatesView.xaml.cs
-UpdatesView_Files	{Group.Members.Count} files — {string.Join(", ", Group.MemberKeys)}
+UpdatesView_Files_other	{Group.Members.Count} files — {string.Join(", ", Group.MemberKeys)}
 UpdatesView_NexusFlag	Nexus says a newer file is available
 UpdatesView_InstalledNewer	{Pending.InstalledVersion} installed — a newer file is available
 UpdatesView_InstalledEquivalent	{Pending.InstalledVersion} installed — Nexus has a newer file
@@ -499,7 +498,6 @@ ToolsRemoveThisFramework.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTi
 Tools_HowToUseTitle	How to use {usage.DisplayName}
 Tools_DocsLine	Docs: {usage.DocsUrl}
 Tools_RemoveTitle	Remove {m.DisplayName}?
-Tools_RemoveBody	The launcher will undo its own install of {m.DisplayName}: it removes the {m.InstalledFiles.Count} file(s) it added to {m.InstallPath}, and puts back anything it replaced when it installed. Mods that need it will stop loading until you install it again. Nothing else in the game folder is touched.
 Tools_RemoveIt	Remove it
 Tools_KeepIt	Keep it
 Tools_EditWhichFile	Edit which settings file in {m.DisplayName}?
@@ -668,7 +666,7 @@ GameSetup_ModPathLabelMany	Mod folder (relative to the game folder) — this gam
 GameSetup_LocationItem	{l.Label} ({l.Name})
 GameSetup_LockIn	lock in your {Human(f)}, so future definition updates leave it alone
 GameSetup_Update	update the {Human(f)}
-GameSetup_MoveData	ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}
+GameSetup_MoveData_other	ask whether to move this game's launcher data ({move.FileCount} files) from {move.From}
 GameSetup_FieldFileExtensions	file extensions
 GameSetup_FieldGroupingRule	grouping rule
 GameSetup_FieldModFolder	mod folder
@@ -730,7 +728,7 @@ AddGame_SteamRowDisplay	{g.Name}  ·  {label}
 AddGame_PromptCopied	Prompt copied — run it in your agent, then paste the JSON back here.
 AddGame_ProfileApplied	Profile applied. {summary}
 AddGame_PickOneFirst	Pick at least one Steam game first.
-AddGame_BatchPromptCopied	Batch prompt copied for {picked.Count} games — run it, paste the array back, then Apply all.
+AddGame_BatchPromptCopied_other	Batch prompt copied for {picked.Count} games — run it, paste the array back, then Apply all.
 AddGame_EmptyArray	Empty array — nothing to apply.
 AddGame_BatchRowNumber	#{i + 1}
 AddGame_BatchSkipped	SKIPPED  {name}
@@ -836,10 +834,9 @@ Saves_SaveModDetail	{e.InstalledUtc.ToLocalTime():g}  ·  world {Short(e.Guid)} 
 Saves_NoCharacters	No saved characters found in this folder.
 Saves_ReadFromMetadata	Read from the game's own save metadata. Nothing here is written.
 Saves_CharacterHeadline	{slot.Name}  ·  {st.Label}
-Saves_CharacterDetail	Lv {slot.Level}  ·  {slot.Runes:N0} runes  ·  {slot.Class}
 Saves_ReadFailed	Couldn't read {fileName} — {ex.Message}
 Saves_ReadNone	Couldn't read any saves — first error: {firstReadError}
-Saves_ScannedNoSlots	Scanned {filesScanned} save file(s) — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.
+Saves_ScannedNoSlots_other	Scanned {filesScanned} save files — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.
 Saves_CharactersNotItemized	No editable characters here. If the folder is right, this game's save format isn't itemized yet.
 Saves_ReadError	Save read error: {firstReadError}
 Saves_EditorCredit	Save format support based on community reverse-engineering — see Settings → About for credits.
@@ -888,8 +885,6 @@ Saves_NameThisWorld	Name this world
 Saves_RenamePlaceholder	e.g. Ridgeline Base
 Saves_Save	Save
 Saves_RenameBlurb	This is the name Palworld shows. The save keeps it in a fixed space, so a new one has to fit - and Palworld's own settings screen will not let you change it at all. A name that fills the space exactly is the one that stays changeable.
-Saves_BudgetUsed	{used} of {budgetBytes} bytes
-Saves_BudgetOver	{used} of {budgetBytes} bytes - too long for the save
 Saves_ClosePalworldRename	Close Palworld first - it holds the world open and would undo this on exit.
 Saves_Renamed	Renamed to \"{name}\". Palworld shows this too.
 Saves_Named	Named it \"{name}\" here. Palworld will not see this one.
@@ -1073,7 +1068,7 @@ Main_ConnectAndInstall	Connect and install
 Main_OpenSettings	Open settings
 Main_WhichConfigFile	Which config file for {row.DisplayName}?
 Main_ChooseFile	Choose file…
-Main_BatchAdded	Added {dialog.BatchApproved.Count} games. Use More -> Find existing mods on each to sweep for hand-installed mods.
+Main_BatchAdded_other	Added {dialog.BatchApproved.Count} games. Use More -> Find existing mods on each to sweep for hand-installed mods.
 Main_PlayVanilla	Play vanilla (no mods)
 Main_PlayModded	Play modded (restore mods)
 Main_BringModsBack	Bring my mods back (don't launch)
@@ -1150,13 +1145,12 @@ Main_PutBackAll	{ModManager.Core.Transport.PendingRestore.Describe(held)} will b
 Main_PutItBack	Put it back
 Main_PutBackSummarySavesHeld	{result.Summary} Its saves are still held: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
 Main_MoveDataTitle	Move this game's launcher data?
-Main_MoveDataHead	You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {plan.FileCount} files at {plan.From}.
+Main_MoveDataHead_other	You changed the game folder. This game's launcher data — disabled mods, profiles, saves, installed tools — is {plan.FileCount} files at {plan.From}.
 Main_MoveDataChoice	Move it next to the new folder, or leave it where it is. Leaving it works fine; nothing is lost either way — it records this folder in the game's setup, so the launcher keeps using it from here on.
 Main_MoveDataCancel	Cancel abandons the whole edit, including the other fields you changed.
 Main_MoveIt	Move it
 Main_LeaveIt	Leave it
 Main_UninstallFamilyTitle	Uninstall family?
-Main_UninstallFamilyBody	Permanently delete \"{row.DisplayName}\" and all {row.VariantOptions.Count} variants? This removes every variant's files and can't be undone.
 Main_UninstallModTitle	Uninstall mod?
 Main_UninstallModBody	Permanently delete \"{row.DisplayName}\"? This removes the mod's files and can't be undone.
 Main_Uninstall	Uninstall

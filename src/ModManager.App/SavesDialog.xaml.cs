@@ -419,7 +419,7 @@ public sealed partial class SavesDialog : ContentDialog
                         rows.Add(new CharacterRow(
                             Id: $"{System.IO.Path.GetFileName(savePath)}#{slot.SlotIndex}", // not-prose: row identity
                             Headline: Loc.Format("Saves_CharacterHeadline", slot.Name, st.Label),
-                            Detail: Loc.Format("Saves_CharacterDetail", slot.Level, slot.Runes, string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class),
+                            Detail: Loc.Plural("Saves_CharacterDetail", slot.Runes, slot.Level, string.IsNullOrEmpty(slot.Class) ? "—" : slot.Class),
                             SavePath: savePath,
                             Slot: slot));
                     }
@@ -439,7 +439,7 @@ public sealed partial class SavesDialog : ContentDialog
             }
             else if (filesScanned > 0)
             {
-                CharactersEmpty.Text = Loc.Format("Saves_ScannedNoSlots", filesScanned);
+                CharactersEmpty.Text = Loc.Plural("Saves_ScannedNoSlots", filesScanned);
             }
             else
             {
@@ -1138,7 +1138,7 @@ public sealed partial class SavesDialog : ContentDialog
             if (budgetBytes <= 0) { counter.Text = ""; action.IsEnabled = typed.Length > 0; return; }
             var used = PalworldWorldName.ByteLength(typed);
             var over = used > budgetBytes;
-            counter.Text = over ? Loc.Format("Saves_BudgetOver", used, budgetBytes) : Loc.Format("Saves_BudgetUsed", used, budgetBytes);
+            counter.Text = over ? Loc.Plural("Saves_BudgetOver", budgetBytes, used) : Loc.Plural("Saves_BudgetUsed", budgetBytes, used);
             counter.Foreground = (Microsoft.UI.Xaml.Media.Brush)res[over ? "ThemeDanger" : "ThemeInkDim"]; // not-prose: theme brush key
             action.IsEnabled = !over && typed.Length > 0;
         }

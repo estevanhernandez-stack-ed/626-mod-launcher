@@ -292,7 +292,7 @@ public sealed partial class GameSetupDialog : ContentDialog
             lines.Add(Loc.Format("GameSetup_Update", Human(f)));
 
         if (plan.DataDir is { } move)
-            lines.Add(Loc.Format("GameSetup_MoveData", move.FileCount, move.From));
+            lines.Add(Loc.Plural("GameSetup_MoveData", move.FileCount, move.From));
 
         var hasLines = lines.Count > 0;
         ConsequencesHeading.Visibility = hasLines ? Visibility.Visible : Visibility.Collapsed;

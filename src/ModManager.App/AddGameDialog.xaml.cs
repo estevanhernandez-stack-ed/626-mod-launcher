@@ -195,7 +195,7 @@ public sealed partial class AddGameDialog : ContentDialog
         var pkg = new DataPackage();
         pkg.SetText(GameDefinitionPrompt.BuildMany(picked.Select(g => g.Name).ToList()));
         Clipboard.SetContent(pkg);
-        ShowBatchStatus(Loc.Format("AddGame_BatchPromptCopied", picked.Count), "ThemeAccent"); // not-prose: theme brush key
+        ShowBatchStatus(Loc.Plural("AddGame_BatchPromptCopied", picked.Count), "ThemeAccent"); // not-prose: theme brush key
     }
 
     // Validate the pasted JSON array, resolve each, render a per-row preview, and collect the

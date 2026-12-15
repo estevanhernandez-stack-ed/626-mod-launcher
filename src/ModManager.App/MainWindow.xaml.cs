@@ -1148,7 +1148,7 @@ public sealed partial class MainWindow : Window
             // Point at the manual re-run instead of running it N times unattended.
             foreach (var (input, resolvedSaveDir) in dialog.BatchApproved)
                 await ViewModel.AddGameAsync(input, resolvedSaveDir, sweep: false);
-            ViewModel.StatusText = Loc.Format("Main_BatchAdded", dialog.BatchApproved.Count);
+            ViewModel.StatusText = Loc.Plural("Main_BatchAdded", dialog.BatchApproved.Count);
         }
         else
         {
@@ -2089,7 +2089,7 @@ public sealed partial class MainWindow : Window
             var confirm = new ContentDialog
             {
                 Title = Loc.Get("Main_MoveDataTitle"),
-                Content = Loc.Format("Main_MoveDataHead", plan.FileCount, plan.From) + "\n\n"
+                Content = Loc.Plural("Main_MoveDataHead", plan.FileCount, plan.From) + "\n\n"
                           + Loc.Get("Main_MoveDataChoice") + "\n\n"
                           + Loc.Get("Main_MoveDataCancel"),
                 PrimaryButtonText = Loc.Get("Main_MoveIt"),
@@ -2140,7 +2140,7 @@ public sealed partial class MainWindow : Window
         if (ViewModel.PreviewUninstall(row) is not { } preview) return;
         var (title, content) = row.HasVariantOptions
             ? (Loc.Get("Main_UninstallFamilyTitle"),
-               Loc.Format("Main_UninstallFamilyBody", row.DisplayName, row.VariantOptions.Count))
+               Loc.Plural("Main_UninstallFamilyBody", row.VariantOptions.Count, row.DisplayName))
             : (Loc.Get("Main_UninstallModTitle"),
                Loc.Format("Main_UninstallModBody", row.DisplayName));
         if (preview.HeldSentence() is { } held) content += " " + held;

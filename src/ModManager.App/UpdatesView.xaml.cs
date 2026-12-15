@@ -30,7 +30,7 @@ public sealed class UpdateRow
     /// it hides has to stay readable — otherwise "Faster Ships" silently stands for four downloads
     /// and the user cannot tell which one Nexus is talking about.</summary>
     public string FilesText => Group.IsMulti
-        ? Loc.Format("UpdatesView_Files", Group.Members.Count, CoreText.List(Group.MemberKeys, ListKind.Plain))
+        ? Loc.Plural("UpdatesView_Files", Group.Members.Count, CoreText.List(Group.MemberKeys, ListKind.Plain))
         : "";
 
     public Visibility FilesVisibility => Group.IsMulti ? Visibility.Visible : Visibility.Collapsed;

@@ -34,10 +34,10 @@ public class SettingsTextTests
             $"Backed up {n} game{(n == 1 ? "" : "s")} - 1,234 files, 3.5 MB.",
             Plural("Settings_ArchiveBackedUp", n, Plural("Settings_FileCount", 1234), "3.5 MB"));
 
-    /// <summary>The English singular is a known wart ("1 files"), kept on purpose; an L6 carry.</summary>
+    /// <summary>The singular reads "1 file" (L6 Task 5); every other count reads as before.</summary>
     [Theory, MemberData(nameof(Counts))]
     public void File_count_reads_as_before(int x)
-        => Assert.Equal($"{x:N0} files", Plural("Settings_FileCount", x));
+        => Assert.Equal($"{x:N0} file{(x == 1 ? "" : "s")}", Plural("Settings_FileCount", x));
 
     [Theory, MemberData(nameof(Counts))]
     public void Sign_in_files_left_out_reads_as_before(int n)
