@@ -6,7 +6,8 @@ namespace ModManager.Core;
 /// <summary>The app-level preferences as they stand on disk. <see cref="Backdrop"/> is "solid", "mica"
 /// or "acrylic". <see cref="ThemeId"/> is null when nobody has picked a theme. <see cref="FileState"/>
 /// is "ok", "missing" or "unreadable", and <see cref="Defaulted"/> names every key that was absent or
-/// the wrong type and so reads as its default. Those two say WHY a value is what it is.</summary>
+/// the wrong type and so reads as its default. Those two say WHY a value is what it is.
+/// <see cref="Language"/> is the UI language tag as written; null means follow Windows. Never resolved here.</summary>
 public sealed record AppSettingsSnapshot(
     string Backdrop,
     bool AutoUpdateDefinitions,
@@ -14,6 +15,7 @@ public sealed record AppSettingsSnapshot(
     bool KeepPluginsUpdated,
     bool CloseToTray,
     string? ThemeId,
+    string? Language,
     string FileState,
     IReadOnlyList<string> Defaulted);
 
@@ -83,7 +85,11 @@ public static class AppSettingsFile
             var theme = string.IsNullOrWhiteSpace(rawTheme) ? null : rawTheme;   // blank is no saved pick
             if (theme is null && rawTheme is not null) defaulted.Add("themeId");
 
-            return new AppSettingsSnapshot(backdrop, auto, check, plugins, tray, theme, state, defaulted);
+            var rawLanguage = Str("language");
+            var language = string.IsNullOrWhiteSpace(rawLanguage) ? null : rawLanguage.Trim();
+            if (language is null && rawLanguage is not null) defaulted.Add("language");
+
+            return new AppSettingsSnapshot(backdrop, auto, check, plugins, tray, theme, language, state, defaulted);
         }
     }
 

@@ -285,6 +285,16 @@ public class AppStateToolsTests : IDisposable
     }
 
     [Fact]
+    public void The_saved_language_is_reported_as_written_and_null_when_absent()
+    {
+        Settings("""{ "language": "de-DE" }""");
+        Assert.Equal("de-DE", Json(AppStateTools.GetAppSettings()).GetProperty("language").GetString());
+
+        Settings("""{ "backdrop": "mica" }""");
+        Assert.Equal(System.Text.Json.JsonValueKind.Null, Json(AppStateTools.GetAppSettings()).GetProperty("language").ValueKind);
+    }
+
+    [Fact]
     public void Saved_settings_are_reported_and_only_the_mistyped_key_defaults()
     {
         Settings("""{ "backdrop": "Mica", "closeToTray": true, "autoCheckModUpdates": "no", "themeId": "forge" }""");

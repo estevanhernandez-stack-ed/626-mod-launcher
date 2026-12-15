@@ -149,7 +149,7 @@ public static class AppStateTools
 
     [McpServerTool(Name = "get_app_settings")]
     [Description("The app-wide preferences from Settings (backdrop, definition auto-update, mod update checks, "
-                 + "plugin updates, close to tray, saved theme), as the app reads them, plus the Nexus "
+                 + "plugin updates, close to tray, saved theme, UI language), as the app reads them, plus the Nexus "
                  + "connection as stored. fileState and defaulted say why a value is what it is. No token "
                  + "or key is ever returned: nexus.tokensStored says only that a sign-in is on file, not "
                  + "that it is still valid.")]
@@ -171,6 +171,7 @@ public static class AppStateTools
             keepPluginsUpdated = s.KeepPluginsUpdated,
             closeToTray = s.CloseToTray,
             themeId = s.ThemeId,
+            language = s.Language,
             fileState = s.FileState,
             defaulted = s.Defaulted,
             nexus = new
