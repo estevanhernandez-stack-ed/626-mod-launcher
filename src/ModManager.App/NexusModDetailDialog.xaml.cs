@@ -2,6 +2,7 @@ using System.Globalization;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media.Imaging;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core;
 using ModManager.Core.Nexus;
@@ -138,8 +139,8 @@ public sealed partial class NexusModDetailDialog : ContentDialog
         LoadingPanel.Visibility = Visibility.Collapsed;
         DetailPanel.Visibility = Visibility.Collapsed;
         FailureLabel.Text = _openUrl is null
-            ? "Couldn't load this mod's details from Nexus. Check your connection and try again."
-            : "Couldn't load this mod's details from Nexus. Check your connection and try again — you can still open the mod page in your browser.";
+            ? Loc.Get("NexusModDetail_LoadFailed")
+            : Loc.Get("NexusModDetail_LoadFailedBrowser");
         FailureOpenButton.Visibility = _openUrl is null ? Visibility.Collapsed : Visibility.Visible;
         FailurePanel.Visibility = Visibility.Visible;
     }
@@ -156,9 +157,9 @@ public sealed partial class NexusModDetailDialog : ContentDialog
         MetaLabel.Text = MetaLine(detail);
         MetaLabel.Visibility = Vis(MetaLabel.Text.Length > 0);
 
-        EndorsementsLabel.Text = detail.EndorsementCount is { } endorsements ? $"♥ {endorsements:N0}" : "";
+        EndorsementsLabel.Text = detail.EndorsementCount is { } endorsements ? Loc.Format("NexusModDetail_Endorsements", endorsements) : "";
         EndorsementsLabel.Visibility = Vis(EndorsementsLabel.Text.Length > 0);
-        DownloadsLabel.Text = detail.DownloadCount is { } downloads ? $"↓ {downloads:N0}" : "";
+        DownloadsLabel.Text = detail.DownloadCount is { } downloads ? Loc.Format("NexusModDetail_Downloads", downloads) : "";
         DownloadsLabel.Visibility = Vis(DownloadsLabel.Text.Length > 0);
 
         // DecodePixelWidth MUST be set before the source — the BitmapImage(Uri) path starts decoding
@@ -196,14 +197,14 @@ public sealed partial class NexusModDetailDialog : ContentDialog
         foreach (var requirement in detail.Requirements)
         {
             var name = (requirement.Name ?? "").Trim();
-            if (name.Length == 0) name = "Unnamed requirement";
+            if (name.Length == 0) name = Loc.Get("NexusModDetail_UnnamedRequirement");
 
             var link = ResolveRequirementLink(requirement, detail.Url);
 
             // Notes come from the author and can carry the same BBCode the description does.
             var notes = OneLine(ModDescriptionText.ToPlainText(requirement.Notes));
             var parts = new List<string>(2);
-            if (requirement.External) parts.Add("Off-site link");
+            if (requirement.External) parts.Add(Loc.Get("NexusModDetail_OffSite"));
             if (notes.Length > 0) parts.Add(notes);
 
             rows.Add(new RequirementRow
@@ -214,8 +215,8 @@ public sealed partial class NexusModDetailDialog : ContentDialog
                 LinkTip = link is null
                     ? ""
                     : requirement.External
-                        ? "Opens this requirement's page in your browser."
-                        : "Opens this mod's page on Nexus in your browser.",
+                        ? Loc.Get("NexusModDetail_LinkTipExternal")
+                        : Loc.Get("NexusModDetail_LinkTipNexus"),
             });
         }
 
@@ -301,8 +302,8 @@ public sealed partial class NexusModDetailDialog : ContentDialog
             EndorseToggle.IsChecked = _endorsed;
             SyncEndorseLabel(_endorsed);
             ShowActionMessage(desired
-                ? "Couldn't endorse this on Nexus. Nothing changed."
-                : "Couldn't remove your endorsement on Nexus. Nothing changed.");
+                ? Loc.Get("NexusModDetail_EndorseFailed")
+                : Loc.Get("NexusModDetail_UnendorseFailed"));
         }
 
         EndorseToggle.IsEnabled = true;
@@ -332,17 +333,17 @@ public sealed partial class NexusModDetailDialog : ContentDialog
             TrackToggle.IsChecked = _tracked;
             SyncTrackLabel(_tracked);
             ShowActionMessage(desired
-                ? "Couldn't track this on Nexus. Nothing changed."
-                : "Couldn't stop tracking this on Nexus. Nothing changed.");
+                ? Loc.Get("NexusModDetail_TrackFailed")
+                : Loc.Get("NexusModDetail_UntrackFailed"));
         }
 
         TrackToggle.IsEnabled = true;
         _trackBusy = false;
     }
 
-    private void SyncEndorseLabel(bool endorsed) => EndorseToggle.Content = endorsed ? "♥ Endorsed" : "♥ Endorse";
+    private void SyncEndorseLabel(bool endorsed) => EndorseToggle.Content = endorsed ? Loc.Get("NexusModDetail_Endorsed") : Loc.Get("NexusModDetail_Endorse");
 
-    private void SyncTrackLabel(bool tracked) => TrackToggle.Content = tracked ? "Tracked" : "Track";
+    private void SyncTrackLabel(bool tracked) => TrackToggle.Content = tracked ? Loc.Get("NexusModDetail_Tracked") : Loc.Get("NexusModDetail_Track");
 
     private void ShowActionMessage(string message)
     {
@@ -395,18 +396,18 @@ public sealed partial class NexusModDetailDialog : ContentDialog
         var uploader = (detail.Uploader ?? "").Trim();
 
         if (author.Length == 0 && uploader.Length == 0) return "";
-        if (author.Length == 0) return $"Uploaded by {uploader}";
+        if (author.Length == 0) return Loc.Format("NexusModDetail_UploadedBy", uploader);
         if (uploader.Length == 0 || string.Equals(author, uploader, StringComparison.OrdinalIgnoreCase))
-            return $"by {author}";
-        return $"by {author}  ·  uploaded by {uploader}";
+            return Loc.Format("NexusModDetail_By", author);
+        return Loc.Format("NexusModDetail_ByUploaded", author, uploader);
     }
 
     private static string MetaLine(CatalogDetail detail)
     {
         var parts = new List<string>(3);
         if (!string.IsNullOrWhiteSpace(detail.Category)) parts.Add(detail.Category!.Trim());
-        if (!string.IsNullOrWhiteSpace(detail.Version)) parts.Add($"v{detail.Version!.Trim().TrimStart('v', 'V')}");
-        if (detail.UpdatedAt is { } updated) parts.Add($"Updated {updated.ToLocalTime():MMM d, yyyy}");
+        if (!string.IsNullOrWhiteSpace(detail.Version)) parts.Add(Loc.Format("NexusModDetail_Version", detail.Version!.Trim().TrimStart('v', 'V')));
+        if (detail.UpdatedAt is { } updated) parts.Add(Loc.Format("NexusModDetail_Updated", updated.ToLocalTime()));
         return string.Join("  ·  ", parts);
     }
 

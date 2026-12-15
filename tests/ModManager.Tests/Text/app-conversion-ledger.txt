@@ -306,3 +306,176 @@ ManualMatch_Intro	Pick a Nexus or CurseForge mod page for \"{displayName}\".
 # src/ModManager.App/NewThemeDialog.xaml.cs
 NewTheme_PromptCopied	Prompt copied — paste it into any AI chat, then bring the JSON back here.
 NewTheme_ImportedWarning	Theme imported. Readability heads-up: {warnings[0]}
+# src/ModManager.App/HintBar.xaml
+HintBarGuideLink.Content	Learn more
+HintBarDismissButton.Content	Got it
+# src/ModManager.App/NexusCatalogDialog.xaml
+NexusCatalogClose.CloseButtonText	Close
+NexusCatalogClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Browse Nexus
+NexusCatalogNEXUSBROWSE.Text	NEXUS // BROWSE
+NexusCatalogBrowseNexus.Text	Browse Nexus
+CatalogQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search mods
+CatalogQueryBox.PlaceholderText	Search mods…
+CatalogSearchButton.Content	Search
+NexusCatalogGet.Content	Get
+NexusCatalogGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this mod's page on Nexus to download
+# src/ModManager.App/NexusModDetailDialog.xaml
+NexusModDetailClose.CloseButtonText	Close
+NexusModDetailClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Mod details
+NexusModDetailNEXUSMODDETAIL.Text	NEXUS // MOD DETAIL
+NexusModDetailModDetails.Text	Mod details
+NexusModDetailLoadingThisMod.Text	Loading this mod from Nexus…
+FailureOpenButton.Content	Open on Nexus
+FailureOpenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Opens this mod's page on Nexus in your browser.
+OpenOnNexusButton.Content	Open on Nexus
+OpenOnNexusButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Opens this mod's page on Nexus in your browser. The launcher never downloads mod files itself.
+NexusModDetailEndorseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Endorse this mod on your Nexus account.
+NexusModDetailTrackToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Track this mod on your Nexus account.
+NexusModDetailDescription.Text	Description
+NexusModDetailRequirements.Text	Requirements
+# src/ModManager.App/PatchDayDialog.xaml
+PatchDayTheGameUpdated.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	The game updated
+PatchDayPATCHDAYPLAY.Text	PATCH DAY // PLAY
+PatchDayBeforeYouPlay.Text	Before you play
+PatchDayNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Not now
+PatchDayNotNow.Content	Not now
+# src/ModManager.App/ProfilesDialog.xaml
+ProfilesClose.CloseButtonText	Close
+ProfilesClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Profiles
+ProfilesAPPPROFILES.Text	APP // PROFILES
+ProfilesProfiles.Text	Profiles
+ProfilesAProfileSaves.Text	A profile saves which mods are on and which are off. Save the set you have now, then switch between saved sets.
+ProfileNameBox.Header	Save the mods you have on now as
+ProfileNameBox.PlaceholderText	e.g. Hardcore
+SaveProfileButton.Content	Save
+ProfileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Saved profiles
+ProfilesLoad.Content	Load
+ProfilesDeleteProfile.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Delete profile
+ProfilesEmptyText.Text	No profiles yet.
+# src/ModManager.App/SafeClearDialog.xaml
+SafeClearResetLauncher.PrimaryButtonText	Reset launcher
+SafeClearResetLauncher.CloseButtonText	Cancel
+SafeClearResetLauncher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Reset launcher
+SafeClearRESETRESTOREPOINT.Text	RESET // RESTORE POINT FIRST
+SafeClearTitle.Text	Reset launcher
+SafeClearYourModsAre.Text	Your mods are kept. This archives your current setup to a restore point you can return to, then resets the launcher to first-run.
+SafeClearAfterTheReset.Text	After the reset:
+EndStateBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	End state
+SafeClearReturnToVanilla.Content	Return to vanilla (restorable)
+SafeClearLeaveModsActive.Content	Leave mods active
+CreateRestorePointBox.Content	Create a restore point (recommended)
+KeepNexusSwitch.Header	Keep Nexus connection
+# src/ModManager.App/SaveOfferDialog.xaml
+SaveOfferNoCharactersIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	No characters in this save yet
+SaveOfferSAVESPLAY.Text	SAVES // PLAY
+SaveOfferWarning.Text	This character goes online with anti-cheat on. If it picked up anything a mod added, that could flag your account.
+SaveOfferCopyAndPlay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Copy and play
+SaveOfferCopyAndPlay.Content	Copy and play
+SaveOfferPlayWithout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Play without copying
+SaveOfferPlayWithout.Content	Play without copying
+SaveOfferDontAsk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Don't ask for this game
+SaveOfferDontAsk.Content	Don't ask for this game
+# src/ModManager.App/Tools/ToolConfigureDialog.xaml
+ToolConfigureSave.PrimaryButtonText	Save
+ToolConfigureSave.SecondaryButtonText	Uninstall
+ToolConfigureSave.CloseButtonText	Cancel
+ToolConfigureSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Configure tool
+ToolConfigureTOOLCONFIGURE.Text	TOOL // CONFIGURE
+ToolConfigureConfigureTool.Text	Configure tool
+ToolConfigureDisplayNameBox.Header	Display name
+ToolConfigureRunnableBox.Header	Runnable
+ToolConfigureEditsSavesBox.Content	Edits saves (snapshot before launch)
+ToolConfigureOpenInstallFolder.Content	Open install folder
+# src/ModManager.App/UpdateModsDialog.xaml
+UpdateModsApply.PrimaryButtonText	Apply
+UpdateModsApply.CloseButtonText	Cancel
+UpdateModsApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Update installed mods?
+UpdateModsNEXUSUPDATES.Text	NEXUS // UPDATES
+UpdateModsUpdateInstalledMods.Text	Update installed mods?
+UpdateModsTheseFilesAre.Text	These files are already installed. Check the ones to replace — the old version is kept and can be reverted.
+ReplaceAllBox.Content	Replace all
+# src/ModManager.App/UpdatesView.xaml
+UpdatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back
+UpdatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to your library
+UpdatesBack.Text	Back
+UpdatesUPDATES.Text	UPDATES
+UpdatesOpenGame.Content	Open game
+UpdatesOpenGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this game's mods, where the update chips and Refresh live
+UpdatesGetUpdate.Content	Get update
+# src/ModManager.App/Vortex/VortexTakeoverDialog.xaml
+VortexTakeoverTakeOverFolder.PrimaryButtonText	Take over folder
+VortexTakeoverTakeOverFolder.CloseButtonText	Not now
+VortexTakeoverTakeOverFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Vortex manages this folder
+VortexTakeoverVORTEXTAKEOVER.Text	VORTEX // TAKE OVER
+VortexTakeoverVortexManagesThis.Text	Vortex manages this folder
+VortexTakeoverAfterThisManage.Text	After this, manage these mods in the launcher — re-deploying in Vortex may undo your changes.
+# src/ModManager.App/NexusCatalogDialog.xaml.cs
+NexusCatalog_Endorsements	♥ {n:N0}
+NexusCatalog_ThisGame	this game
+NexusCatalog_NoMods	No Nexus mods found for {_gameName}.
+NexusCatalog_NoResults	No results for '{query}'.
+NexusCatalog_Initial	Search Nexus for {_gameName} mods.
+NexusCatalog_Loading	Loading {_gameName} mods…
+NexusCatalog_Searching	searching…
+# src/ModManager.App/NexusModDetailDialog.xaml.cs
+NexusModDetail_LoadFailed	Couldn't load this mod's details from Nexus. Check your connection and try again.
+NexusModDetail_LoadFailedBrowser	Couldn't load this mod's details from Nexus. Check your connection and try again — you can still open the mod page in your browser.
+NexusModDetail_Endorsements	♥ {endorsements:N0}
+NexusModDetail_Downloads	↓ {downloads:N0}
+NexusModDetail_UnnamedRequirement	Unnamed requirement
+NexusModDetail_OffSite	Off-site link
+NexusModDetail_LinkTipExternal	Opens this requirement's page in your browser.
+NexusModDetail_LinkTipNexus	Opens this mod's page on Nexus in your browser.
+NexusModDetail_EndorseFailed	Couldn't endorse this on Nexus. Nothing changed.
+NexusModDetail_UnendorseFailed	Couldn't remove your endorsement on Nexus. Nothing changed.
+NexusModDetail_TrackFailed	Couldn't track this on Nexus. Nothing changed.
+NexusModDetail_UntrackFailed	Couldn't stop tracking this on Nexus. Nothing changed.
+NexusModDetail_Endorsed	♥ Endorsed
+NexusModDetail_Endorse	♥ Endorse
+NexusModDetail_Tracked	Tracked
+NexusModDetail_Track	Track
+NexusModDetail_UploadedBy	Uploaded by {uploader}
+NexusModDetail_By	by {author}
+NexusModDetail_ByUploaded	by {author}  ·  uploaded by {uploader}
+NexusModDetail_Version	v{detail.Version!.Trim().TrimStart('v', 'V')}
+NexusModDetail_Updated	Updated {updated.ToLocalTime():MMM d, yyyy}
+# src/ModManager.App/ProfilesDialog.xaml.cs
+Profiles_LoadName	Load profile {Name}
+Profiles_DeleteName	Delete profile {Name}
+Profiles_EnterName	Enter a name first.
+Profiles_Saved	Saved '{name}'.
+Profiles_LoadCancelled	Load cancelled.
+Profiles_Loaded	Loaded '{name}'.
+Profiles_Deleted	Deleted '{name}'.
+# src/ModManager.App/SaveOfferDialog.xaml.cs
+SaveOffer_Title	No {target} characters yet
+SaveOffer_SentenceOne	Your characters are in your {plan.Sources[0].Type.Label} save. {gameName} in {target} mode reads a different file, so you'd start with an empty title screen.
+SaveOffer_SentenceMany	You have characters in more than one save, but not in {target}. {gameName} in {target} mode reads its own file, so you'd start with an empty title screen. Pick the save to copy over.
+SaveOffer_SourceLabel	{s.Type.Label}: {Who(s)}, last played {s.File.LastWriteUtc.ToLocalTime():MMM d}
+SaveOffer_WhoLevel	{name}, level {lvl}
+SaveOffer_WhoMore	{lead}, and {f.Characters - 1} more
+SaveOffer_Acknowledge	I understand this character may carry {_chosen.Type.Label} items into online play.
+# src/ModManager.App/UpdateModsDialog.xaml.cs
+UpdateMods_AlsoInstall	Will also install {adds.Count} new file(s):
+# src/ModManager.App/UpdatesView.xaml.cs
+UpdatesView_Files	{Group.Members.Count} files — {string.Join(", ", Group.MemberKeys)}
+UpdatesView_NexusFlag	Nexus says a newer file is available
+UpdatesView_InstalledNewer	{Pending.InstalledVersion} installed — a newer file is available
+UpdatesView_InstalledEquivalent	{Pending.InstalledVersion} installed — Nexus has a newer file
+UpdatesView_Versions	{Pending.InstalledVersion} → {Pending.LatestVersion}
+UpdatesView_InstalledListed	{Pending.InstalledVersion} installed · Nexus lists {Pending.LatestVersion}
+UpdatesView_GetName	Get {ModName}
+UpdatesView_OpenGameName	Open {GameName}
+UpdatesView_NoUpdates	No updates found.
+UpdatesView_EmptyAllCurrent	Every game 626 has checked is on its latest known version.
+UpdatesView_NoneChecked	No games have been checked yet.
+UpdatesView_NoneCheckedBody	This page reports what earlier Nexus refreshes already found — it never checks on its own. Open a game and hit Refresh, and whatever it learns shows up here.
+# src/ModManager.App/Vortex/VortexTakeoverDialog.xaml.cs
+VortexTakeover_Body	\"{modName}\" lives in a folder Vortex used to deploy. Take it over so you can manage it here?
+# src/ModManager.App/HintBar.xaml.cs
+HintBar_DismissName	Got it, hide this tip
+HintBar_GuideName	Learn more in the guide
+# src/ModManager.App/SafeClearDialog.xaml.cs
+SafeClear_ResetFallback	Couldn't reset.
+SafeClear_Done	Done
+SafeClear_ResetFailed	Reset failed: {ex.Message}

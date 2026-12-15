@@ -1,5 +1,6 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Plugins.Abstractions;
 
@@ -21,7 +22,7 @@ public sealed partial class NexusCatalogDialog : ContentDialog
         public required SourceSearchHit Hit { get; init; }
         public string Name => Hit.Name;
         public string Author => Hit.Author ?? "";
-        public string Endorsements => Hit.EndorsementCount is { } n ? $"♥ {n:N0}" : "";
+        public string Endorsements => Hit.EndorsementCount is { } n ? Loc.Format("NexusCatalog_Endorsements", n) : "";
         public string Summary => TrimSummary(Hit.Summary);
         public Visibility AuthorVisibility => string.IsNullOrWhiteSpace(Author) ? Visibility.Collapsed : Visibility.Visible;
         public Visibility EndorsementsVisibility => Hit.EndorsementCount is null ? Visibility.Collapsed : Visibility.Visible;
@@ -36,7 +37,7 @@ public sealed partial class NexusCatalogDialog : ContentDialog
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
         _vm = vm;
-        _gameName = string.IsNullOrWhiteSpace(gameName) ? "this game" : gameName;
+        _gameName = string.IsNullOrWhiteSpace(gameName) ? Loc.Get("NexusCatalog_ThisGame") : gameName;
         ShowInitial();
         // Auto-load the default (most-endorsed) listing on open — a catalog opens populated, not empty.
         // QueryBox is empty at open, so RunSearchAsync fires a blank query = the listing.
@@ -78,8 +79,8 @@ public sealed partial class NexusCatalogDialog : ContentDialog
         {
             ResultsList.ItemsSource = null;
             StatusLabel.Text = query.Length == 0
-                ? $"No Nexus mods found for {_gameName}."
-                : $"No results for '{query}'.";
+                ? Loc.Format("NexusCatalog_NoMods", _gameName)
+                : Loc.Format("NexusCatalog_NoResults", query);
             StatusLabel.Visibility = Visibility.Visible;
             return;
         }
@@ -91,14 +92,14 @@ public sealed partial class NexusCatalogDialog : ContentDialog
     private void ShowInitial()
     {
         ResultsList.ItemsSource = null;
-        StatusLabel.Text = $"Search Nexus for {_gameName} mods.";
+        StatusLabel.Text = Loc.Format("NexusCatalog_Initial", _gameName);
         StatusLabel.Visibility = Visibility.Visible;
     }
 
     private void ShowLoading(string query)
     {
         ResultsList.ItemsSource = null;
-        StatusLabel.Text = query.Length == 0 ? $"Loading {_gameName} mods…" : "searching…";
+        StatusLabel.Text = query.Length == 0 ? Loc.Format("NexusCatalog_Loading", _gameName) : Loc.Get("NexusCatalog_Searching");
         StatusLabel.Visibility = Visibility.Visible;
     }
 

@@ -1,14 +1,8 @@
 src/ModManager.App/AddGameDialog.xaml.cs	15
 src/ModManager.App/GameSetupDialog.xaml.cs	17
-src/ModManager.App/HintBar.xaml.cs	2
 src/ModManager.App/MainWindow.xaml.cs	158
-src/ModManager.App/NexusCatalogDialog.xaml.cs	5
 src/ModManager.App/NexusCatalogView.xaml.cs	9
-src/ModManager.App/NexusModDetailDialog.xaml.cs	12
-src/ModManager.App/ProfilesDialog.xaml.cs	4
 src/ModManager.App/ReadmeRenderer.cs	1
-src/ModManager.App/SafeClearDialog.xaml.cs	2
-src/ModManager.App/SaveOfferDialog.xaml.cs	8
 src/ModManager.App/SavesDialog.xaml.cs	119
 src/ModManager.App/Services/AgentToolService.cs	10
 src/ModManager.App/Services/EaLibrary.cs	4
@@ -33,10 +27,7 @@ src/ModManager.App/Services/ThemeService.cs	1
 src/ModManager.App/Services/TrayIcon.cs	3
 src/ModManager.App/Tools/ToolLauncher.cs	2
 src/ModManager.App/Tools/ToolsPanel.xaml.cs	9
-src/ModManager.App/UpdateModsDialog.xaml.cs	1
-src/ModManager.App/UpdatesView.xaml.cs	15
 src/ModManager.App/ViewModels/FrameworkRowViewModel.cs	1
 src/ModManager.App/ViewModels/LibraryViewModel.cs	28
 src/ModManager.App/ViewModels/MainViewModel.cs	216
 src/ModManager.App/ViewModels/ModRowViewModel.cs	34
-src/ModManager.App/Vortex/VortexTakeoverDialog.xaml.cs	1

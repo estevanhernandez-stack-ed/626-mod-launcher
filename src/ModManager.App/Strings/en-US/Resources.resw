@@ -475,4 +475,353 @@
   <data name="NewTheme_ImportedWarning" xml:space="preserve"><value>Theme imported. Readability heads-up: {0}</value></data>
   <data name="NewTheme_ImportedWarningMore_one" xml:space="preserve"><value>Theme imported. Readability heads-up: {1} (+{0} more pair)</value></data>
   <data name="NewTheme_ImportedWarningMore_other" xml:space="preserve"><value>Theme imported. Readability heads-up: {1} (+{0} more pairs)</value></data>
+  <data name="CatalogQueryBox.PlaceholderText" xml:space="preserve">
+    <value>Search mods…</value>
+  </data>
+  <data name="CatalogQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search mods</value>
+  </data>
+  <data name="CatalogSearchButton.Content" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="CreateRestorePointBox.Content" xml:space="preserve">
+    <value>Create a restore point (recommended)</value>
+  </data>
+  <data name="EndStateBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>End state</value>
+  </data>
+  <data name="FailureOpenButton.Content" xml:space="preserve">
+    <value>Open on Nexus</value>
+  </data>
+  <data name="FailureOpenButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Opens this mod's page on Nexus in your browser.</value>
+  </data>
+  <data name="HintBarDismissButton.Content" xml:space="preserve">
+    <value>Got it</value>
+  </data>
+  <data name="HintBarGuideLink.Content" xml:space="preserve">
+    <value>Learn more</value>
+  </data>
+  <data name="KeepNexusSwitch.Header" xml:space="preserve">
+    <value>Keep Nexus connection</value>
+  </data>
+  <data name="NexusCatalogBrowseNexus.Text" xml:space="preserve">
+    <value>Browse Nexus</value>
+  </data>
+  <data name="NexusCatalogClose.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="NexusCatalogClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Browse Nexus</value>
+  </data>
+  <data name="NexusCatalogGet.Content" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="NexusCatalogGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open this mod's page on Nexus to download</value>
+  </data>
+  <data name="NexusCatalogNEXUSBROWSE.Text" xml:space="preserve">
+    <value>NEXUS // BROWSE</value>
+  </data>
+  <data name="NexusModDetailClose.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="NexusModDetailClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Mod details</value>
+  </data>
+  <data name="NexusModDetailDescription.Text" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="NexusModDetailEndorseToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Endorse this mod on your Nexus account.</value>
+  </data>
+  <data name="NexusModDetailLoadingThisMod.Text" xml:space="preserve">
+    <value>Loading this mod from Nexus…</value>
+  </data>
+  <data name="NexusModDetailModDetails.Text" xml:space="preserve">
+    <value>Mod details</value>
+  </data>
+  <data name="NexusModDetailNEXUSMODDETAIL.Text" xml:space="preserve">
+    <value>NEXUS // MOD DETAIL</value>
+  </data>
+  <data name="NexusModDetailRequirements.Text" xml:space="preserve">
+    <value>Requirements</value>
+  </data>
+  <data name="NexusModDetailTrackToggle.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Track this mod on your Nexus account.</value>
+  </data>
+  <data name="OpenOnNexusButton.Content" xml:space="preserve">
+    <value>Open on Nexus</value>
+  </data>
+  <data name="OpenOnNexusButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Opens this mod's page on Nexus in your browser. The launcher never downloads mod files itself.</value>
+  </data>
+  <data name="PatchDayBeforeYouPlay.Text" xml:space="preserve">
+    <value>Before you play</value>
+  </data>
+  <data name="PatchDayNotNow.Content" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="PatchDayNotNow.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="PatchDayPATCHDAYPLAY.Text" xml:space="preserve">
+    <value>PATCH DAY // PLAY</value>
+  </data>
+  <data name="PatchDayTheGameUpdated.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>The game updated</value>
+  </data>
+  <data name="ProfileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Saved profiles</value>
+  </data>
+  <data name="ProfileNameBox.Header" xml:space="preserve">
+    <value>Save the mods you have on now as</value>
+  </data>
+  <data name="ProfileNameBox.PlaceholderText" xml:space="preserve">
+    <value>e.g. Hardcore</value>
+  </data>
+  <data name="ProfilesAPPPROFILES.Text" xml:space="preserve">
+    <value>APP // PROFILES</value>
+  </data>
+  <data name="ProfilesAProfileSaves.Text" xml:space="preserve">
+    <value>A profile saves which mods are on and which are off. Save the set you have now, then switch between saved sets.</value>
+  </data>
+  <data name="ProfilesClose.CloseButtonText" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="ProfilesClose.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ProfilesDeleteProfile.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Delete profile</value>
+  </data>
+  <data name="ProfilesEmptyText.Text" xml:space="preserve">
+    <value>No profiles yet.</value>
+  </data>
+  <data name="ProfilesLoad.Content" xml:space="preserve">
+    <value>Load</value>
+  </data>
+  <data name="ProfilesProfiles.Text" xml:space="preserve">
+    <value>Profiles</value>
+  </data>
+  <data name="ReplaceAllBox.Content" xml:space="preserve">
+    <value>Replace all</value>
+  </data>
+  <data name="SafeClearAfterTheReset.Text" xml:space="preserve">
+    <value>After the reset:</value>
+  </data>
+  <data name="SafeClearLeaveModsActive.Content" xml:space="preserve">
+    <value>Leave mods active</value>
+  </data>
+  <data name="SafeClearRESETRESTOREPOINT.Text" xml:space="preserve">
+    <value>RESET // RESTORE POINT FIRST</value>
+  </data>
+  <data name="SafeClearResetLauncher.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SafeClearResetLauncher.PrimaryButtonText" xml:space="preserve">
+    <value>Reset launcher</value>
+  </data>
+  <data name="SafeClearResetLauncher.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Reset launcher</value>
+  </data>
+  <data name="SafeClearReturnToVanilla.Content" xml:space="preserve">
+    <value>Return to vanilla (restorable)</value>
+  </data>
+  <data name="SafeClearTitle.Text" xml:space="preserve">
+    <value>Reset launcher</value>
+  </data>
+  <data name="SafeClearYourModsAre.Text" xml:space="preserve">
+    <value>Your mods are kept. This archives your current setup to a restore point you can return to, then resets the launcher to first-run.</value>
+  </data>
+  <data name="SaveOfferCopyAndPlay.Content" xml:space="preserve">
+    <value>Copy and play</value>
+  </data>
+  <data name="SaveOfferCopyAndPlay.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Copy and play</value>
+  </data>
+  <data name="SaveOfferDontAsk.Content" xml:space="preserve">
+    <value>Don't ask for this game</value>
+  </data>
+  <data name="SaveOfferDontAsk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Don't ask for this game</value>
+  </data>
+  <data name="SaveOfferNoCharactersIn.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>No characters in this save yet</value>
+  </data>
+  <data name="SaveOfferPlayWithout.Content" xml:space="preserve">
+    <value>Play without copying</value>
+  </data>
+  <data name="SaveOfferPlayWithout.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Play without copying</value>
+  </data>
+  <data name="SaveOfferSAVESPLAY.Text" xml:space="preserve">
+    <value>SAVES // PLAY</value>
+  </data>
+  <data name="SaveOfferWarning.Text" xml:space="preserve">
+    <value>This character goes online with anti-cheat on. If it picked up anything a mod added, that could flag your account.</value>
+  </data>
+  <data name="SaveProfileButton.Content" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ToolConfigureConfigureTool.Text" xml:space="preserve">
+    <value>Configure tool</value>
+  </data>
+  <data name="ToolConfigureDisplayNameBox.Header" xml:space="preserve">
+    <value>Display name</value>
+  </data>
+  <data name="ToolConfigureEditsSavesBox.Content" xml:space="preserve">
+    <value>Edits saves (snapshot before launch)</value>
+  </data>
+  <data name="ToolConfigureOpenInstallFolder.Content" xml:space="preserve">
+    <value>Open install folder</value>
+  </data>
+  <data name="ToolConfigureRunnableBox.Header" xml:space="preserve">
+    <value>Runnable</value>
+  </data>
+  <data name="ToolConfigureSave.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="ToolConfigureSave.PrimaryButtonText" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="ToolConfigureSave.SecondaryButtonText" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="ToolConfigureSave.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Configure tool</value>
+  </data>
+  <data name="ToolConfigureTOOLCONFIGURE.Text" xml:space="preserve">
+    <value>TOOL // CONFIGURE</value>
+  </data>
+  <data name="UpdateModsApply.CloseButtonText" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="UpdateModsApply.PrimaryButtonText" xml:space="preserve">
+    <value>Apply</value>
+  </data>
+  <data name="UpdateModsApply.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Update installed mods?</value>
+  </data>
+  <data name="UpdateModsNEXUSUPDATES.Text" xml:space="preserve">
+    <value>NEXUS // UPDATES</value>
+  </data>
+  <data name="UpdateModsTheseFilesAre.Text" xml:space="preserve">
+    <value>These files are already installed. Check the ones to replace — the old version is kept and can be reverted.</value>
+  </data>
+  <data name="UpdateModsUpdateInstalledMods.Text" xml:space="preserve">
+    <value>Update installed mods?</value>
+  </data>
+  <data name="UpdatesBack.Text" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="UpdatesBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="UpdatesBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Back to your library</value>
+  </data>
+  <data name="UpdatesGetUpdate.Content" xml:space="preserve">
+    <value>Get update</value>
+  </data>
+  <data name="UpdatesOpenGame.Content" xml:space="preserve">
+    <value>Open game</value>
+  </data>
+  <data name="UpdatesOpenGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open this game's mods, where the update chips and Refresh live</value>
+  </data>
+  <data name="UpdatesUPDATES.Text" xml:space="preserve">
+    <value>UPDATES</value>
+  </data>
+  <data name="VortexTakeoverAfterThisManage.Text" xml:space="preserve">
+    <value>After this, manage these mods in the launcher — re-deploying in Vortex may undo your changes.</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.CloseButtonText" xml:space="preserve">
+    <value>Not now</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.PrimaryButtonText" xml:space="preserve">
+    <value>Take over folder</value>
+  </data>
+  <data name="VortexTakeoverTakeOverFolder.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Vortex manages this folder</value>
+  </data>
+  <data name="VortexTakeoverVORTEXTAKEOVER.Text" xml:space="preserve">
+    <value>VORTEX // TAKE OVER</value>
+  </data>
+  <data name="VortexTakeoverVortexManagesThis.Text" xml:space="preserve">
+    <value>Vortex manages this folder</value>
+  </data>
+  <data name="NexusCatalog_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusCatalog_ThisGame" xml:space="preserve"><value>this game</value></data>
+  <data name="NexusCatalog_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalog_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
+  <data name="NexusCatalog_Initial" xml:space="preserve"><value>Search Nexus for {0} mods.</value></data>
+  <data name="NexusCatalog_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalog_Searching" xml:space="preserve"><value>searching…</value></data>
+  <data name="NexusModDetail_LoadFailed" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again.</value></data>
+  <data name="NexusModDetail_LoadFailedBrowser" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again — you can still open the mod page in your browser.</value></data>
+  <data name="NexusModDetail_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusModDetail_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
+  <data name="NexusModDetail_UnnamedRequirement" xml:space="preserve"><value>Unnamed requirement</value></data>
+  <data name="NexusModDetail_OffSite" xml:space="preserve"><value>Off-site link</value></data>
+  <data name="NexusModDetail_LinkTipExternal" xml:space="preserve"><value>Opens this requirement's page in your browser.</value></data>
+  <data name="NexusModDetail_LinkTipNexus" xml:space="preserve"><value>Opens this mod's page on Nexus in your browser.</value></data>
+  <data name="NexusModDetail_EndorseFailed" xml:space="preserve"><value>Couldn't endorse this on Nexus. Nothing changed.</value></data>
+  <data name="NexusModDetail_UnendorseFailed" xml:space="preserve"><value>Couldn't remove your endorsement on Nexus. Nothing changed.</value></data>
+  <data name="NexusModDetail_TrackFailed" xml:space="preserve"><value>Couldn't track this on Nexus. Nothing changed.</value></data>
+  <data name="NexusModDetail_UntrackFailed" xml:space="preserve"><value>Couldn't stop tracking this on Nexus. Nothing changed.</value></data>
+  <data name="NexusModDetail_Endorsed" xml:space="preserve"><value>♥ Endorsed</value></data>
+  <data name="NexusModDetail_Endorse" xml:space="preserve"><value>♥ Endorse</value></data>
+  <data name="NexusModDetail_Tracked" xml:space="preserve"><value>Tracked</value></data>
+  <data name="NexusModDetail_Track" xml:space="preserve"><value>Track</value></data>
+  <data name="NexusModDetail_UploadedBy" xml:space="preserve"><value>Uploaded by {0}</value></data>
+  <data name="NexusModDetail_By" xml:space="preserve"><value>by {0}</value></data>
+  <data name="NexusModDetail_ByUploaded" xml:space="preserve"><value>by {0}  ·  uploaded by {1}</value></data>
+  <data name="NexusModDetail_Version" xml:space="preserve"><value>v{0}</value></data>
+  <data name="NexusModDetail_Updated" xml:space="preserve"><value>Updated {0:MMM d, yyyy}</value></data>
+  <data name="Profiles_LoadName" xml:space="preserve"><value>Load profile {0}</value></data>
+  <data name="Profiles_DeleteName" xml:space="preserve"><value>Delete profile {0}</value></data>
+  <data name="Profiles_EnterName" xml:space="preserve"><value>Enter a name first.</value></data>
+  <data name="Profiles_Saved" xml:space="preserve"><value>Saved '{0}'.</value></data>
+  <data name="Profiles_LoadCancelled" xml:space="preserve"><value>Load cancelled.</value></data>
+  <data name="Profiles_Loaded" xml:space="preserve"><value>Loaded '{0}'.</value></data>
+  <data name="Profiles_Deleted" xml:space="preserve"><value>Deleted '{0}'.</value></data>
+  <data name="SaveOffer_Title" xml:space="preserve"><value>No {0} characters yet</value></data>
+  <data name="SaveOffer_SentenceOne" xml:space="preserve"><value>Your characters are in your {0} save. {1} in {2} mode reads a different file, so you'd start with an empty title screen.</value></data>
+  <data name="SaveOffer_SentenceMany" xml:space="preserve"><value>You have characters in more than one save, but not in {0}. {1} in {2} mode reads its own file, so you'd start with an empty title screen. Pick the save to copy over.</value></data>
+  <data name="SaveOffer_SourceLabel" xml:space="preserve"><value>{0}: {1}, last played {2:MMM d}</value></data>
+  <data name="SaveOffer_WhoLevel" xml:space="preserve"><value>{0}, level {1}</value></data>
+  <data name="SaveOffer_WhoMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
+  <data name="SaveOffer_Acknowledge" xml:space="preserve"><value>I understand this character may carry {0} items into online play.</value></data>
+  <data name="UpdateMods_AlsoInstall" xml:space="preserve"><value>Will also install {0} new file(s):</value></data>
+  <data name="UpdatesView_Files" xml:space="preserve"><value>{0} files — {1}</value></data>
+  <data name="UpdatesView_NexusFlag" xml:space="preserve"><value>Nexus says a newer file is available</value></data>
+  <data name="UpdatesView_InstalledNewer" xml:space="preserve"><value>{0} installed — a newer file is available</value></data>
+  <data name="UpdatesView_InstalledEquivalent" xml:space="preserve"><value>{0} installed — Nexus has a newer file</value></data>
+  <data name="UpdatesView_Versions" xml:space="preserve"><value>{0} → {1}</value></data>
+  <data name="UpdatesView_InstalledListed" xml:space="preserve"><value>{0} installed · Nexus lists {1}</value></data>
+  <data name="UpdatesView_GetName" xml:space="preserve"><value>Get {0}</value></data>
+  <data name="UpdatesView_OpenGameName" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="UpdatesView_NoUpdates" xml:space="preserve"><value>No updates found.</value></data>
+  <data name="UpdatesView_EmptyAllCurrent" xml:space="preserve"><value>Every game 626 has checked is on its latest known version.</value></data>
+  <data name="UpdatesView_NoneChecked" xml:space="preserve"><value>No games have been checked yet.</value></data>
+  <data name="UpdatesView_NoneCheckedBody" xml:space="preserve"><value>This page reports what earlier Nexus refreshes already found — it never checks on its own. Open a game and hit Refresh, and whatever it learns shows up here.</value></data>
+  <data name="VortexTakeover_Body" xml:space="preserve"><value>"{0}" lives in a folder Vortex used to deploy. Take it over so you can manage it here?</value></data>
+  <data name="HintBar_DismissName" xml:space="preserve"><value>Got it, hide this tip</value></data>
+  <data name="HintBar_GuideName" xml:space="preserve"><value>Learn more in the guide</value></data>
+  <data name="SafeClear_ResetFallback" xml:space="preserve"><value>Couldn't reset.</value></data>
+  <data name="SafeClear_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="SafeClear_ResetFailed" xml:space="preserve"><value>Reset failed: {0}</value></data>
+  <data name="SaveOffer_Characters_one" xml:space="preserve"><value>{0} character</value></data>
+  <data name="SaveOffer_Characters_other" xml:space="preserve"><value>{0} characters</value></data>
+  <data name="SaveOffer_DetailOne" xml:space="preserve"><value>Copy your {0} save over? {1} comes with it. Your {2} save stays as it is.</value></data>
+  <data name="SaveOffer_DetailMany" xml:space="preserve"><value>Copy your {0} save over? {1} come with it. Your {2} save stays as it is.</value></data>
+  <data name="UpdatesView_RowCount_one" xml:space="preserve"><value>{0} UPDATE</value></data>
+  <data name="UpdatesView_RowCount_other" xml:space="preserve"><value>{0} UPDATES</value></data>
+  <data name="UpdatesView_Count_one" xml:space="preserve"><value>{0:N0} update</value></data>
+  <data name="UpdatesView_Count_other" xml:space="preserve"><value>{0:N0} updates</value></data>
+  <data name="UpdatesView_Unchecked_one" xml:space="preserve"><value>{0} game has never been checked, so it isn't listed here. Open it and hit Refresh to find out.</value></data>
+  <data name="UpdatesView_Unchecked_other" xml:space="preserve"><value>{0} games have never been checked, so they aren't listed here. Open one and hit Refresh to find out.</value></data>
+  <data name="UpdatesView_EmptyUnchecked_one" xml:space="preserve"><value>Every game 626 has checked is on its latest known version. {0} game has never been checked — open one and hit Refresh to include it.</value></data>
+  <data name="UpdatesView_EmptyUnchecked_other" xml:space="preserve"><value>Every game 626 has checked is on its latest known version. {0} games have never been checked — open one and hit Refresh to include it.</value></data>
 </root>

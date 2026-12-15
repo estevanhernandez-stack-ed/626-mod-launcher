@@ -1,10 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ContentDialog
+<ContentDialog x:Uid="NexusCatalogClose"
     x:Class="ModManager.App.NexusCatalogDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    CloseButtonText="Close" DefaultButton="Close"
-    AutomationProperties.Name="Browse Nexus">
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" DefaultButton="Close">
 
     <!-- Dialog shell (vibe-glow F-008): 3px accent rail + mono-caps stencil eyebrow + title,
          per the design language's dialog rules. Rail bleeds toward the dialog edges. -->
@@ -12,10 +10,10 @@
         <StackPanel Spacing="6">
             <Border Height="3" Background="{StaticResource ThemeAccent}" Margin="-24,0,-24,4"
                     AutomationProperties.AccessibilityView="Raw" />
-            <TextBlock Text="NEXUS // BROWSE" FontFamily="{StaticResource MonoFontFamily}" AutomationProperties.AccessibilityView="Raw"
+            <TextBlock x:Uid="NexusCatalogNEXUSBROWSE" FontFamily="{StaticResource MonoFontFamily}" AutomationProperties.AccessibilityView="Raw"
                        FontSize="{StaticResource TagFontSize}" CharacterSpacing="80"
                        Foreground="{StaticResource ThemeInkDim}" />
-            <TextBlock Text="Browse Nexus" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
+            <TextBlock x:Uid="NexusCatalogBrowseNexus" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
         </StackPanel>
     </ContentDialog.Title>
 
@@ -24,9 +22,9 @@
              server-side by the plugin, so this dialog does NO client-side filtering — it just
              renders what SearchCatalogAsync returns. -->
         <StackPanel Orientation="Horizontal" Spacing="6">
-            <TextBox AutomationProperties.AutomationId="CatalogQueryBox" AutomationProperties.Name="Search mods" x:Name="QueryBox" PlaceholderText="Search mods…" Width="380"
+            <TextBox x:Uid="CatalogQueryBox" AutomationProperties.AutomationId="CatalogQueryBox" x:Name="QueryBox" Width="380"
                      KeyDown="OnQueryKeyDown" />
-            <Button AutomationProperties.AutomationId="CatalogSearchButton" x:Name="SearchButton" Content="Search" Click="OnSearchClick" />
+            <Button x:Uid="CatalogSearchButton" AutomationProperties.AutomationId="CatalogSearchButton" x:Name="SearchButton" Click="OnSearchClick" />
         </StackPanel>
 
         <!-- Status line for the Initial / Loading / Empty states. Only one is visible at a time. -->
@@ -52,9 +50,8 @@
                                 <TextBlock Text="{Binding Summary}" Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource BodyFontSize}" TextWrapping="Wrap"
                                            Visibility="{Binding SummaryVisibility}" />
                             </StackPanel>
-                            <Button Grid.Column="1" Content="Get" VerticalAlignment="Center"
-                                    Click="OnGetClick"
-                                    ToolTipService.ToolTip="Open this mod's page on Nexus to download" />
+                            <Button x:Uid="NexusCatalogGet" Grid.Column="1" VerticalAlignment="Center"
+                                    Click="OnGetClick" />
                         </Grid>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
