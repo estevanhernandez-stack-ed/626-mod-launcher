@@ -226,17 +226,17 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    - Land all 6 fences with their fixtures, with the XAML baseline at today's counts.
    - Write `app-text.md`.
    L3b's result: `UiLanguage` (`Resolve`, `Apply`, `Shipped`) lives in Core. The `language` key sits in
-   app-settings.json and in the agent tool's catalog (10 keys). `Program.ApplyLanguage` sets the .NET cultures and the MRT
+   app-settings.json, `get_app_settings` reports it, and the agent tool's `catalogVersion` goes to 10. `Program.ApplyLanguage` sets the .NET cultures and the MRT
    override together, always with a named tag, never `""`. `Loc` exists with no caller, `Resources.resw` is empty, and the
    manifest is pinned to `en-US` (no `x-generate`). The manifest, `ShippedUiLanguage` and `UiLanguage.Shipped` agree by
    test (`ShippedLanguagesAgreeTests`), and `scripts/check-store-languages.ps1` checks the built manifest in the Store CI.
    The 6 fences are in with planted fixtures. The XAML baseline is 28 files and 416 prose-shaped literals (MainWindow 76,
    SettingsDialog 55). `XamlProseScanner.CountAll` counts every display literal: 570 overall, Settings 77. Live on Neb, 5
    cases (no key, `en-US`, `de-DE`, `xx-garbage`, a corrupt file) each started in English, `app-errors.log` did not
-   change, and the settings file was restored byte-identical. Three rulings changed the design, each amended in place
-   above: Settings is done at `CountAll` 5, not at fence 1 zero; fence 3 compares plural families by base name; and the
-   unpackaged build writes `ModManager.App.pri`, not `resources.pri`, which the parameterless `ResourceLoader` falls
-   back to.
+   change, and the settings file was restored byte-identical. Three rulings changed the design, (a) and (b)
+   are amended in place above: (a) Settings is done at `CountAll` 5, not at fence 1 zero; (b) fence 3 compares plural
+   families by base name. (c) is recorded here: the unpackaged build writes `ModManager.App.pri`, not `resources.pri`,
+   and the parameterless `ResourceLoader` falls back to that exe-named file.
    Carries to L3c: `Loc`'s lazy loader caches a factory failure and turns it into a missing key with no log. Build it
    outside `TryGet`, log once as "loc", and prove the Resources section reaches the .pri when the first key lands. The
    17 one-word labels in Settings convert by hand. The Velopack and Store smokes in `docs/smoke-tests/pending.md` (ICU
