@@ -30,6 +30,8 @@ public sealed partial class WrapPanel : Panel
         set => SetValue(VerticalSpacingProperty, value);
     }
 
+    private double _measuredWidth;
+
     private static void OnSpacingChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) =>
         ((WrapPanel)d).InvalidateMeasure();
 
@@ -38,12 +40,15 @@ public sealed partial class WrapPanel : Panel
         foreach (var child in Children)
             child.Measure(new Size(availableSize.Width, double.PositiveInfinity));
         var r = Layout(availableSize.Width);
+        _measuredWidth = r.Width;
         return new Size(r.Width, r.Height);
     }
 
     protected override Size ArrangeOverride(Size finalSize)
     {
-        var r = Layout(finalSize.Width);
+        // Never narrower than Measure's own width: a right-aligned panel gets its rounded DesiredSize back, and a
+        // narrower pass could wrap an item onto a line Measure gave no height.
+        var r = Layout(Math.Max(finalSize.Width, _measuredWidth));
         for (var i = 0; i < Children.Count; i++)
         {
             var p = r.Places[i];

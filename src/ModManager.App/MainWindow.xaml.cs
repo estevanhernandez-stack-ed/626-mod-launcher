@@ -1437,7 +1437,11 @@ public sealed partial class MainWindow : Window
         var content = new StackPanel { Spacing = 8 };
         void Add(string chip, string explain)
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8 };
+            // A Grid, not a horizontal StackPanel: a StackPanel gives the sentence endless width, so it never wrapped
+            // and ran past the dialog's edge in every language (L7).
+            var row = new Grid { ColumnSpacing = 8 };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             var pill = new Border
             {
                 CornerRadius = new CornerRadius(0),
@@ -1454,12 +1458,14 @@ public sealed partial class MainWindow : Window
                 },
             };
             row.Children.Add(pill);
-            row.Children.Add(new TextBlock
+            var sentence = new TextBlock
             {
                 Text = explain,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center,
-            });
+            };
+            Grid.SetColumn(sentence, 1);
+            row.Children.Add(sentence);
             content.Children.Add(row);
         }
         Add(Loc.Get("Main_ChipBoth"), Loc.Get("Main_ChipBothExplain"));

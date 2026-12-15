@@ -12,6 +12,10 @@ public sealed record WrapResult(IReadOnlyList<WrapPlace> Places, double Width, d
 /// </summary>
 public static class WrapLayout
 {
+    /// <summary>How far past the edge an item may end and still count as fitting: layout rounding at a display scale
+    /// other than 100% can leave a sum of child widths a hair above the width Measure reported.</summary>
+    public const double Epsilon = 0.5;
+
     public static WrapResult Arrange(IReadOnlyList<(double Width, double Height)> sizes, double available,
         double horizontalSpacing, double verticalSpacing)
     {
@@ -26,7 +30,7 @@ public static class WrapLayout
             var (w, h) = sizes[i];
             if (w <= 0 && h <= 0) { x[i] = cursor; line[i] = lineHeights.Count; continue; }
             var start = itemsOnLine == 0 ? 0 : cursor + horizontalSpacing;
-            if (itemsOnLine > 0 && start + w > available)
+            if (itemsOnLine > 0 && start + w > available + Epsilon)
             {
                 lineHeights.Add(lineHeight);
                 start = 0; lineHeight = 0; itemsOnLine = 0;

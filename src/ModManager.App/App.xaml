@@ -118,7 +118,8 @@
                  and would silently fall back to Segoe at the wrong weight.
                  Microsoft YaHei UI closes each list (L7): neither face draws Chinese, so zh-Hans text
                  names its CJK face instead of leaving it to system fallback. Latin and Cyrillic
-                 never reach it, so English renders as before. -->
+                 never reach it, so English renders as before. The face applies in every culture:
+                 Han text in data (a Japanese mod or game name) renders in YaHei's Simplified shapes. -->
             <FontFamily x:Key="StencilFontFamily">Bahnschrift, Segoe UI, Microsoft YaHei UI</FontFamily>
             <FontFamily x:Key="MonoFontFamily">Cascadia Mono, Consolas, Microsoft YaHei UI</FontFamily>
 
