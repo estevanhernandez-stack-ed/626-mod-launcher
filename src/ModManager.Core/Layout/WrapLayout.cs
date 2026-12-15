@@ -3,6 +3,9 @@ namespace ModManager.Core.Layout;
 /// <summary>Where one item goes: its line's top, and the line's height, so the item can align inside its line.</summary>
 public readonly record struct WrapPlace(double X, double Y, double Width, double Height);
 
+/// <summary>Where each line sits in the space: from the left edge, or ending at the right edge.</summary>
+public enum WrapAlign { Left, Right }
+
 public sealed record WrapResult(IReadOnlyList<WrapPlace> Places, double Width, double Height);
 
 /// <summary>
@@ -17,11 +20,12 @@ public static class WrapLayout
     public const double Epsilon = 0.5;
 
     public static WrapResult Arrange(IReadOnlyList<(double Width, double Height)> sizes, double available,
-        double horizontalSpacing, double verticalSpacing)
+        double horizontalSpacing, double verticalSpacing, WrapAlign align = WrapAlign.Left)
     {
         var x = new double[sizes.Count];
         var line = new int[sizes.Count];
         var lineHeights = new List<double>();
+        var lineWidths = new List<double>();
         double cursor = 0, lineHeight = 0, widest = 0;
         var itemsOnLine = 0;
 
@@ -33,6 +37,7 @@ public static class WrapLayout
             if (itemsOnLine > 0 && start + w > available + Epsilon)
             {
                 lineHeights.Add(lineHeight);
+                lineWidths.Add(cursor);
                 start = 0; lineHeight = 0; itemsOnLine = 0;
             }
             x[i] = start;
@@ -42,7 +47,11 @@ public static class WrapLayout
             widest = Math.Max(widest, cursor);
             itemsOnLine++;
         }
-        if (itemsOnLine > 0) lineHeights.Add(lineHeight);
+        if (itemsOnLine > 0) { lineHeights.Add(lineHeight); lineWidths.Add(cursor); }
+
+        // Right: each line ends at the edge (the widest line's end when the space is unbounded), never left of 0.
+        var edge = double.IsInfinity(available) ? widest : available;
+        double Shift(int l) => align == WrapAlign.Right && lineWidths.Count > 0 ? Math.Max(0, edge - lineWidths[l]) : 0;
 
         var tops = new double[lineHeights.Count + 1];
         for (var l = 1; l <= lineHeights.Count; l++) tops[l] = tops[l - 1] + lineHeights[l - 1] + verticalSpacing;
@@ -52,7 +61,7 @@ public static class WrapLayout
         {
             var l = Math.Min(line[i], Math.Max(lineHeights.Count - 1, 0));
             var height = lineHeights.Count == 0 ? 0 : lineHeights[l];
-            places[i] = new WrapPlace(x[i], tops[l], sizes[i].Width, height);
+            places[i] = new WrapPlace(x[i] + Shift(l), tops[l], sizes[i].Width, height);
         }
         var total = lineHeights.Count == 0 ? 0 : tops[lineHeights.Count] - verticalSpacing;
         return new WrapResult(places, widest, total);

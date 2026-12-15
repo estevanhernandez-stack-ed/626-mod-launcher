@@ -65,6 +65,8 @@ public sealed partial class WrapPanel : Panel
             var d = Children[i].DesiredSize;
             sizes[i] = (d.Width, d.Height);
         }
-        return WrapLayout.Arrange(sizes, width, HorizontalSpacing, VerticalSpacing);
+        // A right-aligned panel ends every line at its right edge, so a wrapped row lines up like a one-line row.
+        var align = HorizontalAlignment == HorizontalAlignment.Right ? WrapAlign.Right : WrapAlign.Left;
+        return WrapLayout.Arrange(sizes, width, HorizontalSpacing, VerticalSpacing, align);
     }
 }

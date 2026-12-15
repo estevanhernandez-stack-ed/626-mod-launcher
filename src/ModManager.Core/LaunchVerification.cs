@@ -98,8 +98,8 @@ public static class LaunchVerification
             // A stale log is only evidence when we know it writes one every run. It does.
             return new LoaderOutcome(name, LoadVerdict.DidNotRun,
                 unnamed
-                    ? CoreText.Format("LaunchVerification_StaleLogUnnamed", written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture))
-                    : CoreText.Format("LaunchVerification_StaleLog", name, written.ToLocalTime().ToString("d MMMM", CultureInfo.CurrentCulture)));
+                    ? CoreText.Format("LaunchVerification_StaleLogUnnamed", DisplayDates.MonthDay(written.ToLocalTime(), CultureInfo.CurrentCulture))
+                    : CoreText.Format("LaunchVerification_StaleLog", name, DisplayDates.MonthDay(written.ToLocalTime(), CultureInfo.CurrentCulture)));
         }
 
         // No log to read. If we DID read the process and it is not there, that is an answer.

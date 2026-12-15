@@ -9,7 +9,13 @@ clips, trims or overflows, and text in a face that cannot draw it. It runs on th
   absent from a Release build.
 - `scripts/measure-layout.ps1` starts the App once per culture (en-US, de-DE, ru-RU, zh-Hans), resizes it to each size
   (1280x800 and 1024x700) and opens each surface by its `AutomationId`.
-- The probe writes one report per culture, size and surface. A finding has a kind: `trimmed`, `outside` or `font`.
+- The probe writes one report per culture, size and surface. A finding has one of five kinds (`LayoutKinds`, decided by
+  `LayoutRules`; 1 DIP of rounding is allowed):
+  - `trimmed`: the text shows an ellipsis.
+  - `cut`: NoWrap text is wider than its box, with no ellipsis.
+  - `overflow`: wrapped text is taller than its box.
+  - `outside`: the element ends past its clipping parent (a `ScrollViewer` does not count).
+  - `font`: Han text in a face that cannot draw it. Checked in zh-Hans only.
 - `L10n layout-check` compares every report with the baseline and prints the new findings.
 - The lane measures the surfaces in `scripts/walk-surfaces.psd1` that open read-only. It writes every other surface to
   `unmeasured.txt` with its reason.

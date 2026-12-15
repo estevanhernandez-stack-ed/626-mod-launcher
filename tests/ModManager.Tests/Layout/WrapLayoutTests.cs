@@ -26,6 +26,31 @@ public class WrapLayoutTests
     }
 
     [Fact]
+    public void Right_alignment_ends_every_line_at_the_right_edge()
+    {
+        var r = WrapLayout.Arrange([(80, 20), (80, 20), (80, 30)], 200, 6, 4, WrapAlign.Right);
+        Assert.Equal(new WrapPlace(34, 0, 80, 20), r.Places[0]);
+        Assert.Equal(new WrapPlace(120, 0, 80, 20), r.Places[1]);
+        Assert.Equal(new WrapPlace(120, 24, 80, 30), r.Places[2]);
+        Assert.Equal(166, r.Width);
+    }
+
+    [Fact]
+    public void Right_alignment_with_unbounded_width_aligns_to_the_widest_line()
+    {
+        var r = WrapLayout.Arrange([(50, 20), (60, 20)], double.PositiveInfinity, 6, 4, WrapAlign.Right);
+        Assert.Equal(0, r.Places[0].X);
+        Assert.Equal(56, r.Places[1].X);
+    }
+
+    [Fact]
+    public void Right_alignment_never_pushes_an_item_wider_than_the_space_off_the_left_edge()
+    {
+        var r = WrapLayout.Arrange([(300, 20)], 200, 6, 4, WrapAlign.Right);
+        Assert.Equal(0, r.Places[0].X);
+    }
+
+    [Fact]
     public void An_item_that_ends_exactly_at_the_edge_stays_on_its_line()
     {
         var r = WrapLayout.Arrange([(97, 20), (97, 20)], 200, 6, 4);

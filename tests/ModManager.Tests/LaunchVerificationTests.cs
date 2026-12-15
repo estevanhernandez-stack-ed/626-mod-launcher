@@ -66,7 +66,7 @@ public class LaunchVerificationTests
 
         Assert.Equal(LoadVerdict.DidNotRun, o.Verdict);
         Assert.Contains("did not load", o.Detail);
-        Assert.Contains("August", o.Detail);
+        Assert.Contains("Aug 2", o.Detail);
     }
 
     [Fact]
