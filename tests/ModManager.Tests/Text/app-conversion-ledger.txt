@@ -556,3 +556,69 @@ NexusCatalogView_NoCategoryMods	No {c} mods found for {_gameName}.
 NexusCatalogView_NoMods	No Nexus mods found for {_gameName}.
 NexusCatalogView_AllCategories	All categories
 NexusCatalogView_CategoryLabel	{c.Name} ({c.Count:N0})
+# src/ModManager.App/LibraryView.xaml
+LibraryOpenThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this game's mods
+LibraryModdingThisGame.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Modding this game for online play can get your account banned
+LibraryModLoadersDetected.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Mod loaders detected in this game's folder
+LibraryPlay.Content	Play
+LibraryPlay.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Launch this game
+LibraryNotManagedBy.Text	Not managed by 626
+LibraryStartManaging.Content	Start managing
+LibraryStartManaging.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Add this game to 626 so you can mod it
+LibraryYourLibraryIs.Text	Your library is empty
+LibraryNoInstalledGames.Text	No installed games turned up here either — use + Game up top to point 626 at one yourself.
+LibraryJUMPBACKIN.Text	JUMP BACK IN
+LibraryCheckReview.Content	Review
+LibraryCheckReview.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Review library check findings
+LibraryCheckUndo.Content	Undo
+LibraryCheckUndo.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Undo library check fixes
+LibraryALLGAMES.Text	ALL GAMES
+LibraryCheckRun.Content	Check my library
+LibraryCheckRun.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Check my library
+LibraryCheckRun.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Compare your library against what is on disk and fix what drifted.
+LibrarySearchBox.PlaceholderText	Search games…
+LibrarySearchBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search games
+LibraryBanRisk.Text	BAN RISK
+LibraryBanRisk.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Modding this game for online play can get your account banned
+LibraryLoaderChip.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	Mod loaders detected in this game's folder
+LibraryPlayUnmanaged.Content	Play
+LibraryPlayUnmanaged.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Launch this game through its store
+# src/ModManager.App/ViewModels/LibraryViewModel.cs
+Library_PatchDayName	{Name}: {PatchDayLine}
+Library_RecencyUnknown	Unknown
+Library_RecencyJustNow	Just now
+Library_RecencyMinutes	{(int)delta.TotalMinutes} min ago
+Library_RecencyHours	{(int)delta.TotalHours} hr ago
+Library_RecencyDays_one	{n} day ago
+Library_RecencyDays_other	{n} days ago
+Library_RecencyMonths	{(int)(delta.TotalDays / 30)} mo ago
+Library_RecencyYears	{(int)(delta.TotalDays / 365)} yr ago
+Library_PlayName	Play {Name}
+Library_OpenName	Open {Name}
+Library_StartManagingName	Start managing {Name}
+Library_NoMods	No mods
+Library_ModState_one	{n} mod · {EnabledCount} on
+Library_ModState_other	{n} mods · {EnabledCount} on
+Library_TierCurated	Curated
+Library_TierNexus	Nexus
+Library_TierUnknown	Unknown
+Library_TierCuratedTip	626 has a curated engine profile for this game — full per-engine mod tooling.
+Library_TierNexusTip	No curated engine profile, but Nexus knows this game — Nexus-only tooling applies.
+Library_TierUnknownTip	No curated engine and no Nexus domain — basic file-drop management only.
+Library_UpdateBadge_one	{n} UPDATE
+Library_UpdateBadge_other	{n} UPDATES
+Library_UpdateBadgeTip_one	{n} mod has an update available. Open the game to review it.
+Library_UpdateBadgeTip_other	{n} mods have updates available. Open the game to review them.
+Library_UpdatesEntry_one	{n} update
+Library_UpdatesEntry_other	{n} updates
+Library_UpdatesEntryTip_one	{n} mod across your library has a newer version. Open the list to see which.
+Library_UpdatesEntryTip_other	{n} mods across your library have newer versions. Open the list to see which.
+Library_CheckNotice_one	626 found {n} thing to fix in your library.
+Library_CheckNotice_other	626 found {n} things to fix in your library.
+Library_CheckFixed_one	626 corrected {n} game: {sentence}
+Library_CheckFixed_other	626 corrected {n} games: {names}.
+Library_QuietStoreMismatch	{n.GameName} launches through the Xbox app.
+Library_QuietManifestRelink	{n.GameName} is linked to its current game definition.
+Library_CheckMatches	Your library matches the disk.
+Library_CheckFailed	Couldn't check the library
+Library_RemoveFailed	Couldn't remove that game, so nothing was changed

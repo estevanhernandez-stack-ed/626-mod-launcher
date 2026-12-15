@@ -6,6 +6,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core;
 using ModManager.Core.Library;
 using ModManager.Core.LibraryCheck;
@@ -45,7 +46,7 @@ public abstract partial class LibraryCoverRowViewModel : ObservableObject
     /// <summary>Themed brush for the placeholder swatch — the app's live accent instance (hard-cast:
     /// a missing key fails loud — F-066). App-side only; keeps Core pure.</summary>
     public Brush Placeholder =>
-        (Brush)Application.Current.Resources["ThemeAccent"]; // hard-cast: fail loud (F-066)
+        (Brush)Application.Current.Resources["ThemeAccent"]; // not-prose: resource key, hard-cast: fail loud (F-066)
 
     /// <summary>Swap in a cover resolved later (e.g. fetched from the Steam CDN). Call on the UI thread —
     /// it raises the cover bindings so the row replaces its placeholder with the image.</summary>
@@ -90,8 +91,8 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     public Visibility PatchDayVisibility => PatchDayLine is null ? Visibility.Collapsed : Visibility.Visible;
 
     /// <summary>Bound id for the patch-day line; prefixed apart from the row and recent-card ids.</summary>
-    public string PatchDayAutomationId => $"GameRowPatchDay.{Id}";
-    public string PatchDayAutomationName => PatchDayLine is null ? "" : $"{Name}: {PatchDayLine}";
+    public string PatchDayAutomationId => $"GameRowPatchDay.{Id}"; // not-prose: automation id
+    public string PatchDayAutomationName => PatchDayLine is null ? "" : Loc.Format("Library_PatchDayName", Name, PatchDayLine);
 
     public string Id => Row.Id;
     public override string Name => Row.Name;
@@ -112,15 +113,15 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     // shows a fabricated time for a game 626 has never seen played.
     internal static string FormatRecency(DateTime? lastPlayedUtc)
     {
-        if (lastPlayedUtc is not { } t) return "Unknown";
+        if (lastPlayedUtc is not { } t) return Loc.Get("Library_RecencyUnknown");
         var delta = DateTime.UtcNow - t;
-        if (delta < TimeSpan.Zero) return "Just now";
-        if (delta.TotalMinutes < 1) return "Just now";
-        if (delta.TotalMinutes < 60) return $"{(int)delta.TotalMinutes} min ago";
-        if (delta.TotalHours < 24) return $"{(int)delta.TotalHours} hr ago";
-        if (delta.TotalDays < 30) return $"{(int)delta.TotalDays} day{((int)delta.TotalDays == 1 ? "" : "s")} ago";
-        if (delta.TotalDays < 365) return $"{(int)(delta.TotalDays / 30)} mo ago";
-        return $"{(int)(delta.TotalDays / 365)} yr ago";
+        if (delta < TimeSpan.Zero) return Loc.Get("Library_RecencyJustNow");
+        if (delta.TotalMinutes < 1) return Loc.Get("Library_RecencyJustNow");
+        if (delta.TotalMinutes < 60) return Loc.Format("Library_RecencyMinutes", (int)delta.TotalMinutes);
+        if (delta.TotalHours < 24) return Loc.Format("Library_RecencyHours", (int)delta.TotalHours);
+        if (delta.TotalDays < 30) return Loc.Plural("Library_RecencyDays", (int)delta.TotalDays);
+        if (delta.TotalDays < 365) return Loc.Format("Library_RecencyMonths", (int)(delta.TotalDays / 30));
+        return Loc.Format("Library_RecencyYears", (int)(delta.TotalDays / 365));
     }
 
     // --- Automation identity -----------------------------------------------------------------
@@ -132,23 +133,23 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     // walker reached first, which is not a thing worth debugging later.
 
     /// <summary>Stable id for this game's row in the all-games list.</summary>
-    public string RowAutomationId => $"GameRow.{Id}";
+    public string RowAutomationId => $"GameRow.{Id}"; // not-prose: automation id
 
     /// <summary>Stable id for this game's card in the recent strip. Prefixed apart from the row.</summary>
-    public string RecentAutomationId => $"RecentCard.{Id}";
+    public string RecentAutomationId => $"RecentCard.{Id}"; // not-prose: automation id
 
     /// <summary>Per-row name for the Play button. Without it every Play button in the list is the
     /// literal string "Play" and none can be told apart — the UIA spike matched a Text label instead
     /// of any button at all.</summary>
-    public string PlayAutomationName => $"Play {Name}";
+    public string PlayAutomationName => Loc.Format("Library_PlayName", Name);
 
     /// <summary>Per-card name for the recent-strip card, which otherwise announces only its cover.</summary>
-    public string OpenAutomationName => $"Open {Name}";
+    public string OpenAutomationName => Loc.Format("Library_OpenName", Name);
 
     /// <summary>"3 mods · 2 on" style summary of the game's mod state.</summary>
     public string ModStateText => ModCount == 0
-        ? "No mods"
-        : $"{ModCount} mod{(ModCount == 1 ? "" : "s")} · {EnabledCount} on";
+        ? Loc.Get("Library_NoMods")
+        : Loc.Plural("Library_ModState", ModCount, EnabledCount);
 
     /// <summary>Store-source badge text ("Steam" / "EA" / ""), named the way unmanaged rows name theirs.</summary>
     public string SourceBadge => GameLibraryBuilder.StoreDisplayName(StoreSource);
@@ -163,17 +164,17 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     /// <summary>Short tier chip text ("Curated" / "Nexus" / "Unknown").</summary>
     public string TierChip => Tier switch
     {
-        EngineTier.EngineCurated => "Curated",
-        EngineTier.NexusOnly => "Nexus",
-        _ => "Unknown",
+        EngineTier.EngineCurated => Loc.Get("Library_TierCurated"),
+        EngineTier.NexusOnly => Loc.Get("Library_TierNexus"),
+        _ => Loc.Get("Library_TierUnknown"),
     };
 
     /// <summary>Tooltip explaining what the tier chip means for this game's tooling.</summary>
     public string TierTooltip => Tier switch
     {
-        EngineTier.EngineCurated => "626 has a curated engine profile for this game — full per-engine mod tooling.",
-        EngineTier.NexusOnly => "No curated engine profile, but Nexus knows this game — Nexus-only tooling applies.",
-        _ => "No curated engine and no Nexus domain — basic file-drop management only.",
+        EngineTier.EngineCurated => Loc.Get("Library_TierCuratedTip"),
+        EngineTier.NexusOnly => Loc.Get("Library_TierNexusTip"),
+        _ => Loc.Get("Library_TierUnknownTip"),
     };
 
     /// <summary>The ban-risk chip only renders on a game the ban catalog flags.</summary>
@@ -193,12 +194,10 @@ public sealed partial class GameLibraryRowViewModel : LibraryCoverRowViewModel
     public Visibility UpdateBadgeVisibility => PendingUpdateCount > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>Short badge text — "1 UPDATE" / "N UPDATES", matching the Consolas all-caps chip style.</summary>
-    public string UpdateBadgeText => PendingUpdateCount == 1 ? "1 UPDATE" : $"{PendingUpdateCount} UPDATES";
+    public string UpdateBadgeText => Loc.Plural("Library_UpdateBadge", PendingUpdateCount);
 
     /// <summary>Sentence-case tooltip, singular-correct.</summary>
-    public string UpdateBadgeTooltip => PendingUpdateCount == 1
-        ? "1 mod has an update available. Open the game to review it."
-        : $"{PendingUpdateCount} mods have updates available. Open the game to review them.";
+    public string UpdateBadgeTooltip => Loc.Plural("Library_UpdateBadgeTip", PendingUpdateCount);
 }
 
 /// <summary>
@@ -220,10 +219,10 @@ public sealed partial class UnmanagedGameRowViewModel : LibraryCoverRowViewModel
     /// <summary>Stable id for this row. Keyed on store AND store id: a Steam app id and an EA content
     /// id live in different namespaces, and a bare id could collide across them. Prefixed apart from
     /// managed rows (<c>GameRow.</c>), which the harness walks expecting mod state on every one.</summary>
-    public string RowAutomationId => $"UnmanagedGame.{StoreKind}.{AppId}";
+    public string RowAutomationId => $"UnmanagedGame.{StoreKind}.{AppId}"; // not-prose: automation id
 
-    public string PlayAutomationName => $"Play {Name}";
-    public string ManageAutomationName => $"Start managing {Name}";
+    public string PlayAutomationName => Loc.Format("Library_PlayName", Name);
+    public string ManageAutomationName => Loc.Format("Library_StartManagingName", Name);
 
     /// <summary>The store, named the way the managed rows name theirs.</summary>
     public string SourceBadge => GameLibraryBuilder.StoreDisplayName(StoreKind);
@@ -356,12 +355,10 @@ public sealed partial class LibraryViewModel : ObservableObject
         TotalPendingUpdates > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>Entry-point label — "1 update" / "N updates".</summary>
-    public string UpdatesEntryText => TotalPendingUpdates == 1 ? "1 update" : $"{TotalPendingUpdates} updates";
+    public string UpdatesEntryText => Loc.Plural("Library_UpdatesEntry", TotalPendingUpdates);
 
     /// <summary>Sentence-case tooltip, singular-correct.</summary>
-    public string UpdatesEntryTooltip => TotalPendingUpdates == 1
-        ? "1 mod across your library has a newer version. Open the list to see which."
-        : $"{TotalPendingUpdates} mods across your library have newer versions. Open the list to see which.";
+    public string UpdatesEntryTooltip => Loc.Plural("Library_UpdatesEntryTip", TotalPendingUpdates);
 
     /// <summary>Open the cross-game Updates directory. The VM only raises the event; the shell owns the
     /// view swap, exactly as it does for <see cref="GameOpened"/>.</summary>
@@ -381,9 +378,7 @@ public sealed partial class LibraryViewModel : ObservableObject
 
     public IReadOnlyList<ModManager.Core.LibraryCheck.LibraryFinding> CheckOffered => _check.LatestResult.Offered;
 
-    public string CheckNoticeText => CheckOffered.Count == 1
-        ? "626 found 1 thing to fix in your library."
-        : $"626 found {CheckOffered.Count} things to fix in your library.";
+    public string CheckNoticeText => Loc.Plural("Library_CheckNotice", CheckOffered.Count);
     public Visibility CheckNoticeVisibility => CheckOffered.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public string CheckFixedText
@@ -392,15 +387,15 @@ public sealed partial class LibraryViewModel : ObservableObject
         {
             var fixes = _check.LatestResult.QuietApplied;
             if (fixes.Count == 0) return "";
-            if (fixes.Count == 1) return $"626 corrected 1 game: {QuietSentence(fixes[0])}";
-            return $"626 corrected {fixes.Count} games: {string.Join(", ", fixes.Select(f => f.GameName))}.";
+            return Loc.Plural("Library_CheckFixed", fixes.Count,
+                fixes.Count == 1 ? QuietSentence(fixes[0]) : string.Join(", ", fixes.Select(f => f.GameName)));
         }
     }
 
     private static string QuietSentence(LibraryCheckNotice n) => n.Fix.Kind switch
     {
-        ModManager.Core.LibraryCheck.LibraryFindingKinds.StoreMismatch => $"{n.GameName} launches through the Xbox app.",
-        ModManager.Core.LibraryCheck.LibraryFindingKinds.ManifestRelink => $"{n.GameName} is linked to its current game definition.",
+        ModManager.Core.LibraryCheck.LibraryFindingKinds.StoreMismatch => Loc.Format("Library_QuietStoreMismatch", n.GameName),
+        ModManager.Core.LibraryCheck.LibraryFindingKinds.ManifestRelink => Loc.Format("Library_QuietManifestRelink", n.GameName),
         _ => n.Sentence,
     };
 
@@ -452,12 +447,12 @@ public sealed partial class LibraryViewModel : ObservableObject
         {
             var result = await _check.RunAsync(forced: true);
             if (result.Ran && result.Offered.Count == 0 && result.QuietApplied.Count == 0)
-                _checkMessage = "Your library matches the disk.";
+                _checkMessage = Loc.Get("Library_CheckMatches");
         }
         catch (Exception e)
         {
-            AppDiagnostics.Log("library-check", e);
-            _checkMessage = ErrorRemedy.Describe(e, "Couldn't check the library");
+            AppDiagnostics.Log("library-check", e); // not-prose: log channel
+            _checkMessage = ErrorRemedy.Describe(e, Loc.Get("Library_CheckFailed"));
         }
         finally
         {
@@ -503,8 +498,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         }
         catch (Exception e)
         {
-            AppDiagnostics.Log("library-check", e);
-            return ErrorRemedy.Describe(e, "Couldn't remove that game, so nothing was changed");
+            AppDiagnostics.Log("library-check", e); // not-prose: log channel
+            return ErrorRemedy.Describe(e, Loc.Get("Library_RemoveFailed"));
         }
         _check.Skip(finding);   // drops it from the offered list; the game is gone either way
         LibraryCheckReloadRequested?.Invoke();
@@ -648,7 +643,7 @@ public sealed partial class LibraryViewModel : ObservableObject
             if (!row.HasCover && _appIdByRow.TryGetValue(row.Id, out var appId) && !string.IsNullOrEmpty(appId))
                 wanted.Add((row, appId));
         foreach (var row in _unmanaged.Values)
-            if (!row.HasCover && row.StoreKind == "steam" && !string.IsNullOrEmpty(row.AppId))
+            if (!row.HasCover && row.StoreKind == "steam" && !string.IsNullOrEmpty(row.AppId)) // not-prose: store kind compared by value
                 wanted.Add((row, row.AppId));
 
         foreach (var (row, appId) in wanted)
@@ -667,7 +662,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     private string? UnmanagedCover(InstalledGame game)
         => game.StoreKind switch
         {
-            "steam" => _covers.LocalPortrait(game.AppId),
+            "steam" => _covers.LocalPortrait(game.AppId), // not-prose: store kind compared by value
             ModManager.Core.Stores.EaInstallScan.StoreKind
                 => _covers.LocalPortrait(ModManager.Core.Stores.EaCover.SteamAppIdFor(game.AppId)),
             _ => null,
@@ -708,7 +703,7 @@ public sealed partial class LibraryViewModel : ObservableObject
         // recorded engine that maps to a real preset (anything but the "custom" fallback).
         var curated = KnownEngines.ByAppId(g.SteamAppId) is not null
             || (!string.IsNullOrEmpty(g.Engine)
-                && !string.Equals(g.Engine, "custom", StringComparison.OrdinalIgnoreCase)
+                && !string.Equals(g.Engine, "custom", StringComparison.OrdinalIgnoreCase) // not-prose: engine id compared by value
                 && EnginePresets.Presets.ContainsKey(g.Engine));
         if (curated) return EngineTier.EngineCurated;
         // No curated engine, but Nexus knows the game by domain — Nexus-only tooling applies.
@@ -833,7 +828,7 @@ public sealed partial class LibraryViewModel : ObservableObject
                     (target, m) => SaveOfferProbe.For(g, saveDir, m, target) is not null);
             });
         }
-        catch { return new HomePlayVerdict(HomePlayKind.OpenGameView, null, "couldn't check the launch"); }
+        catch { return new HomePlayVerdict(HomePlayKind.OpenGameView, null, "couldn't check the launch"); } // not-prose: internal reason, never shown
     }
 
     private void LaunchAndStamp(GameEntry g, HomePlayVerdict verdict)
@@ -869,7 +864,7 @@ public sealed partial class LibraryViewModel : ObservableObject
     private void PlayUnmanaged(UnmanagedGameRowViewModel? row)
     {
         if (row is null || StoreLaunch.UrlFor(row.Game) is not { } url) return;
-        try { _svc.Launch(new LaunchTarget("Play", "url", url)); }
+        try { _svc.Launch(new LaunchTarget("Play", "url", url)); } // not-prose: launch-target label and kind, persisted data
         catch { /* the store's own launcher reports its failures; the home stays quiet, as for managed rows */ }
     }
 }

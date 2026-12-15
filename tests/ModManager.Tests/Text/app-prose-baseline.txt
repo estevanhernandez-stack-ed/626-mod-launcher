@@ -25,6 +25,5 @@ src/ModManager.App/Services/SteamService.cs	5
 src/ModManager.App/Services/ThemeService.cs	1
 src/ModManager.App/Services/TrayIcon.cs	3
 src/ModManager.App/ViewModels/FrameworkRowViewModel.cs	1
-src/ModManager.App/ViewModels/LibraryViewModel.cs	28
 src/ModManager.App/ViewModels/MainViewModel.cs	216
 src/ModManager.App/ViewModels/ModRowViewModel.cs	34
