@@ -70,6 +70,18 @@ public class NexusValidateTests
     }
 
     [Fact]
+    public async Task MapValidateResponse_reads_a_non_string_name_as_not_named()
+    {
+        // A name that is not a JSON string (a number here) surfaces as "not named", never as a throw.
+        var h = new StubHandler(HttpStatusCode.OK, """{ "name": 42, "is_premium": false }""");
+
+        var user = await Validate(h);
+
+        Assert.NotNull(user);
+        Assert.Null(user!.Value.Name);
+    }
+
+    [Fact]
     public async Task MapValidateResponse_returns_null_on_a_non_object_body()
     {
         // A JSON array (or any non-object) is not a valid user — map to null, not a throw.

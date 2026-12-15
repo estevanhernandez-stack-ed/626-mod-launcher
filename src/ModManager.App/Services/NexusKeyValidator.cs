@@ -19,7 +19,7 @@ namespace ModManager.App.Services;
 internal static class NexusKeyValidator
 {
     /// <summary>The Nexus-ToS application identity sent on the validate request (mirrors the plugin).</summary>
-    internal const string ApplicationName = "626-mod-launcher";
+    internal const string ApplicationName = "626-mod-launcher"; // not-prose: the Nexus application name
 
     /// <summary>
     /// Verify a Nexus personal key and read the account identity over the shared <paramref name="http"/>,
@@ -31,16 +31,16 @@ internal static class NexusKeyValidator
     internal static async Task<(string? Name, bool IsPremium)?> ValidateAsync(
         HttpClient http, string key, string appVersion, CancellationToken ct = default)
     {
-        using var msg = new HttpRequestMessage(HttpMethod.Get, "https://api.nexusmods.com/v1/users/validate.json");
-        msg.Headers.TryAddWithoutValidation("Accept", "application/json");
-        msg.Headers.TryAddWithoutValidation("Application-Name", ApplicationName);
-        msg.Headers.TryAddWithoutValidation("Application-Version", appVersion);
-        msg.Headers.TryAddWithoutValidation("apikey", key);
+        using var msg = new HttpRequestMessage(HttpMethod.Get, "https://api.nexusmods.com/v1/users/validate.json"); // not-prose: a URL
+        msg.Headers.TryAddWithoutValidation("Accept", "application/json"); // not-prose: a request header
+        msg.Headers.TryAddWithoutValidation("Application-Name", ApplicationName); // not-prose: a request header
+        msg.Headers.TryAddWithoutValidation("Application-Version", appVersion); // not-prose: a request header
+        msg.Headers.TryAddWithoutValidation("apikey", key); // not-prose: a request header
 
         using var res = await http.SendAsync(msg, ct);
         if (res.StatusCode == HttpStatusCode.Unauthorized) return null; // bad / expired key
         if (!res.IsSuccessStatusCode)
-            throw new HttpRequestException($"Nexus request failed ({(int)res.StatusCode})");
+            throw new HttpRequestException($"Nexus request failed ({(int)res.StatusCode})"); // not-prose: English by design: this file is linked into the validate test project, which has no App table, and no caller shows the message
 
         await using var stream = await res.Content.ReadAsStreamAsync(ct);
         using var doc = await JsonDocument.ParseAsync(stream, cancellationToken: ct);
@@ -49,9 +49,10 @@ internal static class NexusKeyValidator
 
         // Empty name -> null, matching the deleted NexusRequests.Str/Z() coercion so ConnectedUser stays
         // strictly equivalent (an empty Nexus name surfaces as "not named", never as a blank string).
-        var name = root.TryGetProperty("name", out var n) && n.ValueKind == JsonValueKind.String
+        var name = root.TryGetProperty("name", out var n) // not-prose: a JSON property name
+            && n.ValueKind == JsonValueKind.String
             && n.GetString() is { Length: > 0 } s ? s : null;
-        var premium = root.TryGetProperty("is_premium", out var p) && p.ValueKind == JsonValueKind.True;
+        var premium = root.TryGetProperty("is_premium", out var p) && p.ValueKind == JsonValueKind.True; // not-prose: a JSON property name
         return (name, premium);
     }
 }

@@ -1,5 +1,6 @@
 using System.IO;
 using System.Runtime.InteropServices;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -29,7 +30,7 @@ internal sealed class TrayIcon : IDisposable
     /// safe while this is true.</summary>
     public bool IsAdded => _added;
 
-    private const string ClassName = "ModManager.App.TrayIcon";
+    private const string ClassName = "ModManager.App.TrayIcon"; // not-prose: a window class name
     private const uint WM_NULL = 0x0000;
     private const uint WM_LBUTTONUP = 0x0202;
     private const uint WM_RBUTTONUP = 0x0205;
@@ -69,10 +70,10 @@ internal sealed class TrayIcon : IDisposable
 
         _hwnd = CreateWindowExW(0, ClassName, "", 0, 0, 0, 0, 0, IntPtr.Zero, IntPtr.Zero, hInstance, IntPtr.Zero);
         if (_hwnd == IntPtr.Zero)
-            throw new InvalidOperationException($"Couldn't create the tray icon's window (error {Marshal.GetLastWin32Error()}).");
+            throw new InvalidOperationException(Loc.Format("TrayIcon_WindowFailed", Marshal.GetLastWin32Error()));
         _current = this;
 
-        _taskbarCreated = RegisterWindowMessageW("TaskbarCreated");
+        _taskbarCreated = RegisterWindowMessageW("TaskbarCreated"); // not-prose: a Windows message name
 
         if (iconPath is not null && File.Exists(iconPath))
         {
@@ -86,7 +87,7 @@ internal sealed class TrayIcon : IDisposable
         if (!Add())
         {
             Dispose();
-            throw new InvalidOperationException("Couldn't add the launcher's icon to the notification area.");
+            throw new InvalidOperationException(Loc.Get("TrayIcon_AddFailed"));
         }
     }
 
@@ -142,9 +143,9 @@ internal sealed class TrayIcon : IDisposable
         if (menu == IntPtr.Zero) return;
         try
         {
-            AppendMenuW(menu, MF_STRING, (UIntPtr)IdOpen, "Open 626 Mod Launcher");
+            AppendMenuW(menu, MF_STRING, (UIntPtr)IdOpen, Loc.Get("TrayIcon_Open"));
             AppendMenuW(menu, MF_SEPARATOR, UIntPtr.Zero, null);
-            AppendMenuW(menu, MF_STRING, (UIntPtr)IdQuit, "Quit");
+            AppendMenuW(menu, MF_STRING, (UIntPtr)IdQuit, Loc.Get("TrayIcon_Quit"));
             SetMenuDefaultItem(menu, IdOpen, 0);
 
             GetCursorPos(out var pt);
@@ -228,61 +229,61 @@ internal sealed class TrayIcon : IDisposable
     [StructLayout(LayoutKind.Sequential)]
     private struct POINT { public int X; public int Y; }
 
-    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] // not-prose: a library name
     private static extern IntPtr GetModuleHandleW(string? lpModuleName);
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] // not-prose: a library name
     private static extern ushort RegisterClassExW(ref WNDCLASSEXW wc);
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] // not-prose: a library name
     private static extern IntPtr CreateWindowExW(uint exStyle, string className, string windowName, uint style,
         int x, int y, int width, int height, IntPtr parent, IntPtr menu, IntPtr hInstance, IntPtr param);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool DestroyWindow(IntPtr hwnd);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern IntPtr DefWindowProcW(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] // not-prose: a library name
     private static extern uint RegisterWindowMessageW(string message);
 
-    [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("shell32.dll", CharSet = CharSet.Unicode)] // not-prose: a library name
     private static extern bool Shell_NotifyIconW(uint message, ref NOTIFYICONDATAW data);
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, SetLastError = true)] // not-prose: a library name
     private static extern IntPtr LoadImageW(IntPtr hInst, string name, uint type, int cx, int cy, uint load);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern IntPtr LoadIconW(IntPtr hInstance, IntPtr iconName);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool DestroyIcon(IntPtr hIcon);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern int GetSystemMetrics(int index);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern IntPtr CreatePopupMenu();
 
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] // not-prose: a library name
     private static extern bool AppendMenuW(IntPtr menu, uint flags, UIntPtr id, string? text);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool SetMenuDefaultItem(IntPtr menu, uint item, uint byPosition);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool DestroyMenu(IntPtr menu);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern uint TrackPopupMenuEx(IntPtr menu, uint flags, int x, int y, IntPtr hwnd, IntPtr tpm);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool GetCursorPos(out POINT pt);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool SetForegroundWindow(IntPtr hwnd);
 
-    [DllImport("user32.dll")]
+    [DllImport("user32.dll")] // not-prose: a library name
     private static extern bool PostMessageW(IntPtr hwnd, uint msg, IntPtr wParam, IntPtr lParam);
 }

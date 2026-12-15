@@ -91,6 +91,41 @@ public class SettingsHasNoEnglishTests
             + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
     }
 
+    /// <summary>
+    /// The services L5 converted, and the README renderer. The strict scan runs on these files. The rest of Services holds
+    /// identifiers, keys and file names, and <c>AppProseFenceTests</c> holds the whole folder at its empty baseline.
+    /// </summary>
+    [Theory]
+    [InlineData("Services/AgentToolService")]
+    [InlineData("Services/EaLibrary")]
+    [InlineData("Services/GameDefinitionResolver")]
+    [InlineData("Services/LaunchVerifier")]
+    [InlineData("Services/LauncherService")]
+    [InlineData("Services/LibraryCheckService")]
+    [InlineData("Services/ModNameIndexSource")]
+    [InlineData("Services/ModSites")]
+    [InlineData("Services/NexusKeyValidator")]
+    [InlineData("Services/NexusOAuthService")]
+    [InlineData("Services/NexusUpdatePoll")]
+    [InlineData("Services/PluginFeedSource")]
+    [InlineData("Services/PluginHost")]
+    [InlineData("Services/PluginsTxtWriteCheck")]
+    [InlineData("Services/RegistrationRepairService")]
+    [InlineData("Services/SaveEditorService")]
+    [InlineData("Services/SaveLocator")]
+    [InlineData("Services/SaveWriteRiskPrompt")]
+    [InlineData("Services/SteamService")]
+    [InlineData("Services/ThemeService")]
+    [InlineData("Services/TrayIcon")]
+    [InlineData("ReadmeRenderer")]
+    public void The_converted_services_hold_no_unkeyed_literal(string file)
+    {
+        var left = AppCodeScanner.Unkeyed(File.ReadAllText(App(file + ".cs")));
+        Assert.True(left.Count == 0,
+            $"{left.Count} unkeyed literal(s) in {file}.cs:\n"
+            + string.Join("\n", left.Select(l => $"  line {l.Line}: \"{l.Literal}\"")));
+    }
+
     [Theory, MemberData(nameof(Surfaces))]
     public void The_surfaces_XAML_holds_only_its_kept_prose_literals(string surface, int keptXaml)
         => Assert.Equal(keptXaml, XamlProseScanner.CountAll(File.ReadAllText(App(surface + ".xaml"))));

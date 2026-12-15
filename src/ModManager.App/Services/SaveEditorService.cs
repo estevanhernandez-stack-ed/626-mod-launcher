@@ -1,6 +1,7 @@
 using ModManager.Core;
 using ModManager.Core.SaveEditor.FromSoft;
 using ModManager.Core.Text;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -25,7 +26,7 @@ public sealed class SaveEditorService
         int slotIndex, CharacterSlot beforeEdit, CharacterEdit edit)
     {
         // Auto-label so the snapshot is self-explanatory in the Snapshots list.
-        var label = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"before-edit: {beforeEdit.Name} — {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+        var label = string.Create(System.Globalization.CultureInfo.InvariantCulture, $"before-edit: {beforeEdit.Name} — {DateTime.Now:yyyy-MM-dd HH:mm:ss}"); // not-prose: a snapshot label stored on disk, English by design
 
         SaveSnapshot snap;
         try
@@ -36,7 +37,7 @@ public sealed class SaveEditorService
         catch (Exception e)
         {
             throw new InvalidOperationException(
-                $"Couldn't snapshot the save before editing ({CoreTextArg.MessageOf(e)}). Edit was NOT applied.", e);
+                Loc.Format("SaveEditor_SnapshotFailed", CoreTextArg.MessageOf(e)), e);
         }
 
         try
@@ -47,7 +48,7 @@ public sealed class SaveEditorService
         {
             // The snapshot is still on disk — point the user at it.
             throw new InvalidOperationException(
-                $"Edit failed ({CoreTextArg.MessageOf(e)}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.", e);
+                Loc.Format("SaveEditor_EditFailed", CoreTextArg.MessageOf(e)), e);
         }
 
         return snap;

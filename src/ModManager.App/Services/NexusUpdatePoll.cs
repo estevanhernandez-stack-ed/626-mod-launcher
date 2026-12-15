@@ -34,8 +34,8 @@ public sealed class NexusUpdatePoll
 
     private static string StampPath(string gameId) => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "ModManagerBuilder",
-        $"last-nexus-poll-{Sanitize(gameId)}.txt");
+        "ModManagerBuilder", // not-prose: a folder name
+        $"last-nexus-poll-{Sanitize(gameId)}.txt"); // not-prose: a file name
 
     // Game ids are slugs already, but keep the stamp filename safe regardless of what's in the id.
     private static string Sanitize(string id)
@@ -131,7 +131,7 @@ public sealed class NexusUpdatePoll
         catch (Exception ex)
         {
             // Comfort, not load-bearing — never surface a crash from the auto-check.
-            AppDiagnostics.Log("nexus-auto-check", ex);
+            AppDiagnostics.Log("nexus-auto-check", ex); // not-prose: a log source tag
             return false;
         }
     }

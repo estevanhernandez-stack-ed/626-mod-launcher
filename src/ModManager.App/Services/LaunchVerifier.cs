@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using ModManager.Core;
 using ModManager.Core.LooseMods;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -55,9 +56,9 @@ public sealed class LaunchVerifier
 #if DEBUG
             // Smoke-test switch, debug builds only (Store and Release never compile this read; check-store-seal.ps1 fails
             // if the variable name reaches the Store build). See docs/smoke-tests/pending.md, "Getting a did-not-run launch".
-            outcomes = LaunchVerification.Forced(outcomes, Environment.GetEnvironmentVariable("MODMANAGER_TEST_LOADER_VERDICT"));
+            outcomes = LaunchVerification.Forced(outcomes, Environment.GetEnvironmentVariable("MODMANAGER_TEST_LOADER_VERDICT")); // not-prose: an environment variable name
 #endif
-            return (LaunchVerification.Summarize(ctx.Game.GameName ?? "The game", outcomes), outcomes);
+            return (LaunchVerification.Summarize(ctx.Game.GameName ?? Loc.Get("LaunchVerify_TheGame"), outcomes), outcomes);
         }
         catch (OperationCanceledException) { return none; }
         catch { return none; }   // diagnosis is a nicety; it never breaks a launch
@@ -140,7 +141,7 @@ public sealed class LaunchVerifier
         var playFolder = LooseRootListing.PlayFolder(ctx.GameRoot);
         if (playFolder is not null)
         {
-            foreach (var mod in LooseRootListing.Enabled(playFolder).Where(m => m.Kind == "loader"))
+            foreach (var mod in LooseRootListing.Enabled(playFolder).Where(m => m.Kind == "loader")) // not-prose: a mod kind id
             {
                 var file = mod.Entries.FirstOrDefault();
                 if (string.IsNullOrEmpty(file)) continue;
@@ -186,7 +187,7 @@ public sealed class LaunchVerifier
         foreach (var loc in ctx.Game.ModLocations ?? Array.Empty<ModLocation>())
         {
             var first = (loc.Path ?? "").Replace('\\', '/').TrimStart('/').Split('/').FirstOrDefault();
-            if (!string.IsNullOrEmpty(first) && !first.Equals("Content", StringComparison.OrdinalIgnoreCase))
+            if (!string.IsNullOrEmpty(first) && !first.Equals("Content", StringComparison.OrdinalIgnoreCase)) // not-prose: a folder name
                 yield return Path.Combine(ctx.GameRoot, first);
         }
         yield return ctx.GameRoot;

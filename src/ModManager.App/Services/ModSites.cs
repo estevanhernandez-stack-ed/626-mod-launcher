@@ -12,15 +12,15 @@ public static class ModSites
 {
     public static readonly IReadOnlyList<ModSite> All = new[]
     {
-        new ModSite("nexus", "Nexus Mods", "nexusmods.com"),
-        new ModSite("curseforge", "CurseForge", "curseforge.com"),
+        new ModSite("nexus", "Nexus Mods", "nexusmods.com"), // not-prose: site id, product name (stays English), domain
+        new ModSite("curseforge", "CurseForge", "curseforge.com"), // not-prose: site id, product name (stays English), domain
     };
 
     public static string? SearchUrl(string key, string gameName)
     {
         var site = All.FirstOrDefault(s => s.Key == key);
         if (site is null) return null;
-        var q = Uri.EscapeDataString($"{gameName} mods site:{site.Domain}");
-        return $"https://duckduckgo.com/?q={q}";
+        var q = Uri.EscapeDataString($"{gameName} mods site:{site.Domain}"); // not-prose: a search query
+        return $"https://duckduckgo.com/?q={q}"; // not-prose: a URL
     }
 }

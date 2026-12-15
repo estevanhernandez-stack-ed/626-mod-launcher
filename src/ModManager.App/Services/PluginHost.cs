@@ -32,7 +32,7 @@ public static class PluginHost
     /// <c>%LOCALAPPDATA%\ModManagerBuilder\</c> (matches <c>RemoteManifestSource</c> / <c>AppDiagnostics</c>).</summary>
     public static string PluginsDir { get; } = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "ModManagerBuilder", "plugins");
+        "ModManagerBuilder", "plugins"); // not-prose: folder names
 
     /// <summary>Load every plugin recorded in <c>installed-plugins.json</c>. Loads exactly the
     /// <c>&lt;id&gt;.dll</c> files the feed installer wrote — any other dll in the directory (e.g. a
@@ -44,15 +44,15 @@ public static class PluginHost
     public static void LoadAll(ModSourceRegistry registry, HttpClient httpClient, NexusService nexus, string appVersion)
     {
         if (!Directory.Exists(PluginsDir)) return;
-        var recordPath = Path.Combine(PluginsDir, "installed-plugins.json");
+        var recordPath = Path.Combine(PluginsDir, "installed-plugins.json"); // not-prose: a file name
         var recorded = InstalledPluginsStore.Read(recordPath);
         if (recorded.Count == 0) return;
         foreach (var id in recorded.Keys)
         {
-            var dll = Path.Combine(PluginsDir, $"{id}.dll");
+            var dll = Path.Combine(PluginsDir, $"{id}.dll"); // not-prose: a file name
             if (!File.Exists(dll))
             {
-                AppDiagnostics.Log("plugin-host", new FileNotFoundException($"Recorded plugin dll not found: {dll}"));
+                AppDiagnostics.Log("plugin-host", new FileNotFoundException($"Recorded plugin dll not found: {dll}")); // not-prose: a log line, never shown
                 continue;
             }
             LoadOne(dll, registry, httpClient, nexus, appVersion);
@@ -66,7 +66,7 @@ public static class PluginHost
     {
         try
         {
-            var sig = dllPath + ".sig";
+            var sig = dllPath + ".sig"; // not-prose: a file extension
             if (!File.Exists(sig)) return false;
             var assemblyBytes = File.ReadAllBytes(dllPath);
             var signatureBytes = File.ReadAllBytes(sig);
@@ -76,7 +76,7 @@ public static class PluginHost
         }
         catch (Exception ex)
         {
-            AppDiagnostics.Log("plugin-host", ex);
+            AppDiagnostics.Log("plugin-host", ex); // not-prose: a log source tag
             return false;
         }
     }
@@ -85,7 +85,7 @@ public static class PluginHost
         byte[] assemblyBytes, ModSourceRegistry registry, HttpClient httpClient, NexusService nexus, string appVersion)
     {
         // Collectible context so a future reload/unload path can drop the assembly cleanly.
-        var alc = new AssemblyLoadContext(name: "ModManagerPlugin", isCollectible: true);
+        var alc = new AssemblyLoadContext(name: "ModManagerPlugin", isCollectible: true); // not-prose: a load-context id
         using var stream = new MemoryStream(assemblyBytes);
         var assembly = alc.LoadFromStream(stream);
 

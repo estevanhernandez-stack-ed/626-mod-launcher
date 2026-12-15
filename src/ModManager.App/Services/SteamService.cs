@@ -14,7 +14,7 @@ namespace ModManager.App.Services;
 /// </summary>
 public sealed class SteamService : IStoreLibrary
 {
-    public string StoreKind => "steam";
+    public string StoreKind => "steam"; // not-prose: a registry path, value name, file name, process name, store kind id or URL
 
     /// <summary>
     /// The 64-bit SteamID of the currently signed-in Steam user, or null if Steam isn't installed
@@ -28,8 +28,8 @@ public sealed class SteamService : IStoreLibrary
     {
         try
         {
-            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess");
-            if (k?.GetValue("ActiveUser") is int u && u > 0)
+            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
+            if (k?.GetValue("ActiveUser") is int u && u > 0) // not-prose: a registry path, value name, file name, process name, store kind id or URL
                 return (76561197960265728L + u).ToString();
         }
         catch { /* no Steam / not signed in / registry unreadable */ }
@@ -41,7 +41,7 @@ public sealed class SteamService : IStoreLibrary
     /// closed.</summary>
     public bool IsRunning()
     {
-        try { return Process.GetProcessesByName("steam").Length > 0; }
+        try { return Process.GetProcessesByName("steam").Length > 0; } // not-prose: a registry path, value name, file name, process name, store kind id or URL
         catch { return false; }
     }
 
@@ -51,8 +51,8 @@ public sealed class SteamService : IStoreLibrary
     {
         try
         {
-            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess");
-            return k?.GetValue("ActiveUser") is int u ? u : 0;
+            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
+            return k?.GetValue("ActiveUser") is int u ? u : 0; // not-prose: a registry path, value name, file name, process name, store kind id or URL
         }
         catch { return 0; }
     }
@@ -61,13 +61,13 @@ public sealed class SteamService : IStoreLibrary
     public SteamState State()
     {
         int[] clients;
-        try { clients = Process.GetProcessesByName("steam").Select(p => p.Id).ToArray(); }
+        try { clients = Process.GetProcessesByName("steam").Select(p => p.Id).ToArray(); } // not-prose: a registry path, value name, file name, process name, store kind id or URL
         catch { clients = Array.Empty<int>(); }
         var pid = 0;
         try
         {
-            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess");
-            if (k?.GetValue("pid") is int p) pid = p;
+            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam\ActiveProcess"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
+            if (k?.GetValue("pid") is int p) pid = p; // not-prose: a registry path, value name, file name, process name, store kind id or URL
         }
         catch { }
         return new SteamState(clients, pid, ActiveUser());
@@ -89,7 +89,7 @@ public sealed class SteamService : IStoreLibrary
         if (IsReady()) return true;
         if (!IsRunning())
         {
-            try { Process.Start(new ProcessStartInfo("steam://open/main") { UseShellExecute = true }); }
+            try { Process.Start(new ProcessStartInfo("steam://open/main") { UseShellExecute = true }); } // not-prose: a registry path, value name, file name, process name, store kind id or URL
             catch { return false; }
         }
         return SteamReadiness.WaitForFreshSignIn(State, timeout, Thread.Sleep, () => DateTime.UtcNow);
@@ -104,10 +104,10 @@ public sealed class SteamService : IStoreLibrary
         var seen = new HashSet<string>();
         foreach (var lib in Libraries(steam))
         {
-            var steamapps = Path.Combine(lib, "steamapps");
+            var steamapps = Path.Combine(lib, "steamapps"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
             if (!Directory.Exists(steamapps)) continue;
             string[] manifests;
-            try { manifests = Directory.GetFiles(steamapps, "appmanifest_*.acf"); }
+            try { manifests = Directory.GetFiles(steamapps, "appmanifest_*.acf"); } // not-prose: a registry path, value name, file name, process name, store kind id or URL
             catch { continue; }
             foreach (var acf in manifests)
             {
@@ -117,9 +117,9 @@ public sealed class SteamService : IStoreLibrary
                     if (m.AppId is null || string.IsNullOrEmpty(m.Name) || string.IsNullOrEmpty(m.InstallDir)) continue;
                     if (!SteamInstallState.IsFullyInstalled(m.StateFlags)) continue; // skip mid-download; a fully-installed copy in another library still wins (filter precedes seen.Add)
                     if (!seen.Add(m.AppId)) continue;
-                    var full = Path.Combine(steamapps, "common", m.InstallDir);
+                    var full = Path.Combine(steamapps, "common", m.InstallDir); // not-prose: a registry path, value name, file name, process name, store kind id or URL
                     if (Directory.Exists(full))
-                        games.Add(new InstalledGame("steam", m.AppId, m.Name!, full) { BuildId = m.BuildId, LastPlayed = m.LastPlayed });
+                        games.Add(new InstalledGame("steam", m.AppId, m.Name!, full) { BuildId = m.BuildId, LastPlayed = m.LastPlayed }); // not-prose: a registry path, value name, file name, process name, store kind id or URL
                 }
                 catch { /* skip a malformed manifest */ }
             }
@@ -134,7 +134,7 @@ public sealed class SteamService : IStoreLibrary
         if (string.IsNullOrEmpty(appId)) return null;
         var steam = FindSteamPath();
         if (steam is null) return null;
-        var dir = Path.Combine(steam, "appcache", "librarycache", appId);
+        var dir = Path.Combine(steam, "appcache", "librarycache", appId); // not-prose: a registry path, value name, file name, process name, store kind id or URL
         if (!Directory.Exists(dir)) return null;
         try { return SteamArt.PickCover(Directory.GetFiles(dir), shape); }
         catch { return null; }
@@ -144,14 +144,14 @@ public sealed class SteamService : IStoreLibrary
     {
         try
         {
-            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam");
-            if (k?.GetValue("SteamPath") is string p && Directory.Exists(p)) return p;
+            using var k = Win32Registry.CurrentUser.OpenSubKey(@"Software\Valve\Steam"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
+            if (k?.GetValue("SteamPath") is string p && Directory.Exists(p)) return p; // not-prose: a registry path, value name, file name, process name, store kind id or URL
         }
         catch { /* fall through */ }
         try
         {
-            using var k = Win32Registry.LocalMachine.OpenSubKey(@"SOFTWARE\WOW6432Node\Valve\Steam");
-            if (k?.GetValue("InstallPath") is string p && Directory.Exists(p)) return p;
+            using var k = Win32Registry.LocalMachine.OpenSubKey(@"SOFTWARE\WOW6432Node\Valve\Steam"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
+            if (k?.GetValue("InstallPath") is string p && Directory.Exists(p)) return p; // not-prose: a registry path, value name, file name, process name, store kind id or URL
         }
         catch { /* none */ }
         return null;
@@ -160,7 +160,7 @@ public sealed class SteamService : IStoreLibrary
     private static IReadOnlyList<string> Libraries(string steam)
     {
         var libs = new List<string> { steam }; // the main Steam dir is itself a library
-        var vdf = Path.Combine(steam, "steamapps", "libraryfolders.vdf");
+        var vdf = Path.Combine(steam, "steamapps", "libraryfolders.vdf"); // not-prose: a registry path, value name, file name, process name, store kind id or URL
         try { if (File.Exists(vdf)) libs.AddRange(SteamParse.ParseLibraryFolders(File.ReadAllText(vdf))); }
         catch { /* main dir only */ }
         return libs.Distinct(StringComparer.OrdinalIgnoreCase).ToList();

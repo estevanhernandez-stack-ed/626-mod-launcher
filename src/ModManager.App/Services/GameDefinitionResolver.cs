@@ -1,5 +1,6 @@
 using System.IO;
 using ModManager.Core;
+using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
@@ -42,7 +43,7 @@ public sealed class GameDefinitionResolver
 
         // GameRoot: a browsed folder wins; else Steam-detect by matching the app id against installed games.
         var gameRoot = !string.IsNullOrEmpty(browsedGameRoot) ? browsedGameRoot : SteamInstallDir(d.SteamAppId);
-        checks.Add(Check("Install folder", gameRoot, DirExists(gameRoot)));
+        checks.Add(Check(Loc.Get("GameDef_InstallFolder"), gameRoot, DirExists(gameRoot)));
 
         // Mod folder: GameRoot + (the draft's modPath or the engine preset's ModPath default).
         var modRel = !string.IsNullOrEmpty(d.ModPath)
@@ -51,19 +52,19 @@ public sealed class GameDefinitionResolver
         var modFolder = (gameRoot is not null && !string.IsNullOrEmpty(modRel))
             ? Path.Combine(gameRoot, modRel.Replace('/', Path.DirectorySeparatorChar))
             : null;
-        checks.Add(Check("Mod folder", modFolder, DirExists(modFolder)));
+        checks.Add(Check(Loc.Get("GameDef_ModFolder"), modFolder, DirExists(modFolder)));
 
         // Save dir: reuse the existing save-resolution entry point (Ludusavi by app id, then heuristics);
         // fall back to expanding the saveRoot enum + subpath when that finds nothing.
         var saveDir = await SaveLocator.DetectAsync(_ludu, d.Name ?? "", d.Engine, gameRoot, d.SteamAppId, _steam.CurrentUserId64());
         saveDir ??= ExpandSaveRoot(d.SaveRoot, d.SaveSubPath, gameRoot);
-        checks.Add(Check("Save folder", saveDir, DirExists(saveDir)));
+        checks.Add(Check(Loc.Get("GameDef_SaveFolder"), saveDir, DirExists(saveDir)));
 
         // Required launcher, resolved under GameRoot.
         var launcher = (gameRoot is not null && !string.IsNullOrEmpty(d.RequiredLauncher))
             ? Path.Combine(gameRoot, d.RequiredLauncher.Replace('/', Path.DirectorySeparatorChar))
             : null;
-        if (launcher is not null) checks.Add(Check("Required launcher", launcher, FileExists(launcher)));
+        if (launcher is not null) checks.Add(Check(Loc.Get("GameDef_RequiredLauncher"), launcher, FileExists(launcher)));
 
         return new ResolvedProfile(gameRoot, modFolder, saveDir, launcher, checks);
     }
@@ -79,7 +80,7 @@ public sealed class GameDefinitionResolver
 
     private static ResolvedField Check(string label, string? path, bool exists) =>
         new(label, path, path is null ? ResolveStatus.Missing : exists ? ResolveStatus.Pass : ResolveStatus.Warn,
-            path is null ? "not resolved" : exists ? null : "not found on disk yet");
+            path is null ? Loc.Get("GameDef_NotResolved") : exists ? null : Loc.Get("GameDef_NotFoundYet"));
 
     private static bool DirExists(string? path)
     {
@@ -104,11 +105,11 @@ public sealed class GameDefinitionResolver
         var rel = sub.Replace('/', Path.DirectorySeparatorChar);
         string? baseDir = root switch
         {
-            "DocumentsMyGames" => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games"),
-            "AppData" => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-            "LocalAppData" => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "GameInstall" => gameRoot,
-            "SteamUserData" => null, // no reliable resolver here; Ludusavi covers these games
+            "DocumentsMyGames" => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "My Games"), // not-prose: saveRoot enum and a folder name
+            "AppData" => Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), // not-prose: saveRoot enum
+            "LocalAppData" => Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), // not-prose: saveRoot enum
+            "GameInstall" => gameRoot, // not-prose: saveRoot enum
+            "SteamUserData" => null, // not-prose: saveRoot enum; no reliable resolver here; Ludusavi covers these games
             _ => null,
         };
         return string.IsNullOrEmpty(baseDir) ? null : Path.Combine(baseDir, rel);

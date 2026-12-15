@@ -3483,4 +3483,169 @@
   <data name="MainVm_ConfigSaveFailed" xml:space="preserve">
     <value>Couldn't save {0}: {1}</value>
   </data>
+  <data name="NexusOAuth_NotConfigured" xml:space="preserve">
+    <value>Secure sign-in is being finalized with Nexus. Try again shortly.</value>
+  </data>
+  <data name="NexusOAuth_StateMismatch" xml:space="preserve">
+    <value>Sign-in could not be verified (state mismatch). Please try again.</value>
+  </data>
+  <data name="NexusOAuth_Cancelled" xml:space="preserve">
+    <value>Sign-in was cancelled.</value>
+  </data>
+  <data name="NexusOAuth_ExchangeFailed" xml:space="preserve">
+    <value>Could not complete sign-in with Nexus.</value>
+  </data>
+  <data name="NexusOAuth_TimedOut" xml:space="preserve">
+    <value>Sign-in timed out.</value>
+  </data>
+  <data name="NexusOAuth_NoPort" xml:space="preserve">
+    <value>Could not bind a loopback callback port.</value>
+  </data>
+  <data name="AgentTool_NotBundled" xml:space="preserve">
+    <value>This build of 626 doesn't include the agent tool.</value>
+  </data>
+  <data name="AgentTool_CmdCannotStart" xml:space="preserve">
+    <value>626 can't set up the agent tool for this Windows account. The account's folder name has an &amp; or ^ (or brackets with no space), and Claude can't start a program from a folder named that way.</value>
+  </data>
+  <data name="AgentTool_LauncherUnwritable" xml:space="preserve">
+    <value>626 couldn't write the launcher: a data folder's path has characters it can't put in one yet.</value>
+  </data>
+  <data name="AgentTool_SetUp" xml:space="preserve">
+    <value>The agent tool is set up. Add it to Claude with the command below.</value>
+  </data>
+  <data name="AgentTool_Removed" xml:space="preserve">
+    <value>The agent tool is removed. Claude still lists {0} until you remove it there: claude mcp remove --scope user {1}.</value>
+  </data>
+  <data name="AgentTool_RemovedOneHeld" xml:space="preserve">
+    <value>The agent tool is removed. One copy is still open in a Claude session and goes the next time you set up or remove. Claude still lists {0} until you remove it there: claude mcp remove --scope user {1}.</value>
+  </data>
+  <data name="GameDef_InstallFolder" xml:space="preserve">
+    <value>Install folder</value>
+  </data>
+  <data name="GameDef_ModFolder" xml:space="preserve">
+    <value>Mod folder</value>
+  </data>
+  <data name="GameDef_SaveFolder" xml:space="preserve">
+    <value>Save folder</value>
+  </data>
+  <data name="GameDef_RequiredLauncher" xml:space="preserve">
+    <value>Required launcher</value>
+  </data>
+  <data name="GameDef_NotResolved" xml:space="preserve">
+    <value>not resolved</value>
+  </data>
+  <data name="GameDef_NotFoundYet" xml:space="preserve">
+    <value>not found on disk yet</value>
+  </data>
+  <data name="LaunchVerify_TheGame" xml:space="preserve">
+    <value>The game</value>
+  </data>
+  <data name="LibraryCheck_CannotFixMissing" xml:space="preserve">
+    <value>626 can't fix a missing folder. Use Remove from 626 if the game is gone for good.</value>
+  </data>
+  <data name="LibraryCheck_GameGone" xml:space="preserve">
+    <value>That game isn't in your library any more.</value>
+  </data>
+  <data name="LibraryCheck_GameRunning" xml:space="preserve">
+    <value>{0} is running. Close it, then try again.</value>
+  </data>
+  <data name="LibraryCheck_CannotMoveHere" xml:space="preserve">
+    <value>626 can't move games from here yet. Use Game setup.</value>
+  </data>
+  <data name="LibraryCheck_Busy" xml:space="preserve">
+    <value>Something else is still running. Give it a moment, then try again.</value>
+  </data>
+  <data name="LibraryCheck_FolderBack" xml:space="preserve">
+    <value>{0}'s folder is back where it was, so there is nothing to move.</value>
+  </data>
+  <data name="LibraryCheck_NewFolderGone" xml:space="preserve">
+    <value>626 can't find {0} at {1} any more.</value>
+  </data>
+  <data name="LibraryCheck_MoveDidNotHappen" xml:space="preserve">
+    <value>The move didn't happen. The status line says why.</value>
+  </data>
+  <data name="LibraryCheck_NothingToChange" xml:space="preserve">
+    <value>Nothing needed changing.</value>
+  </data>
+  <data name="LibraryCheck_ApplyFailed" xml:space="preserve">
+    <value>Couldn't apply that fix, so nothing was changed</value>
+  </data>
+  <data name="PluginFeed_AlreadyRunning" xml:space="preserve">
+    <value>already running</value>
+  </data>
+  <data name="PluginFeed_NotConnected" xml:space="preserve">
+    <value>not connected</value>
+  </data>
+  <data name="PluginFeed_UpdatesOff" xml:space="preserve">
+    <value>keep-plugins-updated is off</value>
+  </data>
+  <data name="PluginFeed_Debounce" xml:space="preserve">
+    <value>debounce active</value>
+  </data>
+  <data name="PluginFeed_LoadFailed" xml:space="preserve">
+    <value>plugin installed but failed to load</value>
+  </data>
+  <data name="PluginFeed_Unverified" xml:space="preserve">
+    <value>couldn't reach or verify the plugin feed</value>
+  </data>
+  <data name="PluginFeed_NeedsLauncher" xml:space="preserve">
+    <value>this plugin needs launcher v{0} — update the launcher</value>
+  </data>
+  <data name="PluginFeed_Unreachable" xml:space="preserve">
+    <value>couldn't reach the plugin feed</value>
+  </data>
+  <data name="PluginFeed_TimedOut" xml:space="preserve">
+    <value>plugin feed request timed out</value>
+  </data>
+  <data name="PluginFeed_FetchFailed" xml:space="preserve">
+    <value>plugin fetch failed</value>
+  </data>
+  <data name="PluginsTxt_Redirected" xml:space="preserve">
+    <value>626's change to Plugins.txt landed in the Store app's private copy, so the game won't see it.</value>
+  </data>
+  <data name="RegistrationRepair_MoveFailed" xml:space="preserve">
+    <value>The launcher data could not be moved.</value>
+  </data>
+  <data name="RegistrationRepair_SaveFailed" xml:space="preserve">
+    <value>Couldn't save your settings, so nothing was changed</value>
+  </data>
+  <data name="SaveEditor_SnapshotFailed" xml:space="preserve">
+    <value>Couldn't snapshot the save before editing ({0}). Edit was NOT applied.</value>
+  </data>
+  <data name="SaveEditor_EditFailed" xml:space="preserve">
+    <value>Edit failed ({0}). Your save is still intact, and a pre-edit snapshot is in the Snapshots list.</value>
+  </data>
+  <data name="SaveWriteRisk_Body" xml:space="preserve">
+    <value>This game carries a ban risk, and its publisher's rules can treat a modified save as a reason to ban an account. The launcher snapshots the save first, so you can put it back. It can't tell you whether an edited save is safe to take online, and it won't guess.</value>
+  </data>
+  <data name="SaveWriteRisk_Cloud" xml:space="preserve">
+    <value>If your saves sync to the cloud, the edited one syncs too.</value>
+  </data>
+  <data name="SaveWriteRisk_DontAsk" xml:space="preserve">
+    <value>Don't ask again for this game's saves</value>
+  </data>
+  <data name="SaveWriteRisk_Title" xml:space="preserve">
+    <value>Write to a save on {0}?</value>
+  </data>
+  <data name="SaveWriteRisk_Write" xml:space="preserve">
+    <value>Write the save</value>
+  </data>
+  <data name="SaveWriteRisk_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Theme_JsonIncomplete" xml:space="preserve">
+    <value>That JSON isn't a complete theme — it's missing required color fields.</value>
+  </data>
+  <data name="TrayIcon_WindowFailed" xml:space="preserve">
+    <value>Couldn't create the tray icon's window (error {0}).</value>
+  </data>
+  <data name="TrayIcon_AddFailed" xml:space="preserve">
+    <value>Couldn't add the launcher's icon to the notification area.</value>
+  </data>
+  <data name="TrayIcon_Open" xml:space="preserve">
+    <value>Open 626 Mod Launcher</value>
+  </data>
+  <data name="TrayIcon_Quit" xml:space="preserve">
+    <value>Quit</value>
+  </data>
 </root>
