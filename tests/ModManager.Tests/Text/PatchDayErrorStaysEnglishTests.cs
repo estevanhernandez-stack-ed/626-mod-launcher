@@ -79,7 +79,7 @@ public class PatchDayErrorStaysEnglishTests : IDisposable
             stored = JsonSerializer.Deserialize<PatchDayRecord>(json, Opts)!;
 
             // The strip reads the key in the UI language.
-            Assert.EndsWith("[Couldn't save a restore point: [" + ResetEnglish + "].]", Detail(stored));
+            Assert.EndsWith("[Couldn't save a restore point: [" + ResetEnglish + "].]]", Detail(stored));
         }
 
         // Back in invariant: today's English, byte for byte.
@@ -93,7 +93,7 @@ public class PatchDayErrorStaysEnglishTests : IDisposable
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var rec = Rec() with { RestorePointError = "disk full" };
-        Assert.EndsWith("[Couldn't save a restore point: disk full.]", Detail(rec));
+        Assert.EndsWith("[Couldn't save a restore point: disk full.]]", Detail(rec));
     }
 
     [Fact]

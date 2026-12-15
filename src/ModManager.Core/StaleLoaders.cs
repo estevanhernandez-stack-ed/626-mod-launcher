@@ -39,7 +39,7 @@ public sealed record StaleLoaderReport(string? GameExePath, DateTime GameExeUtc,
     /// <summary>The chip's text, or null when there is nothing to say: no stale loader, or already marked
     /// checked against this executable.</summary>
     public string? Summary(DateTime? checkedExeUtc)
-        => Loaders.Count == 0 || CheckedAgainst(checkedExeUtc) ? null : string.Join(" ", Sentences);
+        => Loaders.Count == 0 || CheckedAgainst(checkedExeUtc) ? null : CoreText.Sentences([.. Sentences]);
 
     private static string Day(DateTime utc)
         => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);

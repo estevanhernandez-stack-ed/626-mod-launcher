@@ -170,7 +170,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         Assert.Equal("[CurseForge request failed (403)]", e.Message);
         Assert.Equal("CurseForge_RequestFailed", Assert.IsAssignableFrom<ICoreText>(e).TextKey);
         Assert.Equal(System.Net.HttpStatusCode.Forbidden, e.StatusCode);
-        Assert.Equal("[CurseForge request failed (403)]. [If it keeps happening, try again after a Refresh.]", ErrorRemedy.Describe(e));
+        Assert.Equal("[[CurseForge request failed (403)]. [If it keeps happening, try again after a Refresh.]]", ErrorRemedy.Describe(e));
         Assert.Equal("CurseForge request failed (403). If it keeps happening, try again after a Refresh.", ErrorRemedy.DescribeEnglish(e));
         Assert.Equal("CurseForge request failed (403)", CoreTextLog.English(e));
     }

@@ -60,10 +60,10 @@ public static class GameDefinitionImport
         if (string.IsNullOrWhiteSpace(d.Name)) errors.Add(CoreText.Format("GameDefinition_MissingField", "name"));
         if (string.IsNullOrWhiteSpace(d.Engine)) errors.Add(CoreText.Format("GameDefinition_MissingField", "engine"));
         else if (!EnginePresets.Presets.ContainsKey(d.Engine))
-            errors.Add(CoreText.Format("GameDefinition_UnknownEngine", d.Engine, string.Join(", ", EnginePresets.Presets.Keys)));
+            errors.Add(CoreText.Format("GameDefinition_UnknownEngine", d.Engine, CoreText.List(EnginePresets.Presets.Keys, ListKind.Plain)));
         if (string.IsNullOrWhiteSpace(d.SaveRoot)) errors.Add(CoreText.Format("GameDefinition_MissingField", "saveRoot"));
         else if (!SaveRoots.Contains(d.SaveRoot))
-            errors.Add(CoreText.Format("GameDefinition_UnknownSaveRoot", d.SaveRoot, string.Join(", ", SaveRoots)));
+            errors.Add(CoreText.Format("GameDefinition_UnknownSaveRoot", d.SaveRoot, CoreText.List(SaveRoots, ListKind.Plain)));
         if (string.IsNullOrWhiteSpace(d.SaveSubPath)) errors.Add(CoreText.Format("GameDefinition_MissingField", "saveSubPath"));
 
         foreach (var (label, path) in new[] { ("modPath", d.ModPath), ("saveSubPath", d.SaveSubPath), ("requiredLauncher", d.RequiredLauncher) })

@@ -89,8 +89,6 @@
   <data name="KnownGood_RemovedCantReturn_other" xml:space="preserve"><value>{1} were removed, so going back can't bring them back.</value></data>
   <data name="KnownGood_GameUpdatedSince" xml:space="preserve"><value>The game updated since, so going back may not be enough on its own.</value></data>
   <data name="KnownGood_GoBackAction" xml:space="preserve"><value>Go back to the {0} setup</value></data>
-  <data name="KnownGood_ListSeparator" xml:space="preserve"><value>,</value></data>
-  <data name="KnownGood_ListAnd" xml:space="preserve"><value>{0} and {1}</value></data>
   <data name="KnownGood_ListAndMore_one" xml:space="preserve"><value>{1} and {0} more</value></data>
   <data name="KnownGood_ListAndMore_other" xml:space="preserve"><value>{1} and {0} more</value></data>
   <data name="BrokenMods_Summary_one" xml:space="preserve"><value>{0} mod failed to start after the game's update: {1}. They usually need a new release from their authors.</value></data>
@@ -743,6 +741,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="ModTrees_HeldIn" xml:space="preserve"><value>Some files are held in {0}.</value></data>
   <data name="ModTrees_CouldntRead" xml:space="preserve"><value>626 couldn't read {0}.</value></data>
   <data name="ModTrees_StillOnLine" xml:space="preserve"><value>Files in {0} are still on.</value></data>
+  <data name="ModTrees_ClauseThenSentence" xml:space="preserve"><value>{0}. {1}</value></data>
   <data name="ModTrees_StillOnDetail" xml:space="preserve"><value>Files in {0} didn't move when the mod was turned off. Turn it on and off again to move them.</value></data>
   <data name="ModTrees_LeftoverHeld" xml:space="preserve"><value>{0} is on, but some of its files are still held in {1}. 626 couldn't tell where they go.</value></data>
   <data name="ModTrees_LeftoverUnreadable" xml:space="preserve"><value>{0} is on, but 626 couldn't read {1} to check for leftover files.</value></data>

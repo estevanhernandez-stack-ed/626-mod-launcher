@@ -293,7 +293,7 @@ public class ScannerClauseTextTests : IDisposable
         var e = new IOException("The file is in use.");
 
         Assert.Equal("[couldn't rename A.pak: The file is in use]", Scanner.RenameFailedClause("A.pak", e, []));
-        Assert.Equal("[couldn't rename A.pak: The file is in use; and couldn't put back x, y]",
+        Assert.Equal("[couldn't rename A.pak: The file is in use; and couldn't put back " + PseudoText.Plain("x", "y") + "]",
             Scanner.RenameFailedClause("A.pak", e, ["x", "y"]));
     }
 }

@@ -253,7 +253,7 @@ public class DirectInjectRefusalTextTests : IDisposable
         Assert.Equal("DirectInject_TakenInGameFolder_one", one.TextKey);
 
         var two = Assert.Throws<HeldCopyCollisionException>(() => DirectInject.Enable(Play, Holding, "Pair"));
-        Assert.Equal("[" + TakenTwo + "]", two.Message);
+        Assert.Equal("[" + TakenTwo.Replace("\"a.asi\", \"b.asi\"", PseudoText.Plain("\"a.asi\"", "\"b.asi\"")) + "]", two.Message);
         Assert.Equal(TakenTwo, CoreTextLog.English(two));
         Assert.Equal("DirectInject_TakenInGameFolder_other", two.TextKey);
     }

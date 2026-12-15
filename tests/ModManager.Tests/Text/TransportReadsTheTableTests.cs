@@ -227,7 +227,7 @@ public class TransportReadsTheTableTests
             ex = Assert.ThrowsAny<InvalidOperationException>(act);
             Assert.IsAssignableFrom<ICoreText>(ex);
             Assert.Equal("[" + english + "]", ex.Message);
-            Assert.Equal("[" + english + "]. " + Suffix, ErrorRemedy.Describe(ex));
+            Assert.Equal("[[" + english + "]. " + Suffix + "]", ErrorRemedy.Describe(ex));
             Assert.Equal(english, CoreTextLog.English(ex));
         }
         // Back in plain English: the stored parts still read English.

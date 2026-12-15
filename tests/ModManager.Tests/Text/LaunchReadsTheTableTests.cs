@@ -133,7 +133,7 @@ public class LaunchReadsTheTableTests : IDisposable
         using var _ = new UiCultureScope("de-DE");
         var failed = LaunchVerification.For(LaunchAt, Ev("UE4SS", loaded: new[] { @"C:\game\other.dll" }));
 
-        Assert.Equal("[ELDEN RING started.] [UE4SS did not load \u2014 it is not among the files the game has open.]",
+        Assert.Equal("[[ELDEN RING started.] [UE4SS did not load \u2014 it is not among the files the game has open.]]",
             LaunchVerification.Summarize("ELDEN RING", new[] { failed }));
     }
 

@@ -121,7 +121,7 @@ public static class LaunchVerification
         var all = outcomes ?? Array.Empty<LoaderOutcome>();
         var failed = all.Where(o => o.Verdict == LoadVerdict.DidNotRun).ToList();
         if (failed.Count > 0)
-            return CoreText.Format("LaunchVerification_Started", gameName) + " " + string.Join(" ", failed.Select(f => f.Detail));
+            return CoreText.Sentences([CoreText.Format("LaunchVerification_Started", gameName), .. failed.Select(f => f.Detail)]);
 
         var ran = all.Count(o => o.Verdict == LoadVerdict.Ran);
         if (ran > 0 && all.All(o => o.Verdict == LoadVerdict.Ran))

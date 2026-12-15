@@ -310,7 +310,7 @@ public sealed record GameShape
             notes.Add(CoreText.Format("Shape_PlayFolder", playFolder));
 
         if (loaders.Count > 0)
-            notes.Add(CoreText.Format("Shape_LoaderPresent", string.Join(", ", loaders))); // the names joined in code: L6
+            notes.Add(CoreText.Format("Shape_LoaderPresent", CoreText.List(loaders, ListKind.Plain)));
 
         // A17. The same sentence the OLD LOADER chip shows. An agent gets it whether or not the user has
         // marked it checked, with that fact attached, so it can tell "not looked at" from "looked at".

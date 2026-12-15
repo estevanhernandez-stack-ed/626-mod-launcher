@@ -29,7 +29,7 @@ public class RefusalsReadTheTableTests
 
         Assert.Equal("[Couldn't toggle X — [the disk is full — free some space, then try again.]]",
             ErrorRemedy.Describe(new IOException("x", unchecked((int)0x80070070)), "Couldn't toggle X"));
-        Assert.Equal("Odd. [If it keeps happening, try again after a Refresh.]",
+        Assert.Equal("[Odd. [If it keeps happening, try again after a Refresh.]]",
             ErrorRemedy.Describe(new InvalidOperationException("Odd")));
         // A keyed exception reads as its own message in the UI language, then the same suffix. (The wrapper's ]
         // is not sentence punctuation, so Sentence adds its period after it: an artifact of the pseudo table only.)
@@ -37,8 +37,8 @@ public class RefusalsReadTheTableTests
                  { new CoreUserException("CoreText_ProbeError", ["x"]), new CoreInvalidOperationException("CoreText_ProbeError", ["x"]) })
         {
             var text = ErrorRemedy.Describe(keyed);
-            Assert.StartsWith("[Couldn't probe x.]", text);
-            Assert.EndsWith(" [If it keeps happening, try again after a Refresh.]", text);
+            Assert.StartsWith("[[Couldn't probe x.]", text);
+            Assert.EndsWith(" [If it keeps happening, try again after a Refresh.]]", text);
         }
     }
 

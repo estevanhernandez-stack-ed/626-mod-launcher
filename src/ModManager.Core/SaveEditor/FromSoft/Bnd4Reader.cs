@@ -180,7 +180,7 @@ public static class Bnd4Reader
             }
         }
 
-        var foundNames = string.Join(", ", entries.Select(e => e.Name));
+        var foundNames = CoreTextArg.ListOf(entries.Select(e => e.Name), ListKind.Plain);
         throw new CoreInvalidDataException("Bnd4_EntryNotFound", [name, foundNames]);
     }
 

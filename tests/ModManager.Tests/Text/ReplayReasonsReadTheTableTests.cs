@@ -723,7 +723,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
         var w = Assert.Single(r.Warnings);
         // The copy fails in the system's own words before the uncopyable-name gate sees the file: the sentence around
         // it is the table's (Task 2), the gate's own row is pinned at the table below.
-        Assert.StartsWith("[Dot Game: ", w);
+        Assert.StartsWith("[[Dot Game: ", w);
         Assert.Contains("readme", w);
     }
 }

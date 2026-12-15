@@ -164,8 +164,8 @@ public class SafeClearReadsTheTableTests : IDisposable
         var calls = 0;
         orch.BeforeManifestRewriteForTests = () => { if (++calls == 1) throw new IOException("injected: manifest locked"); };
         var r = await Clear(orch);
-        Assert.Contains("[Pak Game: the restore point's record of the copied mods couldn't be saved (injected: manifest locked).] "
-            + $"[They are still held in {g.DataDir}; keep that folder until you restore.]", r.Warnings);
+        Assert.Contains("[[Pak Game: the restore point's record of the copied mods couldn't be saved (injected: manifest locked).] "
+            + $"[They are still held in {g.DataDir}; keep that folder until you restore.]]", r.Warnings);
     }
 
     [Fact]
@@ -195,8 +195,8 @@ public class SafeClearReadsTheTableTests : IDisposable
         };
         var r = await Clear(Make(new Provider([g])));
         var w = Assert.Single(r.Warnings);
-        Assert.StartsWith("[Dot Game: the turned-off mods couldn't be copied into the restore point (", w);
-        Assert.EndsWith($").] [They are still held in {g.DataDir}; keep that folder until you restore.]", w);
+        Assert.StartsWith("[[Dot Game: the turned-off mods couldn't be copied into the restore point (", w);
+        Assert.EndsWith($").] [They are still held in {g.DataDir}; keep that folder until you restore.]]", w);
     }
 
     [Fact]
@@ -237,10 +237,10 @@ public class SafeClearReadsTheTableTests : IDisposable
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[Reset complete.] [Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.] [Note: First. Second.]",
+        Assert.Equal("[[[Reset complete.] [Saved a restore point from 2026-05-30 14:32. Find it in Settings → Restore points.]] [Note: [First. Second.]]]",
             SafeClearSummary.SuccessMessage(Cleared("20260530-143200", "First.", " ", "Second.")));
-        Assert.Equal("[Reset complete.] [No restore point was created.]", SafeClearSummary.SuccessMessage(Cleared(null)));
-        Assert.Equal("[Reset complete.] [Saved a restore point. Find it in Settings → Restore points.]",
+        Assert.Equal("[[Reset complete.] [No restore point was created.]]", SafeClearSummary.SuccessMessage(Cleared(null)));
+        Assert.Equal("[[Reset complete.] [Saved a restore point. Find it in Settings → Restore points.]]",
             SafeClearSummary.SuccessMessage(Cleared("not-a-stamp")));
     }
 

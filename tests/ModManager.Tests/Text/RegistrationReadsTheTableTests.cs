@@ -488,7 +488,7 @@ public class RegistrationReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal(
-            "[Unknown engine 'quake'. Allowed: ue-pak, bethesda, minecraft, bepinex, smapi, source, melonloader, fromsoft, decima, custom, frostbite.]",
+            "[Unknown engine 'quake'. Allowed: " + PseudoText.Plain("ue-pak", "bethesda", "minecraft", "bepinex", "smapi", "source", "melonloader", "fromsoft", "decima", "custom", "frostbite") + ".]",
             OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"quake\",\"saveRoot\":\"AppData\",\"saveSubPath\":\"G\"}")));
     }
 
@@ -498,7 +498,7 @@ public class RegistrationReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal(
-            "[Unknown saveRoot 'Desktop'. Allowed: DocumentsMyGames, AppData, LocalAppData, SteamUserData, GameInstall.]",
+            "[Unknown saveRoot 'Desktop'. Allowed: " + PseudoText.Plain("DocumentsMyGames", "AppData", "LocalAppData", "SteamUserData", "GameInstall") + ".]",
             OnlyError(GameDefinitionImport.Load("{\"name\":\"G\",\"engine\":\"custom\",\"saveRoot\":\"Desktop\",\"saveSubPath\":\"G\"}")));
     }
 

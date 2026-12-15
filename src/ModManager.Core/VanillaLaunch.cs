@@ -124,7 +124,7 @@ public static class VanillaLaunch
             foreach (var id in movedFws) try { ops.EnableFramework(id); } catch { stuck.Add(id); }
             foreach (var r in Enumerable.Reverse(movedRows)) try { await ops.EnableModRow(r.Name, r.Location); } catch { stuck.Add(r.Name); }
             return new VanillaLaunchResult(false, stuck.Count == 0 ? ex.Message
-                : CoreText.Format("Vanilla_StuckAfterFailure", CoreTextArg.MessageOf(ex), string.Join(", ", stuck)));
+                : CoreText.Format("Vanilla_StuckAfterFailure", CoreTextArg.MessageOf(ex), CoreText.List(stuck, ListKind.Plain)));
         }
 
         return new VanillaLaunchResult(true);
@@ -167,7 +167,7 @@ public static class VanillaLaunch
                 ModRows = stash.ModRows.Where(r => failed.Any(f => ReferenceEquals(f.Row, r))).ToList(),
             });
             return new VanillaLaunchResult(false,
-                string.Join(" ", failed.Select(f => $"{f.Row.Name}: {f.Error.Trim().TrimEnd('.')}.")));
+                CoreText.Sentences([.. failed.Select(f => $"{f.Row.Name}: {f.Error.Trim().TrimEnd('.')}.")]));
         }
 
         VanillaStashStore.Clear(dataDir);

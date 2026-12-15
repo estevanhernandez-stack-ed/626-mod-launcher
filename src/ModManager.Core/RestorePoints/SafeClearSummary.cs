@@ -20,7 +20,7 @@ public static class SafeClearSummary
     public static string SuccessMessage(SafeClearResult result)
     {
         var parts = new[] { CoreText.Get("SafeClear_Summary_ResetComplete"), RestoreLine(result.RestorePointTimestamp), WarningLine(result.Warnings) };
-        return string.Join(" ", parts.Where(p => !string.IsNullOrEmpty(p)));
+        return CoreText.Sentences(parts);
     }
 
     /// <summary>What to tell the user after a restore that went through but left something to look at
@@ -50,6 +50,6 @@ public static class SafeClearSummary
     private static string WarningLine(IReadOnlyList<string>? warnings)
     {
         var real = (warnings ?? Array.Empty<string>()).Where(w => !string.IsNullOrWhiteSpace(w)).ToList();
-        return real.Count == 0 ? "" : CoreText.Format("SafeClear_Summary_Note", string.Join(" ", real));
+        return real.Count == 0 ? "" : CoreText.Format("SafeClear_Summary_Note", CoreText.Sentences([.. real]));
     }
 }

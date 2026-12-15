@@ -1056,7 +1056,7 @@ public static class Scanner
             // One whole sentence per branch, so the key the exception carries holds all of it. Each list of names stays
             // joined in code. Two lists can differ in number inside one sentence, so a sentence that holds both picks its
             // family by the extras' form and lets the stranded count choose within it.
-            static string Quoted(List<string> items) => string.Join(", ", items.Select(f => $"\"{f}\""));
+            static object Quoted(List<string> items) => CoreTextArg.ListOf(items.Select(f => $"\"{f}\""), ListKind.Plain);
             var extrasName = Quoted(strandedExtras);
             var msg = CoreTextArg.MessageOf(e);
             throw stuckExtra is null
@@ -1443,7 +1443,7 @@ public static class Scanner
             throw stuck.Count == 0
                 ? new CoreInvalidOperationException("Scanner_EnableFailed", [name, msg], e)
                 : CoreInvalidOperationException.Plural("Scanner_EnableFailedStuck", stuck.Count,
-                    [name, msg, string.Join(", ", stuck.Select(s => $"\"{s}\""))], e);
+                    [name, msg, CoreTextArg.ListOf(stuck.Select(s => $"\"{s}\""), ListKind.Plain)], e);
         }
 
         // All live/mirror copies succeeded — now tear down the holding folder.
@@ -1782,7 +1782,7 @@ public static class Scanner
         var msg = CoreTextArg.MessageOf(e, trimPeriod: true);
         return stranded.Count == 0
             ? CoreText.Format("LoadOrder_RenameFailed", from, msg)
-            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, string.Join(", ", stranded));
+            : CoreText.Format("LoadOrder_RenameFailedStranded", from, msg, CoreText.List(stranded, ListKind.Plain));
     }
 
     /// <summary>

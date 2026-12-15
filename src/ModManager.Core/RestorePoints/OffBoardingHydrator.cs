@@ -199,7 +199,7 @@ public static class OffBoardingHydrator
         var sentences = new List<string> { first };
         if (items > 0) sentences.Add(CoreText.Plural("OffBoarding_WhatHappened_Unknown", items));
         sentences.Add(CoreText.Get("OffBoarding_WhatHappened_Tail"));
-        return string.Join(" ", sentences);
+        return CoreText.Sentences([.. sentences]);
     }
 
     private static string? FormatDate(string? iso)

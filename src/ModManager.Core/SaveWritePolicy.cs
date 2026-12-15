@@ -36,7 +36,7 @@ public static class SaveWritePolicy
     public static string EaNotice => CoreText.Get("SaveWrite_EaNotice");
 
     /// <summary>What a refused write says. Same sentence, plus the fact the player needs most.</summary>
-    public static string EaRefusal => EaNotice + " " + CoreText.Get("SaveWrite_NothingChanged");
+    public static string EaRefusal => CoreText.Sentences(EaNotice, CoreText.Get("SaveWrite_NothingChanged"));
 
     /// <summary>Whether a new save write for this game must ask first: it is high ban-risk and the
     /// write-saves acknowledgment has not been given. The one check every save-write path consults (the

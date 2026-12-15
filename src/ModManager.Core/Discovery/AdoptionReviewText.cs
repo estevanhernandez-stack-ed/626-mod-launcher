@@ -63,7 +63,7 @@ public static class AdoptionReviewText
         var disagreeing = distinct.Where(n => !string.Equals(n, p.Title, StringComparison.OrdinalIgnoreCase)).ToList();
         return disagreeing.Count == 0
             ? " " + CoreText.Get("Adoption_NameSearchAgrees")
-            : " " + CoreText.Format("Adoption_NameSearchDisagrees", string.Join(", ", disagreeing)); // the joined titles are a list built in code, carried to L6
+            : " " + CoreText.Format("Adoption_NameSearchDisagrees", CoreText.List(disagreeing, ListKind.Plain));
     }
 
     /// <summary>The detail for a name match whose mod an adoption above already names (C5).</summary>

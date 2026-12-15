@@ -94,7 +94,7 @@ public static class OffBoardingSheet
             : r.KeptTurnedOff ? "Sheet_Mods_HeadingKept" : "Sheet_Mods_HeadingInstalled"));
         sb.AppendLine("  " + (r.Frameworks.Count == 0
             ? CoreText.Get("Sheet_Frameworks_None")
-            : CoreText.Format("Sheet_Frameworks_List", string.Join(", ", r.Frameworks))));
+            : CoreText.Format("Sheet_Frameworks_List", CoreText.List(r.Frameworks, ListKind.Plain))));
         void Lines(IEnumerable<OffBoardingModLine> mods)
         {
             foreach (var m in mods)
@@ -142,7 +142,7 @@ public static class OffBoardingSheet
         if (r.OwnedMods.Count > 0)
             foreach (var grp in r.OwnedMods.GroupBy(o => o.ManagedBy, StringComparer.OrdinalIgnoreCase))
             {
-                var names = string.Join(", ", grp.Select(o => o.Name));
+                var names = CoreText.List(grp.Select(o => o.Name), ListKind.Plain);
                 sb.AppendLine("  " + CoreText.Format("Sheet_Owned", grp.Key, grp.Count(), names));
             }
         sb.AppendLine();

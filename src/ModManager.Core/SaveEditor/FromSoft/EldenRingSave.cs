@@ -129,7 +129,7 @@ public static class EldenRingSave
                 return (sectionStart, sectionStart - 0x10);
             }
         }
-        var foundNames = string.Join(", ", entries.Select(e => e.Name));
+        var foundNames = CoreTextArg.ListOf(entries.Select(e => e.Name), ListKind.Plain);
         throw new CoreInvalidDataException("EldenRing_NoSaveHeaderEntry", [SaveHeaderEntryNameCurrent, SaveHeaderEntryNameLegacy, foundNames]);
     }
 

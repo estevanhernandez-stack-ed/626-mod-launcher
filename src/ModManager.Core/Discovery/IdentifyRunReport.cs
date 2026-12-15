@@ -130,7 +130,7 @@ public static class IdentifyRunReport
         if (o.NameSearchNote is not null) parts.Add(o.NameSearchNote);
         if (o.Stopped && did.Count > 0) parts.Add(CoreText.Get("Identify_StoppedEarly"));
 
-        return string.Join(" ", parts);
+        return CoreText.Sentences([.. parts]);
     }
 
     /// <summary>What the downloads-folder pass contributed, or null when it has nothing to add
@@ -159,6 +159,6 @@ public static class IdentifyRunReport
             else parts.Add(CoreText.Get("Identify_Downloads_NoneMatched"));
         }
 
-        return parts.Count == 0 ? null : string.Join(" ", parts);
+        return parts.Count == 0 ? null : CoreText.Sentences([.. parts]);
     }
 }

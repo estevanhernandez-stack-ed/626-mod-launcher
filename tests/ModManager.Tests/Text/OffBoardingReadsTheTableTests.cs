@@ -66,10 +66,10 @@ public class OffBoardingReadsTheTableTests
         var first = Head(off, active, items > 0)
             + (moved == 0 ? "" : $", and moved {moved} other file{(moved == 1 ? "" : "s")} from the mod folders into your restore point")
             + ".";
-        var expected = "[" + first + "]"
-            + (items == 0 ? "" : items == 1 ? " [1 item 626 can't tell from the game's own files is still in place.]"
-                : $" [{items} items 626 can't tell from the game's own files are still in place.]")
-            + " [" + Tail + "]";
+        var expected = PseudoText.Sentences("[" + first + "]",
+            items == 0 ? "" : items == 1 ? "[1 item 626 can't tell from the game's own files is still in place.]"
+                : $"[{items} items 626 can't tell from the game's own files are still in place.]",
+            "[" + Tail + "]");
 
         Assert.Equal(expected, OffBoardingHydrator.WhatHappened(Counted(off, active, items, moved)));
     }

@@ -18,6 +18,9 @@ namespace ModManager.Core;
 /// </summary>
 public sealed record ModTreesText(string Line, string Tooltip)
 {
+    /// <summary>True when <see cref="Line"/> already ends as a sentence (it carries its own stop), so a sentence can follow it.</summary>
+    public bool LineIsSentence { get; init; }
+
     public static readonly ModTreesText None = new("", "");
 
     public bool Visible => Line.Length > 0;
@@ -40,16 +43,18 @@ public sealed record ModTreesText(string Line, string Tooltip)
         var backSentences = HeldSentences(back, move);
 
         // Off: what is held, and what did not move, in one line.
-        var heldPart = off.Count > 0 ? CoreText.Format("ModTrees_AlsoOff", string.Join(", ", off))
+        var heldPart = off.Count > 0 ? CoreText.Format("ModTrees_AlsoOff", CoreText.List(off, ListKind.Plain))
             : heldUnknown is { Readable: true } ? CoreText.Format("ModTrees_HeldIn", heldUnknown.Path)
             : heldUnknown is { Readable: false } ? CoreText.Format("ModTrees_CouldntRead", heldUnknown.Path)
             : null;
         if (heldPart is not null || still.Count > 0)
         {
-            var stillLine = still.Count > 0 ? CoreText.Format("ModTrees_StillOnLine", string.Join(", ", still)) : null;
+            var stillLine = still.Count > 0 ? CoreText.Format("ModTrees_StillOnLine", CoreText.List(still, ListKind.Plain)) : null;
+            // "Also turned off in x" has no stop of its own, so with the still-on sentence it gets a whole-sentence key.
             var line = heldPart is null ? stillLine!
                 : stillLine is null ? heldPart
-                : EndSentence(heldPart) + " " + stillLine;
+                : off.Count > 0 ? CoreText.Format("ModTrees_ClauseThenSentence", heldPart, stillLine)
+                : CoreText.Sentences(heldPart, stillLine);
 
             var heldTip = off.Count > 0 ? OffTooltip
                 : heldUnknown is { Readable: true } ? UnknownHeldTooltip
@@ -57,8 +62,8 @@ public sealed record ModTreesText(string Line, string Tooltip)
                 : null;
             var stillTip = still.Count == 0 ? null
                 : heldPart is null ? StillOnTooltip
-                : CoreText.Format("ModTrees_StillOnDetail", string.Join(", ", still));
-            return new ModTreesText(line, Join(new[] { heldTip, stillTip }.Concat(backSentences)));
+                : CoreText.Format("ModTrees_StillOnDetail", CoreText.List(still, ListKind.Plain));
+            return new ModTreesText(line, Join(new[] { heldTip, stillTip }.Concat(backSentences))) { LineIsSentence = stillLine is not null || off.Count == 0 };
         }
 
         var trees = Distinct(move.Concat(back.Select(h => h.Tree)));
@@ -66,7 +71,7 @@ public sealed record ModTreesText(string Line, string Tooltip)
         var tooltip = back.Any(h => h.Reason == HeldReason.RowNotMoved) && move.Count == 0
             ? RowNotMovedTooltip
             : Join(new[] { move.Count > 0 ? MovingTooltip : null }.Concat(backSentences));
-        return new ModTreesText(CoreText.Format("ModTrees_AlsoHas", string.Join(", ", trees)), tooltip);
+        return new ModTreesText(CoreText.Format("ModTrees_AlsoHas", CoreText.List(trees, ListKind.Plain)), tooltip);
     }
 
     /// <summary>This text with <c>Some files are held in &lt;path&gt;.</c> after the line, for a live row whose
@@ -75,9 +80,10 @@ public sealed record ModTreesText(string Line, string Tooltip)
     public ModTreesText WithHeldLeftover(string path)
     {
         var held = CoreText.Format("ModTrees_HeldIn", path);
-        return new ModTreesText(
-            Line.Length == 0 ? held : EndSentence(Line) + " " + held,
-            Join(new[] { Tooltip, UnknownHeldTooltip }));
+        var line = Line.Length == 0 ? held
+            : LineIsSentence ? CoreText.Sentences(Line, held)
+            : CoreText.Format("ModTrees_ClauseThenSentence", Line, held);
+        return new ModTreesText(line, Join(new[] { Tooltip, UnknownHeldTooltip })) { LineIsSentence = true };
     }
 
     /// <summary>The status line after a turn-on that may have left files in <c>disabled-trees/&lt;Mod&gt;</c>.
@@ -95,23 +101,21 @@ public sealed record ModTreesText(string Line, string Tooltip)
             .Select(h => h.Tree).ToList();
         if (cantTell.Count > 0)
             yield return AlsoMoves(cantTell, move)
-                ? CoreText.Format("ModTrees_CantTellSome", string.Join(", ", cantTell))
-                : CoreText.Format("ModTrees_CantTellAll", string.Join(", ", cantTell));
+                ? CoreText.Format("ModTrees_CantTellSome", CoreText.List(cantTell, ListKind.Plain))
+                : CoreText.Format("ModTrees_CantTellAll", CoreText.List(cantTell, ListKind.Plain));
 
         var owned = back.Where(h => h.Reason == HeldReason.OwnedTree).Select(h => h.Tree).ToList();
         if (owned.Count > 0)
             yield return AlsoMoves(owned, move)
-                ? CoreText.Plural("ModTrees_OwnedSome", owned.Count, string.Join(", ", owned))
-                : CoreText.Plural("ModTrees_OwnedAll", owned.Count, string.Join(", ", owned));
+                ? CoreText.Plural("ModTrees_OwnedSome", owned.Count, CoreText.List(owned, ListKind.Plain))
+                : CoreText.Plural("ModTrees_OwnedAll", owned.Count, CoreText.List(owned, ListKind.Plain));
     }
 
     private static bool AlsoMoves(IReadOnlyList<string> trees, IReadOnlyList<string> move)
         => trees.Any(t => move.Contains(t, StringComparer.OrdinalIgnoreCase));
 
-    private static string EndSentence(string s) => s.EndsWith('.') ? s : s + ".";
-
     private static string Join(IEnumerable<string?> parts)
-        => string.Join(" ", parts.Where(s => !string.IsNullOrEmpty(s)));
+        => CoreText.Sentences([.. parts.Select(s => s ?? "")]);
 
     private static List<string> Distinct(IEnumerable<string>? trees)
     {

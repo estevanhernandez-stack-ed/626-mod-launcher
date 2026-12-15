@@ -129,7 +129,7 @@ public static class KnownGood
         if (diff.GameUpdated)
             sentences.Add(CoreText.Get("KnownGood_GameUpdatedSince"));
         var when = then.StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
-        return new KnownGoodOffer(string.Join(" ", sentences), CoreText.Format("KnownGood_GoBackAction", when));
+        return new KnownGoodOffer(CoreText.Sentences([.. sentences]), CoreText.Format("KnownGood_GoBackAction", when));
     }
 
     public static KnownGoodSetup? Load(string dataDir)
@@ -150,9 +150,7 @@ public static class KnownGood
 
     internal static string List(IReadOnlyList<string> names)
     {
-        var sep = CoreText.Get("KnownGood_ListSeparator") + " ";
-        if (names.Count <= ListMax)
-            return names.Count == 1 ? names[0] : CoreText.Format("KnownGood_ListAnd", string.Join(sep, names.Take(names.Count - 1)), names[^1]);
-        return CoreText.Plural("KnownGood_ListAndMore", names.Count - ListMax, string.Join(sep, names.Take(ListMax)));
+        if (names.Count <= ListMax) return CoreText.List(names);
+        return CoreText.Plural("KnownGood_ListAndMore", names.Count - ListMax, CoreText.List(names.Take(ListMax), ListKind.Plain));
     }
 }

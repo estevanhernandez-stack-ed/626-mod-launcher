@@ -37,8 +37,8 @@ public class StateStripReadsTheTableTests
             MissingMasters = [new MissingMaster("A.esp", "B.esm", "B.esm"), new MissingMaster("C.esp", "B.esm", null)],
         }).Single();
 
-        Assert.Equal("[A.esp needs B.esm, which isn't turned on. The game will switch A.esp off when it starts.] "
-            + "[1 more plugin has the same problem.]", chip.Detail);
+        Assert.Equal("[[A.esp needs B.esm, which isn't turned on. The game will switch A.esp off when it starts.] "
+            + "[1 more plugin has the same problem.]]", chip.Detail);
         Assert.Equal("[Turn on B.esm]", chip.ActionLabel);
     }
 
@@ -51,8 +51,8 @@ public class StateStripReadsTheTableTests
         var chip = GameStateStrip.PatchDayChip(v, "Elden Ring", TimeZoneInfo.Utc);
 
         Assert.Equal("[PATCH DAY]", chip.Label);
-        Assert.Equal("[Elden Ring updated.] [Your mod loader is from before that update and probably won't load yet.] "
-            + "[If you launch from Steam, your mods load as they are.]", chip.Detail);
+        Assert.Equal("[[[Elden Ring updated.] [Your mod loader is from before that update and probably won't load yet.]] "
+            + "[If you launch from Steam, your mods load as they are.]]", chip.Detail);
         Assert.Equal("[Play vanilla for now]", chip.ActionLabel);
         Assert.Equal("[Play modded anyway]", chip.SecondaryActionLabel);
         Assert.Equal("[Tell me when it's fixed]", chip.TertiaryActionLabel);
@@ -111,8 +111,8 @@ public class StateStripReadsTheTableTests
                 new MissingMaster("D.esp", "B.esm", null)],
         });
         Assert.Equal("[MISSING MASTER]", chip.Label);
-        Assert.Equal("[A.esp needs B.esm, which isn't turned on, so the game switched A.esp off.] "
-            + "[2 more plugins have the same problem.]", chip.Detail);
+        Assert.Equal("[[A.esp needs B.esm, which isn't turned on, so the game switched A.esp off.] "
+            + "[2 more plugins have the same problem.]]", chip.Detail);
         Assert.Null(chip.ActionLabel);
     }
 
@@ -154,8 +154,8 @@ public class StateStripReadsTheTableTests
         var dated = GameStateStrip.PatchDayChip(new PatchDayVerdict(PatchDayState.Patched, false,
             new PatchDayRecord { BuildId = "2", Choice = PatchDayChoice.Vanilla, RestorePointError = "disk full." }, null, null,
             new DateTime(2026, 3, 5, 12, 0, 0, DateTimeKind.Utc), false), "G", TimeZoneInfo.Utc);
-        Assert.Equal("[G updated on Mar 5.] [Your mod loader is from before that update and probably won't load yet.] "
-            + "[Couldn't save a restore point: disk full.]", dated.Detail);
+        Assert.Equal("[[[G updated on Mar 5.] [Your mod loader is from before that update and probably won't load yet.]] "
+            + "[Couldn't save a restore point: disk full.]]", dated.Detail);
 
         Assert.Equal("[Playing vanilla since the patch]", PatchDay.LibraryLine(
             new PatchDayRecord { BuildId = "2", Choice = PatchDayChoice.Vanilla }, LaunchMode.Vanilla));

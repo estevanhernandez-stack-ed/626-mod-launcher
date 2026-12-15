@@ -27,9 +27,8 @@ public class KnownGoodReadsTheTableTests
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal("A", KnownGood.List(["A"]));
         Assert.Equal("[A and B]", KnownGood.List(["A", "B"]));
-        Assert.Contains("[,] ", KnownGood.List(["A", "B", "C"]));
-        Assert.StartsWith("[", KnownGood.List(["A", "B", "C"]));
-        Assert.Equal("[A[,] B[,] C and 2 more]", KnownGood.List(["A", "B", "C", "D", "E"]));
+        Assert.Equal(PseudoText.And("A", "B", "C"), KnownGood.List(["A", "B", "C"]));
+        Assert.Equal("[" + PseudoText.Plain("A", "B", "C") + " and 2 more]", KnownGood.List(["A", "B", "C", "D", "E"]));
     }
 
     [Fact]

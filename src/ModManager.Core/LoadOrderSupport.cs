@@ -135,10 +135,10 @@ public sealed record LoadOrderUndoResult(
         if (left.Count > 0)
         {
             var lead = left.Count == 1 ? CoreText.Get("LoadOrder_LeftThis") : CoreText.Get("LoadOrder_LeftThese");
-            parts.Add(lead + " " + string.Join(", ", left) + ".");
+            parts.Add(lead + " " + CoreText.List(left, ListKind.Plain) + ".");
         }
         if (parts.Count == 0) parts.Add(CoreText.Get("LoadOrder_NoPrefix"));
-        return string.Join(" ", parts);
+        return CoreText.Sentences([.. parts]);
     }
 }
 
@@ -164,7 +164,7 @@ public sealed record LoadOrderApplyResult(
     {
         if (Refusal is not null) return Refusal;
         if (!Supported) return Reason ?? LoadOrderSupport.IndependentReason;
-        var list = string.Join(", ", LeftAlone.Select(x => $"{x.Mod} ({x.Why.TrimEnd('.')})"));
+        var list = CoreText.List(LeftAlone.Select(x => $"{x.Mod} ({x.Why.TrimEnd('.')})"), ListKind.Plain);
         if (!Saved) return CoreText.Format("LoadOrder_NotApplied", list);
         if (LeftAlone.Count == 0) return CoreText.Get("LoadOrder_Applied");
         return LeftAlone.Count == 1

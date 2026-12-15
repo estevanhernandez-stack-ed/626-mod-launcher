@@ -86,7 +86,7 @@ public static class BrokenModLogs
     public static string? Summary(IReadOnlyList<BrokenMod> broken, DateTime? exeUtc)
     {
         if (broken.Count == 0) return null;
-        var names = string.Join(", ", broken.Select(b => b.RowName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase));
+        var names = CoreText.List(broken.Select(b => b.RowName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase), ListKind.Plain);
         return exeUtc is { } e
             ? CoreText.Plural("BrokenMods_SummaryOn", broken.Count, names, e.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture))
             : CoreText.Plural("BrokenMods_Summary", broken.Count, names);
