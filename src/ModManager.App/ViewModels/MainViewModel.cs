@@ -729,6 +729,7 @@ public sealed partial class MainViewModel : ObservableObject
         _avatars = avatars;
         _steam = steam;
         _appSettings = appSettings;
+        GroupOption = GroupOptions[0];
         _nexusPoll = nexusPoll;
         _sources = sources;
         _discovery = discovery;
@@ -1075,7 +1076,7 @@ public sealed partial class MainViewModel : ObservableObject
             var extraTrees = Scanner.ExtraTreeRowsFor(_ctx);
             // A multi-variant family (e.g. Faster Ships 5x/10x/20x) collapses to ONE row whose levels
             // are inline toggle chips; a singleton renders as a normal row. Build in variant-group order;
-            // OrderAndStampSections then orders + sections per GroupMode.
+            // OrderAndStampSections then orders + sections per Grouping.
             foreach (var fam in VariantGroups.Group(list))
             {
                 var rep = fam.Members[0]; // representative carries the row's name/description/metadata
@@ -1452,11 +1453,26 @@ public sealed partial class MainViewModel : ObservableObject
         return Loc.Format("MainVm_DepHint", dep.Name, host);
     }
 
-    // View toggle: group the list by source (paks / UE4SS installed / bundled) or by MP-safety class.
-    public IReadOnlyList<string> GroupModes { get; } = new[] { Loc.Get("MainVm_GroupBySource"), Loc.Get("MainVm_GroupByClass"), Loc.Get("MainVm_GroupByCategory") };
+    // View toggle: group the list by source (paks / UE4SS installed / bundled), by MP-safety class or by category.
+    // The id is the identity; the label is read once per view model, in its language.
+    public IReadOnlyList<GroupingOption> GroupOptions { get; } =
+        [.. new[] { ModGrouping.Source, ModGrouping.Class, ModGrouping.Category }.Select(g => new GroupingOption(g, GroupingLabel(g)))];
 
-    [ObservableProperty] public partial string GroupMode { get; set; } = Loc.Get("MainVm_GroupBySource");
-    partial void OnGroupModeChanged(string value)
+    [ObservableProperty] public partial GroupingOption? GroupOption { get; set; }
+
+    public ModGrouping Grouping => GroupOption?.Id ?? ModGrouping.Source;
+
+    public void SetGrouping(ModGrouping id) => GroupOption = GroupOptions.First(o => o.Id == id);
+
+    private static string GroupingLabel(ModGrouping g) => g switch
+    {
+        ModGrouping.Class => Loc.Get("MainVm_GroupByClass"),
+        ModGrouping.Category => Loc.Get("MainVm_GroupByCategory"),
+        ModGrouping.Source => Loc.Get("MainVm_GroupBySource"),
+        _ => Loc.Get("MainVm_GroupBySource"),
+    };
+
+    partial void OnGroupOptionChanged(GroupingOption? value)
     {
         // Re-group from the STATE list, never the filtered render list — regrouping while a
         // filter is typed must not collapse _allRows (OrderAndStampSections reassigns it), or
@@ -1469,7 +1485,7 @@ public sealed partial class MainViewModel : ObservableObject
     // loader proxies the plugins depend on. ReShade's catalog kind is "graphics"; it belongs with
     // shaders. The disabled-but-unrestorable sentinel sinks to its own bottom section so a
     // held-but-orphaned mod stays visible, never mixed in as a healthy row. Applies in every
-    // GroupMode — the scanner groupings (source / MP class / CF category) are meaningless here.
+    // Grouping — the scanner groupings (source / MP class / CF category) are meaningless here.
     private static (int Rank, string Label)? LooseRootSectionOf(Mod m)
     {
         if (LooseRootListing.IsUnrestorable(m)) return (3, Loc.Get("MainVm_SecUnrestorable"));
@@ -1482,12 +1498,12 @@ public sealed partial class MainViewModel : ObservableObject
         };
     }
 
-    // Section key for a mod under the active GroupMode. Rank drives top-to-bottom order; Label is the
+    // Section key for a mod under the active Grouping. Rank drives top-to-bottom order; Label is the
     // divider text. "By class" uses the MP-safety class (both/sp/mp) we track, not a content category.
     private (int Rank, string Label) SectionOf(Mod m)
     {
         if (LooseRootSectionOf(m) is { } loose) return loose;
-        if (GroupMode == Loc.Get("MainVm_GroupByCategory"))
+        if (Grouping == ModGrouping.Category)
         {
             // UE4SS framework mods aren't on CF/Nexus (no category to fetch) — give them their own
             // bucket so they don't pile into UNCATEGORIZED next to truly unidentified mods.
@@ -1497,7 +1513,7 @@ public sealed partial class MainViewModel : ObservableObject
             var rank = string.Equals(c, uncategorized, StringComparison.Ordinal) ? int.MaxValue : 0;
             return (rank, c);
         }
-        if (GroupMode == Loc.Get("MainVm_GroupByClass"))
+        if (Grouping == ModGrouping.Class)
             return (m.Class ?? "both").ToLowerInvariant() switch // not-prose: Mod.Class value
             {
                 "both" => (0, Loc.Get("MainVm_SecWorksInMpSp")), // not-prose: Mod.Class value
