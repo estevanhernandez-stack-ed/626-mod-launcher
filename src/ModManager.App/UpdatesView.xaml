@@ -23,15 +23,14 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Button AutomationProperties.AutomationId="UpdatesBackButton" AutomationProperties.Name="Back" Grid.Column="0" Click="OnBack" Background="Transparent" BorderThickness="0"
-                    Padding="6,4" VerticalAlignment="Center"
-                    ToolTipService.ToolTip="Back to your library">
+            <Button x:Uid="UpdatesBackButton" AutomationProperties.AutomationId="UpdatesBackButton" Grid.Column="0" Click="OnBack" Background="Transparent" BorderThickness="0"
+                    Padding="6,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource BodyFontSize}" />
-                    <TextBlock Text="Back" />
+                    <TextBlock x:Uid="UpdatesBack" />
                 </StackPanel>
             </Button>
-            <TextBlock Grid.Column="1" Text="UPDATES" VerticalAlignment="Center"
+            <TextBlock x:Uid="UpdatesUPDATES" Grid.Column="1" VerticalAlignment="Center"
                        FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed"
                        FontSize="{StaticResource ViewTitleFontSize}" CharacterSpacing="60"
                        TextTrimming="CharacterEllipsis"
@@ -77,9 +76,8 @@
                                                        Foreground="{StaticResource ThemeAccent}" />
                                         </Border>
                                     </StackPanel>
-                                    <Button AutomationProperties.Name="{x:Bind OpenGameAutomationName}" Grid.Column="1" Content="Open game" Click="OnOpenGame" Tag="{x:Bind}"
-                                            VerticalAlignment="Center"
-                                            ToolTipService.ToolTip="Open this game's mods, where the update chips and Refresh live" />
+                                    <Button x:Uid="UpdatesOpenGame" AutomationProperties.Name="{x:Bind OpenGameAutomationName}" Grid.Column="1" Click="OnOpenGame" Tag="{x:Bind}"
+                                            VerticalAlignment="Center" />
                                 </Grid>
 
                                 <ItemsControl ItemsSource="{x:Bind Rows}">
@@ -106,7 +104,7 @@
                                                 <TextBlock Grid.Column="1" Text="{x:Bind VersionText}"
                                                            FontFamily="{StaticResource MonoFontFamily}" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkSoft}"
                                                            VerticalAlignment="Center" />
-                                                <Button Grid.Column="2" Content="Get update"
+                                                <Button x:Uid="UpdatesGetUpdate" Grid.Column="2"
                                                         AutomationProperties.AutomationId="{x:Bind GetAutomationId}"
                                                         AutomationProperties.Name="{x:Bind GetAutomationName}"
                                                         Visibility="{x:Bind GetVisibility}"

@@ -3357,3 +3357,25 @@ open each one, read it against the words below. Expected: the same words as befo
 - Manual match: the intro line reads `Pick a Nexus or CurseForge mod page for "<name>".`; the URL box shows its header and placeholder.
 - New theme: Copy prompt reads "Prompt copied — paste it into any AI chat, then bring the JSON back here."; importing a low-contrast theme reads
   "Theme imported. Readability heads-up: ..." with " (+N more pair(s))" when more than one pair warns, and "pair" for exactly 1 more.
+
+## Eleven more surfaces in Loc (L5, item 6)
+
+Profiles and the Updates directory open read-only and were walked before and after (byte-identical). The other nine open only from a write
+flow, an update or the network, so their proof is the conversion ledger plus the English pins, and no walk was run. When you next open each
+one, read it against the words below. Expected: the same words as before, never a raw key such as `NexusCatalog_...`.
+
+- Nexus catalog dialog: the status line reads "Search Nexus for <game> mods.", then "Loading <game> mods…" (or "searching…" with a query), then
+  "No results for '<query>'." or "No Nexus mods found for <game>."; each row shows "♥ <n>" for endorsements.
+- Nexus mod detail: by-line reads "by <author>  ·  uploaded by <uploader>" (or "Uploaded by <uploader>"), the meta line "v<version>  ·  Updated <date>",
+  the counts "♥ <n>" and "↓ <n>", and the toggles "♥ Endorse"/"♥ Endorsed" and "Track"/"Tracked". A failed endorse or track reads "... Nothing changed."
+- Patch Day dialog: the sentence and the three buttons come from the chip (Core), unchanged; "Not now" keeps its name.
+- Profiles dialog: saving a profile reads "Saved '<name>'.", loading "Loaded '<name>'.", deleting "Deleted '<name>'.", an empty name "Enter a name first."
+  (the empty and idle states were walked; the actions were not pressed).
+- Safe Clear (never opened by a walk): the title, eyebrow, three controls and the two buttons read as before; after a clear the primary button reads "Done"
+  and the danger fill still holds on hover and press.
+- Save offer: title "No <mode> characters yet"; one source reads "Copy your <type> save over? <name>, level <n>, and <k> more comes with it ..." (a save with 2 or
+  more characters says "come"); several sources show one radio each, "<type>: <who>, last played <date>"; the acknowledgment line names the type.
+- Tool configure: the display name box, "Runnable" box, saves checkbox and "Open install folder" link read as before.
+- Update mods: the header reads "Will also install N new file(s):" and hides with no new files.
+- Vortex takeover: the body reads `"<mod>" lives in a folder Vortex used to deploy. Take it over so you can manage it here?`
+- Hint bar: with a hint up, the dismiss button is named "Got it, hide this tip" and the guide link "Learn more in the guide" (UIA names).

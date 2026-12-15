@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core;
 using ModManager.Core.Nexus;
 
@@ -20,7 +21,7 @@ public sealed class UpdateRow
     /// the version line comes from whichever of them can justify one.</summary>
     private PendingUpdate Pending => Group.Primary;
 
-    public string RowAutomationId => $"UpdateRow.{Pending.ModKey}";
+    public string RowAutomationId => $"UpdateRow.{Pending.ModKey}"; // not-prose: automation id
 
     public string ModName => string.IsNullOrWhiteSpace(Group.ModName) ? Pending.ModKey : Group.ModName;
 
@@ -28,7 +29,7 @@ public sealed class UpdateRow
     /// it hides has to stay readable — otherwise "Faster Ships" silently stands for four downloads
     /// and the user cannot tell which one Nexus is talking about.</summary>
     public string FilesText => Group.IsMulti
-        ? $"{Group.Members.Count} files — {string.Join(", ", Group.MemberKeys)}"
+        ? Loc.Format("UpdatesView_Files", Group.Members.Count, string.Join(", ", Group.MemberKeys))
         : "";
 
     public Visibility FilesVisibility => Group.IsMulti ? Visibility.Visible : Visibility.Collapsed;
@@ -48,27 +49,27 @@ public sealed class UpdateRow
         {
             // Listed because Nexus says so, not because we compared anything. Say that.
             if (Pending.Reason == PendingReason.NexusFlag || string.IsNullOrWhiteSpace(Pending.InstalledVersion))
-                return "Nexus says a newer file is available";
+                return Loc.Get("UpdatesView_NexusFlag");
 
             if (string.IsNullOrWhiteSpace(Pending.LatestVersion))
-                return $"{Pending.InstalledVersion} installed — a newer file is available";
+                return Loc.Format("UpdatesView_InstalledNewer", Pending.InstalledVersion);
 
             // "1" and "1.0" are the same release. Showing that pair implies a change that is not
             // there; the row stays, because Nexus may still be right that a newer FILE exists, and
             // dropping it would hide a real update to tidy away a display problem.
             if (Pending.VersionsLookEquivalent)
-                return $"{Pending.InstalledVersion} installed — Nexus has a newer file";
+                return Loc.Format("UpdatesView_InstalledEquivalent", Pending.InstalledVersion);
 
             // The arrow only where the direction is provable. Two known versions differing is not
             // enough: "1.1" and "1" differ, and an arrow between them points backwards. Those were the
             // two examples A10 was filed about and they survived it, because the fix drew the pair
             // whenever both sides were known (A27).
             if (Pending.LatestIsProvablyNewer)
-                return $"{Pending.InstalledVersion} → {Pending.LatestVersion}";
+                return Loc.Format("UpdatesView_Versions", Pending.InstalledVersion, Pending.LatestVersion);
 
             // Both known, order not provable — a descending pair, or a suffix like "1.0.0.1-hotfix"
             // that no strict parse can rank. Name both and imply nothing.
-            return $"{Pending.InstalledVersion} installed · Nexus lists {Pending.LatestVersion}";
+            return Loc.Format("UpdatesView_InstalledListed", Pending.InstalledVersion, Pending.LatestVersion);
         }
     }
 
@@ -81,11 +82,11 @@ public sealed class UpdateRow
     /// which the row already implies by having no version arrow.</summary>
     public Visibility GetVisibility => ModPageUrl is null ? Visibility.Collapsed : Visibility.Visible;
 
-    public string GetAutomationName => $"Get {ModName}";
+    public string GetAutomationName => Loc.Format("UpdatesView_GetName", ModName);
 
     // Keyed off ModKey (stable) rather than ModName (display copy that renames on purpose), mirroring
     // LeftoverRow's convention. Templated control, so a static id would repeat on every row.
-    public string GetAutomationId => $"UpdateGet.{Pending.ModKey}";
+    public string GetAutomationId => $"UpdateGet.{Pending.ModKey}"; // not-prose: automation id
 }
 
 /// <summary>One game's block in the Updates directory: the game's name, how many of its mods are
@@ -105,10 +106,10 @@ public sealed class UpdateGameGroup
 
     /// <summary>Per-group name for the Open game button. Every one of them reads "Open game"
     /// otherwise, and this view exists precisely to show several games at once.</summary>
-    public string OpenGameAutomationName => "Open " + GameName;
+    public string OpenGameAutomationName => Loc.Format("UpdatesView_OpenGameName", GameName);
     public IReadOnlyList<UpdateRow> Rows { get; }
 
-    public string CountText => Rows.Count == 1 ? "1 UPDATE" : $"{Rows.Count} UPDATES";
+    public string CountText => Loc.Plural("UpdatesView_RowCount", Rows.Count);
 }
 
 /// <summary>
@@ -159,14 +160,12 @@ public sealed partial class UpdatesView : UserControl
 
         if (total > 0)
         {
-            CountLabel.Text = total == 1 ? "1 update" : $"{total:N0} updates";
+            CountLabel.Text = Loc.Plural("UpdatesView_Count", total);
             ListScroller.Visibility = Visibility.Visible;
 
             if (uncheckedCount > 0)
             {
-                UncheckedNote.Text = uncheckedCount == 1
-                    ? "1 game has never been checked, so it isn't listed here. Open it and hit Refresh to find out."
-                    : $"{uncheckedCount} games have never been checked, so they aren't listed here. Open one and hit Refresh to find out.";
+                UncheckedNote.Text = Loc.Plural("UpdatesView_Unchecked", uncheckedCount);
                 UncheckedNote.Visibility = Visibility.Visible;
             }
             return;
@@ -176,17 +175,15 @@ public sealed partial class UpdatesView : UserControl
         EmptyPanel.Visibility = Visibility.Visible;
         if (anyChecked)
         {
-            EmptyTitle.Text = "No updates found.";
+            EmptyTitle.Text = Loc.Get("UpdatesView_NoUpdates");
             EmptyBody.Text = uncheckedCount > 0
-                ? $"Every game 626 has checked is on its latest known version. {uncheckedCount} "
-                  + $"{(uncheckedCount == 1 ? "game has" : "games have")} never been checked — open one and hit Refresh to include it."
-                : "Every game 626 has checked is on its latest known version.";
+                ? Loc.Plural("UpdatesView_EmptyUnchecked", uncheckedCount)
+                : Loc.Get("UpdatesView_EmptyAllCurrent");
         }
         else
         {
-            EmptyTitle.Text = "No games have been checked yet.";
-            EmptyBody.Text = "This page reports what earlier Nexus refreshes already found — it never checks on its "
-                             + "own. Open a game and hit Refresh, and whatever it learns shows up here.";
+            EmptyTitle.Text = Loc.Get("UpdatesView_NoneChecked");
+            EmptyBody.Text = Loc.Get("UpdatesView_NoneCheckedBody");
         }
     }
 

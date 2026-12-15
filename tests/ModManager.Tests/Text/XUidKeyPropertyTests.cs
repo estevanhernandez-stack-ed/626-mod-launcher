@@ -35,7 +35,7 @@ public class XUidKeyPropertyTests
         ["ContentDialog"] = ["Title", "PrimaryButtonText", "SecondaryButtonText", "CloseButtonText"],
         ["ToggleSwitch"] = ["Header", "OnContent", "OffContent"],
         // Only the attached forms are keyed on these today.
-        ["ComboBox"] = [],
+        ["ComboBox"] = ["Header"],
         ["StackPanel"] = [],
     };
 

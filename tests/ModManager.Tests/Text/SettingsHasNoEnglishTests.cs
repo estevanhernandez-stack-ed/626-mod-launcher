@@ -31,6 +31,17 @@ public class SettingsHasNoEnglishTests
         ["LibraryCheckDialog", 0],
         ["ManualMatchDialog", 0],
         ["NewThemeDialog", 0],
+        ["HintBar", 0],
+        ["NexusCatalogDialog", 0],
+        ["NexusModDetailDialog", 0],
+        ["PatchDayDialog", 0],
+        ["ProfilesDialog", 0],
+        ["SafeClearDialog", 0],
+        ["SaveOfferDialog", 0],
+        ["Tools/ToolConfigureDialog", 0],
+        ["UpdateModsDialog", 0],
+        ["UpdatesView", 0],
+        ["Vortex/VortexTakeoverDialog", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]

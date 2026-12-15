@@ -1,6 +1,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
+using ModManager.App.Text;
 using ModManager.Core;
 
 namespace ModManager.App;
@@ -26,10 +27,10 @@ public sealed partial class SaveOfferDialog : ContentDialog
         _chosen = plan.Sources[0];
 
         var target = plan.Target.Label;
-        TitleText.Text = $"No {target} characters yet";
+        TitleText.Text = Loc.Format("SaveOffer_Title", target);
         SentenceText.Text = plan.Sources.Count == 1
-            ? $"Your characters are in your {plan.Sources[0].Type.Label} save. {gameName} in {target} mode reads a different file, so you'd start with an empty title screen."
-            : $"You have characters in more than one save, but not in {target}. {gameName} in {target} mode reads its own file, so you'd start with an empty title screen. Pick the save to copy over.";
+            ? Loc.Format("SaveOffer_SentenceOne", plan.Sources[0].Type.Label, gameName, target)
+            : Loc.Format("SaveOffer_SentenceMany", target, gameName, target);
 
         if (plan.Sources.Count == 1)
         {
@@ -41,9 +42,9 @@ public sealed partial class SaveOfferDialog : ContentDialog
             SourceDetailText.Visibility = Visibility.Collapsed;
             foreach (var s in plan.Sources)
             {
-                var label = $"{s.Type.Label}: {Who(s)}, last played {s.File.LastWriteUtc.ToLocalTime():MMM d}";
-                var radio = new RadioButton { Content = label, GroupName = "SaveOfferSource", Tag = s, IsChecked = ReferenceEquals(s, _chosen) };
-                AutomationProperties.SetAutomationId(radio, "SaveOfferSource." + s.Type.Extension.TrimStart('.'));
+                var label = Loc.Format("SaveOffer_SourceLabel", s.Type.Label, Who(s), s.File.LastWriteUtc.ToLocalTime());
+                var radio = new RadioButton { Content = label, GroupName = "SaveOfferSource", Tag = s, IsChecked = ReferenceEquals(s, _chosen) }; // not-prose: radio group name
+                AutomationProperties.SetAutomationId(radio, "SaveOfferSource." + s.Type.Extension.TrimStart('.')); // not-prose: automation id
                 AutomationProperties.SetName(radio, label);
                 radio.Checked += (_, _) => { _chosen = s; Refresh(); };
                 SourcesPanel.Children.Add(radio);
@@ -55,20 +56,22 @@ public sealed partial class SaveOfferDialog : ContentDialog
     private static string Who(SaveOfferSource s)
     {
         var f = s.File;
-        if (f.FirstCharacter is not { Length: > 0 } name) return f.Characters == 1 ? "1 character" : $"{f.Characters} characters";
-        var lead = f.FirstLevel is { } lvl ? $"{name}, level {lvl}" : name;
-        return f.Characters > 1 ? $"{lead}, and {f.Characters - 1} more" : lead;
+        if (f.FirstCharacter is not { Length: > 0 } name) return Loc.Plural("SaveOffer_Characters", f.Characters ?? 0);
+        var lead = f.FirstLevel is { } lvl ? Loc.Format("SaveOffer_WhoLevel", name, lvl) : name;
+        return f.Characters > 1 ? Loc.Format("SaveOffer_WhoMore", lead, f.Characters - 1) : lead;
     }
 
     private string Detail(SaveOfferSource s)
-        => $"Copy your {s.Type.Label} save over? {Who(s)} {(s.File.Characters > 1 ? "come" : "comes")} with it. Your {s.Type.Label} save stays as it is.";
+        => s.File.Characters > 1
+            ? Loc.Format("SaveOffer_DetailMany", s.Type.Label, Who(s), s.Type.Label)
+            : Loc.Format("SaveOffer_DetailOne", s.Type.Label, Who(s), s.Type.Label);
 
     private void Refresh()
     {
         WarningText.Visibility = _chosen.Warning == SaveOfferWarning.None ? Visibility.Collapsed : Visibility.Visible;
         var ack = _chosen.Warning == SaveOfferWarning.Acknowledge;
         AcknowledgeBox.Visibility = ack ? Visibility.Visible : Visibility.Collapsed;
-        var ackText = $"I understand this character may carry {_chosen.Type.Label} items into online play.";
+        var ackText = Loc.Format("SaveOffer_Acknowledge", _chosen.Type.Label);
         AcknowledgeBox.Content = ackText;
         AutomationProperties.SetName(AcknowledgeBox, ackText);
         if (!ack) AcknowledgeBox.IsChecked = false;

@@ -119,7 +119,7 @@ public class VocabularyTests
     public void A_profile_is_described_the_same_way_wherever_it_is_described()
     {
         // Five labels for two words was the original count. These are the two the user actually reads.
-        var dialog = Read("src", "ModManager.App", "ProfilesDialog.xaml");
+        var dialog = Read("src", "ModManager.App", "Strings", "en-US", "Resources.resw"); // the words moved to the table with ProfilesDialog (L5)
         var main = Read("src", "ModManager.App", "MainWindow.xaml");
 
         Assert.Contains("A profile saves which mods are on and which are off", dialog);

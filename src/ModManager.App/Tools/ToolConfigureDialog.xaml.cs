@@ -36,7 +36,7 @@ public sealed partial class ToolConfigureDialog : ContentDialog
                 .Where(f =>
                 {
                     var ext = Path.GetExtension(f).ToLowerInvariant();
-                    return ext is ".exe" or ".bat" or ".ps1" or ".cmd";
+                    return ext is ".exe" or ".bat" or ".ps1" or ".cmd"; // not-prose: file extensions
                 })
                 .Select(f => Path.GetRelativePath(tool.InstallDir, f).Replace('\\', '/'))
                 .ToList();
