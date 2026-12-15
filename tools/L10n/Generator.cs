@@ -27,27 +27,58 @@ public static class Generator
             var english = Tables.ReadEnglish(root, catalog);
             var before = refusals.Count;
 
-            foreach (var key in english.Keys.Where(k => !file.Entries.ContainsKey(k)))
+            var slots = Families.Slots(english, culture);
+            var expected = slots.ToDictionary(x => x.Key, x => x.English, StringComparer.Ordinal);
+
+            foreach (var key in expected.Keys.Where(k => !file.Entries.ContainsKey(k)))
                 refusals.Add($"{catalog}: {key} has no entry for {culture}.");
-            foreach (var key in file.Entries.Keys.Where(k => !english.ContainsKey(k)))
-                refusals.Add($"{catalog}: {key} is not a key in English.");
+            foreach (var key in file.Entries.Keys.Where(k => !expected.ContainsKey(k)))
+                refusals.Add(Families.FamilyOf(key) is not null
+                    ? $"{catalog}: {key} is a plural form {culture} does not use."
+                    : $"{catalog}: {key} is not a key in English.");
             foreach (var (key, entry) in file.Entries)
             {
-                if (!english.TryGetValue(key, out var en)) continue;
+                if (!expected.TryGetValue(key, out var en)) continue;
                 if (string.IsNullOrWhiteSpace(entry.Text)) refusals.Add($"{catalog}: {key} has empty text.");
                 if (entry.En != Hash.Of(en)) refusals.Add($"{catalog}: {key} answers an older English (hash differs).");
             }
             if (refusals.Count != before) continue;
 
             var doc = XDocument.Load(Paths.English(root, catalog), LoadOptions.PreserveWhitespace);
+            var dropped = new List<XElement>();
+            var lastOfFamily = new Dictionary<string, XElement>(StringComparer.Ordinal);
             foreach (var d in doc.Root!.Elements("data"))
             {
                 if (d.Attribute("type") is not null) continue;
                 var name = (string)d.Attribute("name")!;
+                if (Families.FamilyOf(name) is { } fam) lastOfFamily[fam] = d;
+                if (!expected.ContainsKey(name)) { dropped.Add(d); continue; }
                 var value = d.Element("value");
                 if (value is null) { value = new XElement("value"); d.AddFirst(value); }
                 value.Value = file.Entries[name].Text;
                 d.Elements("comment").Remove();
+            }
+
+            // A category English lacks (ru _few, _many) goes in right after the family's last English member, in that member's own layout.
+            var present = doc.Root.Elements("data").Select(d => (string)d.Attribute("name")!).ToHashSet(StringComparer.Ordinal);
+            foreach (var group in slots.Where(x => x.Family is not null && !present.Contains(x.Key)).GroupBy(x => x.Family!))
+            {
+                var anchor = lastOfFamily[group.Key];
+                var indent = anchor.PreviousNode as XText is { } ws && string.IsNullOrWhiteSpace(ws.Value) ? ws.Value : "\n  ";
+                foreach (var slot in group)
+                {
+                    var added = new XElement("data",
+                        new XAttribute("name", slot.Key),
+                        new XAttribute(XNamespace.Xml + "space", "preserve"),
+                        new XElement("value", file.Entries[slot.Key].Text));
+                    anchor.AddAfterSelf(new XText(indent), added);
+                    anchor = added;
+                }
+            }
+            foreach (var d in dropped)
+            {
+                if (d.PreviousNode is XText t && string.IsNullOrWhiteSpace(t.Value)) t.Remove();
+                d.Remove();
             }
             docs[catalog] = doc;
         }

@@ -45,9 +45,9 @@ public class GeneratorTests
         f.Save(Paths.Json(root, Culture, c));
     }
 
-    private static void Edit(string root, Cat c, Action<CatalogFile> change)
+    private static void Edit(string root, Cat c, Action<CatalogFile> change, string culture = Culture)
     {
-        var p = Paths.Json(root, Culture, c);
+        var p = Paths.Json(root, culture, c);
         var f = CatalogFile.Load(p);
         change(f);
         f.Save(p);
@@ -253,6 +253,76 @@ public class GeneratorTests
             Assert.Contains("DE One", r.Xml[Cat.Core]);
             Assert.False(File.Exists(Paths.CultureTable(root, Cat.App, Culture)));
             Assert.False(File.Exists(Paths.CultureTable(root, Cat.Core, Culture)));
+        }
+        finally { Clean(root); }
+    }
+
+    private static readonly (string Key, string En)[] Fam =
+        [("Before", "Before"), ("Mods_one", "{0} mod"), ("Mods_other", "{0} mods"), ("After", "After")];
+
+    private static void FamilyRoot(string culture, (string Key, string Text)[] rows, out string root)
+    {
+        root = L10nFixture.NewRoot(Fam, Core);
+        var en = new Dictionary<string, string>(Fam.ToDictionary(f => f.Key, f => f.En)) { ["Mods_few"] = "{0} mods", ["Mods_many"] = "{0} mods" };
+        L10nFixture.Complete(root, Cat.App, culture, rows.Select(r => (r.Key, en[r.Key], r.Text)));
+        L10nFixture.Complete(root, Cat.Core, culture, Core.Select(c => (c.Key, c.En, "X " + c.En)));
+    }
+
+    private static IReadOnlyList<string> Fences(string root, string culture)
+    {
+        var english = Catalogs.ReadTable(Paths.English(root, Cat.App));
+        var cultures = new Dictionary<string, IReadOnlyDictionary<string, string>> { [culture] = Catalogs.ReadTable(Paths.CultureTable(root, Cat.App, culture)) };
+        return CatalogFences.MissingKeys(english, cultures).Concat(CatalogFences.MissingPluralForms(english, cultures)).ToList();
+    }
+
+    [Fact]
+    public void A_Russian_family_generates_one_few_and_many_and_no_other()
+    {
+        FamilyRoot("ru-RU", [("Before", "B"), ("Mods_one", "1"), ("Mods_few", "2"), ("Mods_many", "5"), ("After", "A")], out var root);
+        try
+        {
+            var r = Generator.Generate(root, "ru-RU");
+            Assert.Empty(r.Refusals);
+            Assert.True(r.Written);
+            var path = Paths.CultureTable(root, Cat.App, "ru-RU");
+            var table = Catalogs.ReadTable(path);
+            Assert.Equal(["Before", "Mods_one", "Mods_few", "Mods_many", "After"], table.Keys);
+            Assert.Equal("2", table["Mods_few"]);
+            Assert.Empty(Fences(root, "ru-RU"));
+            // The added members sit in the surrounding format: CRLF between elements, the same two-space indent.
+            var raw = File.ReadAllText(path);
+            Assert.Contains("</data>\r\n  <data name=\"Mods_few\" xml:space=\"preserve\"><value>2</value></data>\r\n  <data name=\"Mods_many\"", raw);
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void A_Chinese_family_generates_only_other()
+    {
+        FamilyRoot("zh-CN", [("Before", "B"), ("Mods_other", "mods"), ("After", "A")], out var root);
+        try
+        {
+            var r = Generator.Generate(root, "zh-CN");
+            Assert.Empty(r.Refusals);
+            var table = Catalogs.ReadTable(Paths.CultureTable(root, Cat.App, "zh-CN"));
+            Assert.Equal(["Before", "Mods_other", "After"], table.Keys);
+            Assert.Empty(Fences(root, "zh-CN"));
+        }
+        finally { Clean(root); }
+    }
+
+    [Fact]
+    public void A_family_form_outside_the_required_set_or_missing_is_refused()
+    {
+        FamilyRoot("ru-RU", [("Before", "B"), ("Mods_one", "1"), ("Mods_few", "2"), ("Mods_many", "5"), ("After", "A")], out var root);
+        try
+        {
+            Edit(root, Cat.App, f => { f.Entries.Remove("Mods_many"); f.Entries["Mods_other"] = new Entry("o", Hash.Of("{0} mods"), null); }, "ru-RU");
+            var r = Generator.Generate(root, "ru-RU");
+            Assert.False(r.Written);
+            Assert.Equal(2, r.Refusals.Count);
+            Assert.Contains(r.Refusals, x => x.Contains("Mods_many"));
+            Assert.Contains(r.Refusals, x => x.Contains("Mods_other"));
         }
         finally { Clean(root); }
     }
