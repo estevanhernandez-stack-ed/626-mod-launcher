@@ -510,3 +510,49 @@ Tools_LaunchVia	Launch via {name}
 # src/ModManager.App/Tools/ToolLauncher.cs
 Tools_RunnableNotFound	Runnable not found: {exePath}. Use 'Open install folder' to reach the tool manually.
 Tools_FailedToStart	Failed to start process: {exePath}
+# src/ModManager.App/NexusCatalogView.xaml
+NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back
+NexusBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to this game's mods
+NexusCatalogBack.Text	Back
+NexusQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Search mods
+NexusQueryBox.PlaceholderText	Search mods…
+NexusSearchButton.Content	Search
+NexusSortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Sort
+NexusSortBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Change how the listing is ordered
+NexusCatalogMostEndorsed.Content	Most endorsed
+NexusCatalogMostDownloaded.Content	Most downloaded
+NexusCatalogRecentlyUpdated.Content	Recently updated
+NexusCatalogRecentlyAdded.Content	Recently added
+NexusCategoryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Category
+NexusCategoryBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Narrow the listing to one mod category
+NexusCatalogYouHaveThis.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have this mod and the author has published a newer version
+NexusCatalogYouHaveAlready.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have already downloaded this mod on Nexus
+NexusCatalogYouHaveEndorsed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	You have endorsed this mod
+NexusLoadMoreButton.Content	Load more
+NexusLoadMoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Fetch the next page of results
+NexusCatalogViewEndorsedBadge.Text	♥ Endorsed
+NexusCatalogViewEndorsedBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have endorsed this mod
+NexusCatalogViewGet.Content	Get
+NexusCatalogViewGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open this mod's page on Nexus to download
+NexusCatalogViewInstalledBadge.Text	Installed
+NexusCatalogViewInstalledBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have already downloaded this mod on Nexus
+NexusCatalogViewUpdateBadge.Text	Update available
+NexusCatalogViewUpdateBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText	You have this mod and the author has published a newer version
+# src/ModManager.App/NexusCatalogView.xaml.cs
+NexusCatalogView_By	by {Hit.Author}
+NexusCatalogView_Endorsements	♥ {n:N0}
+NexusCatalogView_Downloads	↓ {n:N0}
+NexusCatalogView_Version	v{Hit.Version!.TrimStart('v', 'V')}
+NexusCatalogView_Updated	Updated {u.ToLocalTime():MMM d, yyyy}
+NexusCatalogView_ThisGame	this game
+NexusCatalogView_Title	BROWSE NEXUS — {_gameName.ToUpperInvariant()}
+NexusCatalogView_LoadingMore	Loading…
+NexusCatalogView_Loading	Loading {_gameName} mods…
+NexusCatalogView_Searching	Searching…
+NexusCatalogView_LoadMore	Load more
+NexusCatalogView_Count	{Cards.Count:N0} of {_total:N0}
+NexusCatalogView_NoResults	No results for '{_query}'.
+NexusCatalogView_NoCategoryMods	No {c} mods found for {_gameName}.
+NexusCatalogView_NoMods	No Nexus mods found for {_gameName}.
+NexusCatalogView_AllCategories	All categories
+NexusCatalogView_CategoryLabel	{c.Name} ({c.Count:N0})

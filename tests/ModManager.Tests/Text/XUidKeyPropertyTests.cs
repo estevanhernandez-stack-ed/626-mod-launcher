@@ -16,6 +16,7 @@ public class XUidKeyPropertyTests
     private static readonly string[] Attached =
     [
         "[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name",
+        "[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText",
         "[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip",
     ];
 

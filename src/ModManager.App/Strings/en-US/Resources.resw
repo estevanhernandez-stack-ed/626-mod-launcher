@@ -758,6 +758,23 @@
   <data name="NexusCatalog_Initial" xml:space="preserve"><value>Search Nexus for {0} mods.</value></data>
   <data name="NexusCatalog_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
   <data name="NexusCatalog_Searching" xml:space="preserve"><value>searching…</value></data>
+  <data name="NexusCatalogView_By" xml:space="preserve"><value>by {0}</value></data>
+  <data name="NexusCatalogView_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
+  <data name="NexusCatalogView_Downloads" xml:space="preserve"><value>↓ {0:N0}</value></data>
+  <data name="NexusCatalogView_Version" xml:space="preserve"><value>v{0}</value></data>
+  <data name="NexusCatalogView_Updated" xml:space="preserve"><value>Updated {0:MMM d, yyyy}</value></data>
+  <data name="NexusCatalogView_ThisGame" xml:space="preserve"><value>this game</value></data>
+  <data name="NexusCatalogView_Title" xml:space="preserve"><value>BROWSE NEXUS — {0}</value></data>
+  <data name="NexusCatalogView_LoadingMore" xml:space="preserve"><value>Loading…</value></data>
+  <data name="NexusCatalogView_Loading" xml:space="preserve"><value>Loading {0} mods…</value></data>
+  <data name="NexusCatalogView_Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="NexusCatalogView_LoadMore" xml:space="preserve"><value>Load more</value></data>
+  <data name="NexusCatalogView_Count" xml:space="preserve"><value>{0:N0} of {1:N0}</value></data>
+  <data name="NexusCatalogView_NoResults" xml:space="preserve"><value>No results for '{0}'.</value></data>
+  <data name="NexusCatalogView_NoCategoryMods" xml:space="preserve"><value>No {0} mods found for {1}.</value></data>
+  <data name="NexusCatalogView_NoMods" xml:space="preserve"><value>No Nexus mods found for {0}.</value></data>
+  <data name="NexusCatalogView_AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="NexusCatalogView_CategoryLabel" xml:space="preserve"><value>{0} ({1:N0})</value></data>
   <data name="NexusModDetail_LoadFailed" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again.</value></data>
   <data name="NexusModDetail_LoadFailedBrowser" xml:space="preserve"><value>Couldn't load this mod's details from Nexus. Check your connection and try again — you can still open the mod page in your browser.</value></data>
   <data name="NexusModDetail_Endorsements" xml:space="preserve"><value>♥ {0:N0}</value></data>
@@ -882,4 +899,85 @@
   <data name="Tools_NoDataDir" xml:space="preserve"><value>No game data dir available — can't snapshot INI history.</value></data>
   <data name="Tools_RunnableNotFound" xml:space="preserve"><value>Runnable not found: {0}. Use 'Open install folder' to reach the tool manually.</value></data>
   <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}</value></data>
+  <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Back to this game's mods</value>
+  </data>
+  <data name="NexusCatalogBack.Text" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="NexusCatalogMostDownloaded.Content" xml:space="preserve">
+    <value>Most downloaded</value>
+  </data>
+  <data name="NexusCatalogMostEndorsed.Content" xml:space="preserve">
+    <value>Most endorsed</value>
+  </data>
+  <data name="NexusCatalogRecentlyAdded.Content" xml:space="preserve">
+    <value>Recently added</value>
+  </data>
+  <data name="NexusCatalogRecentlyUpdated.Content" xml:space="preserve">
+    <value>Recently updated</value>
+  </data>
+  <data name="NexusCatalogYouHaveAlready.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>You have already downloaded this mod on Nexus</value>
+  </data>
+  <data name="NexusCatalogYouHaveEndorsed.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>You have endorsed this mod</value>
+  </data>
+  <data name="NexusCatalogYouHaveThis.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>You have this mod and the author has published a newer version</value>
+  </data>
+  <data name="NexusCategoryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="NexusCategoryBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Narrow the listing to one mod category</value>
+  </data>
+  <data name="NexusLoadMoreButton.Content" xml:space="preserve">
+    <value>Load more</value>
+  </data>
+  <data name="NexusLoadMoreButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Fetch the next page of results</value>
+  </data>
+  <data name="NexusQueryBox.PlaceholderText" xml:space="preserve">
+    <value>Search mods…</value>
+  </data>
+  <data name="NexusQueryBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Search mods</value>
+  </data>
+  <data name="NexusSearchButton.Content" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="NexusSortBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="NexusSortBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Change how the listing is ordered</value>
+  </data>
+  <data name="NexusCatalogViewEndorsedBadge.Text" xml:space="preserve">
+    <value>♥ Endorsed</value>
+  </data>
+  <data name="NexusCatalogViewEndorsedBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>You have endorsed this mod</value>
+  </data>
+  <data name="NexusCatalogViewGet.Content" xml:space="preserve">
+    <value>Get</value>
+  </data>
+  <data name="NexusCatalogViewGet.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
+    <value>Open this mod's page on Nexus to download</value>
+  </data>
+  <data name="NexusCatalogViewInstalledBadge.Text" xml:space="preserve">
+    <value>Installed</value>
+  </data>
+  <data name="NexusCatalogViewInstalledBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>You have already downloaded this mod on Nexus</value>
+  </data>
+  <data name="NexusCatalogViewUpdateBadge.Text" xml:space="preserve">
+    <value>Update available</value>
+  </data>
+  <data name="NexusCatalogViewUpdateBadge.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.HelpText" xml:space="preserve">
+    <value>You have this mod and the author has published a newer version</value>
+  </data>
 </root>
