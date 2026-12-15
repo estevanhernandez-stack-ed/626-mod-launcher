@@ -44,6 +44,35 @@ public static class CoreTextLog
         catch { return ex.GetType().FullName ?? "Exception"; }
     }
 
+    private static readonly string[] PluralSuffixes = ["_zero", "_one", "_two", "_few", "_many", "_other"]; // not-prose: plural key suffixes
+
+    /// <summary>The message in the current UI language. A keyed exception is composed again from its key and arguments,
+    /// so a message made before a language switch reads in the new language (L8a). Any other exception gives its
+    /// Message. Never throws.</summary>
+    public static string Shown(Exception ex)
+    {
+        try
+        {
+            if (ex is not ICoreText t || !CoreText.Has(t.TextKey)) return ex.Message;
+            var args = t.TextArgs.ToArray();
+            if (PluralBase(t.TextKey) is { } key && args.Length > 0 && args[0] is long or int)
+                return CoreText.Plural(key, Convert.ToInt64(args[0], System.Globalization.CultureInfo.InvariantCulture), args[1..]);
+            return CoreText.Format(t.TextKey, args);
+        }
+        catch
+        {
+            try { return ex.Message; }
+            catch { return ex.GetType().FullName ?? "Exception"; } // not-prose: type name fallback
+        }
+    }
+
+    private static string? PluralBase(string key)
+    {
+        foreach (var s in PluralSuffixes)
+            if (key.EndsWith(s, StringComparison.Ordinal)) return key[..^s.Length];
+        return null;
+    }
+
     private static string Compose(Exception ex)
     {
         var hasCore = false;

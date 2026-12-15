@@ -26,9 +26,9 @@ public static class CoreTextArg
     private sealed class EmbeddedMessage(Exception inner, bool trimPeriod) : IFormattable
     {
         public string ToString(string? format, IFormatProvider? provider)
-            => Trim(provider is EnglishFormat ? CoreTextLog.English(inner) : inner.Message);
+            => Trim(provider is EnglishFormat ? CoreTextLog.English(inner) : CoreTextLog.Shown(inner));
 
-        public override string ToString() => Trim(inner.Message);
+        public override string ToString() => Trim(CoreTextLog.Shown(inner));
 
         private string Trim(string s) => trimPeriod && s.EndsWith('.') ? s[..^1] : s;
     }

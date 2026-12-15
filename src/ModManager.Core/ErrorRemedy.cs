@@ -46,19 +46,19 @@ public static class ErrorRemedy
     {
         // Already says what happened, that nothing moved, and what to do. The generic remedy below
         // would add "try again after a Refresh", which cannot help: the fix is choosing a copy.
-        HeldCopyCollisionException => e.Message,
+        HeldCopyCollisionException => CoreTextLog.Shown(e),
         // Already says the mod went, which folder is left, and what to do; the in-use wording below would
         // hide the folder.
-        HeldFolderLeftException => e.Message,
+        HeldFolderLeftException => CoreTextLog.Shown(e),
         // A Plugins.txt refusal (game running, no list yet, an unlistable name) is a whole sentence with its own fix.
-        Plugins.PluginsTxtException => e.Message,
+        Plugins.PluginsTxtException => CoreTextLog.Shown(e),
         // A whole sentence already: which file, and that it is the game's. Nothing to retry.
-        BaseGameFileException => e.Message,
+        BaseGameFileException => CoreTextLog.Shown(e),
         // Says the game updated, that nothing moved, and to get the current file from Steam. A Refresh can't help.
-        OlderBuildOriginalException => e.Message,
+        OlderBuildOriginalException => CoreTextLog.Shown(e),
         // Win32 error codes discriminate first — exception MESSAGES are localized to the OS
         // language, so English fragments only serve as a fallback for non-Win32 IOExceptions.
-        Text.CoreInvalidDataException => CoreText.Sentences(e.Message, CoreText.Get("ErrorRemedy_TryAgainSuffix")),
+        Text.CoreInvalidDataException => CoreText.Sentences(CoreTextLog.Shown(e), CoreText.Get("ErrorRemedy_TryAgainSuffix")),
         IOException io when Win32(io) is 32 or 33 || Mentions(io, "being used by another process") => // not-prose: matches Windows' own message text
             CoreText.Get("ErrorRemedy_InUse"),
         IOException io when Win32(io) is 112 or 39 || Mentions(io, "not enough space") => // not-prose: matches Windows' own message text
@@ -67,7 +67,7 @@ public static class ErrorRemedy
             CoreText.Get("ErrorRemedy_Denied"),
         FileNotFoundException or DirectoryNotFoundException =>
             CoreText.Get("ErrorRemedy_Missing"),
-        _ => CoreText.Sentences(e.Message, CoreText.Get("ErrorRemedy_TryAgainSuffix")),
+        _ => CoreText.Sentences(CoreTextLog.Shown(e), CoreText.Get("ErrorRemedy_TryAgainSuffix")),
     };
 
     // ERROR_SHARING_VIOLATION 32 / ERROR_LOCK_VIOLATION 33 / ERROR_HANDLE_DISK_FULL 39 /
