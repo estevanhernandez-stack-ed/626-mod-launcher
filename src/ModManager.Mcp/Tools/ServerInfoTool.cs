@@ -24,7 +24,8 @@ public static class ServerInfoTool
         // 7: get_what_changed (What broke, third slice).
         // 8: get_server_info reports dataRoot and localRoot; the server ships in the installers.
         // 9: register_game takes manifestId, so a copy with no store id keeps its entry and ban risk.
-        catalogVersion = 9,
+        // 10: get_app_settings reports language (L3b).
+        catalogVersion = 10,
         // .mcp.json runs the server with --no-build, so it serves whatever was last compiled. That
         // sat on a nine-day-old binary through an entire session with nothing to surface it: no
         // payload carried a version, so the only way to notice was comparing file timestamps, which

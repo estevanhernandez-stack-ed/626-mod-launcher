@@ -115,9 +115,11 @@ a shopper ends up being sold an English app in French.
 
 **Add the first. Never add the second without the third.**
 
-The manifest currently reads `<Resource Language="x-generate" />`, which derives the declared list
-from resources actually present in the package. There are none, so it declares one. Leave it that
-way. Hardcoding a language list there tells the Store to offer the app to people it cannot serve.
+The manifest declares exactly the UI languages 626 ships, `en-US` today, and never `x-generate`.
+`x-generate` declares a language the moment one `.resw` exists, which is the lie the table above warns about.
+The list must equal `UiLanguage.Shipped` and the csproj's `ShippedUiLanguage` items
+(`ShippedLanguagesAgreeTests`), and CI checks the built package (`scripts/check-store-languages.ps1`).
+A language is added to all three only with its translation (L8).
 
 **Machine translation is worse than English here.** The listing is written in a specific voice —
 builder-to-builder, second person, no corporate speak — and that voice is the first thing a machine

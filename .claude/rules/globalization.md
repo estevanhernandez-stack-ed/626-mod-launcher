@@ -14,7 +14,8 @@ startup pin. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechanism-design.md
 - A date or number in a file name, a key or anything written to disk formats with `CultureInfo.InvariantCulture`: the
   culture as the second argument of `ToString`, or `string.Create(CultureInfo.InvariantCulture, $"...")` for an
   interpolation. Round-trip stamps use `"O"`.
-- A date or number a person reads formats with `CultureInfo.CurrentCulture`, which `Program.PinCultures` sets at
-  startup (`en-US` until L3b resolves the language). Never `InvariantCulture` on display text.
+- A date or number a person reads formats with `CultureInfo.CurrentCulture`, which `Program.ApplyLanguage` sets at
+  startup from the resolved language (`UiLanguage` in Core; `ShippedLanguagesAgreeTests` keeps the manifest, the
+  App's list and `UiLanguage.Shipped` in agreement). Never `InvariantCulture` on display text.
 - Tests run under invariant cultures (`CultureTestEnvironment`); a test that needs another culture restores it in a
   `finally`.

@@ -19,7 +19,7 @@ public class ServerInfoToolTests
     }
 
     [Fact]
-    public void It_reports_the_folders_it_answers_from_and_catalog_8()
+    public void It_reports_the_folders_it_answers_from_and_catalog_10()
     {
         var (data, local) = (McpConfig.DataRoot, McpConfig.LocalRoot);
         try
@@ -29,7 +29,7 @@ public class ServerInfoToolTests
             var json = JsonSerializer.SerializeToElement(ServerInfoTool.GetServerInfo());
             Assert.Equal(@"C:\probe\Roaming\ModManagerBuilder", json.GetProperty("dataRoot").GetString());
             Assert.Equal(@"C:\probe\Local\ModManagerBuilder", json.GetProperty("localRoot").GetString());
-            Assert.Equal(9, json.GetProperty("catalogVersion").GetInt32());
+            Assert.Equal(10, json.GetProperty("catalogVersion").GetInt32());
         }
         finally { (McpConfig.DataRoot, McpConfig.LocalRoot) = (data, local); }
     }

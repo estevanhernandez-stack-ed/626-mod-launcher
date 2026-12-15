@@ -117,6 +117,11 @@ L3. **The mechanism and its fences, on one surface.** `M`
     the agent tool stays invariant (`GlobalizationModeTests`). 12 comparisons and 6 sorts are `Ordinal`, a zero-width
     file name no longer reads as a folder, and 12 file-name dates are `InvariantCulture`. Three `"g"` time stamps now
     read in 12-hour form. The Velopack and Store builds wait on a smoke.
+    L3b, `docs/superpowers/plans/2026-12-14-l3b-mechanism-and-fences.md`: the `language` key, `UiLanguage`, the
+    bootstrap (`Program.ApplyLanguage`, both cultures and the MRT override), `Loc` with no caller, an empty
+    `Resources.resw`, the manifest pinned to `en-US` with a Store CI check, and the 6 fences. The XAML baseline is 416
+    prose-shaped literals in 28 files; `CountAll` counts 570, Settings 77. Settings is done at `CountAll` 5, not at
+    fence 1 zero. Five live start cases passed on Neb. The Velopack and Store builds wait on a smoke.
 L4. **A WinUI writer for Vibe-Lingual.** `M`, cross-repo
     Its master already has the .NET detect arm, the XAML scanner and a `wpf-resx` writer that rewrote RoRoRo's 29 XAML
     files with 7 honest stand-downs. A `winui-resw` writer (emits `x:Uid` and `.resw`) makes 626 its first WinUI

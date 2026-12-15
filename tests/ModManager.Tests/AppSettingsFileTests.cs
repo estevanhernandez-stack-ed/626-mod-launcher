@@ -19,7 +19,7 @@ public class AppSettingsFileTests : IDisposable
         Assert.Equal("missing", s.FileState);
         Assert.Equal(("solid", true, true, true, false, (string?)null),
             (s.Backdrop, s.AutoUpdateDefinitions, s.AutoCheckModUpdates, s.KeepPluginsUpdated, s.CloseToTray, s.ThemeId));
-        Assert.Equal(6, s.Defaulted.Count);
+        Assert.Equal(7, s.Defaulted.Count);
     }
 
     [Theory]
@@ -49,7 +49,23 @@ public class AppSettingsFileTests : IDisposable
         Assert.True(s.CloseToTray);
         Assert.True(s.KeepPluginsUpdated);   // 0 is not a bool
         Assert.Null(s.ThemeId);              // blank is no pick
-        Assert.Equal(new[] { "autoUpdateDefinitions", "autoCheckModUpdates", "keepPluginsUpdated", "themeId" }, s.Defaulted);
+        Assert.Equal(new[] { "autoUpdateDefinitions", "autoCheckModUpdates", "keepPluginsUpdated", "themeId", "language" }, s.Defaulted);
+    }
+
+    [Theory]
+    [InlineData("""{ "language": "de-DE" }""", "de-DE", false)]
+    [InlineData("""{ "language": " de-DE " }""", "de-DE", false)]
+    [InlineData("""{ "language": "  " }""", null, true)]
+    [InlineData("""{ "language": 42 }""", null, true)]
+    [InlineData("""{ }""", null, true)]
+    public void The_language_tag_reads_as_written_and_defaults_when_blank_or_mistyped(string json, string? expected, bool defaulted)
+    {
+        File.WriteAllText(FilePath, json);
+
+        var s = AppSettingsFile.Read(FilePath);
+
+        Assert.Equal(expected, s.Language);
+        Assert.Equal(defaulted, s.Defaulted.Contains("language"));
     }
 
     [Fact]
@@ -238,7 +254,7 @@ public class AppSettingsFileTests : IDisposable
     // ---- ThemeChangedOnDisk: when a running window follows a pick made outside it ----
 
     private static AppSettingsSnapshot Snap(string? themeId, string state = "ok")
-        => new("solid", true, true, true, false, themeId, state, Array.Empty<string>());
+        => new("solid", true, true, true, false, themeId, null, state, Array.Empty<string>());
 
     [Fact]
     public void A_different_saved_theme_is_followed()

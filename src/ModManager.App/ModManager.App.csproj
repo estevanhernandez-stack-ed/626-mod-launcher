@@ -9,7 +9,7 @@
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
     <!-- L3a: ICU on, so a named culture can exist (Directory.Build.props sets invariant for every other project).
-         Program.PinCultures sets the cultures. Plan: docs/superpowers/plans/2026-12-14-l3a-icu-on.md -->
+         Program.ApplyLanguage sets the cultures. Plan: docs/superpowers/plans/2026-12-14-l3a-icu-on.md -->
     <InvariantGlobalization>false</InvariantGlobalization>
     <Platforms>x64;ARM64</Platforms>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
@@ -197,15 +197,23 @@
     <Warning Text="BundleVCRuntime: no VC143.CRT redist DLLs found under VS 2022; the portable build will require VC++ Redist x64 on the target machine." Condition="'@(VCRedistCrtDll)' == ''" />
   </Target>
 
+  <!-- The UI languages 626 ships. Must equal UiLanguage.Shipped (Core) and the Resource list in Package.appxmanifest;
+       ShippedLanguagesAgreeTests pins all three. A language is added to all three only with its translation. -->
+  <ItemGroup>
+    <ShippedUiLanguage Include="en-US" />
+  </ItemGroup>
+
   <!--
     Trim WinUI localization. The Windows App SDK ships .mui resource folders for ~85 languages
-    (de-DE, ja-JP, ...), each ~44 KB — that's where the 88-folder sprawl comes from. An English
-    friends-first build needs none but en-us; WinUI's built-in control strings stay English.
-    Removes the culture .mui folders from the publish output, keeping en-us.
+    (de-DE, ja-JP, ...), each ~44 KB, which is where the 88-folder sprawl comes from. The trim keeps
+    the .mui folders of every shipped UI language (L1 trap 4) and removes the rest.
   -->
   <Target Name="TrimWinUiLanguages" AfterTargets="Publish">
+    <PropertyGroup>
+      <_MuiKeep>@(ShippedUiLanguage-&gt;'$(PublishDir)%(Identity)\**\*.mui')</_MuiKeep>
+    </PropertyGroup>
     <ItemGroup>
-      <_MuiFile Include="$(PublishDir)**\*.mui" Exclude="$(PublishDir)en-us\**\*.mui" />
+      <_MuiFile Include="$(PublishDir)**\*.mui" Exclude="$(_MuiKeep)" />
     </ItemGroup>
     <RemoveDir Directories="@(_MuiFile-&gt;'%(RootDir)%(Directory)'-&gt;Distinct())" Condition="'@(_MuiFile)' != ''" />
   </Target>

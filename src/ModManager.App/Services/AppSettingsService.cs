@@ -161,10 +161,13 @@ public sealed class AppSettingsService : IDisposable
         catch { /* a watcher callback must never take the app down */ }
     }
 
+    /// <summary>Where app-settings.json lives for this user. Read by the bootstrap before the service exists.</summary>
+    public static string DefaultPath { get; } = AppSettingsFile.PathIn(System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder"));
+
     public AppSettingsService()
     {
-        Path = AppSettingsFile.PathIn(System.IO.Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder"));
+        Path = DefaultPath;
 
         // Core reads the file (one parse, per-key defaults), so the agent's get_app_settings reports
         // exactly what this instance starts from.

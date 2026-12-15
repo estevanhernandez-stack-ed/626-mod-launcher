@@ -59,6 +59,12 @@ jobs:
         shell: pwsh
         run: ./scripts/check-store-seal.ps1 -SkipBuild
 
+      - name: Verify Store languages
+        # The built manifest must declare exactly the shipped UI languages (L1 trap 1: x-generate declared German
+        # the moment one German key existed). The suite pins the source lists; only the built package can show this.
+        shell: pwsh
+        run: ./scripts/check-store-languages.ps1
+
       - name: Upload msixbundle
         uses: actions/upload-artifact@v4
         with:

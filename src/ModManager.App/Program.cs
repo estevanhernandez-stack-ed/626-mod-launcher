@@ -24,9 +24,9 @@ public static class Program
     {
         VelopackApp.Build().SetArgs(args).Run();
 
-        // Before anything formats a date or number: ICU is on for the App, so the cultures would otherwise follow the
-        // Windows region.
-        PinCultures();
+        // Before anything formats a date or number or loads a resource: resolve the language setting to a shipped
+        // one and apply it to the .NET cultures and to MRT (ICU is on, so the cultures would follow the Windows region).
+        ApplyLanguage();
 
         // Close to tray (B1): a launcher hidden in the tray is still running, so starting it again
         // from the Start menu must bring that window back, not open a second one over the same
@@ -48,22 +48,41 @@ public static class Program
         });
     }
 
-    // L3a: ICU is on for the App, so CurrentCulture would follow the Windows region. Pin both cultures to English
-    // until L3b resolves the language setting (spec 2026-12-14-l3-app-mechanism-design). Never stops startup.
-    private static void PinCultures()
+    // L3b: the language the App speaks, before anything formats or loads a resource (spec
+    // 2026-12-14-l3-app-mechanism-design, "The bootstrap"). Always writes a named, shipped tag, never "": a packaged
+    // override is sticky, so every launch overwrites it, and clearing it through the WinAppSDK API crashed the
+    // packaged app in L1. Never stops startup.
+    private static void ApplyLanguage()
     {
         try
         {
-            var en = System.Globalization.CultureInfo.GetCultureInfo("en-US");
-            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = en;
-            System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = en;
-            System.Globalization.CultureInfo.CurrentCulture = en;
-            System.Globalization.CultureInfo.CurrentUICulture = en;
+            var setting = ModManager.Core.AppSettingsFile.Read(ModManager.App.Services.AppSettingsService.DefaultPath).Language;
+            var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, WindowsLanguages(), ModManager.Core.Text.UiLanguage.Shipped);
+            ModManager.Core.Text.UiLanguage.Apply(tag);
+            SetResourceLanguage(tag);
         }
         catch (Exception e)
         {
-            ModManager.App.Services.AppDiagnostics.Log("culture-pin", e);
+            ModManager.App.Services.AppDiagnostics.Log("language", e);
+            try { ModManager.Core.Text.UiLanguage.Apply(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
+            try { SetResourceLanguage(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
         }
+    }
+
+    // The MRT half, which x:Uid and ResourceLoader resolve against. Packaged and unpackaged keep the override in
+    // different places (L1 trap 2).
+    private static void SetResourceLanguage(string tag)
+    {
+        if (ModManager.App.Services.AgentToolService.PackageFamilyName() is not null)
+            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
+        else
+            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
+    }
+
+    private static IReadOnlyList<string> WindowsLanguages()
+    {
+        try { return Windows.System.UserProfile.GlobalizationPreferences.Languages.ToList(); }
+        catch { return [System.Globalization.CultureInfo.CurrentUICulture.Name]; }
     }
 
     /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
