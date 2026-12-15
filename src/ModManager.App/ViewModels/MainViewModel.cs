@@ -163,7 +163,30 @@ public sealed partial class MainViewModel : ObservableObject
     [ObservableProperty] public partial ObservableCollection<GameOption> Games { get; set; } = new();
     [ObservableProperty] public partial GameOption? ActiveGame { get; set; }
     [ObservableProperty] public partial ObservableCollection<ModRowViewModel> Mods { get; set; } = new();
-    [ObservableProperty] public partial string StatusText { get; set; } = Loc.Get("MainVm_NoGame");
+    private HeldText _status = HeldText.From(() => Loc.Get("MainVm_NoGame"));
+
+    /// <summary>The status line as held text: what a language switch carries and says again (L8a).</summary>
+    public HeldText Status => _status;
+
+    /// <summary>The status line. Bound by AppStatusText. The setter goes in L8a Task 7; until then a set is fixed text.</summary>
+    public string StatusText
+    {
+        get => _status.Text;
+        set => ShowStatus(HeldText.Fixed(value));
+    }
+
+    /// <summary>Compose a status line and keep the composer. The composer captures locals, never a field or this.</summary>
+    public void SetStatus(Func<string> compose) => ShowStatus(HeldText.From(compose));
+
+    /// <summary>A status line that cannot be composed again. Each call site says why, with a "// fixed:" comment.</summary>
+    public void ShowFixedStatus(string text) => ShowStatus(HeldText.Fixed(text));
+
+    public void ShowStatus(HeldText held)
+    {
+        var changed = !string.Equals(_status.Text, held.Text, StringComparison.Ordinal);
+        _status = held;
+        if (changed) OnPropertyChanged(nameof(StatusText));
+    }
     [ObservableProperty] public partial string GameRootText { get; set; } = "";
     [ObservableProperty] public partial string ActiveMode { get; set; } = "all"; // not-prose: loadout mode id
 
@@ -297,15 +320,15 @@ public sealed partial class MainViewModel : ObservableObject
     private static readonly TimeSpan AnswerHold = TimeSpan.FromSeconds(4);
 
     /// <summary>A progress tick. Yields to an answer the user is still reading.</summary>
-    private void AmbientStatus(string text)
+    private void AmbientStatus(Func<string> compose)
     {
-        if (_statusHold.AmbientAllowed) StatusText = text;
+        if (_statusHold.AmbientAllowed) SetStatus(compose);
     }
 
     /// <summary>An answer to something the user just did. Holds the line against ambient ticks.</summary>
-    private void AnswerStatus(string text)
+    private void AnswerStatus(Func<string> compose)
     {
-        StatusText = text;
+        SetStatus(compose);
         _statusHold.Hold(AnswerHold);
     }
 
@@ -356,7 +379,9 @@ public sealed partial class MainViewModel : ObservableObject
         // An ANSWER, not chatter: the run being refused is writing its own counter several times a
         // second, and without the hold it erases this before it can be read — which is precisely how
         // a working guard reads as a dead click.
-        AnswerStatus(_longOp.RefusalMessage);
+        // The slot's refusal reads its live holder, which is gone once the run ends: keep the sentence as composed.
+        var refusal = _longOp.RefusalMessage;
+        AnswerStatus(() => refusal);
         return true;
     }
 
@@ -375,7 +400,7 @@ public sealed partial class MainViewModel : ObservableObject
     {
         if (RefuseIfLongOpRunning()) return true;   // it has a name — use it
         if (!IsBusy) return false;
-        AnswerStatus(Loc.Get("MainVm_BusyWait"));
+        AnswerStatus(() => Loc.Get("MainVm_BusyWait"));
         return true;
     }
 
@@ -773,14 +798,18 @@ public sealed partial class MainViewModel : ObservableObject
         ThemeOptions = _themes.Themes;
         RestoreThemeSelection(savedId);
         if (SelectedTheme is not { } showing) return;
-        StatusText = _outsideThemeStatus = showing.Id == savedId
-            ? Loc.Format("MainVm_ThemeSwitched", showing.Name)
-            : Loc.Format("MainVm_ThemeUnknown", savedId, showing.Name);
+        var wanted = savedId;
+        var shownId = showing.Id;
+        var shownName = showing.Name;
+        SetStatus(() => shownId == wanted
+            ? Loc.Format("MainVm_ThemeSwitched", shownName)
+            : Loc.Format("MainVm_ThemeUnknown", wanted, shownName));
+        _outsideThemeStatus = Status;
     }
 
     // The status line an outside theme change last set. A pick made here afterwards replaces it, or it
     // would go on naming a theme that is no longer showing (PR375 live check).
-    private string? _outsideThemeStatus;
+    private HeldText? _outsideThemeStatus;
 
     // Segmented Loadout control: the selected segment tints with the theme accent; the others stay
     // transparent so the surrounding Border background shows through. Twin foregrounds keep contrast.
@@ -822,7 +851,7 @@ public sealed partial class MainViewModel : ObservableObject
         // Este's call), advisory-only, and skipped during the startup restore to keep launch quiet.
         if (value is not null && !_restoringTheme)
         {
-            if (_outsideThemeStatus is not null && StatusText == _outsideThemeStatus) StatusText = Loc.Format("MainVm_ThemeApplied", value.Name);
+            if (_outsideThemeStatus is not null && ReferenceEquals(Status, _outsideThemeStatus)) { var name = value.Name; SetStatus(() => Loc.Format("MainVm_ThemeApplied", name)); }
             _outsideThemeStatus = null;
             var contrast = ModManager.Core.Themes.ContrastReport(value);
             if (contrast.Count > 0)
@@ -951,7 +980,7 @@ public sealed partial class MainViewModel : ObservableObject
         var notices = ModManager.Core.Persistence.DamagedFiles.TakeNotices();
         foreach (var n in notices)
             AppDiagnostics.Log("damaged-file", $"{ModManager.Core.Persistence.DamagedFiles.SentenceEnglish(n)} ({n.AsidePath ?? n.Path})"); // not-prose: log line, English by design
-        if (notices.Count > 0) AnswerStatus(ModManager.Core.Persistence.DamagedFiles.Sentence(notices[^1]));
+        if (notices.Count > 0) { var last = notices[^1]; AnswerStatus(() => ModManager.Core.Persistence.DamagedFiles.Sentence(last)); }
     }
 
     private async Task ReloadModsCoreAsync()
@@ -1719,14 +1748,21 @@ public sealed partial class MainViewModel : ObservableObject
             // throw. Without this the row just reloaded as off with no word why. The reason is a lowercase
             // clause from Core.
             if (row.Enabled && !outcome.Applied && !string.IsNullOrEmpty(outcome.Reason))
-                AnswerStatus(Loc.Format("MainVm_StillOff", row.Mod.Name, outcome.Reason));
+            {
+                var modName = row.Mod.Name;
+                var reason = outcome.Reason;
+                AnswerStatus(() => Loc.Format("MainVm_StillOff", modName, reason));
+            }
             // B4 stage two: a turn-on can succeed and still leave files in disabled-trees/<Mod> (under a
             // tree the game no longer declares). The mod is on, and the user is told where the rest is
             // rather than finding out on the next off. ExtraTreeLeftover gives the folder and whether it
             // could be read, which the outcome's warning text doesn't separate.
             else if (row.Enabled && outcome.Applied && outcome.Reason is not null
                 && Scanner.ExtraTreeLeftover(_ctx, row.Mod.Name) is { } leftover)
-                AnswerStatus(ModTreesText.LeftoverStatus(row.Mod.Name, leftover));
+            {
+                var modName = row.Mod.Name;
+                AnswerStatus(() => ModTreesText.LeftoverStatus(modName, leftover));
+            }
             // Store build: a Plugins.txt edit that landed in the package's private copy never reaches the game.
             if (PluginsTxtWriteCheck.Redirected(_ctx)) StatusText = PluginsTxtWriteCheck.RedirectedMessage;
         }
@@ -1918,13 +1954,18 @@ public sealed partial class MainViewModel : ObservableObject
             }
             return Scanner.SetAllModsAsync(on, _ctx!);
         });
-        if (saved is not null) StatusText = BulkSnapshot.Reassurance(saved);
+        if (saved is not null) { var profile = saved; SetStatus(() => BulkSnapshot.Reassurance(profile)); }
         // The rest went through; the ones that refused are named, with the reason 626 gave for each.
         if (directRefused.Count > 0)
-            StatusText = CoreText.Sentences(saved is not null ? StatusText : "",
-                on
-                    ? Loc.Format("MainVm_BulkRefusedOn", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))]))
-                    : Loc.Format("MainVm_BulkRefusedOff", directRefused.Count, CoreText.Sentences([.. directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))])));
+        {
+            var head = saved is not null ? Status : null;
+            var refused = directRefused.ToList();
+            var turningOn = on;
+            SetStatus(() => CoreText.Sentences(head?.Compose() ?? "",
+                turningOn
+                    ? Loc.Format("MainVm_BulkRefusedOn", refused.Count, CoreText.Sentences([.. refused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))]))
+                    : Loc.Format("MainVm_BulkRefusedOff", refused.Count, CoreText.Sentences([.. refused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error))]))));
+        }
     }
 
     /// <summary>Save the current enabled set before a bulk operation, and say where it went.
@@ -3578,7 +3619,7 @@ public sealed partial class MainViewModel : ObservableObject
         if (candidates.Count == 0) { StatusText = Loc.Get("MainVm_AllHaveDetails"); return 0; }
 
         var progress = new Progress<NexusRefreshProgress>(p =>
-            AmbientStatus(Loc.Format("MainVm_GettingDetailsProgress", p.Completed, p.Total)));
+            AmbientStatus(() => Loc.Format("MainVm_GettingDetailsProgress", p.Completed, p.Total)));
 
         var result = await NexusRefresh.RefreshAllAsync(
             candidates, domain!, source, throttle: () => Task.Delay(120), progress: progress, ct: ct);
@@ -3645,7 +3686,7 @@ public sealed partial class MainViewModel : ObservableObject
 
         // Built here, on the UI thread, so each report lands back on it (the workers run concurrently).
         var progress = new Progress<LooseIdentifyProgress>(p =>
-            AmbientStatus(Loc.Format("MainVm_NamingProgress", p.Completed, p.Total)));
+            AmbientStatus(() => Loc.Format("MainVm_NamingProgress", p.Completed, p.Total)));
         // The index is NOT grown here: these are guesses until the user approves them, and a rejected
         // guess grown now would come back next sweep as a stronger, call-free NameIndex proposal.
         // ApplyDiscoveriesAsync grows it with what was approved.
@@ -3791,7 +3832,7 @@ public sealed partial class MainViewModel : ObservableObject
             // passes will overwrite the status line before the user reads any of it — a user who
             // took the trouble to pick a folder has to be told what it contributed, at the end.
             string? downloadsNote = null;
-            string? sweptNote = null;   // what the name searches left undone: cap, stop, throttle (B2)
+            HeldText? sweptNote = null;   // what the name searches left undone: cap, stop, throttle (B2)
             if (!string.IsNullOrWhiteSpace(downloadsFolder) && !cts.IsCancellationRequested)
             {
                 StatusText = Loc.Get("MainVm_MatchingDownloads");
@@ -3811,18 +3852,18 @@ public sealed partial class MainViewModel : ObservableObject
             // busy/Stop state would void this run's busy ring for everything after it and steer
             // Stop at a token this run never checks.
             var searchProgress = new Progress<LooseIdentifyProgress>(p =>
-                AmbientStatus(Loc.Format("MainVm_SearchingNames", p.Completed, p.Total)));
+                AmbientStatus(() => Loc.Format("MainVm_SearchingNames", p.Completed, p.Total)));
             IReadOnlyList<LooseIdentifyProposal> identifications = Array.Empty<LooseIdentifyProposal>();
             // Null means the pass gated out or found nothing, and it has already written the SPECIFIC
             // reason (not connected / no domain / no loose mods need identifying / no matches). Keep
             // those words: the run must not answer "why is my list unchanged?" with "everything is
             // already identified", a claim it never got far enough to test.
-            string? searchNote = null;
+            HeldText? searchNote = null;
             if (!cts.IsCancellationRequested)
             {
                 var (found, rowsThrottled) = await SearchUnnamedRowsAsync(ctx, searchProgress, cts.Token);
-                if (rowsThrottled) sweptNote = StatusText;   // the throttle, said; kept past the final line
-                else if (found is null) searchNote = StatusText;
+                if (rowsThrottled) sweptNote = Status;   // the throttle, said; kept past the final line
+                else if (found is null) searchNote = Status;
                 if (found is not null) identifications = found;
 
                 // Swept files are not rows yet, so the pass above — which searches _allRows — never
@@ -3834,7 +3875,8 @@ public sealed partial class MainViewModel : ObservableObject
                     && await NameSweptCandidatesAsync(adoptions, ctx, DiscoveryNameSearch.RequestedCap, cts.Token) is { } swept)
                 {
                     adoptions = swept.Proposals;
-                    sweptNote = DiscoveryNameSearch.Note(swept, auto: false);
+                    // Note is null when the search left nothing to say: no held text then, as before.
+                    { var s = swept; sweptNote = DiscoveryNameSearch.Note(s, auto: false) is null ? null : HeldText.From(() => DiscoveryNameSearch.Note(s, auto: false) ?? ""); }
                 }
             }
 
@@ -3842,14 +3884,19 @@ public sealed partial class MainViewModel : ObservableObject
 
             if (adoptions.Count == 0 && identifications.Count == 0)
             {
-                StatusText = IdentifyRunReport.Summarize(new IdentifyRunOutcome
+                var filledNow = filled;
+                var stoppedNow = stopped;
+                var downloads = downloadsNote;
+                var swept = sweptNote;
+                var nothing = searchNote;
+                SetStatus(() => IdentifyRunReport.Summarize(new IdentifyRunOutcome
                 {
-                    Filled = filled,
-                    Stopped = stopped,
-                    DownloadsNote = downloadsNote,
-                    NameSearchNote = sweptNote,
-                    NothingHappenedLine = searchNote,
-                });
+                    Filled = filledNow,
+                    Stopped = stoppedNow,
+                    DownloadsNote = downloads,
+                    NameSearchNote = swept?.Compose(),
+                    NothingHappenedLine = nothing?.Compose(),
+                }));
                 return;
             }
 
@@ -3871,8 +3918,8 @@ public sealed partial class MainViewModel : ObservableObject
             // / neither) and has put the right one on the status line. Capture it — the zero-key case
             // is the downloads-folder NORM, so a user who just approved "Adopt 3 mods" would
             // otherwise be told "Nothing was changed." with the explanation deleted.
-            string? adoptionNote = null;
-            if (approvedAdoptions.Count > 0 && written.Count == 0) adoptionNote = StatusText;
+            HeldText? adoptionNote = null;
+            if (approvedAdoptions.Count > 0 && written.Count == 0) adoptionNote = Status;
 
             var safeIdentifications = LooseIdentify.ExcludeKeys(approvedIdentifications, written);
             var dropped = approvedIdentifications.Count - safeIdentifications.Count;
@@ -3880,7 +3927,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Only call the name-search apply when it has something to write. Standalone it reports
             // "No matches approved — nothing written." on an empty batch, which is right for the
             // Advanced entry but would overwrite the adoption result the user just earned here.
-            string? identifyNote = null;
+            HeldText? identifyNote = null;
             var named = 0;
             if (safeIdentifications.Count > 0)
             {
@@ -3890,21 +3937,31 @@ public sealed partial class MainViewModel : ObservableObject
                 // Carried into the summary rather than returned early — bailing here would drop the
                 // adoptions and fills this run already wrote, which breaks the very rule the
                 // composer exists to enforce.
-                if (named == 0) identifyNote = StatusText;
+                if (named == 0) identifyNote = Status;
             }
 
-            StatusText = IdentifyRunReport.Summarize(new IdentifyRunOutcome
+            // Copied after their last write: the composer says this run's numbers again, never a later run's.
+            var adopted = written.Count;
+            var namedNow = named;
+            var filledFinal = filled;
+            var droppedNow = dropped;
+            var stoppedFinal = stopped;
+            var downloadsFinal = downloadsNote;
+            var adoptionHeld = adoptionNote;
+            var identifyHeld = identifyNote;
+            var sweptHeld = sweptNote;
+            SetStatus(() => IdentifyRunReport.Summarize(new IdentifyRunOutcome
             {
-                Adopted = written.Count,
-                Named = named,
-                Filled = filled,
-                DroppedNameMatches = dropped,
-                Stopped = stopped,
-                AdoptionNote = adoptionNote,
-                IdentifyNote = identifyNote,
-                DownloadsNote = downloadsNote,
-                NameSearchNote = sweptNote,
-            });
+                Adopted = adopted,
+                Named = namedNow,
+                Filled = filledFinal,
+                DroppedNameMatches = droppedNow,
+                Stopped = stoppedFinal,
+                AdoptionNote = adoptionHeld?.Compose(),
+                IdentifyNote = identifyHeld?.Compose(),
+                DownloadsNote = downloadsFinal,
+                NameSearchNote = sweptHeld?.Compose(),
+            }));
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { EndLongOp(); }
@@ -3958,7 +4015,9 @@ public sealed partial class MainViewModel : ObservableObject
             if (!seen.Add(fileName)) continue;
             checkedCount++;
 
-            AmbientStatus(Loc.Format("MainVm_MatchingDownloadsProgress", checkedCount, Math.Min(archives.Count, DownloadsMd5Cap)));
+            var done = checkedCount;
+            var of = Math.Min(archives.Count, DownloadsMd5Cap);
+            AmbientStatus(() => Loc.Format("MainVm_MatchingDownloadsProgress", done, of));
             var candidate = new DiscoveryCandidate(path, fileName, DiscoveryKind.Archive);
             var md5 = await Task.Run(() => _discovery.Md5Of(ctx.GameRoot, candidate));
             if (md5 is null) continue;
@@ -4062,8 +4121,8 @@ public sealed partial class MainViewModel : ObservableObject
 
         // What the line said before the sweep ("Added {name}." on the add-game path). The search's
         // progress ticker writes over it, and the silent sweep must leave it as it found it.
-        var before = StatusText;
-        string? searchNote = null;
+        var before = Status;
+        HeldText? searchNote = null;
         IReadOnlyList<AdoptionProposal> proposals;
         DiscoveryReviewOutcome outcome;
         try
@@ -4082,10 +4141,11 @@ public sealed partial class MainViewModel : ObservableObject
                 if (await NameSweptCandidatesAsync(proposals, ctx, cap, cts.Token) is { } swept)
                 {
                     proposals = swept.Proposals;
-                    searchNote = DiscoveryNameSearch.Note(swept, auto);
+                    // Note is null when the search left nothing to say: no held text then, as before.
+                    { var s = swept; var a = auto; searchNote = DiscoveryNameSearch.Note(s, a) is null ? null : HeldText.From(() => DiscoveryNameSearch.Note(s, a) ?? ""); }
                 }
             }
-            if (auto) StatusText = before;
+            if (auto) ShowStatus(before);
 
             if (ReviewDiscoveries is null) return; // unwired view -> nothing adopted, but the sweep itself still ran
             proposals = await ResolveAdoptionReachAsync(proposals, ctx);
@@ -4096,7 +4156,14 @@ public sealed partial class MainViewModel : ObservableObject
         // Said after whatever the rest of this run puts on the status line, never instead of it.
         void SayWhatTheSearchLeft()
         {
-            if (searchNote is not null) StatusText = string.IsNullOrWhiteSpace(StatusText) ? searchNote : StatusText + " " + searchNote;
+            if (searchNote is null) return;
+            var prior = Status;
+            var note = searchNote;
+            SetStatus(() =>
+            {
+                var p = prior.Compose();
+                return string.IsNullOrWhiteSpace(p) ? note.Compose() : CoreText.Sentences(p, note.Compose());
+            });
         }
 
         // Install, not adopt. The user picked the action that matches what these files actually
@@ -5231,7 +5298,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Per-file ticks, no Stop: a data-dir move must not be interruptible mid-flight, and the
             // staging-then-swap design is exactly what makes that safe.
             var progress = new Progress<(int Copied, int Total)>(p =>
-                AmbientStatus(Loc.Plural("MainVm_MovingData", p.Total, p.Copied)));
+                AmbientStatus(() => Loc.Plural("MainVm_MovingData", p.Total, p.Copied)));
 
             var outcome = await repair.SaveAsync(stored, proposed, moveDataDir, progress);
             // Reload FIRST, answer SECOND. LoadAsync ends in UpdateStatus, which assigns StatusText
@@ -5241,10 +5308,11 @@ public sealed partial class MainViewModel : ObservableObject
             // for the same reason. Only a save that happened reloads; the failure paths answer without
             // one, which is why their message survives already.
             if (outcome.Saved) await LoadAsync();
-            AnswerStatus(outcome.Message);
+            var message = outcome.Message;
+            AnswerStatus(() => message);
             return outcome.Saved;
         }
-        catch (Exception e) { AnswerStatus(ErrorRemedy.Describe(e)); return false; }
+        catch (Exception e) { AnswerStatus(() => ErrorRemedy.Describe(e)); return false; }
         finally { IsBusy = false; }
     }
 

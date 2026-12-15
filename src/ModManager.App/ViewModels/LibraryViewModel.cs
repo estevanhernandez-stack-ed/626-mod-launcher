@@ -368,8 +368,8 @@ public sealed partial class LibraryViewModel : ObservableObject
     // ---------- Library check ----------
 
     private bool _checkRunning;
-    private string _checkMessage = "";
-    private string _checkUndoMessage = "";
+    private HeldText _checkMessage = HeldText.Empty;
+    private HeldText _checkUndoMessage = HeldText.Empty;
 
     /// <summary>Raised after a fix that moved or removed a game succeeded. The shell reloads the game view and
     /// the home, the same reload the Game setup repair does. RegistrationRepairService never raises RegistryChanged.</summary>
@@ -403,14 +403,25 @@ public sealed partial class LibraryViewModel : ObservableObject
     public Visibility CheckFixedVisibility => _check.LatestResult.QuietApplied.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>The answer to a forced run that found nothing ("Your library matches the disk.").</summary>
-    public string CheckMessage => _checkMessage;
-    public Visibility CheckMessageVisibility => _checkMessage.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public string CheckMessage => _checkMessage.Text;
+    public Visibility CheckMessageVisibility => _checkMessage.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     /// <summary>The sentence an undo gave back when it declined.</summary>
-    public string CheckUndoMessage => _checkUndoMessage;
-    public Visibility CheckUndoMessageVisibility => _checkUndoMessage.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+    public string CheckUndoMessage => _checkUndoMessage.Text;
+    public Visibility CheckUndoMessageVisibility => _checkUndoMessage.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 
     public bool CheckRunEnabled => !_checkRunning;
+
+    /// <summary>The check's two lines, for a language switch to carry (L8a).</summary>
+    internal (HeldText Message, HeldText Undo) CheckMessages() => (_checkMessage, _checkUndoMessage);
+
+    /// <summary>Say the carried lines again in this view model's language. A fixed line is dropped.</summary>
+    internal void RestoreCheckMessages(HeldText message, HeldText undo)
+    {
+        _checkMessage = message.Recompose() ?? HeldText.Empty;
+        _checkUndoMessage = undo.Recompose() ?? HeldText.Empty;
+        RefreshCheck();
+    }
 
     public string GameNameFor(string gameId)
         => _svc.LoadRegistry().Games.FirstOrDefault(g => g.Id == gameId)?.GameName ?? gameId;
@@ -441,19 +452,20 @@ public sealed partial class LibraryViewModel : ObservableObject
     {
         if (_checkRunning) return;
         _checkRunning = true;
-        _checkMessage = "";
-        _checkUndoMessage = "";
+        _checkMessage = HeldText.Empty;
+        _checkUndoMessage = HeldText.Empty;
         RefreshCheck();
         try
         {
             var result = await _check.RunAsync(forced: true);
             if (result.Ran && result.Offered.Count == 0 && result.QuietApplied.Count == 0)
-                _checkMessage = Loc.Get("Library_CheckMatches");
+                _checkMessage = HeldText.From(() => Loc.Get("Library_CheckMatches"));
         }
         catch (Exception e)
         {
             AppDiagnostics.Log("library-check", e); // not-prose: log channel
-            _checkMessage = ErrorRemedy.Describe(e, Loc.Get("Library_CheckFailed"));
+            var failure = e;
+            _checkMessage = HeldText.From(() => ErrorRemedy.Describe(failure, Loc.Get("Library_CheckFailed")));
         }
         finally
         {
@@ -465,14 +477,14 @@ public sealed partial class LibraryViewModel : ObservableObject
     /// <summary>Undo every quiet fix of the pass. Shows the first refusal sentence, if any.</summary>
     public void UndoQuietFixes()
     {
-        _checkUndoMessage = "";
+        _checkUndoMessage = HeldText.Empty;
         var refusals = new List<string>();
         foreach (var n in _check.LatestResult.QuietApplied.ToList())
         {
             var outcome = _check.Undo(n.Fix.Id);
             if (outcome.Status != LibraryCheckUndoStatus.Ok) refusals.Add(outcome.Message);
         }
-        _checkUndoMessage = CoreText.Sentences([.. refusals]);
+        _checkUndoMessage = HeldText.Fixed(CoreText.Sentences([.. refusals])); // the undo log composes these refusals
         RefreshCheck();
         Load();
     }
