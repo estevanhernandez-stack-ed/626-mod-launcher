@@ -15,9 +15,8 @@ public class KnownGoodReadsTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var s = new KnownGoodDiff(Noon, true, ["A"], ["B"], ["C"]).Describe()!;
-        Assert.StartsWith("[Since mods last loaded cleanly on Nov 8: ", s);
-        foreach (var part in new[] { "[the game updated]", "[you turned on A]", "[turned off B]", "[removed C]", "[;] " })
-            Assert.Contains(part, s);
+        Assert.Equal("[Since mods last loaded cleanly on Nov 8: " + PseudoText.Clauses(
+            "[the game updated]", "[you turned on A]", "[turned off B]", "[removed C]") + ".]", s);
     }
 
     [Fact]

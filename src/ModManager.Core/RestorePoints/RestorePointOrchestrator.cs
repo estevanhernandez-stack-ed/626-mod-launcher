@@ -583,7 +583,8 @@ public sealed class RestorePointOrchestrator
                     foreach (var grp in replay.RemainderIssues.GroupBy(n => n.Reason))
                     {
                         var names = grp.Select(n => $"\"{n.Name}\"").ToList();
-                        var shown = CoreText.Sentences(CoreText.List(names.Take(5), ListKind.Plain), names.Count > 5 ? CoreText.Plural("RestorePoint_Restore_AndMore", names.Count - 5) : "");
+                        var five = CoreText.List(names.Take(5), ListKind.Plain);
+                        var shown = names.Count > 5 ? CoreText.Plural("RestorePoint_Restore_ListAndMore", names.Count - 5, five) : five;
                         // grp.Key is an opaque reason string here; the reasons themselves are keyed later.
                         warnings.Add(CoreText.Plural("RestorePoint_Restore_NotPutBack", names.Count, ga.GameName, shown, grp.Key));
                     }

@@ -41,6 +41,9 @@ internal static class PseudoText
     /// <summary>"a, b or c" read from the table.</summary>
     public static string Or(params string[] items) => List(" or ", ", ", items);
 
+    /// <summary>"a; b; c" read from the table.</summary>
+    public static string Clauses(params string[] items) => List("; ", "; ", items);
+
     private static string List(string end, string lead, string[] items)
     {
         if (items.Length == 0) return "";

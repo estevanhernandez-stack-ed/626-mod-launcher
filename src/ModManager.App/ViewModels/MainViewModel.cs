@@ -2354,7 +2354,7 @@ public sealed partial class MainViewModel : ObservableObject
             // What did land is real; the list must show it before the dialog reports the rest.
             await ReloadModsAsync();
             throw new IOException(Loc.Format("MainVm_ApplyFailed", failed.Count,
-                string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))));
+                CoreText.List(failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)), ListKind.Clauses)));
         }
         return true;
     }

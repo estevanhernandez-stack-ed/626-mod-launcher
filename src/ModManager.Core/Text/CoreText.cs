@@ -4,7 +4,7 @@ using System.Resources;
 namespace ModManager.Core.Text;
 
 /// <summary>Which joining word a list takes: "a, b and c", "a, b or c", or only separators.</summary>
-public enum ListKind { And, Or, Plain }
+public enum ListKind { And, Or, Plain, Clauses }
 
 /// <summary>Where Core's sentences come from: a table, by key, in the language the process asks for.</summary>
 internal interface ITextTable
@@ -107,6 +107,7 @@ public static class CoreText
         {
             ListKind.Or => ("List_Or_Two", "List_Or_Start", "List_Or_Middle", "List_Or_End"),
             ListKind.Plain => ("List_Plain_Two", "List_Plain_Start", "List_Plain_Middle", "List_Plain_End"),
+            ListKind.Clauses => ("List_Clauses_Two", "List_Clauses_Start", "List_Clauses_Middle", "List_Clauses_End"),
             _ => ("List_And_Two", "List_And_Start", "List_And_Middle", "List_And_End"),
         };
         if (list.Count == 2) return format(two, [list[0], list[1]]);

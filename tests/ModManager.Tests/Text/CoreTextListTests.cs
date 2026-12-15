@@ -10,6 +10,7 @@ public class CoreTextListTests
     [Fact] public void Three_match_the_old_JoinAnd() => Assert.Equal("a, b and c", CoreText.List(["a", "b", "c"]));
     [Fact] public void Four_chain_the_middle() => Assert.Equal("a, b, c and d", CoreText.List(["a", "b", "c", "d"]));
     [Fact] public void Or_lists_say_or() => Assert.Equal("a, b or c", CoreText.List(["a", "b", "c"], ListKind.Or));
+    [Fact] public void Clauses_separate_with_semicolons() => Assert.Equal("a; b; c", CoreText.List(["a", "b", "c"], ListKind.Clauses));
     [Fact] public void Plain_lists_only_separate() => Assert.Equal("a, b, c", CoreText.List(["a", "b", "c"], ListKind.Plain));
     [Fact]
     public void The_invariant_list_is_English_in_any_culture()
@@ -18,12 +19,14 @@ public class CoreTextListTests
         using var _ = new UiCultureScope("de-DE");
         Assert.Equal("a, b and c", CoreText.ListInvariant(["a", "b", "c"]));
         Assert.Equal("a, b or c", CoreText.ListInvariant(["a", "b", "c"], ListKind.Or));
+        Assert.Equal("a; b; c", CoreText.ListInvariant(["a", "b", "c"], ListKind.Clauses));
     }
 
     [Theory]
     [InlineData(ListKind.And, "[a and b]", "[a, [b and c]]", "[a, [b, [c and d]]]")]
     [InlineData(ListKind.Or, "[a or b]", "[a, [b or c]]", "[a, [b, [c or d]]]")]
     [InlineData(ListKind.Plain, "[a, b]", "[a, [b, c]]", "[a, [b, [c, d]]]")]
+    [InlineData(ListKind.Clauses, "[a; b]", "[a; [b; c]]", "[a; [b; [c; d]]]")]
     public void Every_form_reads_the_table(ListKind kind, string two, string three, string four)
     {
         using var table = CoreText.UseTable(new PseudoTable());
@@ -36,11 +39,12 @@ public class CoreTextListTests
     [Theory]
     [InlineData(ListKind.Or)]
     [InlineData(ListKind.Plain)]
+    [InlineData(ListKind.Clauses)]
     public void Short_lists_of_every_kind(ListKind kind)
     {
         Assert.Equal("", CoreText.List([], kind));
         Assert.Equal("a", CoreText.List(["a"], kind));
-        Assert.Equal(kind == ListKind.Or ? "a or b" : "a, b", CoreText.List(["a", "b"], kind));
+        Assert.Equal(kind == ListKind.Or ? "a or b" : kind == ListKind.Clauses ? "a; b" : "a, b", CoreText.List(["a", "b"], kind));
     }
 
     [Fact] public void A_null_items_throws() => Assert.Throws<ArgumentNullException>(() => CoreText.List(null!));

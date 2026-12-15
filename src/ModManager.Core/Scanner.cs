@@ -1954,7 +1954,7 @@ public static class Scanner
         var failed = await ApplyProfilePlanAsync(ProfilePlan(name, c), c);
         if (failed.Count > 0)
             throw new CoreIOException("Scanner_ProfileApplyFailed",
-                [failed.Count, string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))]);
+                [failed.Count, CoreTextArg.ListOf(failed.Select(f => $"{f.Mod.Name}: {f.Error}"), ListKind.Clauses)]);
     }
 
     /// <summary>

@@ -86,7 +86,7 @@ public sealed record RestoreResult
 
             if (Skipped.Count == 0) return head;
             return head + " " + CoreText.Format("ProfileRestore_Skipped", Skipped.Count,
-                string.Join("; ", Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped))));
+                CoreText.List(Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped)), ListKind.Clauses));
         }
     }
 }

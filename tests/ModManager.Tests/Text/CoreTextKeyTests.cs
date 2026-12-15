@@ -15,7 +15,7 @@ public class CoreTextKeyTests
     private static readonly Regex Stored = new(@"(?:StoredText\.(Of|PluralOf)|\bStored)\(\s*""(\w+)""", RegexOptions.Compiled);
     // A key named in a table of keys (the system-folder kinds in RestorePointEngine, the hydrator's key kinds): only
     // counted as in use, because it reaches a call through a variable.
-    private static readonly Regex KeyLiteral = new(@"""((?:(?:Remainder|Engine|OffBoarding|Sheet|RestorePoint|Shape)_\w+|List_(?:And|Or|Plain)_(?:Two|Start|Middle|End)|Sentence_Join))""", RegexOptions.Compiled);
+    private static readonly Regex KeyLiteral = new(@"""((?:(?:Remainder|Engine|OffBoarding|Sheet|RestorePoint|Shape)_\w+|List_(?:And|Or|Plain|Clauses)_(?:Two|Start|Middle|End)|Sentence_Join))""", RegexOptions.Compiled);
     private static readonly Regex Thrown = new(@"new\s+(?:Core|Held|OlderBuild|PluginsTxt)\w*Exception\(\s*""(\w+)""", RegexOptions.Compiled);
 
     private static string RepoRoot()

@@ -82,7 +82,6 @@
   <data name="KnownGood_TurnedOn" xml:space="preserve"><value>you turned on {0}</value></data>
   <data name="KnownGood_TurnedOff" xml:space="preserve"><value>turned off {0}</value></data>
   <data name="KnownGood_Removed" xml:space="preserve"><value>removed {0}</value></data>
-  <data name="KnownGood_PartSeparator" xml:space="preserve"><value>;</value></data>
   <data name="KnownGood_Since" xml:space="preserve"><value>Since mods last loaded cleanly on {0}: {1}.</value></data>
   <data name="KnownGood_LoaderDidNotRun" xml:space="preserve"><value>A mod loader didn't run on your last launch.</value></data>
   <data name="KnownGood_RemovedCantReturn_one" xml:space="preserve"><value>{1} was removed, so going back can't bring it back.</value></data>
@@ -418,8 +417,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="Engine_Replay_VerifyFailed" xml:space="preserve"><value>Restore verify failed copying "{0}".</value></data>
   <data name="Engine_Replay_FrameworkVerifyFailed" xml:space="preserve"><value>Restore verify failed copying framework file "{0}".</value></data>
   <data name="RestorePoint_Restore_NotInRegistry" xml:space="preserve"><value>{0}: not in the restored registry — skipped.</value></data>
-  <data name="RestorePoint_Restore_AndMore_one" xml:space="preserve"><value>and {0} more</value></data>
-  <data name="RestorePoint_Restore_AndMore_other" xml:space="preserve"><value>and {0} more</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_one" xml:space="preserve"><value>{1} and {0} more</value></data>
+  <data name="RestorePoint_Restore_ListAndMore_other" xml:space="preserve"><value>{1} and {0} more</value></data>
   <data name="RestorePoint_Restore_NotPutBack_one" xml:space="preserve"><value>{1}: {2} was not put back: {3}</value></data>
   <data name="RestorePoint_Restore_NotPutBack_other" xml:space="preserve"><value>{1}: {2} were not put back: {3}</value></data>
   <data name="RestorePoint_Restore_Recovered" xml:space="preserve"><value>{0}: "{1}" had stopped partway through turning off; it is back on now.</value></data>
@@ -822,5 +821,9 @@ Settings -&gt; Restore points.</value></data>
   <data name="List_Plain_Start" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="List_Plain_Middle" xml:space="preserve"><value>{0}, {1}</value></data>
   <data name="List_Plain_End" xml:space="preserve"><value>{0}, {1}</value></data>
+  <data name="List_Clauses_Two" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Start" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_Middle" xml:space="preserve"><value>{0}; {1}</value></data>
+  <data name="List_Clauses_End" xml:space="preserve"><value>{0}; {1}</value></data>
   <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
 </root>

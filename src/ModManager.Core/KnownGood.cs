@@ -31,7 +31,7 @@ public sealed record KnownGoodDiff(
         if (Removed.Count > 0) parts.Add(CoreText.Format("KnownGood_Removed", KnownGood.List(Removed)));
         if (parts.Count == 0) return null;
         var when = StampedUtc.ToLocalTime().ToString("MMM d", CultureInfo.CurrentCulture);
-        return CoreText.Format("KnownGood_Since", when, string.Join(CoreText.Get("KnownGood_PartSeparator") + " ", parts));
+        return CoreText.Format("KnownGood_Since", when, CoreText.List(parts, ListKind.Clauses));
     }
 }
 

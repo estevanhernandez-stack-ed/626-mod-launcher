@@ -166,8 +166,9 @@ public class TransportReadsTheTableTests
     [Fact]
     public void Summary_skipped_list_brackets_the_list_and_each_item_and_joins_with_a_semicolon_in_code()
         => Assert.Equal(
-            $"[Restored 1 game {Dash} [1 file] (512 B).] [3 skipped: [elden-ring {Dash} this backup does not contain that game]; "
-            + $"[windrose {Dash} this backup holds nothing for the parts you chose]; [palworld2 {Dash} the game is running].]",
+            $"[Restored 1 game {Dash} [1 file] (512 B).] [3 skipped: " + PseudoText.Clauses(
+                $"[elden-ring {Dash} this backup does not contain that game]",
+                $"[windrose {Dash} this backup holds nothing for the parts you chose]", $"[palworld2 {Dash} the game is running]") + ".]",
             SummaryPseudo(Did("palworld", 1, 512),
                 SkipOf("elden-ring", RestoreParts.None, 0, "this backup does not contain that game"),
                 SkipOf("windrose", RestoreParts.None, 0, "this backup holds nothing for the parts you chose"),
@@ -209,8 +210,9 @@ public class TransportReadsTheTableTests
         Assert.Equal("[the game is running]", result.Games[1].Skipped);
         Assert.Equal("[this backup holds nothing for the parts you chose]", result.Games[2].Skipped);
         Assert.Equal(
-            $"[Nothing was restored.] [3 skipped: [elden-ring {Dash} [this backup does not contain that game]]; "
-            + $"[palworld {Dash} [the game is running]]; [windrose {Dash} [this backup holds nothing for the parts you chose]].]",
+            $"[Nothing was restored.] [3 skipped: " + PseudoText.Clauses(
+                $"[elden-ring {Dash} [this backup does not contain that game]]", $"[palworld {Dash} [the game is running]]",
+                $"[windrose {Dash} [this backup holds nothing for the parts you chose]]") + ".]",
             result.Summary);
     }
 
