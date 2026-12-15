@@ -2994,8 +2994,11 @@
   <data name="MainVm_BackToSetup" xml:space="preserve">
     <value>Back to your {0} setup: {1}. Launch to check it loads; any mod can be turned back on from its row.</value>
   </data>
-  <data name="MainVm_PartialBack" xml:space="preserve">
-    <value>Made {0} of {1} changes back to your {2} setup; {3} couldn't be changed ({4}).</value>
+  <data name="MainVm_PartialBack_one" xml:space="preserve">
+    <value>Made {1} of {0} change back to your {2} setup; {3} couldn't be changed ({4}).</value>
+  </data>
+  <data name="MainVm_PartialBack_other" xml:space="preserve">
+    <value>Made {1} of {0} changes back to your {2} setup; {3} couldn't be changed ({4}).</value>
   </data>
   <data name="MainVm_PutOriginalBack" xml:space="preserve">
     <value>Put the game's original {0} back. Your copy is kept; turn {0} on to bring it back.</value>
@@ -3009,8 +3012,11 @@
   <data name="MainVm_TurnOnFailed" xml:space="preserve">
     <value>626 couldn't turn on {0}: {1}.</value>
   </data>
-  <data name="MainVm_ApplyFailed" xml:space="preserve">
-    <value>Couldn't apply {0} change(s): {1}</value>
+  <data name="MainVm_ApplyFailed_one" xml:space="preserve">
+    <value>Couldn't apply {0} change: {1}</value>
+  </data>
+  <data name="MainVm_ApplyFailed_other" xml:space="preserve">
+    <value>Couldn't apply {0} changes: {1}</value>
   </data>
   <data name="MainVm_TookOver" xml:space="preserve">
     <value>Took over {0} — you manage it here now.</value>
@@ -3138,8 +3144,11 @@
   <data name="MainVm_AcOffline" xml:space="preserve">
     <value>Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.</value>
   </data>
-  <data name="MainVm_FilledVortex" xml:space="preserve">
-    <value>Filled {0} Vortex mod(s) from Nexus.</value>
+  <data name="MainVm_FilledVortex_one" xml:space="preserve">
+    <value>Filled {0} Vortex mod from Nexus.</value>
+  </data>
+  <data name="MainVm_FilledVortex_other" xml:space="preserve">
+    <value>Filled {0} Vortex mods from Nexus.</value>
   </data>
   <data name="MainVm_CfNotResolved" xml:space="preserve">
     <value>Couldn't resolve this game on CurseForge.</value>
@@ -3202,13 +3211,22 @@
     <value>No .zip/.7z/.rar archives found in that folder.</value>
   </data>
   <data name="MainVm_Backfilled_one" xml:space="preserve">
-    <value>Backfilled {0} mod from {1} Nexus archive(s).</value>
+    <value>Backfilled {0} mod from {1}.</value>
   </data>
   <data name="MainVm_Backfilled_other" xml:space="preserve">
-    <value>Backfilled {0} mods from {1} Nexus archive(s).</value>
+    <value>Backfilled {0} mods from {1}.</value>
   </data>
-  <data name="MainVm_ScannedNoMatches" xml:space="preserve">
-    <value>Scanned {0} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).</value>
+  <data name="MainVm_NexusArchiveCount_one" xml:space="preserve">
+    <value>{0} Nexus archive</value>
+  </data>
+  <data name="MainVm_NexusArchiveCount_other" xml:space="preserve">
+    <value>{0} Nexus archives</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches_one" xml:space="preserve">
+    <value>Scanned {0} archive — no Nexus matches (must be the ORIGINAL Nexus archive for this game).</value>
+  </data>
+  <data name="MainVm_ScannedNoMatches_other" xml:space="preserve">
+    <value>Scanned {0} archives — no Nexus matches (must be the ORIGINAL Nexus archives for this game).</value>
   </data>
   <data name="MainVm_NoIdentifiedToRefresh" xml:space="preserve">
     <value>No Nexus-identified mods to refresh — backfill metadata first.</value>
@@ -3456,8 +3474,11 @@
   <data name="MainVm_FrameworkSkipped" xml:space="preserve">
     <value>Skipped {0} install</value>
   </data>
-  <data name="MainVm_FrameworkInstalled" xml:space="preserve">
-    <value>Installed {0} ({1} file(s) to {2})</value>
+  <data name="MainVm_FrameworkInstalled_one" xml:space="preserve">
+    <value>Installed {1} ({0} file to {2})</value>
+  </data>
+  <data name="MainVm_FrameworkInstalled_other" xml:space="preserve">
+    <value>Installed {1} ({0} files to {2})</value>
   </data>
   <data name="MainVm_FrameworkInstallError" xml:space="preserve">
     <value>Couldn't install {0}: {1}</value>
@@ -3486,8 +3507,11 @@
   <data name="MainVm_GameRemoved" xml:space="preserve">
     <value>Removed game from the launcher.</value>
   </data>
-  <data name="MainVm_MovingData" xml:space="preserve">
-    <value>Moving launcher data: {0} of {1} files.</value>
+  <data name="MainVm_MovingData_one" xml:space="preserve">
+    <value>Moving launcher data: {1} of {0} file.</value>
+  </data>
+  <data name="MainVm_MovingData_other" xml:space="preserve">
+    <value>Moving launcher data: {1} of {0} files.</value>
   </data>
   <data name="MainVm_ModUninstalled" xml:space="preserve">
     <value>Uninstalled {0}.</value>

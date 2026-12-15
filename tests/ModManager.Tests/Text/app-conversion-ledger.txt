@@ -1276,12 +1276,11 @@ MainVm_SetAsideRefused	Set {done} aside; {string.Join(", ", refused.Select(r => 
 MainVm_ChangeCount_one	{n} change
 MainVm_ChangeCount_other	{n} changes
 MainVm_BackToSetup	Back to your {when} setup: {Loc.Plural("MainVm_ChangeCount", done)}. Launch to check it loads; any mod can be turned back on from its row.
-MainVm_PartialBack	Made {done} of {plan.Count} changes back to your {when} setup; {string.Join(", ", failed.Select(f => f.Mod.Name))} couldn't be changed ({failed[0].Error}).
 MainVm_PutOriginalBack	Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.
 MainVm_PutMissingBack	Put the game's {Path.GetFileName(offer.Entry)} back. \"{offer.ModName}\" is still off.
 MainVm_TurnedOn	Turned on {master}.
 MainVm_TurnOnFailed	626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.
-MainVm_ApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))}
+MainVm_ApplyFailed_other	Couldn't apply {failed.Count} changes: {string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))}
 MainVm_TookOver	Took over {System.IO.Path.GetFileName(folderAbs.TrimEnd('\\', '/'))} — you manage it here now.
 MainVm_TakeOverFailed	Couldn't take over the folder: {r.Error}
 MainVm_FolderCount_one	{n} folder
@@ -1324,7 +1323,7 @@ MainVm_SaveCopyFailed	Couldn't copy the save, so nothing launched. Your saves ar
 MainVm_AutoBackupFailed	Auto-backup before launch failed: {e.Message}
 MainVm_AcOnline	Switched to ONLINE mode (anti-cheat on) — official multiplayer OK, file-based mods blocked.
 MainVm_AcOffline	Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.
-MainVm_FilledVortex	Filled {vtx} Vortex mod(s) from Nexus.
+MainVm_FilledVortex_other	Filled {vtx} Vortex mods from Nexus.
 MainVm_CfNotResolved	Couldn't resolve this game on CurseForge.
 MainVm_CfMatched	Matched {r.Matched} of {r.Total} on CurseForge
 MainVm_CfVortexTail	, +{vtx} from Vortex/Nexus.
@@ -1345,9 +1344,9 @@ MainVm_NexusAccountPremium	{_nexus.ConnectedUser} (Premium)
 MainVm_NexusAccountFree	{_nexus.ConnectedUser} (Free)
 MainVm_NoNexusDomain	This game has no Nexus domain set.
 MainVm_NoArchivesInFolder	No .zip/.7z/.rar archives found in that folder.
-MainVm_Backfilled_one	Backfilled {n} mod from {archives.Count} Nexus archive(s).
-MainVm_Backfilled_other	Backfilled {n} mods from {archives.Count} Nexus archive(s).
-MainVm_ScannedNoMatches	Scanned {archives.Count} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).
+MainVm_Backfilled_one	Backfilled {n} mod from {Loc.Plural("MainVm_NexusArchiveCount", archives.Count)}.
+MainVm_Backfilled_other	Backfilled {n} mods from {Loc.Plural("MainVm_NexusArchiveCount", archives.Count)}.
+MainVm_ScannedNoMatches_other	Scanned {archives.Count} archives — no Nexus matches (must be the ORIGINAL Nexus archives for this game).
 MainVm_NoIdentifiedToRefresh	No Nexus-identified mods to refresh — backfill metadata first.
 MainVm_NexusRateLimit	Nexus rate limit reached — try again later.
 MainVm_ModCount_one	{n} mod
@@ -1428,7 +1427,6 @@ MainVm_NoPicker	Couldn't open the picker — main window not ready yet.
 MainVm_NoSaveFolder	No save folder configured — set one in Saves first.
 MainVm_FrameworkInstallFailed	Couldn't install {fw.DisplayName}.
 MainVm_FrameworkSkipped	Skipped {fw.DisplayName} install
-MainVm_FrameworkInstalled	Installed {fw.DisplayName} ({r.InstalledFiles.Count} file(s) to {r.InstallPath})
 MainVm_FrameworkInstallError	Couldn't install {fw.DisplayName}: {ex.Message}
 MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework)
 MainVm_AlreadyInLibrary	{entry.GameName} is already in your library — switched to it.
@@ -1438,7 +1436,6 @@ MainVm_Rescan_other	Re-scan done — {found} launch options found
 MainVm_RescanMe2	, Mod Engine 2 config linked.
 MainVm_RescanNone	Re-scan done — no mod launchers found.
 MainVm_GameRemoved	Removed game from the launcher.
-MainVm_MovingData	Moving launcher data: {p.Copied} of {p.Total} files.
 MainVm_ModUninstalled	Uninstalled {row.DisplayName}.
 MainVm_RemapMissing	Couldn't find {bind.Key} to remap (left unchanged).
 MainVm_Remapped	Remapped {bind.Key} -> {newKey.Trim().ToUpperInvariant()}. Restart the mod/UE4SS to apply.

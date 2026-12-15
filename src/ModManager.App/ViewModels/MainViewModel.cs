@@ -2246,7 +2246,7 @@ public sealed partial class MainViewModel : ObservableObject
         var done = plan.Count - failed.Count;
         StatusText = failed.Count == 0
             ? Loc.Format("MainVm_BackToSetup", when, Loc.Plural("MainVm_ChangeCount", done))
-            : Loc.Format("MainVm_PartialBack", done, plan.Count, when, CoreText.List(failed.Select(f => f.Mod.Name), ListKind.Plain), failed[0].Error);
+            : Loc.Plural("MainVm_PartialBack", plan.Count, done, when, CoreText.List(failed.Select(f => f.Mod.Name), ListKind.Plain), failed[0].Error);
     }
 
     /// <summary>The EDITED chip's action: the edited copy moves to holding (kept, never deleted) and the game's stashed
@@ -2353,7 +2353,7 @@ public sealed partial class MainViewModel : ObservableObject
         {
             // What did land is real; the list must show it before the dialog reports the rest.
             await ReloadModsAsync();
-            throw new IOException(Loc.Format("MainVm_ApplyFailed", failed.Count,
+            throw new IOException(Loc.Plural("MainVm_ApplyFailed", failed.Count,
                 CoreText.List(failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)), ListKind.Clauses)));
         }
         return true;
@@ -3047,7 +3047,7 @@ public sealed partial class MainViewModel : ObservableObject
             }
             await ReloadModsAsync();
             StatusText = r.GameId is null
-                ? (vtx > 0 ? Loc.Format("MainVm_FilledVortex", vtx) : Loc.Get("MainVm_CfNotResolved"))
+                ? (vtx > 0 ? Loc.Plural("MainVm_FilledVortex", vtx) : Loc.Get("MainVm_CfNotResolved"))
                 : Loc.Format("MainVm_CfMatched", r.Matched, r.Total) + (vtx > 0 ? Loc.Format("MainVm_CfVortexTail", vtx) : ".");
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
@@ -3433,8 +3433,8 @@ public sealed partial class MainViewModel : ObservableObject
         {
             var n = (await Scanner.Md5IdentifyArchivesAsync(_ctx, source, archives)).Matched;
             await RefreshThenSayAsync(n > 0
-                ? Loc.Plural("MainVm_Backfilled", n, archives.Count)
-                : Loc.Format("MainVm_ScannedNoMatches", archives.Count));
+                ? Loc.Plural("MainVm_Backfilled", n, Loc.Plural("MainVm_NexusArchiveCount", archives.Count))
+                : Loc.Plural("MainVm_ScannedNoMatches", archives.Count));
         }
         catch (Exception e) { StatusText = ErrorRemedy.Describe(e); }
         finally { IsBusy = false; }
@@ -5062,7 +5062,7 @@ public sealed partial class MainViewModel : ObservableObject
                     var r = FrameworkInstaller.Install(src, fw, _ctx.GameRoot, _ctx.DataDir, relPaths);
                     // Report the real install location, not a hardcoded "game root" — UE4SS lands under
                     // <project>/Binaries/Win64, and saying "game root" there is a lie.
-                    statusParts.Add(Loc.Format("MainVm_FrameworkInstalled", fw.DisplayName, r.InstalledFiles.Count, r.InstallPath));
+                    statusParts.Add(Loc.Plural("MainVm_FrameworkInstalled", r.InstalledFiles.Count, fw.DisplayName, r.InstallPath));
                     anyInstalled = true;
                 }
                 catch (Exception ex)
@@ -5207,7 +5207,7 @@ public sealed partial class MainViewModel : ObservableObject
             // Per-file ticks, no Stop: a data-dir move must not be interruptible mid-flight, and the
             // staging-then-swap design is exactly what makes that safe.
             var progress = new Progress<(int Copied, int Total)>(p =>
-                AmbientStatus(Loc.Format("MainVm_MovingData", p.Copied, p.Total)));
+                AmbientStatus(Loc.Plural("MainVm_MovingData", p.Total, p.Copied)));
 
             var outcome = await repair.SaveAsync(stored, proposed, moveDataDir, progress);
             // Reload FIRST, answer SECOND. LoadAsync ends in UpdateStatus, which assigns StatusText

@@ -34,7 +34,7 @@ public class MainViewModelEnglishPinsTests
         Assert.Equal($"{n} enabled mod{S(n)} may not be co-op-safe", Plural("MainVm_MpWarning", n));
         Assert.Equal($"(+{n} more pair{S(n)})", Plural("MainVm_ThemeMorePairs", n));
         Assert.Equal($"Detected {n} mod{S(n)} — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.", Plural("MainVm_Detected", n));
-        Assert.Equal($"Backfilled {n} mod{S(n)} from 7 Nexus archive(s).", Plural("MainVm_Backfilled", n, 7));
+        Assert.Equal($"Backfilled {n} mod{S(n)} from 7 Nexus archives.", Plural("MainVm_Backfilled", n, "7 Nexus archives"));
         Assert.Equal($"Filled in details for {n} mod{S(n)}.", Plural("MainVm_FilledDetails", n));
         Assert.Equal($"Adopted {n} mod{S(n)}. Your files were not moved.", Plural("MainVm_Adopted", n));
         Assert.Equal($"Re-scan done — {n} launch option{S(n)} found", Plural("MainVm_Rescan", n));

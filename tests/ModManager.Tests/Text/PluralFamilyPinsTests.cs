@@ -105,6 +105,38 @@ public class PluralFamilyPinsTests
     public void The_file_count_in_settings_agrees_with_its_count(int n)
         => Assert.Equal($"{n} file{S(n)}", A("Settings_FileCount", n));
 
+    [Theory, MemberData(nameof(Counts))]
+    public void The_partial_set_back_counts_its_changes(int n)
+        => Assert.Equal($"Made {n - 1} of {n} change{S(n)} back to your Jan 3 setup; A couldn't be changed (boom).", A("MainVm_PartialBack", n, n - 1, "Jan 3", "A", "boom"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_apply_failure_counts_its_changes(int n)
+        => Assert.Equal($"Couldn't apply {n} change{S(n)}: x", A("MainVm_ApplyFailed", n, "x"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_vortex_fill_counts_its_mods(int n)
+        => Assert.Equal($"Filled {n} Vortex mod{S(n)} from Nexus.", A("MainVm_FilledVortex", n));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_backfill_counts_its_mods_and_its_archives(int n)
+    {
+        Assert.Equal($"{n} Nexus archive{S(n)}", A("MainVm_NexusArchiveCount", n));
+        Assert.Equal($"Backfilled 4 mod{S(4)} from {A("MainVm_NexusArchiveCount", n)}.", A("MainVm_Backfilled", 4, A("MainVm_NexusArchiveCount", n)));
+        Assert.Equal($"Backfilled {n} mod{S(n)} from 7 Nexus archives.", A("MainVm_Backfilled", n, A("MainVm_NexusArchiveCount", 7)));
+    }
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_scan_with_no_matches_counts_its_archives(int n)
+        => Assert.Equal($"Scanned {n} archive{S(n)} — no Nexus matches (must be the ORIGINAL Nexus archive{S(n)} for this game).", A("MainVm_ScannedNoMatches", n));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_framework_install_status_counts_its_files(int n)
+        => Assert.Equal($"Installed UE4SS ({n} file{S(n)} to D:/g)", A("MainVm_FrameworkInstalled", n, "UE4SS", "D:/g"));
+
+    [Theory, MemberData(nameof(Counts))]
+    public void The_data_move_progress_counts_its_total(int n)
+        => Assert.Equal($"Moving launcher data: 0 of {n} file{S(n)}.", A("MainVm_MovingData", n, 0));
+
     /// <summary>The one-game form takes a whole sentence that already ends in its own period, so the form adds none: a
     /// period there would read "app..".</summary>
     [Fact]
