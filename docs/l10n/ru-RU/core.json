@@ -955,11 +955,11 @@
       "en": "sha256:c49683086bbec722b13c92de23e235a7c503855b3b498da27d573dc56ea5d014"
     },
     "LaunchVerification_StaleLog": {
-      "text": "Загрузчик {0} не загрузился — в последний раз он работал {1}.",
+      "text": "Загрузчик {0} не загрузился — {1} он работал в последний раз.",
       "en": "sha256:918d864622015fa7d39dd2a46da12c8a7806e0f2b8434b11dbdad15cfdf5c090"
     },
     "LaunchVerification_StaleLogUnnamed": {
-      "text": "Этот загрузчик не загрузился — в последний раз он работал {0}.",
+      "text": "Этот загрузчик не загрузился — {0} он работал в последний раз.",
       "en": "sha256:7ab5c5f0dbc220163a1ff1fd6c7f2cb18bff1df6d58b28cc5e1fea8abcd6237c"
     },
     "LaunchVerification_Started": {
@@ -1963,7 +1963,7 @@
       "en": "sha256:b0247671a4476c09524782d86e031d18d1fe99ac6ed3d7d51804a671eeb83903"
     },
     "PatchDay_UpdatedOn": {
-      "text": "{0}: обновлено {1}.",
+      "text": "{1} игра {0} получила обновление.",
       "en": "sha256:15a428d472e71a096f14f4aeee5d04694d432fd9ffc30e80d2987bf0be3e6984"
     },
     "PatchDay_VanillaDetail": {
