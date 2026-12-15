@@ -70,7 +70,7 @@ public class ModRowsEnglishPinsTests : IDisposable
         EnabledDependent("overlay", "_CatLib");
 
         Assert.Equal(
-            Head + " 1 mod that is on needs it (overlay) " + Dash + " turning it off would stop it loading. "
+            Head + " overlay is on and needs it " + Dash + " turning it off would stop that mod loading. "
             + "To play without mods for a session, use Play vanilla, which steps everything aside together and puts it back afterwards.",
             LibraryDescription("_CatLib"));
     }
