@@ -10,15 +10,21 @@
 #   shell    : not a surface (no UI of its own). Reason says why. Refused, exit 2.
 # Needs says what the app must already show (library, or game-view: a game's mod view, since Profiles opens only for an
 # active game). The walk does not check it; a missing Opener, Ready or dialog is a failure, never a guess.
+#
+# Two fields only scripts/measure-layout.ps1 reads (the text walk ignores them):
+#   LayoutOpen  : on a none entry that opens and closes safely when nothing inside is pressed. Opener is the
+#                 AutomationId that opens a ContentDialog; Needs is library or game-view. The harness closes it with
+#                 Escape. Each one is checked by hand: opening it writes nothing and starts no picker or network call.
+#   LayoutNeeds : where the layout harness measures a window surface, when that differs from Needs.
 @{
     'SettingsDialog'  = @{ File = 'SettingsDialog.xaml'; Kind = 'settings'; Needs = 'library' }
     'LibraryView'     = @{ File = 'LibraryView.xaml'; Kind = 'window'; Needs = 'library'; Ready = 'LibrarySearchBox' }
     'UpdatesView'     = @{ File = 'UpdatesView.xaml'; Kind = 'overlay'; Needs = 'library'; Opener = 'LibraryUpdatesEntry'; Ready = 'UpdatesBackButton'; CloseId = 'UpdatesBackButton' }
-    'MainWindow'      = @{ File = 'MainWindow.xaml'; Kind = 'window'; Needs = 'library'; Ready = 'SettingsButton' }
+    'MainWindow'      = @{ File = 'MainWindow.xaml'; Kind = 'window'; Needs = 'library'; Ready = 'SettingsButton'; LayoutNeeds = 'game-view' }
     'ProfilesDialog'  = @{ File = 'ProfilesDialog.xaml'; Kind = 'dialog'; Needs = 'game-view'; Opener = 'ProfilesButton'; TitleLike = 'Profiles*'; CloseName = 'Close' }
 
     'HintBar'         = @{ File = 'HintBar.xaml'; Kind = 'none'; Reason = 'Shows only while a hint is unseen, and its dismiss button writes hintsSeen to app-settings.json. Its text is walked inside the LibraryView and MainWindow walks whenever a hint is up.' }
-    'AddGameDialog'   = @{ File = 'AddGameDialog.xaml'; Kind = 'none'; Reason = 'Opening it starts the add-game flow (a file picker and a registry write on accept); the Steam picker reads the library.' }
+    'AddGameDialog'   = @{ File = 'AddGameDialog.xaml'; Kind = 'none'; Reason = 'Opening it starts the add-game flow (a file picker and a registry write on accept); the Steam picker reads the library.'; LayoutOpen = @{ Opener = 'AddGameButton'; Needs = 'library' } }
     'CharacterEditDialog' = @{ File = 'CharacterEditDialog.xaml'; Kind = 'none'; Reason = 'Opens only from a save slot in SavesDialog and exists to write a save edit.' }
     'DiscoveryReviewDialog' = @{ File = 'DiscoveryReviewDialog.xaml'; Kind = 'none'; Reason = 'Opens only after Identify mods finds proposals; its accept writes games and mod metadata.' }
     'FrameworkInstallDialog' = @{ File = 'Frameworks/FrameworkInstallDialog.xaml'; Kind = 'none'; Reason = 'Opens only during a framework intake (a dropped archive), which installs into the game folder.' }
