@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.Core;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.Storage.Pickers;
@@ -108,7 +109,7 @@ public sealed partial class AddGameDialog : ContentDialog
             if (plan.Addable && plan.Input is not null)
             {
                 var label = EnginePresets.Presets.TryGetValue(plan.Engine!, out var p) ? p.Label : plan.Engine!;
-                addable.Add(new SteamAddRow(plan.Input, $"{g.Name}  ·  {label}", _store.ResolveCoverArtPath(g.AppId)));
+                addable.Add(new SteamAddRow(plan.Input, Loc.Format("AddGame_SteamRowDisplay", g.Name, label), _store.ResolveCoverArtPath(g.AppId)));
             }
             else
             {
@@ -137,7 +138,7 @@ public sealed partial class AddGameDialog : ContentDialog
         var pkg = new DataPackage();
         pkg.SetText(GameDefinitionPrompt.Build(AiGameNameBox.Text));
         Clipboard.SetContent(pkg);
-        ShowProfileStatus("Prompt copied — run it in your agent, then paste the JSON back here.", "ThemeAccent");
+        ShowProfileStatus(Loc.Get("AddGame_PromptCopied"), "ThemeAccent"); // not-prose: theme brush key
     }
 
     // Parse + validate the pasted JSON, resolve it to machine paths, and pre-fill the wizard fields.
@@ -146,7 +147,7 @@ public sealed partial class AddGameDialog : ContentDialog
         var result = GameDefinitionImport.Load(AiJsonBox.Text ?? "");
         if (result.Draft is null)
         {
-            ShowProfileStatus(string.Join("  ", result.Errors), "ThemeDanger");
+            ShowProfileStatus(string.Join("  ", result.Errors), "ThemeDanger"); // not-prose: theme brush key
             return;
         }
         var d = result.Draft;
@@ -176,9 +177,8 @@ public sealed partial class AddGameDialog : ContentDialog
         _folderFromPick = null;
 
         // Show the pass/warn/missing checks inline.
-        var summary = string.Join("   ", resolved.Checks.Select(c =>
-            $"{(c.Status == ResolveStatus.Pass ? "OK" : "!")} {c.Label}"));
-        ShowProfileStatus($"Profile applied. {summary}", "ThemeAccent");
+        var summary = CheckSummary(resolved.Checks);
+        ShowProfileStatus(Loc.Format("AddGame_ProfileApplied", summary), "ThemeAccent"); // not-prose: theme brush key
         _resolvedSaveDir = resolved.SaveDir; // stash for register
     }
 
@@ -188,13 +188,13 @@ public sealed partial class AddGameDialog : ContentDialog
         var picked = BatchSteamList.SelectedItems.Cast<InstalledGame>().ToList();
         if (picked.Count == 0)
         {
-            ShowBatchStatus("Pick at least one Steam game first.", "ThemeDanger");
+            ShowBatchStatus(Loc.Get("AddGame_PickOneFirst"), "ThemeDanger"); // not-prose: theme brush key
             return;
         }
         var pkg = new DataPackage();
         pkg.SetText(GameDefinitionPrompt.BuildMany(picked.Select(g => g.Name).ToList()));
         Clipboard.SetContent(pkg);
-        ShowBatchStatus($"Batch prompt copied for {picked.Count} games — run it, paste the array back, then Apply all.", "ThemeAccent");
+        ShowBatchStatus(Loc.Format("AddGame_BatchPromptCopied", picked.Count), "ThemeAccent"); // not-prose: theme brush key
     }
 
     // Validate the pasted JSON array, resolve each, render a per-row preview, and collect the
@@ -205,7 +205,7 @@ public sealed partial class AddGameDialog : ContentDialog
         var results = GameDefinitionImport.LoadMany(BatchJsonBox.Text ?? "");
         if (results.Count == 0)
         {
-            ShowBatchStatus("Empty array — nothing to apply.", "ThemeDanger");
+            ShowBatchStatus(Loc.Get("AddGame_EmptyArray"), "ThemeDanger"); // not-prose: theme brush key
             BatchResultsList.ItemsSource = Array.Empty<BatchRowVM>();
             return;
         }
@@ -218,16 +218,15 @@ public sealed partial class AddGameDialog : ContentDialog
         for (int i = 0; i < results.Count; i++)
         {
             var r = results[i];
-            var name = r.Draft?.Name ?? (i < picked.Count ? picked[i].Name : $"#{i + 1}");
+            var name = r.Draft?.Name ?? (i < picked.Count ? picked[i].Name : Loc.Format("AddGame_BatchRowNumber", i + 1));
             if (r.Draft is null)
             {
-                rows.Add(new BatchRowVM($"SKIPPED  {name}", string.Join("  ", r.Errors)));
+                rows.Add(new BatchRowVM(Loc.Format("AddGame_BatchSkipped", name), string.Join("  ", r.Errors)));
                 continue;
             }
             // Same resolve flow the single-game Apply uses. browsedGameRoot null -> Steam detection.
             var resolved = await resolver.ResolveAsync(r.Draft, browsedGameRoot: null);
-            var summary = string.Join("   ", resolved.Checks.Select(c =>
-                $"{(c.Status == ResolveStatus.Pass ? "OK" : "!")} {c.Label}"));
+            var summary = CheckSummary(resolved.Checks);
 
             // Assemble a GameInput from the draft - mirrors BuildInput's mapping when an _appliedDraft
             // is in play, so the batch path carries the same fields the single-game path does.
@@ -253,19 +252,25 @@ public sealed partial class AddGameDialog : ContentDialog
 
             if (string.IsNullOrEmpty(input.GameRoot))
             {
-                rows.Add(new BatchRowVM($"NEEDS FOLDER  {name}", $"Could not resolve install folder. {summary}"));
+                rows.Add(new BatchRowVM(Loc.Format("AddGame_BatchNeedsFolder", name), Loc.Format("AddGame_BatchNoFolder", summary)));
                 continue;
             }
 
             _batchApproved.Add((input, resolved.SaveDir));
-            rows.Add(new BatchRowVM($"READY  {name}", summary));
+            rows.Add(new BatchRowVM(Loc.Format("AddGame_BatchReady", name), summary));
             ok++;
         }
 
         BatchResultsList.ItemsSource = rows;
-        ShowBatchStatus($"{ok} of {results.Count} ready to register. Click Add to commit; cancel to abandon.",
-            ok == 0 ? "ThemeDanger" : "ThemeAccent");
+        ShowBatchStatus(Loc.Format("AddGame_BatchSummary", ok, results.Count),
+            ok == 0 ? "ThemeDanger" : "ThemeAccent"); // not-prose: theme brush keys
     }
+
+    // The pass/warn/missing checks as one line: "OK <label>" for a pass, "! <label>" for the rest.
+    private static string CheckSummary(IEnumerable<ResolvedField> checks) =>
+        string.Join("   ", checks.Select(c => c.Status == ResolveStatus.Pass
+            ? Loc.Format("AddGame_CheckPass", c.Label)
+            : Loc.Format("AddGame_CheckWarn", c.Label)));
 
     private void ShowBatchStatus(string message, string brushKey)
     {
@@ -343,7 +348,7 @@ public sealed partial class AddGameDialog : ContentDialog
             }
             catch (Exception ex)
             {
-                AppDiagnostics.Log($"popular-pick '{g.Id}' engine-select", ex);
+                AppDiagnostics.Log($"popular-pick '{g.Id}' engine-select", ex); // not-prose: diagnostics log line, English
             }
         });
     }
@@ -442,13 +447,13 @@ public sealed partial class AddGameDialog : ContentDialog
         if (n == 0)
         {
             SteamSelectionStatus.Visibility = Visibility.Collapsed;
-            PrimaryButtonText = "Add";
+            PrimaryButtonText = Loc.Get("AddGame_Add");
         }
         else
         {
-            SteamSelectionStatus.Text = "Adding: " + string.Join(", ", picked.Select(p => p.Input.Name));
+            SteamSelectionStatus.Text = Loc.Format("AddGame_Adding", string.Join(", ", picked.Select(p => p.Input.Name)));
             SteamSelectionStatus.Visibility = Visibility.Visible;
-            PrimaryButtonText = n == 1 ? "Add 1 game" : $"Add {n} games";
+            PrimaryButtonText = Loc.Plural("AddGame_AddGames", n);
         }
     }
 
@@ -481,9 +486,9 @@ public sealed partial class AddGameDialog : ContentDialog
     {
         var name = NameBox.Text?.Trim();
         if (string.IsNullOrWhiteSpace(name)) return;   // name is the one required field
-        var engineKey = (EngineBox.SelectedItem as EngineOption)?.Key;   // null when unselected -> "Not sure"
+        var engineKey = (EngineBox.SelectedItem as EngineOption)?.Key;   // null when unselected and the request reads as not sure
         var modPath = ModPathBox.Text?.Trim();
-        var notes = string.IsNullOrWhiteSpace(modPath) ? null : $"Mod path: {modPath}";
+        var notes = string.IsNullOrWhiteSpace(modPath) ? null : $"Mod path: {modPath}"; // not-prose: GitHub issue body, English for the feed repo
         var url = ModManager.Core.GameRequestUrl.Build(name, SteamBox.Text?.Trim(), engineKey, notes);
         if (ModManager.Core.SafeUrl.IsHttpUrl(url))
             _ = Windows.System.Launcher.LaunchUriAsync(new Uri(url));
@@ -542,7 +547,7 @@ public sealed partial class AddGameDialog : ContentDialog
         // BuildGameEntry deriving the id from the name as it always has.
         Id = _pickedManifestId,
         Name = NameBox.Text.Trim(),
-        Engine = (EngineBox.SelectedItem as EngineOption)?.Key ?? "custom",
+        Engine = (EngineBox.SelectedItem as EngineOption)?.Key ?? "custom", // not-prose: engine id
         GameRoot = FolderBox.Text.Trim(),
         ModPath = string.IsNullOrWhiteSpace(ModPathBox.Text) ? null : ModPathBox.Text.Trim(),
         SteamAppId = string.IsNullOrWhiteSpace(SteamBox.Text) ? null : SteamBox.Text.Trim(),

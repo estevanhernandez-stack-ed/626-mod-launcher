@@ -46,6 +46,7 @@ public class SettingsHasNoEnglishTests
         ["NexusCatalogView", 0],
         ["LibraryView", 0],
         ["GameSetupDialog", 0],
+        ["AddGameDialog", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]
