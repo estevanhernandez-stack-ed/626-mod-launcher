@@ -343,15 +343,17 @@ public class LibraryHomeReadsTheTableTests : IDisposable
 
         var plain = Only(Make());
         var plainGone = Only(Reg(gone));
+        var plainProblem = plain.Problem; // a finding composes when read, so read the English before the scope
+        var plainGoneProblem = plainGone.Problem;
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var pseudo = Only(Make());
         var pseudoGone = Only(Reg(gone));
 
-        Assert.NotEqual(plain.Problem, pseudo.Problem);
+        Assert.NotEqual(plainProblem, pseudo.Problem);
         Assert.Equal(plain.Fingerprint, pseudo.Fingerprint);
         Assert.Equal(plain.Kind, pseudo.Kind);
-        Assert.NotEqual(plainGone.Problem, pseudoGone.Problem);
+        Assert.NotEqual(plainGoneProblem, pseudoGone.Problem);
         Assert.Equal(plainGone.Fingerprint, pseudoGone.Fingerprint);
     }
 
@@ -369,7 +371,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         var p = stored.CloneShallow();
         p.SteamAppId = null;
         p.StoreSource = "ea";
-        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, "p", "f", LibraryFindingTier.Quiet, p, "fp1");
+        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, FindingText.Of("LibraryCheck_StoreMismatch", "G"), FindingText.Of("LibraryCheck_StoreMismatchFix"), LibraryFindingTier.Quiet, p, "fp1");
     }
 
     private string DataRoot() => Dir("appdata-" + Guid.NewGuid().ToString("N"));

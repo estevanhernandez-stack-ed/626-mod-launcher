@@ -25,7 +25,7 @@ public class LibraryCheckApplyTests : IDisposable
         var p = stored.CloneShallow();
         p.SteamAppId = null;
         p.StoreSource = "ea";
-        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, "p", "f", LibraryFindingTier.Quiet, p, "fp1");
+        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, FindingText.Of("LibraryCheck_StoreMismatch", "G"), FindingText.Of("LibraryCheck_StoreMismatchFix"), LibraryFindingTier.Quiet, p, "fp1");
     }
 
     private GameEntry Stored(string id = "elden-ring") => RegistryStore.Load(_root).Games.Single(g => g.Id == id);
@@ -70,7 +70,7 @@ public class LibraryCheckApplyTests : IDisposable
         Seed(e);
         var p = e.CloneShallow();
         p.LaunchTargets = new List<LaunchTarget> { new("Play (Mod Engine 2)", "exe", @"C:\Games\ER\ModEngine\me2.exe") };
-        var finding = new LibraryFinding(e.Id, LibraryFindingKinds.LaunchStale, "p", "f", LibraryFindingTier.Offered, p, "fp");
+        var finding = new LibraryFinding(e.Id, LibraryFindingKinds.LaunchStale, FindingText.Of("LibraryCheck_LaunchStale", "G"), FindingText.Of("LibraryCheck_LaunchStaleFix"), LibraryFindingTier.Offered, p, "fp");
         // the person renames the game between Find and Apply; the stale proposal still carries the old name
         RegistryStore.Update(_root, r => r.Games[0].GameName = "Renamed");
 
@@ -97,9 +97,9 @@ public class LibraryCheckApplyTests : IDisposable
     public void Apply_refuses_moved_and_a_finding_with_no_proposed()
     {
         var e = Entry(); Seed(e);
-        var moved = new LibraryFinding(e.Id, LibraryFindingKinds.Moved, "p", "f", LibraryFindingTier.Offered, e.CloneShallow(), "x");
+        var moved = new LibraryFinding(e.Id, LibraryFindingKinds.Moved, FindingText.Of("LibraryCheck_Moved", "G", "a", "b"), FindingText.Of("LibraryCheck_MovedFix", "b"), LibraryFindingTier.Offered, e.CloneShallow(), "x");
         Assert.Throws<ArgumentException>(() => LibraryCheckApply.Apply(_root, moved, T0));
-        var none = new LibraryFinding(e.Id, LibraryFindingKinds.Missing, "p", null, LibraryFindingTier.Offered, null, "x");
+        var none = new LibraryFinding(e.Id, LibraryFindingKinds.Missing, FindingText.Of("LibraryCheck_Missing", "G", "a"), null, LibraryFindingTier.Offered, null, "x");
         Assert.Throws<ArgumentException>(() => LibraryCheckApply.Apply(_root, none, T0));
     }
 

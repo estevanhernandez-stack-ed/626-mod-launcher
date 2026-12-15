@@ -21,8 +21,15 @@ public static class LibraryFindingKinds
 public sealed record LibraryFinding(
     string GameId,
     string Kind,
-    string Problem,
-    string? Fix,
+    FindingText ProblemText,
+    FindingText? FixText,
     LibraryFindingTier Tier,
     GameEntry? Proposed,
-    string Fingerprint);
+    string Fingerprint)
+{
+    /// <summary>What is wrong, in the current UI language.</summary>
+    public string Problem => ProblemText.Show();
+
+    /// <summary>What the fix does, in the current UI language, or null when there is no fix.</summary>
+    public string? Fix => FixText?.Show();
+}

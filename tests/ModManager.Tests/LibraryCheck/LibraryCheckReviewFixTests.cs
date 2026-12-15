@@ -45,7 +45,7 @@ public class LibraryCheckReviewFixTests : IDisposable
         var e = new GameEntry { Id = "skyrim-se", GameName = "Skyrim Special Edition", Engine = "bethesda", GameRoot = @"C:\G", SteamAppId = "489830" };
         RegistryStore.Save(data, new GameRegistry { Games = new() { e } });
         var p = e.CloneShallow(); p.SteamAppId = null; p.StoreSource = "xbox";
-        var finding = new LibraryFinding(e.Id, LibraryFindingKinds.StoreMismatch, "p", "f", LibraryFindingTier.Quiet, p, "fp-gdk");
+        var finding = new LibraryFinding(e.Id, LibraryFindingKinds.StoreMismatch, FindingText.Of("LibraryCheck_StoreMismatch", "G"), FindingText.Of("LibraryCheck_StoreMismatchFix"), LibraryFindingTier.Quiet, p, "fp-gdk");
 
         var rec = LibraryCheckApply.Apply(data, finding, T0)!;
         Assert.Equal("fp-gdk", rec.Fingerprint);
