@@ -27,7 +27,7 @@ internal static class CoreProseScanner
     private const string Marker = "// not-prose";
 
     // The marker counts only as a real trailing comment: an even number of unescaped quotes before it.
-    private static bool HasMarker(string line)
+    internal static bool HasMarker(string line)
     {
         for (var i = line.IndexOf(Marker, StringComparison.Ordinal); i >= 0; i = line.IndexOf(Marker, i + 1, StringComparison.Ordinal))
         {

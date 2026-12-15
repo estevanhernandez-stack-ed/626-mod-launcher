@@ -170,13 +170,14 @@ That is deliberate: the fences exist before the first translation does, not afte
 ## Settings, end to end (the reference surface)
 
 Settings converts completely: 77 XAML literals become `x:Uid`, and about 96 C# segments become `Loc` calls. When it
-is done, `XamlProseScanner.CountAll` for Settings reaches 5 (the credit names and licenses kept literal), from 77 today.
+is done, `XamlProseScanner.CountAll` for Settings reaches 0, from 77 today (amended in L3c: the credits are built in code from one key, so no name or license stays literal in the XAML).
 Fence 1 counts prose shape only and cannot see one-word labels, so its Settings line reaching 0 is not the test (amended in L3b), and the C# file passes a scan like Core's. The hard parts and
 their answers:
 
 - **The About credits sentence**, cut across 9 `Run`s and 3 `Hyperlink`s (`SettingsDialog.xaml:353-364`). It becomes
   one key per sentence with the link texts as `{0}`/`{1}` holes, built in code into `Run` and `Hyperlink` inlines. A
-  translator then sees whole sentences. The names and licenses stay literal and are marked.
+  translator then sees whole sentences. The names and licenses are link holes in that key, so none stays in the XAML
+  (amended in L3c).
 - **The 8 inline plurals** (`word{(n == 1 ? "" : "s")}`) become `Loc.Plural` families with the real count. Russian
   needs `few` and `many`, which L6 supplies and fence 5 enforces.
 - **The 4 English fallbacks handed to `ErrorRemedy.Describe`** are resolved through `Loc` by the caller, before the
@@ -241,8 +242,21 @@ Three PRs. Each one is shippable alone, and the first two change nothing a perso
    outside `TryGet`, log once as "loc", and prove the Resources section reaches the .pri when the first key lands. The
    17 one-word labels in Settings convert by hand. The Velopack and Store smokes in `docs/smoke-tests/pending.md` (ICU
    from L3a, the language bootstrap from L3b) run before the next tag.
-3. **L3c. Settings.** Convert it end to end. Settings is done when `XamlProseScanner.CountAll` reaches 5, the credit names and licenses kept literal. Fence 1's shape count can reach 0 with one-word labels left, so 0 alone is not proof. Verify live with a UIA
-   walk.
+3. **L3c. Settings.** Done (plan `docs/superpowers/plans/2026-12-14-l3c-settings.md`). Convert it end to end. Settings is done when
+   `XamlProseScanner.CountAll` reaches 0 (amended in L3c from 5, see below). Fence 1's shape count can reach 0 with one-word labels left, so 0 alone is not proof.
+   Verify live with a UIA walk.
+   L3c's result: `SettingsDialog.xaml` holds 61 `x:Uid`s (70 keys) and the code holds 99 `Settings_` keys (109 table entries,
+   each plural family counted once). `XamlProseScanner.CountAll` for the file is 0. The UIA walk (`scripts/walk-settings-text.ps1`) reads
+   130 lines, and the Debug and Release builds walked byte-identical to the expected walk. The one accepted change from the pre-L3c walk
+   is the About credits: single spaces around the names (the old inline whitespace rendered double) and the new `AutomationId`
+   `CreditsText`. Both attached-property forms (`AutomationProperties.Name`, `ToolTipService.ToolTip`) apply live, proven on a clean
+   Debug build and re-read in Debug and Release, so no code fallback was needed. Ruling 1: the credits come from one key
+   (`Settings_Credits`) with link holes, so the target is 0, not 5. New fences: `AppProseFenceTests`, `AppLocKeysTests`,
+   `AppConversionLedgerTests` and `SettingsHasNoEnglishTests`.
+   Carries to L6: `", "` and `" "` joins built in code; a backup sentence with two counts; `Settings_FileCount` keeps the English
+   "1 files" on purpose; `Settings_ArchiveUnresolved` puts a count in a sentence with no plural family; two `x:Uid` twins
+   (`NexusConnectButton.Content` and `Settings_NexusConnectAccount`, `ThemeNameBox.Text` and `Settings_ThemeFromAvatar`) can diverge in
+   translation; the theme name "From avatar" is written to disk as the theme's name and slug.
 
 Ruling E still holds: `S` items from Next can run between these PRs.
 

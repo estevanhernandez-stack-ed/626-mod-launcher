@@ -53,10 +53,11 @@ public class XamlProseFenceTests
     public void CountAll_counts_a_sentence_too()
         => Assert.Equal(1, XamlProseScanner.CountAll(string.Format(Root, "<TextBlock>Two words here</TextBlock>")));
 
-    // L3c's done-check expects 5 here: the credit literals the spec keeps (SettingsDialog.xaml Run text).
+    // L3c is done: SettingsDialog.xaml holds no display literal. The About credits are built in code from one
+    // sentence (Settings_Credits), so the Run text the spec once kept in XAML is gone.
     [Fact]
-    public void Settings_holds_77_display_literals_today()
-        => Assert.Equal(77, XamlProseScanner.CountAll(
+    public void Settings_holds_no_display_literals()
+        => Assert.Equal(0, XamlProseScanner.CountAll(
             File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "SettingsDialog.xaml"))));
 
     [Fact]

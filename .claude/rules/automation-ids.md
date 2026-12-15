@@ -353,3 +353,16 @@ finding, bound from the App-side `LibraryCheckFindingRow` off `<gameId>.<kind>`:
 `LibraryCheckRemoveConfirm.<gameId>.<kind>` after Remove from 626 is pressed, and the inline error `TextBlock` `LibraryCheckError.<gameId>.<kind>`.
 Per-row button names are `Apply <game>`, `Skip <game>`, `Remove <game>` and `Confirm remove <game>`. Walked live 2026-12-12 on Neb:
 every id above, `LibraryCheckClean` included.
+
+## Localized names and tooltips keep their ids
+
+Measured 2026-12-14 on a clean Debug x64 build, `-p:Version=0.31.0` (L3c Task 3). Moving a control's sentences into
+`Resources.resw` through `x:Uid` changes no id and no name. The Settings walk (`scripts/walk-settings-text.ps1`) of the
+build with the dialog's own strings moved is byte-identical to the walk taken before (130 lines, same hash). Both
+attached-property key forms apply: `SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name` gives
+the dialog its UIA name `Settings`, and `BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip` gives the
+backdrop box its tooltip (read live through UIA after focusing the box). `makepri dump` lists both keys as named
+resources. A dot-free `x:Uid` that equals a dot-free `AutomationId` (`BackdropBox`) is fine.
+The walk does not carry tooltips (`HelpText` is empty before and after). To read one: `SetFocus()` on the control through UIA,
+wait about 2.5 seconds, then `FindAll` on the desktop root for `ControlType.ToolTip` and read the element's `Name`. Compare it
+to the XAML literal in git. Task 4 read six this way, and all six matched.

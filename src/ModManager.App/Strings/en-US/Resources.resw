@@ -4,4 +4,183 @@
   <resheader name="version"><value>2.0</value></resheader>
   <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ArchiveCreateButton.Content" xml:space="preserve"><value>Back up everything…</value></data>
+  <data name="ArchiveIncludeHistoryCheck.Content" xml:space="preserve"><value>Include snapshot history</value></data>
+  <data name="ArchiveIncludeHistoryCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Your per-game backups and restore points. Usually the largest part of the archive by far, and rarely what you need on a new machine.</value></data>
+  <data name="ArchiveInspectButton.Content" xml:space="preserve"><value>Look inside a backup…</value></data>
+  <data name="ArchiveInspectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Open a backup file and see what it holds. Nothing is restored.</value></data>
+  <data name="AutoCheckModUpdatesCheck.Content" xml:space="preserve"><value>Check for mod updates automatically</value></data>
+  <data name="AutoCheckModUpdatesCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>On game load, quietly check Nexus for newer versions of your installed mods (about once a day per game). The manual Refresh Nexus stats action always works.</value></data>
+  <data name="BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Window transparency</value></data>
+  <data name="BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Solid keeps your theme's background opaque. Mica lets a hint of the desktop tint show through. Acrylic is more translucent.</value></data>
+  <data name="CloseToTrayCheck.Content" xml:space="preserve"><value>Keep running in the notification area when I close the window</value></data>
+  <data name="CloseToTrayCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Closing the window hides it instead. Click the tray icon to bring it back; right-click it to quit.</value></data>
+  <data name="DeriveThemeCheck.Content" xml:space="preserve"><value>Save a theme derived from these colors</value></data>
+  <data name="LeftoversEmptyText.Text" xml:space="preserve"><value>Nothing left over.</value></data>
+  <data name="NexusConnectButton.Content" xml:space="preserve"><value>Connect Nexus account</value></data>
+  <data name="NexusDisconnectButton.Content" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="PickImageButton.Content" xml:space="preserve"><value>Pick image…</value></data>
+  <data name="RemoveAvatarButton.Content" xml:space="preserve"><value>Remove avatar</value></data>
+  <data name="ResetLauncherButton.Content" xml:space="preserve"><value>Reset launcher…</value></data>
+  <data name="SettingsAboutHeading.Text" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsAccountsHeading.Text" xml:space="preserve"><value>Accounts</value></data>
+  <data name="SettingsAgentToolCommand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Claude Code command</value></data>
+  <data name="SettingsAgentToolCommandLabel.Text" xml:space="preserve"><value>For Claude Code, run this once in a terminal:</value></data>
+  <data name="SettingsAgentToolCopyCommand.Content" xml:space="preserve"><value>Copy command</value></data>
+  <data name="SettingsAgentToolCopyJson.Content" xml:space="preserve"><value>Copy JSON</value></data>
+  <data name="SettingsAgentToolHeading.Text" xml:space="preserve"><value>Agent tool</value></data>
+  <data name="SettingsAgentToolIntro.Text" xml:space="preserve"><value>Lets Claude, or another app that speaks MCP, read your games and mods and make changes through the same checks 626 uses. It runs on this PC only, and only when that app starts it.</value></data>
+  <data name="SettingsAgentToolJson.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Claude Desktop config</value></data>
+  <data name="SettingsAgentToolJsonLabel.Text" xml:space="preserve"><value>For Claude Desktop, add this to its config file:</value></data>
+  <data name="SettingsAgentToolRemove.Content" xml:space="preserve"><value>Remove the agent tool</value></data>
+  <data name="SettingsAgentToolSetUp.Content" xml:space="preserve"><value>Set up the agent tool</value></data>
+  <data name="SettingsAppearanceHeading.Text" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsAppearanceIntro.Text" xml:space="preserve"><value>Pick an image — a Discord avatar, a screenshot, a photo. Use it as the launcher's icon and derive a theme from its colors. Everything stays on your machine.</value></data>
+  <data name="SettingsArchiveHeading.Text" xml:space="preserve"><value>Back up everything</value></data>
+  <data name="SettingsArchiveIntro.Text" xml:space="preserve"><value>One file holding every game's mods, saves and settings — for moving to a new PC, or just keeping somewhere safe. Nothing on this machine is changed.</value></data>
+  <data name="SettingsBackdropAcrylic.Content" xml:space="preserve"><value>Acrylic (more translucent)</value></data>
+  <data name="SettingsBackdropMica.Content" xml:space="preserve"><value>Mica (subtle)</value></data>
+  <data name="SettingsBackdropSolid.Content" xml:space="preserve"><value>Solid</value></data>
+  <data name="SettingsDialog.CloseButtonText" xml:space="preserve"><value>Close</value></data>
+  <data name="SettingsDialog.PrimaryButtonText" xml:space="preserve"><value>Apply</value></data>
+  <data name="SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsExtractedPaletteHeading.Text" xml:space="preserve"><value>Extracted palette</value></data>
+  <data name="SettingsEyebrow.Text" xml:space="preserve"><value>APP // SETTINGS</value></data>
+  <data name="SettingsFooter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsGroupAccounts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Accounts</value></data>
+  <data name="SettingsGroupAgentTool.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Agent tool</value></data>
+  <data name="SettingsGroupAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Appearance</value></data>
+  <data name="SettingsGroupArchive.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Back up everything</value></data>
+  <data name="SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Folders left behind</value></data>
+  <data name="SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Reset</value></data>
+  <data name="SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Restore points</value></data>
+  <data name="SettingsLeftoverCopy.Content" xml:space="preserve"><value>Save a copy…</value></data>
+  <data name="SettingsLeftoverRemove.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="SettingsLeftoverShow.Content" xml:space="preserve"><value>Show files</value></data>
+  <data name="SettingsLeftoversHeading.Text" xml:space="preserve"><value>Folders left behind</value></data>
+  <data name="SettingsLeftoversIntro.Text" xml:space="preserve"><value>Folders holding the disabled mods, profiles and settings of games you no longer have here. Nothing has been deleted — look inside, keep a copy, or clear one out. The launcher only looks next to the games you still have, so a folder somewhere else won't show up here.</value></data>
+  <data name="SettingsNoRestorePoints.Text" xml:space="preserve"><value>No restore points yet.</value></data>
+  <data name="SettingsPaletteEmpty.Text" xml:space="preserve"><value>Pick an image to see its dominant colors.</value></data>
+  <data name="SettingsResetHeading.Text" xml:space="preserve"><value>Reset</value></data>
+  <data name="SettingsResetIntro.Text" xml:space="preserve"><value>Archive your current setup to a restore point, then reset the launcher to first-run. Your mods stay on disk.</value></data>
+  <data name="SettingsRestoreHeading.Text" xml:space="preserve"><value>Restore points</value></data>
+  <data name="SettingsRestoreIntro.Text" xml:space="preserve"><value>Snapshots of your launcher state created before a reset. Restore to bring back a previous setup, or delete what you no longer need.</value></data>
+  <data name="SettingsRestorePointDelete.Content" xml:space="preserve"><value>Delete</value></data>
+  <data name="SettingsRestorePointRestore.Content" xml:space="preserve"><value>Restore</value></data>
+  <data name="SettingsShowTipsAgain.Content" xml:space="preserve"><value>Show tips again</value></data>
+  <data name="SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Bring back the one-time tips you dismissed.</value></data>
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsTransparencyHeading.Text" xml:space="preserve"><value>Window transparency</value></data>
+  <data name="Settings_AgentToolCommandCopied" xml:space="preserve"><value>Command copied.</value></data>
+  <data name="Settings_AgentToolJsonCopied" xml:space="preserve"><value>JSON copied.</value></data>
+  <data name="Settings_AgentToolNotBundled" xml:space="preserve"><value>This build of 626 doesn't include the agent tool.</value></data>
+  <data name="Settings_AgentToolRemoving" xml:space="preserve"><value>Removing the agent tool…</value></data>
+  <data name="Settings_AgentToolSettingUp" xml:space="preserve"><value>Setting up the agent tool…</value></data>
+  <data name="Settings_ApplyFailed" xml:space="preserve"><value>Couldn't apply these changes — {0}</value></data>
+  <data name="Settings_ArchiveBackedUp_one" xml:space="preserve"><value>Backed up {0} game - {1}, {2}.</value></data>
+  <data name="Settings_ArchiveBackedUp_other" xml:space="preserve"><value>Backed up {0} games - {1}, {2}.</value></data>
+  <data name="Settings_ArchiveConfirmOverwrite_one" xml:space="preserve"><value>Confirm — overwrite files for {0} game</value></data>
+  <data name="Settings_ArchiveConfirmOverwrite_other" xml:space="preserve"><value>Confirm — overwrite files for {0} games</value></data>
+  <data name="Settings_ArchiveFileType" xml:space="preserve"><value>626 profile archive</value></data>
+  <data name="Settings_ArchiveHistoryLeftOut" xml:space="preserve"><value>Snapshot history was left out.</value></data>
+  <data name="Settings_ArchiveHoldBox" xml:space="preserve"><value>Hold for later</value></data>
+  <data name="Settings_ArchiveHoldBoxName" xml:space="preserve"><value>Hold {0} for later</value></data>
+  <data name="Settings_ArchiveHoldButton" xml:space="preserve"><value>Hold ticked games for later</value></data>
+  <data name="Settings_ArchiveKeeping" xml:space="preserve"><value>Keeping…</value></data>
+  <data name="Settings_ArchiveKeptClose" xml:space="preserve"><value>You can close this backup now.</value></data>
+  <data name="Settings_ArchiveKeptNext" xml:space="preserve"><value>When you add one of them, its game screen will offer to put it back.</value></data>
+  <data name="Settings_ArchiveKept_one" xml:space="preserve"><value>Kept {0} game ({1}).</value></data>
+  <data name="Settings_ArchiveKept_other" xml:space="preserve"><value>Kept {0} games ({1}).</value></data>
+  <data name="Settings_ArchiveLeftCharacter_one" xml:space="preserve"><value>{0} character file</value></data>
+  <data name="Settings_ArchiveLeftCharacter_other" xml:space="preserve"><value>{0} character files</value></data>
+  <data name="Settings_ArchiveLeftCredential_one" xml:space="preserve"><value>{0} sign-in file (account tokens, not save data)</value></data>
+  <data name="Settings_ArchiveLeftCredential_other" xml:space="preserve"><value>{0} sign-in files (account tokens, not save data)</value></data>
+  <data name="Settings_ArchiveLeftOut" xml:space="preserve"><value>Left out on purpose: {0}.</value></data>
+  <data name="Settings_ArchiveLeftPersonal_one" xml:space="preserve"><value>{0} identifying file</value></data>
+  <data name="Settings_ArchiveLeftPersonal_other" xml:space="preserve"><value>{0} identifying files</value></data>
+  <data name="Settings_ArchiveLooking" xml:space="preserve"><value>Looking at what you have…</value></data>
+  <data name="Settings_ArchiveNoGamesHere" xml:space="preserve"><value>None of these games are set up on this machine yet, so there is nowhere to put them back — tick the ones you want kept until they are.</value></data>
+  <data name="Settings_ArchiveNotBackup" xml:space="preserve"><value>That file is not a 626 backup, or its description could not be read.</value></data>
+  <data name="Settings_ArchiveNothingDeletes" xml:space="preserve"><value>Nothing here deletes. Saves are snapshotted before they are replaced, and mods are added over what is there rather than clearing it — a mod folder holds the game's own content too.</value></data>
+  <data name="Settings_ArchiveNothingHeld" xml:space="preserve"><value>Nothing is ticked, so nothing was kept.</value></data>
+  <data name="Settings_ArchiveNothingKept" xml:space="preserve"><value>Nothing could be kept from this backup.</value></data>
+  <data name="Settings_ArchiveNothingTicked" xml:space="preserve"><value>Nothing is ticked, so there is nothing to put back.</value></data>
+  <data name="Settings_ArchivePacking" xml:space="preserve"><value>Packing {0}…</value></data>
+  <data name="Settings_ArchivePartMods" xml:space="preserve"><value>Mods</value></data>
+  <data name="Settings_ArchivePartModsFor" xml:space="preserve"><value>Mods for {0}</value></data>
+  <data name="Settings_ArchivePartSaves" xml:space="preserve"><value>Saves</value></data>
+  <data name="Settings_ArchivePartSavesFor" xml:space="preserve"><value>Saves for {0}</value></data>
+  <data name="Settings_ArchivePartSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Settings_ArchivePartSettingsFor" xml:space="preserve"><value>Settings for {0}</value></data>
+  <data name="Settings_ArchivePutBack" xml:space="preserve"><value>Put chosen parts back…</value></data>
+  <data name="Settings_ArchivePuttingBack" xml:space="preserve"><value>Putting things back…</value></data>
+  <data name="Settings_ArchiveReading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Settings_ArchiveReportTitle" xml:space="preserve"><value>What is in this backup</value></data>
+  <data name="Settings_ArchiveSavesKept" xml:space="preserve"><value>Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.</value></data>
+  <data name="Settings_ArchiveSectionHere" xml:space="preserve"><value>Set up on this machine</value></data>
+  <data name="Settings_ArchiveSectionNotHere" xml:space="preserve"><value>Waiting on the game</value></data>
+  <data name="Settings_ArchiveSignInLeftOut_one" xml:space="preserve"><value>{0} sign-in file was left out.</value></data>
+  <data name="Settings_ArchiveSignInLeftOut_other" xml:space="preserve"><value>{0} sign-in files were left out.</value></data>
+  <data name="Settings_ArchiveUnresolved" xml:space="preserve"><value>{0} could not be located on this machine: {1}.</value></data>
+  <data name="Settings_AvatarCurrent" xml:space="preserve"><value>Current avatar</value></data>
+  <data name="Settings_AvatarLauncherIcon" xml:space="preserve"><value>The launcher's icon</value></data>
+  <data name="Settings_CopyFolderAutomationName" xml:space="preserve"><value>Save a copy of {0}</value></data>
+  <data name="Settings_Credits" xml:space="preserve"><value>Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.</value></data>
+  <data name="Settings_DeleteAutomationName" xml:space="preserve"><value>Delete the restore point from {0}</value></data>
+  <data name="Settings_FileCount_one" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_FileCount_other" xml:space="preserve"><value>{0:N0} files</value></data>
+  <data name="Settings_ImageReadFailed" xml:space="preserve"><value>Couldn't read that image: {0}</value></data>
+  <data name="Settings_KindBeforeRestore" xml:space="preserve"><value>Before a restore</value></data>
+  <data name="Settings_KindPatchDay" xml:space="preserve"><value>Patch Day snapshot</value></data>
+  <data name="Settings_KindSafeClear" xml:space="preserve"><value>Safe Clear</value></data>
+  <data name="Settings_KindSnapshot" xml:space="preserve"><value>Snapshot</value></data>
+  <data name="Settings_LeftoverBusyCopying" xml:space="preserve"><value>Still copying — wait for that to finish.</value></data>
+  <data name="Settings_LeftoverBusyRemoving" xml:space="preserve"><value>Still removing — wait for that to finish.</value></data>
+  <data name="Settings_LeftoverCheckFailed" xml:space="preserve"><value>Couldn't check for leftover folders</value></data>
+  <data name="Settings_LeftoverChecking" xml:space="preserve"><value>Checking {0}…</value></data>
+  <data name="Settings_LeftoverCopied" xml:space="preserve"><value>Copied to {0}. Nothing on this machine changed.</value></data>
+  <data name="Settings_LeftoverCopyFailed" xml:space="preserve"><value>Could not copy {0}</value></data>
+  <data name="Settings_LeftoverCopying" xml:space="preserve"><value>Copying {0}…</value></data>
+  <data name="Settings_LeftoverDeletes_one" xml:space="preserve"><value>Deletes {0} file permanently, including any profiles and settings in that folder. This cannot be undone.</value></data>
+  <data name="Settings_LeftoverDeletes_other" xml:space="preserve"><value>Deletes {0} files permanently, including any profiles and settings in that folder. This cannot be undone.</value></data>
+  <data name="Settings_LeftoverDetail_one" xml:space="preserve"><value>{0} file, {1} — {2}</value></data>
+  <data name="Settings_LeftoverDetail_other" xml:space="preserve"><value>{0} files, {1} — {2}</value></data>
+  <data name="Settings_LeftoverEmpty" xml:space="preserve"><value>empty</value></data>
+  <data name="Settings_LeftoverFolderExists" xml:space="preserve"><value>There is already a folder called {0} there. Pick somewhere else.</value></data>
+  <data name="Settings_LeftoverGone" xml:space="preserve"><value>{0} is no longer there.</value></data>
+  <data name="Settings_LeftoverInsideItself" xml:space="preserve"><value>That destination is inside the folder being copied.</value></data>
+  <data name="Settings_LeftoverKeepIt" xml:space="preserve"><value>Keep it</value></data>
+  <data name="Settings_LeftoverKeepName" xml:space="preserve"><value>Keep {0}</value></data>
+  <data name="Settings_LeftoverNamesAndMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
+  <data name="Settings_LeftoverNotLeftOver" xml:space="preserve"><value>{0} isn't left over any more — nothing was removed.</value></data>
+  <data name="Settings_LeftoverOpenFailed" xml:space="preserve"><value>Could not open {0}</value></data>
+  <data name="Settings_LeftoverReadFailed" xml:space="preserve"><value>Could not read {0}</value></data>
+  <data name="Settings_LeftoverRemoveButton" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_LeftoverRemoveFailed" xml:space="preserve"><value>Could not remove {0}</value></data>
+  <data name="Settings_LeftoverRemoveHead" xml:space="preserve"><value>Remove {0}?</value></data>
+  <data name="Settings_LeftoverRemovePermanently" xml:space="preserve"><value>Remove {0} permanently</value></data>
+  <data name="Settings_LeftoverRemoved" xml:space="preserve"><value>Removed {0}.</value></data>
+  <data name="Settings_LeftoverRemoving" xml:space="preserve"><value>Removing {0}…</value></data>
+  <data name="Settings_NexusConnectAccount" xml:space="preserve"><value>Connect Nexus account</value></data>
+  <data name="Settings_NexusConnectedAs" xml:space="preserve"><value>Connected as {0}</value></data>
+  <data name="Settings_NexusDisconnected" xml:space="preserve"><value>Disconnected from Nexus.</value></data>
+  <data name="Settings_NexusExplainerConnected" xml:space="preserve"><value>Your Nexus account is signed in with secure OAuth — used for endorsements, mod ID lookups, and update checks. Disconnect to remove the saved sign-in, or connect again to switch accounts.</value></data>
+  <data name="Settings_NexusExplainerSignedOut" xml:space="preserve"><value>Sign in to Nexus with secure OAuth — it opens in your browser, no API key to paste. Your sign-in stays on this machine and is only sent to Nexus's own API.</value></data>
+  <data name="Settings_NexusFinalizing" xml:space="preserve"><value>Secure sign-in is being finalized with Nexus.</value></data>
+  <data name="Settings_NexusSwitchAccount" xml:space="preserve"><value>Switch account</value></data>
+  <data name="Settings_RemoveFolderAutomationName" xml:space="preserve"><value>Remove {0}</value></data>
+  <data name="Settings_RestoreAutomationName" xml:space="preserve"><value>Restore the point from {0}</value></data>
+  <data name="Settings_RestorePointDetail" xml:space="preserve"><value>{0} · {1} · {2}</value></data>
+  <data name="Settings_ShowFilesAutomationName" xml:space="preserve"><value>Show files for {0}</value></data>
+  <data name="Settings_SizeB" xml:space="preserve"><value>{0:0.#} B</value></data>
+  <data name="Settings_SizeGB" xml:space="preserve"><value>{0:0.#} GB</value></data>
+  <data name="Settings_SizeGBOneDecimal" xml:space="preserve"><value>{0:F1} GB</value></data>
+  <data name="Settings_SizeKB" xml:space="preserve"><value>{0:0.#} KB</value></data>
+  <data name="Settings_SizeMB" xml:space="preserve"><value>{0:0.#} MB</value></data>
+  <data name="Settings_SizeMBWhole" xml:space="preserve"><value>{0:F0} MB</value></data>
+  <data name="Settings_SizeTB" xml:space="preserve"><value>{0:0.#} TB</value></data>
+  <data name="Settings_ThemeFromAvatar" xml:space="preserve"><value>From avatar</value></data>
+  <data name="ThemeNameBox.Header" xml:space="preserve"><value>Theme name</value></data>
+  <data name="ThemeNameBox.Text" xml:space="preserve"><value>From avatar</value></data>
+  <data name="UseAsIconCheck.Content" xml:space="preserve"><value>Use this image as the launcher's icon</value></data>
 </root>

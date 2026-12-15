@@ -1,0 +1,171 @@
+# The App conversion ledger. One line per English literal an L3 surface moved into Strings/en-US/Resources.resw:
+#   Key<TAB>literal
+# A key with a dot is an x:Uid key: the literal is the XAML attribute value as written (&amp; stays &amp;).
+# A key without a dot is a code key: the literal is the C# string body as written, without the quotes and the $ prefix,
+# escapes and holes as written. A plural family ledgers each form by hand.
+# Blank lines and lines starting with # are ignored. Group each task's lines under a "# <file>" header.
+# src/ModManager.App/SettingsDialog.xaml
+SettingsDialog.PrimaryButtonText	Apply
+SettingsDialog.CloseButtonText	Close
+SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
+BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Solid keeps your theme's background opaque. Mica lets a hint of the desktop tint show through. Acrylic is more translucent.
+SettingsEyebrow.Text	APP // SETTINGS
+SettingsTitle.Text	Settings
+SettingsGroupAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Appearance
+SettingsAppearanceHeading.Text	Appearance
+SettingsAppearanceIntro.Text	Pick an image — a Discord avatar, a screenshot, a photo. Use it as the launcher's icon and derive a theme from its colors. Everything stays on your machine.
+PickImageButton.Content	Pick image…
+RemoveAvatarButton.Content	Remove avatar
+SettingsExtractedPaletteHeading.Text	Extracted palette
+SettingsPaletteEmpty.Text	Pick an image to see its dominant colors.
+UseAsIconCheck.Content	Use this image as the launcher's icon
+DeriveThemeCheck.Content	Save a theme derived from these colors
+ThemeNameBox.Header	Theme name
+ThemeNameBox.Text	From avatar
+SettingsTransparencyHeading.Text	Window transparency
+BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Window transparency
+SettingsBackdropSolid.Content	Solid
+SettingsBackdropMica.Content	Mica (subtle)
+SettingsBackdropAcrylic.Content	Acrylic (more translucent)
+CloseToTrayCheck.Content	Keep running in the notification area when I close the window
+CloseToTrayCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Closing the window hides it instead. Click the tray icon to bring it back; right-click it to quit.
+SettingsShowTipsAgain.Content	Show tips again
+SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Bring back the one-time tips you dismissed.
+SettingsGroupAccounts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Accounts
+SettingsAccountsHeading.Text	Accounts
+NexusConnectButton.Content	Connect Nexus account
+NexusDisconnectButton.Content	Disconnect
+AutoCheckModUpdatesCheck.Content	Check for mod updates automatically
+AutoCheckModUpdatesCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	On game load, quietly check Nexus for newer versions of your installed mods (about once a day per game). The manual Refresh Nexus stats action always works.
+SettingsGroupArchive.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back up everything
+SettingsArchiveHeading.Text	Back up everything
+SettingsArchiveIntro.Text	One file holding every game's mods, saves and settings — for moving to a new PC, or just keeping somewhere safe. Nothing on this machine is changed.
+ArchiveIncludeHistoryCheck.Content	Include snapshot history
+ArchiveIncludeHistoryCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Your per-game backups and restore points. Usually the largest part of the archive by far, and rarely what you need on a new machine.
+ArchiveCreateButton.Content	Back up everything…
+ArchiveInspectButton.Content	Look inside a backup…
+ArchiveInspectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open a backup file and see what it holds. Nothing is restored.
+SettingsGroupAgentTool.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Agent tool
+SettingsAgentToolHeading.Text	Agent tool
+SettingsAgentToolIntro.Text	Lets Claude, or another app that speaks MCP, read your games and mods and make changes through the same checks 626 uses. It runs on this PC only, and only when that app starts it.
+SettingsAgentToolSetUp.Content	Set up the agent tool
+SettingsAgentToolCommandLabel.Text	For Claude Code, run this once in a terminal:
+SettingsAgentToolCommand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Claude Code command
+SettingsAgentToolCopyCommand.Content	Copy command
+SettingsAgentToolJsonLabel.Text	For Claude Desktop, add this to its config file:
+SettingsAgentToolJson.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Claude Desktop config
+SettingsAgentToolCopyJson.Content	Copy JSON
+SettingsAgentToolRemove.Content	Remove the agent tool
+SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Restore points
+SettingsRestoreHeading.Text	Restore points
+SettingsRestoreIntro.Text	Snapshots of your launcher state created before a reset. Restore to bring back a previous setup, or delete what you no longer need.
+SettingsNoRestorePoints.Text	No restore points yet.
+SettingsRestorePointRestore.Content	Restore
+SettingsRestorePointDelete.Content	Delete
+SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Folders left behind
+SettingsLeftoversHeading.Text	Folders left behind
+SettingsLeftoversIntro.Text	Folders holding the disabled mods, profiles and settings of games you no longer have here. Nothing has been deleted — look inside, keep a copy, or clear one out. The launcher only looks next to the games you still have, so a folder somewhere else won't show up here.
+LeftoversEmptyText.Text	Nothing left over.
+SettingsLeftoverShow.Content	Show files
+SettingsLeftoverCopy.Content	Save a copy…
+SettingsLeftoverRemove.Content	Remove
+SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Reset
+SettingsResetHeading.Text	Reset
+SettingsResetIntro.Text	Archive your current setup to a restore point, then reset the launcher to first-run. Your mods stay on disk.
+ResetLauncherButton.Content	Reset launcher…
+SettingsFooter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	About
+SettingsAboutHeading.Text	About
+# Composed row: Settings_Credits is built in code (SettingsDialog.BuildCredits) from this one sentence; the literal below is the original credits runs joined, with the 3 repository names written as {0}..{2}.
+Settings_Credits	Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.
+# src/ModManager.App/SettingsDialog.xaml.cs (first half: the archive, restore and hold text, and Human). The plural families (_one/_other) cannot be ledgered by hole position; SettingsTextTests pins them. Rows marked (composed) join a concatenation or name the parts of a split sentence.
+Settings_RestoreAutomationName	Restore the point from {Timestamp}
+Settings_DeleteAutomationName	Delete the restore point from {Timestamp}
+Settings_ShowFilesAutomationName	Show files for {FolderName}
+Settings_CopyFolderAutomationName	Save a copy of {FolderName}
+Settings_RemoveFolderAutomationName	Remove {FolderName}
+Settings_ArchiveFileType	626 profile archive
+Settings_ArchiveLooking	Looking at what you have…
+Settings_ArchivePacking	Packing {name}…
+Settings_FileCount_one	{manifest.TotalFiles:N0} files
+Settings_FileCount_other	{manifest.TotalFiles:N0} files
+Settings_ArchiveHistoryLeftOut	Snapshot history was left out.
+Settings_ArchiveReading	Reading…
+Settings_ArchiveNotBackup	That file is not a 626 backup, or its description could not be read.
+Settings_ArchiveReportTitle	What is in this backup
+Settings_ArchivePartSaves	Saves
+Settings_ArchivePartMods	Mods
+Settings_ArchivePartSettings	Settings
+Settings_ArchivePartSavesFor	Saves for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchivePartModsFor	Mods for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchivePartSettingsFor	Settings for {g.Game.Game.Name ?? g.Game.Game.Id}
+Settings_ArchiveSavesKept	Saves stay in the backup: this game's saves sync to EA's cloud, so the launcher doesn't write into them yet.
+Settings_ArchiveHoldBox	Hold for later
+Settings_ArchiveHoldBoxName	Hold {g.Game.Game.Name ?? g.Game.Game.Id} for later
+Settings_ArchiveSectionHere	Set up on this machine
+Settings_ArchiveSectionNotHere	Waiting on the game
+Settings_ArchiveLeftOut	Left out on purpose: {joined}.
+Settings_ArchiveNothingDeletes	Nothing here deletes. Saves are snapshotted before they are replaced, and mods are added over what is there rather than clearing it — a mod folder holds the game's own content too.
+Settings_ArchivePutBack	Put chosen parts back…
+Settings_ArchiveNothingTicked	Nothing is ticked, so there is nothing to put back.
+Settings_ArchiveNoGamesHere	None of these games are set up on this machine yet, so there is nowhere to put them back — tick the ones you want kept until they are.
+Settings_ArchiveHoldButton	Hold ticked games for later
+Settings_ArchiveNothingHeld	Nothing is ticked, so nothing was kept.
+Settings_ArchiveKeeping	Keeping…
+Settings_ArchiveNothingKept	Nothing could be kept from this backup.
+Settings_ArchiveKeptNext	When you add one of them, its game screen will offer to put it back.
+Settings_ArchiveKeptClose	You can close this backup now.
+Settings_ArchivePuttingBack	Putting things back…
+Settings_ArchiveUnresolved	{unresolved.Count} could not be located on this machine: {joined}.
+Settings_SizeB	{v:0.#} B
+Settings_SizeKB	{v:0.#} KB
+Settings_SizeMB	{v:0.#} MB
+Settings_SizeGB	{v:0.#} GB
+Settings_SizeTB	{v:0.#} TB
+# src/ModManager.App/SettingsDialog.xaml.cs (second half: agent tool, Nexus, avatar, restore points, leftovers). Plural families (Settings_LeftoverDetail, Settings_LeftoverDeletes) are pinned in SettingsTextTests. Rows noting a (composed) text join a concatenation or a state word the original held apart.
+Settings_AgentToolNotBundled	This build of 626 doesn't include the agent tool.
+Settings_AgentToolSettingUp	Setting up the agent tool…
+Settings_AgentToolRemoving	Removing the agent tool…
+Settings_AgentToolCommandCopied	Command copied.
+Settings_AgentToolJsonCopied	JSON copied.
+Settings_AvatarCurrent	Current avatar
+Settings_AvatarLauncherIcon	The launcher's icon
+Settings_NexusConnectedAs	Connected as {_vm.NexusAccountLine}
+Settings_NexusExplainerConnected	Your Nexus account is signed in with secure OAuth — used for endorsements, mod ID lookups, and update checks. Disconnect to remove the saved sign-in, or connect again to switch accounts.
+Settings_NexusSwitchAccount	Switch account
+Settings_NexusExplainerSignedOut	Sign in to Nexus with secure OAuth — it opens in your browser, no API key to paste. Your sign-in stays on this machine and is only sent to Nexus's own API.
+Settings_NexusConnectAccount	Connect Nexus account
+Settings_NexusFinalizing	Secure sign-in is being finalized with Nexus.
+Settings_NexusDisconnected	Disconnected from Nexus.
+Settings_ImageReadFailed	Couldn't read that image: {ex.Message}
+Settings_ThemeFromAvatar	From avatar
+Settings_ApplyFailed	Couldn't apply these changes — {ex.Message}
+Settings_RestorePointDetail	{kind} · {names} · {size}
+Settings_KindSafeClear	Safe Clear
+Settings_KindPatchDay	Patch Day snapshot
+Settings_KindBeforeRestore	Before a restore
+Settings_KindSnapshot	Snapshot
+Settings_SizeGBOneDecimal	{bytes / (double)GiB:F1} GB
+Settings_SizeMBWhole	{bytes / (double)MiB:F0} MB
+Settings_LeftoverCheckFailed	Couldn't check for leftover folders
+Settings_LeftoverEmpty	empty
+Settings_LeftoverNamesAndMore	{names}, and {h.TopLevelNames.Count - 4} more
+Settings_LeftoverGone	{name} is no longer there.
+Settings_LeftoverOpenFailed	Could not open {name}
+Settings_LeftoverBusyCopying	Still copying — wait for that to finish.
+Settings_LeftoverBusyRemoving	Still removing — wait for that to finish.
+Settings_LeftoverFolderExists	There is already a folder called {name} there. Pick somewhere else.
+Settings_LeftoverCopying	Copying {name}…
+Settings_LeftoverCopied	Copied to {target}. Nothing on this machine changed.
+Settings_LeftoverCopyFailed	Could not copy {name}
+Settings_LeftoverInsideItself	That destination is inside the folder being copied.
+Settings_LeftoverChecking	Checking {name}…
+Settings_LeftoverReadFailed	Could not read {name}
+Settings_LeftoverRemoveHead	Remove {name}?
+Settings_LeftoverKeepIt	Keep it
+Settings_LeftoverKeepName	Keep {name}
+Settings_LeftoverRemoveButton	Remove
+Settings_LeftoverRemovePermanently	Remove {name} permanently
+Settings_LeftoverRemoving	Removing {name}…
+Settings_LeftoverNotLeftOver	{name} isn't left over any more — nothing was removed.
+Settings_LeftoverRemoved	Removed {name}.
+Settings_LeftoverRemoveFailed	Could not remove {name}

@@ -12,7 +12,23 @@ namespace ModManager.App.Text;
 /// </summary>
 public static class Loc
 {
-    private static readonly Lazy<ResourceLoader> Loader = new(() => new ResourceLoader());
+    // Built once. In Debug a failed build throws on every touch (Lazy caches the exception), which is what Debug wants;
+    // in Release the failure is logged once and every lookup falls back to its key.
+    private static readonly Lazy<ResourceLoader?> Loader = new(Create);
+
+    private static ResourceLoader? Create()
+    {
+        try { return new ResourceLoader(); }
+        catch (Exception e)
+        {
+            Services.AppDiagnostics.Log("loc", e);
+#if DEBUG
+            throw new InvalidOperationException("The App's resource table could not be loaded.", e); // not-prose: Debug-only programmer error
+#else
+            return null;
+#endif
+        }
+    }
 
     public static string Get(string key) => Lookup(key);
 
@@ -28,9 +44,11 @@ public static class Loc
 
     private static string? TryGet(string key)
     {
+        var loader = Loader.Value;
+        if (loader is null) return null;
         try
         {
-            var s = Loader.Value.GetString(key);
+            var s = loader.GetString(key);
             return string.IsNullOrEmpty(s) ? null : s;
         }
         catch { return null; } // MRT reports a missing key as an empty string or a COM error, depending on the path

@@ -33,7 +33,7 @@ internal static class CatalogFences
     private static readonly string[] PluralCategories = ["zero", "one", "two", "few", "many", "other"];
 
     /// <summary>A plural key belongs to its family by base name; fence 5 checks which categories a culture needs.</summary>
-    private static string Unit(string key)
+    internal static string Unit(string key)
     {
         var i = key.LastIndexOf('_');
         return i > 0 && PluralCategories.Contains(key[(i + 1)..], StringComparer.Ordinal) ? key[..i] : key;
