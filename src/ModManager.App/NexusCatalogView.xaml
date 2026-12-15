@@ -24,12 +24,11 @@
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
             </Grid.ColumnDefinitions>
-            <Button AutomationProperties.AutomationId="NexusBackButton" AutomationProperties.Name="Back" Grid.Column="0" Click="OnBack" Background="Transparent" BorderThickness="0"
-                    Padding="6,4" VerticalAlignment="Center"
-                    ToolTipService.ToolTip="Back to this game's mods">
+            <Button x:Uid="NexusBackButton" AutomationProperties.AutomationId="NexusBackButton" Grid.Column="0" Click="OnBack" Background="Transparent" BorderThickness="0"
+                    Padding="6,4" VerticalAlignment="Center">
                 <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
                     <FontIcon Glyph="&#xE72B;" FontSize="{StaticResource BodyFontSize}" />
-                    <TextBlock Text="Back" />
+                    <TextBlock x:Uid="NexusCatalogBack" />
                 </StackPanel>
             </Button>
             <TextBlock x:Name="TitleLabel" Grid.Column="1" VerticalAlignment="Center"
@@ -45,20 +44,18 @@
              page. Adult content is excluded server-side in the plugin — there is no client-side filter
              here and no age gate anywhere. -->
         <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" Padding="20,0,20,10">
-            <TextBox AutomationProperties.AutomationId="NexusQueryBox" AutomationProperties.Name="Search mods" x:Name="QueryBox" PlaceholderText="Search mods…" Width="260"
+            <TextBox x:Uid="NexusQueryBox" AutomationProperties.AutomationId="NexusQueryBox" x:Name="QueryBox" Width="260"
                      KeyDown="OnQueryKeyDown" TextChanged="OnQueryTextChanged" />
-            <Button AutomationProperties.AutomationId="NexusSearchButton" x:Name="SearchButton" Content="Search" Click="OnSearchClick" />
-            <ComboBox AutomationProperties.AutomationId="NexusSortBox" AutomationProperties.Name="Sort" x:Name="SortBox" MinWidth="180" SelectedIndex="0"
-                      SelectionChanged="OnFilterChanged"
-                      ToolTipService.ToolTip="Change how the listing is ordered">
-                <ComboBoxItem Content="Most endorsed" />
-                <ComboBoxItem Content="Most downloaded" />
-                <ComboBoxItem Content="Recently updated" />
-                <ComboBoxItem Content="Recently added" />
+            <Button x:Uid="NexusSearchButton" AutomationProperties.AutomationId="NexusSearchButton" x:Name="SearchButton" Click="OnSearchClick" />
+            <ComboBox x:Uid="NexusSortBox" AutomationProperties.AutomationId="NexusSortBox" x:Name="SortBox" MinWidth="180" SelectedIndex="0"
+                      SelectionChanged="OnFilterChanged">
+                <ComboBoxItem x:Uid="NexusCatalogMostEndorsed" />
+                <ComboBoxItem x:Uid="NexusCatalogMostDownloaded" />
+                <ComboBoxItem x:Uid="NexusCatalogRecentlyUpdated" />
+                <ComboBoxItem x:Uid="NexusCatalogRecentlyAdded" />
             </ComboBox>
-            <ComboBox AutomationProperties.AutomationId="NexusCategoryBox" AutomationProperties.Name="Category" x:Name="CategoryBox" MinWidth="200"
-                      SelectionChanged="OnFilterChanged"
-                      ToolTipService.ToolTip="Narrow the listing to one mod category" />
+            <ComboBox x:Uid="NexusCategoryBox" AutomationProperties.AutomationId="NexusCategoryBox" x:Name="CategoryBox" MinWidth="200"
+                      SelectionChanged="OnFilterChanged" />
         </StackPanel>
 
         <!-- Status line: loading / empty. Only shown when there are no cards to show. -->
@@ -164,30 +161,26 @@
                                          primary action. Accent-ink-on-bg legibility is a guarantee the
                                          whole app leans on (ThemeService.Apply keeps accent themed), so
                                          the outline chip stays readable whatever the theme. -->
-                                    <Border CornerRadius="0" Padding="7,2"
+                                    <Border x:Uid="NexusCatalogYouHaveThis" CornerRadius="0" Padding="7,2"
                                             Background="Transparent" BorderBrush="{StaticResource ThemeAccent}" BorderThickness="1"
-                                            Visibility="{x:Bind UpdateAvailableVisibility}"
-                                            ToolTipService.ToolTip="You have this mod and the author has published a newer version">
-                                        <TextBlock AutomationProperties.HelpText="You have this mod and the author has published a newer version" Text="Update available" FontSize="{StaticResource MetaFontSize}" FontWeight="SemiBold"
+                                            Visibility="{x:Bind UpdateAvailableVisibility}">
+                                        <TextBlock x:Uid="NexusCatalogViewUpdateBadge" FontSize="{StaticResource MetaFontSize}" FontWeight="SemiBold"
                                                    Foreground="{StaticResource ThemeAccent}" />
                                     </Border>
-                                    <Border CornerRadius="0" Padding="6,2"
+                                    <Border x:Uid="NexusCatalogYouHaveAlready" CornerRadius="0" Padding="6,2"
                                             BorderThickness="1" BorderBrush="{StaticResource ThemeBorder}"
-                                            Visibility="{x:Bind InstalledVisibility}"
-                                            ToolTipService.ToolTip="You have already downloaded this mod on Nexus">
-                                        <TextBlock AutomationProperties.HelpText="You have already downloaded this mod on Nexus" Text="Installed" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
+                                            Visibility="{x:Bind InstalledVisibility}">
+                                        <TextBlock x:Uid="NexusCatalogViewInstalledBadge" FontSize="{StaticResource MetaFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
                                     </Border>
-                                    <Border CornerRadius="0" Padding="6,2"
+                                    <Border x:Uid="NexusCatalogYouHaveEndorsed" CornerRadius="0" Padding="6,2"
                                             BorderThickness="1" BorderBrush="{StaticResource ThemeBorder}"
-                                            Visibility="{x:Bind EndorsedVisibility}"
-                                            ToolTipService.ToolTip="You have endorsed this mod">
-                                        <TextBlock AutomationProperties.HelpText="You have endorsed this mod" Text="♥ Endorsed" FontSize="{StaticResource MetaFontSize}"
+                                            Visibility="{x:Bind EndorsedVisibility}">
+                                        <TextBlock x:Uid="NexusCatalogViewEndorsedBadge" FontSize="{StaticResource MetaFontSize}"
                                                    Foreground="{StaticResource ThemeAccent}" />
                                     </Border>
                                 </StackPanel>
-                                <Button Grid.Column="1" Content="Get" Click="OnGetClick"
-                                        VerticalAlignment="Center"
-                                        ToolTipService.ToolTip="Open this mod's page on Nexus to download" />
+                                <Button x:Uid="NexusCatalogViewGet" Grid.Column="1" Click="OnGetClick"
+                                        VerticalAlignment="Center" />
                             </Grid>
 
                         </Grid>
@@ -197,9 +190,8 @@
         </GridView>
 
         <!-- Load more: user-driven paging only (no auto-crawl). Hidden once every hit is loaded. -->
-        <Button AutomationProperties.AutomationId="NexusLoadMoreButton" x:Name="LoadMoreButton" Grid.Row="3" Content="Load more"
+        <Button x:Uid="NexusLoadMoreButton" AutomationProperties.AutomationId="NexusLoadMoreButton" x:Name="LoadMoreButton" Grid.Row="3"
                 HorizontalAlignment="Center" Margin="0,0,0,14"
-                Visibility="Collapsed" Click="OnLoadMoreClick"
-                ToolTipService.ToolTip="Fetch the next page of results" />
+                Visibility="Collapsed" Click="OnLoadMoreClick" />
     </Grid>
 </UserControl>

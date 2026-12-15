@@ -3,6 +3,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Plugins.Abstractions;
 
@@ -28,10 +29,10 @@ public sealed class NexusCatalogCard
     public SourceSearchHit Hit { get; }
 
     public string Name => Hit.Name;
-    public string Author => string.IsNullOrWhiteSpace(Hit.Author) ? "" : $"by {Hit.Author}";
+    public string Author => string.IsNullOrWhiteSpace(Hit.Author) ? "" : Loc.Format("NexusCatalogView_By", Hit.Author);
     public string Summary => TrimSummary(Hit.Summary);
-    public string Endorsements => Hit.EndorsementCount is { } n ? $"♥ {n:N0}" : "";
-    public string Downloads => Hit.DownloadCount is { } n ? $"↓ {n:N0}" : "";
+    public string Endorsements => Hit.EndorsementCount is { } n ? Loc.Format("NexusCatalogView_Endorsements", n) : "";
+    public string Downloads => Hit.DownloadCount is { } n ? Loc.Format("NexusCatalogView_Downloads", n) : "";
     public string Initial => Hit.Name.Length > 0 ? Hit.Name[..1].ToUpperInvariant() : "?";
 
     /// <summary>Category / version / updated date, collapsed into one quiet line — whichever parts the
@@ -42,9 +43,9 @@ public sealed class NexusCatalogCard
         {
             var parts = new List<string>(3);
             if (!string.IsNullOrWhiteSpace(Hit.Category)) parts.Add(Hit.Category!);
-            if (!string.IsNullOrWhiteSpace(Hit.Version)) parts.Add($"v{Hit.Version!.TrimStart('v', 'V')}");
-            if (Hit.UpdatedAt is { } u) parts.Add($"Updated {u.ToLocalTime():MMM d, yyyy}");
-            return string.Join("  ·  ", parts);
+            if (!string.IsNullOrWhiteSpace(Hit.Version)) parts.Add(Loc.Format("NexusCatalogView_Version", Hit.Version!.TrimStart('v', 'V')));
+            if (Hit.UpdatedAt is { } u) parts.Add(Loc.Format("NexusCatalogView_Updated", u.ToLocalTime()));
+            return string.Join("  ·  ", parts); // not-prose: the separator between meta parts, punctuation only
         }
     }
 
@@ -106,7 +107,7 @@ public sealed class NexusCatalogCard
     private static string TrimSummary(string? summary)
     {
         var s = (summary ?? "").Trim();
-        return s.Length <= 160 ? s : s[..159].TrimEnd() + "…";
+        return s.Length <= 160 ? s : s[..159].TrimEnd() + "…"; // not-prose: truncation mark
     }
 }
 
@@ -179,11 +180,11 @@ public sealed partial class NexusCatalogView : UserControl
     public NexusCatalogView(MainViewModel vm, string gameName)
     {
         _vm = vm;
-        _gameName = string.IsNullOrWhiteSpace(gameName) ? "this game" : gameName;
+        _gameName = string.IsNullOrWhiteSpace(gameName) ? Loc.Get("NexusCatalogView_ThisGame") : gameName;
         InitializeComponent();
 
         // View-title role is stencil caps (design language type ramp); game name rides along.
-        TitleLabel.Text = $"BROWSE NEXUS — {_gameName.ToUpperInvariant()}";
+        TitleLabel.Text = Loc.Format("NexusCatalogView_Title", _gameName.ToUpperInvariant());
         ResetCategories();
 
         // Cards are clickable only when the loaded plugin carries the Phase 2 detail capability. A 0.13.x
@@ -389,7 +390,7 @@ public sealed partial class NexusCatalogView : UserControl
         if (append)
         {
             LoadMoreButton.IsEnabled = false;
-            LoadMoreButton.Content = "Loading…";
+            LoadMoreButton.Content = Loc.Get("NexusCatalogView_LoadingMore");
             return;
         }
 
@@ -400,14 +401,14 @@ public sealed partial class NexusCatalogView : UserControl
         _total = 0;
         LoadMoreButton.Visibility = Visibility.Collapsed;
         CountLabel.Text = "";
-        StatusLabel.Text = _query.Length == 0 ? $"Loading {_gameName} mods…" : "Searching…";
+        StatusLabel.Text = _query.Length == 0 ? Loc.Format("NexusCatalogView_Loading", _gameName) : Loc.Get("NexusCatalogView_Searching");
         StatusLabel.Visibility = Visibility.Visible;
     }
 
     private void ShowResults()
     {
         LoadMoreButton.IsEnabled = true;
-        LoadMoreButton.Content = "Load more";
+        LoadMoreButton.Content = Loc.Get("NexusCatalogView_LoadMore");
         // Offer more only while the SERVER cursor is short of the total. Cards.Count would be the wrong
         // test — it lags the cursor whenever a node is skipped or deduped, so the button would never
         // disappear at the true end of the list.
@@ -415,7 +416,7 @@ public sealed partial class NexusCatalogView : UserControl
             ? Visibility.Visible
             : Visibility.Collapsed;
 
-        CountLabel.Text = Cards.Count == 0 ? "" : $"{Cards.Count:N0} of {_total:N0}";
+        CountLabel.Text = Cards.Count == 0 ? "" : Loc.Format("NexusCatalogView_Count", Cards.Count, _total);
 
         if (Cards.Count > 0)
         {
@@ -424,10 +425,10 @@ public sealed partial class NexusCatalogView : UserControl
         }
 
         StatusLabel.Text = _query.Length > 0
-            ? $"No results for '{_query}'."
+            ? Loc.Format("NexusCatalogView_NoResults", _query)
             : SelectedCategory() is { } c
-                ? $"No {c} mods found for {_gameName}."
-                : $"No Nexus mods found for {_gameName}.";
+                ? Loc.Format("NexusCatalogView_NoCategoryMods", c, _gameName)
+                : Loc.Format("NexusCatalogView_NoMods", _gameName);
         StatusLabel.Visibility = Visibility.Visible;
     }
 
@@ -452,7 +453,7 @@ public sealed partial class NexusCatalogView : UserControl
         _suppressFilterEvents = true;
         _categoryValues.Clear();
         _categoryValues.Add(null);
-        CategoryBox.ItemsSource = new List<string> { "All categories" };
+        CategoryBox.ItemsSource = new List<string> { Loc.Get("NexusCatalogView_AllCategories") };
         CategoryBox.SelectedIndex = 0;
         _suppressFilterEvents = false;
     }
@@ -465,11 +466,11 @@ public sealed partial class NexusCatalogView : UserControl
 
         _suppressFilterEvents = true;
         _categoryValues.Clear();
-        var labels = new List<string> { "All categories" };
+        var labels = new List<string> { Loc.Get("NexusCatalogView_AllCategories") };
         _categoryValues.Add(null);
         foreach (var c in categories)
         {
-            labels.Add($"{c.Name} ({c.Count:N0})");
+            labels.Add(Loc.Format("NexusCatalogView_CategoryLabel", c.Name, c.Count));
             _categoryValues.Add(c.Name);
         }
         CategoryBox.ItemsSource = labels;

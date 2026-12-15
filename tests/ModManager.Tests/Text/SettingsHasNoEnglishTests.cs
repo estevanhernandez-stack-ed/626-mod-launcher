@@ -43,6 +43,7 @@ public class SettingsHasNoEnglishTests
         ["UpdatesView", 0],
         ["Vortex/VortexTakeoverDialog", 0],
         ["Tools/ToolsPanel", 0],
+        ["NexusCatalogView", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]
