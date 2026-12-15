@@ -363,3 +363,6 @@ attached-property key forms apply: `SettingsDialog.[using:Microsoft.UI.Xaml.Auto
 the dialog its UIA name `Settings`, and `BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip` gives the
 backdrop box its tooltip (read live through UIA after focusing the box). `makepri dump` lists both keys as named
 resources. A dot-free `x:Uid` that equals a dot-free `AutomationId` (`BackdropBox`) is fine.
+The walk does not carry tooltips (`HelpText` is empty before and after). To read one: `SetFocus()` on the control through UIA,
+wait about 2.5 seconds, then `FindAll` on the desktop root for `ControlType.ToolTip` and read the element's `Name`. Compare it
+to the XAML literal in git. Task 4 read six this way, and all six matched.

@@ -1,12 +1,15 @@
+using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using ModManager.Core.Transport;
 using Windows.Storage.Pickers;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using Microsoft.UI.Xaml.Shapes;
 using ModManager.App.Services;
+using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core;
 using ModManager.Core.Catalog;
@@ -686,6 +689,34 @@ public sealed partial class SettingsDialog : ContentDialog
         AgentToolStatusText.Text = done;
     }
 
+    /// <summary>The About credits are one sentence with a hole for each repository, so a translation can order
+    /// them as its language needs. The names are not prose: each hole becomes a Hyperlink to its repository, in the
+    /// order the holes appear in the sentence.</summary>
+    private static readonly (string Name, string Url)[] CreditRepos =
+    [
+        ("BenGrn/EldenRingSaveCopier", "https://github.com/BenGrn/EldenRingSaveCopier"), // not-prose: repository name
+        ("ClayAmore/ER-Save-Editor", "https://github.com/ClayAmore/ER-Save-Editor"), // not-prose: repository name
+        ("alfizari/Elden-Ring-Save-Editor", "https://github.com/alfizari/Elden-Ring-Save-Editor"), // not-prose: repository name
+    ];
+
+    private static readonly Regex CreditHole = new(@"\{([0-2])\}", RegexOptions.Compiled);
+
+    private void BuildCredits()
+    {
+        var text = Loc.Get("Settings_Credits");
+        var pos = 0;
+        foreach (Match hole in CreditHole.Matches(text))
+        {
+            if (hole.Index > pos) CreditsText.Inlines.Add(new Run { Text = text[pos..hole.Index] });
+            var (name, url) = CreditRepos[int.Parse(hole.Groups[1].Value)];
+            var link = new Hyperlink { NavigateUri = new Uri(url) };
+            link.Inlines.Add(new Run { Text = name });
+            CreditsText.Inlines.Add(link);
+            pos = hole.Index + hole.Length;
+        }
+        if (pos < text.Length) CreditsText.Inlines.Add(new Run { Text = text[pos..] });
+    }
+
     public SettingsDialog(IntPtr hwnd, AvatarService avatars, ThemeService themes, AppSettingsService appSettings, MainViewModel vm)
     {
         InitializeComponent();
@@ -696,6 +727,8 @@ public sealed partial class SettingsDialog : ContentDialog
         _appSettings = appSettings;
         _vm = vm;
         _rp = App.AppHost.Services.GetRequiredService<RestorePointService>();
+
+        BuildCredits();
 
         ShowAgentToolState();
 

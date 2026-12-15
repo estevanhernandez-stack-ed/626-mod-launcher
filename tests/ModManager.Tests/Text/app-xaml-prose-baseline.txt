@@ -20,7 +20,6 @@ src/ModManager.App/ProfilesDialog.xaml	6
 src/ModManager.App/SafeClearDialog.xaml	11
 src/ModManager.App/SaveOfferDialog.xaml	9
 src/ModManager.App/SavesDialog.xaml	43
-src/ModManager.App/SettingsDialog.xaml	54
 src/ModManager.App/Tools/ToolConfigureDialog.xaml	6
 src/ModManager.App/Tools/ToolsPanel.xaml	12
 src/ModManager.App/UpdateModsDialog.xaml	5

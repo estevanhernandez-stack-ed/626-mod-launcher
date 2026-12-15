@@ -9,3 +9,71 @@ SettingsDialog.PrimaryButtonText	Apply
 SettingsDialog.CloseButtonText	Close
 SettingsDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Settings
 BackdropBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Solid keeps your theme's background opaque. Mica lets a hint of the desktop tint show through. Acrylic is more translucent.
+SettingsEyebrow.Text	APP // SETTINGS
+SettingsTitle.Text	Settings
+SettingsGroupAppearance.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Appearance
+SettingsAppearanceHeading.Text	Appearance
+SettingsAppearanceIntro.Text	Pick an image — a Discord avatar, a screenshot, a photo. Use it as the launcher's icon and derive a theme from its colors. Everything stays on your machine.
+PickImageButton.Content	Pick image…
+RemoveAvatarButton.Content	Remove avatar
+SettingsExtractedPaletteHeading.Text	Extracted palette
+SettingsPaletteEmpty.Text	Pick an image to see its dominant colors.
+UseAsIconCheck.Content	Use this image as the launcher's icon
+DeriveThemeCheck.Content	Save a theme derived from these colors
+ThemeNameBox.Header	Theme name
+ThemeNameBox.Text	From avatar
+SettingsTransparencyHeading.Text	Window transparency
+BackdropBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Window transparency
+SettingsBackdropSolid.Content	Solid
+SettingsBackdropMica.Content	Mica (subtle)
+SettingsBackdropAcrylic.Content	Acrylic (more translucent)
+CloseToTrayCheck.Content	Keep running in the notification area when I close the window
+CloseToTrayCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Closing the window hides it instead. Click the tray icon to bring it back; right-click it to quit.
+SettingsShowTipsAgain.Content	Show tips again
+SettingsShowTipsAgain.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Bring back the one-time tips you dismissed.
+SettingsGroupAccounts.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Accounts
+SettingsAccountsHeading.Text	Accounts
+NexusConnectButton.Content	Connect Nexus account
+NexusDisconnectButton.Content	Disconnect
+AutoCheckModUpdatesCheck.Content	Check for mod updates automatically
+AutoCheckModUpdatesCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	On game load, quietly check Nexus for newer versions of your installed mods (about once a day per game). The manual Refresh Nexus stats action always works.
+SettingsGroupArchive.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back up everything
+SettingsArchiveHeading.Text	Back up everything
+SettingsArchiveIntro.Text	One file holding every game's mods, saves and settings — for moving to a new PC, or just keeping somewhere safe. Nothing on this machine is changed.
+ArchiveIncludeHistoryCheck.Content	Include snapshot history
+ArchiveIncludeHistoryCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Your per-game backups and restore points. Usually the largest part of the archive by far, and rarely what you need on a new machine.
+ArchiveCreateButton.Content	Back up everything…
+ArchiveInspectButton.Content	Look inside a backup…
+ArchiveInspectButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open a backup file and see what it holds. Nothing is restored.
+SettingsGroupAgentTool.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Agent tool
+SettingsAgentToolHeading.Text	Agent tool
+SettingsAgentToolIntro.Text	Lets Claude, or another app that speaks MCP, read your games and mods and make changes through the same checks 626 uses. It runs on this PC only, and only when that app starts it.
+SettingsAgentToolSetUp.Content	Set up the agent tool
+SettingsAgentToolCommandLabel.Text	For Claude Code, run this once in a terminal:
+SettingsAgentToolCommand.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Claude Code command
+SettingsAgentToolCopyCommand.Content	Copy command
+SettingsAgentToolJsonLabel.Text	For Claude Desktop, add this to its config file:
+SettingsAgentToolJson.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Claude Desktop config
+SettingsAgentToolCopyJson.Content	Copy JSON
+SettingsAgentToolRemove.Content	Remove the agent tool
+SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Restore points
+SettingsRestoreHeading.Text	Restore points
+SettingsRestoreIntro.Text	Snapshots of your launcher state created before a reset. Restore to bring back a previous setup, or delete what you no longer need.
+SettingsNoRestorePoints.Text	No restore points yet.
+SettingsRestorePointRestore.Content	Restore
+SettingsRestorePointDelete.Content	Delete
+SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Folders left behind
+SettingsLeftoversHeading.Text	Folders left behind
+SettingsLeftoversIntro.Text	Folders holding the disabled mods, profiles and settings of games you no longer have here. Nothing has been deleted — look inside, keep a copy, or clear one out. The launcher only looks next to the games you still have, so a folder somewhere else won't show up here.
+LeftoversEmptyText.Text	Nothing left over.
+SettingsLeftoverShow.Content	Show files
+SettingsLeftoverCopy.Content	Save a copy…
+SettingsLeftoverRemove.Content	Remove
+SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Reset
+SettingsResetHeading.Text	Reset
+SettingsResetIntro.Text	Archive your current setup to a restore point, then reset the launcher to first-run. Your mods stay on disk.
+ResetLauncherButton.Content	Reset launcher…
+SettingsFooter.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	About
+SettingsAboutHeading.Text	About
+# Composed row: Settings_Credits is built in code (SettingsDialog.BuildCredits) from this one sentence; the literal below is the original credits runs joined, with the 3 repository names written as {0}..{2}.
+Settings_Credits	Save editor format work based on community reverse-engineering. Credit to: {0} (MIT), {1} (Apache-2.0), {2} (MIT). Full license texts in THIRD_PARTY_NOTICES.md.
