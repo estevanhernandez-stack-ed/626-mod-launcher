@@ -83,7 +83,7 @@ public sealed record FrameworkPresence(
         if (!IsPartial) return Dep.Name;
         var parts = Present.Select(c => CoreText.Format("FrameworkDeps_ComponentPresent", Label(c)))
             .Concat(Missing.Select(c => CoreText.Format("FrameworkDeps_ComponentMissing", Label(c))));
-        return $"{Dep.Name} — {string.Join(", ", parts)}"; // not-prose: the name and the keyed parts, joined; the join is carried to L6
+        return CoreText.Format("FrameworkDeps_PartialDescribe", Dep.Name, CoreText.List(parts, ListKind.Plain));
     }
 
     private static string Label(FrameworkComponent c) => string.IsNullOrWhiteSpace(c.Name) ? "part" : c.Name; // not-prose: unreachable fallback, FCT:150 fails a catalog entry with an unnamed half

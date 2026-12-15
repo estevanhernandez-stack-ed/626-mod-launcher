@@ -91,7 +91,7 @@ public class LaunchEnglishPinsTests : IDisposable
             LaunchVerification.For(Launch, Ev(" ", log: StaleWritten)).Detail);
         Assert.Equal("This loader did not load \u2014 it is not among the files the game has open.",
             LaunchVerification.For(Launch, Ev(" ", loaded: new[] { @"C:\game\other.dll" })).Detail);
-        Assert.Equal("Whether This loader loaded could not be determined.", LaunchVerification.For(Launch, Ev(" ")).Detail);
+        Assert.Equal("Whether this loader loaded could not be determined.", LaunchVerification.For(Launch, Ev(" ")).Detail);
     }
 
     [Fact]

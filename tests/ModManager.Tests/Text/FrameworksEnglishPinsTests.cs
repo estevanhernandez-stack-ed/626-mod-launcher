@@ -77,6 +77,12 @@ public class FrameworksEnglishPinsTests
         => new("mods", from, to, new[] { "d" }, Collision: false, MirrorHeldBy: "Vortex");
 
     [Fact]
+    public void LoadOrder_a_mirror_held_by_an_unnamed_tool_reads_another_tool()
+        => Assert.Equal("626 left this as it is: 0010__A.pak (a mirror folder is managed by another tool).",
+            new LoadOrderUndoResult(0, new[] { new LoadOrderUndoItem("mods", "0010__A.pak", "A.pak", new[] { "d" }, Collision: false, MirrorHeldBy: "") },
+                Array.Empty<(string File, string Error)>(), false).Describe());
+
+    [Fact]
     public void LoadOrder_stuck_by_a_collision_says_the_name_is_taken_for_one()
         => Assert.Equal("1 file carries 626's load-order prefix, but its original name is taken; see the status for which.",
             new LoadOrderUndoPlan(new[] { Collides("0010__A.esp", "A.esp") }).Describe(pluginGame: true));

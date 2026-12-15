@@ -91,7 +91,7 @@ public class CyberpunkCharactersTests
              payload: false);
 
         var c = Assert.Single(CyberpunkCharacters.Read(root));
-        Assert.Contains("incomplete", c.Progress);
+        Assert.Equal("Level 30  \u00b7  Street Cred 20  \u00b7  incomplete", c.Progress);
     }
 
     [Fact]

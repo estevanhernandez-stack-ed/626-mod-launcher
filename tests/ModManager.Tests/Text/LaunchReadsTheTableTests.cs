@@ -109,7 +109,7 @@ public class LaunchReadsTheTableTests : IDisposable
 
         var o = LaunchVerification.For(LaunchAt, Ev(" ", log: LaunchAt));
 
-        Assert.Equal("[[This loader] wrote its log during this launch.]", o.Detail);
+        Assert.Equal("[This loader wrote its log during this launch.]", o.Detail);
         Assert.Equal("[This loader]", o.Name);
     }
 

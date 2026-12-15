@@ -385,9 +385,10 @@ public static class Scanner
         return new FolderPosture(ownership, owner, isUe4ss, posture);
     }
 
-    // The name a status line gives the tool holding a folder.
-    internal static string ToolName(OwnerTool? owner, string? declared)
-        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => string.IsNullOrEmpty(declared) ? CoreText.Get("LoadOrder_AnotherTool") : declared };
+    // The name a status line gives the tool holding a folder, or "" when nothing names it: the sentence that
+    // reads "another tool" has its own whole key, so no noun phrase is spliced in.
+    internal static string OwnerLabel(OwnerTool? owner, string? declared)
+        => owner switch { OwnerTool.Vortex => "Vortex", OwnerTool.Mo2 => "MO2", _ => declared ?? "" };
 
     public static Task<IReadOnlyList<Plugins.MissingMaster>> FindMissingMastersAsync(GameContext c) => Task.FromResult(FindMissingMasters(c));
 
@@ -1723,7 +1724,7 @@ public static class Scanner
             // keeps its names; one the owned mirror has no copy of has nothing to desync. Same rule undo uses.
             if (OwnedMirrorHolding(loc, m.Files, c) is { } tool)
             {
-                leftAlone.Add((key, CoreText.Format("LoadOrder_MirrorManaged", tool)));
+                leftAlone.Add((key, LoadOrderUndoItem.MirrorManagedClause(tool)));
                 index++;
                 continue;
             }
@@ -1770,7 +1771,7 @@ public static class Scanner
         {
             if (!names.Any(f => File.Exists(Path.Combine(mp, f)))) continue;
             var folder = PostureOf(loc, mp, c);
-            if (folder.HandsOff) return ToolName(folder.Owner, loc.Managed);
+            if (folder.HandsOff) return OwnerLabel(folder.Owner, loc.Managed);
         }
         return null;
     }

@@ -111,7 +111,7 @@ public static class CyberpunkCharacters
             if (orphaned)
                 progress = progress.Length == 0
                     ? CoreText.Get("Cyberpunk_IncompleteSave")
-                    : progress + "  ·  " + CoreText.Get("Cyberpunk_IncompleteTail");
+                    : CoreText.Format("Cyberpunk_ProgressIncomplete", progress);
 
             var shot = Path.Combine(saveFolder, ThumbnailName);
 

@@ -201,11 +201,11 @@ public class IntakeRefusalTextTests : IDisposable
     [Fact]
     public void The_tool_name_a_status_line_gives_reads_in_full()
     {
-        Assert.Equal("Vortex", Scanner.ToolName(OwnerTool.Vortex, null));
-        Assert.Equal("MO2", Scanner.ToolName(OwnerTool.Mo2, "vortex"));
-        Assert.Equal("mo-thing", Scanner.ToolName(null, "mo-thing"));
-        Assert.Equal("another tool", Scanner.ToolName(null, null));
-        Assert.Equal("another tool", Scanner.ToolName(null, ""));
+        Assert.Equal("Vortex", Scanner.OwnerLabel(OwnerTool.Vortex, null));
+        Assert.Equal("MO2", Scanner.OwnerLabel(OwnerTool.Mo2, "vortex"));
+        Assert.Equal("mo-thing", Scanner.OwnerLabel(null, "mo-thing"));
+        Assert.Equal("a mirror folder is managed by another tool", LoadOrderUndoItem.MirrorManagedClause(Scanner.OwnerLabel(null, null)));
+        Assert.Equal("a mirror folder is managed by another tool", LoadOrderUndoItem.MirrorManagedClause(Scanner.OwnerLabel(null, "")));
     }
 
     [Fact]
@@ -270,7 +270,7 @@ public class IntakeRefusalTextTests : IDisposable
         var plan = new IntakePlan(Array.Empty<IntakeItem>(), Array.Empty<IntakeCollision>(), Array.Empty<SkippedItem>());
         Assert.Equal(none, Assert.ThrowsAny<InvalidOperationException>(() => Scanner.ExecuteIntake(plan, new HashSet<string>(), HoldCtx())).Message);
 
-        Assert.Equal("[another tool]", Scanner.ToolName(null, null));
+        Assert.Equal("[a mirror folder is managed by another tool]", LoadOrderUndoItem.MirrorManagedClause(Scanner.OwnerLabel(null, null)));
     }
 
     [Fact]

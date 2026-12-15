@@ -82,11 +82,11 @@ public sealed record RestoreResult
 
             var moved = Games.Sum(g => g.RelocatedModFiles);
             if (moved > 0)
-                head += " " + CoreText.Plural("ProfileRestore_Relocated", moved);
+                head = CoreText.Sentences(head, CoreText.Plural("ProfileRestore_Relocated", moved));
 
             if (Skipped.Count == 0) return head;
-            return head + " " + CoreText.Format("ProfileRestore_Skipped", Skipped.Count,
-                CoreText.List(Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped)), ListKind.Clauses));
+            return CoreText.Sentences(head, CoreText.Format("ProfileRestore_Skipped", Skipped.Count,
+                CoreText.List(Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped)), ListKind.Clauses)));
         }
     }
 }

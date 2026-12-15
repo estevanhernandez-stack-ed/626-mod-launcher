@@ -120,6 +120,6 @@ public static class DiscoveryNameSearch
         if (r.Failed > 0)
             parts.Add(CoreText.Plural("NameSearch_Failed", r.Failed));
 
-        return parts.Count == 0 ? null : string.Join(" ", parts);
+        return parts.Count == 0 ? null : CoreText.Sentences([.. parts]);
     }
 }

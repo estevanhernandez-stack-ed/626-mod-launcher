@@ -273,11 +273,11 @@ public class LibraryHomeReadsTheTableTests : IDisposable
 
     [Theory]
     [InlineData("ELDEN RING", "1245620", 0, "ELDEN RING's", "")]
-    [InlineData("ELDEN RING", "1245620", 1, "ELDEN RING's", " [Its launcher data (1 file) moves with it.]")]
-    [InlineData("ELDEN RING", "1245620", 2, "ELDEN RING's", " [Its launcher data (2 files) moves with it.]")]
+    [InlineData("ELDEN RING", "1245620", 1, "ELDEN RING's", "[Its launcher data (1 file) moves with it.]")]
+    [InlineData("ELDEN RING", "1245620", 2, "ELDEN RING's", "[Its launcher data (2 files) moves with it.]")]
     [InlineData("Monster Hunter Wilds", "2246340", 0, "Monster Hunter Wilds'", "")]
-    [InlineData("Monster Hunter Wilds", "2246340", 1, "Monster Hunter Wilds'", " [Its launcher data (1 file) moves with it.]")]
-    [InlineData("Monster Hunter Wilds", "2246340", 2, "Monster Hunter Wilds'", " [Its launcher data (2 files) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 1, "Monster Hunter Wilds'", "[Its launcher data (1 file) moves with it.]")]
+    [InlineData("Monster Hunter Wilds", "2246340", 2, "Monster Hunter Wilds'", "[Its launcher data (2 files) moves with it.]")]
     public void LibraryCheck_moved_reads_the_table_for_each_name_and_count(string name, string steamId, int files, string possessive, string dataTail)
     {
         using var table = CoreText.UseTable(new PseudoTable());
@@ -288,7 +288,7 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         var oldRoot = Path.Combine(_root, "old-" + slug, name);
         var newRoot = Path.Combine(_root, "lib-" + slug, name);
         Assert.Equal($"[{possessive} folder is gone from {oldRoot}, but it is installed at {newRoot}.]", f.Problem);
-        Assert.Equal($"[Point it at {newRoot}.]" + dataTail, f.Fix);
+        Assert.Equal(PseudoText.Sentences($"[Point it at {newRoot}.]", dataTail), f.Fix);
     }
 
     [Theory]
@@ -304,9 +304,9 @@ public class LibraryHomeReadsTheTableTests : IDisposable
         var oldRoot = Path.Combine(_root, "old-" + slug, name);
         var newRoot = Path.Combine(_root, "lib-" + slug, name);
         Assert.Equal(
-            $"[{possessive} folder is gone from {oldRoot}, but it is installed at {newRoot}.] "
-            + "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
-            + "\u2014 merging two data folders would leave no way to tell the two games' files apart.]]",
+            PseudoText.Sentences($"[{possessive} folder is gone from {oldRoot}, but it is installed at {newRoot}.]",
+                "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
+                + "\u2014 merging two data folders would leave no way to tell the two games' files apart.]]"),
             f.Problem);
         Assert.Null(f.Fix);
     }

@@ -85,7 +85,6 @@ Scanner_EnableTreeFileInTheWay	Couldn't enable \"{name}\" (\"{string.Join('/', s
 Scanner_EnableTreeEntryExists	Couldn't enable \"{name}\" (\"{x.Tree}/{x.EntryName}\" already exists at \"{dst}\" — conflict.)
 Scanner_ProfileApplyFailed_other	Couldn't apply {failed.Count} changes: {string.Join("; ", failed.Select(f => $"{f.Mod.Name}: {f.Error}"))}
 Scanner_NoModLocation	No mod location configured for this game.
-LoadOrder_AnotherTool	another tool
 Scanner_HoldingFolderShadowed	Couldn't turn \"{m.Name}\" off: its holding folder would be {Path.Combine(root, other!)}, which 626 holds for \"{HoldingName.ModName(other!)}\". Nothing was moved. Turn that mod on first.
 Scanner_LegacyCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {legacyHeld}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
 Scanner_EarlierCopyHeld	Couldn't turn \"{m.Name}\" off: an earlier turned-off copy of it is already held in {dest}, and the mod list only shows the copy that is live. Nothing was moved. Move or remove one of the two copies first.
@@ -434,7 +433,7 @@ Cyberpunk_LevelStreetCred	Level {level}  ·  Street Cred {cred}
 # CyberpunkCharacters.cs
 Cyberpunk_IncompleteSave	Incomplete save
 # CyberpunkCharacters.cs
-Cyberpunk_IncompleteTail	incomplete
+Cyberpunk_ProgressIncomplete	{progress}  ·  incomplete
 # FrameworkDeps.cs
 FrameworkDeps_Note_Ue4ss	Required for Lua mods and Blueprint LogicMods paks. Plain content paks don't need it.
 # FrameworkDeps.cs

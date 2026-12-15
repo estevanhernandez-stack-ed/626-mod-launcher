@@ -120,6 +120,10 @@ public static class CoreText
     public static string Sentences(params string[] parts)
         => parts.Where(p => !string.IsNullOrEmpty(p)).Aggregate("", (a, b) => a.Length == 0 ? b : Format("Sentence_Join", a, b));
 
+    /// <summary>Short detail phrases joined for one display line, in the reader's language; empty parts are skipped.</summary>
+    public static string Details(params string[] parts)
+        => parts.Where(p => !string.IsNullOrEmpty(p)).Aggregate("", (a, b) => a.Length == 0 ? b : Format("Detail_Join", a, b));
+
     /// <summary>The same join in English, whatever the culture: for logs and disk.</summary>
     public static string SentencesInvariant(params string[] parts)
         => parts.Where(p => !string.IsNullOrEmpty(p)).Aggregate("", (a, b) => a.Length == 0 ? b : FormatInvariant("Sentence_Join", a, b));

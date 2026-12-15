@@ -443,17 +443,17 @@ public class DiscoveryEnglishPinsTests
 
     [Fact]
     public void Adoption_the_name_search_agrees()
-        => Assert.Equal(" The name search agrees.",
+        => Assert.Equal("The name search agrees.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "alpha", "ALPHA" }));
 
     [Fact]
     public void Adoption_the_name_search_disagrees_with_one_title()
-        => Assert.Equal(" The name search suggested Beta instead; it is listed below if you'd rather use it.",
+        => Assert.Equal("The name search suggested Beta instead; it is listed below if you'd rather use it.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta" }));
 
     [Fact]
     public void Adoption_the_name_search_disagrees_with_two_titles()
-        => Assert.Equal(" The name search suggested Beta, Gamma instead; it is listed below if you'd rather use it.",
+        => Assert.Equal("The name search suggested Beta, Gamma instead; it is listed below if you'd rather use it.",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta", "Gamma" }));
 
     [Fact]

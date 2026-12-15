@@ -47,12 +47,12 @@ public class TransportReadsTheTableTests
 
     [Fact]
     public void One_game_one_file_all_here_brackets_the_head_with_the_file_phrase_inside_and_the_tail_apart()
-        => Assert.Equal("[1 game, [1 file] (512 B).] [You already have all of them.]",
+        => Assert.Equal(PseudoText.Sentences("[1 game, [1 file] (512 B).]", "[You already have all of them.]"),
             Headline("", ["a"], G("a", saves: 1, saveBytes: 512)));
 
     [Fact]
     public void Two_games_a_thousand_files_none_here()
-        => Assert.Equal("[2 games, [1,000 files] (2 KB).] [None of them are set up on this machine yet.]",
+        => Assert.Equal(PseudoText.Sentences("[2 games, [1,000 files] (2 KB).]", "[None of them are set up on this machine yet.]"),
             Headline("", [], G("a", saves: 600, saveBytes: 1024), G("b", saves: 400, saveBytes: 1024)));
 
     [Fact]
@@ -60,22 +60,22 @@ public class TransportReadsTheTableTests
     {
         var made = ProfileReportText.WhenMade("2026-08-20T12:00:00.0000000Z");
         Assert.NotEmpty(made);
-        Assert.Equal($"[1 game, [1 file] (512 B), backed up {made}.] [You already have all of them.]",
+        Assert.Equal(PseudoText.Sentences($"[1 game, [1 file] (512 B), backed up {made}.]", "[You already have all of them.]"),
             Headline("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512)));
-        Assert.Equal($"[2 games, [3 files] (1.5 KB), backed up {made}.] [1 of them is set up here;] [1 is waiting on the game.]",
+        Assert.Equal(PseudoText.Sentences($"[2 games, [3 files] (1.5 KB), backed up {made}.]", "[1 of them is set up here; [1 is waiting on the game.]]"),
             Headline("2026-08-20T12:00:00.0000000Z", ["a"], G("a", saves: 1, saveBytes: 512), G("b", saves: 2, saveBytes: 1024)));
     }
 
     [Theory]
-    [InlineData(1, 1, "[2 games, [2 files] (1 KB).] [1 of them is set up here;] [1 is waiting on the game.]")]
-    [InlineData(1, 2, "[3 games, [3 files] (1.5 KB).] [1 of them is set up here;] [2 are waiting on the game.]")]
-    [InlineData(2, 1, "[3 games, [3 files] (1.5 KB).] [2 of them are set up here;] [1 is waiting on the game.]")]
-    public void Mixed_here_and_waiting_reads_two_clause_keys_joined_in_code(int here, int waiting, string expected)
+    [InlineData(1, 1, "[2 games, [2 files] (1 KB).]", "[1 of them is set up here; [1 is waiting on the game.]]")]
+    [InlineData(1, 2, "[3 games, [3 files] (1.5 KB).]", "[1 of them is set up here; [2 are waiting on the game.]]")]
+    [InlineData(2, 1, "[3 games, [3 files] (1.5 KB).]", "[2 of them are set up here; [1 is waiting on the game.]]")]
+    public void Mixed_here_and_waiting_reads_one_whole_key_with_the_waiting_phrase_inside(int here, int waiting, string head, string tail)
     {
         var games = Enumerable.Range(0, here + waiting).Select(i => G("g" + i, saves: 1, saveBytes: 512)).ToArray();
         var ids = games.Take(here).Select(g => g.Game.Id).ToArray();
 
-        Assert.Equal(expected, Headline("", ids, games));
+        Assert.Equal(PseudoText.Sentences(head, tail), Headline("", ids, games));
     }
 
     private static string DetailPseudo(ProfileGameReport g)
@@ -87,13 +87,13 @@ public class TransportReadsTheTableTests
 
     [Fact]
     public void Detail_saves_mods_and_settings_read_one_key_each_joined_in_code()
-        => Assert.Equal($"[79 save files (2 KB)]  {Dot}  [2 mods]  {Dot}  [settings]",
+        => Assert.Equal(PseudoText.Details("[79 save files (2 KB)]", "[2 mods]", "[settings]"),
             DetailPseudo(Detail(WithMods(G("a", saves: 79, saveBytes: 2048, data: 1), 2))));
 
     [Fact]
     public void Detail_one_save_file_and_one_mod_and_a_thousand_saves()
     {
-        Assert.Equal($"[1 save file (512 B)]  {Dot}  [1 mod]", DetailPseudo(Detail(WithMods(G("a", saves: 1, saveBytes: 512), 1))));
+        Assert.Equal(PseudoText.Details("[1 save file (512 B)]", "[1 mod]"), DetailPseudo(Detail(WithMods(G("a", saves: 1, saveBytes: 512), 1))));
         Assert.Equal("[1,000 save files (2 KB)]", DetailPseudo(Detail(G("a", saves: 1000, saveBytes: 2048))));
     }
 
@@ -101,14 +101,14 @@ public class TransportReadsTheTableTests
     public void Detail_nothing_and_not_set_up_here()
     {
         Assert.Equal("[nothing]", DetailPseudo(Detail(G("a"))));
-        Assert.Equal($"[nothing]  {Dot}  [not set up here yet]", DetailPseudo(Detail(G("a"), here: false)));
+        Assert.Equal(PseudoText.Details("[nothing]", "[not set up here yet]"), DetailPseudo(Detail(G("a"), here: false)));
     }
 
     [Fact]
     public void Detail_missing_mods_read_the_plural_family()
     {
-        Assert.Equal($"[1 mod]  {Dot}  [1 mod not installed here]", DetailPseudo(Detail(WithMods(G("a"), 1), true, "m0")));
-        Assert.Equal($"[2 mods]  {Dot}  [2 mods not installed here]", DetailPseudo(Detail(WithMods(G("a"), 2), true, "m0", "m1")));
+        Assert.Equal(PseudoText.Details("[1 mod]", "[1 mod not installed here]"), DetailPseudo(Detail(WithMods(G("a"), 1), true, "m0")));
+        Assert.Equal(PseudoText.Details("[2 mods]", "[2 mods not installed here]"), DetailPseudo(Detail(WithMods(G("a"), 2), true, "m0", "m1")));
     }
 
     [Fact]
@@ -143,7 +143,7 @@ public class TransportReadsTheTableTests
     public void Summary_nothing_selected_and_nothing_restored_read_whole_keys()
     {
         Assert.Equal("[Nothing was selected, so nothing changed.]", SummaryPseudo());
-        Assert.Equal($"[Nothing was restored.] [1 skipped: [elden-ring {Dash} the game is running].]",
+        Assert.Equal(PseudoText.Sentences("[Nothing was restored.]", $"[1 skipped: [elden-ring {Dash} the game is running].]"),
             SummaryPseudo(SkipOf("elden-ring", RestoreParts.None, 0, "the game is running")));
     }
 
@@ -157,18 +157,18 @@ public class TransportReadsTheTableTests
     [Fact]
     public void Summary_relocated_reads_the_plural_family_joined_with_a_space_in_code()
     {
-        Assert.Equal($"[Restored 1 game {Dash} [3 files] (1.5 KB).] [1 mod file came from a different folder than this machine uses, and went to the main mod folder.]",
+        Assert.Equal(PseudoText.Sentences($"[Restored 1 game {Dash} [3 files] (1.5 KB).]", "[1 mod file came from a different folder than this machine uses, and went to the main mod folder.]"),
             SummaryPseudo(Did("a", 3, 1536, relocated: 1)));
-        Assert.Equal($"[Restored 1 game {Dash} [3 files] (1.5 KB).] [2 mod files came from a different folder than this machine uses, and went to the main mod folder.]",
+        Assert.Equal(PseudoText.Sentences($"[Restored 1 game {Dash} [3 files] (1.5 KB).]", "[2 mod files came from a different folder than this machine uses, and went to the main mod folder.]"),
             SummaryPseudo(Did("a", 3, 1536, relocated: 2)));
     }
 
     [Fact]
     public void Summary_skipped_list_brackets_the_list_and_each_item_and_joins_with_a_semicolon_in_code()
         => Assert.Equal(
-            $"[Restored 1 game {Dash} [1 file] (512 B).] [3 skipped: " + PseudoText.Clauses(
+            PseudoText.Sentences($"[Restored 1 game {Dash} [1 file] (512 B).]", "[3 skipped: " + PseudoText.Clauses(
                 $"[elden-ring {Dash} this backup does not contain that game]",
-                $"[windrose {Dash} this backup holds nothing for the parts you chose]", $"[palworld2 {Dash} the game is running]") + ".]",
+                $"[windrose {Dash} this backup holds nothing for the parts you chose]", $"[palworld2 {Dash} the game is running]") + ".]"),
             SummaryPseudo(Did("palworld", 1, 512),
                 SkipOf("elden-ring", RestoreParts.None, 0, "this backup does not contain that game"),
                 SkipOf("windrose", RestoreParts.None, 0, "this backup holds nothing for the parts you chose"),
@@ -210,9 +210,9 @@ public class TransportReadsTheTableTests
         Assert.Equal("[the game is running]", result.Games[1].Skipped);
         Assert.Equal("[this backup holds nothing for the parts you chose]", result.Games[2].Skipped);
         Assert.Equal(
-            $"[Nothing was restored.] [3 skipped: " + PseudoText.Clauses(
+            PseudoText.Sentences("[Nothing was restored.]", "[3 skipped: " + PseudoText.Clauses(
                 $"[elden-ring {Dash} [this backup does not contain that game]]", $"[palworld {Dash} [the game is running]]",
-                $"[windrose {Dash} [this backup holds nothing for the parts you chose]]") + ".]",
+                $"[windrose {Dash} [this backup holds nothing for the parts you chose]]") + ".]"),
             result.Summary);
     }
 

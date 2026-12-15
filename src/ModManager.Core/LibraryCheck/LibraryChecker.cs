@@ -157,12 +157,11 @@ public static class LibraryChecker
 
         if (!plan.CanSave)
             return new LibraryFinding(game.Id, LibraryFindingKinds.Moved,
-                problem + " " + CoreText.Format("LibraryCheck_MovedBlocked", string.Join(" ", plan.Blockers)), // two whole sentences joined with a space, an L6 carry
+                CoreText.Sentences(problem, CoreText.Format("LibraryCheck_MovedBlocked", CoreText.Sentences([.. plan.Blockers]))),
                 null, LibraryFindingTier.Offered, null, fingerprint);
 
-        var fix = CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir);
-        if (plan.DataDir is { } move)
-            fix += " " + CoreText.Plural("LibraryCheck_MovedData", move.FileCount); // two whole sentences joined with a space, an L6 carry
+        var fix = CoreText.Sentences(CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir),
+            plan.DataDir is { } move ? CoreText.Plural("LibraryCheck_MovedData", move.FileCount) : "");
         return new LibraryFinding(game.Id, LibraryFindingKinds.Moved, problem, fix,
             LibraryFindingTier.Offered, proposed, fingerprint);
     }

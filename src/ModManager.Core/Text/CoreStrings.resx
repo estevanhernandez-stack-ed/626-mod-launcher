@@ -167,7 +167,6 @@
   <data name="Scanner_ProfileApplyFailed_one" xml:space="preserve"><value>Couldn't apply {0} change: {1}</value></data>
   <data name="Scanner_ProfileApplyFailed_other" xml:space="preserve"><value>Couldn't apply {0} changes: {1}</value></data>
   <data name="Scanner_NoModLocation" xml:space="preserve"><value>No mod location configured for this game.</value></data>
-  <data name="LoadOrder_AnotherTool" xml:space="preserve"><value>another tool</value></data>
   <data name="DirectInject_NotHoldingEntry" xml:space="preserve"><value>626 isn't holding "{0}" with {1}, so it left the game folder as it is. Nothing was moved.</value></data>
   <data name="DirectInject_AlreadyBack" xml:space="preserve"><value>{0} is already back in the game folder. Nothing was moved.</value></data>
   <data name="DirectInject_NoOriginalForVersion" xml:space="preserve"><value>626 doesn't have an original of {0} for the game version installed now. Nothing was moved. Verify the game's files in Steam to get it back.</value></data>
@@ -208,7 +207,9 @@
   <data name="Scanner_EnableTargetOwned" xml:space="preserve"><value>target folder now owned by another tool</value></data>
   <data name="Scanner_EnableFilesRemain" xml:space="preserve"><value>turned on, but files remain in {0}: they sit under folders this game no longer lists, so 626 left them there. Move them back or remove them by hand.</value></data>
   <data name="LoadOrder_MirrorManaged" xml:space="preserve"><value>a mirror folder is managed by {0}</value></data>
+  <data name="LoadOrder_MirrorManagedAnotherTool" xml:space="preserve"><value>a mirror folder is managed by another tool</value></data>
   <data name="LoadOrder_AlreadyExists" xml:space="preserve"><value>{0} already exists</value></data>
+  <data name="LoadOrder_ItemReason" xml:space="preserve"><value>{0} ({1})</value></data>
   <data name="LoadOrder_RenameFailed" xml:space="preserve"><value>couldn't rename {0}: {1}</value></data>
   <data name="LoadOrder_RenameFailedStranded" xml:space="preserve"><value>couldn't rename {0}: {1}; and couldn't put back {2}</value></data>
   <data name="Remainder_ReplacedGameFile" xml:space="preserve"><value>still active: 626 kept an earlier copy of a file here; turning this off could leave the game without it</value></data>
@@ -560,7 +561,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="Cyberpunk_Level" xml:space="preserve"><value>Level {0}</value></data>
   <data name="Cyberpunk_LevelStreetCred" xml:space="preserve"><value>Level {0}  ·  Street Cred {1}</value></data>
   <data name="Cyberpunk_IncompleteSave" xml:space="preserve"><value>Incomplete save</value></data>
-  <data name="Cyberpunk_IncompleteTail" xml:space="preserve"><value>incomplete</value></data>
+  <data name="Cyberpunk_ProgressIncomplete" xml:space="preserve"><value>{0}  ·  incomplete</value></data>
   <data name="Cyberpunk_Saves_one" xml:space="preserve"><value>{0} save</value></data>
   <data name="Cyberpunk_Saves_other" xml:space="preserve"><value>{0} saves</value></data>
   <data name="Cyberpunk_SavesIncomplete_one" xml:space="preserve"><value>{0} save ({1} incomplete)</value></data>
@@ -573,6 +574,7 @@ Settings -&gt; Restore points.</value></data>
   <data name="FrameworkDeps_Note_ForgeOrFabric" xml:space="preserve"><value>Minecraft mod loader. Forge OR Fabric — install whichever matches your modpack.</value></data>
   <data name="FrameworkDeps_ComponentPresent" xml:space="preserve"><value>{0} present</value></data>
   <data name="FrameworkDeps_ComponentMissing" xml:space="preserve"><value>{0} missing</value></data>
+  <data name="FrameworkDeps_PartialDescribe" xml:space="preserve"><value>{0} — {1}</value></data>
   <data name="FrameworkUsage_Ue4ssLaunch" xml:space="preserve"><value>UE4SS loads with the game — just launch it normally. There's no separate .exe to run.</value></data>
   <data name="FrameworkUsage_Ue4ssHotReload" xml:space="preserve"><value>Hot-reload Lua mods in-game: Ctrl + {0}.</value></data>
   <data name="FrameworkUsage_Ue4ssConsoleOn" xml:space="preserve"><value>Debug console: on — it opens with the game.</value></data>
@@ -588,6 +590,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="LoaderIdentity_NoGuess" xml:space="preserve"><value>Anything that rides on it will stop loading.</value></data>
   <data name="LoaderIdentity_Unidentified" xml:space="preserve"><value>"{0}" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone — anything depending on it will stop loading.</value></data>
   <data name="LoaderIdentity_Label_Unknown" xml:space="preserve"><value>{0} (loader)</value></data>
+  <data name="LoaderIdentity_LabelProduct" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="LoaderIdentity_LabelProductVersion" xml:space="preserve"><value>{0} — {1} {2}</value></data>
   <data name="ProxyLoader_Headline" xml:space="preserve"><value>{0} — mod loader</value></data>
   <data name="ProxyLoader_Description_Unknown" xml:space="preserve"><value>Loaded into the game by Windows on every start. 626 did not install this — several different loaders ship under this filename, so it can't be named from the file alone. Turning it off steps the file aside; mods that ride on it will stop loading.</value></data>
   <data name="ProxyLoader_Description_Known" xml:space="preserve"><value>{0} — loaded into the game by Windows on every start, and what the mods here ride on. 626 did not install this, so it isn't tracked for updates. Turning it off steps the file aside; every mod that needs it will stop loading.</value></data>
@@ -617,9 +621,9 @@ Settings -&gt; Restore points.</value></data>
   <data name="LoadOrder_AppliedByRenaming_other" xml:space="preserve"><value>Load order applied by renaming {0} files. Undo puts the original names back.</value></data>
   <data name="LoadOrder_PrefixRemoved_one" xml:space="preserve"><value>Removed 626's prefix from {0} file.</value></data>
   <data name="LoadOrder_PrefixRemoved_other" xml:space="preserve"><value>Removed 626's prefix from {0} files.</value></data>
-  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 left this as it is:</value></data>
-  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 left these as they are:</value></data>
   <data name="LoadOrder_NoPrefix" xml:space="preserve"><value>No files carry 626's load-order prefix.</value></data>
+  <data name="LoadOrder_LeftThis" xml:space="preserve"><value>626 left this as it is: {0}.</value></data>
+  <data name="LoadOrder_LeftThese" xml:space="preserve"><value>626 left these as they are: {0}.</value></data>
   <data name="LoadOrder_Applied" xml:space="preserve"><value>Load order applied.</value></data>
   <data name="LoadOrder_NotApplied" xml:space="preserve"><value>626 didn't apply the load order: {0}.</value></data>
   <data name="LoadOrder_AppliedLeftOne" xml:space="preserve"><value>Load order applied. 626 left this mod as it is: {0}.</value></data>
@@ -678,10 +682,15 @@ Settings -&gt; Restore points.</value></data>
   <data name="LongOperation_AnotherRunning" xml:space="preserve"><value>Another operation is already running — let it finish, or press Stop.</value></data>
   <data name="LaunchVerification_ThisLoader" xml:space="preserve"><value>This loader</value></data>
   <data name="LaunchVerification_Loaded" xml:space="preserve"><value>{0} is loaded in the game ({1}).</value></data>
+  <data name="LaunchVerification_LoadedUnnamed" xml:space="preserve"><value>This loader is loaded in the game ({0}).</value></data>
   <data name="LaunchVerification_WroteLog" xml:space="preserve"><value>{0} wrote its log during this launch.</value></data>
+  <data name="LaunchVerification_WroteLogUnnamed" xml:space="preserve"><value>This loader wrote its log during this launch.</value></data>
   <data name="LaunchVerification_StaleLog" xml:space="preserve"><value>{0} did not load — the last time it ran was {1}.</value></data>
+  <data name="LaunchVerification_StaleLogUnnamed" xml:space="preserve"><value>This loader did not load — the last time it ran was {0}.</value></data>
   <data name="LaunchVerification_NotAmongOpen" xml:space="preserve"><value>{0} did not load — it is not among the files the game has open.</value></data>
+  <data name="LaunchVerification_NotAmongOpenUnnamed" xml:space="preserve"><value>This loader did not load — it is not among the files the game has open.</value></data>
   <data name="LaunchVerification_Unknown" xml:space="preserve"><value>Whether {0} loaded could not be determined.</value></data>
+  <data name="LaunchVerification_UnknownUnnamed" xml:space="preserve"><value>Whether this loader loaded could not be determined.</value></data>
   <data name="LaunchVerification_Started" xml:space="preserve"><value>{0} started.</value></data>
   <data name="LaunchVerification_OneLoaded" xml:space="preserve"><value>{0} started, and its loader loaded.</value></data>
   <data name="LaunchVerification_AllLoaded_one" xml:space="preserve"><value>{1} started, and its loader loaded.</value></data>
@@ -695,8 +704,8 @@ Settings -&gt; Restore points.</value></data>
   <data name="ProfileReport_HeadMade_other" xml:space="preserve"><value>{0} games, {1} ({2}), backed up {3}.</value></data>
   <data name="ProfileReport_AllHere" xml:space="preserve"><value>You already have all of them.</value></data>
   <data name="ProfileReport_NoneHere" xml:space="preserve"><value>None of them are set up on this machine yet.</value></data>
-  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} of them is set up here;</value></data>
-  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} of them are set up here;</value></data>
+  <data name="ProfileReport_SomeHere_one" xml:space="preserve"><value>{0} of them is set up here; {1}</value></data>
+  <data name="ProfileReport_SomeHere_other" xml:space="preserve"><value>{0} of them are set up here; {1}</value></data>
   <data name="ProfileReport_SomeWaiting_one" xml:space="preserve"><value>{0} is waiting on the game.</value></data>
   <data name="ProfileReport_SomeWaiting_other" xml:space="preserve"><value>{0} are waiting on the game.</value></data>
   <data name="ProfileReport_DetailSaves_one" xml:space="preserve"><value>{0:N0} save file ({1})</value></data>
@@ -836,4 +845,5 @@ Settings -&gt; Restore points.</value></data>
   <data name="List_Clauses_Middle" xml:space="preserve"><value>{0}; {1}</value></data>
   <data name="List_Clauses_End" xml:space="preserve"><value>{0}; {1}</value></data>
   <data name="Sentence_Join" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Detail_Join" xml:space="preserve"><value>{0}  ·  {1}</value></data>
 </root>

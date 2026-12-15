@@ -305,7 +305,7 @@ public class SavesReadTheTableTests
         CpSave(root, "A", "10:00:00, 1.01.2025", 47, 39, payload: false);
         CpSave(root, "B", "10:00:00, 1.01.2024", null, null, payload: false);
 
-        Assert.Equal("[Level 47  \u00b7  Street Cred 39]  \u00b7  [incomplete]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
+        Assert.Equal("[[Level 47  \u00b7  Street Cred 39]  \u00b7  incomplete]", CyberpunkCharacters.ReadOne(Path.Combine(root, "A"))!.Progress);
         Assert.Equal("[Incomplete save]", CyberpunkCharacters.ReadOne(Path.Combine(root, "B"))!.Progress);
     }
 

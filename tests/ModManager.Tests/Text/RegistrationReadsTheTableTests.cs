@@ -181,9 +181,9 @@ public class RegistrationReadsTheTableTests
 
         // The head and the blocked sentence read the table too: the blocker sits bracketed inside the bracketed sentence.
         Assert.Equal(
-            $"[ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}.] "
-            + "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
-            + Dash + " merging two data folders would leave no way to tell the two games' files apart.]]",
+            PseudoText.Sentences($"[ELDEN RING's folder is gone from {oldRoot}, but it is installed at {newRoot}.]",
+                "[626 can't point it there yet: [There is already launcher data in that location. Move or remove it first "
+                + Dash + " merging two data folders would leave no way to tell the two games' files apart.]]"),
             f.Problem);
     }
 

@@ -220,7 +220,7 @@ public class DiscoveryReadsTheTableTests
             + "update it before launching (https://github.com/praydog/REFramework/releases).]", stale);
 
         game.LoaderCheckedExeUtc = GameDate;
-        Assert.Equal(stale + " [The user marked loaders as checked against this build.]", GameShape.Of(game).Notes[1]);
+        Assert.Equal(PseudoText.Sentences(stale, "[The user marked loaders as checked against this build.]"), GameShape.Of(game).Notes[1]);
     }
 
     [Fact]
@@ -287,8 +287,8 @@ public class AdoptionAndNameSearchReadTheTableTests
     public void The_name_search_also_line_reads_the_table()
     {
         using var _ = Pseudo();
-        Assert.Equal(" [The name search agrees.]", AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "alpha" }));
-        Assert.Equal(" [The name search suggested " + PseudoText.Plain("Beta", "Gamma") + " instead; it is listed below if you'd rather use it.]",
+        Assert.Equal("[The name search agrees.]", AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "alpha" }));
+        Assert.Equal("[The name search suggested " + PseudoText.Plain("Beta", "Gamma") + " instead; it is listed below if you'd rather use it.]",
             AdoptionReviewText.NameSearchAlso(Proposal(title: "Alpha"), new[] { "Beta", "Gamma" }));
     }
 
@@ -386,7 +386,7 @@ public class DiscoveryCorrectedShapeReadsTheTableTests : IDisposable
 
         var notes = GameShape.Of(Game(root)).Notes;
 
-        Assert.Equal($"[Declared mod location 'nativePC' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "nativePC"))}).] [The game's definition corrected it from 'mods'.]", notes[0]);
+        Assert.Equal(PseudoText.Sentences($"[Declared mod location 'nativePC' does not exist on disk ({Path.GetFullPath(Path.Combine(root, "nativePC"))}).]", "[The game's definition corrected it from 'mods'.]"), notes[0]);
     }
 
     [Theory]

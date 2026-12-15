@@ -46,8 +46,7 @@ public sealed partial class IdentifyReviewDialog : ContentDialog
                 WillWrite = AdoptionReviewText.WillWrite(p),
                 // One spelling for both review surfaces (AdoptionReviewText), so they cannot drift.
                 Headline = AdoptionReviewText.Headline(p),
-                Detail = AdoptionReviewText.Detail(p)
-                         + AdoptionReviewText.NameSearchAlso(p, matches
+                Detail = AdoptionReviewText.DetailWithNameSearch(p, matches
                              .Where(m => m.Proposal.Match is not null && ReferenceEquals(m.By, p)).Select(m => m.Proposal.Match!.Name)),
                 Approve = AdoptionReviewText.PreChecked(p),
             });

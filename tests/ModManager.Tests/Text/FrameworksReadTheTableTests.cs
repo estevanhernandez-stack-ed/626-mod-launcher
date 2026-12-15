@@ -87,7 +87,7 @@ public class FrameworksReadTheTableTests
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
         var dep = Pick("UE4SS");
-        Assert.Equal("UE4SS " + Dash + " [runtime present], [loader missing]",
+        Assert.Equal("[UE4SS " + Dash + " " + PseudoText.Plain("[runtime present]", "[loader missing]") + "]",
             new FrameworkPresence(dep, new[] { dep.Components[0] }, new[] { dep.Components[1] }).Describe());
     }
 
@@ -174,20 +174,20 @@ public class FrameworksReadTheTableTests
 
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[\"dxgi.dll\" is ReShade.] [ReShade and any addons that ride on it will not load.]",
+        Assert.Equal(PseudoText.Sentences("[\"dxgi.dll\" is ReShade.]", "[ReShade and any addons that ride on it will not load.]"),
             LoaderIdentity.Consequence("dxgi.dll", "ReShade"));
-        Assert.Equal("[\"version.dll\" is DLSS Enabler.] [DLSS and frame generation will not be available.]",
+        Assert.Equal(PseudoText.Sentences("[\"version.dll\" is DLSS Enabler.]", "[DLSS and frame generation will not be available.]"),
             LoaderIdentity.Consequence("version.dll", "DLSS Enabler"));
-        Assert.Equal("[\"a.dll\" is Ultimate ASI Loader.] [Every .asi plugin in the game folder will not load.]",
+        Assert.Equal(PseudoText.Sentences("[\"a.dll\" is Ultimate ASI Loader.]", "[Every .asi plugin in the game folder will not load.]"),
             LoaderIdentity.Consequence("a.dll", "Ultimate ASI Loader"));
-        Assert.Equal("[\"b.dll\" is ASI Loader.] [Every .asi plugin in the game folder will not load.]",
+        Assert.Equal(PseudoText.Sentences("[\"b.dll\" is ASI Loader.]", "[Every .asi plugin in the game folder will not load.]"),
             LoaderIdentity.Consequence("b.dll", "ASI Loader"));
-        Assert.Equal("[\"c.dll\" is REFramework.] [Anything that rides on it will stop loading.]",
+        Assert.Equal(PseudoText.Sentences("[\"c.dll\" is REFramework.]", "[Anything that rides on it will stop loading.]"),
             LoaderIdentity.Consequence("c.dll", "REFramework"));
         Assert.Equal("[\"version.dll\" is a loader other mods ride on. Several different loaders ship under this filename, so 626 can't tell which one this is from the file alone " + Dash + " anything depending on it will stop loading.]",
             LoaderIdentity.Consequence("version.dll", null));
         Assert.Equal("[version.dll (loader)]", LoaderIdentity.Label("version.dll", null, null));
-        Assert.Equal("dxgi.dll " + Dash + " ReShade", LoaderIdentity.Label("dxgi.dll", "ReShade", null));
+        Assert.Equal("[dxgi.dll " + Dash + " ReShade]", LoaderIdentity.Label("dxgi.dll", "ReShade", null));
     }
 
     [Fact]
@@ -312,9 +312,9 @@ public class FrameworksReadTheTableTests
         Assert.Equal("[No files carry 626's load-order prefix.]", new LoadOrderUndoResult(0, none, noFail, false).Describe());
         Assert.Equal("[Removed 626's prefix from 1 file.]", new LoadOrderUndoResult(1, none, noFail, false).Describe());
         Assert.Equal("[Removed 626's prefix from 4 files.]", new LoadOrderUndoResult(4, none, noFail, false).Describe());
-        Assert.Equal("[626 left this as it is:] 0010__A.esp ([A.esp already exists]).",
+        Assert.Equal("[626 left this as it is: [0010__A.esp ([A.esp already exists])].]",
             new LoadOrderUndoResult(0, new[] { Collides("0010__A.esp", "A.esp") }, noFail, false).Describe());
-        Assert.Equal("[626 left these as they are:] " + PseudoText.Plain("0010__A.esp ([A.esp already exists])", "0020__B.pak ([a mirror folder is managed by Vortex])") + ".",
+        Assert.Equal("[626 left these as they are: " + PseudoText.Plain("[0010__A.esp ([A.esp already exists])]", "[0020__B.pak ([a mirror folder is managed by Vortex])]") + ".]",
             new LoadOrderUndoResult(0, new[] { Collides("0010__A.esp", "A.esp"), Mirrored("0020__B.pak", "B.pak") }, noFail, false).Describe());
     }
 
@@ -323,12 +323,12 @@ public class FrameworksReadTheTableTests
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[626 didn't apply the load order: " + PseudoText.Plain("A (x)", "B (y)") + ".]",
+        Assert.Equal("[626 didn't apply the load order: " + PseudoText.Plain("[A (x)]", "[B (y)]") + ".]",
             new LoadOrderApplyResult(PrefixSupport, 0, new[] { ("A", "x."), ("B", "y") }, false).Describe());
         Assert.Equal("[Load order applied.]", new LoadOrderApplyResult(PrefixSupport, 3, NoLeft, true).Describe());
-        Assert.Equal("[Load order applied. 626 left this mod as it is: A (x).]",
+        Assert.Equal("[Load order applied. 626 left this mod as it is: [A (x)].]",
             new LoadOrderApplyResult(PrefixSupport, 1, new[] { ("A", "x") }, true).Describe());
-        Assert.Equal("[Load order applied. 626 left these mods as they are: " + PseudoText.Plain("A (x)", "B (y)") + ".]",
+        Assert.Equal("[Load order applied. 626 left these mods as they are: " + PseudoText.Plain("[A (x)]", "[B (y)]") + ".]",
             new LoadOrderApplyResult(PrefixSupport, 1, new[] { ("A", "x"), ("B", "y") }, true).Describe());
     }
 

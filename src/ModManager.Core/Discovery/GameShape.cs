@@ -302,8 +302,8 @@ public sealed record GameShape
 
         foreach (var d in declared.Where(d => !d.Exists))
             notes.Add(d.Declared
-                ? CoreText.Format("Shape_MissingDeclared", d.Path, d.Absolute)
-                  + (d.CorrectedFrom is { } was ? " " + CoreText.Format("Shape_MissingDeclaredCorrected", was) : "")
+                ? CoreText.Sentences(CoreText.Format("Shape_MissingDeclared", d.Path, d.Absolute),
+                    d.CorrectedFrom is { } was ? CoreText.Format("Shape_MissingDeclaredCorrected", was) : "")
                 : CoreText.Format("Shape_MissingDerived", d.Name, d.Absolute));
 
         if (playFolder is not null && !PathEquals(playFolder, gameRoot))
@@ -316,7 +316,7 @@ public sealed record GameShape
         // marked it checked, with that fact attached, so it can tell "not looked at" from "looked at".
         var checkedNow = stale.CheckedAgainst(loaderCheckedExeUtc);
         foreach (var sentence in stale.Sentences)
-            notes.Add(sentence + (checkedNow ? " " + CoreText.Get("Shape_LoaderChecked") : ""));
+            notes.Add(CoreText.Sentences(sentence, checkedNow ? CoreText.Get("Shape_LoaderChecked") : ""));
 
         notes.Add(alignment switch
         {

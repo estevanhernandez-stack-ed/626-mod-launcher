@@ -53,6 +53,14 @@ internal static class PseudoText
         return s;
     }
 
+    /// <summary>Short detail phrases joined in order with the middle dot: each join wraps what came before it.</summary>
+    public static string Details(params string[] parts)
+    {
+        var s = "";
+        foreach (var p in parts.Where(p => p.Length > 0)) s = s.Length == 0 ? p : "[" + s + "  ·  " + p + "]";
+        return s;
+    }
+
     /// <summary>Whole sentences joined in order: each join wraps what came before it.</summary>
     public static string Sentences(params string[] parts)
     {
