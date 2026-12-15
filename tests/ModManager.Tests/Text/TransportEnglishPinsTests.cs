@@ -345,6 +345,11 @@ public class TransportEnglishPinsTests
             PersonalDataScan.MessageFor([new BundleNotice("Saves/steam_autocloud.vdf", "steam-account-id")]));
 
     [Fact]
+    public void The_held_backup_chip_detail_groups_a_thousand_mod_files()
+        => Assert.Equal($"1,000 mod files from an earlier backup are waiting for this game {Dash} nothing is put back until you say so.",
+            PendingRestore.StripDetail(new HeldGame("g", "G", "p", 1, false, ModFileCount: 1000, SaveFileCount: 0, null)));
+
+    [Fact]
     public void The_held_backup_chip_detail_with_one_mod_file_reads_is_waiting()
     {
         var held = new HeldGame("g", "G", "p", 1, false, ModFileCount: 1, SaveFileCount: 0, null);

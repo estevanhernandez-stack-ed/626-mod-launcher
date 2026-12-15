@@ -134,7 +134,7 @@ public sealed record LoadOrderUndoResult(
         var parts = new List<string>();
         if (Renamed > 0) parts.Add(CoreText.Plural("LoadOrder_PrefixRemoved", Renamed));
         var left = LeftAlone.Select(i => CoreText.Format("LoadOrder_ItemReason", i.From, i.WhyLeft))
-            .Concat(Failures.Select(f => CoreText.Format("LoadOrder_ItemReason", f.File, f.Error.TrimEnd('.'))))
+            .Concat(Failures.Select(f => CoreText.Format("LoadOrder_ItemReason", f.File, f.Error)))
             .ToList();
         if (left.Count > 0)
             parts.Add(left.Count == 1
@@ -167,7 +167,7 @@ public sealed record LoadOrderApplyResult(
     {
         if (Refusal is not null) return Refusal;
         if (!Supported) return Reason ?? LoadOrderSupport.IndependentReason;
-        var list = CoreText.List(LeftAlone.Select(x => CoreText.Format("LoadOrder_ItemReason", x.Mod, x.Why.TrimEnd('.'))), ListKind.Plain);
+        var list = CoreText.List(LeftAlone.Select(x => CoreText.Format("LoadOrder_ItemReason", x.Mod, x.Why)), ListKind.Plain);
         if (!Saved) return CoreText.Format("LoadOrder_NotApplied", list);
         if (LeftAlone.Count == 0) return CoreText.Get("LoadOrder_Applied");
         return LeftAlone.Count == 1

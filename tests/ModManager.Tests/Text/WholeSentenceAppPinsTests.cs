@@ -108,7 +108,7 @@ public class WholeSentenceAppPinsTests
     {
         const string tail = " from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.";
         Assert.Equal("Remove \"Elden Ring\"" + tail, Format("Main_RemoveGameBody", "Elden Ring"));
-        Assert.Equal("Remove \"this game\"" + tail, English()["Main_RemoveGameBodyThisGame"]);
+        Assert.Equal("Remove this game" + tail, English()["Main_RemoveGameBodyThisGame"]);
         Assert.Contains("name is null ? Loc.Get(\"Main_RemoveGameBodyThisGame\") : Loc.Format(\"Main_RemoveGameBody\", name)", Source("MainWindow.xaml.cs"));
     }
 

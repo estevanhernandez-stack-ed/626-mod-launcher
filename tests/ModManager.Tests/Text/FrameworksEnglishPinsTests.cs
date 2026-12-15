@@ -172,8 +172,8 @@ public class FrameworksEnglishPinsTests
             Undone(2, new[] { Collides("0010__A.esp", "A.esp") }).Describe());
 
     [Fact]
-    public void LoadOrder_undo_failures_ride_in_the_left_list_with_the_final_period_trimmed()
-        => Assert.Equal("626 left this as it is: 0010__A.pak (Access denied).",
+    public void LoadOrder_undo_failures_ride_in_the_left_list_with_the_message_as_it_is()
+        => Assert.Equal("626 left this as it is: 0010__A.pak (Access denied.).",
             Undone(0, Array.Empty<LoadOrderUndoItem>(), new[] { ("0010__A.pak", "Access denied.") }).Describe());
 
     // ---------------------------------------------------------------------------------------------
@@ -198,7 +198,7 @@ public class FrameworksEnglishPinsTests
 
     [Fact]
     public void LoadOrder_apply_that_saved_nothing_says_what_it_did_not_apply_and_why()
-        => Assert.Equal("626 didn't apply the load order: A (the folder is read-only), B (a mirror is managed).",
+        => Assert.Equal("626 didn't apply the load order: A (the folder is read-only.), B (a mirror is managed).",
             new LoadOrderApplyResult(Prefix, 0, new[] { ("A", "the folder is read-only."), ("B", "a mirror is managed") }, false).Describe());
 
     [Fact]
@@ -207,12 +207,12 @@ public class FrameworksEnglishPinsTests
 
     [Fact]
     public void LoadOrder_apply_that_left_one_mod_says_this_mod_as_it_is()
-        => Assert.Equal("Load order applied. 626 left this mod as it is: A (a mirror is managed).",
+        => Assert.Equal("Load order applied. 626 left this mod as it is: A (a mirror is managed.).",
             new LoadOrderApplyResult(Prefix, 3, new[] { ("A", "a mirror is managed.") }, true).Describe());
 
     [Fact]
     public void LoadOrder_apply_that_left_many_mods_says_these_mods_as_they_are()
-        => Assert.Equal("Load order applied. 626 left these mods as they are: A (a mirror is managed), B (it already exists).",
+        => Assert.Equal("Load order applied. 626 left these mods as they are: A (a mirror is managed.), B (it already exists).",
             new LoadOrderApplyResult(Prefix, 3, new[] { ("A", "a mirror is managed."), ("B", "it already exists") }, true).Describe());
 
     // ---------------------------------------------------------------------------------------------

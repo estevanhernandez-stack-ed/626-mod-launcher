@@ -506,7 +506,7 @@ Tools_NoDataDir	No game data dir available — can't snapshot INI history.
 Tools_LaunchVia	Launch via {name}
 # src/ModManager.App/Tools/ToolLauncher.cs
 Tools_RunnableNotFound	Runnable not found: {exePath}. Use 'Open install folder' to reach the tool manually.
-Tools_FailedToStart	Failed to start process: {exePath}
+Tools_FailedToStart	Failed to start process: {exePath}.
 # src/ModManager.App/NexusCatalogView.xaml
 NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Back
 NexusBackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Back to this game's mods

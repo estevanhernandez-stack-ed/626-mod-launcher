@@ -38,6 +38,10 @@ public class LastFragmentsPinsTests
         ["Scanner_EnableFilesRemain"], ["PatchDay_SnapshotNotWritten"],
         ["RestorePoint_NameNotPlain"], ["RestorePoint_GameNotFound"], ["RestorePoint_ResetUnfinished"],
         ["RestorePoint_DriveUnavailable"], ["RestorePoint_IdNotUsable"], ["RestorePoint_AlreadyExists"],
+        // The restore warnings' "{3}" slot takes these too, beside the Scanner reasons.
+        ["Engine_Reason_PathOutsideDataFolder"], ["Engine_Reason_CopyMissing"], ["Engine_Reason_CopyDamaged"],
+        ["Engine_Reason_CouldntPutBack"], ["Engine_Reason_AlreadyOnDifferentCopy"], ["Engine_Reason_DifferentCopy"],
+        ["Engine_Reason_BanRiskLeftOff"], ["Engine_Reason_SomeFilesDidntComeBack"], ["Engine_Reason_DidntComeBackOn"],
     ];
 
     [Theory, MemberData(nameof(ReasonKeys))]
@@ -252,5 +256,49 @@ public class LastFragmentsPinsTests
         Assert.StartsWith("Adopted 2 mods, named 1 mod and filled in details for 3 mods.", S(2, 1, 3));
         Assert.Equal("Named 1 mod.", S(0, 1, 0));
         Assert.False(Core().ContainsKey("Identify_Did_Two"));
+    }
+
+    // ---------- the App's thrown keys end in a period too ----------
+
+    private static readonly HashSet<string> AppEndsInClauseList = new(StringComparer.Ordinal)
+    {
+        // The last hole is a list of "{mod}: {reason}" clauses, and each reason is a Core reason that ends in its own period.
+        "MainVm_ApplyFailed",
+    };
+
+    [Fact]
+    public void Every_key_the_App_throws_ends_in_a_period()
+    {
+        var app = App();
+        var rx = new Regex("throw new [A-Za-z]+Exception\\(\\s*Loc\\.(?:Get|Format|Plural)\\(\\s*\"([A-Za-z0-9]+_[A-Za-z0-9_]+)\"");
+        var thrown = new SortedSet<string>(StringComparer.Ordinal);
+        foreach (var file in Directory.EnumerateFiles(Path.Combine(Root(), "src", "ModManager.App"), "*.cs", SearchOption.AllDirectories))
+        {
+            if (file.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)) continue;
+            foreach (Match m in rx.Matches(File.ReadAllText(file))) thrown.Add(m.Groups[1].Value);
+        }
+        Assert.True(thrown.Count >= 8, "the scan found the App's thrown keys");
+        var bad = new List<string>();
+        foreach (var key in thrown.Where(k => !AppEndsInClauseList.Contains(k)))
+            foreach (var k in new[] { key, key + "_one", key + "_other" })
+                if (app.TryGetValue(k, out var v) && !EndsAsASentence(v)) bad.Add($"{k} = {v}");
+        Assert.Empty(bad);
+    }
+
+    // ---------- the load-order reasons keep their own punctuation ----------
+
+    [Fact]
+    public void A_load_order_failure_shows_its_message_as_it_is_inside_the_parentheses()
+    {
+        var undo = new ModManager.Core.LoadOrderUndoResult(0, [], [("a.pak", "disk full.")], false);
+        Assert.Contains("a.pak (disk full.)", undo.Describe());
+        var src = File.ReadAllText(Path.Combine(Root(), "src", "ModManager.Core", "LoadOrderSupport.cs"));
+        Assert.DoesNotContain("TrimEnd('.')", src);
+    }
+
+    [Fact]
+    public void Remove_game_asks_about_this_game_without_quotes()
+    {
+        Assert.StartsWith("Remove this game from the launcher?", App()["Main_RemoveGameBodyThisGame"]);
     }
 }

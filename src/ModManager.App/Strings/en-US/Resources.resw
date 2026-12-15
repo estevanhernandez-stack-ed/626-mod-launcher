@@ -907,7 +907,7 @@
   <data name="Tools_Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Tools_NoDataDir" xml:space="preserve"><value>No game data dir available — can't snapshot INI history.</value></data>
   <data name="Tools_RunnableNotFound" xml:space="preserve"><value>Runnable not found: {0}. Use 'Open install folder' to reach the tool manually.</value></data>
-  <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}</value></data>
+  <data name="Tools_FailedToStart" xml:space="preserve"><value>Failed to start process: {0}.</value></data>
   <data name="NexusBackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
     <value>Back</value>
   </data>
@@ -2590,7 +2590,7 @@
   <data name="Main_RemoveGameBody" xml:space="preserve">
     <value>Remove "{0}" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value>
   </data>
-  <data name="Main_RemoveGameBodyThisGame" xml:space="preserve"><value>Remove "this game" from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value></data>
+  <data name="Main_RemoveGameBodyThisGame" xml:space="preserve"><value>Remove this game from the launcher? Your mod files stay on disk — this only stops managing it here. Any disabled mods remain in the launcher's data folder.</value></data>
   <data name="Main_Remove" xml:space="preserve">
     <value>Remove</value>
   </data>

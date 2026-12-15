@@ -226,16 +226,16 @@ Engine_Replay_VerifyFailed	Restore verify failed copying \"{mf.Rel}\".
 Engine_Replay_FrameworkVerifyFailed	Restore verify failed copying framework file \"{rel}\".
 Engine_UncopyableName	\"{x.Rel}\" has a name Windows can only reach exactly, so it can't be copied safely
 Engine_ChecksumIntoRestorePoint	checksum mismatch copying \"{rel}\" into the restore point
-Engine_Reason_PathOutsideDataFolder	its copy in the restore point names a path outside the data folder (\"{f.Rel}\"); nothing was restored for it
-Engine_Reason_CopyMissing	its copy in the restore point is missing \"{f.Rel}\"; nothing was restored for it
-Engine_Reason_CopyDamaged	its copy in the restore point is damaged (checksum mismatch on \"{f.Rel}\"); nothing was restored for it
+Engine_Reason_PathOutsideDataFolder	its copy in the restore point names a path outside the data folder (\"{f.Rel}\"); nothing was restored for it.
+Engine_Reason_CopyMissing	its copy in the restore point is missing \"{f.Rel}\"; nothing was restored for it.
+Engine_Reason_CopyDamaged	its copy in the restore point is damaged (checksum mismatch on \"{f.Rel}\"); nothing was restored for it.
 Engine_ChecksumAfterCopyBack	checksum mismatch after copying \"{f.Rel}\" back
-Engine_Reason_CouldntPutBack	its copy couldn't be put back into the data folder ({e.Message}); nothing was restored for it
-Engine_Reason_AlreadyOnDifferentCopy	already on (a different copy), so 626 left it as it is
-Engine_Reason_DifferentCopy	the data folder holds a different copy than the restore point, so 626 left it as it is
+Engine_Reason_CouldntPutBack	its copy couldn't be put back into the data folder ({e.Message}); nothing was restored for it.
+Engine_Reason_AlreadyOnDifferentCopy	already on (a different copy), so 626 left it as it is.
+Engine_Reason_DifferentCopy	the data folder holds a different copy than the restore point, so 626 left it as it is.
 Engine_Reason_BanRiskLeftOff	this game carries a ban risk, so 626 won't turn mods on without your say-so. Turn them on from the launcher, which asks first.
-Engine_Reason_SomeFilesDidntComeBack	some of its files didn't come back from the restore point, so 626 left it off
-Engine_Reason_DidntComeBackOn	it didn't come back on
+Engine_Reason_SomeFilesDidntComeBack	some of its files didn't come back from the restore point, so 626 left it off.
+Engine_Reason_DidntComeBackOn	it didn't come back on.
 Engine_Reason_PluginsTxtCopyMissing	Plugins.txt: the restore point's copy is missing.
 Engine_Reason_PluginsTxtNotSupported	Plugins.txt: this game no longer looks like Skyrim Special Edition, Fallout 4 or Starfield, so 626 left Plugins.txt alone.
 Engine_Reason_PluginsTxtMismatch	Plugins.txt: the restore point's copy doesn't match what was captured, so 626 left the current one.

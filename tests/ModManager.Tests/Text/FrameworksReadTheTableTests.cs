@@ -323,7 +323,7 @@ public class FrameworksReadTheTableTests
     {
         using var table = CoreText.UseTable(new PseudoTable());
         using var _ = new UiCultureScope("de-DE");
-        Assert.Equal("[626 didn't apply the load order: " + PseudoText.Plain("[A (x)]", "[B (y)]") + ".]",
+        Assert.Equal("[626 didn't apply the load order: " + PseudoText.Plain("[A (x.)]", "[B (y)]") + ".]",
             new LoadOrderApplyResult(PrefixSupport, 0, new[] { ("A", "x."), ("B", "y") }, false).Describe());
         Assert.Equal("[Load order applied.]", new LoadOrderApplyResult(PrefixSupport, 3, NoLeft, true).Describe());
         Assert.Equal("[Load order applied. 626 left this mod as it is: [A (x)].]",

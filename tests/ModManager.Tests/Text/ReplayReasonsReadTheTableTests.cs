@@ -185,8 +185,8 @@ public class ReplayReasonsReadTheTableTests : IDisposable
         var (table, culture) = Pseudo();
         try
         {
-            Assert.Equal("[already on (a different copy), so 626 left it as it is]", RestorePointEngine.AlreadyOnDifferentCopy);
-            Assert.Equal("[the data folder holds a different copy than the restore point, so 626 left it as it is]", RestorePointEngine.DifferentCopy);
+            Assert.Equal("[already on (a different copy), so 626 left it as it is.]", RestorePointEngine.AlreadyOnDifferentCopy);
+            Assert.Equal("[the data folder holds a different copy than the restore point, so 626 left it as it is.]", RestorePointEngine.DifferentCopy);
             Assert.Equal("[this game carries a ban risk, so 626 won't turn mods on without your say-so. Turn them on from the launcher, which asks first.]",
                 RestorePointEngine.BanRiskLeftOff);
             Assert.Equal("[kept in your restore point because of ban risk; restore it after turning mods on with the acknowledgment]",
@@ -240,7 +240,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Contains(AlphaLine("[its copy in the restore point names a path outside the data folder (\"..\\evil.txt\"); nothing was restored for it]"), r.Warnings);
+        Assert.Contains(AlphaLine("[its copy in the restore point names a path outside the data folder (\"..\\evil.txt\"); nothing was restored for it.]"), r.Warnings);
     }
 
     [Fact]
@@ -256,7 +256,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal(AlphaLine("[the data folder holds a different copy than the restore point, so 626 left it as it is]"), Assert.Single(r.Warnings));
+        Assert.Equal(AlphaLine("[the data folder holds a different copy than the restore point, so 626 left it as it is.]"), Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -267,7 +267,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal(AlphaLine($"[its copy in the restore point is missing \"{held}\"; nothing was restored for it]"), Assert.Single(r.Warnings));
+        Assert.Equal(AlphaLine($"[its copy in the restore point is missing \"{held}\"; nothing was restored for it.]"), Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -278,7 +278,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal(AlphaLine($"[its copy in the restore point is damaged (checksum mismatch on \"{held}\"); nothing was restored for it]"), Assert.Single(r.Warnings));
+        Assert.Equal(AlphaLine($"[its copy in the restore point is damaged (checksum mismatch on \"{held}\"); nothing was restored for it.]"), Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -290,7 +290,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
         try { r = await Under(() => orch.RestoreAsync(Ts, default)); }
         finally { RestorePointEngine.BeforeHeldPutBackFileForTests = null; }
 
-        Assert.Equal(AlphaLine("[its copy couldn't be put back into the data folder (injected: disk full); nothing was restored for it]"), Assert.Single(r.Warnings));
+        Assert.Equal(AlphaLine("[its copy couldn't be put back into the data folder (injected: disk full); nothing was restored for it.]"), Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -303,7 +303,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
         try { r = await Under(() => orch.RestoreAsync(Ts, default)); }
         finally { RestorePointEngine.BeforeHeldPutBackFileForTests = null; }
 
-        Assert.Equal(AlphaLine($"[its copy couldn't be put back into the data folder ([checksum mismatch after copying \"{held}\" back]); nothing was restored for it]"),
+        Assert.Equal(AlphaLine($"[its copy couldn't be put back into the data folder ([checksum mismatch after copying \"{held}\" back]); nothing was restored for it.]"),
             Assert.Single(r.Warnings));
     }
 
@@ -324,7 +324,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal("[Two Game: \"alpha\" is not back on: [already on (a different copy), so 626 left it as it is]]", Assert.Single(r.Warnings));
+        Assert.Equal("[Two Game: \"alpha\" is not back on: [already on (a different copy), so 626 left it as it is.]]", Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -373,7 +373,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal("[DI Game: \"ERSS2 Frame Gen\" is not back on: [it didn't come back on]]", Assert.Single(r.Warnings));
+        Assert.Equal("[DI Game: \"ERSS2 Frame Gen\" is not back on: [it didn't come back on.]]", Assert.Single(r.Warnings));
     }
 
     [Fact]
@@ -396,7 +396,7 @@ public class ReplayReasonsReadTheTableTests : IDisposable
 
         var r = await Under(() => orch.RestoreAsync(Ts, default));
 
-        Assert.Equal("[MC3: \"Cool\" is not back on: [some of its files didn't come back from the restore point, so 626 left it off]]", r.Warnings[1]);
+        Assert.Equal("[MC3: \"Cool\" is not back on: [some of its files didn't come back from the restore point, so 626 left it off.]]", r.Warnings[1]);
     }
 
     // ---- the remainder ----
