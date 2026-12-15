@@ -1,4 +1,5 @@
 using Microsoft.UI.Xaml;
+using ModManager.App.Text;
 using ModManager.Core.Frameworks;
 
 namespace ModManager.App.ViewModels;
@@ -13,17 +14,17 @@ public sealed class FrameworkRowViewModel
 {
     public FrameworkInstallManifest Manifest { get; }
     public string DisplayName => Manifest.DisplayName;
-    public string EditAutomationName => $"Edit {Manifest.DisplayName} settings"; // per-item UIA name (F-065)
+    public string EditAutomationName => Loc.Format("FrameworkRow_EditName", Manifest.DisplayName); // per-item UIA name (F-065)
 
     /// <summary>Stable id for the chip. Bound, not static — a static id inside a DataTemplate repeats
     /// on every chip and the walker picks whichever it reached first.</summary>
-    public string ChipAutomationId => $"FrameworkChip.{Manifest.FrameworkId}";
+    public string ChipAutomationId => $"FrameworkChip.{Manifest.FrameworkId}"; // not-prose: automation id
 
     /// <summary>Wave 9. Uninstall lived ONLY in the Settings inventory, so moving that inventory out
     /// without bringing this along would have removed something the user can do. It belongs beside
     /// the chips, where the frameworks already are.</summary>
-    public string UninstallAutomationId => $"FrameworkUninstall.{Manifest.FrameworkId}";
-    public string UninstallAutomationName => $"Uninstall {Manifest.DisplayName}";
+    public string UninstallAutomationId => $"FrameworkUninstall.{Manifest.FrameworkId}"; // not-prose: automation id
+    public string UninstallAutomationName => Loc.Format("FrameworkRow_UninstallName", Manifest.DisplayName);
 
     /// <summary>The framework's editable .ini config files (absolute paths), from the manifest.</summary>
     public IReadOnlyList<string> ConfigFiles { get; }

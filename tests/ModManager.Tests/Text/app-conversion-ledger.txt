@@ -1177,3 +1177,278 @@ Main_DropCloseStore	Close the store to install mods
 Main_DropOpenGame	Open a game first to install mods
 Main_InstallToActive	Install to active game
 Main_InstallToGame	Install to {game}
+# src/ModManager.App/ViewModels/FrameworkRowViewModel.cs
+FrameworkRow_EditName	Edit {Manifest.DisplayName} settings
+FrameworkRow_UninstallName	Uninstall {Manifest.DisplayName}
+# src/ModManager.App/ViewModels/ModRowViewModel.cs
+ModRow_ToggleLockedName	{DisplayName} is part of the game, so 626 won't turn it off
+ModRow_DisableName	Disable {DisplayName}
+ModRow_EnableName	Enable {DisplayName}
+ModRow_EndorseName	Endorse {DisplayName}
+ModRow_ReadmeName	Readme for {DisplayName}
+ModRow_ConfigureName	Configure {DisplayName}
+ModRow_IniName	Edit INI files for {DisplayName}
+ModRow_UninstallName	Uninstall {DisplayName}
+ModRow_ChipGlossaryName	Chip glossary for {DisplayName}
+ModRow_MpCompatName	Multiplayer compatibility for {DisplayName}
+ModRow_ModUrlName	{ModUrlLabel} page for {DisplayName}
+ModRow_SourceName	Source for {DisplayName}
+ModRow_DonateName	Donate for {DisplayName}
+ModRow_MissingFrameworkName	Install the missing framework for {DisplayName}
+ModRow_GameFileName	Game file: {DisplayName}
+ModRow_GameFileTipOn	Part of the game, so 626 won't turn it off.
+ModRow_GameFileTipHeld	Your copy, kept while the game's original is in place. Turn it on to bring it back.
+ModRow_GameFileTipMoved	Part of the game. An earlier version of 626 moved it aside: turn it back on so the game can start.
+ModRow_NoReadme	No readme available.
+ModRow_Author	by {Mod.Author}
+ModRow_HostNexus	Nexus
+ModRow_HostCurseForge	CurseForge
+ModRow_HostOther	Mod page
+ModRow_Downloads	{Mod.Downloads:N0} downloads
+ModRow_Endorsements	{Mod.EndorsementCount:N0} endorsements
+ModRow_BadgeSpOnly	SP-ONLY
+ModRow_UpdateTip	Nexus has {Mod.NexusLatestVersion} — you have {Mod.Version}
+ModRow_ClassBoth	This mod is active in both your SP and MP loadouts.
+ModRow_ClassSp	This mod is active only in your single-player loadout.
+ModRow_ClassMp	This mod is active only in your multiplayer loadout.
+ModRow_ClassPlugin	ASI plugin — a loose mod in the game root that loads through the ASI loader.
+ModRow_ClassShaders	Shader/addon package (ReShade addons, presets, shader toggles).
+ModRow_ClassLoader	The proxy DLL other mods inject through — disabling it disables every ASI plugin.
+ModRow_ClassGraphics	Graphics/post-processing mod (ReShade and friends).
+ModRow_ClassOther	Mod class: {ClassChip}
+ModRow_MpSafeTip	Author or verified-safe list says this works in MP. Click to override.
+ModRow_MpRiskyTip	Flagged as risky in MP (anti-cheat / desync). Click to override.
+ModRow_MpSpOnlyTip	Marked SP-only — not in your MP loadout. Click to override.
+ModRow_MpUnknownTip	No MP stance claimed. Click to override (MP-safe, MP-risky, or SP-only).
+ModRow_MayNeedChip	MAY NEED {MissingFrameworkName.ToUpperInvariant()}
+ModRow_NeedsChip	NEEDS {MissingFrameworkName.ToUpperInvariant()}
+ModRow_ConfigOverrideName	Override the config path for {DisplayName}
+ModRow_ManagedWarning	Managed by {Mod.Managed!.ToUpperInvariant()} — config edits may be overwritten on its next deploy.
+ModRow_EndorsedTip	Endorsed — click to retract
+ModRow_EndorseTip	Endorse on Nexus
+# src/ModManager.App/ViewModels/MainViewModel.cs
+MainVm_NoGame	No game registered.
+MainVm_MissingList	Missing: {string.Join(", ", parts)}
+MainVm_BusyWait	Something else is still running. Give it a moment, then try again.
+MainVm_Stopping	Stopping…
+MainVm_MpWarning_one	{n} enabled mod may not be co-op-safe
+MainVm_MpWarning_other	{n} enabled mods may not be co-op-safe
+MainVm_BanRiskWarning	Modding this game for online play can get your account banned.
+MainVm_ThemeSwitched	Theme switched to {showing.Name}. It was changed outside this window.
+MainVm_ThemeUnknown	The theme was changed outside this window to \"{savedId}\", which 626 can't open, so {showing.Name} is showing.
+MainVm_ThemeApplied	{value.Name} applied.
+MainVm_ThemeReadability	{value.Name} applied. Readability heads-up: {contrast[0]}
+MainVm_ThemeMorePairs_one	(+{n} more pair)
+MainVm_ThemeMorePairs_other	(+{n} more pairs)
+MainVm_ThemeFallback	Theme
+MainVm_NoGameAdd	No game registered. Add one with + Game.
+MainVm_SteamUpdated	Steam updated {_ctx.Game.GameName} since you last modded it — your installed mods may need rechecking.
+MainVm_Detected_one	Detected {n} mod — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.
+MainVm_Detected_other	Detected {n} mods — toggle to enable/disable. Loose-file install, no Mod Engine 2 needed.
+MainVm_NoModsYet	No mods yet — drop a mod archive to install, or set up Mod Engine 2 for folder-based mods.
+MainVm_EnabledCount	{_allRows.Count(m => m.Enabled)} of {_allRows.Count} enabled
+MainVm_DepHint	. Heads up: this mod needs {dep.Name} — get it at {host}.
+MainVm_GroupBySource	By source
+MainVm_GroupByClass	By class
+MainVm_GroupByCategory	By category
+MainVm_SecUnrestorable	UNRESTORABLE
+MainVm_SecLoaders	LOADERS
+MainVm_SecShaders	SHADERS
+MainVm_SecPlugins	PLUGINS
+MainVm_SecUe4ssBuiltin	UE4SS BUILT-IN
+MainVm_SecUncategorized	UNCATEGORIZED
+MainVm_SecWorksInMpSp	WORKS IN MP & SP
+MainVm_SecSinglePlayer	SINGLE-PLAYER
+MainVm_SecMultiplayer	MULTIPLAYER
+MainVm_SecUnclassified	UNCLASSIFIED
+MainVm_SecMods	MODS
+MainVm_SecBundled	BUNDLED WITH UE4SS
+MainVm_SecUe4ssScripts	UE4SS SCRIPTS
+MainVm_OwnedToggled	Toggled {row.Mod.Name} via the loader — managed by {row.Mod.Managed.ToUpperInvariant()}, may be overwritten on its next deploy.
+MainVm_StillOff	{row.Mod.Name} is still off: {outcome.Reason}.
+MainVm_ReloadFailed	{status} The list couldn't refresh: {ErrorRemedy.Describe(reloadFailure)}
+MainVm_VariantCount_one	{n} variant
+MainVm_VariantCount_other	{n} variants
+MainVm_UninstalledFamily	Uninstalled {row.DisplayName} and {Loc.Plural("MainVm_VariantCount", row.VariantOptions.Count)}.
+MainVm_BulkRefusedOn	{directRefused.Count} couldn't be turned on: {string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))}
+MainVm_BulkRefusedOff	{directRefused.Count} couldn't be turned off: {string.Join(" ", directRefused.Select(r => Loc.Format("MainVm_NameError", r.Name, r.Error)))}
+MainVm_NameError	{r.Name}: {r.Error}
+MainVm_NoMpSpSet	These mods load independently — there is no MP/SP set to apply for this game.
+MainVm_RestoreFailed	Couldn't restore mods: {r.Error}
+MainVm_ModsBack	Your mods are back.
+MainVm_NoReleasePage	No release page to open for this loader.
+MainVm_SetAside_one	Set {done} mod aside until it is updated. Turn it back on any time.
+MainVm_SetAside_other	Set {done} mods aside until they are updated. Turn them back on any time.
+MainVm_SetAsideRefused	Set {done} aside; {string.Join(", ", refused.Select(r => r.Name))} couldn't be moved ({refused[0].Error}).
+MainVm_ChangeCount_one	{n} change
+MainVm_ChangeCount_other	{n} changes
+MainVm_BackToSetup	Back to your {when} setup: {Loc.Plural("MainVm_ChangeCount", done)}. Launch to check it loads; any mod can be turned back on from its row.
+MainVm_PartialBack	Made {done} of {plan.Count} changes back to your {when} setup; {string.Join(", ", failed.Select(f => f.Mod.Name))} couldn't be changed ({failed[0].Error}).
+MainVm_PutOriginalBack	Put the game's original {name} back. Your copy is kept; turn {name} on to bring it back.
+MainVm_PutMissingBack	Put the game's {Path.GetFileName(offer.Entry)} back. \"{offer.ModName}\" is still off.
+MainVm_TurnedOn	Turned on {master}.
+MainVm_TurnOnFailed	626 couldn't turn on {master}: {outcome.Reason?.TrimEnd('.')}.
+MainVm_ApplyFailed	Couldn't apply {failed.Count} change(s): {string.Join("; ", failed.Select(f => Loc.Format("MainVm_NameError", f.Mod.Name, f.Error)))}
+MainVm_TookOver	Took over {System.IO.Path.GetFileName(folderAbs.TrimEnd('\\', '/'))} — you manage it here now.
+MainVm_TakeOverFailed	Couldn't take over the folder: {r.Error}
+MainVm_FolderCount_one	{n} folder
+MainVm_FolderCount_other	{n} folders
+MainVm_TookOverGame	Took over {Loc.Plural("MainVm_FolderCount", ok)} for {_ctx.Game.GameName} — you manage them here now.
+MainVm_ReorderHint	Drag to reorder, or type a position. Top loads first. Apply when done.
+MainVm_SecMasters	Masters
+MainVm_SecPluginsList	Plugins
+MainVm_LoadOrderApplied	Load order applied.
+MainVm_LaunchSteam	Steam
+MainVm_LaunchOffline	offline
+MainVm_LaunchSeamless	Seamless Co-op
+MainVm_LaunchModEngine	Mod Engine 2
+MainVm_PlayVanilla	Play vanilla
+MainVm_PlayVanillaVia	Play vanilla ({how})
+MainVm_Play	Play
+MainVm_PlayModded	Play (modded)
+MainVm_PlayModdedVia	Play modded ({how})
+MainVm_LaunchNoAntiCheat	Launch offline, no anti-cheat
+MainVm_Launch	Launch
+MainVm_LaunchVia	Launch via {how}
+MainVm_LauncherMissing	Required launcher not found — install it next to the game to play with mods.
+MainVm_StillChecking	Still checking this game. Press Play again in a moment.
+MainVm_NoWayToStart	There's no way to start this game without its mod launcher, so nothing launched. Add a Steam or game exe target in game setup.
+MainVm_NoLaunchTarget	No launch target configured for this game.
+MainVm_SteamWaiting	Waiting for Steam to sign in…
+MainVm_SteamStarting	Starting Steam…
+MainVm_SteamNotSignedIn	Steam isn't signed in. Sign in, then launch again.
+MainVm_SteamNotStarted	Couldn't start Steam. Open Steam, then launch again.
+MainVm_VanillaFailed	Couldn't switch to vanilla: {r.Error}
+MainVm_VanillaLaunching	Vanilla mode — mods stepped aside. Launching…
+MainVm_ModsBackNothingLaunched	Your mods are back. Nothing launched.
+MainVm_ModdedLaunching	Modded mode — mods restored. Launching…
+MainVm_SaveCopiedUndo	Save copied; to undo, restore \"{snap}\" in Saves.
+MainVm_SaveAlreadyCopiedUndo	Your save was already copied; to undo it, restore \"{snap}\" in Saves.
+MainVm_NothingLaunched	Nothing launched.
+MainVm_NothingCopied	Nothing was copied, so nothing launched.
+MainVm_SaveCopied	Copied your {source.Type.Label} save to {plan.Target.Label}. Your {source.Type.Label} save is untouched; to undo, restore \"{snapshot.FileName}\" in Saves.
+MainVm_SaveCopyFailed	Couldn't copy the save, so nothing launched. Your saves are as they were, and a snapshot of the folder is in Saves if one was taken. {ErrorRemedy.Describe(e)}
+MainVm_AutoBackupFailed	Auto-backup before launch failed: {e.Message}
+MainVm_AcOnline	Switched to ONLINE mode (anti-cheat on) — official multiplayer OK, file-based mods blocked.
+MainVm_AcOffline	Switched to OFFLINE mode (anti-cheat off) — Play loads mods. Seamless Co-op online still works.
+MainVm_FilledVortex	Filled {vtx} Vortex mod(s) from Nexus.
+MainVm_CfNotResolved	Couldn't resolve this game on CurseForge.
+MainVm_CfMatched	Matched {r.Matched} of {r.Total} on CurseForge
+MainVm_CfVortexTail	, +{vtx} from Vortex/Nexus.
+MainVm_NexusNotConnected	Nexus isn't connected. Connect your account in Settings → Nexus Mods.
+MainVm_NexusFinalizing	Secure sign-in is being finalized with Nexus.
+MainVm_NexusConnectFirst	Connect your Nexus account first (Settings → Nexus Mods).
+MainVm_NoActiveGame	No active game.
+MainVm_FrameworkNotInstalled	{frameworkId} is not installed for this game.
+MainVm_FrameworkUninstalled	Uninstalled {match.DisplayName}.
+MainVm_FrameworkUninstallFailed	Couldn't uninstall {frameworkId}: {ex.Message}
+MainVm_ConfigPathSet	Config path set to {absolutePath}.
+MainVm_OverrideFailed	Couldn't save the override: {ex.Message}
+MainVm_NexusChipConnect	Connect Nexus
+MainVm_NexusChipAccount	Nexus account
+MainVm_NexusTipConnect	Connect your Nexus Mods account — click to sign in from Settings.
+MainVm_NexusTipSignedIn	Signed in to Nexus Mods as {NexusAccountLine} — click to manage in Settings.
+MainVm_NexusAccountPremium	{_nexus.ConnectedUser} (Premium)
+MainVm_NexusAccountFree	{_nexus.ConnectedUser} (Free)
+MainVm_NoNexusDomain	This game has no Nexus domain set.
+MainVm_NoArchivesInFolder	No .zip/.7z/.rar archives found in that folder.
+MainVm_Backfilled_one	Backfilled {n} mod from {archives.Count} Nexus archive(s).
+MainVm_Backfilled_other	Backfilled {n} mods from {archives.Count} Nexus archive(s).
+MainVm_ScannedNoMatches	Scanned {archives.Count} archive(s) — no Nexus matches (must be the ORIGINAL Nexus archives for this game).
+MainVm_NoIdentifiedToRefresh	No Nexus-identified mods to refresh — backfill metadata first.
+MainVm_NexusRateLimit	Nexus rate limit reached — try again later.
+MainVm_ModCount_one	{n} mod
+MainVm_ModCount_other	{n} mods
+MainVm_UpdateCount_one	{n} update
+MainVm_UpdateCount_other	{n} updates
+MainVm_Refreshed	Refreshed {Loc.Plural("MainVm_ModCount", result.Refreshed)}, {Loc.Plural("MainVm_UpdateCount", result.UpdatesAvailable)} available.
+MainVm_OpGettingDetails	Getting details
+MainVm_AllHaveDetails	Every identified mod already has its details.
+MainVm_GettingDetailsProgress	Getting details from Nexus — {p.Completed} of {p.Total}…
+MainVm_DetailsRateLimited	Nexus rate-limited us after {writes.Count} of {candidates.Count}. Run it again later to finish.
+MainVm_DetailsStopped	Stopped after {writes.Count} of {candidates.Count}. Run it again to finish the rest.
+MainVm_NoExtraDetails	Nexus had no extra details for these mods.
+MainVm_FilledDetails_one	Filled in details for {writes.Count} mod.
+MainVm_FilledDetails_other	Filled in details for {writes.Count} mods.
+MainVm_NamingProgress	Naming what we found — {p.Completed} of {p.Total}…
+MainVm_NexusTimeout	Nexus didn't answer in time.
+MainVm_NoLooseToIdentify	No loose mods need identifying.
+MainVm_SearchRateLimitedEarly	Nexus rate-limited us before anything could be searched. Try again later.
+MainVm_SearchRateLimited	Nexus rate-limited us after {proposals.Count} of {candidates.Count}. Review what was found, then run it again later for the rest.
+MainVm_StoppedBeforeSearch	Stopped before anything was searched. Nothing changed.
+MainVm_NoNexusMatches	No matches found on Nexus for these mods.
+MainVm_SearchStopped	Stopped after {proposals.Count} of {candidates.Count}. Review what was found, or run it again for the rest.
+MainVm_NoneApproved	No matches approved — nothing written.
+MainVm_LooseModCount_one	{n} loose mod
+MainVm_LooseModCount_other	{n} loose mods
+MainVm_IdentifiedLoose	Identified {approved.Count} of {Loc.Plural("MainVm_LooseModCount", proposalCount)}.
+MainVm_OpIdentify	Identify
+MainVm_LookingThroughFolder	Looking through this game's folder…
+MainVm_MatchingDownloads	Matching your downloads folder…
+MainVm_SearchingNames	Searching Nexus for names — {p.Completed} of {p.Total}…
+MainVm_StoppedEarly	Stopped early. Review what was found, or run it again for the rest.
+MainVm_DownloadsSkipped	That downloads folder was skipped — matching by file hash needs Nexus connected.
+MainVm_NoReadableArchives	No .zip/.7z/.rar archives were readable in that downloads folder.
+MainVm_MatchingDownloadsProgress	Matching your downloads folder — {checkedCount} of {Math.Min(archives.Count, DownloadsMd5Cap)}…
+MainVm_OpFindingExisting	Finding existing mods
+MainVm_NoUnmanaged	No unmanaged mods found in this game's folder.
+MainVm_AllAlreadyListed	Every mod in this game's folder is already in your list.
+MainVm_NothingAdopted	Nothing adopted.
+MainVm_NothingToAdoptNoFile	Nothing to adopt — the matched archive doesn't correspond to an installed file yet.
+MainVm_NothingToAdoptIdentified	Nothing to adopt — those mods are already identified.
+MainVm_NothingToAdopt	Nothing to adopt.
+MainVm_Adopted_one	Adopted {adoptedCount} mod. Your files were not moved.
+MainVm_Adopted_other	Adopted {adoptedCount} mods. Your files were not moved.
+MainVm_ModNotIdentified	This mod isn't identified on Nexus yet.
+MainVm_EndorseDeclined	Nexus declined the endorsement.
+MainVm_Endorsed	Endorsed \"{name}\" on Nexus.
+MainVm_EndorseRetracted	Retracted endorsement for \"{name}\".
+MainVm_NotAModUrl	That doesn't look like a Nexus or CurseForge mod URL.
+MainVm_NoCfId	This game has no CurseForge ID registered — set it in the game's registry first.
+MainVm_ModNotFoundOn	Couldn't find that mod on {parts.Provider}.
+MainVm_PastedUrl	the pasted URL
+MainVm_MatchedTo	Matched \"{row.DisplayName}\" to {hit.Title ?? "the pasted URL"}.
+MainVm_NexusConnected	Connected to Nexus as {NexusAccountLine}.
+MainVm_NexusSignInIncomplete	Nexus sign-in didn't complete.
+MainVm_NexusConnectFailed	Nexus connect failed: {e.Message}
+MainVm_NexusDisconnected	Disconnected from Nexus.
+MainVm_NothingInstalled	Nothing was installed.
+MainVm_UpdateCancelled	Update cancelled.
+MainVm_DropCounts	Updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
+MainVm_DropKept	— old versions kept, revert anytime.
+MainVm_DropIdentifiedCf	. Identified {identified} on CurseForge
+MainVm_DropIdentifiedNexus	, {nexusIdentified} on Nexus
+MainVm_SaveNotInstalled	{Path.GetFileName(v.SourcePath)}: not installed, nothing was written
+MainVm_SaveModWorlds_one	Installed {savedCount} save-mod world
+MainVm_SaveModWorlds_other	Installed {savedCount} save-mod worlds
+MainVm_LuaInstalled	Installed {string.Join(", ", luaInstalled)} into UE4SS Mods
+MainVm_LuaFailed	UE4SS Lua install failed: {fail}
+MainVm_ToolInstalled	Installed {t.DisplayName} as a tool for {_ctx.Game.GameName}
+MainVm_ToolFailed	Tool install failed: {fail}
+MainVm_DropCountsLower	updated {r.Updated.Count}, added {r.Added.Count}, skipped {r.Skipped.Count}
+MainVm_ToolClosed	{entry.DisplayName} closed.
+MainVm_ToolClosedSnapshot	{entry.DisplayName} closed. Snapshot saved as '{snapLabel}'.
+MainVm_ToolSnapshotting	Snapshotting save before launching {entry.DisplayName}…
+MainVm_Launching	Launching {entry.DisplayName}…
+MainVm_LaunchFailed	Couldn't launch {entry.DisplayName}: {ex.Message}
+MainVm_NoPicker	Couldn't open the picker — main window not ready yet.
+MainVm_NoSaveFolder	No save folder configured — set one in Saves first.
+MainVm_FrameworkInstallFailed	Couldn't install {fw.DisplayName}.
+MainVm_FrameworkSkipped	Skipped {fw.DisplayName} install
+MainVm_FrameworkInstalled	Installed {fw.DisplayName} ({r.InstalledFiles.Count} file(s) to {r.InstallPath})
+MainVm_FrameworkInstallError	Couldn't install {fw.DisplayName}: {ex.Message}
+MainVm_ArchiveSkipped	Skipped {Path.GetFileName(src)} (looked like a framework)
+MainVm_AlreadyInLibrary	{entry.GameName} is already in your library — switched to it.
+MainVm_GameAdded	Added {entry.GameName}.
+MainVm_Rescan_one	Re-scan done — {found} launch option found
+MainVm_Rescan_other	Re-scan done — {found} launch options found
+MainVm_RescanMe2	, Mod Engine 2 config linked.
+MainVm_RescanNone	Re-scan done — no mod launchers found.
+MainVm_GameRemoved	Removed game from the launcher.
+MainVm_MovingData	Moving launcher data: {p.Copied} of {p.Total} files.
+MainVm_ModUninstalled	Uninstalled {row.DisplayName}.
+MainVm_RemapMissing	Couldn't find {bind.Key} to remap (left unchanged).
+MainVm_Remapped	Remapped {bind.Key} -> {newKey.Trim().ToUpperInvariant()}. Restart the mod/UE4SS to apply.
+MainVm_RemapFailed	Couldn't remap {bind.Key}: {e.Message}
+MainVm_ConfigSaved	Saved {key} in {System.IO.Path.GetFileName(configPath)}.
+MainVm_ConfigSaveFailed	Couldn't save {key}: {e.Message}
