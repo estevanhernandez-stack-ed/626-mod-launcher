@@ -1447,7 +1447,7 @@ public sealed partial class MainWindow : Window
                 Child = new TextBlock
                 {
                     Text = chip,
-                    FontFamily = new FontFamily("Cascadia Mono, Consolas"), // not-prose: font family
+                    FontFamily = new FontFamily("Cascadia Mono, Consolas, Microsoft YaHei UI"), // not-prose: font family, as MonoFontFamily
                     FontSize = (double)Application.Current.Resources["MetaFontSize"], // not-prose: resource key
                     MinWidth = 56,
                     TextAlignment = TextAlignment.Center,
