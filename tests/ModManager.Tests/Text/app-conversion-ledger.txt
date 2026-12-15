@@ -147,7 +147,6 @@ Settings_SizeGBOneDecimal	{bytes / (double)GiB:F1} GB
 Settings_SizeMBWhole	{bytes / (double)MiB:F0} MB
 Settings_LeftoverCheckFailed	Couldn't check for leftover folders
 Settings_LeftoverEmpty	empty
-Settings_LeftoverNamesAndMore	{names}, and {h.TopLevelNames.Count - 4} more
 Settings_LeftoverGone	{name} is no longer there.
 Settings_LeftoverOpenFailed	Could not open {name}
 Settings_LeftoverBusyCopying	Still copying — wait for that to finish.
@@ -615,7 +614,8 @@ Library_UpdatesEntryTip_one	{n} mod across your library has a newer version. Ope
 Library_UpdatesEntryTip_other	{n} mods across your library have newer versions. Open the list to see which.
 Library_CheckNotice_one	626 found {n} thing to fix in your library.
 Library_CheckNotice_other	626 found {n} things to fix in your library.
-Library_CheckFixed_one	626 corrected {n} game: {sentence}
+Library_CheckFixedSingle	626 corrected 1 game: {sentence}
+Library_CheckFixed_one	626 corrected {n} game: {names}.
 Library_CheckFixed_other	626 corrected {n} games: {names}.
 Library_QuietStoreMismatch	{n.GameName} launches through the Xbox app.
 Library_QuietManifestRelink	{n.GameName} is linked to its current game definition.
@@ -880,7 +880,8 @@ Saves_ModsAllInstalled	Built with {mods}, and you have all of them.
 Saves_ModsBuiltWith	Built with {mods}.
 Saves_ModsNotInstalled_one	{missing.Count} is not installed here - the save will still load, but parts of it may not behave until you add them.
 Saves_ModsNotInstalled_other	{missing.Count} are not installed here - the save will still load, but parts of it may not behave until you add them.
-Saves_AndMore	and {missing.Count - Shown} more.
+Saves_AndMore_one	And {n} more.
+Saves_AndMore_other	And {n} more.
 Saves_GetOnNexus	Get {mod.Name} on Nexus
 Saves_SharePacked	Packed {row.Title} to share - {files} ({Human(manifest.Bytes)}). Your character was left out ({dropped}), so whoever loads this starts in your world as themselves.
 Saves_NameThisWorld	Name this world

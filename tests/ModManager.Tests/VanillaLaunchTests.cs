@@ -255,6 +255,41 @@ public class VanillaLaunchTests : IDisposable
     }
 
     [Fact]
+    public async Task Two_failed_rows_read_as_two_whole_sentences_each_with_one_period()
+    {
+        var data = DataDir();
+        VanillaStashStore.Save(data, new VanillaStash
+        {
+            ModRows = new()
+            {
+                new StashedModRow { Name = "A", Location = "mods" },
+                new StashedModRow { Name = "B", Location = "mods" },
+                new StashedModRow { Name = "C", Location = "mods" },
+            },
+        });
+        var ops = MakeOps(enableRow: (name, _) =>
+            name == "B" ? throw new IOException("name taken")
+            : name == "C" ? throw new IOException("disk full.")
+            : Task.CompletedTask);
+
+        var result = await VanillaLaunch.RestoreAsync(data, ops);
+
+        Assert.Equal("C: disk full. B: name taken.", result.Error);
+        Assert.DoesNotContain("..", result.Error);
+    }
+
+    [Fact]
+    public void The_failed_row_shape_is_a_key_and_the_code_trims_and_adds_no_period()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !Directory.Exists(Path.Combine(dir.FullName, "src", "ModManager.Core"))) dir = dir.Parent;
+        Assert.NotNull(dir);
+        var cs = File.ReadAllText(Path.Combine(dir!.FullName, "src", "ModManager.Core", "VanillaLaunch.cs"));
+        Assert.Contains("VanillaLaunch_RowFailed", cs);
+        Assert.DoesNotContain("TrimEnd('.')", cs);
+    }
+
+    [Fact]
     public async Task Step_aside_stashes_only_the_rows_that_moved()
     {
         var data = DataDir();

@@ -1101,7 +1101,7 @@ public sealed partial class SettingsDialog : ContentDialog
         var what = h.TopLevelNames.Count == 0
             ? Loc.Get("Settings_LeftoverEmpty")
             : h.TopLevelNames.Count > 4
-                ? Loc.Format("Settings_LeftoverNamesAndMore", names, h.TopLevelNames.Count - 4)
+                ? Loc.Plural("Settings_LeftoverNamesAndMore", h.TopLevelNames.Count - 4, names)
                 : names;
         return Loc.Plural("Settings_LeftoverDetail", h.FileCount, Human(h.Bytes), what);
     }

@@ -25,6 +25,9 @@ public class LibraryEnglishPinsTests
         return string.Format(CultureInfo.InvariantCulture, value, [n, .. args]);
     }
 
+    private static string Get(string key, params object[] args)
+        => string.Format(CultureInfo.InvariantCulture, English()[key], args);
+
     public static IEnumerable<object[]> Counts() => [[0], [1], [2], [21]];
 
     [Theory, MemberData(nameof(Counts))]
@@ -63,7 +66,7 @@ public class LibraryEnglishPinsTests
         const string sentence = "Reforged launches through the Xbox app.";
         var names = "A, B";
         var expected = n == 1 ? $"626 corrected 1 game: {sentence}" : $"626 corrected {n} games: {names}.";
-        Assert.Equal(expected, Plural("Library_CheckFixed", n, n == 1 ? sentence : names));
+        Assert.Equal(expected, n == 1 ? Get("Library_CheckFixedSingle", sentence) : Plural("Library_CheckFixed", n, names));
     }
 
     [Theory, MemberData(nameof(Counts))]

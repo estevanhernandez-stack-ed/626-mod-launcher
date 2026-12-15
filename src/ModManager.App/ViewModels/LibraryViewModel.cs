@@ -388,8 +388,8 @@ public sealed partial class LibraryViewModel : ObservableObject
         {
             var fixes = _check.LatestResult.QuietApplied;
             if (fixes.Count == 0) return "";
-            return Loc.Plural("Library_CheckFixed", fixes.Count,
-                fixes.Count == 1 ? QuietSentence(fixes[0]) : CoreText.List(fixes.Select(f => f.GameName), ListKind.Plain));
+            if (fixes.Count == 1) return Loc.Format("Library_CheckFixedSingle", QuietSentence(fixes[0]));
+            return Loc.Plural("Library_CheckFixed", fixes.Count, CoreText.List(fixes.Select(f => f.GameName), ListKind.Plain));
         }
     }
 

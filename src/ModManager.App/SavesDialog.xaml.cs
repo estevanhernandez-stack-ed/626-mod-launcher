@@ -1052,7 +1052,7 @@ public sealed partial class SavesDialog : ContentDialog
         if (missing.Count > Shown)
             list.Children.Add(new TextBlock
             {
-                Text = Loc.Format("Saves_AndMore", missing.Count - Shown),
+                Text = Loc.Plural("Saves_AndMore", missing.Count - Shown),
                 Foreground = (Microsoft.UI.Xaml.Media.Brush)res["ThemeInkDim"], // not-prose: theme brush key
             });
 

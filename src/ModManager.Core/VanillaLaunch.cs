@@ -149,13 +149,13 @@ public static class VanillaLaunch
 
         // Rows one at a time: one refusal (a held copy colliding with a fresh install) must not strand every row
         // after it. The stash keeps only the rows that didn't come back, so a retry finishes exactly those.
-        var failed = new List<(StashedModRow Row, string Error)>();
+        var failed = new List<(StashedModRow Row, Exception Error)>();
         // Last off, first on: each turn-off records its plugin's anchor against the file as it was then, so
         // the file is rebuilt in the reverse of the order it was taken apart (W, A, B, not W, B, A).
         foreach (var r in Enumerable.Reverse(stash.ModRows))
         {
             try { await ops.EnableModRow(r.Name, r.Location); }
-            catch (Exception ex) { failed.Add((r, ex.Message)); }
+            catch (Exception ex) { failed.Add((r, ex)); }
         }
         if (failed.Count > 0)
         {
@@ -167,7 +167,7 @@ public static class VanillaLaunch
                 ModRows = stash.ModRows.Where(r => failed.Any(f => ReferenceEquals(f.Row, r))).ToList(),
             });
             return new VanillaLaunchResult(false,
-                CoreText.Sentences([.. failed.Select(f => $"{f.Row.Name}: {f.Error.Trim().TrimEnd('.')}.")]));
+                CoreText.Sentences([.. failed.Select(f => CoreText.Format("VanillaLaunch_RowFailed", f.Row.Name, CoreTextArg.MessageOf(f.Error, trimPeriod: true)))]));
         }
 
         VanillaStashStore.Clear(dataDir);

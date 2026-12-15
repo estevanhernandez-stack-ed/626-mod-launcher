@@ -42,6 +42,9 @@ public class LastFragmentsPinsTests
         ["Engine_Reason_PathOutsideDataFolder"], ["Engine_Reason_CopyMissing"], ["Engine_Reason_CopyDamaged"],
         ["Engine_Reason_CouldntPutBack"], ["Engine_Reason_AlreadyOnDifferentCopy"], ["Engine_Reason_DifferentCopy"],
         ["Engine_Reason_BanRiskLeftOff"], ["Engine_Reason_SomeFilesDidntComeBack"], ["Engine_Reason_DidntComeBackOn"],
+        // The Plugins.txt reasons fill the same slot. PluginsTxtError ends in a foreign message and is left out.
+        ["Engine_Reason_PluginsTxtCopyMissing"], ["Engine_Reason_PluginsTxtNotSupported"], ["Engine_Reason_PluginsTxtMismatch"],
+        ["Engine_Reason_PluginsTxtNoAdd"],
     ];
 
     [Theory, MemberData(nameof(ReasonKeys))]

@@ -142,8 +142,35 @@ public class PluralFamilyPinsTests
     [Fact]
     public void The_library_check_sentence_ends_in_one_period_in_both_forms()
     {
-        Assert.Equal("626 corrected 1 game: Elden Ring launches through the Xbox app.", A("Library_CheckFixed", 1, "Elden Ring launches through the Xbox app."));
-        Assert.Equal("626 corrected 2 games: A and B.", A("Library_CheckFixed", 2, "A and B"));
+        Assert.Equal("626 corrected 1 game: Elden Ring launches through the Xbox app.", string.Format(CultureInfo.InvariantCulture, AppEnglish()["Library_CheckFixedSingle"], "Elden Ring launches through the Xbox app."));
+        Assert.Equal("626 corrected 3 games: A, B and C.", A("Library_CheckFixed", 3, "A, B and C"));
+    }
+
+    /// <summary>The plural family always takes a list, so each of its forms ends the sentence itself: a language whose "one"
+    /// category holds 21 (Russian) gets a list with its period, not a bare list.</summary>
+    [Fact]
+    public void The_library_check_plural_family_always_takes_a_list_and_ends_in_one_period()
+    {
+        var table = AppEnglish();
+        foreach (var form in new[] { "one", "other" })
+        {
+            var s = string.Format(CultureInfo.InvariantCulture, table[$"Library_CheckFixed_{form}"], 21, "A, B and C");
+            Assert.EndsWith("A, B and C.", s);
+            Assert.DoesNotContain("..", s);
+        }
+        var source = File.ReadAllText(Path.Combine(Root(), "src", "ModManager.App", "ViewModels", "LibraryViewModel.cs"));
+        Assert.Contains("Library_CheckFixedSingle", source);
+        Assert.DoesNotContain("fixes.Count == 1 ? QuietSentence", source);
+    }
+
+    /// <summary>Three count keys that held a bare number with no family. The count is {0}; the English reads as it did,
+    /// and "And N more." is a whole sentence now, not a lowercase tail.</summary>
+    [Theory, MemberData(nameof(Counts))]
+    public void The_and_more_tails_are_families_with_the_count_first(int n)
+    {
+        Assert.Equal($"A, B, C, D, and {n} more", A("Settings_LeftoverNamesAndMore", n, "A, B, C, D"));
+        Assert.Equal($"And {n} more.", A("Saves_AndMore", n));
+        Assert.Equal($"{n} skipped: elden-ring \u2014 the game is running.", C("ProfileRestore_Skipped", n, $"elden-ring \u2014 the game is running"));
     }
 
     // ---- Core ----

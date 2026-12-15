@@ -87,7 +87,7 @@ public class SettingsTextTests
         var mb = 12.5 * MiB;
         Assert.Equal($"{gb / GiB:F1} GB", string.Format(CultureInfo.InvariantCulture, English()["Settings_SizeGBOneDecimal"], gb / GiB));
         Assert.Equal($"{mb / MiB:F0} MB", string.Format(CultureInfo.InvariantCulture, English()["Settings_SizeMBWhole"], mb / MiB));
-        Assert.Equal($", and {7 - 4} more", string.Format(CultureInfo.InvariantCulture, English()["Settings_LeftoverNamesAndMore"], "", 7 - 4));
+        Assert.Equal($", and {7 - 4} more", string.Format(CultureInfo.InvariantCulture, English()["Settings_LeftoverNamesAndMore_other"], 7 - 4, ""));
     }
 
     [Fact]

@@ -1212,7 +1212,7 @@ public class RestoreEnglishPinsTests : IDisposable
         PluginsTxtFile.BeforeWriteForTests = _ => { if (++writes == 2) throw new IOException("injected: disk full"); };
         try
         {
-            Assert.Equal("Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since (injected: disk full)",
+            Assert.Equal("Plugins.txt: the captured list is back, but 626 couldn't add the plugins turned on since (injected: disk full).",
                 RestorePointEngine.RestorePluginsTxt(ga, dir, c));
         }
         finally { PluginsTxtFile.BeforeWriteForTests = null; }

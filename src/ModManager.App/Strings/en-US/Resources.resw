@@ -151,7 +151,8 @@
   <data name="Settings_LeftoverInsideItself" xml:space="preserve"><value>That destination is inside the folder being copied.</value></data>
   <data name="Settings_LeftoverKeepIt" xml:space="preserve"><value>Keep it</value></data>
   <data name="Settings_LeftoverKeepName" xml:space="preserve"><value>Keep {0}</value></data>
-  <data name="Settings_LeftoverNamesAndMore" xml:space="preserve"><value>{0}, and {1} more</value></data>
+  <data name="Settings_LeftoverNamesAndMore_one" xml:space="preserve"><value>{1}, and {0} more</value></data>
+  <data name="Settings_LeftoverNamesAndMore_other" xml:space="preserve"><value>{1}, and {0} more</value></data>
   <data name="Settings_LeftoverNotLeftOver" xml:space="preserve"><value>{0} isn't left over any more — nothing was removed.</value></data>
   <data name="Settings_LeftoverOpenFailed" xml:space="preserve"><value>Could not open {0}</value></data>
   <data name="Settings_LeftoverReadFailed" xml:space="preserve"><value>Could not read {0}</value></data>
@@ -1102,7 +1103,8 @@
   <data name="Library_UpdatesEntryTip_other" xml:space="preserve"><value>{0} mods across your library have newer versions. Open the list to see which.</value></data>
   <data name="Library_CheckNotice_one" xml:space="preserve"><value>626 found {0} thing to fix in your library.</value></data>
   <data name="Library_CheckNotice_other" xml:space="preserve"><value>626 found {0} things to fix in your library.</value></data>
-  <data name="Library_CheckFixed_one" xml:space="preserve"><value>626 corrected {0} game: {1}</value></data>
+  <data name="Library_CheckFixedSingle" xml:space="preserve"><value>626 corrected 1 game: {0}</value></data>
+  <data name="Library_CheckFixed_one" xml:space="preserve"><value>626 corrected {0} game: {1}.</value></data>
   <data name="Library_CheckFixed_other" xml:space="preserve"><value>626 corrected {0} games: {1}.</value></data>
   <data name="Library_QuietStoreMismatch" xml:space="preserve"><value>{0} launches through the Xbox app.</value></data>
   <data name="Library_QuietManifestRelink" xml:space="preserve"><value>{0} is linked to its current game definition.</value></data>
@@ -1808,8 +1810,11 @@
   <data name="Saves_ModsNotInstalled_other" xml:space="preserve">
     <value>{0} are not installed here - the save will still load, but parts of it may not behave until you add them.</value>
   </data>
-  <data name="Saves_AndMore" xml:space="preserve">
-    <value>and {0} more.</value>
+  <data name="Saves_AndMore_one" xml:space="preserve">
+    <value>And {0} more.</value>
+  </data>
+  <data name="Saves_AndMore_other" xml:space="preserve">
+    <value>And {0} more.</value>
   </data>
   <data name="Saves_GetOnNexus" xml:space="preserve">
     <value>Get {0} on Nexus</value>

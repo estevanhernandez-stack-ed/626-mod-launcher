@@ -85,7 +85,7 @@ public sealed record RestoreResult
                 head = CoreText.Sentences(head, CoreText.Plural("ProfileRestore_Relocated", moved));
 
             if (Skipped.Count == 0) return head;
-            return CoreText.Sentences(head, CoreText.Format("ProfileRestore_Skipped", Skipped.Count,
+            return CoreText.Sentences(head, CoreText.Plural("ProfileRestore_Skipped", Skipped.Count,
                 CoreText.List(Skipped.Select(s => CoreText.Format("ProfileRestore_SkippedItem", s.GameId, s.Skipped)), ListKind.Clauses)));
         }
     }
