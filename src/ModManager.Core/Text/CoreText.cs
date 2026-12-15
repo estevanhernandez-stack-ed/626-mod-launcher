@@ -98,7 +98,9 @@ public static class CoreText
 
     private static string ComposeList(IEnumerable<string> items, ListKind kind, Func<string, object?[], string> format)
     {
+        ArgumentNullException.ThrowIfNull(items);
         var list = items.ToList();
+        if (list.Contains(null!)) throw new ArgumentException("A list item is null.", nameof(items)); // not-prose
         if (list.Count == 0) return "";
         if (list.Count == 1) return list[0];
         var (two, start, middle, end) = kind switch
@@ -115,11 +117,11 @@ public static class CoreText
 
     /// <summary>Whole sentences joined in the reader's language; empty parts are skipped.</summary>
     public static string Sentences(params string[] parts)
-        => parts.Where(p => p.Length > 0).Aggregate("", (a, b) => a.Length == 0 ? b : Format("Sentence_Join", a, b));
+        => parts.Where(p => !string.IsNullOrEmpty(p)).Aggregate("", (a, b) => a.Length == 0 ? b : Format("Sentence_Join", a, b));
 
     /// <summary>The same join in English, whatever the culture: for logs and disk.</summary>
     public static string SentencesInvariant(params string[] parts)
-        => parts.Where(p => p.Length > 0).Aggregate("", (a, b) => a.Length == 0 ? b : FormatInvariant("Sentence_Join", a, b));
+        => parts.Where(p => !string.IsNullOrEmpty(p)).Aggregate("", (a, b) => a.Length == 0 ? b : FormatInvariant("Sentence_Join", a, b));
 
     /// <summary>Tests only: read from <paramref name="table"/> on this async flow until disposed.</summary>
     internal static IDisposable UseTable(ITextTable table)
