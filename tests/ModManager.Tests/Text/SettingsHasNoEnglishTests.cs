@@ -47,6 +47,7 @@ public class SettingsHasNoEnglishTests
         ["LibraryView", 0],
         ["GameSetupDialog", 0],
         ["AddGameDialog", 0],
+        ["SavesDialog", 0],
     ];
 
     [Theory, MemberData(nameof(Surfaces))]

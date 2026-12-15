@@ -1,2 +1,1 @@
 src/ModManager.App/MainWindow.xaml	76
-src/ModManager.App/SavesDialog.xaml	43

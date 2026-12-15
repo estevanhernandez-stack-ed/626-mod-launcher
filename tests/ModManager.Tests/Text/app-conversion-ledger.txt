@@ -742,3 +742,173 @@ AddGame_CheckPass	OK {c.Label}
 AddGame_CheckWarn	! {c.Label}
 AddGame_Add	Add
 AddGame_Adding	Adding: {names}
+# src/ModManager.App/SavesDialog.xaml
+SavesDialog.CloseButtonText	Close
+SavesDialog.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Save snapshots
+SavesSAVESSNAPSHOTGUARDED.Text	SAVES // SNAPSHOT-GUARDED
+SavesSaveSnapshots.Text	Save snapshots
+SavesFolderBox.Header	Save folder
+SavesFolderBox.PlaceholderText	Set the game's save folder to enable snapshots
+OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Open save folder
+OpenSaveFolderButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Open save folder in Explorer
+ChangeSaveFolderButton.Content	Change…
+SavesSaveOfferAskAgain.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Offer again
+SavesSaveOfferAskAgain.Content	Offer again
+SnapshotLabelBox.Header	Label (optional)
+SnapshotLabelBox.PlaceholderText	e.g. before raid
+BackupNowButton.Content	Back up now
+SaveBundleExportButton.Content	Move to another PC…
+SaveBundleExportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pack this save, and the list of mods it was made with, into one file
+SaveBundleImportButton.Content	Bring a save in…
+SaveBundleImportButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Restore a save packed on another machine
+AutoBackupCheck.Content	Auto-backup before launch
+AutoBackupCheck.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Snapshot the save automatically each time you press Play (older auto snapshots are pruned; your named backups are kept).
+SavesKeep.Text	keep
+KeepCountBox.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Snapshots to keep
+KeepCountBox.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	How many auto snapshots to keep before pruning the oldest. Your named backups are never pruned.
+SavesSaveFilesHeading.Text	Save files
+SaveFileList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Save files
+SavesCloneTo.Content	Clone to…
+SavesCloneTo.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Copy this save to another type — safe, never overwrites
+SavesWorldsHeading.Text	Worlds
+WorldList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Worlds
+SavesRename.Content	Rename
+SavesDuplicate.Content	Duplicate
+SavesDuplicate.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Copy this world so you can experiment on the copy
+SavesShare.Content	Share…
+SavesShare.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Pack this world without your character, to give to someone else
+SavesBackUp.Content	Back up
+SavesBackUp.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Snapshot just this world
+SavesRestore.Content	Restore…
+SavesRestore.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Put this world back from one of its own snapshots
+SavesCharacters.Text	Characters
+CharacterList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Characters
+SavesMADEWITHMODS.Text	MADE WITH MODS
+SavesEdit.Content	Edit
+SavesEdit.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Edit stats, runes, name — snapshots before applying
+SavesCharactersEmpty.Text	No editable characters here. If the folder is right, this game's save format isn't itemized yet.
+SavesInstalledSaveMods.Text	Installed save mods
+SaveModList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Installed save mods
+SavesReset.Content	Reset
+SavesReset.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Re-install from the kept source zip — snapshots first
+SavesRemoveSaveMod.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Remove from the save tree — snapshots first
+SavesSaveModEmpty.Text	No save mods installed. Drop a world zip to install.
+SavesSnapshots.Text	Snapshots
+SavesRestoreTakesA.Text	Restore takes a snapshot of your current save first, labeled 'before-restore'.
+SnapshotList.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Snapshots
+SavesRestoreOneType.Content	Restore one type
+SavesRestoreOneType.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Restore just one save type from this snapshot
+SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name	Delete snapshot
+SavesDeleteSnapshot.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip	Delete snapshot
+SavesEmptyText.Text	No snapshots yet. Hit Back up now to make one.
+SavesRestoreSnapshot.Content	Restore
+# src/ModManager.App/SavesDialog.xaml.cs
+Saves_WhyNotInGameOwnSave	Palworld has re-saved this world since it was last named, and its own copy of the name is no longer in a form the launcher can change. It still shows correctly in-game. The name you type here is the launcher's.
+Saves_WhyNotInGameHosted	This world has no save of its own - it is hosted on someone else's machine. The name you type here is the launcher's, and Palworld will not see it.
+Saves_ShareWorldName	Share world {Id}
+Saves_RenameWorldName	Rename world {Id}
+Saves_DuplicateWorldName	Duplicate world {Id}
+Saves_BackUpWorldName	Back up world {Id}
+Saves_RestoreWorldName	Restore world {Id}
+Saves_CloneName	Clone {Name} to another type
+Saves_ResetName	Reset {ButtonSubject}
+Saves_RemoveName	Remove {ButtonSubject}
+Saves_SaveModSubjectWorld	{Title} (world {WorldTag})
+Saves_EditName	Edit {Headline}
+Saves_SaveFolderReady	Save folder ready.
+Saves_Unlabeled	(unlabeled)
+Saves_SnapshotAuto	auto · {label}
+Saves_SnapshotDetail	{s.TakenUtc.ToLocalTime():g}  ·  {Human(s.SizeBytes)}
+Saves_LabelsOr	{a} or {b}
+Saves_SaveOfferDismissed	626 won't offer to copy a save over when your {labels} save is empty. You said not to ask.
+Saves_OfferAgain	626 will offer again the next time a save you launch is empty.
+Saves_FileCount_one	{count} file
+Saves_FileCount_other	{count} files
+Saves_ModCount_one	{count} mod
+Saves_ModCount_other	{count} mods
+Saves_WorldDetail	Last played {w.LastWriteUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {files}  ·  {w.Name}
+Saves_CloneReplace	Replace {t.TypeLabel} (snapshots first)
+Saves_CloneTo	Clone to {t.TypeLabel}
+Saves_NoOtherTypes	No other save types
+Saves_SetFolderFirst	Set a save folder first.
+Saves_SnapshottedReplaced	Snapshotted, then replaced → {created}.
+Saves_Cloned	Cloned {name} → {created}. Your original is untouched.
+Saves_SaveModDetail	{e.InstalledUtc.ToLocalTime():g}  ·  world {Short(e.Guid)}  ·  {System.IO.Path.GetFileName(e.SourceZip)}
+Saves_NoCharacters	No saved characters found in this folder.
+Saves_ReadFromMetadata	Read from the game's own save metadata. Nothing here is written.
+Saves_CharacterHeadline	{slot.Name}  ·  {st.Label}
+Saves_CharacterDetail	Lv {slot.Level}  ·  {slot.Runes:N0} runes  ·  {slot.Class}
+Saves_ReadFailed	Couldn't read {fileName} — {ex.Message}
+Saves_ReadNone	Couldn't read any saves — first error: {firstReadError}
+Saves_ScannedNoSlots	Scanned {filesScanned} save file(s) — no editable character slots found. Slots are skipped when the MD5 doesn't match or every stat is zero.
+Saves_CharactersNotItemized	No editable characters here. If the folder is right, this game's save format isn't itemized yet.
+Saves_ReadError	Save read error: {firstReadError}
+Saves_EditorCredit	Save format support based on community reverse-engineering — see Settings → About for credits.
+Saves_PromptFailed	Couldn't open the anti-cheat prompt — {ex.Message}. Nothing was written.
+Saves_NothingWritten	Nothing was written.
+Saves_EditorOpenFailed	Couldn't open the editor — {ex.Message}
+Saves_NameLength	Name must be 1–16 characters. Edit was NOT applied.
+Saves_Edited	Edited \"{slot.Name}\" → \"{edit.Name}\". Snapshot taken: {snap.Label}.
+Saves_ZipGone	{row.Entry.Name} can't be reset: the zip it was installed from is gone. Nothing was changed.
+Saves_SaveModReset	Reset {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}
+Saves_SaveModRemoved	Removed {row.Entry.Name}. {SaveModSnapshotNote(row.Entry.Guid)}
+Saves_SnapshottedFirst	Previous state snapshotted first.
+Saves_GameHoldsWorld	The game also holds this world ({held}); if the reset doesn't show in-game, delete the world in-game too.
+Saves_RestoringOff	Restoring is off for this game
+Saves_RestoreOnly	Restore only {t.Label}
+Saves_NoTypedSaves	No typed saves in this snapshot
+Saves_RestoredType	Restored that save type. Your previous state was snapshotted first.
+Saves_SnapshotSaved	Snapshot saved: {snap.FileName}
+Saves_RestoreConfirmTitle	Replace your saves with this snapshot?
+Saves_RestoreConfirmHead	Everything in the save folder is replaced - {DescribeSaveFolder()}.
+Saves_RestoreConfirmBody	Your current saves are snapshotted as 'before-restore' first, so this is undoable.
+Saves_Replace	Replace
+Saves_Restored	Restored. Your previous save was snapshotted as 'before-restore' first.
+Saves_Cancel	Cancel
+Saves_EmptySaveFolder	an empty save folder
+Saves_BundleTypeName	626 save bundle
+Saves_Packing	Packing…
+Saves_SignInLeftOut_one	{manifest.Excluded.Count} sign-in file was left out - those are account tokens, not save data.
+Saves_SignInLeftOut_other	{manifest.Excluded.Count} sign-in files were left out - those are account tokens, not save data.
+Saves_Packed	Packed {files} ({Human(manifest.Bytes)}) and {mods}.
+Saves_NotABundle	That file is not a save bundle. Nothing was changed.
+Saves_ImportTitle	Replace this game's saves?
+Saves_ImportDetail	{files} ({Human(manifest.Bytes)}). Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.
+Saves_ImportDetailPacked	{files} ({Human(manifest.Bytes)}), packed {made.ToLocalTime():yyyy-MM-dd HH:mm}. Everything in your save folder is replaced, and your current save is snapshotted as 'before-restore' first.
+Saves_ReplaceMySaves	Replace my saves
+Saves_CloseFirstOverwrite	Close {_game.GameName} first - it would overwrite this on exit.
+Saves_BroughtIn	Save brought in. Your previous save was snapshotted as 'before-restore' first.
+Saves_ModsAllInstalled	Built with {mods}, and you have all of them.
+Saves_ModsBuiltWith	Built with {mods}.
+Saves_ModsNotInstalled_one	{missing.Count} is not installed here - the save will still load, but parts of it may not behave until you add them.
+Saves_ModsNotInstalled_other	{missing.Count} are not installed here - the save will still load, but parts of it may not behave until you add them.
+Saves_AndMore	and {missing.Count - Shown} more.
+Saves_GetOnNexus	Get {mod.Name} on Nexus
+Saves_SharePacked	Packed {row.Title} to share - {files} ({Human(manifest.Bytes)}). Your character was left out ({dropped}), so whoever loads this starts in your world as themselves.
+Saves_NameThisWorld	Name this world
+Saves_RenamePlaceholder	e.g. Ridgeline Base
+Saves_Save	Save
+Saves_RenameBlurb	This is the name Palworld shows. The save keeps it in a fixed space, so a new one has to fit - and Palworld's own settings screen will not let you change it at all. A name that fills the space exactly is the one that stays changeable.
+Saves_BudgetUsed	{used} of {budgetBytes} bytes
+Saves_BudgetOver	{used} of {budgetBytes} bytes - too long for the save
+Saves_ClosePalworldRename	Close Palworld first - it holds the world open and would undo this on exit.
+Saves_Renamed	Renamed to \"{name}\". Palworld shows this too.
+Saves_Named	Named it \"{name}\" here. Palworld will not see this one.
+Saves_CopyOf	Copy of {row.Title}
+Saves_Duplicate	Duplicate
+Saves_DuplicateTitle	Duplicate {row.Title}
+Saves_DuplicateBlurb	The copy is a whole separate world you can play or wreck without touching this one. Give it a different name now - Palworld shows both, and two worlds under one name is how people delete the wrong thing.
+Saves_DuplicateBlurbHosted	The copy is a separate world. {row.WhyNotInGame}
+Saves_ClosePalworldDuplicate	Close Palworld first - it would undo the new world on exit.
+Saves_Duplicated	Duplicated. \"{name}\" is a separate world now - {row.Title} is untouched.
+Saves_BackedUp	Backed up {row.Title} — {Human(snap.SizeBytes)}.
+Saves_ReplaceWorldTitle	Replace {row.Title}?
+Saves_ReplaceWorldBody	Everything in this world is replaced. Your other worlds are not touched, and this world is snapshotted as 'before-restore' first.
+Saves_WorldSnapshotLabeled	{snap.TakenUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {snap.Label}  ·  {Human(snap.SizeBytes)}
+Saves_WorldSnapshot	{snap.TakenUtc.ToLocalTime():yyyy-MM-dd HH:mm}  ·  {Human(snap.SizeBytes)}
+Saves_WorldRestored	Restored {row.Title}. Its previous state was snapshotted as 'before-restore' first.
+Saves_DeleteConfirmTitle	Delete this snapshot?
+Saves_DeleteConfirmHead	{row.Title}  -  {row.Detail}
+Saves_DeleteConfirmBody	This one is gone for good; snapshots are the only copy the launcher keeps.
+Saves_DeleteIt	Delete it
+Saves_Deleted	Deleted {row.Snap.FileName}.
