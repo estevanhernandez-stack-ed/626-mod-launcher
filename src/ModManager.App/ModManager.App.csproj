@@ -198,19 +198,24 @@
   </Target>
 
   <!-- The UI languages 626 ships. Must equal UiLanguage.Shipped (Core) and the Resource list in Package.appxmanifest;
-       ShippedLanguagesAgreeTests pins all three. A language is added to all three only with its translation. -->
+       ShippedLanguagesAgreeTests pins all three. A language is added to all three only with its translation.
+       Mui names the folder WinUI keeps its own control text in, which TrimWinUiLanguages keeps. It is not always the
+       tag: WinUI's Simplified Chinese folder is zh-CN (L8). -->
   <ItemGroup>
-    <ShippedUiLanguage Include="en-US" />
+    <ShippedUiLanguage Include="en-US" Mui="en-US" />
+    <ShippedUiLanguage Include="de-DE" Mui="de-DE" />
+    <ShippedUiLanguage Include="ru-RU" Mui="ru-RU" />
+    <ShippedUiLanguage Include="zh-Hans" Mui="zh-CN" />
   </ItemGroup>
 
   <!--
     Trim WinUI localization. The Windows App SDK ships .mui resource folders for ~85 languages
     (de-DE, ja-JP, ...), each ~44 KB, which is where the 88-folder sprawl comes from. The trim keeps
-    the .mui folders of every shipped UI language (L1 trap 4) and removes the rest.
+    the .mui folders of every shipped UI language (L1 trap 4), by each one's Mui folder name, and removes the rest.
   -->
   <Target Name="TrimWinUiLanguages" AfterTargets="Publish">
     <PropertyGroup>
-      <_MuiKeep>@(ShippedUiLanguage-&gt;'$(PublishDir)%(Identity)\**\*.mui')</_MuiKeep>
+      <_MuiKeep>@(ShippedUiLanguage-&gt;'$(PublishDir)%(Mui)\**\*.mui')</_MuiKeep>
     </PropertyGroup>
     <ItemGroup>
       <_MuiFile Include="$(PublishDir)**\*.mui" Exclude="$(_MuiKeep)" />

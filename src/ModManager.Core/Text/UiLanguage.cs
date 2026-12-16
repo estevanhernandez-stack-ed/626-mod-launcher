@@ -13,7 +13,13 @@ public static class UiLanguage
 
     /// <summary>The languages the App has a full table for. Must equal the manifest's Resource list and the
     /// csproj's ShippedUiLanguage items (ShippedLanguagesAgreeTests). Widened only with a translation (L6/L8).</summary>
-    public static readonly IReadOnlyList<string> Shipped = [Fallback];
+    public static readonly IReadOnlyList<string> Shipped = new[] { Fallback, "de-DE", "ru-RU", "zh-Hans" };
+
+    /// <summary>The folder name WinUI keeps its own control text under for <paramref name="tag"/>, which Windows' MUI
+    /// loader is asked for (L8). Mostly the tag itself; WinUI's Simplified Chinese is zh-CN. The csproj's
+    /// ShippedUiLanguage Mui names must agree (ShippedLanguagesAgreeTests).</summary>
+    public static string WinUiFolder(string tag)
+        => tag.Equals("zh-Hans", StringComparison.OrdinalIgnoreCase) ? "zh-CN" : tag;
 
     // A BCP-47 tag is short. Anything longer is not one, and ICU need not be asked.
     private const int MaxTagLength = 85;

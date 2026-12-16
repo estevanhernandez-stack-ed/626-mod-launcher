@@ -61,7 +61,7 @@ public static class Program
         {
 #if DEBUG
             // L7: the layout harness picks the culture without reading or writing app-settings.json, and
-            // past UiLanguage.Shipped, which still holds only en-US. Release builds never read the variable.
+            // past UiLanguage.Shipped. Release builds never read the variable.
             if (ModManager.Core.Text.UiLanguage.ParseOverride(Environment.GetEnvironmentVariable("MMB_UI_LANGUAGE")) is { } forced)
             {
                 ModManager.App.Services.LanguageApply.Apply(forced);
