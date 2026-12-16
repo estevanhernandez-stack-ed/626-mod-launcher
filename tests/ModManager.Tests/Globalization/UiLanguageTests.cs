@@ -54,8 +54,16 @@ public class UiLanguageTests
         => Assert.Equal("en-US", UiLanguage.Resolve("fr-FR", ["ja-JP", "xx-YY"], Wave));
 
     [Fact]
-    public void The_shipped_list_is_English_only_in_L3()
-        => Assert.Equal(["en-US"], UiLanguage.Shipped);
+    public void The_shipped_list_is_English_German_Russian_and_Simplified_Chinese()
+        => Assert.Equal(["en-US", "de-DE", "ru-RU", "zh-Hans"], UiLanguage.Shipped);
+
+    [Theory]
+    [InlineData("en-US", "en-US")]
+    [InlineData("de-DE", "de-DE")]
+    [InlineData("ru-RU", "ru-RU")]
+    [InlineData("zh-Hans", "zh-CN")]
+    public void WinUI_reads_each_language_from_its_own_folder_name(string tag, string folder)
+        => Assert.Equal(folder, UiLanguage.WinUiFolder(tag));
 
     [Fact]
     public void Every_shipped_language_uses_the_Gregorian_calendar()

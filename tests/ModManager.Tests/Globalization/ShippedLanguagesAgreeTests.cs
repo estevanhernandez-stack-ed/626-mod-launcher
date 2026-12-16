@@ -37,4 +37,29 @@ public class ShippedLanguagesAgreeTests
         Assert.True(shipped.SetEquals(manifest), "Package.appxmanifest Resource list differs from UiLanguage.Shipped: " + string.Join(",", manifest));
         Assert.True(shipped.SetEquals(trim), "csproj ShippedUiLanguage items differ from UiLanguage.Shipped: " + string.Join(",", trim));
     }
+
+    // L8: WinUI names its Simplified Chinese folder zh-CN. A trim that kept folders by the shipped tag dropped it, and
+    // WinUI's own control text (a text box's context menu, the date picker) fell back to English under Chinese. The
+    // trim and the App's MUI preference both read the same name.
+    [Fact]
+    public void Each_shipped_language_keeps_the_WinUI_folder_it_reads()
+    {
+        var items = XDocument.Load(Path.Combine(RepoRoot(), "src", "ModManager.App", "ModManager.App.csproj"))
+            .Descendants().Where(e => e.Name.LocalName == "ShippedUiLanguage")
+            .ToDictionary(e => (string?)e.Attribute("Include") ?? "", e => (string?)e.Attribute("Mui") ?? "");
+
+        foreach (var tag in UiLanguage.Shipped)
+        {
+            Assert.True(items.TryGetValue(tag, out var mui), tag + " has no ShippedUiLanguage item");
+            Assert.Equal(UiLanguage.WinUiFolder(tag), mui);
+        }
+    }
+
+    [Fact]
+    public void A_language_ships_exactly_when_the_App_has_its_table()
+    {
+        var tables = Directory.GetDirectories(Path.Combine(RepoRoot(), "src", "ModManager.App", "Strings"))
+            .Select(Path.GetFileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        Assert.True(tables.SetEquals(UiLanguage.Shipped), "App tables: " + string.Join(",", tables));
+    }
 }
