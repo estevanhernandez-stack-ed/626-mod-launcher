@@ -412,6 +412,19 @@ public sealed partial class LibraryViewModel : ObservableObject, IDisposable
 
     public bool CheckRunEnabled => !_checkRunning;
 
+    /// <summary>The home's filters, for a language switch to carry (L8a).</summary>
+    internal (string Search, string? Source, EngineTier? Tier, bool BanRiskOnly) Filters()
+        => (SearchText, SourceFilter, TierFilter, BanRiskOnly);
+
+    /// <summary>Put the carried filters back (L8a).</summary>
+    internal void RestoreFilters(string search, string? source, EngineTier? tier, bool banRiskOnly)
+    {
+        SourceFilter = source;
+        TierFilter = tier;
+        BanRiskOnly = banRiskOnly;
+        SearchText = search;
+    }
+
     /// <summary>The check's two lines, for a language switch to carry (L8a).</summary>
     internal (HeldText Message, HeldText Undo) CheckMessages() => (_checkMessage, _checkUndoMessage);
 

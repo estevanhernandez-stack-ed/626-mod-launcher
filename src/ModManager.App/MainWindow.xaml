@@ -791,6 +791,7 @@
             <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.GameRootText, Mode=OneWay}" Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource BodyFontSize}"
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <TextBlock x:Name="AppStatusText" Grid.Column="2" Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}"
+                       AutomationProperties.AutomationId="AppStatusText"
                        AutomationProperties.LiveSetting="Polite"
                        VerticalAlignment="Center" />
         </Grid>

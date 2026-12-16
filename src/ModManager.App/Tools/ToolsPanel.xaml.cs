@@ -22,6 +22,9 @@ public sealed partial class ToolsPanel : UserControl
         InitializeComponent();
     }
 
+    /// <summary>Stop the panel's bindings tracking a retiring window's view model (L8a).</summary>
+    public void StopBindings() => Bindings?.StopTracking();
+
     /// <summary>The active main-window VM. Set by the host (MainWindow) right after the VM is built.
     /// Null until then — bindings on the XAML use <c>x:Bind … Mode=OneWay</c> so empty collections
     /// + collapsed visibility is the harmless default. Notifications for the visibility properties

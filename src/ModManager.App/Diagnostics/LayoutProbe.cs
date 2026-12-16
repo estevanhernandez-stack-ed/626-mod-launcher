@@ -55,8 +55,10 @@ internal static class LayoutProbe
 
     public static void Start(Window window)
     {
+        // A language switch built a new main window: answer from it with the same watcher (L8a).
+        if (_watcher is not null) { _window = window; return; }
         var folder = Environment.GetEnvironmentVariable(FolderVariable);
-        if (string.IsNullOrWhiteSpace(folder) || _watcher is not null) return;
+        if (string.IsNullOrWhiteSpace(folder)) return;
 
         _folder = Path.GetFullPath(folder);
         Directory.CreateDirectory(_folder);

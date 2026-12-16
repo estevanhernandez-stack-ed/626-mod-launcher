@@ -181,6 +181,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// fixed, so a switch drops it rather than showing half of it in the old language.</summary>
     private void SetStatusOver(Func<string> compose, params HeldText?[] parts) => ShowStatus(HeldText.Over(compose, parts));
 
+    /// <summary>Say a carried status line again in this view model's language (L8a). A fixed line is dropped.</summary>
+    internal void CarryStatus(HeldText carried)
+    {
+        if (carried.Recompose() is { } again) ShowStatus(again);
+    }
+
     private void ShowStatus(HeldText held)
     {
         var changed = !string.Equals(_status.Text, held.Text, StringComparison.Ordinal);
@@ -567,6 +573,22 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public void DismissHint(string id) => _hints.Dismiss(id);
     private string? _chipsGameId;
 
+    /// <summary>The strip's per-game choices, for a language switch to carry (L8a).</summary>
+    internal (string? GameId, string? Expanded, IReadOnlyList<string> Dismissed) ChipState()
+        => (_chipsGameId, ExpandedChip?.Id, [.. _dismissedChips]);
+
+    private string? _carriedExpanded;
+
+    /// <summary>Put back the carried dismissals and expansion, only for the game they were made on.</summary>
+    internal void RestoreChips(string? gameId, IReadOnlyList<string> dismissed, string? expanded)
+    {
+        if (gameId is null || !string.Equals(gameId, _ctx?.Game.Id, StringComparison.Ordinal)) return;
+        _chipsGameId = gameId;
+        _dismissedChips.UnionWith(dismissed);
+        _carriedExpanded = expanded;
+        RebuildStateChips();
+    }
+
     /// <summary>The chip whose sentence is showing. Defaults to the most severe one, so the highest-
     /// consequence line reads as a full sentence with no interaction — which is the whole point of
     /// the wave.</summary>
@@ -682,7 +704,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             .ToList();
 
         // Only within the same game does the user's choice of what to read survive a rebuild.
-        var keepExpanded = sameGame ? ExpandedChip?.Id : null;
+        // A carried expansion (a language switch) counts as the user's choice, once, and still yields to a worse chip.
+        var keepExpanded = sameGame ? ExpandedChip?.Id ?? _carriedExpanded : null;
+        _carriedExpanded = null;
         StateChips.Clear();
         foreach (var chip in chips)
             StateChips.Add(new GameStateChipViewModel(chip, SelectChip, id => StateChipActionRequested?.Invoke(id), DismissChip));

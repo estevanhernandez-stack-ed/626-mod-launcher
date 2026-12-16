@@ -17,10 +17,13 @@ public partial class App : Application
 
     public static IHost AppHost { get; private set; } = null!;
 
-    /// <summary>The active main window — set once during <see cref="OnLaunched"/>. Exposed so non-window
-    /// surfaces (e.g. the tools panel) can wire <c>InitializeWithWindow</c> on Win11 pickers without
-    /// walking the visual tree.</summary>
+    /// <summary>The active main window — set during <see cref="OnLaunched"/>, and again by a language switch
+    /// (<see cref="SetMainWindow"/>). Exposed so non-window surfaces (e.g. the tools panel) can wire
+    /// <c>InitializeWithWindow</c> on Win11 pickers without walking the visual tree.</summary>
     public static Window? MainWindow { get; private set; }
+
+    /// <summary>Point at the window a language switch built (L8a).</summary>
+    internal static void SetMainWindow(Window window) => MainWindow = window;
 
     /// <summary>The AppInstance key the tray window holds, so a relaunch can find it (close to tray, B1).</summary>
     public const string InstanceKey = "main";
@@ -166,9 +169,13 @@ public partial class App : Application
         _window.Activate();
 
         // Another launch of the launcher was redirected here (Program.RedirectedToRunningInstance,
-        // close to tray): bring this window back. Raised on a background thread.
-        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated +=
-            (_, _) => shell.DispatcherQueue.TryEnqueue(shell.ShowFromTray);
+        // close to tray): bring the current window back, which after a language switch is not the first one.
+        // Raised on a background thread.
+        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) =>
+        {
+            if (MainWindow is global::ModManager.App.MainWindow current)
+                current.DispatcherQueue.TryEnqueue(current.ShowFromTray);
+        };
 
         // Fire-and-forget update check (debounced 24h, fails silently). Comfort, not load-bearing.
         // Only meaningful when the app was installed via the Velopack Setup.exe — UpdateChecker
@@ -199,22 +206,9 @@ public partial class App : Application
     {
         try
         {
+            // OperationInProgress and MoveExecutor are wired by the main window itself (MainWindow.WireLibraryCheck),
+            // so a language switch hands them to the new window.
             var check = AppHost.Services.GetRequiredService<LibraryCheckService>();
-            check.OperationInProgress = () => shell.ViewModel.IsBusy;
-            // A moved game goes through Game setup's own save (refuses while busy, holds busy through the move,
-            // reloads after), on the UI thread where that view model lives.
-            var repair = AppHost.Services.GetRequiredService<RegistrationRepairService>();
-            check.MoveExecutor = (stored, proposed) =>
-            {
-                var done = new TaskCompletionSource<bool>();
-                if (!shell.DispatcherQueue.TryEnqueue(async () =>
-                    {
-                        try { done.SetResult(await shell.ViewModel.SaveRegistrationAsync(repair, stored, proposed, moveDataDir: true)); }
-                        catch (Exception e) { done.SetException(e); }
-                    }))
-                    done.SetResult(false);
-                return done.Task;
-            };
             shell.DispatcherQueue.TryEnqueue(check.LoadRecent);
             await Task.Delay(TimeSpan.FromSeconds(8)).ConfigureAwait(false);
             await check.RunAsync(forced: false).ConfigureAwait(false);
