@@ -1,4 +1,5 @@
-# 626 Mod Launcher -- the release test gate, run on every PR and every push to master.
+# 626 Mod Launcher -- the release test gate, run on every PR and every push to master: the two
+# test suites, and the App publish the release builds from.
 #
 # release.yml runs these same two suites, but only when a tag is pushed, so a test that breaks on
 # the runner first shows up at release time. v0.24.0 hit exactly that: a test passed on a dev box
@@ -48,3 +49,26 @@ jobs:
 
       - name: Test (Nexus key validate)
         run: dotnet test tests/ModManager.App.NexusValidate.Tests/ModManager.App.NexusValidate.Tests.csproj --configuration Release --logger "console;verbosity=minimal"
+
+  publish:
+    name: App publish (win-x64)
+    # The release builds the App with a self-contained win-x64 publish, which runs analyzers a plain
+    # build does not (CsWinRT's trimming checks). Debug and Release builds passed on 2026-12-15 while
+    # this publish failed on the runner's newer SDK, so the first sign was the release run. Same
+    # command and arguments as scripts/build-velopack-release.ps1; keep the two in step.
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Publish (as the release does)
+        run: dotnet publish src/ModManager.App/ModManager.App.csproj -c Release -r win-x64 -p:Platform=x64 --self-contained true -o dist/publish -p:PublishSingleFile=false -p:DebugType=embedded
