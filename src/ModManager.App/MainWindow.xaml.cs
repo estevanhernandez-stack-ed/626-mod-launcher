@@ -284,13 +284,15 @@ public sealed partial class MainWindow : Window
             ReopenSettings: true);
     }
 
-    /// <summary>Let go of the tray icon and the instance key before the new window is built, so it can claim both.</summary>
+    /// <summary>Let go of the tray icon before the new window is built, so it can put up its own. The relaunch key stays
+    /// with the process: the process is the same across a swap, and WinAppSDK 2.1.3 never lets a process that unregistered
+    /// the key register it again in a way another launch can find (measured, L8a Task 11 Step 8: the other launch's
+    /// FindOrRegisterForKey returns null, so it starts a second 626).</summary>
     internal void ReleaseTray()
     {
         _swapping = true;
         _tray?.Dispose();
         _tray = null;
-        ReleaseInstanceKey();
     }
 
     /// <summary>The new window failed: this one stays, and takes its tray back.</summary>
@@ -391,9 +393,11 @@ public sealed partial class MainWindow : Window
     {
         if (!on)
         {
+            // The key stays registered: a process that unregisters it can never register it again where another launch
+            // finds it (see ReleaseTray). With the setting off, Program starts a new launch normally without asking for
+            // the key, and a redirect that still lands here only brings this window forward.
             _tray?.Dispose();
             _tray = null;
-            ReleaseInstanceKey();
             return;
         }
         if (_tray is not null) return;
@@ -424,9 +428,8 @@ public sealed partial class MainWindow : Window
         catch (Exception ex) { ModManager.App.Services.AppDiagnostics.Log("tray", ex); } // not-prose: log category
     }
 
-    // Let go of the relaunch key, so a launch no longer comes here: when the tray is turned off (this
-    // window will never hide again) and on the way out (a launch redirected to a closing process
-    // would land nowhere).
+    // Let go of the relaunch key on the way out only (a launch redirected to a closing process would land
+    // nowhere). Never while the process lives on: it could not register the key again (see ReleaseTray).
     private static void ReleaseInstanceKey()
     {
         try { Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().UnregisterKey(); }
@@ -1811,8 +1814,14 @@ public sealed partial class MainWindow : Window
         {
             var requested = dialog.RequestedLanguage;
             var previous = dialog.LanguageBefore;
+            // Settings has hidden, so its one-dialog guard is done. Cleared here, not only in the caller's finally, which
+            // may run after the posted switch: a Busy or WriteOnly reopen must not find it still set (review M3).
+            _settingsOpen = false;
             if (!DispatcherQueue.TryEnqueue(() => Services.LanguageSwitch.Run(this, requested, previous)))
+            {
                 Services.AppDiagnostics.Log("language", "the switch could not be posted"); // not-prose: developer diagnostics
+                appSettings.SetLanguage(previous);
+            }
             return;
         }
 

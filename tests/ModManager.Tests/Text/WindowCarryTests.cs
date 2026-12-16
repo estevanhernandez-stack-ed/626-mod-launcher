@@ -134,7 +134,10 @@ public class WindowCarryTests
         Assert.Contains("if (_quitting || _swapping || _tray is not { IsAdded: true }) return;", text);
         var release = Body(text, "internal void ReleaseTray()");
         Assert.Contains("_tray?.Dispose();", release);
-        Assert.Contains("ReleaseInstanceKey();", release);
+        // The process keeps the relaunch key across a swap: WinAppSDK 2.1.3 never lets a process that unregistered the
+        // key register it again in a way another launch can find (measured, Task 11 Step 8).
+        Assert.DoesNotContain("ReleaseInstanceKey", release);
+        Assert.DoesNotContain("UnregisterKey", Body(text, "private void ApplyCloseToTray(bool on)"));
         var reclaim = Body(text, "internal void ReclaimTray()");
         Assert.Contains("ApplyCloseToTray(", reclaim);
         // A failed new window may have pointed the library check at its disposed view model (review M1).

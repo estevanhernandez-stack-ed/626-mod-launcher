@@ -88,7 +88,7 @@ function Stop-Started([System.Diagnostics.Process]$P, [int]$WaitMs = 30000) {
     } catch { Write-Host "Close on pid $($P.Id) failed: $($_.Exception.Message)" }
     if (-not $P.WaitForExit($WaitMs)) {
         Write-Host "The App this script started (pid $($P.Id)) did not exit after Close; stopping that process id."
-        Stop-Process -Id $P.Id -Force
+        Stop-Process -Id $P.Id -Force -ErrorAction SilentlyContinue
         [void]$P.WaitForExit(10000)
     }
 }
@@ -119,10 +119,34 @@ function Read-Walk([string]$Name, [string]$Surface) {
         Where-Object { -not $status -or -not $_.Contains($status) }
 }
 
+# The walk's known limit (walk-surface-text.ps1): a window walk reads whatever tooltip the last pressed control left on
+# screen. Here the Settings button's tooltip stays up after the switch's Settings round trip, as a bare Pane, a Pane
+# PopupHost, a Window Popup, the ToolTip and the Text inside it. Those lines, and only those, are dropped from both sides.
+# A Text line is dropped only when a ToolTip line on either side carries the same name. Every other line stays strict.
+function Get-Fields([string]$Line) { return ,($Line.Split("`t")) }
+
+function Test-TooltipLine([string]$Line, [string[]]$TipNames) {
+    $f = Get-Fields $Line
+    if ($f.Count -lt 3) { return $false }
+    $rest = ($f | Select-Object -Skip 3) -join ''
+    if ($f[1] -or $rest) { return $false }   # an AutomationId, a value or help text: a real control
+    switch ($f[0]) {
+        'ToolTip' { return $true }
+        'Window'  { return $f[2] -eq 'Popup' }
+        'Pane'    { return $f[2] -eq 'PopupHost' -or -not $f[2] }
+        'Text'    { return $TipNames -contains $f[2] }
+    }
+    return $false
+}
+
 function Same-Walk([string]$A, [string]$B) {
     $same = $true
     foreach ($s in 'MainWindow', 'LibraryView') {
-        $diff = Compare-Object @(Read-Walk $A $s) @(Read-Walk $B $s)
+        $left = @(Read-Walk $A $s); $right = @(Read-Walk $B $s)
+        $tips = @(@($left) + @($right) | Where-Object { (Get-Fields $_)[0] -eq 'ToolTip' } | ForEach-Object { (Get-Fields $_)[2] })
+        $left = @($left | Where-Object { -not (Test-TooltipLine $_ $tips) })
+        $right = @($right | Where-Object { -not (Test-TooltipLine $_ $tips) })
+        $diff = Compare-Object $left $right
         if ($diff) {
             $same = $false
             $diff | ForEach-Object { "$($_.SideIndicator) $($_.InputObject)" } |
@@ -171,7 +195,9 @@ try {
     $script:Started.Add($second)
     Check 'a second launch exits' ($second.WaitForExit(15000))
     Check 'one process after a second launch' (@(Get-Process ModManager.App).Count -eq 1)
-    if (-not $second.HasExited) { Stop-Started $second }
+    # A second launch that did not redirect is a whole 626 with close-to-tray on (the shared setting), so its Close hides:
+    # wait briefly, then stop that process id.
+    if (-not $second.HasExited) { Stop-Started $second 5000 }
 
     Walk 'switched-de-DE' $app.Root
     Check 'German walks match a fresh German launch' (Same-Walk 'fresh-de-DE' 'switched-de-DE')
@@ -187,30 +213,46 @@ try {
 }
 catch { $failures.Add("stopped: $($_.Exception.Message)"); Write-Host "FAIL stopped: $($_.Exception.Message)" }
 finally {
-    foreach ($p in $script:Started) {
-        if (-not $p.HasExited) {
-            Write-Host "Closing the App this script started (pid $($p.Id))."
+    try {
+        foreach ($p in $script:Started) {
             try {
-                $p.Refresh()
-                if ($p.MainWindowHandle -ne 0) { Set-CloseToTrayOff ([System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)) }
-            } catch { Write-Host "Could not turn close-to-tray off: $($_.Exception.Message)" }
-            Stop-Started $p
+                if ($p.HasExited) { continue }
+                Write-Host "Closing the App this script started (pid $($p.Id))."
+                try {
+                    $p.Refresh()
+                    if ($p.MainWindowHandle -ne 0) { Set-CloseToTrayOff ([System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)) }
+                } catch { Write-Host "Could not turn close-to-tray off: $($_.Exception.Message)" }
+                Stop-Started $p
+            } catch { Write-Host "Could not close pid $($p.Id): $($_.Exception.Message)" }
         }
     }
-    if (@(Get-Process ModManager.App -ErrorAction SilentlyContinue).Count -eq 0) {
-        Restore-SettingsFile $backup $existed
-        Check 'app-settings.json restored byte-identical' ((Get-Sha256 $script:SettingsPath) -eq $settingsHash)
-
-        $now = Get-Sha256 $script:GamesPath
-        Check 'games.json unchanged' ($now -eq $gamesHash)
-        if ($now -ne $gamesHash -and $gamesHash) {
-            $tmp = "$($script:GamesPath).l8a-tmp"
-            Copy-Item -LiteralPath $gamesBackup -Destination $tmp -Force
-            Move-Item -LiteralPath $tmp -Destination $script:GamesPath -Force
-            Check 'games.json restored from the backup' ((Get-Sha256 $script:GamesPath) -eq $gamesHash)
+    finally {
+        $restoreSettings = if ($existed) { "Copy-Item -LiteralPath '$backup' -Destination '$($script:SettingsPath)' -Force" }
+                           else { "Remove-Item -LiteralPath '$($script:SettingsPath)'" }
+        $restoreGames = "Copy-Item -LiteralPath '$gamesBackup' -Destination '$($script:GamesPath)' -Force"
+        if (@(Get-Process ModManager.App -ErrorAction SilentlyContinue).Count -eq 0) {
+            try {
+                Restore-SettingsFile $backup $existed
+                Check 'app-settings.json restored byte-identical' ((Get-Sha256 $script:SettingsPath) -eq $settingsHash)
+            } catch { Check 'app-settings.json restored byte-identical' $false; Write-Host "Restore it by hand: $restoreSettings" }
+            try {
+                $now = Get-Sha256 $script:GamesPath
+                Check 'games.json unchanged' ($now -eq $gamesHash)
+                if ($now -ne $gamesHash -and $gamesHash) {
+                    $tmp = "$($script:GamesPath).l8a-tmp"
+                    Copy-Item -LiteralPath $gamesBackup -Destination $tmp -Force
+                    Move-Item -LiteralPath $tmp -Destination $script:GamesPath -Force
+                    Check 'games.json restored from the backup' ((Get-Sha256 $script:GamesPath) -eq $gamesHash)
+                }
+            } catch { Check 'games.json restored from the backup' $false; Write-Host "Restore it by hand: $restoreGames" }
+        }
+        else {
+            Write-Host 'FAIL an App is still running; settings and games.json not restored. Close it, then run:'
+            Write-Host "  $restoreSettings"
+            if ($gamesHash) { Write-Host "  if games.json changed: $restoreGames" }
+            $failures.Add('restore skipped')
         }
     }
-    else { Write-Host "FAIL an App is still running; settings and games.json not restored. Backups: $backup, $gamesBackup"; $failures.Add('restore skipped') }
 }
 if ($failures.Count -gt 0) { exit 1 }
 Write-Host 'OK'; exit 0

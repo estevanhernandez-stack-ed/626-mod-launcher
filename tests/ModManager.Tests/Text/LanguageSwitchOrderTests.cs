@@ -38,34 +38,80 @@ public class LanguageSwitchOrderTests
     public void The_bloom_mark_is_read_right_before_the_new_window()
     {
         var s = Switch();
-        var mark = At(s, "var bloomMark = Bloom.Mark;");
+        var mark = At(s, "bloomMark = Bloom.Mark;");
         var ctor = At(s, "new MainWindow(state)");
         Assert.True(mark < ctor);
         // Only comments and the declaration of the try sit between them.
-        var between = s[(mark + "var bloomMark = Bloom.Mark;".Length)..ctor];
+        var between = s[(mark + "bloomMark = Bloom.Mark;".Length)..ctor];
         Assert.DoesNotContain("(", between.Replace("try { fresh = ", ""));
         Assert.True(At(s, "Bloom.DetachBefore(bloomMark)") > ctor);
     }
 
     [Fact]
-    public void The_new_window_becomes_the_main_window_before_it_activates()
+    public void The_language_and_the_table_change_before_the_new_window_builds()
     {
         var s = Switch();
-        Assert.True(At(s, "App.SetMainWindow(fresh);") < At(s, "fresh.Activate();"));
-        Assert.True(At(s, "fresh.Activate();") < At(s, "old.CloseForSwap();"));
+        var ctor = At(s, "new MainWindow(state)");
+        Assert.True(At(s, "LanguageApply.Apply(decision.Tag);") < ctor);
+        Assert.True(At(s, "Loc.Reset();") < ctor);
     }
 
     [Fact]
-    public void A_failed_new_window_is_never_closed()
+    public void The_state_is_captured_first_and_every_step_that_changes_something_can_roll_back()
     {
-        // Its Closed handler would release the instance key the old window reclaims.
+        // Review M1: CaptureState only reads, so it runs before anything changes. Apply, Loc.Reset and ReleaseTray sit in
+        // the same try as the constructor, so one rollback covers them all.
         var s = Switch();
-        var catchAt = At(s, "catch (Exception e)");
-        var failure = s[catchAt..At(s, "old.Retire();")];
-        Assert.Contains("old.ReclaimTray();", failure);
-        Assert.DoesNotContain("fresh.", failure);
-        Assert.DoesNotContain("Close(", failure);
-        Assert.DoesNotContain("CloseForSwap", failure);
+        var capture = At(s, "var state = old.CaptureState();");
+        var tryAt = s.IndexOf("try\n", capture, StringComparison.Ordinal);
+        Assert.True(tryAt > capture);
+        Assert.True(capture < At(s, "LanguageApply.Apply(decision.Tag);"));
+        Assert.True(tryAt < At(s, "LanguageApply.Apply(decision.Tag);"));
+        Assert.True(At(s, "LanguageApply.Apply(decision.Tag);") < At(s, "old.ReleaseTray();"));
+        Assert.True(At(s, "old.ReleaseTray();") < At(s, "new MainWindow(state)"));
+        var firstCatch = s.IndexOf("catch (Exception e)", tryAt, StringComparison.Ordinal);
+        Assert.True(At(s, "new MainWindow(state)") < firstCatch);
+        Assert.Contains("RollBack(", s[firstCatch..s.IndexOf("return;", firstCatch, StringComparison.Ordinal)]);
+    }
+
+    [Fact]
+    public void The_new_window_activates_before_the_old_one_retires()
+    {
+        // Review M2: Retire and DetachBefore wait for a successful Activate, so a failed Activate can still hand back a
+        // whole old window. SetMainWindow comes first: activation's attach path reads App.MainWindow.
+        var s = Switch();
+        Assert.True(At(s, "App.SetMainWindow(fresh);") < At(s, "fresh.Activate();"));
+        Assert.True(At(s, "fresh.Activate();") < At(s, "old.Retire();"));
+        Assert.True(At(s, "old.Retire();") < At(s, "Bloom.DetachBefore(bloomMark)"));
+        Assert.True(At(s, "old.Retire();") < At(s, "old.CloseForSwap();"));
+    }
+
+    [Fact]
+    public void Every_failure_writes_the_old_setting_back_and_never_closes_a_window_that_holds_the_key()
+    {
+        // Controller ruling on review I1: a failed switch puts the old language back on disk too, so a language that
+        // breaks the window build cannot break every later launch.
+        var s = Switch();
+        var rollback = s[At(s, "private static void RollBack(")..];
+        Assert.Contains("SetLanguage(previousSetting)", rollback);
+        Assert.Contains("LanguageApply.Apply(before)", rollback);
+        Assert.Contains("old.ReclaimTray()", rollback);
+        Assert.Contains("App.SetMainWindow(old)", rollback);
+        // The Activate arm takes the fresh window apart: tray, handlers and blooms. Retire sets _swapping, so closing it
+        // releases no key.
+        var activateCatch = s.IndexOf("catch (Exception e)", At(s, "fresh.Activate();"), StringComparison.Ordinal);
+        var arm = s[activateCatch..s.IndexOf("return;", activateCatch, StringComparison.Ordinal)];
+        Assert.True(At(arm, "fresh.ReleaseTray()") < At(arm, "fresh.Retire()"));
+        Assert.True(At(arm, "fresh.Retire()") < At(arm, "fresh.CloseForSwap()"));
+        Assert.Contains("Bloom.DetachFrom(bloomMark)", arm);
+        Assert.Contains("RollBack(", arm);
+        // The constructor arm never touches the half-built window.
+        var ctorCatch = s.IndexOf("catch (Exception e)", At(s, "new MainWindow(state)"), StringComparison.Ordinal);
+        Assert.DoesNotContain("fresh.", s[ctorCatch..s.IndexOf("return;", ctorCatch, StringComparison.Ordinal)]);
+        // A hand-off that cannot be posted writes it back too.
+        var w = Read("src/ModManager.App/MainWindow.xaml.cs");
+        var handOff = w[At(w, "if (dialog.LanguageChangeRequested)")..At(w, "if (dialog.ConnectNexusRequested)")];
+        Assert.Contains("appSettings.SetLanguage(previous)", handOff);
     }
 
     [Fact]
@@ -76,6 +122,8 @@ public class LanguageSwitchOrderTests
         var block = w[at..w.IndexOf("\n        }\n", at, StringComparison.Ordinal)];
         Assert.Contains("DispatcherQueue.TryEnqueue(() => Services.LanguageSwitch.Run(this, requested, previous))", block);
         Assert.Contains("return;", block);
+        // Review M3: the guard is cleared before the post, so a Busy or WriteOnly reopen is never swallowed by it.
+        Assert.True(At(block, "_settingsOpen = false;") < At(block, "DispatcherQueue.TryEnqueue("));
         // Before every other post-close hand-off, so nothing after it touches the disposed view model.
         Assert.True(at < At(w, "if (dialog.ConnectNexusRequested)"));
         Assert.True(at > At(w, "if (dialog.RestoreHappened)"));

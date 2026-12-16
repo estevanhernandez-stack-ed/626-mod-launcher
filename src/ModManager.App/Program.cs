@@ -90,8 +90,10 @@ public static class Program
         try
         {
             if (!new ModManager.App.Services.AppSettingsService().CloseToTray) return false;
-            // The key is held by whichever window has the tray (MainWindow.ApplyCloseToTray) and
-            // released when it turns the tray off or quits. Free means no window can be hidden: this
+            // The key is claimed by the first window that puts up a tray (MainWindow.ApplyCloseToTray) and
+            // held by that process until it quits, across a language switch and a tray turned off, since
+            // WinAppSDK never lets a process register it again once it let go (L8a). Free means no 626
+            // with a tray is running: this
             // call claims it for this launch, which is about to put up its own tray, and starts normally.
             main = AppInstance.FindOrRegisterForKey(App.InstanceKey);
             if (main.IsCurrent) return false;

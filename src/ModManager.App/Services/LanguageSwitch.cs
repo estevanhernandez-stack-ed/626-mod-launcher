@@ -5,9 +5,10 @@ using ModManager.Core.Text;
 
 namespace ModManager.App.Services;
 
-/// <summary>Switch the language live (L8a): apply it, build a new main window in it with the old window's state, then
-/// close the old window. Synchronous on purpose: post it with DispatcherQueue.TryEnqueue and never await inside it. The
-/// cultures ride an AsyncLocal, so a culture set inside an async method is undone when the method yields.</summary>
+/// <summary>Switch the language live (L8a): apply it, build a new main window in it with the old window's state,
+/// activate it, then retire and close the old window. Synchronous on purpose: post it with DispatcherQueue.TryEnqueue
+/// and never await inside it. The cultures ride an AsyncLocal, so a culture set inside an async method is undone when
+/// the method yields. A switch that fails anywhere rolls back to the old window, the old language and the old setting.</summary>
 internal static class LanguageSwitch
 {
     public static void Run(MainWindow old, string? setting, string? previousSetting)
@@ -25,24 +26,47 @@ internal static class LanguageSwitch
             return;
         }
 
-        LanguageApply.Apply(decision.Tag);
-        Loc.Reset();
+        // Reads only, so it runs before anything changes.
         var state = old.CaptureState();
-        old.ReleaseTray();
 
         MainWindow fresh;
-        // Read right before the constructor, with no await between: every Bloom attachment from here on is the new
-        // window's, and every one before it is the old window's.
-        var bloomMark = Bloom.Mark;
-        try { fresh = new MainWindow(state); }
+        int bloomMark;
+        try
+        {
+            LanguageApply.Apply(decision.Tag);
+            Loc.Reset();
+            old.ReleaseTray();
+            // Read right before the constructor, with no await between: every Bloom attachment from here on is the new
+            // window's, and every one before it is the old window's.
+            bloomMark = Bloom.Mark;
+            fresh = new MainWindow(state);
+        }
         catch (Exception e)
         {
-            // The old window stays, whole and in its own language. The setting stays written: the next launch applies
-            // it. The failed window is never closed: its Closed handler would release the instance key this window
-            // reclaims here. Its constructor already disposed its tray, hooks and scope.
+            // The failed window is never touched or closed. Its constructor already disposed its tray, hooks, scope and
+            // blooms, and it never got as far as holding anything else.
             AppDiagnostics.Log("language", e); // not-prose: log category
-            try { LanguageApply.Apply(before); Loc.Reset(); old.ReclaimTray(); }
+            RollBack(old, before, appSettings, previousSetting);
+            return;
+        }
+
+        try
+        {
+            // Before Activate: activation runs the attach path, and view-model dialogs read App.MainWindow.
+            App.SetMainWindow(fresh);
+            fresh.Activate();
+        }
+        catch (Exception e)
+        {
+            // The old window is still whole: it retires only after a successful Activate. Take the fresh one apart:
+            // its tray first, then its handlers (Retire sets _swapping, so its close releases nothing), then close it,
+            // so no window that never showed keeps the process alive. Never the last window: the old one stays.
+            AppDiagnostics.Log("language", e); // not-prose: log category
+            try { fresh.ReleaseTray(); fresh.Retire(); fresh.CloseForSwap(); }
             catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
+            try { Bloom.DetachFrom(bloomMark); }
+            catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
+            RollBack(old, before, appSettings, previousSetting);
             return;
         }
 
@@ -54,21 +78,22 @@ internal static class LanguageSwitch
         }
         catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
 
-        try
-        {
-            // Before Activate: activation runs the attach path, and view-model dialogs read App.MainWindow.
-            App.SetMainWindow(fresh);
-            fresh.Activate();
-        }
-        catch (Exception e)
-        {
-            // Never close the last window that could show: WinUI exits when the last window closes.
-            AppDiagnostics.Log("language", e); // not-prose: log category
-            App.SetMainWindow(old);
-            return;
-        }
-
         try { old.CloseForSwap(); }
+        catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
+    }
+
+    /// <summary>A failed switch: the old window is the main window again, in its own language, with its tray, and the
+    /// setting on disk says that language again, so a language that breaks the window build cannot break the next
+    /// launch. Each step is best effort and logged; none skips another.</summary>
+    private static void RollBack(MainWindow old, string before, AppSettingsService appSettings, string? previousSetting)
+    {
+        try { App.SetMainWindow(old); }
+        catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { LanguageApply.Apply(before); Loc.Reset(); }
+        catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { old.ReclaimTray(); }
+        catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { appSettings.SetLanguage(previousSetting); }
         catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
     }
 }

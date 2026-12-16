@@ -75,7 +75,9 @@ in this order:
    The active game needs no carrying: it is in the registry, and `LoadAsync` reads it.
 3. **Retire the old window.** `oldWindow.Retire()`:
    - Sets `_swapping`, so `AppWindow.Closing` does not cancel and hide.
-   - Disposes the tray icon and releases the instance key, so window 2 can claim both.
+   - Disposes the tray icon, so window 2 can put up its own. The instance key stays with the process, which is the same
+     across the swap: WinAppSDK 2.1.3 never lets a process that unregistered the key register it again where another
+     launch finds it (measured in Task 11). The key is released only when the process quits.
    - Unhooks every subscription it made on a singleton: `BackdropChanged`, `CloseToTrayChanged`, `RegistryChanged`, and
      the library view model's events.
    - Detaches its `Bloom` visuals.
@@ -94,13 +96,15 @@ in this order:
      calls, not from `App.OnLaunched`.
    - The Debug layout probe re-attaches to the new window.
 6. **Activate the new window, then close the old one.** WinUI exits when the last window closes, so the order is fixed.
-   The old window's `Closed` skips `ReleaseInstanceKey` when `_swapping` is set: the key now belongs to window 2.
+   The old window's `Closed` skips `ReleaseInstanceKey` when `_swapping` is set: the process keeps the key. The old window
+   retires only after the new one activates, so a failed `Activate` can still hand back a whole old window.
 7. **Reopen Settings** on the new window. A new optional argument scrolls it to `SettingsLanguage` (`BringIntoView`) and
    focuses the picker.
 
-If any step from 3 on throws, the switch logs it (`AppDiagnostics.Log("language", e)`) and keeps whichever window is
-alive. The setting stays written, so the next launch applies it. A language bug never closes the app: the L1 trap 3
-lesson.
+If any step from 3 on throws, the switch logs it (`AppDiagnostics.Log("language", e)`) and rolls back: the old window
+stays the main window, in the old language, with its tray, and the old setting is written back. A language that breaks
+the window build must not break every later launch, so a failed switch never leaves it on disk (controller ruling,
+Task 11 review I1). A language bug never closes the app: the L1 trap 3 lesson.
 
 ### View models dispose
 
