@@ -40,6 +40,8 @@ public sealed partial class MainWindow : Window
     // neither hides to the tray nor gives up the relaunch key the new window holds.
     private readonly WindowState? _carried;
     private bool _swapping;
+    // Set by Retire: a deferred Settings reopen must never open on a window that has handed over.
+    private bool _retired;
 
     public MainWindow() : this(null) { }
 
@@ -306,6 +308,7 @@ public sealed partial class MainWindow : Window
     internal void Retire()
     {
         _swapping = true;
+        _retired = true;
         _hooks.Dispose();
         _scope.Dispose();
         try { foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(Content.XamlRoot)) popup.IsOpen = false; }
@@ -325,8 +328,39 @@ public sealed partial class MainWindow : Window
         Close();
     }
 
-    /// <summary>Open Settings at the Language row. A failure is logged, never thrown into the dispatcher.</summary>
-    internal async void ReopenSettings()
+    /// <summary>Open Settings at the Language row, once this window's content has a XamlRoot. A new window reaches here
+    /// from its first activation, before its content is loaded, and a ContentDialog with no XamlRoot throws (found live,
+    /// Task 11). A retired window never opens it.</summary>
+    internal void ReopenSettings() => ReopenSettingsWhenRooted(0);
+
+    private const int RootRetries = 50;
+
+    private void ReopenSettingsWhenRooted(int attempt)
+    {
+        if (_retired) return;
+        if (Content is FrameworkElement root && root.XamlRoot is null)
+        {
+            if (!root.IsLoaded)
+            {
+                // Once: the handler takes itself off before it opens anything.
+                void OnRootLoaded(object sender, RoutedEventArgs e)
+                {
+                    root.Loaded -= OnRootLoaded;
+                    ReopenSettingsWhenRooted(attempt + 1);
+                }
+                root.Loaded += OnRootLoaded;
+                return;
+            }
+            // Loaded but not rooted yet: try again after the dispatcher's pending work, a bounded number of times.
+            if (attempt >= RootRetries
+                || !DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => ReopenSettingsWhenRooted(attempt + 1)))
+                Services.AppDiagnostics.Log("language", "Settings not reopened: the window has no XamlRoot"); // not-prose: developer diagnostics
+            return;
+        }
+        OpenSettingsAtLanguage();
+    }
+
+    private async void OpenSettingsAtLanguage()
     {
         // The same one-dialog guard as the Settings button: a second ContentDialog on this XamlRoot would throw.
         if (_settingsOpen) return;

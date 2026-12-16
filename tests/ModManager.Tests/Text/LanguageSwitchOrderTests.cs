@@ -80,4 +80,23 @@ public class LanguageSwitchOrderTests
         Assert.True(at < At(w, "if (dialog.ConnectNexusRequested)"));
         Assert.True(at > At(w, "if (dialog.RestoreHappened)"));
     }
+    [Fact]
+    public void Settings_reopens_only_once_the_window_has_a_root_and_never_after_retire()
+    {
+        // Found live (Task 11, Step 8): the new window reopened Settings from its first activation, before its content
+        // had a XamlRoot, and ContentDialog.ShowAsync threw.
+        var w = Read("src/ModManager.App/MainWindow.xaml.cs");
+        var gate = w[At(w, "private void ReopenSettingsWhenRooted(int attempt)")..At(w, "private async void OpenSettingsAtLanguage()")];
+        Assert.Contains("internal void ReopenSettings() => ReopenSettingsWhenRooted(0);", w);
+        Assert.True(At(gate, "if (_retired) return;") < At(gate, "root.XamlRoot is null"));
+        Assert.True(At(gate, "root.XamlRoot is null") < At(gate, "OpenSettingsAtLanguage();"));
+        // The Loaded hook takes itself off before it does anything else.
+        Assert.True(At(gate, "root.Loaded -= OnRootLoaded;") < At(gate, "ReopenSettingsWhenRooted(attempt + 1);"));
+        Assert.Contains("attempt >= RootRetries", gate);
+        var retireAt = At(w, "internal void Retire()");
+        var retire = w[retireAt..w.IndexOf("_hooks.Dispose();", retireAt, StringComparison.Ordinal)];
+        Assert.Contains("_retired = true;", retire);
+        // Only the gate opens the dialog: no other caller reaches past it.
+        Assert.Equal(2, w.Split("OpenSettingsAtLanguage()").Length - 1);
+    }
 }
