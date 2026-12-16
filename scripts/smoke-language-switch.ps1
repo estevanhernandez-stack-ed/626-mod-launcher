@@ -17,8 +17,9 @@
     -Extended adds, after the default run and before the close (the default run's checks are unchanged):
       - Step 9: in de-DE, open one game from the library (the active game's GameRow.<id>, else the first), press Refresh
         (RefreshButton, which only re-reads), and check the status line it leaves is German. Nothing else in the game view
-        is pressed, apart from one chip (below), which only expands its sentence.
-      - The expanded chip carry (Task 9 review item E), only when that game shows 2 or more state chips; else SKIP.
+        is pressed, apart from state chips (below), which only expand their sentence.
+      - The expanded chip carry (Task 9 review item E): the subject is a chip that stays expanded across a Refresh
+        (ExpandedFor keeps only a chip at least as severe as the lead); SKIP when the game has none.
       - Switches to ru-RU and zh-Hans through the picker, then Follow Windows: Settings reopens in each language, with
         one process and one tray icon; Follow Windows leaves "language": null in the file.
     Opening a game sets the active game in games.json, so with -Extended a changed games.json is expected: it is
@@ -186,6 +187,22 @@ function Assert-AfterSwitch($App, [int]$ProcessId, [string]$Tag) {
     Check "Settings reads $Tag" ($name -eq (Get-ReswValue $Tag 'SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name'))
 }
 
+function Invoke-RefreshForStatus($App) {
+    # Put the probe's marker line up (it holds 9001), press Refresh, and return the line that replaces the marker once it
+    # has held still for 2 seconds; $null when nothing replaces it within 60 seconds.
+    Send-ProbeAction $Out 'status'
+    if (-not (Wait-For { "$(Get-Text (Find-ById (Get-Tree $App.Root) 'AppStatusText'))".Contains('9001') } 10)) { return $null }
+    Invoke-Node (Find-ById (Get-Tree $App.Root) 'RefreshButton')
+    $end = (Get-Date).AddSeconds(60); $last = $null; $since = Get-Date
+    while ((Get-Date) -lt $end) {
+        $now = Get-Text (Find-ById (Get-Tree $App.Root) 'AppStatusText')
+        if ($now -ne $last) { $last = $now; $since = Get-Date }
+        elseif ($now -and -not $now.Contains('9001') -and ((Get-Date) - $since).TotalSeconds -ge 2) { return $now }
+        Start-Sleep -Milliseconds 400
+    }
+    return $null
+}
+
 function Invoke-Extended($App, [int]$ProcessId) {
     Write-Host '-- extended'
     # Close-to-tray on, so every switch below can be checked for exactly one icon. Close-App turns it off again.
@@ -216,26 +233,38 @@ function Invoke-Extended($App, [int]$ProcessId) {
         $modal = Test-ModalOpen -Root $App.Root
         if ($modal) { Check "no dialog over the game view (found '$modal')" $false; Close-Modal $App.Root }
 
-        $before = Get-Text (Find-ById (Get-Tree $App.Root) 'AppStatusText')
-        Invoke-Node (Find-ById (Get-Tree $App.Root) 'RefreshButton')
-        $after = Get-StatusAfter $App.Root $before 60
+        # Refresh always sets the status line (ReloadModsAsync: UpdateStatus, or the detected-count line), but often to the
+        # same text the game's open already set, so a "did it change" wait saw nothing (extended run 1). The probe's
+        # marker line goes up first; the line Refresh leaves is whatever replaces it.
+        $after = Invoke-RefreshForStatus $App
         Write-Host "status after Refresh: $after"
-        if (-not $after) { Check 'Refresh leaves a new status line' $false }
+        if (-not $after) { Check 'Refresh replaces the status line' $false }
         else {
             $lang = Test-StatusLanguage $after 'de-DE'
             Write-Host "  German keys: $($lang.InCulture -join ', '); English keys: $($lang.InEnglish -join ', ')"
             Check 'the status line after Refresh reads German' ($lang.InCulture.Count -gt 0 -and $lang.InEnglish.Count -eq 0)
         }
 
-        # Item E: expand a chip that is not the expanded one, then switch. It must stay expanded.
-        $chips = @(Find-AllByIdPrefix (Get-Tree $App.Root) 'StateChip.')
+        # Item E. A carried expansion follows the same rule as any rebuild of the same game (GameStateStrip.ExpandedFor,
+        # in Core under test): a chip stays expanded only while it is at least as severe as the lead. So the subject is a
+        # chip that survives a Refresh (a same-game rebuild); a chip milder than the lead goes back to the lead on Refresh
+        # too, and expecting it to survive a switch was the script's mistake (extended run 1: patch-day, a Warning).
+        $chips = @(Find-AllByIdPrefix (Get-Tree $App.Root) 'StateChip.' | ForEach-Object { $_.Current.AutomationId })
+        $lead = Get-ExpandedChipId $App.Root
+        Write-Host "chips: $($chips -join ', '); expanded on open: $lead"
         if ($chips.Count -lt 2) { Write-Host "SKIP the expanded chip carry: this game shows $($chips.Count) state chip(s), and it needs 2 or more" }
         else {
-            $expanded = Get-ExpandedChipId $App.Root
-            $pick = $chips | Where-Object { $_.Current.AutomationId -ne $expanded } | Select-Object -Last 1
-            $chipId = $pick.Current.AutomationId
-            Invoke-Node $pick
-            Check "the chip $chipId expands" ([bool](Wait-For { (Get-ExpandedChipId $App.Root) -eq $chipId } 5))
+            foreach ($id in ($chips | Where-Object { $_ -ne $lead })) {
+                $node = Find-ById (Get-Tree $App.Root) $id
+                if (-not $node) { continue }
+                Invoke-Node $node
+                if (-not (Wait-For { (Get-ExpandedChipId $App.Root) -eq $id } 5)) { Check "the chip $id expands" $false; continue }
+                [void](Invoke-RefreshForStatus $App)
+                $kept = Get-ExpandedChipId $App.Root
+                if ($kept -eq $id) { $chipId = $id; Write-Host "chip $id stays expanded across a Refresh: it is the subject"; break }
+                Write-Host "chip $id gave way to $kept on a Refresh (milder than the lead); trying the next"
+            }
+            if (-not $chipId) { Write-Host "SKIP the expanded chip carry: every chip but the lead ($lead) is milder than it, so any rebuild, a switch included, shows the lead" }
         }
     }
 

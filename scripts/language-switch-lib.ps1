@@ -165,18 +165,6 @@ function Get-TableCultures([string]$ExeDir) {
     return @('en-US') + @($rest)
 }
 
-function Get-StatusAfter($Root, [string]$Before, [int]$TimeoutSec = 60) {
-    # The status line once it has changed from $Before and then held still for 2 seconds; $null if it never changed.
-    $end = (Get-Date).AddSeconds($TimeoutSec); $last = $null; $since = Get-Date
-    while ((Get-Date) -lt $end) {
-        $now = Get-Text (Find-ById (Get-Tree $Root) 'AppStatusText')
-        if ($now -ne $last) { $last = $now; $since = Get-Date }
-        elseif ($now -and $now -ne $Before -and ((Get-Date) - $since).TotalSeconds -ge 2) { return $now }
-        Start-Sleep -Milliseconds 400
-    }
-    return $null
-}
-
 function Get-ExpandedChipId($Root) {
     # The expanded chip is the one whose name (its detail sentence) is the detail row's text.
     $tree = Get-Tree $Root
