@@ -25,12 +25,26 @@ public static class Bloom
 {
     private sealed record Attachment(SpriteVisual Sprite, DropShadow Shadow, BloomToken Token);
 
-    // Attachments are never pruned — Attach is for APP-LIFETIME surfaces only: shell elements
-    // (MainWindow) and ListView-recycled template containers, whose pool is bounded and lives
-    // as long as the window. Do not attach per-open-dialog or otherwise unbounded elements:
-    // each attachment roots its composition visuals for the process lifetime. AttachStateGlow
-    // guards double-attach on recycle via the host's existing child visual.
+    // Attachments are pruned only by a language switch (L8a), which drops the old main window's with
+    // DetachBefore — Attach is for WINDOW-LIFETIME surfaces only: shell elements (MainWindow) and
+    // ListView-recycled template containers, whose pool is bounded and lives as long as the window.
+    // Do not attach per-open-dialog or otherwise unbounded elements: each attachment roots its
+    // composition visuals until its window is replaced. AttachStateGlow guards double-attach on
+    // recycle via the host's existing child visual.
     private static readonly List<Attachment> Attachments = new();
+
+    /// <summary>How many attachments exist. A window about to be replaced reads it before its successor attaches (L8a).</summary>
+    public static int Mark => Attachments.Count;
+
+    /// <summary>Drop the attachments made before <paramref name="mark"/>: their window is being replaced, and theme changes
+    /// must stop reaching them. Removes only, never disposes: the old window's SizeChanged and visibility handlers still
+    /// hold its sprites until it closes, and its compositor frees them with it. So this is safe at any point of a swap.
+    /// UI thread only, like every other member.</summary>
+    public static void DetachBefore(int mark) => MarkedList.RemoveBefore(Attachments, mark);
+
+    /// <summary>Drop the attachments made at or after <paramref name="mark"/>: a new main window whose constructor threw
+    /// (L8a). Removes only, like <see cref="DetachBefore"/>. UI thread only.</summary>
+    public static void DetachFrom(int mark) => MarkedList.RemoveFrom(Attachments, mark);
     private static Color _accent = Color.FromArgb(255, 0x4d, 0xa3, 0xff);
     private static Color _danger = Color.FromArgb(255, 0xf2, 0x5c, 0x73);
     private static double _blur = 4;

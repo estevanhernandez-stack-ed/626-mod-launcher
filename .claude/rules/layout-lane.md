@@ -32,6 +32,18 @@ clips, trims or overflows, and text in a face that cannot draw it. It runs on th
 3. Run `pwsh scripts/measure-layout.ps1 -Out <new folder>`. The harness refuses a non-empty `-Out` unless you pass `-Clean`.
 4. Exit 0 means no new finding and no harness failure. Exit 1 means a failure or a new finding. Exit 2 means it refused to start.
 
+## The switch run and parity (L8a)
+
+- `-SwitchFrom <culture>` starts one App in that culture, then reaches each culture in `-Cultures` through the Settings language
+  picker (a live switch) and measures it there. A culture equal to the running one is measured without a switch.
+- The run backs up `app-settings.json` outside `-Out` and restores it byte-identical, since a switch writes `language`.
+- A report that lands under another culture's folder after a switch fails the run: the culture did not take.
+- `-SwitchFrom` needs the probe. It cannot run with `-NoProbe`.
+- `-ParityWith <folder>` compares each `<culture>/<surface>.<size>.json` under `-Out` with the same file in the folder of a
+  launch-per-culture run, by the set of kind plus id over its findings. Each difference is a failure. The folder must differ
+  from `-Out`.
+- The proof is two runs: a launch-per-culture run into one folder, then a `-SwitchFrom` run with `-ParityWith` that folder.
+
 ## The baseline
 
 - The baseline is `tests/ModManager.Tests/Text/layout-baseline.txt`. A line has 5 tab fields: culture, surface, kind, id, reason.

@@ -14,6 +14,7 @@ literal in XAML or code. Spec: `docs/superpowers/specs/2026-12-14-l3-app-mechani
 - A new language goes into `UiLanguage.Shipped`, the manifest and `ShippedUiLanguage` together, with its tables.
 - `AutomationId`s are identity and never move to a table.
 - Once a culture exists under `docs/l10n/`, a PR that adds or edits English carries that culture's translation (fences 3 and 8): `todo`, translate with `worker-brief.md`, `merge`, `generate`. Fence 8 (`StaleTranslationFenceTests`) fails on a stale translation or a hand-edited generated table.
+- A status line the App composes goes through `SetStatus(() => ...)`. Rule: `language-switch.md`.
 - Product nouns stay English (fence 6). 626's own feature names are translated (Este, 2026-12-14).
 
 ## The fences

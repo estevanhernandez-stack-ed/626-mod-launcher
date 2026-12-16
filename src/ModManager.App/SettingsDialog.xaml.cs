@@ -1,9 +1,11 @@
 using ModManager.Core.Text;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.DependencyInjection;
 using ModManager.Core.Transport;
 using Windows.Storage.Pickers;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Documents;
 using Microsoft.UI.Xaml.Media;
@@ -60,6 +62,15 @@ public sealed partial class SettingsDialog : ContentDialog
     private readonly MainViewModel _vm;
     private readonly RestorePointService _rp;
     private bool _suppressBackdropChange = true; // ignore the initial SelectionChanged from seeding
+    private bool _suppressLanguageChange = true; // ignore the SelectionChanged that seeding raises
+    private IReadOnlyList<string> _languages = [];
+
+    /// <summary>Set when a pick needs the window rebuilt. MainWindow reads it after Hide() (L8a hand-off).</summary>
+    public bool LanguageChangeRequested { get; private set; }
+    /// <summary>The picked setting: a tag, or null for Follow Windows.</summary>
+    public string? RequestedLanguage { get; private set; }
+    /// <summary>The setting before the pick, so a switch refused at the hand-off can put it back.</summary>
+    public string? LanguageBefore { get; private set; }
 
     private string? _pickedSourcePath;
     private IReadOnlyList<PaletteColor> _palette = Array.Empty<PaletteColor>();
@@ -734,7 +745,8 @@ public sealed partial class SettingsDialog : ContentDialog
         if (pos < text.Length) CreditsText.Inlines.Add(new Run { Text = text[pos..] });
     }
 
-    public SettingsDialog(IntPtr hwnd, AvatarService avatars, ThemeService themes, AppSettingsService appSettings, MainViewModel vm)
+    public SettingsDialog(IntPtr hwnd, AvatarService avatars, ThemeService themes, AppSettingsService appSettings, MainViewModel vm,
+        bool focusLanguage = false)
     {
         InitializeComponent();
         ModManager.App.Services.DialogTheming.Apply(this); // vibe-glow wave 1: popup-scope theme brushes
@@ -779,6 +791,8 @@ public sealed partial class SettingsDialog : ContentDialog
         };
         _suppressBackdropChange = false;
 
+        SeedLanguage(focusLanguage);
+
         // Seed the auto-check-for-mod-updates toggle from the saved setting (default on).
         AutoCheckModUpdatesCheck.IsChecked = _appSettings.AutoCheckModUpdates;
 
@@ -810,6 +824,85 @@ public sealed partial class SettingsDialog : ContentDialog
 
     private void OnShowTipsAgain(object sender, RoutedEventArgs e)
         => App.AppHost.Services.GetRequiredService<Services.HintsService>().Reset();
+
+    private void SeedLanguage(bool focus)
+    {
+        _languages = LanguageApply.Available();
+        if (_languages.Count < 2) { LanguagePanel.Visibility = Visibility.Collapsed; return; }
+        LanguageBefore = _appSettings.Language;
+
+        var follow = new ComboBoxItem { Content = Loc.Get("Settings_LanguageFollowWindows"), Tag = "" };
+        AutomationProperties.SetAutomationId(follow, "SettingsLanguageItem.follow-windows"); // not-prose: automation id
+        SettingsLanguage.Items.Add(follow);
+        foreach (var tag in _languages)
+        {
+            // Named in its own language, and marked as that language for a screen reader.
+            var item = new ComboBoxItem { Content = UiLanguage.NativeName(tag), Tag = tag, Language = tag };
+            AutomationProperties.SetAutomationId(item, "SettingsLanguageItem." + tag); // not-prose: automation id
+            SettingsLanguage.Items.Add(item);
+        }
+        SelectLanguageItem(LanguageChange.PickerSelection(LanguageBefore, _languages));
+        _suppressLanguageChange = false;
+
+        ShowLanguageBusy();
+        _vm.PropertyChanged += OnVmBusyChanged;
+        Closed += (_, _) => _vm.PropertyChanged -= OnVmBusyChanged;
+        if (focus)
+            Opened += (_, _) =>
+            {
+                LanguagePanel.StartBringIntoView();
+                SettingsLanguage.Focus(FocusState.Programmatic);
+            };
+    }
+
+    private void OnVmBusyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        if (e.PropertyName == nameof(MainViewModel.IsBusy)) DispatcherQueue.TryEnqueue(ShowLanguageBusy);
+    }
+
+    private void SelectLanguageItem(string tag)
+    {
+        _suppressLanguageChange = true;
+        SettingsLanguage.SelectedItem = SettingsLanguage.Items.OfType<ComboBoxItem>()
+            .First(i => string.Equals((string)i.Tag, tag, StringComparison.Ordinal));
+        _suppressLanguageChange = false;
+    }
+
+    // A dialog or an operation awaiting a delegate holds this window's XamlRoot, so a swap mid-operation would strand
+    // it. The picker waits, and says why.
+    private void ShowLanguageBusy()
+    {
+        var busy = _vm.IsBusy;
+        SettingsLanguage.IsEnabled = !busy;
+        SettingsLanguageBusy.Text = busy ? Loc.Get("Settings_LanguageBusy") : "";
+        SettingsLanguageBusy.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void OnLanguageChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (_suppressLanguageChange) return;
+        if (SettingsLanguage.SelectedItem is not ComboBoxItem { Tag: string tag }) return;
+        string? setting = tag.Length == 0 ? null : tag;
+        var decision = LanguageChange.Decide(setting, CultureInfo.CurrentUICulture.Name, _vm.IsBusy,
+            LanguageApply.WindowsLanguages(), _languages);
+        switch (decision.Kind)
+        {
+            case LanguageChangeKind.Busy:
+                SelectLanguageItem(LanguageChange.PickerSelection(LanguageBefore, _languages));
+                ShowLanguageBusy();
+                return;
+            case LanguageChangeKind.WriteOnly:
+                _appSettings.SetLanguage(setting);
+                LanguageBefore = setting;
+                return;
+            default:
+                _appSettings.SetLanguage(setting);
+                RequestedLanguage = setting;
+                LanguageChangeRequested = true;
+                Hide();
+                return;
+        }
+    }
 
     private void OnBackdropChanged(object sender, SelectionChangedEventArgs e)
     {

@@ -317,8 +317,8 @@
                 <StackPanel Orientation="Vertical" Spacing="2" Margin="10,0,0,0">
                     <TextBlock x:Uid="MainGROUPBY" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
                     <ComboBox x:Uid="GroupModeCombo" AutomationProperties.AutomationId="GroupModeCombo" MinWidth="120"
-                              ItemsSource="{x:Bind ViewModel.GroupModes}"
-                              SelectedItem="{x:Bind ViewModel.GroupMode, Mode=TwoWay}" />
+                              ItemsSource="{x:Bind ViewModel.GroupOptions}"
+                              SelectedItem="{x:Bind ViewModel.GroupOption, Mode=TwoWay}" />
                 </StackPanel>
                 <shapes:Rectangle Width="1" Height="32" Fill="{StaticResource ThemeBorder}"
                                   VerticalAlignment="Bottom" Margin="10,0,10,0" />
@@ -791,6 +791,7 @@
             <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.GameRootText, Mode=OneWay}" Foreground="{StaticResource ThemeInkDim}" FontSize="{StaticResource BodyFontSize}"
                        VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
             <TextBlock x:Name="AppStatusText" Grid.Column="2" Text="{x:Bind ViewModel.StatusText, Mode=OneWay}" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}"
+                       AutomationProperties.AutomationId="AppStatusText"
                        AutomationProperties.LiveSetting="Polite"
                        VerticalAlignment="Center" />
         </Grid>

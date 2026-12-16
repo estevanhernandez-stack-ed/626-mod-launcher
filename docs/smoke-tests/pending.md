@@ -3399,3 +3399,17 @@ The lane measures what it can open read-only. These changes are built and were n
 - Add a game dialog: a Steam row with a long name is two lines tall. Expected: the list scrolls and no name is cut.
 - Updates view in Russian at 1024x700: the file list wraps. Expected: no file name is trimmed.
 - Chinese: Han text in the UI font and in the mono face draws with `Microsoft YaHei UI`. Expected: no empty boxes.
+
+## Switch the language live (L8a)
+
+The switch builds a new window and retires the old one. The scripts drive the real App and restore `app-settings.json` and
+`games.json` afterwards. Close 626 first. Expected for both: exit 0. Rule: `.claude/rules/language-switch.md`.
+
+- `pwsh scripts/smoke-language-switch.ps1 -Exe <Debug exe, built with -p:Version=0.31.0> -Out <new folder>`, then again with
+  `-Extended`. Expected: every line PASS (the chip carry may SKIP when no chip is as severe as the lead).
+- The layout lane through the picker. Run `pwsh scripts/measure-layout.ps1 -Out <folder A>`, then
+  `pwsh scripts/measure-layout.ps1 -Out <folder B> -SwitchFrom en-US -ParityWith <folder A>`. Expected: exit 0, no parity difference.
+- Not scripted, check by hand: the window does not visibly jump on a switch. The screen reader reads each language name in its own
+  language. The picker greys out while a long operation runs (Busy). A game with two equal-severity chips keeps the expanded chip.
+  The failure arms (a constructor throw, an `Activate` throw) have no fault hook.
+

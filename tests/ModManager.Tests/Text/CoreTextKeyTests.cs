@@ -12,7 +12,7 @@ public class CoreTextKeyTests
     private static readonly Regex ThrownPlural = new(@"(?:HeldCopyCollision|CoreInvalidOperation|CoreIO|CoreInvalidData)Exception\.Plural\(\s*""(\w+)""", RegexOptions.Compiled);
     // A sentence stored beside its English: StoredText.Of("Key", ..), StoredText.PluralOf("Key", n, ..), or the writers
     // Stored("Key", ..) in RestorePointRemainder.
-    private static readonly Regex Stored = new(@"(?:StoredText\.(Of|PluralOf)|\bStored)\(\s*""(\w+)""", RegexOptions.Compiled);
+    private static readonly Regex Stored = new(@"(?:(?:StoredText|FindingText)\.(Of|PluralOf)|\bStored)\(\s*""(\w+)""", RegexOptions.Compiled);
     // A key named in a table of keys (the system-folder kinds in RestorePointEngine, the hydrator's key kinds): only
     // counted as in use, because it reaches a call through a variable.
     private static readonly Regex KeyLiteral = new(@"""((?:(?:Remainder|Engine|OffBoarding|Sheet|RestorePoint|Shape)_\w+|List_(?:And|Or|Plain|Clauses)_(?:Two|Start|Middle|End)|Sentence_Join|Detail_Join))""", RegexOptions.Compiled);

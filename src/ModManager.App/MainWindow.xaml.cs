@@ -21,6 +21,12 @@ public sealed partial class MainWindow : Window
     private readonly LibraryViewModel _libraryVm;
     private readonly LibraryView _libraryView;
 
+    /// <summary>This window's own DI scope (L8a): its view models resolve from it and are disposed with it, so a
+    /// retired window gives back every handler they hung on the root's singletons. Task 9 disposes it.</summary>
+    private readonly IServiceScope _scope = App.AppHost.Services.CreateScope();
+    /// <summary>The handlers this window hung on singletons, taken back when the window retires (L8a).</summary>
+    private readonly Services.Subscriptions _hooks = new();
+
     private bool _loaded;
     // The bundled icon: the window's, the taskbar's fallback, and the tray's.
     private static readonly string BundledIconPath = System.IO.Path.Combine(AppContext.BaseDirectory, "Assets", "icon.ico"); // not-prose: file path
@@ -30,169 +36,345 @@ public sealed partial class MainWindow : Window
     private bool _quitting;
     // Session-level opt-out for the "managed by another tool" toggle warning (set from the dialog).
     private bool _suppressOwnedToggleWarning;
+    // A language switch (L8a): the state this window was built to carry, and whether it is being replaced, so a close
+    // neither hides to the tray nor gives up the relaunch key the new window holds.
+    private readonly WindowState? _carried;
+    private bool _swapping;
+    // Set by Retire: a deferred Settings reopen must never open on a window that has handed over.
+    private bool _retired;
 
-    public MainWindow()
+    public MainWindow() : this(null) { }
+
+    /// <summary>Build the main window. <paramref name="carried"/> is the state a language switch carries from the window
+    /// this one replaces (L8a); null at startup.</summary>
+    internal MainWindow(WindowState? carried)
     {
-        InitializeComponent();
-        ModManager.App.Services.A11y.WireLiveRegion(AppStatusText); // vibe-glow wave 5: announce status writes
-        ViewModel = App.AppHost.Services.GetRequiredService<MainViewModel>();
-        // Hand the same VM instance to the tools row. The control reads installed tools + catalog
-        // gaps off MainViewModel directly — no separate data context for this slim strip.
-        ToolsRow.ViewModel = ViewModel;
+        _carried = carried;
+        // Read before anything attaches, so a constructor that fails can drop its own blooms.
+        var bloomMark = Services.Bloom.Mark;
+        try
+        {
+            InitializeComponent();
+            ModManager.App.Services.A11y.WireLiveRegion(AppStatusText); // vibe-glow wave 5: announce status writes
+            ViewModel = _scope.ServiceProvider.GetRequiredService<MainViewModel>();
+            // Hand the same VM instance to the tools row. The control reads installed tools + catalog
+            // gaps off MainViewModel directly — no separate data context for this slim strip.
+            ToolsRow.ViewModel = ViewModel;
 
-        // Glow rule (vibe-glow F-002): the two always-on sanctioned surfaces in the shell — the
-        // primary action blooms accent, the ban-risk banner blooms danger. Color + blur + alpha
-        // come from the applied theme's accent_bloom; ThemeService.Apply re-styles them live.
-        Services.Bloom.Attach(LaunchBloomHost, LaunchSplitButton, Services.BloomToken.Accent);
-        // The ban-risk text shadow went with the inline warning it decorated. The glow existed to
-        // help a Border Padding="8,2" beside the theme picker get noticed; the same fact now leads
-        // the game-state strip as a danger-coloured sentence under a danger-outlined chip. A glow on
-        // top of that is decoration for a problem that no longer exists.
+            // Glow rule (vibe-glow F-002): the two always-on sanctioned surfaces in the shell — the
+            // primary action blooms accent, the ban-risk banner blooms danger. Color + blur + alpha
+            // come from the applied theme's accent_bloom; ThemeService.Apply re-styles them live.
+            Services.Bloom.Attach(LaunchBloomHost, LaunchSplitButton, Services.BloomToken.Accent);
+            // The ban-risk text shadow went with the inline warning it decorated. The glow existed to
+            // help a Border Padding="8,2" beside the theme picker get noticed; the same fact now leads
+            // the game-state strip as a danger-coloured sentence under a danger-outlined chip. A glow on
+            // top of that is decoration for a problem that no longer exists.
 
-        // Active nav glow (F-077): a segment is lit exactly while its fill IS the shared accent
-        // brush instance — the same signal the VM uses to mark it active. Reference equality is
-        // deliberate: SegmentBrushFor returns the app's ThemeAccent instance or TransparentBrush.
-        var accentBrush = Application.Current.Resources["ThemeAccent"]; // not-prose: resource key
-        void WireSegment(Border host, Button segment) =>
-            Services.Bloom.AttachStateGlow(host, segment, Services.BloomToken.Accent,
-                () => ReferenceEquals(segment.Background, accentBrush), Button.BackgroundProperty);
-        // Ctrl+, for Settings - the platform convention. Wired here rather than in XAML because the
-        // comma key is VK_OEM_COMMA (188), which the VirtualKey enum has no named member for and the
-        // XAML compiler will not take as a number.
-        var settingsKey = new Microsoft.UI.Xaml.Input.KeyboardAccelerator
-        {
-            Modifiers = Windows.System.VirtualKeyModifiers.Control,
-            Key = (Windows.System.VirtualKey)188,
-        };
-        settingsKey.Invoked += OnSettingsAccelerator;
-        RootGrid.KeyboardAccelerators.Add(settingsKey);
-
-        WireSegment(ShowAllGlowHost, LoadoutAllSegment);
-        WireSegment(ShowMpGlowHost, LoadoutMpSegment);
-        WireSegment(ShowSpGlowHost, LoadoutSpSegment);
-
-        // Library home: build the VM + view, mount into the overlay host, wire its navigation events.
-        // Open (card/Manage) collapses the overlay onto the game's mod view; Add routes the discovered
-        // game through the existing + Game flow, then reloads the home.
-        _libraryVm = App.AppHost.Services.GetRequiredService<LibraryViewModel>();
-        _libraryVm.GameOpened += OnLibraryGameOpened;
-        // Play found a patch waiting on a choice: open the game, and ask once its verdict is computed.
-        _libraryVm.GameOpenedToAskPatchDay += gameId =>
-        {
-            ViewModel.AskPatchDayOnNextLoad(gameId);
-            HideLibraryForGame();
-        };
-        // Play needs the game view's own Play (a question or a guard the home can't do): open the game, launch on load.
-        _libraryVm.GameOpenedToLaunch += gameId =>
-        {
-            ViewModel.LaunchOnNextLoad(gameId);
-            HideLibraryForGame();
-        };
-        _libraryVm.AddGameRequested += OnLibraryAddGameRequested;
-        _libraryVm.UpdatesRequested += ShowUpdates;
-        // The library check moved or removed a game: the same reload the Game setup repair does after SaveAsync
-        // (the game switcher and mod view first, then the home's rows).
-        _libraryVm.LibraryRefreshRequested += RefreshLibraryIfVisible;
-        _libraryVm.LibraryCheckReloadRequested += async () =>
-        {
-            await ViewModel.LoadAsync();
-            RefreshLibraryIfVisible();
-        };
-        _libraryView = new LibraryView(_libraryVm);
-        LibraryHost.Children.Add(_libraryView);
-        // The collision prompt is a view concern (dialog + XamlRoot) — the VM builds the plan and
-        // sequences intake, the window owns showing the dialog. null result = user cancelled.
-        ViewModel.ConfirmReplacements = async plan =>
-        {
-            var dialog = new UpdateModsDialog(plan) { XamlRoot = Content.XamlRoot };
-            return await dialog.ShowAsync() == ContentDialogResult.Primary ? dialog.ChosenReplacements() : null;
-        };
-        // Ban-risk acknowledgment is a view concern (dialog + XamlRoot). The VM owns the policy
-        // decision (BanRiskRules.ShouldGateEnable) and only invokes this on a high-risk, un-acked game.
-        // The safe-loader list lets the dialog surface "Launch / Get" buttons — installed loaders can
-        // be started in one click; uninstalled loaders open the Get-it-here URL.
-        ViewModel.ConfirmBanRiskEnable = ConfirmBanRiskEnableAsync;
-        // Patch Day at Play: the VM decides whether to ask (PatchDay.ShouldAskAtPlay); the window owns the dialog.
-        ViewModel.AskPatchDayAtPlay = async chip =>
-        {
-            var dialog = new PatchDayDialog(chip) { XamlRoot = Content.XamlRoot };
-            await dialog.ShowAsync();
-            return dialog.Choice;
-        };
-        // Save-type offer at Play: the VM probes and decides (SaveOfferProbe); the window owns the dialog.
-        ViewModel.AskSaveOffer = async (plan, gameName) =>
-        {
-            var dialog = new SaveOfferDialog(plan, gameName) { XamlRoot = Content.XamlRoot };
-            await dialog.ShowAsync();
-            return dialog.Answer;
-        };
-        // Save-write prompt for high-risk games. The VM decides whether to ask
-        // (BanRiskRules.ShouldGateSaveWrite); the shared helper owns the copy.
-        ViewModel.ConfirmSaveWrite = name => ModManager.App.Services.SaveWriteRiskPrompt.ShowAsync(Content.XamlRoot, name);
-        // Loose-root loader-disable warning is a view concern too. The VM owns the policy trigger
-        // (disabling a loader-kind loose-root row); the window owns the dialog. Warn-and-proceed,
-        // never a hard block — Cancel leaves the mod exactly as it was.
-        ViewModel.ConfirmLooseLoaderDisable = ConfirmLooseLoaderDisableAsync;
-        // Discovery review-before-adopt is a view concern too (dialog + XamlRoot). The VM sweeps,
-        // classifies, and matches; Cancel (or an unwired delegate) means nothing gets adopted.
-        ViewModel.ReviewDiscoveries = async proposals =>
-        {
-            var dialog = new DiscoveryReviewDialog(proposals) { XamlRoot = Content.XamlRoot };
-            // Three outcomes now, not two: adopt what is installed, install what is only downloaded,
-            // or do neither. Cancel still writes nothing at all.
-            return await dialog.ShowAsync() switch
+            // Active nav glow (F-077): a segment is lit exactly while its fill IS the shared accent
+            // brush instance — the same signal the VM uses to mark it active. Reference equality is
+            // deliberate: SegmentBrushFor returns the app's ThemeAccent instance or TransparentBrush.
+            var accentBrush = Application.Current.Resources["ThemeAccent"]; // not-prose: resource key
+            void WireSegment(Border host, Button segment) =>
+                Services.Bloom.AttachStateGlow(host, segment, Services.BloomToken.Accent,
+                    () => ReferenceEquals(segment.Background, accentBrush), Button.BackgroundProperty);
+            // Ctrl+, for Settings - the platform convention. Wired here rather than in XAML because the
+            // comma key is VK_OEM_COMMA (188), which the VirtualKey enum has no named member for and the
+            // XAML compiler will not take as a number.
+            var settingsKey = new Microsoft.UI.Xaml.Input.KeyboardAccelerator
             {
-                ContentDialogResult.Primary => new DiscoveryReviewOutcome(dialog.Approved, Array.Empty<ModManager.Core.Discovery.AdoptionProposal>()),
-                ContentDialogResult.Secondary => new DiscoveryReviewOutcome(Array.Empty<ModManager.Core.Discovery.AdoptionProposal>(), dialog.ToInstall),
-                _ => DiscoveryReviewOutcome.Nothing,
+                Modifiers = Windows.System.VirtualKeyModifiers.Control,
+                Key = (Windows.System.VirtualKey)188,
             };
-        };
-        // The unified identify run's single review — same view-owns-the-dialog split as above, but
-        // it returns BOTH approved sections. Cancel (or an unwired delegate) writes nothing at all.
-        ViewModel.ReviewIdentifyRun = async (adoptions, identifications) =>
-        {
-            var dialog = new IdentifyReviewDialog(adoptions, identifications) { XamlRoot = Content.XamlRoot };
-            if (await dialog.ShowAsync() != ContentDialogResult.Primary)
-                return (Array.Empty<ModManager.Core.Discovery.AdoptionProposal>(),
-                        Array.Empty<(string, ModManager.Plugins.Abstractions.SourceSearchHit)>());
-            return (dialog.ApprovedAdoptions(), dialog.ApprovedIdentifications());
-        };
-        // A chip's action opens a dialog, and dialogs live here. The view-model says WHICH FACT the
-        // user pressed on; this decides what that opens. That split is what lets the ranking stay a
-        // pure Core decision with no view types anywhere near it.
-        ViewModel.StateChipActionRequested += OnStateChipAction;
-        ViewModel.PropertyChanged += (_, args) =>
-        {
-            // The storefront is scoped to one game. Switching games from the title-bar switcher while it
-            // is open would leave it labelled for the game you just left, so close it instead.
-            if (args.PropertyName == nameof(MainViewModel.ActiveGame))
-                HideCatalog();
-        };
-        ExtendsContentIntoTitleBar = true;
-        SetTitleBar(AppTitleBar);
-        if (System.IO.File.Exists(BundledIconPath)) AppWindow.SetIcon(BundledIconPath);
+            settingsKey.Invoked += OnSettingsAccelerator;
+            RootGrid.KeyboardAccelerators.Add(settingsKey);
 
-        // Window backdrop (Solid / Mica / Acrylic). Applied on launch and re-applied whenever the
-        // user picks a different value in Settings. Mica/Acrylic need a SystemBackdrop instance;
-        // Solid clears it back to null so the Grid's Background ThemeBg fully fills the window.
-        var appSettings = App.AppHost.Services.GetRequiredService<Services.AppSettingsService>();
-        ApplyBackdrop(appSettings.Backdrop);
-        appSettings.BackdropChanged += (_, _) => ApplyBackdrop(appSettings.Backdrop);
+            WireSegment(ShowAllGlowHost, LoadoutAllSegment);
+            WireSegment(ShowMpGlowHost, LoadoutMpSegment);
+            WireSegment(ShowSpGlowHost, LoadoutSpSegment);
 
-        // Close to tray (B1). The icon lives exactly as long as the setting is on; a close with it on
-        // hides the window instead, and the tray's Quit is the real exit.
-        ApplyCloseToTray(appSettings.CloseToTray);
-        appSettings.CloseToTrayChanged += (_, _) => ApplyCloseToTray(appSettings.CloseToTray);
-        AppWindow.Closing += (_, e) =>
+            // Library home: build the VM + view, mount into the overlay host, wire its navigation events.
+            // Open (card/Manage) collapses the overlay onto the game's mod view; Add routes the discovered
+            // game through the existing + Game flow, then reloads the home.
+            _libraryVm = _scope.ServiceProvider.GetRequiredService<LibraryViewModel>();
+            _libraryVm.GameOpened += OnLibraryGameOpened;
+            // Play found a patch waiting on a choice: open the game, and ask once its verdict is computed.
+            _libraryVm.GameOpenedToAskPatchDay += gameId =>
+            {
+                ViewModel.AskPatchDayOnNextLoad(gameId);
+                HideLibraryForGame();
+            };
+            // Play needs the game view's own Play (a question or a guard the home can't do): open the game, launch on load.
+            _libraryVm.GameOpenedToLaunch += gameId =>
+            {
+                ViewModel.LaunchOnNextLoad(gameId);
+                HideLibraryForGame();
+            };
+            _libraryVm.AddGameRequested += OnLibraryAddGameRequested;
+            _libraryVm.UpdatesRequested += ShowUpdates;
+            // The library check moved or removed a game: the same reload the Game setup repair does after SaveAsync
+            // (the game switcher and mod view first, then the home's rows).
+            _libraryVm.LibraryRefreshRequested += RefreshLibraryIfVisible;
+            _libraryVm.LibraryCheckReloadRequested += async () =>
+            {
+                await ViewModel.LoadAsync();
+                RefreshLibraryIfVisible();
+            };
+            _libraryView = new LibraryView(_libraryVm);
+            LibraryHost.Children.Add(_libraryView);
+            // The collision prompt is a view concern (dialog + XamlRoot) — the VM builds the plan and
+            // sequences intake, the window owns showing the dialog. null result = user cancelled.
+            ViewModel.ConfirmReplacements = async plan =>
+            {
+                var dialog = new UpdateModsDialog(plan) { XamlRoot = Content.XamlRoot };
+                return await dialog.ShowAsync() == ContentDialogResult.Primary ? dialog.ChosenReplacements() : null;
+            };
+            // Ban-risk acknowledgment is a view concern (dialog + XamlRoot). The VM owns the policy
+            // decision (BanRiskRules.ShouldGateEnable) and only invokes this on a high-risk, un-acked game.
+            // The safe-loader list lets the dialog surface "Launch / Get" buttons — installed loaders can
+            // be started in one click; uninstalled loaders open the Get-it-here URL.
+            ViewModel.ConfirmBanRiskEnable = ConfirmBanRiskEnableAsync;
+            // Patch Day at Play: the VM decides whether to ask (PatchDay.ShouldAskAtPlay); the window owns the dialog.
+            ViewModel.AskPatchDayAtPlay = async chip =>
+            {
+                var dialog = new PatchDayDialog(chip) { XamlRoot = Content.XamlRoot };
+                await dialog.ShowAsync();
+                return dialog.Choice;
+            };
+            // Save-type offer at Play: the VM probes and decides (SaveOfferProbe); the window owns the dialog.
+            ViewModel.AskSaveOffer = async (plan, gameName) =>
+            {
+                var dialog = new SaveOfferDialog(plan, gameName) { XamlRoot = Content.XamlRoot };
+                await dialog.ShowAsync();
+                return dialog.Answer;
+            };
+            // Save-write prompt for high-risk games. The VM decides whether to ask
+            // (BanRiskRules.ShouldGateSaveWrite); the shared helper owns the copy.
+            ViewModel.ConfirmSaveWrite = name => ModManager.App.Services.SaveWriteRiskPrompt.ShowAsync(Content.XamlRoot, name);
+            // Loose-root loader-disable warning is a view concern too. The VM owns the policy trigger
+            // (disabling a loader-kind loose-root row); the window owns the dialog. Warn-and-proceed,
+            // never a hard block — Cancel leaves the mod exactly as it was.
+            ViewModel.ConfirmLooseLoaderDisable = ConfirmLooseLoaderDisableAsync;
+            // Discovery review-before-adopt is a view concern too (dialog + XamlRoot). The VM sweeps,
+            // classifies, and matches; Cancel (or an unwired delegate) means nothing gets adopted.
+            ViewModel.ReviewDiscoveries = async proposals =>
+            {
+                var dialog = new DiscoveryReviewDialog(proposals) { XamlRoot = Content.XamlRoot };
+                // Three outcomes now, not two: adopt what is installed, install what is only downloaded,
+                // or do neither. Cancel still writes nothing at all.
+                return await dialog.ShowAsync() switch
+                {
+                    ContentDialogResult.Primary => new DiscoveryReviewOutcome(dialog.Approved, Array.Empty<ModManager.Core.Discovery.AdoptionProposal>()),
+                    ContentDialogResult.Secondary => new DiscoveryReviewOutcome(Array.Empty<ModManager.Core.Discovery.AdoptionProposal>(), dialog.ToInstall),
+                    _ => DiscoveryReviewOutcome.Nothing,
+                };
+            };
+            // The unified identify run's single review — same view-owns-the-dialog split as above, but
+            // it returns BOTH approved sections. Cancel (or an unwired delegate) writes nothing at all.
+            ViewModel.ReviewIdentifyRun = async (adoptions, identifications) =>
+            {
+                var dialog = new IdentifyReviewDialog(adoptions, identifications) { XamlRoot = Content.XamlRoot };
+                if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+                    return (Array.Empty<ModManager.Core.Discovery.AdoptionProposal>(),
+                            Array.Empty<(string, ModManager.Plugins.Abstractions.SourceSearchHit)>());
+                return (dialog.ApprovedAdoptions(), dialog.ApprovedIdentifications());
+            };
+            // A chip's action opens a dialog, and dialogs live here. The view-model says WHICH FACT the
+            // user pressed on; this decides what that opens. That split is what lets the ranking stay a
+            // pure Core decision with no view types anywhere near it.
+            ViewModel.StateChipActionRequested += OnStateChipAction;
+            ViewModel.PropertyChanged += (_, args) =>
+            {
+                // The storefront is scoped to one game. Switching games from the title-bar switcher while it
+                // is open would leave it labelled for the game you just left, so close it instead.
+                if (args.PropertyName == nameof(MainViewModel.ActiveGame))
+                    HideCatalog();
+            };
+            ExtendsContentIntoTitleBar = true;
+            SetTitleBar(AppTitleBar);
+            ApplyIcon();
+
+            // Window backdrop (Solid / Mica / Acrylic). Applied on launch and re-applied whenever the
+            // user picks a different value in Settings. Mica/Acrylic need a SystemBackdrop instance;
+            // Solid clears it back to null so the Grid's Background ThemeBg fully fills the window.
+            var appSettings = App.AppHost.Services.GetRequiredService<Services.AppSettingsService>();
+            ApplyBackdrop(appSettings.Backdrop);
+            _hooks.Add(_hooks.Guard((_, _) => ApplyBackdrop(appSettings.Backdrop)), h => appSettings.BackdropChanged += h, h => appSettings.BackdropChanged -= h);
+
+            // Close to tray (B1). The icon lives exactly as long as the setting is on; a close with it on
+            // hides the window instead, and the tray's Quit is the real exit.
+            ApplyCloseToTray(appSettings.CloseToTray);
+            _hooks.Add(_hooks.Guard((_, _) => ApplyCloseToTray(appSettings.CloseToTray)), h => appSettings.CloseToTrayChanged += h, h => appSettings.CloseToTrayChanged -= h);
+            AppWindow.Closing += (_, e) =>
+            {
+                // Only with the icon actually showing: a hidden window with no icon has no way back.
+                if (_quitting || _swapping || _tray is not { IsAdded: true }) return;
+                e.Cancel = true;
+                AppWindow.Hide();
+            };
+            // After a swap the relaunch key belongs to the new window (L8a).
+            Closed += (_, _) => { if (!_swapping) ReleaseInstanceKey(); _tray?.Dispose(); _tray = null; };
+
+            WireLibraryCheck();
+            if (carried is not null) ApplyBounds(carried);
+            Activated += OnFirstActivated;
+        }
+        // A constructor that fails takes back what it hooked, the tray icon it may have put up, and its blooms.
+        catch
         {
-            // Only with the icon actually showing: a hidden window with no icon has no way back.
-            if (_quitting || _tray is not { IsAdded: true }) return;
-            e.Cancel = true;
-            AppWindow.Hide();
-        };
-        Closed += (_, _) => { ReleaseInstanceKey(); _tray?.Dispose(); _tray = null; };
+            Services.Bloom.DetachFrom(bloomMark);
+            _tray?.Dispose(); _tray = null; _hooks.Dispose(); _scope.Dispose();
+            // Close the half-built window, so it can never keep the process alive. _swapping first: its Closed then
+            // releases no key. In its own try, so the original exception is still the one thrown.
+            _swapping = true;
+            try { Close(); } catch { /* never shown; nothing to close */ }
+            throw;
+        }
+    }
 
-        Activated += OnFirstActivated;
+    // The window's icon: the user's avatar when there is one, else the bundled icon. At startup and after Settings.
+    private void ApplyIcon()
+    {
+        var avatars = App.AppHost.Services.GetRequiredService<Services.AvatarService>();
+        var iconPath = System.IO.File.Exists(avatars.AvatarIcoPath) ? avatars.AvatarIcoPath : BundledIconPath;
+        if (System.IO.File.Exists(iconPath)) AppWindow.SetIcon(iconPath);
+    }
+
+    // The library check runs on a singleton and asks whichever window is current. Assigned per window, so a language
+    // switch hands both to the new one (L8a). Moved from App.RunLibraryCheckAsync.
+    private void WireLibraryCheck()
+    {
+        var check = App.AppHost.Services.GetRequiredService<Services.LibraryCheckService>();
+        var repair = App.AppHost.Services.GetRequiredService<Services.RegistrationRepairService>();
+        check.OperationInProgress = () => ViewModel.IsBusy;
+        // A moved game goes through Game setup's own save (refuses while busy, holds busy through the move,
+        // reloads after), on the UI thread where that view model lives.
+        check.MoveExecutor = (stored, proposed) =>
+        {
+            var done = new TaskCompletionSource<bool>();
+            if (!DispatcherQueue.TryEnqueue(async () =>
+                {
+                    try { done.SetResult(await ViewModel.SaveRegistrationAsync(repair, stored, proposed, moveDataDir: true)); }
+                    catch (Exception e) { done.SetException(e); }
+                }))
+                done.SetResult(false);
+            return done.Task;
+        };
+    }
+
+    // Before Activate, so the new window opens where the old one was and does not jump.
+    private void ApplyBounds(WindowState s)
+    {
+        AppWindow.MoveAndResize(s.Bounds);
+        if (s.Maximized && AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter p) p.Maximize();
+    }
+
+    /// <summary>What the new window needs to look like this one (L8a).</summary>
+    internal WindowState CaptureState()
+    {
+        var pos = AppWindow.Position;
+        var size = AppWindow.Size;
+        var view = UpdatesHost.Visibility == Visibility.Visible ? ShellView.Updates
+            : LibraryHost.Visibility == Visibility.Visible ? ShellView.Library
+            : ShellView.Game;
+        var chips = ViewModel.ChipState();
+        var filters = _libraryVm.Filters();
+        var check = _libraryVm.CheckMessages();
+        return new WindowState(
+            new Windows.Graphics.RectInt32(pos.X, pos.Y, size.Width, size.Height),
+            AppWindow.Presenter is Microsoft.UI.Windowing.OverlappedPresenter { State: Microsoft.UI.Windowing.OverlappedPresenterState.Maximized },
+            view, ViewModel.ModFilterText, filters.Search, filters.Source, filters.Tier, filters.BanRiskOnly,
+            ViewModel.ActiveMode, ViewModel.IsLoadOrderMode, ViewModel.Grouping,
+            chips.GameId, chips.Expanded, chips.Dismissed,
+            _suppressOwnedToggleWarning, ViewModel.Status, check.Message, check.Undo,
+            ReopenSettings: true);
+    }
+
+    /// <summary>Let go of the tray icon before the new window is built, so it can put up its own. The relaunch key stays
+    /// with the process: the process is the same across a swap, and WinAppSDK 2.1.3 never lets a process that unregistered
+    /// the key register it again in a way another launch can find (measured, L8a Task 11 Step 8: the other launch's
+    /// FindOrRegisterForKey returns null, so it starts a second 626).</summary>
+    internal void ReleaseTray()
+    {
+        _swapping = true;
+        _tray?.Dispose();
+        _tray = null;
+    }
+
+    /// <summary>The new window failed: this one stays, and takes its tray back.</summary>
+    internal void ReclaimTray()
+    {
+        _swapping = false;
+        ApplyCloseToTray(App.AppHost.Services.GetRequiredService<Services.AppSettingsService>().CloseToTray);
+        // The failed window may have pointed the library check at its own, now disposed, view model.
+        WireLibraryCheck();
+    }
+
+    /// <summary>After the new window is built: take back every handler and dispose the view models (through the scope)
+    /// first, then, best effort, close open popups and stop the bindings. A throw in a best-effort step is logged and
+    /// skips nothing else.</summary>
+    internal void Retire()
+    {
+        _swapping = true;
+        _retired = true;
+        _hooks.Dispose();
+        _scope.Dispose();
+        try { foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(Content.XamlRoot)) popup.IsOpen = false; }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { Bindings.StopTracking(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { _libraryView.StopBindings(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { ToolsRow.StopBindings(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+    }
+
+    /// <summary>Close for a swap: no hide to the tray, and the key stays with the new window.</summary>
+    internal void CloseForSwap()
+    {
+        _swapping = true;
+        Close();
+    }
+
+    /// <summary>Open Settings at the Language row, once this window's content has a XamlRoot. A new window reaches here
+    /// from its first activation, before its content is loaded, and a ContentDialog with no XamlRoot throws (found live,
+    /// Task 11). A retired window never opens it.</summary>
+    internal void ReopenSettings() => ReopenSettingsWhenRooted(0);
+
+    private const int RootRetries = 50;
+
+    private void ReopenSettingsWhenRooted(int attempt)
+    {
+        if (_retired) return;
+        if (Content is FrameworkElement root && root.XamlRoot is null)
+        {
+            if (!root.IsLoaded)
+            {
+                // Once: the handler takes itself off before it opens anything.
+                void OnRootLoaded(object sender, RoutedEventArgs e)
+                {
+                    root.Loaded -= OnRootLoaded;
+                    ReopenSettingsWhenRooted(attempt + 1);
+                }
+                root.Loaded += OnRootLoaded;
+                return;
+            }
+            // Loaded but not rooted yet: try again after the dispatcher's pending work, a bounded number of times.
+            if (attempt >= RootRetries
+                || !DispatcherQueue.TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () => ReopenSettingsWhenRooted(attempt + 1)))
+                Services.AppDiagnostics.Log("language", "Settings not reopened: the window has no XamlRoot"); // not-prose: developer diagnostics
+            return;
+        }
+        OpenSettingsAtLanguage();
+    }
+
+    private async void OpenSettingsAtLanguage()
+    {
+        // The same one-dialog guard as the Settings button: a second ContentDialog on this XamlRoot would throw.
+        if (_settingsOpen) return;
+        _settingsOpen = true;
+        try { await ShowSettingsAsync(focusLanguage: true); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        finally { _settingsOpen = false; }
     }
 
     private void ApplyBackdrop(Services.WindowBackdropKind kind)
@@ -216,9 +398,11 @@ public sealed partial class MainWindow : Window
     {
         if (!on)
         {
+            // The key stays registered: a process that unregisters it can never register it again where another launch
+            // finds it (see ReleaseTray). With the setting off, Program starts a new launch normally without asking for
+            // the key, and a redirect that still lands here only brings this window forward.
             _tray?.Dispose();
             _tray = null;
-            ReleaseInstanceKey();
             return;
         }
         if (_tray is not null) return;
@@ -249,9 +433,8 @@ public sealed partial class MainWindow : Window
         catch (Exception ex) { ModManager.App.Services.AppDiagnostics.Log("tray", ex); } // not-prose: log category
     }
 
-    // Let go of the relaunch key, so a launch no longer comes here: when the tray is turned off (this
-    // window will never hide again) and on the way out (a launch redirected to a closing process
-    // would land nowhere).
+    // Let go of the relaunch key on the way out only (a launch redirected to a closing process would land
+    // nowhere). Never while the process lives on: it could not register the key again (see ReleaseTray).
     private static void ReleaseInstanceKey()
     {
         try { Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().UnregisterKey(); }
@@ -287,9 +470,11 @@ public sealed partial class MainWindow : Window
         if (_loaded) return;
         _loaded = true;
 #if DEBUG
-        // L7: the layout harness's probe. Does nothing unless MMB_LAYOUT_PROBE names a folder.
+        // L7: the layout harness's probe. Does nothing unless MMB_LAYOUT_PROBE names a folder. After a language
+        // switch it answers from this window.
         Diagnostics.LayoutProbe.Start(this);
 #endif
+        if (_carried is { } carried) { await AttachCarriedAsync(carried); return; }
 
         var rp = App.AppHost.Services.GetRequiredService<Services.RestorePointService>();
         // A recovery that throws must never keep the library from loading: it is logged and shown, and the
@@ -370,11 +555,45 @@ public sealed partial class MainWindow : Window
             await legacy.ShowAsync();
         }
 
+        HookRegistryChanged();
+    }
 
-        // After load: wire registry-changed so Safe Clear / Restore cause the mod list to repaint.
+    // A language switch built this window (L8a). The once-only startup (interrupted clear and restore, move recovery,
+    // the Nexus legacy-key notice) already ran in the first window, so this only loads and puts the carried state back.
+    private async Task AttachCarriedAsync(WindowState s)
+    {
+        try
+        {
+            await ViewModel.LoadAsync();
+            ViewModel.SetGrouping(s.Grouping);
+            await ViewModel.SetModeCommand.ExecuteAsync(s.ActiveMode);
+            ViewModel.ModFilterText = s.ModFilterText;
+            // An unapplied drag arrangement is not carried: load-order mode reopens on the saved order.
+            if (s.LoadOrderMode) await ViewModel.EnterLoadOrderAsync();
+            ViewModel.RestoreChips(s.ChipsGameId, s.DismissedChips, s.ExpandedChip);
+            _suppressOwnedToggleWarning = s.SuppressOwnedToggleWarning;
+            switch (s.View)
+            {
+                case ShellView.Game: ShowGameChrome(); break;
+                case ShellView.Updates: ShowLibrary(); ShowUpdates(); break;
+                default: ShowLibrary(); break;
+            }
+            _libraryVm.RestoreFilters(s.LibrarySearch, s.SourceFilter, s.TierFilter, s.BanRiskOnly);
+            _libraryVm.RestoreCheckMessages(s.CheckMessage, s.CheckUndoMessage);
+            // Last, so nothing above writes over it. A fixed line cannot be said again and is dropped.
+            ViewModel.CarryStatus(s.Status);
+        }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        HookRegistryChanged();
+        if (s.ReopenSettings) ReopenSettings();
+    }
+
+    // After load: wire registry-changed so Safe Clear / Restore cause the mod list to repaint.
+    private void HookRegistryChanged()
+    {
         var launcherService = App.AppHost.Services.GetRequiredService<Services.LauncherService>();
-        launcherService.RegistryChanged += () =>
-            DispatcherQueue.TryEnqueue(async () => await ViewModel.RefreshAsync());
+        _hooks.Add(_hooks.Guard(() => DispatcherQueue.TryEnqueue(async () => await ViewModel.RefreshAsync())),
+            h => launcherService.RegistryChanged += h, h => launcherService.RegistryChanged -= h);
     }
 
     // The "Restore failed" dialog, for a restore that returned a refusal: a game folder that moved, or the
@@ -542,12 +761,18 @@ public sealed partial class MainWindow : Window
     // switcher's selection to it and repaints the mod list for that game.
     private async void HideLibraryForGame()
     {
+        ShowGameChrome();
+        await ViewModel.LoadAsync();
+    }
+
+    // The game view's chrome, with no load: the caller has loaded or will load.
+    private void ShowGameChrome()
+    {
         HideUpdates();
         LibraryHost.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
         // In a game's mod view — surface the game-context title-bar controls (name, More, Play).
         GameTitleControls.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
         LaunchSplitButton.Visibility = Microsoft.UI.Xaml.Visibility.Visible;
-        await ViewModel.LoadAsync();
     }
 
     // Home button in the title bar — return to the Library landing view.
@@ -1039,7 +1264,7 @@ public sealed partial class MainWindow : Window
         else if (result == ContentDialogResult.Secondary && ModManager.Core.SafeUrl.IsHttpUrl(getUrl))
         {
             try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(getUrl!) { UseShellExecute = true }); }
-            catch (Exception ex) { ViewModel.StatusText = ModManager.Core.ErrorRemedy.Describe(ex); }
+            catch (Exception ex) { ViewModel.SetStatus(() => ModManager.Core.ErrorRemedy.Describe(ex)); }
         }
     }
 
@@ -1110,7 +1335,7 @@ public sealed partial class MainWindow : Window
         var file = await picker.PickSingleFileAsync();
         if (file is null) return;
 
-        await ViewModel.RefreshThenSayAsync(ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path));
+        await ViewModel.RefreshThenSayFixedAsync(ViewModel.SetDirectInjectConfigOverride(row.DirectInjectModId, rel, file.Path)); // fixed: the view model returns the outcome as a composed sentence
     }
 
     private async void OnAddMods(object sender, RoutedEventArgs e)
@@ -1153,7 +1378,8 @@ public sealed partial class MainWindow : Window
             // Point at the manual re-run instead of running it N times unattended.
             foreach (var (input, resolvedSaveDir) in dialog.BatchApproved)
                 await ViewModel.AddGameAsync(input, resolvedSaveDir, sweep: false);
-            ViewModel.StatusText = Loc.Plural("Main_BatchAdded", dialog.BatchApproved.Count);
+            var addedCount = dialog.BatchApproved.Count;
+            ViewModel.SetStatus(() => Loc.Plural("Main_BatchAdded", addedCount));
         }
         else
         {
@@ -1566,13 +1792,14 @@ public sealed partial class MainWindow : Window
         finally { _settingsOpen = false; }
     }
 
-    private async Task ShowSettingsAsync()
+    // focusLanguage opens Settings at the Language row: after a switch, and on the reopens a refused or failed switch makes (L8a).
+    private async Task ShowSettingsAsync(bool focusLanguage = false)
     {
         var avatars     = App.AppHost.Services.GetRequiredService<Services.AvatarService>();
         var themes      = App.AppHost.Services.GetRequiredService<Services.ThemeService>();
         var appSettings = App.AppHost.Services.GetRequiredService<Services.AppSettingsService>();
         var hwnd        = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        var dialog      = new SettingsDialog(hwnd, avatars, themes, appSettings, ViewModel) { XamlRoot = Content.XamlRoot };
+        var dialog      = new SettingsDialog(hwnd, avatars, themes, appSettings, ViewModel, focusLanguage) { XamlRoot = Content.XamlRoot };
         await dialog.ShowAsync();
         if (dialog.Changed)
         {
@@ -1580,13 +1807,28 @@ public sealed partial class MainWindow : Window
             ViewModel.RefreshThemes();
             ViewModel.NotifyAppIconChanged();
             // Re-apply the window/taskbar icon: prefer the user's, fall back to the bundled.
-            var iconPath = System.IO.File.Exists(avatars.AvatarIcoPath)
-                ? avatars.AvatarIcoPath
-                : BundledIconPath;
-            if (System.IO.File.Exists(iconPath)) AppWindow.SetIcon(iconPath);
+            ApplyIcon();
         }
         // A restore rewrote files under the active game; the list on screen is now stale.
         if (dialog.RestoreHappened) await ViewModel.RefreshAsync();
+
+        // L8a: a language pick. Settings has hidden, so no dialog is open on this window. Posted, never awaited: the
+        // switch runs to its end on the UI thread with no await, so the culture it applies stays applied. The return
+        // makes it the last thing this window does here: after the switch its view model is disposed.
+        if (dialog.LanguageChangeRequested)
+        {
+            var requested = dialog.RequestedLanguage;
+            var previous = dialog.LanguageBefore;
+            // Settings has hidden, so its one-dialog guard is done. Cleared here, not only in the caller's finally, which
+            // may run after the posted switch: a Busy or WriteOnly reopen must not find it still set (review M3).
+            _settingsOpen = false;
+            if (!DispatcherQueue.TryEnqueue(() => Services.LanguageSwitch.Run(this, requested, previous)))
+            {
+                Services.AppDiagnostics.Log("language", "the switch could not be posted"); // not-prose: developer diagnostics
+                appSettings.SetLanguage(previous);
+            }
+            return;
+        }
 
         // ── Post-close hand-offs ─────────────────────────────────────────────────────────────────
         // WinUI 3 forbids nesting a second ContentDialog while the first is still open. For any
@@ -1749,7 +1991,7 @@ public sealed partial class MainWindow : Window
         // No mod lane: this whole feature is "find what's already installed so you can toggle it",
         // and a no-lane game can't toggle anything. Refuse before the prompt too, for the same reason
         // as the RefuseIfLongOpRunning check above — never ask a question this can't act on (F2).
-        if (ViewModel.HasNoModLane) { ViewModel.StatusText = ModManager.Core.ModListEmptyState.NoModLane; return; }
+        if (ViewModel.HasNoModLane) { ViewModel.SetStatus(() => ModManager.Core.ModListEmptyState.NoModLane); return; }
 
         var ask = new ContentDialog
         {
@@ -2061,11 +2303,11 @@ public sealed partial class MainWindow : Window
             // setting this first meant the one press that puts a whole game back reported the mod
             // count instead - the confirmation replaced by a fact nobody asked for. Caught by the
             // smoke run, which read the status line the user would have read.
-            ViewModel.StatusText = savesStayHeld
+            ViewModel.ShowFixedStatus(savesStayHeld // fixed: the summary is a sentence the put-back composed
                 ? Loc.Format("Main_PutBackSummarySavesHeld", result.Summary)
-                : result.Summary;
+                : result.Summary);
         }
-        catch (Exception ex) { ViewModel.StatusText = ModManager.Core.ErrorRemedy.Describe(ex); }
+        catch (Exception ex) { ViewModel.SetStatus(() => ModManager.Core.ErrorRemedy.Describe(ex)); }
     }
 
     // The FRAMEWORK chip in the game-state strip. Wave 7 wired this straight to a download page and
@@ -2252,13 +2494,13 @@ public sealed partial class MainWindow : Window
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = Loc.Get("Main_NoGameDataDir");
+            ViewModel.SetStatus(() => Loc.Get("Main_NoGameDataDir"));
             return;
         }
 
         var dialog = new IniEdit.IniEditorDialog(iniPath, dataDir, row.ModId) { XamlRoot = Content.XamlRoot };
         await dialog.ShowAsync();
-        if (dialog.StatusMessage is not null) ViewModel.StatusText = dialog.StatusMessage;
+        if (dialog.StatusMessage is not null) ViewModel.ShowFixedStatus(dialog.StatusMessage); // fixed: the INI editor hands back its outcome as a composed sentence
     }
 
     private async Task ShowCockpitForRowAsync(ModRowViewModel row)
@@ -2348,7 +2590,7 @@ public sealed partial class MainWindow : Window
                 saveBtn.Click += async (_, _) =>
                 {
                     try { await ViewModel.SaveConfigValueAsync(capturedCfgPath, capturedSection, capturedKey, capturedBox.Text); }
-                    catch (Exception ex) { ViewModel.StatusText = Loc.Format("Main_ConfigSaveFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex)); }
+                    catch (Exception ex) { ViewModel.SetStatus(() => Loc.Format("Main_ConfigSaveFailed", ModManager.Core.Text.CoreTextArg.MessageOf(ex))); }
                 };
                 Grid.SetColumn(saveBtn, 2);
 

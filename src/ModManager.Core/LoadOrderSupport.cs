@@ -127,6 +127,10 @@ public sealed record LoadOrderUndoResult(
     IReadOnlyList<(string File, string Error)> Failures,
     bool LoadOrderCleared)
 {
+    /// <summary>True when <see cref="Describe"/> says a reason that was composed when the undo ran (a failed rename's
+    /// error), so the line cannot be said again in another language (L8a). A left-alone item's reason composes when read.</summary>
+    public bool HoldsComposedReasons => Failures.Count > 0;
+
     /// <summary>The status line: what was renamed, then every file left as it is and why — blocked up
     /// front, or rolled back because a rename failed partway.</summary>
     public string Describe()
@@ -161,6 +165,10 @@ public sealed record LoadOrderApplyResult(
     public LoadOrderMechanism Mechanism => Support.Mechanism;
     public string? Reason => Support.Reason;
     public bool Supported => Support.Supported;
+
+    /// <summary>True when <see cref="Describe"/> says a reason that was composed when the apply ran: the refusal, the
+    /// rule's reason, or why a mod was left alone. The line cannot be said again in another language then (L8a).</summary>
+    public bool HoldsComposedReasons => Refusal is not null || (!Supported && Reason is not null) || LeftAlone.Count > 0;
 
     /// <summary>The status line. Says "applied" only when something was.</summary>
     public string Describe()

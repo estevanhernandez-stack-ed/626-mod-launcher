@@ -404,7 +404,7 @@ public class LibraryHomeEnglishPinsTests : IDisposable
         var p = stored.CloneShallow();
         p.SteamAppId = null;
         p.StoreSource = "ea";
-        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, "p", "f", LibraryFindingTier.Quiet, p, "fp1");
+        return new LibraryFinding(stored.Id, LibraryFindingKinds.StoreMismatch, FindingText.Of("LibraryCheck_StoreMismatch", "G"), FindingText.Of("LibraryCheck_StoreMismatchFix"), LibraryFindingTier.Quiet, p, "fp1");
     }
 
     private string DataRoot() => Dir("appdata-" + Guid.NewGuid().ToString("N"));

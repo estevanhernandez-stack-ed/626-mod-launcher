@@ -128,7 +128,7 @@ public class WholeSentenceAppPinsTests
     {
         Assert.Equal("Matched 2 of 5 on CurseForge.", Format("MainVm_CfMatched", 2, 5));
         Assert.Equal("Matched 2 of 5 on CurseForge, +3 from Vortex/Nexus.", Format("MainVm_CfMatchedVortex", 2, 5, 3));
-        Assert.Contains("vtx > 0 ? Loc.Format(\"MainVm_CfMatchedVortex\", r.Matched, r.Total, vtx)", Source(Path.Combine("ViewModels", "MainViewModel.cs")));
+        Assert.Contains("vortex > 0 ? Loc.Format(\"MainVm_CfMatchedVortex\", matched, total, vortex)", Source(Path.Combine("ViewModels", "MainViewModel.cs")));
     }
 
     [Theory]
@@ -139,8 +139,9 @@ public class WholeSentenceAppPinsTests
         Assert.Equal($"Re-scan done — {n} {noun}.", Format("MainVm_Rescan" + form, n));
         Assert.Equal($"Re-scan done — {n} {noun}, Mod Engine 2 config linked.", Format("MainVm_RescanMe2" + form, n));
         var cs = Source(Path.Combine("ViewModels", "MainViewModel.cs"));
-        Assert.Contains("g!.ModEngineConfig is not null ? Loc.Plural(\"MainVm_RescanMe2\", found)", cs);
-        Assert.Contains(": Loc.Plural(\"MainVm_Rescan\", found);", cs);
+        Assert.Contains("var me2 = g?.ModEngineConfig is not null;", cs);
+        Assert.Contains(": me2 ? Loc.Plural(\"MainVm_RescanMe2\", found)", cs);
+        Assert.Contains(": Loc.Plural(\"MainVm_Rescan\", found));", cs);
     }
 
     // ---------- Core, read from the App ----------

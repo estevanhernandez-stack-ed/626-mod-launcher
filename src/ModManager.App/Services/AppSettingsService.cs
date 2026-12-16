@@ -165,9 +165,12 @@ public sealed class AppSettingsService : IDisposable
     public static string DefaultPath { get; } = AppSettingsFile.PathIn(System.IO.Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "ModManagerBuilder"));
 
-    public AppSettingsService()
+    public AppSettingsService() : this(DefaultPath) { }
+
+    /// <summary>An instance over a given file: the tests' temp file (L8a), never the real one.</summary>
+    internal AppSettingsService(string path)
     {
-        Path = DefaultPath;
+        Path = path;
 
         // Core reads the file (one parse, per-key defaults), so the agent's get_app_settings reports
         // exactly what this instance starts from.
@@ -183,6 +186,19 @@ public sealed class AppSettingsService : IDisposable
         _keepPluginsUpdated = snapshot.KeepPluginsUpdated;
         _closeToTray = snapshot.CloseToTray;
         _themeId = snapshot.ThemeId;
+        _language = snapshot.Language;
+    }
+
+    private string? _language;
+
+    /// <summary>The UI language the person picked, or null to follow Windows (L8a). Read at startup by Program.</summary>
+    public string? Language => _language;
+
+    public void SetLanguage(string? tag)
+    {
+        if (string.Equals(_language, tag, StringComparison.Ordinal)) return;
+        _language = tag;
+        Save("language", tag is null ? null : JsonValue.Create(tag));
     }
 
     public void SetBackdrop(WindowBackdropKind kind)

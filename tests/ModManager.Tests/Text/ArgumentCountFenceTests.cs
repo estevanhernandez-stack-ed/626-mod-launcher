@@ -36,6 +36,14 @@ public class ArgumentCountFenceTests
     [Fact] public void A_keyed_exception_with_a_collection_counts_its_items() =>
         Assert.Single(Check("""throw new CoreUserException("C_One", [a, b]);"""));
 
+    [Fact] public void Stored_text_and_finding_text_calls_are_counted()
+    {
+        Assert.Empty(Check("""var t = FindingText.Of("C_One", a);"""));
+        Assert.Single(Check("""var t = FindingText.Of("C_One");"""));
+        Assert.Single(Check("""var t = StoredText.Of("C_One", a, b);"""));
+        Assert.Empty(Check("""var t = StoredText.PluralOf("C_Plain", n, a);"""));
+        Assert.Single(Check("""var t = StoredText.PluralOf("C_Plain", n);"""));
+    }
     [Fact] public void A_qualified_receiver_is_scanned()
     {
         Assert.Single(Check("""var s = Text.CoreText.Format("C_One");"""));

@@ -1,12 +1,18 @@
 using ModManager.Core;
 using ModManager.Core.LibraryCheck;
 using ModManager.Core.Manifest;
+using ModManager.Core.Text;
 using ModManager.App.Text;
 
 namespace ModManager.App.Services;
 
-/// <summary>One quiet fix the check applied: what was written, and the line the one-line notice can show.</summary>
-public sealed record LibraryCheckNotice(AppliedFix Fix, string GameName, string Sentence);
+/// <summary>A quiet fix the check applied. <see cref="Sentence"/> is the finding's problem and fix, composed in the current
+/// language when read; empty for a fix read back from the log (its sentence was never stored).</summary>
+public sealed record LibraryCheckNotice(AppliedFix Fix, string GameName, LibraryFinding? Finding)
+{
+    public string Sentence => Finding is null ? ""
+        : Finding.Fix is { Length: > 0 } fix ? CoreText.Sentences(Finding.Problem, fix) : Finding.Problem;
+}
 
 /// <summary>What one pass did. <see cref="Ran"/> is false when the daily debounce said not yet.</summary>
 public sealed record LibraryCheckResult(
@@ -65,7 +71,7 @@ public sealed class LibraryCheckService
         var names = _svc.LoadRegistry().Games.ToDictionary(g => g.Id, g => g.GameName, StringComparer.Ordinal);
         return LibraryCheckLog.RecentQuiet(LibraryCheckLog.Read(LauncherService.DataRoot), DateTime.UtcNow)
             .Where(a => names.ContainsKey(a.GameId))
-            .Select(a => new LibraryCheckNotice(a, names[a.GameId], ""))
+            .Select(a => new LibraryCheckNotice(a, names[a.GameId], null))
             .ToList();
     }
 
@@ -112,7 +118,7 @@ public sealed class LibraryCheckService
                 var fix = LibraryCheckApply.Apply(root, f, now, pass);
                 if (fix is null) continue;
                 var name = registry.Games.FirstOrDefault(g => g.Id == f.GameId)?.GameName ?? f.GameId;
-                applied.Add(new LibraryCheckNotice(fix, name, f.Fix is { Length: > 0 } fx ? $"{f.Problem} {fx}" : f.Problem)); // not-prose: joins two Core sentences with a space
+                applied.Add(new LibraryCheckNotice(fix, name, f));
             }
             catch (Exception e) { AppDiagnostics.Log("library-check", e); } // not-prose: a log source tag
         }

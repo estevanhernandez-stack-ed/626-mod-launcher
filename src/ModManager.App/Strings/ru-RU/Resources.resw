@@ -54,6 +54,8 @@
   <data name="SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Оставшиеся папки</value></data>
   <data name="SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Сброс</value></data>
   <data name="SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Точки возврата</value></data>
+  <data name="SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Язык</value></data>
+  <data name="SettingsLanguageHeading.Text" xml:space="preserve"><value>Язык</value></data>
   <data name="SettingsLeftoverCopy.Content" xml:space="preserve"><value>Сохранить копию…</value></data>
   <data name="SettingsLeftoverRemove.Content" xml:space="preserve"><value>Удалить</value></data>
   <data name="SettingsLeftoverShow.Content" xml:space="preserve"><value>Показать файлы</value></data>
@@ -142,6 +144,8 @@
   <data name="Settings_KindPatchDay" xml:space="preserve"><value>Снимок Дня патча</value></data>
   <data name="Settings_KindSafeClear" xml:space="preserve"><value>Безопасное снятие модов</value></data>
   <data name="Settings_KindSnapshot" xml:space="preserve"><value>Снимок</value></data>
+  <data name="Settings_LanguageBusy" xml:space="preserve"><value>626 занят. Выберите язык, когда он закончит.</value></data>
+  <data name="Settings_LanguageFollowWindows" xml:space="preserve"><value>Как в Windows</value></data>
   <data name="Settings_LeftoverBusyCopying" xml:space="preserve"><value>Копирование еще идет — дождитесь его завершения.</value></data>
   <data name="Settings_LeftoverBusyRemoving" xml:space="preserve"><value>Удаление еще идет — дождитесь его завершения.</value></data>
   <data name="Settings_LeftoverCheckFailed" xml:space="preserve"><value>Не удалось проверить оставшиеся папки</value></data>

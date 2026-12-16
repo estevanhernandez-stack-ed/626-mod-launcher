@@ -115,7 +115,9 @@ public class LastFragmentsPinsTests
 
         var cs = AppSource(Path.Combine("ViewModels", "MainViewModel.cs"));
         Assert.Contains("Loc.Format(\"MainVm_TurnOnFailed\", master, outcome.Reason)", cs);
-        Assert.Contains("Loc.Format(\"MainVm_StillOff\", row.Mod.Name, outcome.Reason)", cs);
+        // L8a: the status composer captures locals, so the reason is copied as it is, then shown as it is.
+        Assert.Contains("var reason = outcome.Reason;", cs);
+        Assert.Contains("Loc.Format(\"MainVm_StillOff\", modName, reason)", cs);
         Assert.Contains("Loc.Format(\"MainVm_NameError\", Path.GetFileName(v.SourcePath), v.Reason)", cs);
         Assert.DoesNotContain("TrimEnd('.')", cs);
     }
@@ -158,8 +160,8 @@ public class LastFragmentsPinsTests
     {
         var cs = AppSource(Path.Combine("ViewModels", "MainViewModel.cs"));
         Assert.DoesNotContain("string.Join(\". \"", cs);
-        Assert.Contains("StatusText = CoreText.Sentences([.. statusParts]);", cs);
-        Assert.Contains("StatusText = CoreText.Sentences([.. frameworkOutcome.StatusParts]);", cs);
+        Assert.Contains("ShowFixedStatus(CoreText.Sentences([.. statusParts]));", cs);
+        Assert.Contains("ShowFixedStatus(CoreText.Sentences([.. frameworkOutcome.StatusParts]));", cs);
         Assert.Contains("CoreText.Sentences(DropCountsSentence(", cs);
         Assert.Contains("(> 0, > 0) => Loc.Format(\"MainVm_DropIdentifiedBoth\", curseForge, nexus),", cs);
         Assert.Contains("updated > 0 ? Loc.Format(\"MainVm_DropCountsKept\"", cs);

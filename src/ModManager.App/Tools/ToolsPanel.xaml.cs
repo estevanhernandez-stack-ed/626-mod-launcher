@@ -22,6 +22,9 @@ public sealed partial class ToolsPanel : UserControl
         InitializeComponent();
     }
 
+    /// <summary>Stop the panel's bindings tracking a retiring window's view model (L8a).</summary>
+    public void StopBindings() => Bindings?.StopTracking();
+
     /// <summary>The active main-window VM. Set by the host (MainWindow) right after the VM is built.
     /// Null until then — bindings on the XAML use <c>x:Bind … Mode=OneWay</c> so empty collections
     /// + collapsed visibility is the harmless default. Notifications for the visibility properties
@@ -145,8 +148,8 @@ public sealed partial class ToolsPanel : UserControl
         ModManager.App.Services.DialogTheming.Apply(dialog);
         if (await dialog.ShowAsync() != ContentDialogResult.Primary) return;
 
-        ViewModel.StatusText = ViewModel.UninstallFramework(m.FrameworkId);
-        await ViewModel.RefreshAsync();
+        // Said after the reload, which would otherwise replace it with the enabled count at once.
+        await ViewModel.RefreshThenSayFixedAsync(ViewModel.UninstallFramework(m.FrameworkId)); // fixed: the uninstall returns its outcome as a composed sentence
     }
 
     private async void OnEditFrameworkConfigClick(object sender, RoutedEventArgs e)
@@ -182,12 +185,12 @@ public sealed partial class ToolsPanel : UserControl
         var dataDir = ViewModel.GameDataDirPublic();
         if (string.IsNullOrEmpty(dataDir))
         {
-            ViewModel.StatusText = Loc.Get("Tools_NoDataDir");
+            ViewModel.SetStatus(() => Loc.Get("Tools_NoDataDir"));
             return;
         }
 
         var dialog = new IniEdit.IniEditorDialog(iniPath, dataDir, m.FrameworkId) { XamlRoot = this.XamlRoot };
         await dialog.ShowAsync();
-        if (dialog.StatusMessage is not null) ViewModel.StatusText = dialog.StatusMessage;
+        if (dialog.StatusMessage is not null) ViewModel.ShowFixedStatus(dialog.StatusMessage); // fixed: the INI editor hands back its outcome as a composed sentence
     }
 }

@@ -185,6 +185,12 @@ L8a. **Switch the language live.** `M`
     one-shot message the App is holding (a status line after an action, an error shown) keeps its language until
     something replaces it. If that is not good enough for the Store, keep the key and arguments beside the message
     (`CoreTextException` already carries them) and recompose on switch. Sized with that cost named.
+    Done. The picker in Settings builds a new window in the new culture and retires the old one, with held status lines,
+    library findings and the tray recomposed. A failed switch restores the old window and setting. The smoke
+    (`scripts/smoke-language-switch.ps1`) and the lane (`measure-layout.ps1 -SwitchFrom`, `-ParityWith`) check it live.
+    Known limits: scroll position, an unapplied drag arrangement and the restore size of a maximized window are not
+    carried, and disk-derived blocker sentences stay in the pass's language until the next check. Rule:
+    `.claude/rules/language-switch.md`.
 L8. **Declare the languages and ship.** `S`
     Package manifest languages only once a catalog is complete (and the publish's `TrimWinUiLanguages` keeps the same
     cultures, or WinUI's own control text stays English), a language picker in Settings, localized listing

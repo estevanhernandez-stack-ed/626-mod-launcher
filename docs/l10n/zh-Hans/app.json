@@ -4890,6 +4890,14 @@
       "text": "回退点",
       "en": "sha256:29f90b645a920d6be713fde4cc0899dffdbb612ec3690d56abbc807565531ed9"
     },
+    "SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name": {
+      "text": "语言",
+      "en": "sha256:a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1"
+    },
+    "SettingsLanguageHeading.Text": {
+      "text": "语言",
+      "en": "sha256:a4fe65264ef7dbb38d104b1e81eb3350f3142f3d16f32bdec39b1d9b42c1b8d1"
+    },
     "SettingsLeftoverCopy.Content": {
       "text": "另存副本…",
       "en": "sha256:f848439727c50b54dc8021387cb64800d406b2246fe6d633bd389f180bed32df"
@@ -5177,6 +5185,14 @@
     "Settings_KindSnapshot": {
       "text": "快照",
       "en": "sha256:6ad27bd4ec33b079208334dfea86ff96900f95ca640dda1d2638d694d077668b"
+    },
+    "Settings_LanguageBusy": {
+      "text": "626 正忙。完成后再选择语言。",
+      "en": "sha256:7e9679248f378296e2b089755eb81e30d703a280708867ded5439a1dd1bea38a"
+    },
+    "Settings_LanguageFollowWindows": {
+      "text": "跟随 Windows",
+      "en": "sha256:4230b39f71b96c46b516440e6979083330d79a32d34e81f0370f608742cb0075"
     },
     "Settings_LeftoverBusyCopying": {
       "text": "仍在复制，请等待完成。",

@@ -21,6 +21,9 @@ public sealed partial class LibraryView : UserControl
         InitializeComponent();
     }
 
+    /// <summary>Stop the page's bindings tracking a retiring window's view model (L8a).</summary>
+    public void StopBindings() => Bindings?.StopTracking();
+
     // A recent cover card opens the game's mod view (same as Manage).
     private void OnRecentClick(object sender, RoutedEventArgs e)
     {

@@ -79,8 +79,8 @@ public static class LibraryChecker
 
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.StoreMismatch,
-            CoreText.Format("LibraryCheck_StoreMismatch", game.GameName),
-            CoreText.Get("LibraryCheck_StoreMismatchFix"),
+            FindingText.Of("LibraryCheck_StoreMismatch", game.GameName),
+            FindingText.Of("LibraryCheck_StoreMismatchFix"),
             LibraryFindingTier.Quiet, proposed,
             string.Join("|", LibraryFindingKinds.StoreMismatch, ms.PackageFamilyName, game.SteamAppId ?? "", game.LaunchUrl ?? ""));
     }
@@ -103,8 +103,8 @@ public static class LibraryChecker
         proposed.ManifestId = target.Id;
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.ManifestRelink,
-            CoreText.Format("LibraryCheck_Relink", game.GameName, game.ManifestId),
-            CoreText.Format("LibraryCheck_RelinkFix", target.Name),
+            FindingText.Of("LibraryCheck_Relink", game.GameName, game.ManifestId),
+            FindingText.Of("LibraryCheck_RelinkFix", target.Name),
             LibraryFindingTier.Quiet, proposed,
             string.Join("|", LibraryFindingKinds.ManifestRelink, game.ManifestId, target.Id));
     }
@@ -119,8 +119,8 @@ public static class LibraryChecker
             return null;
         return new LibraryFinding(
             game.Id, LibraryFindingKinds.LaunchStale,
-            CoreText.Format("LibraryCheck_LaunchStale", game.GameName),
-            CoreText.Get("LibraryCheck_LaunchStaleFix"),
+            FindingText.Of("LibraryCheck_LaunchStale", game.GameName),
+            FindingText.Of("LibraryCheck_LaunchStaleFix"),
             LibraryFindingTier.Offered, proposed,
             string.Join("|", LibraryFindingKinds.LaunchStale,
                 string.Join(";", proposed.LaunchTargets.Select(t => $"{t.Label}>{t.Kind}>{t.Target}>{t.Args}")),
@@ -150,23 +150,25 @@ public static class LibraryChecker
         var proposed = game.CloneShallow();
         proposed.GameRoot = hit.InstallDir;
         var plan = RegistrationChange.Plan(game, proposed);
-        var problem = CoreText.Format("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
+        var problem = FindingText.Of("LibraryCheck_Moved", game.GameName, game.GameRoot, hit.InstallDir);
         var fingerprint = string.Join("|", LibraryFindingKinds.Moved, game.GameRoot, hit.InstallDir);
 
+        // The blockers read the disk, so they are composed now and carried as data: they stay in the pass's language
+        // until the next check.
         if (!plan.CanSave)
             return new LibraryFinding(game.Id, LibraryFindingKinds.Moved,
-                CoreText.Sentences(problem, CoreText.Format("LibraryCheck_MovedBlocked", CoreText.Sentences([.. plan.Blockers]))),
+                problem.And(StoredText.Of("LibraryCheck_MovedBlocked", CoreText.Sentences([.. plan.Blockers]))),
                 null, LibraryFindingTier.Offered, null, fingerprint);
 
-        var fix = CoreText.Sentences(CoreText.Format("LibraryCheck_MovedFix", hit.InstallDir),
-            plan.DataDir is { } move ? CoreText.Plural("LibraryCheck_MovedData", move.FileCount) : "");
+        var fix = FindingText.Of("LibraryCheck_MovedFix", hit.InstallDir);
+        if (plan.DataDir is { } move) fix = fix.And(StoredText.PluralOf("LibraryCheck_MovedData", move.FileCount));
         return new LibraryFinding(game.Id, LibraryFindingKinds.Moved, problem, fix,
             LibraryFindingTier.Offered, proposed, fingerprint);
     }
 
     private static LibraryFinding Missing(GameEntry game)
         => new(game.Id, LibraryFindingKinds.Missing,
-            CoreText.Format("LibraryCheck_Missing", game.GameName, game.GameRoot),
+            FindingText.Of("LibraryCheck_Missing", game.GameName, game.GameRoot),
             null, LibraryFindingTier.Offered, null,
             string.Join("|", LibraryFindingKinds.Missing, game.GameRoot));
 

@@ -46,17 +46,21 @@ internal static class LayoutProbe
     private static int _queued;
 
     private const string CloseAction = "close"; // not-prose: developer diagnostics
+    private const string StatusAction = "status"; // not-prose: developer diagnostics
 
     /// <summary>
-    /// A request. <c>action: "close"</c> hides every open ContentDialog and measures nothing. <c>append: true</c> merges
+    /// A request. <c>action: "close"</c> hides every open ContentDialog and measures nothing. <c>action: "status"</c> sets
+    /// a composed status line on the main window (L8a). <c>append: true</c> merges
     /// this run into the existing report (a scrolled surface measured in steps) instead of replacing it.
     /// </summary>
     private sealed record ProbeRequest(string? Surface, string? Size, string? Action, bool Append);
 
     public static void Start(Window window)
     {
+        // A language switch built a new main window: answer from it with the same watcher (L8a).
+        if (_watcher is not null) { _window = window; return; }
         var folder = Environment.GetEnvironmentVariable(FolderVariable);
-        if (string.IsNullOrWhiteSpace(folder) || _watcher is not null) return;
+        if (string.IsNullOrWhiteSpace(folder)) return;
 
         _folder = Path.GetFullPath(folder);
         Directory.CreateDirectory(_folder);
@@ -103,6 +107,13 @@ internal static class LayoutProbe
             consumed = true;
             if (req?.Action is { } action)
             {
+                // L8a: a status line composed from the table, so the switch check can read it in the new language.
+                if (string.Equals(action, StatusAction, StringComparison.Ordinal))
+                {
+                    if (_window is MainWindow main) main.ViewModel.SetStatus(() => Text.Loc.Format("MainVm_EnabledCount", 9001, 9002));
+                    AppendLog(string.Create(CultureInfo.InvariantCulture, $"{DateTime.UtcNow:O} status: set")); // not-prose: developer diagnostics
+                    return;
+                }
                 if (!string.Equals(action, CloseAction, StringComparison.Ordinal))
                     throw new InvalidDataException($"Unknown probe action '{action}'."); // not-prose: developer diagnostics
                 var hidden = CloseDialogs(_window!);

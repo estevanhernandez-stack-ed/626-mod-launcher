@@ -28,6 +28,9 @@ public static class Program
         // one and apply it to the .NET cultures and to MRT (ICU is on, so the cultures would follow the Windows region).
         ApplyLanguage();
 
+        // A status line whose composer fails on a language switch is dropped or kept as it was; the log says why (L8a).
+        ModManager.App.Text.HeldText.FailureLog = e => ModManager.App.Services.AppDiagnostics.Log("heldtext", e); // not-prose: log tag
+
         // Close to tray (B1): a launcher hidden in the tray is still running, so starting it again
         // from the Start menu must bring that window back, not open a second one over the same
         // games.json. Only with the setting on; with it off nothing ever hides, and two windows
@@ -61,38 +64,21 @@ public static class Program
             // past UiLanguage.Shipped, which still holds only en-US. Release builds never read the variable.
             if (ModManager.Core.Text.UiLanguage.ParseOverride(Environment.GetEnvironmentVariable("MMB_UI_LANGUAGE")) is { } forced)
             {
-                ModManager.Core.Text.UiLanguage.Apply(forced);
-                SetResourceLanguage(forced);
+                ModManager.App.Services.LanguageApply.Apply(forced);
                 return;
             }
 #endif
             var setting = ModManager.Core.AppSettingsFile.Read(ModManager.App.Services.AppSettingsService.DefaultPath).Language;
-            var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, WindowsLanguages(), ModManager.Core.Text.UiLanguage.Shipped);
-            ModManager.Core.Text.UiLanguage.Apply(tag);
-            SetResourceLanguage(tag);
+            var tag = ModManager.Core.Text.UiLanguage.Resolve(setting, ModManager.App.Services.LanguageApply.WindowsLanguages(),
+                ModManager.App.Services.LanguageApply.Available());
+            ModManager.App.Services.LanguageApply.Apply(tag);
         }
         catch (Exception e)
         {
             ModManager.App.Services.AppDiagnostics.Log("language", e);
             try { ModManager.Core.Text.UiLanguage.Apply(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
-            try { SetResourceLanguage(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
+            try { ModManager.App.Services.LanguageApply.SetResourceLanguage(ModManager.Core.Text.UiLanguage.Fallback); } catch { }
         }
-    }
-
-    // The MRT half, which x:Uid and ResourceLoader resolve against. Packaged and unpackaged keep the override in
-    // different places (L1 trap 2).
-    private static void SetResourceLanguage(string tag)
-    {
-        if (ModManager.App.Services.AgentToolService.PackageFamilyName() is not null)
-            Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
-        else
-            Microsoft.Windows.Globalization.ApplicationLanguages.PrimaryLanguageOverride = tag;
-    }
-
-    private static IReadOnlyList<string> WindowsLanguages()
-    {
-        try { return Windows.System.UserProfile.GlobalizationPreferences.Languages.ToList(); }
-        catch { return [System.Globalization.CultureInfo.CurrentUICulture.Name]; }
     }
 
     /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
@@ -104,8 +90,10 @@ public static class Program
         try
         {
             if (!new ModManager.App.Services.AppSettingsService().CloseToTray) return false;
-            // The key is held by whichever window has the tray (MainWindow.ApplyCloseToTray) and
-            // released when it turns the tray off or quits. Free means no window can be hidden: this
+            // The key is claimed by the first window that puts up a tray (MainWindow.ApplyCloseToTray) and
+            // held by that process until it quits, across a language switch and a tray turned off, since
+            // WinAppSDK never lets a process register it again once it let go (L8a). Free means no 626
+            // with a tray is running: this
             // call claims it for this launch, which is about to put up its own tray, and starts normally.
             main = AppInstance.FindOrRegisterForKey(App.InstanceKey);
             if (main.IsCurrent) return false;

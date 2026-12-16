@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 using ModManager.App.Text;
 using ModManager.App.ViewModels;
 using ModManager.Core.LibraryCheck;
+using ModManager.Core.Text;
 
 namespace ModManager.App;
 
@@ -117,7 +118,7 @@ public sealed class LibraryCheckFindingRow : ObservableObject
     private string Key => $"{Finding.GameId}.{Finding.Kind}"; // not-prose: automation key
 
     /// <summary>Problem, then the fix when there is one.</summary>
-    public string Label => Finding.Fix is { Length: > 0 } fix ? $"{Finding.Problem} {fix}" : Finding.Problem; // not-prose: joins two Core sentences
+    public string Label => Finding.Fix is { Length: > 0 } fix ? CoreText.Sentences(Finding.Problem, fix) : Finding.Problem;
 
     public bool IsMissing => Finding.Kind == LibraryFindingKinds.Missing;
     public bool CanApplyFix => !IsMissing && Finding.Proposed is not null;
