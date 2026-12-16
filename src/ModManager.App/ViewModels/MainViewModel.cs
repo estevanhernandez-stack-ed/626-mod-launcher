@@ -575,7 +575,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     /// <summary>The strip's per-game choices, for a language switch to carry (L8a).</summary>
     internal (string? GameId, string? Expanded, IReadOnlyList<string> Dismissed) ChipState()
-        => (_chipsGameId, ExpandedChip?.Id, [.. _dismissedChips]);
+        => (_chipsGameId, ExpandedChip?.Id, _dismissedChips.ToArray());
 
     private string? _carriedExpanded;
 
@@ -1542,7 +1542,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     // View toggle: group the list by source (paks / UE4SS installed / bundled), by MP-safety class or by category.
     // The id is the identity; the label is read once per view model, in its language.
     public IReadOnlyList<GroupingOption> GroupOptions { get; } =
-        [.. new[] { ModGrouping.Source, ModGrouping.Class, ModGrouping.Category }.Select(g => new GroupingOption(g, GroupingLabel(g)))];
+        new[] { ModGrouping.Source, ModGrouping.Class, ModGrouping.Category }.Select(g => new GroupingOption(g, GroupingLabel(g))).ToArray();
 
     [ObservableProperty] public partial GroupingOption? GroupOption { get; set; }
 
