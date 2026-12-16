@@ -30,6 +30,8 @@ from `CoreStrings.resx`. Never a literal. Spec: `docs/superpowers/specs/2026-12-
 - A sentence that embeds another failure's message passes `CoreTextArg.MessageOf(e)` as the argument, never `e.Message`.
   It renders the localized message on screen and `CoreTextLog.English(e)` when the sentence is written in English, so a
   keyed inner exception never puts its translation into a log or onto disk.
+- A message shown from a keyed exception goes through `CoreTextLog.Shown`. A Core record composed when read, not when made, is
+  the pattern for a sentence that must follow a language switch: `LibraryFinding` is the reference.
 - A string code compares or matches (a skip reason an agent or a test checks, a token read back from a file) is not
   prose: make it a named constant marked `// not-prose`, compared by name. `SkipReasons` in `GameContext.cs` is the
   reference.

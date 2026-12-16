@@ -366,3 +366,11 @@ resources. A dot-free `x:Uid` that equals a dot-free `AutomationId` (`BackdropBo
 The walk does not carry tooltips (`HelpText` is empty before and after). To read one: `SetFocus()` on the control through UIA,
 wait about 2.5 seconds, then `FindAll` on the desktop root for `ControlType.ToolTip` and read the element's `Name`. Compare it
 to the XAML literal in git. Task 4 read six this way, and all six matched.
+
+## Added with the live language switch (L8a)
+
+Settings: `SettingsLanguage` (the picker `ComboBox`), `SettingsLanguageBusy` (the `TextBlock` shown while a long operation holds the
+picker), and the items built in code, `SettingsLanguageItem.follow-windows` and `SettingsLanguageItem.<tag>` (`de-DE`, `ru-RU`,
+`zh-Hans`). Main window: `AppStatusText`, the status line. Walked live by the Task 11 smoke (`scripts/smoke-language-switch.ps1`):
+`SettingsLanguage`, every `SettingsLanguageItem.*` it picks (`de-DE`, `en-US`; `ru-RU`, `zh-Hans` and `follow-windows` with
+`-Extended`), and `AppStatusText`. Not walked: `SettingsLanguageBusy`, which needs a real long operation.
