@@ -39,9 +39,17 @@ To auto-publish without the draft step, use **Actions → Release → Run workfl
 - v1 cut: detected updates are recorded on `UpdateChecker.AvailableVersion` but not auto-downloaded. Wire the toolbar "Update available" indicator + download + apply-on-restart through this same service when the UI lands.
 - Dev runs (`bin/Debug`) and portable zips don't auto-update — `UpdateManager.IsInstalled` is `false` and the check exits cleanly.
 
-## SmartScreen
+## Code signing and SmartScreen
 
-First-time installs trigger SmartScreen ("Windows protected your PC"). Click **More info → Run anyway**. This is the v1 trade for shipping without a code-sign cert ($250-700/yr). Reputation builds with downloads — after a few hundred installs the warning typically goes away.
+Since 2026-12-15, CI signs the Velopack download through Azure Artifact Signing as 626Labs LLC. `vpk pack --azureTrustedSignFile` signs Setup.exe, `ModManager.App.exe` and the updater. The release job then checks all three and fails if any is unsigned or signed by another name, because vpk can skip signing without an error.
+
+The job runs in the GitHub environment `release`. Only `master` and `v*` tags can use it. It signs in to Azure with GitHub OIDC, so no secret is stored. These environment variables must be set: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `SIGNING_ENDPOINT`, `SIGNING_ACCOUNT`, `SIGNING_PROFILE`, `SIGNING_RESOURCE_GROUP` and `CERT_SUBJECT`. The Azure app registration needs a federated credential for this repo's `environment:release` subject and the Artifact Signing Certificate Profile Signer role.
+
+To prove signing without releasing, run the workflow from `master` with `upload=false`. The run builds, signs and checks. It keeps the files only as an Actions artifact, and it skips the GitHub upload and the NuGet publish.
+
+A local `scripts/build-velopack-release.ps1` run without `-SignFile` gives unsigned output. Use it for local tests only, never for a release.
+
+A signed file can still trigger SmartScreen ("Windows protected your PC") until the publisher builds download reputation. The fix is **More info → Run anyway**.
 
 For the Microsoft Store path (which signs through Microsoft + bypasses SmartScreen), see the agent-access design sketch's adjacency notes — that's a separate flow, not blocking on it.
 
