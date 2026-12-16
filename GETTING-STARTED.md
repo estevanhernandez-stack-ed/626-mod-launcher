@@ -67,8 +67,9 @@ keeps your mods are all a step away. [Getting your files back](docs/guide/gettin
 - **Portable:** download `626ModLauncher-win-Portable.zip` from the same page, unzip the whole folder anywhere, and run
   `ModManager.App.exe` from inside it. Nothing to install, and no .NET needed.
 
-Both GitHub builds are unsigned for now, so the first launch shows "Windows protected your PC". That's SmartScreen
-flagging an unsigned app, not a virus: click **More info**, then **Run anyway**.
+Both GitHub builds are signed by 626Labs LLC since v0.32.0. Until the signature builds a reputation, the first launch can
+still show "Windows protected your PC". That's SmartScreen being careful with a new publisher, not a virus: check that
+it names 626Labs LLC, then click **More info** and **Run anyway**.
 
 Found a bug, or a game that doesn't fit? [Open an issue on GitHub](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/issues).
 That's how this gets better.
