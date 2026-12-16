@@ -25,7 +25,7 @@ Spec: `docs/superpowers/specs/2026-12-15-l8a-live-language-switch-design.md`. Pi
 
 ## The order
 
-The switch is synchronous and posted. The cultures ride an `AsyncLocal`, so the reason must be set on the posting thread.
+The switch is synchronous and posted. The cultures ride an `AsyncLocal`, so the culture must be set on the thread that builds the new window, with no await between.
 
 1. Capture the window state.
 2. Apply the culture and `Loc.Reset`.
@@ -56,7 +56,7 @@ The old window retires only after the new one activates.
 
 ## How to check it
 
-1. Close 626 and close-to-tray. The scripts refuse to run while `ModManager.App` runs.
+1. Close 626. The scripts refuse to run while `ModManager.App` runs.
 2. Build the Debug App: `dotnet build src/ModManager.App/ModManager.App.csproj -p:Platform=x64 -p:Version=0.31.0`.
 3. `pwsh scripts/smoke-language-switch.ps1 -Exe <Debug exe> -Out <new folder>`. Add `-Extended` for the Refresh, ru-RU, zh-Hans and
    Follow Windows checks. Exit 0 passes. The script backs up and restores `app-settings.json` and `games.json`, and it turns
