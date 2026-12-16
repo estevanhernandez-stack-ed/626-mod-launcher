@@ -36,6 +36,6 @@ internal static class LanguageApply
     public static IReadOnlyList<string> WindowsLanguages()
     {
         try { return Windows.System.UserProfile.GlobalizationPreferences.Languages.ToList(); }
-        catch { return [System.Globalization.CultureInfo.CurrentUICulture.Name]; }
+        catch { return new[] { System.Globalization.CultureInfo.CurrentUICulture.Name }; }
     }
 }

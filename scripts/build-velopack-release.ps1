@@ -73,6 +73,7 @@ if (-not (Test-Path $iconPath)) {
 
 # ----- 2. dotnet publish ------------------------------------------------------
 # Self-contained so users don't need to install .NET 10 runtime first.
+# test.yml runs this same publish on every PR; keep the two in step.
 # Single-file off so Velopack can hash + delta-patch individual files (it walks the publish dir).
 
 if (-not $SkipPublish) {
