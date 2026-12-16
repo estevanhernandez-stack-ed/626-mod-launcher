@@ -27,15 +27,14 @@ LISTING = ROOT / "docs" / "store" / "listing"
 LANGUAGES = ["de", "ru", "zh-hans"]
 # The what's-new version the sheets carry. Step it with the sheets, every release: a stale
 # value here silently pairs one release's English with another's translations.
-WHATS_NEW_VERSION = "0.31.0.0"
+WHATS_NEW_VERSION = "0.32.0.0"
 
-# Product nouns and UI strings that stay exactly as written in every language. The app's UI is
-# English, so a path the reader must click is English too.
+# Product nouns that stay exactly as written in every language. Since 0.32.0 the app speaks each
+# listing's language, so a label the reader must click is written as that language's app shows it.
 UNTRANSLATED = [
     "626 Mod Launcher", "626Labs", "626Labs LLC", "Nexus Mods", "Nexus", "Steam", "EA app",
     "Game Pass", "Bethesda", "Skyrim Special Edition", "Fallout 4", "Starfield", "Plugins.txt",
-    "INI", ".zip", ".7z", ".rar", "Check my library", "Undo", "Help", "Settings",
-    "Show tips again",
+    "INI", ".zip", ".7z", ".rar",
 ]
 
 # (json key, heading prefix in the sheets, whole-field cap, per-line cap, max lines)
