@@ -129,3 +129,12 @@ save backup
 modding
 mod installer
 ```
+
+## Trademark info (reference, not sent to the Store)
+
+> The Store's one Copyright and trademark field takes only the Copyright line above (200-character cap). This covers
+> the four marks the listing names. Not translated: the translated sheets take this English statement.
+
+```
+Nexus Mods, Steam, EA app and Bethesda are trademarks of their respective owners. 626 Mod Launcher is an independent tool by 626Labs LLC, not affiliated with, endorsed by, or sponsored by any of them. Their names are used only to say which games, stores and mod sites the app works with.
+```
