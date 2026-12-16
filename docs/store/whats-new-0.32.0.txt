@@ -1,0 +1,7 @@
+Version 0.32.0
+
+• 626 now speaks German, Russian and Simplified Chinese, as well as English. It starts in your Windows language. To pick another, open Settings and choose one: 626 switches straight away, no restart.
+
+• Dates and numbers follow your Windows region.
+
+• Every screen was measured in all four languages, so longer German words and Chinese text fit their buttons and rows.
