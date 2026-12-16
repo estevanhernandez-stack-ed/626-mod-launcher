@@ -94,6 +94,11 @@
     <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
     <AppxBundle>Always</AppxBundle>
     <AppxBundlePlatforms>x64</AppxBundlePlatforms>
+    <!-- Keep every UI language in the application package. The default (Language|Scale|DXFeatureLevel) splits each
+         language but en-US out for a resource pack; this build made none, so 0.32.0.0 first came out English-only:
+         the manifest declared en-US and the de-DE, ru-RU and zh-Hans folders were gone. A language is a few MB, and
+         the language picker needs all of them installed. scripts/check-store-languages.ps1 reads the bundle. -->
+    <AppxBundleAutoResourcePackageQualifiers>Scale|DXFeatureLevel</AppxBundleAutoResourcePackageQualifiers>
   </PropertyGroup>
 
   <ItemGroup Condition="'$(Configuration)' == 'Store'">
