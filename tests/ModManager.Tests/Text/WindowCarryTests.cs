@@ -88,8 +88,14 @@ public class WindowCarryTests
         var restore = Body(vm, "internal void RestoreChips(");
         Assert.Contains("!string.Equals(gameId, _ctx?.Game.Id, StringComparison.Ordinal)) return;", restore);
         var rebuild = Body(vm, "public void RebuildStateChips()");
-        Assert.Contains("var keepExpanded = sameGame ? ExpandedChip?.Id ?? _carriedExpanded : null;", rebuild);
-        Assert.Contains("_carriedExpanded = null;", rebuild);
+        // The carried choice comes FIRST: LoadAsync has already set ExpandedChip to the default lead by the time
+        // RestoreChips rebuilds, so "ExpandedChip?.Id ?? carried" would never read the carried one (review I1).
+        var read = rebuild.IndexOf("var keepExpanded = sameGame ? _carriedExpanded ?? ExpandedChip?.Id : null;", StringComparison.Ordinal);
+        Assert.True(read >= 0, "the carried expansion is not read ahead of the current one");
+        // Used once: cleared after the read, so a later rebuild does not keep forcing it.
+        var clear = rebuild.IndexOf("_carriedExpanded = null;", StringComparison.Ordinal);
+        Assert.True(clear > read, "the carried expansion is not cleared after it is read");
+        Assert.Single(Regex.Matches(rebuild, @"\b_carriedExpanded\b(?!\s*=)"));
     }
 
     [Fact]
@@ -97,11 +103,27 @@ public class WindowCarryTests
     {
         var text = Window();
         var retire = Body(text, "internal void Retire()");
-        Assert.Contains("_hooks.Dispose();", retire);
-        Assert.Contains("_scope.Dispose();", retire);
         Assert.Contains("_swapping = true;", retire);
+        // The handlers and the scope go back FIRST, so a throw in a best-effort step cannot leave the retired window's
+        // CloseToTrayChanged or RegistryChanged hooked (review I2).
+        var hooks = retire.IndexOf("_hooks.Dispose();", StringComparison.Ordinal);
+        var scope = retire.IndexOf("_scope.Dispose();", StringComparison.Ordinal);
+        Assert.True(hooks >= 0 && scope > hooks, "Retire does not dispose _hooks, then _scope");
+        foreach (var step in new[] { "GetOpenPopupsForXamlRoot", "Bindings.StopTracking()", "_libraryView.StopBindings()", "ToolsRow.StopBindings()" })
+        {
+            var at = retire.IndexOf(step, StringComparison.Ordinal);
+            Assert.True(at > scope, $"{step} runs before the hooks and the scope are given back");
+            // Each best-effort step sits in its own try, so one throw cannot skip the rest.
+            var line = retire[..at].LastIndexOf('\n');
+            Assert.Contains("try {", retire[line..at]);
+        }
         // A constructor that fails takes back what it hooked.
-        Assert.Contains("_hooks.Dispose(); _scope.Dispose(); throw; }", Body(text, "internal MainWindow(WindowState? carried)"));
+        var ctor = Body(text, "internal MainWindow(WindowState? carried)");
+        Assert.Contains("_hooks.Dispose(); _scope.Dispose(); throw;", ctor);
+        // ...and the blooms it attached (review M2): the mark is read before the try, dropped from in the catch.
+        var mark = ctor.IndexOf("var bloomMark = Services.Bloom.Mark;", StringComparison.Ordinal);
+        Assert.True(mark >= 0 && mark < ctor.IndexOf("try\n", StringComparison.Ordinal), "the bloom mark is not read before the try");
+        Assert.Contains("Services.Bloom.DetachFrom(bloomMark);", ctor[ctor.LastIndexOf("catch", StringComparison.Ordinal)..]);
     }
 
     [Fact]
@@ -113,7 +135,10 @@ public class WindowCarryTests
         var release = Body(text, "internal void ReleaseTray()");
         Assert.Contains("_tray?.Dispose();", release);
         Assert.Contains("ReleaseInstanceKey();", release);
-        Assert.Contains("ApplyCloseToTray(", Body(text, "internal void ReclaimTray()"));
+        var reclaim = Body(text, "internal void ReclaimTray()");
+        Assert.Contains("ApplyCloseToTray(", reclaim);
+        // A failed new window may have pointed the library check at its disposed view model (review M1).
+        Assert.Contains("WireLibraryCheck();", reclaim);
     }
 
     [Fact]
@@ -124,6 +149,8 @@ public class WindowCarryTests
         Assert.DoesNotContain("MoveExecutor =", app);
         Assert.DoesNotContain("shell.ShowFromTray", app);
         Assert.Contains("internal static void SetMainWindow(Window window) => MainWindow = window;", app);
+        // Nothing roots the first window past OnLaunched (review M4).
+        Assert.DoesNotContain("_window", app);
         var wire = Body(Window(), "private void WireLibraryCheck()");
         Assert.Contains("check.OperationInProgress =", wire);
         Assert.Contains("check.MoveExecutor =", wire);

@@ -705,7 +705,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
         // Only within the same game does the user's choice of what to read survive a rebuild.
         // A carried expansion (a language switch) counts as the user's choice, once, and still yields to a worse chip.
-        var keepExpanded = sameGame ? ExpandedChip?.Id ?? _carriedExpanded : null;
+        // It comes first: by the time RestoreChips rebuilds, LoadAsync has already expanded the default lead.
+        var keepExpanded = sameGame ? _carriedExpanded ?? ExpandedChip?.Id : null;
         _carriedExpanded = null;
         StateChips.Clear();
         foreach (var chip in chips)

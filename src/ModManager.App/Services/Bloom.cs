@@ -36,18 +36,15 @@ public static class Bloom
     /// <summary>How many attachments exist. A window about to be replaced reads it before its successor attaches (L8a).</summary>
     public static int Mark => Attachments.Count;
 
-    /// <summary>Drop the attachments made before <paramref name="mark"/>: their window is closing, and theme changes must
-    /// stop reaching them. UI thread only, like every other member.</summary>
-    public static void DetachBefore(int mark)
-    {
-        var n = Math.Min(mark, Attachments.Count);
-        for (var i = 0; i < n; i++)
-        {
-            try { Attachments[i].Shadow.Dispose(); Attachments[i].Sprite.Dispose(); }
-            catch { /* already gone with its compositor */ }
-        }
-        Attachments.RemoveRange(0, n);
-    }
+    /// <summary>Drop the attachments made before <paramref name="mark"/>: their window is being replaced, and theme changes
+    /// must stop reaching them. Removes only, never disposes: the old window's SizeChanged and visibility handlers still
+    /// hold its sprites until it closes, and its compositor frees them with it. So this is safe at any point of a swap.
+    /// UI thread only, like every other member.</summary>
+    public static void DetachBefore(int mark) => MarkedList.RemoveBefore(Attachments, mark);
+
+    /// <summary>Drop the attachments made at or after <paramref name="mark"/>: a new main window whose constructor threw
+    /// (L8a). Removes only, like <see cref="DetachBefore"/>. UI thread only.</summary>
+    public static void DetachFrom(int mark) => MarkedList.RemoveFrom(Attachments, mark);
     private static Color _accent = Color.FromArgb(255, 0x4d, 0xa3, 0xff);
     private static Color _danger = Color.FromArgb(255, 0xf2, 0x5c, 0x73);
     private static double _blur = 4;

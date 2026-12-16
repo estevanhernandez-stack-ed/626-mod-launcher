@@ -28,8 +28,6 @@ public partial class App : Application
     /// <summary>The AppInstance key the tray window holds, so a relaunch can find it (close to tray, B1).</summary>
     public const string InstanceKey = "main";
 
-    private Window? _window;
-
     public App()
     {
         InitializeComponent();
@@ -164,9 +162,8 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         var shell = new MainWindow();
-        _window = shell;
-        MainWindow = _window;
-        _window.Activate();
+        MainWindow = shell;
+        shell.Activate();
 
         // Another launch of the launcher was redirected here (Program.RedirectedToRunningInstance,
         // close to tray): bring the current window back, which after a language switch is not the first one.

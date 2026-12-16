@@ -48,6 +48,8 @@ public sealed partial class MainWindow : Window
     internal MainWindow(WindowState? carried)
     {
         _carried = carried;
+        // Read before anything attaches, so a constructor that fails can drop its own blooms.
+        var bloomMark = Services.Bloom.Mark;
         try
         {
             InitializeComponent();
@@ -214,8 +216,12 @@ public sealed partial class MainWindow : Window
             if (carried is not null) ApplyBounds(carried);
             Activated += OnFirstActivated;
         }
-        // A constructor that fails takes back what it hooked, and the tray icon it may have put up.
-        catch { _tray?.Dispose(); _tray = null; _hooks.Dispose(); _scope.Dispose(); throw; }
+        // A constructor that fails takes back what it hooked, the tray icon it may have put up, and its blooms.
+        catch
+        {
+            Services.Bloom.DetachFrom(bloomMark);
+            _tray?.Dispose(); _tray = null; _hooks.Dispose(); _scope.Dispose(); throw;
+        }
     }
 
     // The window's icon: the user's avatar when there is one, else the bundled icon. At startup and after Settings.
@@ -290,20 +296,26 @@ public sealed partial class MainWindow : Window
     {
         _swapping = false;
         ApplyCloseToTray(App.AppHost.Services.GetRequiredService<Services.AppSettingsService>().CloseToTray);
+        // The failed window may have pointed the library check at its own, now disposed, view model.
+        WireLibraryCheck();
     }
 
-    /// <summary>After the new window is built: close open popups, take back every handler, stop the bindings and
-    /// dispose the view models (through the scope).</summary>
+    /// <summary>After the new window is built: take back every handler and dispose the view models (through the scope)
+    /// first, then, best effort, close open popups and stop the bindings. A throw in a best-effort step is logged and
+    /// skips nothing else.</summary>
     internal void Retire()
     {
         _swapping = true;
-        foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(Content.XamlRoot))
-            popup.IsOpen = false;
         _hooks.Dispose();
-        Bindings.StopTracking();
-        _libraryView.StopBindings();
-        ToolsRow.StopBindings();
         _scope.Dispose();
+        try { foreach (var popup in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(Content.XamlRoot)) popup.IsOpen = false; }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { Bindings.StopTracking(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { _libraryView.StopBindings(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
+        try { ToolsRow.StopBindings(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("language", e); } // not-prose: log category
     }
 
     /// <summary>Close for a swap: no hide to the tray, and the key stays with the new window.</summary>
