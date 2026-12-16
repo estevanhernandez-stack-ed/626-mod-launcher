@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "product": "626 Mod Launcher",
-  "generatedAt": "2026-12-13T06:17:06.399Z",
-  "sourceCommit": "b3ad83b546042fbb3d72524aba3f1a304d720b87",
+  "generatedAt": "2026-12-16T05:20:37.065Z",
+  "sourceCommit": "453310295333d83d16d21e1ac5686f4eb93b7fc3",
   "entries": {
     "de": {
       "shortDescription": {
@@ -11,31 +11,31 @@
         "pairHash": "ae893c62997df548bc9e8e9e13b8d132121cca9a88a93b7841079cffbd20471f",
         "status": "approved",
         "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:03.938Z"
+        "approvedAt": "2026-12-16T05:20:34.873Z"
       },
       "longDescription": {
-        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
-        "translationHash": "508d3bd9f06d267f7ce877a24062152ce601245d912f8ed47b190b007864e991",
-        "pairHash": "45dc5058bb68171fc82c109a04ed1c076b75ebd2fb0c95ab5665fd72c5420b8f",
+        "enHash": "9f32f5166b7b6ff54f1d6a53cff09aec694a1fdca767152e1ac36951c5b59ec7",
+        "translationHash": "d21ab537fa0ddb02231744fa30111d75aa5a1bc73c617e3c945e40e12facf03e",
+        "pairHash": "875aa5b936269dc76edd8c832257baf61ef29b8439e839d17536f6c4fe08aa0b",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.006Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:18.662Z"
       },
       "features": {
         "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
-        "translationHash": "048ad781a771e233e0168502ef70a945aef674da85990719c06b827ee982a810",
-        "pairHash": "1e4f66fff55a0ff2c95f8922eb44d83594dcec6760f1e837f491fce0606fa26e",
+        "translationHash": "774cfe86ee85f15af122a7a1087bbae79009d1e7149425b041b298d46f77f6d9",
+        "pairHash": "e68ce7a270e08bf3939bd1ad8fec5192b7fc55e7b2a7ff78cd307b6cfa1986fb",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.413Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:19.275Z"
       },
       "whatsNew": {
-        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
-        "translationHash": "e0616de7944e5e443c131b5179c12c2fd1fc96eb9de68b5e416857d690396a1b",
-        "pairHash": "12c4ae09a291dd75fe59af6e7437ac03b82832b7295c3c22b27c1f8739c5b407",
+        "enHash": "0c115f7a8a45e80bc3ded9e4b9bf33f1d270ddebac40a527c9712a9d84ce722a",
+        "translationHash": "439342445dbaf938458ff5f59bf3519ed8b6064113a37d44f94d4ccb43d088a6",
+        "pairHash": "d51e262180e2db86a1b2e6c960312eaca94c51a29774c081897c4cf0d71323bf",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.079Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:19.866Z"
       },
       "copyright": {
         "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
@@ -69,31 +69,31 @@
         "pairHash": "6a15a80e4521945ab1a9c64686addc326c5adca09b6b0c627fadccc8c092111a",
         "status": "approved",
         "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.924Z"
+        "approvedAt": "2026-12-16T05:20:34.942Z"
       },
       "longDescription": {
-        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
-        "translationHash": "082c5bfd65abe28cbafaba76ef089d71ddaae66b2dfd939a412f1f70fa48089f",
-        "pairHash": "f1a8bc5633be12515d9646c4ece445a5ae33524c3f8a2c9eb0e088d6801ce196",
+        "enHash": "9f32f5166b7b6ff54f1d6a53cff09aec694a1fdca767152e1ac36951c5b59ec7",
+        "translationHash": "291924e568e13bb9a700bda9f80511f93fc6a66666d41734aa6cfdb97ad74772",
+        "pairHash": "c9114b2f75363841bb53a4a98201e9298220c7ed234b0f3648cf7995451fd536",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.648Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:20.384Z"
       },
       "features": {
         "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
-        "translationHash": "498616fcae761bd943b859f638549fb4bc4da419a75afad02fcd34d351ef19be",
-        "pairHash": "8622f8930492941be8d7f591a7900e01517a6397aa13f9399f652f664137fc4f",
+        "translationHash": "fd3495e962b5dbcdd2422ce0f19047ec8ac939a8621b3ca7441607dcfe6306e0",
+        "pairHash": "f7881ee6b931813d310dccc67fb7633a401574ae680bb3708cbb8be49fe544bb",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.721Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:20.921Z"
       },
       "whatsNew": {
-        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
-        "translationHash": "31e67449a219be541e99324aad135c9a5383a1eb498c42b73b544632b325dcb9",
-        "pairHash": "0e35820095f0dadb35195f0a08bd87080e8e8d9186006e1955025aa5f2532dd5",
+        "enHash": "0c115f7a8a45e80bc3ded9e4b9bf33f1d270ddebac40a527c9712a9d84ce722a",
+        "translationHash": "475a732294c7f5f1ad4bbe576d96cbd405a35b7df68eeb774413826385f376b3",
+        "pairHash": "d8dc0c00029f6c506be4280c2d3a917c4f24d520be9506a90a04c3f56e82764b",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:04.799Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:21.369Z"
       },
       "copyright": {
         "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
@@ -127,31 +127,31 @@
         "pairHash": "e75b66dca69e9f85c210768c1b4ec5219d37e2b5deb8e76a8cb761c5c60cc909",
         "status": "approved",
         "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:05.008Z"
+        "approvedAt": "2026-12-16T05:20:35.033Z"
       },
       "longDescription": {
-        "enHash": "defc9631922bed6ba6c0002d99994db5ca0ecbdedd657318b42a88257c089afe",
-        "translationHash": "8b573c708de364c3a12d1074db4376ee4a1d27c06bde8702df679bc1598680d9",
-        "pairHash": "71a179502bb12cca442d879e2da0893d6b65fe9cc286d78a2fbabf5868fd6336",
+        "enHash": "9f32f5166b7b6ff54f1d6a53cff09aec694a1fdca767152e1ac36951c5b59ec7",
+        "translationHash": "5e1b87850363700404c9faeda7a882e97825d42d2df8280ffcd663a7d2a90603",
+        "pairHash": "e1f40f61698acbc1009e7ea0b3a5b921fc9d6931cc54eae3262146baaf557709",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:05.064Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:21.897Z"
       },
       "features": {
         "enHash": "c13dc7d7e9f546a9646dcd043c9eaddf37e830aa4b391de80e1150bf2c27d991",
-        "translationHash": "a08f5794cf50af1fa780b769b7e2f83fb73f42f34ab34445907340346c13a0ad",
-        "pairHash": "24fc2c5c9c98bcaba95d70985fce79eaab09a7eb885c3931fec5b0187d155e27",
+        "translationHash": "2069a38e145150125f1f118f217146e98bf4a50788f7de97a25132eed2aa7c2d",
+        "pairHash": "0be4bf1218fd325c9c39cf2a59998f64d4021e8b58c620bc990df4c00da1345c",
         "status": "approved",
-        "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:05.138Z"
+        "approvedBy": "Este",
+        "approvedAt": "2026-12-16T05:20:22.414Z"
       },
       "whatsNew": {
-        "enHash": "82ae78e7048bbe57d430028433c7e0da1bc409adab7dadfc4949fbc8ae1df4f3",
-        "translationHash": "8d92c40c2f3ddf33baa913a9830316c50d2b095dc1d0e6ebf79555a785f48fd0",
-        "pairHash": "751ec6491dd81868b87d53fb58a57358024dea704a4fa20afb26e6b2728ed6e9",
+        "enHash": "0c115f7a8a45e80bc3ded9e4b9bf33f1d270ddebac40a527c9712a9d84ce722a",
+        "translationHash": "9edb4edc481a4b2724f13825965a68f9f6660a9cdaf43a22fa287edb0c9b9c47",
+        "pairHash": "b18b74d74b60d511528e8126928cb648a8274f5ff111805fd4dc68b43d942663",
         "status": "approved",
         "approvedBy": "agent:gemini-verified",
-        "approvedAt": "2026-12-13T06:17:05.189Z"
+        "approvedAt": "2026-12-16T05:20:35.099Z"
       },
       "copyright": {
         "enHash": "9ac7b10fecdb542d605331b9e0a0e0c916420a8b6172fd3c2f234f4eca8827a6",
