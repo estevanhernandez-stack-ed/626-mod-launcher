@@ -1770,6 +1770,18 @@ public sealed partial class MainWindow : Window
         // A restore rewrote files under the active game; the list on screen is now stale.
         if (dialog.RestoreHappened) await ViewModel.RefreshAsync();
 
+        // L8a: a language pick. Settings has hidden, so no dialog is open on this window. Posted, never awaited: the
+        // switch runs to its end on the UI thread with no await, so the culture it applies stays applied. The return
+        // makes it the last thing this window does here: after the switch its view model is disposed.
+        if (dialog.LanguageChangeRequested)
+        {
+            var requested = dialog.RequestedLanguage;
+            var previous = dialog.LanguageBefore;
+            if (!DispatcherQueue.TryEnqueue(() => Services.LanguageSwitch.Run(this, requested, previous)))
+                Services.AppDiagnostics.Log("language", "the switch could not be posted"); // not-prose: developer diagnostics
+            return;
+        }
+
         // ── Post-close hand-offs ─────────────────────────────────────────────────────────────────
         // WinUI 3 forbids nesting a second ContentDialog while the first is still open. For any
         // action that needs its own dialog (Reset, Restore, Delete), SettingsDialog sets a flag
