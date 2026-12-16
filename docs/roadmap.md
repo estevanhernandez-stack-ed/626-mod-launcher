@@ -195,6 +195,11 @@ L8. **Declare the languages and ship.** `S`
     Package manifest languages only once a catalog is complete (and the publish's `TrimWinUiLanguages` keeps the same
     cultures, or WinUI's own control text stays English), a language picker in Settings, localized listing
     screenshots (with #456), and the listing's "the app is in English" line removed per language as each one ships.
+    Done in the App. 626 ships en-US, de-DE, ru-RU and zh-Hans: Shipped, the manifest and the trim name the four, and the
+    picker shows in Release. WinUI's own folder for Simplified Chinese is zh-CN, so each shipped language carries its WinUI
+    folder name, and startup sets Windows' MUI language to it, or WinUI's menus stay in the Windows language.
+    `scripts/check-release-languages.ps1` proves both on a Release build. Known limit: WinUI's own strings change on the
+    next start after a live switch, not during it. The listing copy and the 0.32.0 Store release follow.
 
 ## Next: the next stretch
 

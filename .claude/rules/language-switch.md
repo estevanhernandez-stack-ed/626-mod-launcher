@@ -48,6 +48,18 @@ The old window retires only after the new one activates.
 - A chip stays expanded across a switch only if it is at least as severe as the lead chip (`GameStateStrip.ExpandedFor`), the same
   as any rebuild.
 
+## Shipped languages and WinUI's own text (L8)
+
+- 626 ships en-US, de-DE, ru-RU and zh-Hans. `UiLanguage.Shipped`, the csproj's `ShippedUiLanguage` items and the manifest's
+  `Resource` list name the same four (`ShippedLanguagesAgreeTests`), and a language ships exactly when `Strings/<tag>` exists.
+- Each `ShippedUiLanguage` carries `Mui`, the folder WinUI keeps its own control text in, and `TrimWinUiLanguages` keeps
+  those folders. It equals `UiLanguage.WinUiFolder(tag)`. WinUI's Simplified Chinese is `zh-CN`, not `zh-Hans`.
+- WinUI's own text (a text box's context menu, the date picker) loads through Windows' MUI loader, which reads neither the .NET
+  culture nor the MRT override. `LanguageApply.SetResourceLanguage` also sets the process's and the thread's preferred UI
+  languages to the `Mui` folder.
+- Known limit: WinUI caches its own strings the first time it loads them. After a live switch they stay in the language they first
+  loaded in until 626 restarts. A fresh start is always right (measured on a Release build, 2026-12-15).
+
 ## The relaunch key
 
 - The single-instance key is released only when 626 quits.
@@ -63,6 +75,11 @@ The old window retires only after the new one activates.
    close-to-tray off itself through Settings before it closes the App.
 4. The layout lane through the picker: `pwsh scripts/measure-layout.ps1 -Out <new folder> -SwitchFrom en-US`
    (`layout-lane.md`).
+
+5. On a Release build, which reads neither `MMB_UI_LANGUAGE` nor the layout probe:
+   `pwsh scripts/check-release-languages.ps1 -Exe <Release exe> -Out <new folder>`. It checks the picker lists the four
+   languages, and per language picks it, starts fresh, and reads Settings and WinUI's context menu in it. Run it on a publish
+   before a release that changes the shipped languages.
 
 Manual only: Busy greys the picker, the chip carry on a game with two equal-severity chips, the failure arms (no fault hook),
 the window does not visibly jump, and the screen reader reads each language name in its own language.
