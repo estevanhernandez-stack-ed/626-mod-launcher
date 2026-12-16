@@ -47,6 +47,16 @@
 
 .PARAMETER Clean
     Delete everything under -Out first.
+
+.PARAMETER SwitchFrom
+    L8a. Start one App in this culture, then reach each culture in -Cultures through the Settings language picker (a live
+    switch) and measure it there. A culture equal to the running one is measured without a switch. app-settings.json is
+    backed up first (outside -Out) and restored byte-identical in the finally, since the switch writes `language`. A report
+    that lands under another culture's folder after a switch fails the run: the culture did not take.
+
+.PARAMETER ParityWith
+    L8a. A launch-per-culture run's -Out folder. Each <culture>/<surface>.<size>.json under -Out is compared with the same
+    file there, by the set of kind plus id over its findings. Each difference is a failure.
 #>
 [CmdletBinding()]
 param(
@@ -56,6 +66,8 @@ param(
     [string]$Exe,
     [Parameter(Mandatory)][string]$Out,
     [switch]$Clean,
+    [string]$SwitchFrom,
+    [string]$ParityWith,
     # Leaves MMB_LAYOUT_PROBE unset, to prove the timeout path: every surface must fail with "no report".
     [Parameter(DontShow)][switch]$NoProbe
 )
@@ -93,6 +105,17 @@ foreach ($c in $Cultures) {
     # The probe names its folder after CultureInfo.CurrentUICulture.Name, which the override sets from this tag.
     try { $cultureNames[$c] = [System.Globalization.CultureInfo]::GetCultureInfo($c, $true).Name }
     catch { Write-Host "Unknown culture '$c'."; exit 2 }
+}
+if ($SwitchFrom) {
+    if ($NoProbe) { Write-Host '-SwitchFrom needs the probe: it closes Settings through it.'; exit 2 }
+    try { $cultureNames[$SwitchFrom] = [System.Globalization.CultureInfo]::GetCultureInfo($SwitchFrom, $true).Name }
+    catch { Write-Host "Unknown culture '$SwitchFrom'."; exit 2 }
+}
+if ($ParityWith) {
+    if (-not (Test-Path -LiteralPath $ParityWith -PathType Container)) { Write-Host "-ParityWith $ParityWith is not a folder."; exit 2 }
+    $ParityWith = (Resolve-Path -LiteralPath $ParityWith).Path
+    # Checked before -Clean, which would empty the folder it is meant to compare with.
+    if ([System.IO.Path]::GetFullPath($Out).TrimEnd('\', '/') -eq $ParityWith.TrimEnd('\', '/')) { Write-Host '-ParityWith must be another folder than -Out.'; exit 2 }
 }
 
 if (-not $Exe) { $Exe = Join-Path $repo 'src/ModManager.App/bin/x64/Debug/net10.0-windows10.0.19041.0/ModManager.App.exe' }
@@ -417,15 +440,189 @@ $script:RunLines.Add("cultures $($Cultures -join ',')")
 $script:RunLines.Add("sizes $($Sizes -join ',') (DIPs)")
 $script:RunLines.Add("measured $(($measurable | ForEach-Object { "$($_.Name)[$($_.Needs)]" }) -join ', ')")
 $script:RunLines.Add("activeGameId at start '$startActive'")
+if ($SwitchFrom) { $script:RunLines.Add("switch from $SwitchFrom (one App, each culture through the picker)") }
+if ($ParityWith) { $script:RunLines.Add("parity with $ParityWith") }
 
-foreach ($c in $Cultures) {
+function Measure-Culture {
+    # Every size and every measurable surface, in a running App already showing the library in $Culture. Sets
+    # $script:Gid to the game it opens for the game-view surfaces.
+    param($Root, [IntPtr]$Hwnd, [string]$Culture, [string]$CultureDir)
+    $c = $Culture
+    $scale = [LayoutDpi]::GetDpiForWindow($Hwnd) / 96.0
+    $script:RunLines.Add("$c scale $scale (GetDpiForWindow/96)")
+    Log "  scale $scale"
+
+    if (@($measurable | Where-Object Needs -eq 'game-view').Count -gt 0) {
+        # Measured only with an active game (see the table above), so $startActive is set here.
+        if ($GameId) { $script:Gid = $GameId; $by = '-GameId' } else { $script:Gid = $startActive; $by = 'the active game' }
+        $script:RunLines.Add("$c game $($script:Gid) (picked by $by)")
+    }
+
+    foreach ($size in $parsedSizes) {
+        $got = Set-WindowSize $Root $size $scale
+        Log "-- $($size.Text) DIPs -> window $got"
+        $script:RunLines.Add("$c $($size.Text) window $got")
+        foreach ($needs in @('library', 'game-view')) {
+            $group = @($measurable | Where-Object Needs -eq $needs)
+            if ($group.Count -eq 0) { continue }
+            if ($needs -eq 'game-view') {
+                try { Enter-GameView $Root $script:Gid }
+                catch {
+                    Fail "game view ($c $($size.Text)): $($_.Exception.Message)"
+                    Close-Modal $Root
+                    foreach ($s in $group) { Fail "not measured: $($s.Name) ($c $($size.Text)), the game view did not open" }
+                    Exit-GameView $Root
+                    continue
+                }
+            }
+            foreach ($s in $group) {
+                try { Measure-Surface $Root $s $size $CultureDir }
+                catch {
+                    Fail "$($s.Name) ($c $($size.Text)): $($_.Exception.Message)"
+                    Close-Modal $Root   # throws when a modal cannot be closed: the culture stops
+                }
+                if ($script:PickerSeen) { throw 'a native picker opened; the run stops' }
+            }
+            if ($needs -eq 'game-view') { Exit-GameView $Root }
+        }
+    }
+}
+
+function Clear-RequestFiles {
+    foreach ($f in @('request.json', 'request.tmp', 'probe-error.txt')) {
+        Remove-Item -LiteralPath (Join-Path $Out $f) -Force -ErrorAction SilentlyContinue
+    }
+}
+
+function Get-OtherReports([string]$Except) {
+    # Every report under a culture folder other than $Except, with its write time: a report that appears or changes
+    # there while $Except is measured was written by a UI thread that is not in $Except.
+    $map = @{}
+    foreach ($d in @(Get-ChildItem -LiteralPath $Out -Directory | Where-Object Name -ne $Except)) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $d.FullName -Filter '*.json' -File)) {
+            $map[$f.FullName] = $f.LastWriteTimeUtc.Ticks
+        }
+    }
+    return $map
+}
+
+# ---------- the switch run (L8a): one App, each culture through the picker ----------
+
+if ($SwitchFrom) {
+    . (Join-Path $PSScriptRoot 'language-switch-lib.ps1')
+    # The backup sits outside -Out: layout-check reads every *.json under -Out.
+    $settingsBackup = Join-Path ([System.IO.Path]::GetTempPath()) "mmb-layout-app-settings-$([guid]::NewGuid().ToString('N')).json"
+    $settingsExisted = Save-SettingsFile $settingsBackup
+    $settingsHash = Get-Sha256 $script:SettingsPath
+    $script:RunLines.Add("app-settings.json $(if ($settingsExisted) { "backed up to $settingsBackup" } else { 'absent at start' })")
+    Log "== switch run from $SwitchFrom =="
+    Clear-RequestFiles
+
+    $psi = New-Object System.Diagnostics.ProcessStartInfo $Exe
+    $psi.UseShellExecute = $false
+    $psi.WorkingDirectory = Split-Path -Parent $Exe
+    $psi.Environment['MMB_UI_LANGUAGE'] = $SwitchFrom
+    $psi.Environment['MMB_LAYOUT_PROBE'] = $Out
+    $proc = [System.Diagnostics.Process]::Start($psi)
+    $root = $null; $script:Gid = $null; $libraryShown = $false
+    try {
+        $hwnd = Wait-Until { $proc.Refresh(); if ($proc.HasExited) { throw "the App exited at start (code $($proc.ExitCode))" }
+                             if ($proc.MainWindowHandle -ne 0) { $proc.MainWindowHandle } } 60 500
+        if (-not $hwnd) { throw 'the App showed no window in 60 seconds' }
+        $root = [System.Windows.Automation.AutomationElement]::FromHandle([IntPtr]$hwnd)
+        if (-not (Wait-Until { Find-ById (Get-Tree $root) 'SettingsButton' } 40 500)) { throw 'SettingsButton never appeared' }
+        [void](Wait-Ready $root)
+        $running = $cultureNames[$SwitchFrom]
+        $shown = Get-Text (Find-ById (Get-Tree $root) 'SettingsButton')
+        if ($shown -ne (Get-ReswValue $running $settingsKey)) { throw "culture $SwitchFrom did not take at start (SettingsButton reads '$shown')" }
+        Log "  culture took: SettingsButton reads '$shown'"
+        if (Test-ModalOpen -Root $root) { throw "a modal is open at start: $(Get-ModalNames $root)" }
+        if (-not (Find-ById (Get-Tree $root) 'LibrarySearchBox')) { throw 'the App did not start on the library' }
+        $libraryShown = $true
+
+        foreach ($c in $Cultures) {
+            $cname = $cultureNames[$c]
+            Log "== $c =="
+            if ($cname -ne $running) {
+                # Measure-Culture leaves the library shown, so the switch always starts there.
+                Log "  switching $running -> $cname through the picker"
+                Open-Settings $root
+                $root = Switch-Language $proc $root $cname
+                # The switch reopens Settings at the Language row on the new window: close it through the probe.
+                Close-Modal $root
+                if (-not (Wait-Until { Find-ById (Get-Tree $root) 'LibrarySearchBox' } 20 500)) { throw "the library is not shown after the switch to $cname" }
+                [void](Wait-Ready $root)
+                $shown = Get-Text (Find-ById (Get-Tree $root) 'SettingsButton')
+                if ($shown -ne (Get-ReswValue $cname $settingsKey)) { throw "culture $c did not take after the switch (SettingsButton reads '$shown')" }
+                Log "  culture took: SettingsButton reads '$shown'"
+                $script:RunLines.Add("$c reached by a switch from $running")
+                $running = $cname
+            }
+            $cultureDir = Join-Path $Out $cname
+            Remove-Item -LiteralPath $cultureDir -Recurse -Force -ErrorAction SilentlyContinue
+            Clear-RequestFiles
+            $before = Get-OtherReports $cname
+            # After a switch the old handle is gone: measure the window this root names.
+            Measure-Culture $root ([IntPtr]$root.Current.NativeWindowHandle) $c $cultureDir
+            $after = Get-OtherReports $cname
+            $strays = @($after.Keys | Where-Object { -not $before.ContainsKey($_) -or $before[$_] -ne $after[$_] } |
+                        Sort-Object -Culture ([System.Globalization.CultureInfo]::InvariantCulture))
+            if ($strays.Count -gt 0) {
+                $strays | ForEach-Object { Log "  stray report: $_" }
+                throw "culture $c did not take after the switch: $($strays.Count) report(s) landed in another culture's folder"
+            }
+        }
+    }
+    catch {
+        Fail "switch run stopped: $($_.Exception.Message)"
+    }
+    finally {
+        if ($null -ne $root -and -not $proc.HasExited) {
+            try { Close-Modal $root } catch { Fail "switch run could not close a modal: $($_.Exception.Message)" }
+            if ($libraryShown -and $script:Gid -and $startActive -and $script:Gid -ne $startActive) {
+                try {
+                    Exit-GameView $root
+                    Enter-GameView $root $startActive
+                    Exit-GameView $root
+                    Log "  reopened $startActive to keep the active game"
+                } catch { Fail "switch run could not reopen the active game ${startActive}: $($_.Exception.Message)" }
+            }
+            try { $root.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() }
+            catch { Fail "switch run WindowPattern.Close failed: $($_.Exception.Message)" }
+        }
+        if (-not $proc.WaitForExit(30000)) {
+            Fail "the App (pid $($proc.Id)) did not exit within 30 seconds of WindowPattern.Close(); it is still running. Close it by hand."
+        }
+        else { Log "  App closed (exit $($proc.ExitCode))" }
+        Remove-Item -LiteralPath (Join-Path $Out 'request.json'), (Join-Path $Out 'request.tmp') -Force -ErrorAction SilentlyContinue
+
+        # Put the person's settings back byte-identical, once no 626 can write them again.
+        $restoreBy = if ($settingsExisted) { "Copy-Item -LiteralPath '$settingsBackup' -Destination '$($script:SettingsPath)' -Force" }
+                     else { "Remove-Item -LiteralPath '$($script:SettingsPath)'" }
+        if (@(Get-Process ModManager.App -ErrorAction SilentlyContinue).Count -gt 0) {
+            Fail "a ModManager.App is still running; app-settings.json was not restored. Close it, then run: $restoreBy"
+        }
+        else {
+            try {
+                Restore-SettingsFile $settingsBackup $settingsExisted
+                if ((Get-Sha256 $script:SettingsPath) -ne $settingsHash) { Fail "app-settings.json is not byte-identical after the restore. Run: $restoreBy" }
+                else {
+                    Log '  app-settings.json restored byte-identical'
+                    if ($settingsExisted) { Remove-Item -LiteralPath $settingsBackup -Force -ErrorAction SilentlyContinue }
+                }
+            } catch { Fail "app-settings.json restore failed: $($_.Exception.Message). Run: $restoreBy" }
+        }
+    }
+}
+
+# ---------- the launch run: one App per culture ----------
+
+foreach ($c in $(if ($SwitchFrom) { @() } else { $Cultures })) {
     $cname = $cultureNames[$c]
     Log "== $c =="
     $cultureDir = Join-Path $Out $cname
     Remove-Item -LiteralPath $cultureDir -Recurse -Force -ErrorAction SilentlyContinue
-    foreach ($f in @('request.json', 'request.tmp', 'probe-error.txt')) {
-        Remove-Item -LiteralPath (Join-Path $Out $f) -Force -ErrorAction SilentlyContinue
-    }
+    Clear-RequestFiles
 
     $psi = New-Object System.Diagnostics.ProcessStartInfo $Exe
     $psi.UseShellExecute = $false
@@ -433,7 +630,7 @@ foreach ($c in $Cultures) {
     $psi.Environment['MMB_UI_LANGUAGE'] = $c
     if ($NoProbe) { [void]$psi.Environment.Remove('MMB_LAYOUT_PROBE') } else { $psi.Environment['MMB_LAYOUT_PROBE'] = $Out }
     $proc = [System.Diagnostics.Process]::Start($psi)
-    $root = $null; $gid = $null; $libraryShown = $false
+    $root = $null; $script:Gid = $null; $libraryShown = $false
     try {
         $hwnd = Wait-Until { $proc.Refresh(); if ($proc.HasExited) { throw "the App exited at start (code $($proc.ExitCode))" }
                              if ($proc.MainWindowHandle -ne 0) { $proc.MainWindowHandle } } 60 500
@@ -452,44 +649,7 @@ foreach ($c in $Cultures) {
         if (-not (Find-ById (Get-Tree $root) 'LibrarySearchBox')) { throw 'the App did not start on the library' }
         $libraryShown = $true
 
-        $scale = [LayoutDpi]::GetDpiForWindow($hwnd) / 96.0
-        $script:RunLines.Add("$c scale $scale (GetDpiForWindow/96)")
-        Log "  scale $scale"
-
-        if (@($measurable | Where-Object Needs -eq 'game-view').Count -gt 0) {
-            # Measured only with an active game (see the table above), so $startActive is set here.
-            if ($GameId) { $gid = $GameId; $by = '-GameId' } else { $gid = $startActive; $by = 'the active game' }
-            $script:RunLines.Add("$c game $gid (picked by $by)")
-        }
-
-        foreach ($size in $parsedSizes) {
-            $got = Set-WindowSize $root $size $scale
-            Log "-- $($size.Text) DIPs -> window $got"
-            $script:RunLines.Add("$c $($size.Text) window $got")
-            foreach ($needs in @('library', 'game-view')) {
-                $group = @($measurable | Where-Object Needs -eq $needs)
-                if ($group.Count -eq 0) { continue }
-                if ($needs -eq 'game-view') {
-                    try { Enter-GameView $root $gid }
-                    catch {
-                        Fail "game view ($c $($size.Text)): $($_.Exception.Message)"
-                        Close-Modal $root
-                        foreach ($s in $group) { Fail "not measured: $($s.Name) ($c $($size.Text)), the game view did not open" }
-                        Exit-GameView $root
-                        continue
-                    }
-                }
-                foreach ($s in $group) {
-                    try { Measure-Surface $root $s $size $cultureDir }
-                    catch {
-                        Fail "$($s.Name) ($c $($size.Text)): $($_.Exception.Message)"
-                        Close-Modal $root   # throws when a modal cannot be closed: the culture stops
-                    }
-                    if ($script:PickerSeen) { throw 'a native picker opened; the run stops' }
-                }
-                if ($needs -eq 'game-view') { Exit-GameView $root }
-            }
-        }
+        Measure-Culture $root $hwnd $c $cultureDir
     }
     catch {
         Fail "$c stopped: $($_.Exception.Message)"
@@ -498,7 +658,7 @@ foreach ($c in $Cultures) {
         if ($null -ne $root -and -not $proc.HasExited) {
             try { Close-Modal $root } catch { Fail "$c could not close a modal: $($_.Exception.Message)" }
             # Put the active game back when this run opened another one.
-            if ($libraryShown -and $gid -and $startActive -and $gid -ne $startActive) {
+            if ($libraryShown -and $script:Gid -and $startActive -and $script:Gid -ne $startActive) {
                 try {
                     Exit-GameView $root
                     Enter-GameView $root $startActive
@@ -528,6 +688,42 @@ if ($startActive -and $endActive -ne $startActive) { Fail "the active game moved
 
 [System.IO.File]::WriteAllText((Join-Path $Out 'run.txt'), (($script:RunLines -join "`n") + "`n"),
     (New-Object System.Text.UTF8Encoding($false)))
+
+# ---------- parity with a launch-per-culture run (L8a) ----------
+
+function Get-FindingKeys([string]$File) {
+    # The set of kind plus id over a report's findings. Append steps merge into one report, so this is the whole surface.
+    $keys = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    $report = Get-Content -LiteralPath $File -Raw -Encoding UTF8 | ConvertFrom-Json
+    foreach ($f in @($report.findings)) { if ($null -ne $f) { [void]$keys.Add("$($f.kind) $($f.id)") } }
+    return ,$keys
+}
+
+if ($ParityWith) {
+    Log '== parity =='
+    $compared = 0
+    foreach ($d in @(Get-ChildItem -LiteralPath $Out -Directory | Sort-Object Name -CaseSensitive)) {
+        foreach ($f in @(Get-ChildItem -LiteralPath $d.FullName -Filter '*.json' -File | Sort-Object Name -CaseSensitive)) {
+            if ($f.Name -notmatch '^(?<surface>.+)\.(?<size>\d+x\d+)\.json$') { continue }
+            $surface = $Matches.surface; $size = $Matches.size
+            $other = Join-Path (Join-Path $ParityWith $d.Name) $f.Name
+            if (-not (Test-Path -LiteralPath $other)) { Fail "parity $($d.Name) $surface ${size}: no report after launch"; continue }
+            try {
+                $switched = Get-FindingKeys $f.FullName
+                $launched = Get-FindingKeys $other
+            } catch { Fail "parity $($d.Name) $surface ${size}: could not read a report: $($_.Exception.Message)"; continue }
+            $compared++
+            foreach ($k in @($switched | Sort-Object -CaseSensitive)) {
+                if (-not $launched.Contains($k)) { Fail "parity $($d.Name) $surface ${size}: only after switch $k" }
+            }
+            foreach ($k in @($launched | Sort-Object -CaseSensitive)) {
+                if (-not $switched.Contains($k)) { Fail "parity $($d.Name) $surface ${size}: only after launch $k" }
+            }
+        }
+    }
+    Log "  compared $compared report(s) with $ParityWith"
+    if ($compared -eq 0) { Fail "parity compared no report: -Out holds none" }
+}
 
 # ---------- compare with the baseline ----------
 
