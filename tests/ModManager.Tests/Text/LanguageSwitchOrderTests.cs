@@ -150,4 +150,34 @@ public class LanguageSwitchOrderTests
         // Only the gate opens the dialog: no other caller reaches past it.
         Assert.Equal(2, w.Split("OpenSettingsAtLanguage()").Length - 1);
     }
+    [Fact]
+    public void A_reopen_lands_on_the_language_row()
+    {
+        // Final review I1: ShowSettingsAsync dropped focusLanguage, so every reopen opened Settings at the top.
+        var w = Read("src/ModManager.App/MainWindow.xaml.cs");
+        var showAt = At(w, "private async Task ShowSettingsAsync(bool focusLanguage = false)");
+        var show = w[showAt..w.IndexOf("await dialog.ShowAsync();", showAt, StringComparison.Ordinal)];
+        Assert.Contains("new SettingsDialog(hwnd, avatars, themes, appSettings, ViewModel, focusLanguage)", show);
+        Assert.DoesNotContain("SettingsDialog takes it in Task 10", w);
+    }
+
+    [Fact]
+    public void A_failed_switch_reopens_Settings_last()
+    {
+        // Final review M1: a failed switch is not silent. Settings comes back on the Language row with the old language.
+        var s = Switch();
+        var rollback = s[At(s, "private static void RollBack(")..];
+        Assert.True(At(rollback, "SetLanguage(previousSetting)") < At(rollback, "old.ReopenSettings()"));
+    }
+
+    [Fact]
+    public void A_constructor_that_throws_closes_its_own_window_without_the_key()
+    {
+        // Final review M2: a constructed window nobody closes may keep the process alive. _swapping first, so the close
+        // releases no key; the close in its own try, so the rethrow still happens.
+        var w = Read("src/ModManager.App/MainWindow.xaml.cs");
+        var catchAt = At(w, "// A constructor that fails takes back what it hooked");
+        var arm = w[catchAt..w.IndexOf("throw;", catchAt, StringComparison.Ordinal)];
+        Assert.True(At(arm, "_swapping = true;") < At(arm, "try { Close(); }"));
+    }
 }

@@ -89,7 +89,7 @@ internal static class LanguageSwitch
 
     /// <summary>A failed switch: the old window is the main window again, in its own language, with its tray, and the
     /// setting on disk says that language again, so a language that breaks the window build cannot break the next
-    /// launch. Each step is best effort and logged; none skips another.</summary>
+    /// launch, and Settings reopens on the Language row. Each step is best effort and logged; none skips another.</summary>
     private static void RollBack(MainWindow old, string before, AppSettingsService appSettings, string? previousSetting)
     {
         try { App.SetMainWindow(old); }
@@ -100,5 +100,8 @@ internal static class LanguageSwitch
         catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
         try { appSettings.SetLanguage(previousSetting); }
         catch (Exception e) { AppDiagnostics.Log("language", e); } // not-prose: log category
+        // Last, so the person sees Settings again on the Language row, with the old language still selected: a pick that
+        // changed nothing must not look like a pick that was ignored. ReopenSettings logs its own failures.
+        old.ReopenSettings();
     }
 }

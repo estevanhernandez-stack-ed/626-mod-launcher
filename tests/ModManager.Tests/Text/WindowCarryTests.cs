@@ -119,11 +119,13 @@ public class WindowCarryTests
         }
         // A constructor that fails takes back what it hooked.
         var ctor = Body(text, "internal MainWindow(WindowState? carried)");
-        Assert.Contains("_hooks.Dispose(); _scope.Dispose(); throw;", ctor);
+        Assert.Contains("_hooks.Dispose(); _scope.Dispose();", ctor);
+        // ...then closes itself without the key and rethrows (final review M2, pinned in LanguageSwitchOrderTests).
+        Assert.True(ctor.IndexOf("_scope.Dispose();", StringComparison.Ordinal) < ctor.LastIndexOf("throw;", StringComparison.Ordinal));
         // ...and the blooms it attached (review M2): the mark is read before the try, dropped from in the catch.
         var mark = ctor.IndexOf("var bloomMark = Services.Bloom.Mark;", StringComparison.Ordinal);
         Assert.True(mark >= 0 && mark < ctor.IndexOf("try\n", StringComparison.Ordinal), "the bloom mark is not read before the try");
-        Assert.Contains("Services.Bloom.DetachFrom(bloomMark);", ctor[ctor.LastIndexOf("catch", StringComparison.Ordinal)..]);
+        Assert.Contains("Services.Bloom.DetachFrom(bloomMark);", ctor[ctor.LastIndexOf("\n        catch\n", StringComparison.Ordinal)..]);
     }
 
     [Fact]

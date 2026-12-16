@@ -222,7 +222,12 @@ public sealed partial class MainWindow : Window
         catch
         {
             Services.Bloom.DetachFrom(bloomMark);
-            _tray?.Dispose(); _tray = null; _hooks.Dispose(); _scope.Dispose(); throw;
+            _tray?.Dispose(); _tray = null; _hooks.Dispose(); _scope.Dispose();
+            // Close the half-built window, so it can never keep the process alive. _swapping first: its Closed then
+            // releases no key. In its own try, so the original exception is still the one thrown.
+            _swapping = true;
+            try { Close(); } catch { /* never shown; nothing to close */ }
+            throw;
         }
     }
 
@@ -1787,14 +1792,14 @@ public sealed partial class MainWindow : Window
         finally { _settingsOpen = false; }
     }
 
-    // focusLanguage opens Settings at the Language row after a switch (L8a). SettingsDialog takes it in Task 10.
+    // focusLanguage opens Settings at the Language row: after a switch, and on the reopens a refused or failed switch makes (L8a).
     private async Task ShowSettingsAsync(bool focusLanguage = false)
     {
         var avatars     = App.AppHost.Services.GetRequiredService<Services.AvatarService>();
         var themes      = App.AppHost.Services.GetRequiredService<Services.ThemeService>();
         var appSettings = App.AppHost.Services.GetRequiredService<Services.AppSettingsService>();
         var hwnd        = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        var dialog      = new SettingsDialog(hwnd, avatars, themes, appSettings, ViewModel) { XamlRoot = Content.XamlRoot };
+        var dialog      = new SettingsDialog(hwnd, avatars, themes, appSettings, ViewModel, focusLanguage) { XamlRoot = Content.XamlRoot };
         await dialog.ShowAsync();
         if (dialog.Changed)
         {

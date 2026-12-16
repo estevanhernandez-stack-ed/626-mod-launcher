@@ -326,6 +326,9 @@ try {
                          [math]::Abs($nb.Width - $bounds.Width) -le 1 -and [math]::Abs($nb.Height - $bounds.Height) -le 1)
     Check 'Settings reads German' ((Find-ById (Get-Tree $app.Root) 'SettingsLanguage').Current.Name -eq
         (Get-ReswValue 'de-DE' 'SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name'))
+    # Settings reopens on the Language row with the picker focused (final review I1). The focus can land a beat after the
+    # dialog opens, so poll briefly.
+    Check 'the reopened Settings focuses the language picker' ([bool](Wait-For { Test-LanguagePickerFocused $app.Root } 5))
 
     # Close-to-tray off then on, on the new window: no second icon (a CloseToTrayChanged handler left on window 1 would add one).
     $tray = Find-ById (Get-Tree $app.Root) 'CloseToTrayCheck'

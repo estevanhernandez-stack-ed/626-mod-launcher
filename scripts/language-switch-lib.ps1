@@ -174,3 +174,13 @@ function Get-ExpandedChipId($Root) {
     if ($chip) { return $chip.Current.AutomationId }
     return $null
 }
+
+function Test-LanguagePickerFocused($Root) {
+    # True when the Language picker, or something inside it, has the keyboard focus.
+    try {
+        $box = Find-ById (Get-Tree $Root) 'SettingsLanguage'
+        if ($box -and $box.Current.HasKeyboardFocus) { return $true }
+        $f = [System.Windows.Automation.AutomationElement]::FocusedElement
+        return ($f -and ($f.Current.AutomationId -eq 'SettingsLanguage' -or $f.Current.AutomationId -like 'SettingsLanguageItem.*'))
+    } catch { return $false }
+}
