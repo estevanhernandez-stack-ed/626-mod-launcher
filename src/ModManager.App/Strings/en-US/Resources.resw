@@ -54,6 +54,8 @@
   <data name="SettingsGroupLeftovers.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Folders left behind</value></data>
   <data name="SettingsGroupReset.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Reset</value></data>
   <data name="SettingsGroupRestore.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Restore points</value></data>
+  <data name="SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Language</value></data>
+  <data name="SettingsLanguageHeading.Text" xml:space="preserve"><value>Language</value></data>
   <data name="SettingsLeftoverCopy.Content" xml:space="preserve"><value>Save a copy…</value></data>
   <data name="SettingsLeftoverRemove.Content" xml:space="preserve"><value>Remove</value></data>
   <data name="SettingsLeftoverShow.Content" xml:space="preserve"><value>Show files</value></data>
@@ -134,6 +136,8 @@
   <data name="Settings_KindPatchDay" xml:space="preserve"><value>Patch Day snapshot</value></data>
   <data name="Settings_KindSafeClear" xml:space="preserve"><value>Safe Clear</value></data>
   <data name="Settings_KindSnapshot" xml:space="preserve"><value>Snapshot</value></data>
+  <data name="Settings_LanguageBusy" xml:space="preserve"><value>626 is busy. Pick a language when it finishes.</value></data>
+  <data name="Settings_LanguageFollowWindows" xml:space="preserve"><value>Follow Windows</value></data>
   <data name="Settings_LeftoverBusyCopying" xml:space="preserve"><value>Still copying — wait for that to finish.</value></data>
   <data name="Settings_LeftoverBusyRemoving" xml:space="preserve"><value>Still removing — wait for that to finish.</value></data>
   <data name="Settings_LeftoverCheckFailed" xml:space="preserve"><value>Couldn't check for leftover folders</value></data>

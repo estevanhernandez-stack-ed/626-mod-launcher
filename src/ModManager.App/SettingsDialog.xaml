@@ -95,6 +95,14 @@
                     </ComboBox>
                 </StackPanel>
 
+                <!-- Language (L8a). Hidden when the build lists one language. Applies at once: the window is
+                     rebuilt in the new language and Settings reopens here. -->
+                <StackPanel x:Name="LanguagePanel" Orientation="Vertical" Spacing="2" Margin="0,8,0,0">
+                    <TextBlock x:Uid="SettingsLanguageHeading" FontWeight="SemiBold" FontSize="{StaticResource BodyFontSize}" Foreground="{StaticResource ThemeInkSoft}" />
+                    <ComboBox x:Uid="SettingsLanguage" AutomationProperties.AutomationId="SettingsLanguage" x:Name="SettingsLanguage" SelectionChanged="OnLanguageChanged" />
+                    <TextBlock x:Name="SettingsLanguageBusy" AutomationProperties.AutomationId="SettingsLanguageBusy" TextWrapping="Wrap" Visibility="Collapsed" Foreground="{StaticResource ThemeInkSoft}" />
+                </StackPanel>
+
                 <!-- Close to tray (B1). Default off: closing means closing until the user says
                      otherwise. Applies immediately; the tray icon appears the moment it is ticked so
                      Quit is never more than a right-click away. -->
