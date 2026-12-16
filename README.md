@@ -15,7 +15,7 @@ Two ways to get it:
 
 [![Get it from Microsoft Store](https://get.microsoft.com/images/en-us%20dark.svg)](https://apps.microsoft.com/detail/9N53V6RRJK95)
 
-**[Setup.exe on GitHub Releases](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest)** — the full build, everything including the Nexus integration. Windows will warn you the first time (SmartScreen — no code-signing cert on this channel); click **More info → Run anyway**. Installs to your user profile, lands in the Start Menu, and auto-updates from GitHub. Uninstall via the normal Add/Remove Programs.
+**[Setup.exe on GitHub Releases](https://github.com/estevanhernandez-stack-ed/626-mod-launcher/releases/latest)** — the full build, everything including the Nexus integration. Signed by 626Labs LLC since v0.32.0. Windows may still warn you the first time while the signature builds a reputation (SmartScreen); the warning names 626Labs LLC as the publisher, and **More info → Run anyway** gets you through. Installs to your user profile, lands in the Start Menu, and auto-updates from GitHub. Uninstall via the normal Add/Remove Programs.
 
 Either way, the launcher keeps its own state in `%APPDATA%\ModManagerBuilder\` and `%LOCALAPPDATA%\ModManagerBuilder\`, and each game's mod state (turned-off mods, profiles, save snapshots) in a `_626mods` folder beside that game's library. If you set up the agent tool, that goes in `%USERPROFILE%\.626modlauncher\`. Besides that it touches only the game folders you point it at. No registry surgery, no `Program Files` install.
 
