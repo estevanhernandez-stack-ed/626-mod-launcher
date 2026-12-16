@@ -62,7 +62,12 @@ internal static class LanguageSwitch
             // its tray first, then its handlers (Retire sets _swapping, so its close releases nothing), then close it,
             // so no window that never showed keeps the process alive. Never the last window: the old one stays.
             AppDiagnostics.Log("language", e); // not-prose: log category
-            try { fresh.ReleaseTray(); fresh.Retire(); fresh.CloseForSwap(); }
+            // Each in its own try, so a throw in one never skips the close (a window that never showed must not stay).
+            try { fresh.ReleaseTray(); }
+            catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
+            try { fresh.Retire(); }
+            catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
+            try { fresh.CloseForSwap(); }
             catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
             try { Bloom.DetachFrom(bloomMark); }
             catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category

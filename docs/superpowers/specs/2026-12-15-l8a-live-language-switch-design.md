@@ -55,15 +55,10 @@ except the status line.
 
 Settings never swaps the window itself: one `ContentDialog` per `XamlRoot` governs the app. It uses the existing
 flag-then-Hide hand-off. Settings sets `LanguageChangeRequested` and calls `Hide()`. `ShowSettingsAsync` sees the flag
-after `ShowAsync()` returns, when no dialog is open on window 1. It then runs `LanguageSwitch.RunAsync(oldWindow, tag)`,
-in this order:
+after `ShowAsync()` returns, when no dialog is open on window 1. It then posts `LanguageSwitch.Run(oldWindow, setting, previousSetting)`
+through the DispatcherQueue (synchronous, no await), which runs in this order:
 
-1. **Resolve and apply.** `UiLanguage.Resolve(setting, Windows languages, list)`, then `UiLanguage.Apply(tag)` on the UI
-   thread, then `SetResourceLanguage(tag)`: the same two halves `Program.ApplyLanguage` runs, moved to one shared method
-   that both call. Then `Loc.Reset()` drops the cached `ResourceLoader`, so the next `Loc` call builds one in the new
-   language. L1 proved that a new `ResourceLoader` and a new element's `x:Uid` resolve in the changed override, packaged
-   and unpackaged.
-2. **Capture.** `oldWindow.CaptureState()` returns a `WindowState` record:
+1. **Capture.** `oldWindow.CaptureState()` runs first, because it only reads, and returns a `WindowState` record:
    - Bounds: `AppWindow` position and size, and the presenter state (maximized or not).
    - The view: `Library`, `Game`, or `Updates`. The Nexus catalog falls back to `Game`: it is built fresh on each open.
    - Search and filters: `ModFilterText`, and the library's `SearchText`, `SourceFilter`, `TierFilter` and `BanRiskOnly`.
@@ -73,15 +68,16 @@ in this order:
    - The status line, as a `HeldText` (below).
 
    The active game needs no carrying: it is in the registry, and `LoadAsync` reads it.
-3. **Retire the old window.** `oldWindow.Retire()`:
-   - Sets `_swapping`, so `AppWindow.Closing` does not cancel and hide.
-   - Disposes the tray icon, so window 2 can put up its own. The instance key stays with the process, which is the same
-     across the swap: WinAppSDK 2.1.3 never lets a process that unregistered the key register it again where another
-     launch finds it (measured in Task 11). The key is released only when the process quits.
-   - Unhooks every subscription it made on a singleton: `BackdropChanged`, `CloseToTrayChanged`, `RegistryChanged`, and
-     the library view model's events.
-   - Detaches its `Bloom` visuals.
-   - Stops x:Bind tracking (`Bindings.StopTracking()`) and disposes both view models.
+2. **Resolve and apply.** `UiLanguage.Resolve(setting, Windows languages, list)`, then `UiLanguage.Apply(tag)` on the UI
+   thread, then `SetResourceLanguage(tag)`: the same two halves `Program.ApplyLanguage` runs, moved to one shared method
+   that both call. Then `Loc.Reset()` drops the cached `ResourceLoader`, so the next `Loc` call builds one in the new
+   language. L1 proved that a new `ResourceLoader` and a new element's `x:Uid` resolve in the changed override, packaged
+   and unpackaged.
+3. **Release the tray.** `oldWindow.ReleaseTray()` sets `_swapping`, so `AppWindow.Closing` does not cancel and hide,
+   and disposes the tray icon, so window 2 can put up its own. The instance key stays with the process, which is the same
+   across the swap: WinAppSDK 2.1.3 never lets a process that unregistered the key register it again where another
+   launch finds it (measured in Task 11). The key is released only when the process quits. Steps 2 and 3 and the build
+   share one rollback.
 4. **Build the new window.** `new MainWindow(state)`:
    - The constructor applies the bounds before `Activate()`, so the window does not jump.
    - It applies the avatar icon as well as the bundled one: today only Settings' close applies the avatar, a latent bug the
@@ -95,14 +91,22 @@ in this order:
    - `LibraryCheckService.OperationInProgress` and `MoveExecutor` are assigned per window, from a method the constructor
      calls, not from `App.OnLaunched`.
    - The Debug layout probe re-attaches to the new window.
-6. **Activate the new window, then close the old one.** WinUI exits when the last window closes, so the order is fixed.
-   The old window's `Closed` skips `ReleaseInstanceKey` when `_swapping` is set: the process keeps the key. The old window
-   retires only after the new one activates, so a failed `Activate` can still hand back a whole old window.
+6. **Activate the new window, then retire and close the old one.** WinUI exits when the last window closes, so the order
+   is fixed. The old window retires only after the new one activates, so a failed `Activate` can still hand back a whole
+   old window. `oldWindow.Retire()`:
+   - Unhooks every subscription it made on a singleton: `BackdropChanged`, `CloseToTrayChanged`, `RegistryChanged`, and
+     the library view model's events, and disposes both view models.
+   - Closes open popups and stops x:Bind tracking (`Bindings.StopTracking()`).
+
+   Then `Bloom.DetachBefore(mark)` drops its `Bloom` visuals from the restyle list, and `CloseForSwap` closes it. The old
+   window's `Closed` skips `ReleaseInstanceKey` when `_swapping` is set: the process keeps the key.
 7. **Reopen Settings** on the new window. A new optional argument scrolls it to `SettingsLanguage` (`BringIntoView`) and
    focuses the picker.
 
-If any step from 3 on throws, the switch logs it (`AppDiagnostics.Log("language", e)`) and rolls back: the old window
-stays the main window, in the old language, with its tray, and the old setting is written back. A language that breaks
+If any step from 2 up to and including the new window's `Activate` throws, the switch logs it
+(`AppDiagnostics.Log("language", e)`) and rolls back: the old window stays the main window, in the old language, with
+its tray, and the old setting is written back. After a successful `Activate`, the new window is up and the switch is
+done: a throw in `old.Retire`, `Bloom.DetachBefore` or `old.CloseForSwap` is logged, not rolled back. A language that breaks
 the window build must not break every later launch, so a failed switch never leaves it on disk (controller ruling,
 Task 11 review I1). A language bug never closes the app: the L1 trap 3 lesson.
 

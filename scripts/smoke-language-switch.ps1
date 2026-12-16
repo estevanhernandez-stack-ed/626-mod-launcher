@@ -14,6 +14,17 @@
     restored from the backup. It closes each App it started with WindowPattern.Close(), with close-to-tray turned off
     first so the close closes; only when that close times out does it stop the process id it started, and nothing else.
 
+    -Extended adds, after the default run and before the close (the default run's checks are unchanged):
+      - Step 9: in de-DE, open one game from the library (the active game's GameRow.<id>, else the first), press Refresh
+        (RefreshButton, which only re-reads), and check the status line it leaves is German. Nothing else in the game view
+        is pressed, apart from one chip (below), which only expands its sentence.
+      - The expanded chip carry (Task 9 review item E), only when that game shows 2 or more state chips; else SKIP.
+      - Switches to ru-RU and zh-Hans through the picker, then Follow Windows: Settings reopens in each language, with
+        one process and one tray icon; Follow Windows leaves "language": null in the file.
+    Opening a game sets the active game in games.json, so with -Extended a changed games.json is expected: it is
+    restored from the backup and the restore is checked, with no FAIL for the change itself. Busy (the picker while an
+    operation runs) is not scripted: it needs a real operation, so it stays a manual check.
+
     Exit 0 pass, 1 fail, 2 refused to start.
 
 .PARAMETER Exe
@@ -21,10 +32,14 @@
 
 .PARAMETER Out
     A scratch folder: the walks, the backups and the layout probe's folder.
+
+.PARAMETER Extended
+    Also run the extended checks above.
 #>
 param(
     [Parameter(Mandatory)][string]$Exe,
-    [Parameter(Mandatory)][string]$Out
+    [Parameter(Mandatory)][string]$Out,
+    [switch]$Extended
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/uia-lib.ps1"
@@ -120,32 +135,40 @@ function Read-Walk([string]$Name, [string]$Surface) {
 }
 
 # The walk's known limit (walk-surface-text.ps1): a window walk reads whatever tooltip the last pressed control left on
-# screen. Here the Settings button's tooltip stays up after the switch's Settings round trip, as a bare Pane, a Pane
-# PopupHost, a Window Popup, the ToolTip and the Text inside it. Those lines, and only those, are dropped from both sides.
-# A Text line is dropped only when a ToolTip line on either side carries the same name. Every other line stays strict.
+# screen. Here the Settings button's tooltip stays up after the switch's Settings round trip. It adds exactly: a Window
+# Popup, a Pane PopupHost, one bare Pane (the host's own), the ToolTip, and one Text inside it with the ToolTip's name.
+# The walk file is sorted, so "next to the popup" cannot be read from line order; it is counted instead, per side: drop
+# each ToolTip, Window Popup and Pane PopupHost line, then one bare Pane per PopupHost and one Text per ToolTip of the
+# same name. Every other line stays strict: a missing or extra bare Pane, or a real label that shares a tooltip's name,
+# still shows as a difference. Only lines with no AutomationId, value or help text are ever dropped.
 function Get-Fields([string]$Line) { return ,($Line.Split("`t")) }
 
-function Test-TooltipLine([string]$Line, [string[]]$TipNames) {
-    $f = Get-Fields $Line
-    if ($f.Count -lt 3) { return $false }
-    $rest = ($f | Select-Object -Skip 3) -join ''
-    if ($f[1] -or $rest) { return $false }   # an AutomationId, a value or help text: a real control
-    switch ($f[0]) {
-        'ToolTip' { return $true }
-        'Window'  { return $f[2] -eq 'Popup' }
-        'Pane'    { return $f[2] -eq 'PopupHost' -or -not $f[2] }
-        'Text'    { return $TipNames -contains $f[2] }
+function Remove-TooltipLines([string[]]$Lines) {
+    $plain = { param($f) -not $f[1] -and -not (($f | Select-Object -Skip 3) -join '') }
+    $hosts = 0; $tipText = @{}
+    foreach ($l in $Lines) {
+        $f = Get-Fields $l
+        if ($f.Count -lt 3 -or -not (& $plain $f)) { continue }
+        if ($f[0] -eq 'Pane' -and $f[2] -eq 'PopupHost') { $hosts++ }
+        if ($f[0] -eq 'ToolTip') { $tipText[$f[2]] = 1 + [int]$tipText[$f[2]] }
     }
-    return $false
+    foreach ($l in $Lines) {
+        $f = Get-Fields $l
+        if ($f.Count -lt 3 -or -not (& $plain $f)) { $l; continue }
+        if ($f[0] -eq 'ToolTip') { continue }
+        if ($f[0] -eq 'Window' -and $f[2] -eq 'Popup') { continue }
+        if ($f[0] -eq 'Pane' -and $f[2] -eq 'PopupHost') { continue }
+        if ($f[0] -eq 'Pane' -and -not $f[2] -and $hosts -gt 0) { $hosts--; continue }
+        if ($f[0] -eq 'Text' -and [int]$tipText[$f[2]] -gt 0) { $tipText[$f[2]]--; continue }
+        $l
+    }
 }
 
 function Same-Walk([string]$A, [string]$B) {
     $same = $true
     foreach ($s in 'MainWindow', 'LibraryView') {
-        $left = @(Read-Walk $A $s); $right = @(Read-Walk $B $s)
-        $tips = @(@($left) + @($right) | Where-Object { (Get-Fields $_)[0] -eq 'ToolTip' } | ForEach-Object { (Get-Fields $_)[2] })
-        $left = @($left | Where-Object { -not (Test-TooltipLine $_ $tips) })
-        $right = @($right | Where-Object { -not (Test-TooltipLine $_ $tips) })
+        $left = @(Remove-TooltipLines @(Read-Walk $A $s))
+        $right = @(Remove-TooltipLines @(Read-Walk $B $s))
         $diff = Compare-Object $left $right
         if ($diff) {
             $same = $false
@@ -154,6 +177,98 @@ function Same-Walk([string]$A, [string]$B) {
         }
     }
     return $same
+}
+
+function Assert-AfterSwitch($App, [int]$ProcessId, [string]$Tag) {
+    Check "one process after the switch to $Tag" (@(Get-Process ModManager.App).Count -eq 1)
+    Check "one tray icon after the switch to $Tag" ([bool](Wait-For { (Get-TrayWindowCount $ProcessId) -eq 1 } 5))
+    $name = (Find-ById (Get-Tree $App.Root) 'SettingsLanguage').Current.Name
+    Check "Settings reads $Tag" ($name -eq (Get-ReswValue $Tag 'SettingsLanguage.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name'))
+}
+
+function Invoke-Extended($App, [int]$ProcessId) {
+    Write-Host '-- extended'
+    # Close-to-tray on, so every switch below can be checked for exactly one icon. Close-App turns it off again.
+    Open-Settings $App.Root
+    $tray = Find-ById (Get-Tree $App.Root) 'CloseToTrayCheck'
+    if ((Get-ToggleState $tray) -ne 'On') { Set-Toggle $tray }
+    [void](Wait-For { (Get-TrayWindowCount $ProcessId) -eq 1 } 5)
+    $App.Root = Switch-Language $App.Process $App.Root 'de-DE'
+    Assert-AfterSwitch $App $ProcessId 'de-DE'
+    Close-Modal $App.Root
+
+    # Step 9: open one game, read-only. The active game when it has a row (so the active game does not move), else the first.
+    $active = $null
+    try { $active = (Get-Content -LiteralPath $script:GamesPath -Raw -Encoding UTF8 | ConvertFrom-Json).activeGameId } catch {}
+    $rows = @(Find-AllByIdPrefix (Get-Tree $App.Root) 'GameRow.')
+    $row = $rows | Where-Object { $active -and $_.Current.AutomationId -eq "GameRow.$active" } | Select-Object -First 1
+    if (-not $row) { $row = $rows | Select-Object -First 1 }
+    if (-not $row) { Write-Host 'SKIP Step 9 and the chip carry: the library shows no managed game'; $opened = $false }
+    else {
+        Write-Host "opening $($row.Current.AutomationId)"
+        Invoke-Node $row
+        $opened = [bool](Wait-For { (Test-Visible (Find-ById (Get-Tree $App.Root) 'RefreshButton')).Visible } 30)
+        Check 'a game opens from the library' $opened
+    }
+    $chipId = $null
+    if ($opened) {
+        [void](Wait-Ready $App.Root)
+        $modal = Test-ModalOpen -Root $App.Root
+        if ($modal) { Check "no dialog over the game view (found '$modal')" $false; Close-Modal $App.Root }
+
+        $before = Get-Text (Find-ById (Get-Tree $App.Root) 'AppStatusText')
+        Invoke-Node (Find-ById (Get-Tree $App.Root) 'RefreshButton')
+        $after = Get-StatusAfter $App.Root $before 60
+        Write-Host "status after Refresh: $after"
+        if (-not $after) { Check 'Refresh leaves a new status line' $false }
+        else {
+            $lang = Test-StatusLanguage $after 'de-DE'
+            Write-Host "  German keys: $($lang.InCulture -join ', '); English keys: $($lang.InEnglish -join ', ')"
+            Check 'the status line after Refresh reads German' ($lang.InCulture.Count -gt 0 -and $lang.InEnglish.Count -eq 0)
+        }
+
+        # Item E: expand a chip that is not the expanded one, then switch. It must stay expanded.
+        $chips = @(Find-AllByIdPrefix (Get-Tree $App.Root) 'StateChip.')
+        if ($chips.Count -lt 2) { Write-Host "SKIP the expanded chip carry: this game shows $($chips.Count) state chip(s), and it needs 2 or more" }
+        else {
+            $expanded = Get-ExpandedChipId $App.Root
+            $pick = $chips | Where-Object { $_.Current.AutomationId -ne $expanded } | Select-Object -Last 1
+            $chipId = $pick.Current.AutomationId
+            Invoke-Node $pick
+            Check "the chip $chipId expands" ([bool](Wait-For { (Get-ExpandedChipId $App.Root) -eq $chipId } 5))
+        }
+    }
+
+    # ru-RU from wherever the window is: the game view when a game opened, so the view and the chip ride the switch.
+    Open-Settings $App.Root
+    $App.Root = Switch-Language $App.Process $App.Root 'ru-RU'
+    Assert-AfterSwitch $App $ProcessId 'ru-RU'
+    Close-Modal $App.Root
+    if ($opened) { Check 'the game view is carried' ([bool](Wait-For { (Test-Visible (Find-ById (Get-Tree $App.Root) 'RefreshButton')).Visible } 10)) }
+    if ($chipId) { Check "the expanded chip $chipId is carried" ([bool](Wait-For { (Get-ExpandedChipId $App.Root) -eq $chipId } 10)) }
+
+    Open-Settings $App.Root
+    $App.Root = Switch-Language $App.Process $App.Root 'zh-Hans'
+    Assert-AfterSwitch $App $ProcessId 'zh-Hans'
+
+    # Follow Windows: a switch when Windows resolves to another language than zh-Hans, else WriteOnly (no new window).
+    $expected = Resolve-WindowsLanguage (Get-TableCultures (Split-Path -Parent $Exe))
+    Write-Host "Follow Windows resolves to $expected"
+    if ($expected -eq 'zh-Hans') {
+        $hwnd = $App.Process.MainWindowHandle
+        Select-Language $App.Root 'follow-windows'
+        Start-Sleep -Seconds 2
+        $App.Process.Refresh()
+        Check 'Follow Windows on a Windows in Chinese keeps the window (WriteOnly)' ($App.Process.MainWindowHandle -eq $hwnd -and [bool](Test-ModalOpen -Root $App.Root))
+    }
+    else {
+        $App.Root = Switch-Language $App.Process $App.Root 'follow-windows'
+        Assert-AfterSwitch $App $ProcessId $expected
+    }
+    $json = Get-Content -LiteralPath $script:SettingsPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    Check 'Follow Windows writes "language": null' (($json.PSObject.Properties.Name -contains 'language') -and $null -eq $json.language)
+    Close-Modal $App.Root
+    if ($opened) { Invoke-Node (Find-ById (Get-Tree $App.Root) 'HomeButton'); [void](Wait-For { Find-ById (Get-Tree $App.Root) 'LibrarySearchBox' } 10) }
 }
 
 try {
@@ -209,6 +324,8 @@ try {
     Close-Modal $app.Root
     Walk 'switched-en-US' $app.Root
     Check 'English walks match a fresh English launch' (Same-Walk 'fresh-en-US' 'switched-en-US')
+
+    if ($Extended) { Invoke-Extended $app $pid0 }
     Close-App $app
 }
 catch { $failures.Add("stopped: $($_.Exception.Message)"); Write-Host "FAIL stopped: $($_.Exception.Message)" }
@@ -237,7 +354,9 @@ finally {
             } catch { Check 'app-settings.json restored byte-identical' $false; Write-Host "Restore it by hand: $restoreSettings" }
             try {
                 $now = Get-Sha256 $script:GamesPath
-                Check 'games.json unchanged' ($now -eq $gamesHash)
+                # With -Extended, opening a game sets the active game: a change is expected, and only its restore counts.
+                if ($Extended -and $now -ne $gamesHash) { Write-Host 'NOTE games.json changed (a game was opened, as -Extended does); restoring it from the backup' }
+                else { Check 'games.json unchanged' ($now -eq $gamesHash) }
                 if ($now -ne $gamesHash -and $gamesHash) {
                     $tmp = "$($script:GamesPath).l8a-tmp"
                     Copy-Item -LiteralPath $gamesBackup -Destination $tmp -Force

@@ -103,6 +103,9 @@ public class LanguageSwitchOrderTests
         var arm = s[activateCatch..s.IndexOf("return;", activateCatch, StringComparison.Ordinal)];
         Assert.True(At(arm, "fresh.ReleaseTray()") < At(arm, "fresh.Retire()"));
         Assert.True(At(arm, "fresh.Retire()") < At(arm, "fresh.CloseForSwap()"));
+        // Re-review N2: each step in its own try, so a throw in one never skips the close.
+        foreach (var step in new[] { "try { fresh.ReleaseTray(); }", "try { fresh.Retire(); }", "try { fresh.CloseForSwap(); }" })
+            Assert.Contains(step, arm);
         Assert.Contains("Bloom.DetachFrom(bloomMark)", arm);
         Assert.Contains("RollBack(", arm);
         // The constructor arm never touches the half-built window.
