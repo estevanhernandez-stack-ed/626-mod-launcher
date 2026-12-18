@@ -6,7 +6,8 @@ internal static class TestSupport
 {
     public static string TempDir(string prefix)
     {
-        var d = Path.Combine(Path.GetTempPath(), prefix + Guid.NewGuid().ToString("N"));
+        // Inside this run's own folder, which goes when the run ends: see TestTempRoot.
+        var d = Path.Combine(TestTempRoot.Dir, prefix + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(d);
         return d;
     }
