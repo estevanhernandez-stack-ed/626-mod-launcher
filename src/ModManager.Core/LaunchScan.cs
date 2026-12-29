@@ -16,6 +16,22 @@ public static class LaunchScan
     // Mod launchers nest a level or two deep (e.g. <game>\Game\, <game>\ModEngine-2.x\). Bounded.
     private const int MaxDepth = 3;
 
+    /// <summary>The launch target for an internal launch option: its exe, args and working folder resolved under
+    /// <paramref name="gameRoot"/>, plus the environment and anti-cheat flag the option carries. The one place an
+    /// option becomes a target, so the scan and "Play this" in Launch options start the game the same way.
+    /// Requires <see cref="LaunchOption.Exe"/>.</summary>
+    public static LaunchTarget TargetFor(LaunchOption opt, string gameRoot, string label)
+    {
+        ArgumentNullException.ThrowIfNull(opt.Exe);
+        return new LaunchTarget(label, "exe", Path.Combine(gameRoot, opt.Exe)) // not-prose: a launch-target kind id
+        {
+            Args = opt.Args,
+            WorkingDir = opt.WorkingSubdir is null ? gameRoot : Path.Combine(gameRoot, opt.WorkingSubdir),
+            Env = opt.Env,
+            SkipsAntiCheat = opt.SkipsAntiCheat,
+        };
+    }
+
     public static LaunchDetection Detect(string? gameRoot, string? engine, string? steamAppId)
     {
         var targets = new List<LaunchTarget>();
@@ -46,16 +62,9 @@ public static class LaunchScan
             // launch — run the real exe directly, no anti-cheat). Only added when the exe is present.
             foreach (var opt in LaunchOptions.For(steamAppId).Where(o => o.Kind == LaunchOptionKind.Internal && o.Exe is not null))
             {
-                var exeAbs = Path.Combine(gameRoot, opt.Exe!);
-                if (!File.Exists(exeAbs)) continue;
-                targets.Add(new LaunchTarget(opt.TargetLabel ?? opt.Title, "exe", exeAbs)
-                {
-                    Args = opt.Args,
-                    WorkingDir = opt.WorkingSubdir is null ? gameRoot : Path.Combine(gameRoot, opt.WorkingSubdir),
-                    IsDefault = targets.Count == 0,
-                    Env = opt.Env,
-                    SkipsAntiCheat = opt.SkipsAntiCheat,
-                });
+                var target = TargetFor(opt, gameRoot, opt.TargetLabel ?? opt.Title);
+                if (!File.Exists(target.Target)) continue;
+                targets.Add(target with { IsDefault = targets.Count == 0 });
             }
 
             // Seamless Co-op (Elden Ring) ships its own launcher — vanilla play won't run it.
