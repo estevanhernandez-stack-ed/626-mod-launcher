@@ -3178,13 +3178,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task RunInternalOption(LaunchOption opt)
     {
         if (_ctx is null || opt.Exe is null) return;
-        var root = _ctx.Game.GameRoot;
-        var target = new LaunchTarget(opt.Title, "exe", System.IO.Path.Combine(root, opt.Exe)) // not-prose: target kind id
-        {
-            Args = opt.Args,
-            WorkingDir = opt.WorkingSubdir is null ? root : System.IO.Path.Combine(root, opt.WorkingSubdir),
-        };
-        await LaunchTargetExplicit(target);
+        // Built by Core so it carries the option's environment and anti-cheat flag, as the scanned target does.
+        // ACE COMBAT 8 run without SteamAppId exits mid-init.
+        await LaunchTargetExplicit(LaunchScan.TargetFor(opt, _ctx.Game.GameRoot, opt.Title));
     }
 
     [RelayCommand]

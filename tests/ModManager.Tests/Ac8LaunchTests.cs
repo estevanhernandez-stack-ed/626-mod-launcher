@@ -113,4 +113,39 @@ public class Ac8LaunchTests
         Assert.DoesNotContain("\"env\"", json);
         Assert.DoesNotContain("skipsAntiCheat", json);
     }
+
+    // "Play this" in Launch options runs the option directly. It built its own target from Exe, Args and
+    // WorkingSubdir and dropped Env, so AC8 started without SteamAppId and exited mid-init. Both builders
+    // now share LaunchScan.TargetFor, and this pins that it carries everything the option says.
+    [Fact]
+    public void TargetFor_carries_the_options_environment_and_anti_cheat_flag()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "ac8-launch-" + Guid.NewGuid().ToString("N"));
+        var opt = Assert.Single(LaunchOptions.For(AppId));
+
+        var target = LaunchScan.TargetFor(opt, root, "label");
+
+        Assert.Equal("label", target.Label);
+        Assert.Equal("exe", target.Kind);
+        Assert.Equal(Path.Combine(root, @"Game\Binaries\Win64\AceCombat8.exe"), target.Target);
+        Assert.Equal("-SaveToUserDir", target.Args);
+        Assert.Equal(Path.Combine(root, @"Game\Binaries\Win64"), target.WorkingDir);
+        Assert.True(target.SkipsAntiCheat);
+        Assert.Equal(AppId, target.Env!["SteamAppId"]);
+        Assert.Equal(AppId, target.Env!["SteamGameId"]);
+        Assert.False(target.IsDefault);
+    }
+
+    [Fact]
+    public void TargetFor_uses_the_game_root_as_the_working_folder_when_the_option_names_none()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "launch-" + Guid.NewGuid().ToString("N"));
+        var opt = new LaunchOption("Title", "Detail", LaunchOptionKind.Internal) { Exe = "game.exe" };
+
+        var target = LaunchScan.TargetFor(opt, root, "label");
+
+        Assert.Equal(root, target.WorkingDir);
+        Assert.Null(target.Env);
+        Assert.False(target.SkipsAntiCheat);
+    }
 }
