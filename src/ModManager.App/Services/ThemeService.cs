@@ -49,7 +49,7 @@ public sealed class ThemeService
     {
         var raw = CoreThemes.ParseRawTheme(json);
         var name = raw.Tokens.TryGetValue("name", out var n) && !string.IsNullOrWhiteSpace(n) ? n : "Custom"; // not-prose: a default theme name, written to disk as the theme id
-        var id = EnginePresets.Slugify(name);
+        var id = CoreThemes.UserThemeId(name);
         var normalized = CoreThemes.NormalizeTheme(id, raw)
             ?? throw new InvalidOperationException(Loc.Get("Theme_JsonIncomplete"));
         Directory.CreateDirectory(UserDir);
