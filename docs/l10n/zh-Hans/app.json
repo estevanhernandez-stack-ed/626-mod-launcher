@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "culture": "zh-Hans",
   "entries": {
+    "Activation_FinishWhatIsOpen": {
+      "text": "626 正在等待回答，图标未做任何更改。请先完成当前打开的内容，然后再点一次图标。",
+      "en": "sha256:5ade7a2076abb95f087940214a2a68e4995191efbb9cf69071dab480de5980cf"
+    },
     "Activation_UnknownGame": {
       "text": "这个图标指向的游戏已不在 626 的管理之下。请在 626 中打开该游戏，然后从它的“开始游戏”按钮上的菜单制作新图标。",
       "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
@@ -1753,6 +1757,10 @@
     "MainVm_GameAdded": {
       "text": "已添加 {0}。",
       "en": "sha256:827c65ce430c60da329da452947e4f0f71b70dbbafdc420fdee2bbfbc5c9d92c"
+    },
+    "MainVm_GameChangedNothingMoved": {
+      "text": "626 询问的是 {0}，但现在打开的是另一个游戏，因此未做任何更改。请打开 {0}，然后重试。",
+      "en": "sha256:120f6dd20431c5edada95f3d02bf76abfa9bb8eaf07d276ddd0ccdf8503796e9"
     },
     "MainVm_GameRemoved": {
       "text": "已从启动器中移除该游戏。",

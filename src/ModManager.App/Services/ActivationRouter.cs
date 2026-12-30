@@ -90,6 +90,20 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
                 await Window.ShowNoticeAsync(() => Text.Loc.Format("MainVm_GameRunningNothingMoved", name));
                 return;
             }
+            case IconPlayKind.NoVanillaWay:
+                // A step-aside would run and the launch then refuse: say why first, and move nothing.
+                NeedsPerson = true;
+                await Window.ShowNoticeAsync(() => Text.Loc.Get("MainVm_NoWayToStart"));
+                return;
+        }
+
+        // A named long operation (Identify, a scan) is running: switching the game would change it under that
+        // operation. Its own sentence says what is in the way.
+        if (Window.ViewModel.LongOpRefusal is { } refusal)
+        {
+            NeedsPerson = true;
+            await Window.ShowNoticeAsync(() => refusal);
+            return;
         }
 
         // 626 is working (a step-aside, a restore, an install): opening or switching a game would change the game under
@@ -99,6 +113,17 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
             NeedsPerson = true;
             // A notice, not only the status line: on the library home the footer is covered.
             await Window.ShowNoticeAsync(() => Text.Loc.Get("MainVm_BusyWait"));
+            return;
+        }
+
+        // A question is open on the window (the ban-risk gate, the save offer): IsBusy is false while it waits, and its
+        // answer acts on the game on screen. Switching the game now would land that answer on this game. Bring 626
+        // forward to the question, say why on the status line (a second dialog cannot show), and move nothing.
+        if (Window.HasOpenDialog)
+        {
+            NeedsPerson = true;
+            Window.ShowForRequest();
+            Window.ViewModel.SetStatus(() => Text.Loc.Get("Activation_FinishWhatIsOpen"));
             return;
         }
 
@@ -153,10 +178,12 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
         var current = VanillaLaunch.CurrentMode(ctx.DataDir);
         var noModLane = ModListing.HasNoModLane(ctx);
         var effective = noModLane ? current : requested;
-        var home = HomePlay.Decide(g, effective, direct.SeamlessFullyInstalled(g), steam.IsReady(),
+        var seamless = direct.SeamlessFullyInstalled(g);
+        var home = HomePlay.Decide(g, effective, seamless, steam.IsReady(),
             (target, m) => SaveOfferProbe.For(g, saveDir, m, target) is not null).Kind;
+        var hasVanillaTarget = LaunchTargetPicker.Pick(g, LaunchMode.Vanilla, seamless) is not null;
         var banRisk = BanRiskRules.ShouldGateEnable(BanRiskCatalog.Effective(g), BanRiskAckStore.IsAcked(ctx.DataDir, g.Id));
         var running = !PlayGuard.MayMoveFiles(g, new GameProcessProbe());
-        return new IconPlayFacts(true, running, false, noModLane, current, requested, home, banRisk);
+        return new IconPlayFacts(true, running, false, noModLane, current, requested, home, banRisk, hasVanillaTarget);
     }
 }

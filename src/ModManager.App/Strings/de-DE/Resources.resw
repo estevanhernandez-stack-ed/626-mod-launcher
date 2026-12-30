@@ -3563,6 +3563,12 @@
   <data name="Activation_UnreadableLink" xml:space="preserve">
     <value>626 konnte diesen Link nicht lesen, deshalb wurde nichts geändert.</value>
   </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 wartet auf eine Antwort, deshalb hat das Symbol nichts geändert. Schließe ab, was offen ist, und versuche es dann erneut mit dem Symbol.</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 hat eine Frage zu {0} gestellt, aber jetzt ist ein anderes Spiel geöffnet, deshalb wurde nichts geändert. Öffne {0} und versuche es dann erneut.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>{0} in {1} gespeichert.</value>
   </data>

@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "culture": "de-DE",
   "entries": {
+    "Activation_FinishWhatIsOpen": {
+      "text": "626 wartet auf eine Antwort, deshalb hat das Symbol nichts geändert. Schließe ab, was offen ist, und versuche es dann erneut mit dem Symbol.",
+      "en": "sha256:5ade7a2076abb95f087940214a2a68e4995191efbb9cf69071dab480de5980cf"
+    },
     "Activation_UnknownGame": {
       "text": "Dieses Symbol verweist auf ein Spiel, das 626 nicht mehr verwaltet. Öffne das Spiel in 626 und erstelle über das Menü der Schaltfläche „Spielen“ ein neues Symbol.",
       "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
@@ -1877,6 +1881,10 @@
     "MainVm_GameAdded": {
       "text": "{0} hinzugefügt.",
       "en": "sha256:827c65ce430c60da329da452947e4f0f71b70dbbafdc420fdee2bbfbc5c9d92c"
+    },
+    "MainVm_GameChangedNothingMoved": {
+      "text": "626 hat eine Frage zu {0} gestellt, aber jetzt ist ein anderes Spiel geöffnet, deshalb wurde nichts geändert. Öffne {0} und versuche es dann erneut.",
+      "en": "sha256:120f6dd20431c5edada95f3d02bf76abfa9bb8eaf07d276ddd0ccdf8503796e9"
     },
     "MainVm_GameRemoved": {
       "text": "Spiel aus dem Launcher entfernt.",

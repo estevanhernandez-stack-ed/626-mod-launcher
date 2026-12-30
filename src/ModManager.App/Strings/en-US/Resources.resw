@@ -3563,6 +3563,12 @@
   <data name="Activation_UnreadableLink" xml:space="preserve">
     <value>626 couldn't read that link, so nothing changed.</value>
   </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 is waiting for an answer, so the icon changed nothing. Finish what's open, then try the icon again.</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 asked about {0}, but another game is open now, so nothing changed. Open {0} and try again.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>Saved {0} in {1}.</value>
   </data>

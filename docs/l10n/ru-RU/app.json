@@ -2,6 +2,10 @@
   "schemaVersion": 1,
   "culture": "ru-RU",
   "entries": {
+    "Activation_FinishWhatIsOpen": {
+      "text": "626 ждет ответа, поэтому ярлык ничего не изменил. Завершите то, что открыто, затем снова запустите ярлык.",
+      "en": "sha256:5ade7a2076abb95f087940214a2a68e4995191efbb9cf69071dab480de5980cf"
+    },
     "Activation_UnknownGame": {
       "text": "Этот ярлык указывает на игру, которой 626 больше не управляет. Откройте игру в 626 и создайте новый ярлык в меню кнопки «Играть».",
       "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
@@ -2001,6 +2005,10 @@
     "MainVm_GameAdded": {
       "text": "Добавлено: {0}.",
       "en": "sha256:827c65ce430c60da329da452947e4f0f71b70dbbafdc420fdee2bbfbc5c9d92c"
+    },
+    "MainVm_GameChangedNothingMoved": {
+      "text": "626 задал вопрос об игре «{0}», но сейчас открыта другая игра, поэтому ничего не изменилось. Откройте игру «{0}» и повторите попытку.",
+      "en": "sha256:120f6dd20431c5edada95f3d02bf76abfa9bb8eaf07d276ddd0ccdf8503796e9"
     },
     "MainVm_GameRemoved": {
       "text": "Игра убрана из лаунчера.",

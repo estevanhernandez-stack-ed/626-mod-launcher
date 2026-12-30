@@ -390,6 +390,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// once that answer comes back — so without this the user answers a modal and is then told it
     /// was never going to run. <see cref="TryBeginLongOp"/> remains the authority and re-checks.</para>
     /// </summary>
+    /// <summary>The sentence that names the long operation running now, or null when none runs. For a request from
+    /// outside, which must not switch the game under it.</summary>
+    public string? LongOpRefusal => _longOp.IsHeld ? _longOp.RefusalMessage : null;
+
     public bool RefuseIfLongOpRunning()
     {
         if (!_longOp.IsHeld) return false;
@@ -1715,27 +1719,29 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private async Task<bool> GateBanRiskEnableAsync()
     {
         if (_ctx is null) return false;
-        var level = BanRiskCatalog.Effective(_ctx.Game);
-        var acked = BanRiskAckStore.IsAcked(_ctx.DataDir, _ctx.Game.Id);
+        // The game the question is about. The answer is recorded for it, and for no other game on screen by then.
+        var ctx = _ctx;
+        var level = BanRiskCatalog.Effective(ctx.Game);
+        var acked = BanRiskAckStore.IsAcked(ctx.DataDir, ctx.Game.Id);
         if (!BanRiskRules.ShouldGateEnable(level, acked)) return true;
         if (ConfirmBanRiskEnable is null) return true; // unwired -> no extra friction (Core decision still owns policy)
 
         // Build the safe-loader list: for each ban-safe loader that applies to this game, check if
         // it's already installed in the play folder (LauncherPath non-null) or just in the catalog
         // (LauncherPath null → "Get it here"). Pure File.Exists inside Detect — no extra I/O.
-        var pf = DirectInjectService.PlayFolder(_ctx.Game.GameRoot);
-        var detected = LoaderScan.Detect(pf, _ctx.Game)
+        var pf = DirectInjectService.PlayFolder(ctx.Game.GameRoot);
+        var detected = LoaderScan.Detect(pf, ctx.Game)
             .ToDictionary(d => d.Loader.LoaderId, StringComparer.Ordinal);
-        var options = LoaderScan.BanSafeFor(_ctx.Game)
+        var options = LoaderScan.BanSafeFor(ctx.Game)
             .Select(l => new BanSafeLoaderOption(
                 l.DisplayName,
                 detected.TryGetValue(l.LoaderId, out var det) ? det.LauncherPath : null,
                 l.GetUrl))
             .ToList();
 
-        var (proceed, dontWarn) = await ConfirmBanRiskEnable(_ctx.Game.GameName, options);
-        if (!proceed) return false;
-        if (dontWarn) BanRiskAckStore.Ack(_ctx.DataDir, _ctx.Game.Id);
+        var (proceed, dontWarn) = await ConfirmBanRiskEnable(ctx.Game.GameName, options);
+        if (!proceed || !StillOn(ctx)) return false;
+        if (dontWarn) BanRiskAckStore.Ack(ctx.DataDir, ctx.Game.Id);
         return true;
     }
 
@@ -1745,12 +1751,13 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     private async Task<bool> GateSaveWriteAsync()
     {
         if (_ctx is null) return false;
-        if (!SaveWritePolicy.NeedsAcknowledgment(_ctx.Game, _ctx.DataDir)) return true;
+        var ctx = _ctx;
+        if (!SaveWritePolicy.NeedsAcknowledgment(ctx.Game, ctx.DataDir)) return true;
         if (ConfirmSaveWrite is null) return false; // unwired -> nothing is written
 
-        var (proceed, dontAsk) = await ConfirmSaveWrite(_ctx.Game.GameName);
-        if (!proceed) return false;
-        if (dontAsk) BanRiskAckStore.Ack(_ctx.DataDir, _ctx.Game.Id, BanRiskAck.WriteSaves);
+        var (proceed, dontAsk) = await ConfirmSaveWrite(ctx.Game.GameName);
+        if (!proceed || !StillOn(ctx)) return false;
+        if (dontAsk) BanRiskAckStore.Ack(ctx.DataDir, ctx.Game.Id, BanRiskAck.WriteSaves);
         return true;
     }
 
@@ -2176,8 +2183,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (_ctx is null || !PatchDay.ShouldAskAtPlay(_patchDayVerdict) || AskPatchDayAtPlay is not { } ask
             || !string.Equals(_patchDayVerdictGameId, _ctx.Game.Id, StringComparison.Ordinal))
             return false;
-        var pick = await ask(GameStateStrip.PatchDayChip(_patchDayVerdict!, _ctx.Game.GameName));
-        if (pick is { } action) await RunPatchDayActionAsync(action);
+        var ctx = _ctx;
+        var pick = await ask(GameStateStrip.PatchDayChip(_patchDayVerdict!, ctx.Game.GameName));
+        // The choice is for the game it was asked about: on another game it acts on nothing.
+        if (pick is { } action && StillOn(ctx)) await RunPatchDayActionAsync(action);
         return true;
     }
 
@@ -2332,6 +2341,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             }
             // Restoring re-enables the stashed set, so it passes the ban-risk gate like any enable.
             if (!await GateBanRiskEnableAsync()) return;
+            if (!MayMoveNow(ctx)) return;
             IsBusy = true;
             try
             {
@@ -3048,21 +3058,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task<bool> StepAsideAndLaunchAsync(Action? afterStepAside = null)
     {
         if (_ctx is null) return false;
-        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
-        {
-            var name = _ctx.Game.GameName;
-            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
-            return false;
-        }
-        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
+        // The game this Play is for. After each answer it must still be the one on screen (StillOn).
+        var ctx = _ctx;
+        if (!MayMoveNow(ctx)) return false;
+        if (ModListing.HasNoModLane(ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
         // The save-type offer goes BEFORE the step-aside: closing it must leave everything as it was, mods
         // included, not a stashed game with nothing running.
-        var vanillaTarget = LaunchTargetPicker.Pick(_ctx.Game, LaunchMode.Vanilla, _direct.SeamlessFullyInstalled(_ctx.Game));
+        var vanillaTarget = LaunchTargetPicker.Pick(ctx.Game, LaunchMode.Vanilla, _direct.SeamlessFullyInstalled(ctx.Game));
         if (vanillaTarget is not null && !await OfferSaveCopyAsync(vanillaTarget, LaunchMode.Vanilla)) return false;
+        // The offer waited on the person: the game could have started, or the game on screen changed, meanwhile.
+        if (!MayMoveNow(ctx)) return false;
         IsBusy = true;
         try
         {
-            var r = await VanillaLaunch.StepAsideAsync(_ctx.DataDir, BuildVanillaOps());
+            var r = await VanillaLaunch.StepAsideAsync(ctx.DataDir, BuildVanillaOps());
             if (!r.Success)
             {
                 ShowFixedStatus(CoreText.Sentences(Loc.Format("MainVm_VanillaFailed", r.Error), CopiedNoteFor(_lastSaveOfferSnapshot))); // fixed: r.Error is a sentence the step-aside composed
@@ -3088,19 +3097,16 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task BringModsBackAsync()
     {
         if (_ctx is null || CurrentLaunchMode != LaunchMode.Vanilla) return;
-        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
-        {
-            var name = _ctx.Game.GameName;
-            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
-            return;
-        }
-        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
-        if (_ctx.Game.PatchDay is not null) { await PatchDayBringBackAsync(); return; }
+        var ctx = _ctx;
+        if (!MayMoveNow(ctx)) return;
+        if (ModListing.HasNoModLane(ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
+        if (ctx.Game.PatchDay is not null) { await PatchDayBringBackAsync(); return; }
         if (!await GateBanRiskEnableAsync()) return;
+        if (!MayMoveNow(ctx)) return;
         IsBusy = true;
         try
         {
-            var r = await VanillaLaunch.RestoreAsync(_ctx.DataDir, BuildVanillaOps());
+            var r = await VanillaLaunch.RestoreAsync(ctx.DataDir, BuildVanillaOps());
             if (!r.Success) { ShowFixedStatus(Loc.Format("MainVm_RestoreFailed", r.Error)); return; } // fixed: r.Error is a sentence the restore composed
             await ReloadModsAsync();
             SetStatus(() => Loc.Get("MainVm_ModsBackNothingLaunched"));
@@ -3114,24 +3120,23 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task<bool> RestoreAndLaunchAsync(Action? afterRestore = null)
     {
         if (_ctx is null) return false;
-        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
-        {
-            var name = _ctx.Game.GameName;
-            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
-            return false;
-        }
-        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
+        // The game this Play is for. After each answer it must still be the one on screen (StillOn).
+        var ctx = _ctx;
+        if (!MayMoveNow(ctx)) return false;
+        if (ModListing.HasNoModLane(ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
         // Restoring re-enables the stashed set, so it is an enable like any other: on a ban-risk game the
         // player acknowledges first. Every caller (the Launch menu's "Play modded (restore mods)", Patch Day's
         // Play modded anyway) comes through here, so the gate lives here once rather than at each call site.
         if (!await GateBanRiskEnableAsync()) return false;
         // The save-type offer before anything is restored, like the step-aside: closing it leaves mods where they are.
-        var moddedTarget = LaunchTargetPicker.Pick(_ctx.Game, LaunchMode.Modded, _direct.SeamlessFullyInstalled(_ctx.Game));
+        var moddedTarget = LaunchTargetPicker.Pick(ctx.Game, LaunchMode.Modded, _direct.SeamlessFullyInstalled(ctx.Game));
         if (moddedTarget is not null && !await OfferSaveCopyAsync(moddedTarget, LaunchMode.Modded)) return false;
+        // The gate and the offer waited on the person: the game could have started, or the game on screen changed.
+        if (!MayMoveNow(ctx)) return false;
         IsBusy = true;
         try
         {
-            var r = await VanillaLaunch.RestoreAsync(_ctx.DataDir, BuildVanillaOps());
+            var r = await VanillaLaunch.RestoreAsync(ctx.DataDir, BuildVanillaOps());
             if (!r.Success) { ShowFixedStatus(CoreText.Sentences(Loc.Format("MainVm_RestoreFailed", r.Error), CopiedNoteFor(_lastSaveOfferSnapshot))); return false; } // fixed: r.Error is a sentence the restore composed
             afterRestore?.Invoke();
             await ReloadModsAsync();
@@ -3144,6 +3149,28 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
         finally { IsBusy = false; }
+    }
+
+    /// <summary>True while <paramref name="ctx"/>'s game is still the one on screen. A question waits on the person, and
+    /// the game on screen can change before the answer comes (final review C1): the answer then acts on nothing, and
+    /// the status line says so. Compared by game id: every reload builds a new context for the same game.</summary>
+    private bool StillOn(GameContext ctx)
+    {
+        if (_ctx is { } now && string.Equals(now.Game.Id, ctx.Game.Id, StringComparison.Ordinal)) return true;
+        var name = ctx.Game.GameName;
+        SetStatus(() => Loc.Format("MainVm_GameChangedNothingMoved", name));
+        return false;
+    }
+
+    /// <summary>True when 626 may move <paramref name="ctx"/>'s files now: its game is still on screen and is not
+    /// running. Asked on entry and again right before a move, since a question in between can take any time.</summary>
+    private bool MayMoveNow(GameContext ctx)
+    {
+        if (!StillOn(ctx)) return false;
+        if (PlayGuard.MayMoveFiles(ctx.Game, _running)) return true;
+        var name = ctx.Game.GameName;
+        SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
+        return false;
     }
 
     // The snapshot the last save-type copy took, so a launch that then fails can still point at the undo.
@@ -3182,6 +3209,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (plan is null || string.IsNullOrEmpty(dir)) return true;
 
         var answer = await ask(plan, game.GameName);
+        // The answer is for the game it was asked about: on another game it copies nothing and launches nothing.
+        if (answer is not null && !StillOn(ctx)) return false;
         switch (answer?.Choice)
         {
             case null:

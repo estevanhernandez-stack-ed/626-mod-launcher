@@ -3572,6 +3572,12 @@
   <data name="Activation_UnreadableLink" xml:space="preserve">
     <value>626 не смог прочитать эту ссылку, поэтому ничего не изменилось.</value>
   </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 ждет ответа, поэтому ярлык ничего не изменил. Завершите то, что открыто, затем снова запустите ярлык.</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 задал вопрос об игре «{0}», но сейчас открыта другая игра, поэтому ничего не изменилось. Откройте игру «{0}» и повторите попытку.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>{0} сохранено в {1}.</value>
   </data>

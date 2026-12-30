@@ -494,6 +494,12 @@ public sealed partial class MainWindow : Window
     /// <summary>True while the window shows or has shown; false only during a hidden start that has not shown it.</summary>
     internal bool IsShown => _shown;
 
+    /// <summary>True while a dialog or popup is open on this window: a question waits on the person, and its answer acts on
+    /// the game on screen. A window with no root yet has none open.</summary>
+    internal bool HasOpenDialog
+        => Content?.XamlRoot is { } root
+           && Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(root).Count > 0;
+
     /// <summary>Completes when the first load has finished, shown start or hidden start, on every path.</summary>
     internal Task FirstLoadDone => _firstLoadDone.Task;
 

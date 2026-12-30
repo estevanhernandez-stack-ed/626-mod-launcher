@@ -3410,6 +3410,12 @@
   <data name="Activation_UnreadableLink" xml:space="preserve">
     <value>626 无法读取该链接，未做任何更改。</value>
   </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 正在等待回答，图标未做任何更改。请先完成当前打开的内容，然后再点一次图标。</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 询问的是 {0}，但现在打开的是另一个游戏，因此未做任何更改。请打开 {0}，然后重试。</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>已将 {0} 保存到 {1}。</value>
   </data>
