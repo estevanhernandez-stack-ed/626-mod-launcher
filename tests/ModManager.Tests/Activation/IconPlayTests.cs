@@ -8,8 +8,8 @@ public class IconPlayTests
     private static IconPlayFacts Facts(
         bool registered = true, bool running = false, bool patchDayAsks = false, bool noModLane = false,
         LaunchMode current = LaunchMode.Modded, LaunchMode requested = LaunchMode.Modded,
-        HomePlayKind home = HomePlayKind.Launch, bool banRiskWouldAsk = false)
-        => new(registered, running, patchDayAsks, noModLane, current, requested, home, banRiskWouldAsk);
+        HomePlayKind home = HomePlayKind.Launch, bool banRiskWouldAsk = false, bool hasVanillaTarget = true)
+        => new(registered, running, patchDayAsks, noModLane, current, requested, home, banRiskWouldAsk, hasVanillaTarget);
 
     [Fact] public void A_game_626_no_longer_manages_stops_first() => Assert.Equal(IconPlayKind.UnknownGame, IconPlay.Decide(Facts(registered: false, running: true)));
     [Fact] public void A_running_game_stops_before_Patch_Day() => Assert.Equal(IconPlayKind.GameRunning, IconPlay.Decide(Facts(running: true, patchDayAsks: true)));
@@ -46,4 +46,23 @@ public class IconPlayTests
     [Fact]
     public void A_game_with_no_mod_lane_never_switches()
         => Assert.Equal(IconPlayKind.Launch, IconPlay.Decide(Facts(noModLane: true, requested: LaunchMode.Vanilla)));
+
+    // A vanilla icon for a game with no vanilla target would step the mods aside and then refuse to launch.
+    [Theory]
+    [InlineData(LaunchMode.Modded)]
+    [InlineData(LaunchMode.Vanilla)]
+    public void Vanilla_with_no_way_to_start_moves_nothing(LaunchMode current)
+        => Assert.Equal(IconPlayKind.NoVanillaWay, IconPlay.Decide(Facts(current: current, requested: LaunchMode.Vanilla, hasVanillaTarget: false)));
+
+    [Fact]
+    public void Modded_never_needs_a_vanilla_target()
+        => Assert.Equal(IconPlayKind.SwitchAndLaunch, IconPlay.Decide(Facts(current: LaunchMode.Vanilla, hasVanillaTarget: false)));
+
+    [Fact]
+    public void A_game_with_no_mod_lane_plays_its_own_mode_without_a_vanilla_target()
+        => Assert.Equal(IconPlayKind.Launch, IconPlay.Decide(Facts(noModLane: true, requested: LaunchMode.Vanilla, hasVanillaTarget: false)));
+
+    [Fact]
+    public void A_running_game_still_stops_first()
+        => Assert.Equal(IconPlayKind.GameRunning, IconPlay.Decide(Facts(running: true, requested: LaunchMode.Vanilla, hasVanillaTarget: false)));
 }
