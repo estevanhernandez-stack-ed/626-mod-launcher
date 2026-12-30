@@ -2,6 +2,8 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.Windows.AppLifecycle;
 using System.Threading;
+using ModManager.App.Services;
+using ModManager.Core.Activation;
 using Velopack;
 
 namespace ModManager.App;
@@ -22,7 +24,17 @@ public static class Program
     [STAThread]
     public static void Main(string[] args)
     {
-        VelopackApp.Build().SetArgs(args).Run();
+        // Fast callbacks run during install, update and uninstall and exit right after: no UI, return quickly.
+        VelopackApp.Build()
+            .OnAfterInstallFastCallback(_ => ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme))
+            .OnAfterUpdateFastCallback(_ => ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme))
+            .OnBeforeUninstallFastCallback(_ =>
+            {
+                ProtocolRegistrar.Remove(ActivationRequest.AppScheme);
+                ProtocolRegistrar.Remove(ActivationRequest.NexusScheme); // only if it still starts 626
+            })
+            .SetArgs(args)
+            .Run();
 
         // Before anything formats a date or number or loads a resource: resolve the language setting to a shipped
         // one and apply it to the .NET cultures and to MRT (ICU is on, so the cultures would follow the Windows region).
@@ -37,6 +49,9 @@ public static class Program
         // stay possible exactly as before. Before any other startup work: a process about to hand
         // off and exit has no use for it.
         if (RedirectedToRunningInstance()) return;
+
+        // Velopack build only: write the mod626: link scheme when missing or pointing elsewhere, so a moved install repairs itself.
+        if (ProtocolRegistrar.Applies) ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme);
 
         // Apply the cached remote game-definition manifest (if enabled) BEFORE WinUI / the facades
         // read it. Verified against the pinned key in Core; no-op when disabled or no cache. Dark
