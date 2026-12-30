@@ -578,11 +578,10 @@ public sealed partial class MainWindow : Window
     /// root, so a missed prediction shows 626 instead of opening a dialog on a window nobody can see.</summary>
     private async Task<XamlRoot> ShownRootAsync()
     {
-        if (!_shown)
-        {
-            ShowForRequest();
-            await WaitForXamlRootAsync();
-        }
+        // Always bring 626 forward: a window in the tray or minimized is as unseen as one that never showed.
+        var wasShown = _shown;
+        ShowForRequest();
+        if (!wasShown) await WaitForXamlRootAsync();
         return Content.XamlRoot;
     }
 

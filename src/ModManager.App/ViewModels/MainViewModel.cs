@@ -2208,7 +2208,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         // Never under another operation: a step-aside or restore in flight has not written its stash yet, so the mode
         // read below would be stale and a second step-aside would run on the same folder.
-        if (_ctx is null || IsBusy) return false;
+        if (_ctx is null || RefuseIfBusy()) return false;
         if (HasNoModLane || mode == CurrentLaunchMode) return await Launch();
         return mode == LaunchMode.Vanilla ? await StepAsideAndLaunchAsync() : await RestoreAndLaunchAsync();
     }
