@@ -284,7 +284,6 @@ public partial class App : Application
     private static async Task RunHiddenStartAsync(MainWindow shell, string url)
     {
         var clock = System.Diagnostics.Stopwatch.StartNew();
-        ActivationRouter router;
         try
         {
             if (shell.StartupNeedsPerson())
@@ -295,9 +294,6 @@ public partial class App : Application
                 await NewRouter().RunAsync(url);
                 return;
             }
-            await shell.LoadHiddenAsync();
-            router = NewRouter();
-            await router.RunAsync(url);
         }
         catch (Exception e)
         {
@@ -307,6 +303,25 @@ public partial class App : Application
             return;
         }
 
+        // The watchdog arms before the first load: a load or a request that never returns still ends the start, shown at
+        // the deadline (the request is not done), so a hidden 626 never stays for good.
+        var router = NewRouter();
+        ArmHiddenStartWatchdog(shell, router, clock);
+        try
+        {
+            await shell.LoadHiddenAsync();
+            await router.RunAsync(url);
+        }
+        catch (Exception e)
+        {
+            AppDiagnostics.Log("activation", e); // not-prose: log category
+            try { (MainWindow as MainWindow ?? shell).ShowForRequest(); }
+            catch (Exception again) { AppDiagnostics.Log("activation", again); } // not-prose: log category
+        }
+    }
+
+    private static void ArmHiddenStartWatchdog(MainWindow shell, ActivationRouter router, System.Diagnostics.Stopwatch clock)
+    {
         var timer = shell.DispatcherQueue.CreateTimer();
         timer.Interval = TimeSpan.FromSeconds(1);
         timer.IsRepeating = true;
