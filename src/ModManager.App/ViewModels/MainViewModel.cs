@@ -2187,9 +2187,35 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var gameId = _pendingLaunchGameId;
         _pendingLaunchGameId = null;
-        if (gameId is null || _ctx is null || !string.Equals(_ctx.Game.Id, gameId, StringComparison.Ordinal)) return;
-        await Launch();
+        if (gameId is not null && _ctx is not null && string.Equals(_ctx.Game.Id, gameId, StringComparison.Ordinal))
+            await Launch();
+
+        // A desktop icon's request (spec 2026-12-29, section 2): the same game-id check, then this view's Play in that mode.
+        var pending = _pendingPlayInMode;
+        _pendingPlayInMode = null;
+        if (pending is not { } play || _ctx is null || !string.Equals(_ctx.Game.Id, play.GameId, StringComparison.Ordinal)) return;
+        await PlayInModeAsync(play.Mode);
     }
+
+    /// <summary>Play this game in <paramref name="mode"/>, with every question and guard the Launch menu has. For a
+    /// desktop icon (spec 2026-12-29, section 2). True when the game was started.</summary>
+    public async Task<bool> PlayInModeAsync(LaunchMode mode)
+    {
+        if (_ctx is null) return false;
+        if (HasNoModLane || mode == CurrentLaunchMode) return await Launch();
+        return mode == LaunchMode.Vanilla ? await StepAsideAndLaunchAsync() : await RestoreAndLaunchAsync();
+    }
+
+    private (string GameId, LaunchMode Mode)? _pendingPlayInMode;
+
+    /// <summary>A desktop icon opened this game because its Play would ask: run <see cref="PlayInModeAsync"/> once the
+    /// next load has the game on screen.</summary>
+    public void PlayInModeOnNextLoad(string gameId, LaunchMode mode) => _pendingPlayInMode = (gameId, mode);
+
+    /// <summary>True when the game on screen is <paramref name="gameId"/> and no load or reload is in flight, so a Play
+    /// now acts on that game and no other.</summary>
+    public bool IsSettledOn(string gameId)
+        => !_loading && _reloadsInFlight == 0 && _ctx is not null && string.Equals(_ctx.Game.Id, gameId, StringComparison.Ordinal);
 
     private async Task AskPatchDayIfPendingAsync()
     {
@@ -2823,10 +2849,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         SetStatus(() => Loc.Get("MainVm_LauncherMissing"));
     }
 
+    /// <summary>The primary Play. True only when a launch started.</summary>
     [RelayCommand]
-    private async Task Launch()
+    private async Task<bool> Launch()
     {
-        if (_ctx is null) return;
+        if (_ctx is null) return false;
         // Patch Day: a patched game with no choice recorded asks first. The answer goes through the chip's own
         // action path, which records it and (for modded) passes the ban-risk gate; nothing launches from here.
         // Once a choice is recorded ShouldAskAtPlay is false, so this falls straight through and launches the
@@ -2836,50 +2863,48 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (PatchDay.PlayMustWait(_reloadsInFlight > 0, _patchDayVerdictGameId, _ctx.Game.Id))
         {
             SetStatus(() => Loc.Get("MainVm_StillChecking"));
-            return;
+            return false;
         }
-        if (await TryAskPatchDayAsync()) return;
+        // A question was asked: whatever the answer launched is not this Play's launch.
+        if (await TryAskPatchDayAsync()) return false;
         // Enforcement: with a required launcher and mods enabled, the launcher IS the default Play.
         if (LaunchGuard.RequiresLauncher(_ctx.Game, AnyModsEnabled))
         {
             var launcher = RequiredLauncherTarget();
-            if (launcher is null) { NotifyLauncherMissing(); return; } // never launch a non-existent exe
-            await LaunchTargetExplicit(launcher);
-            return;
+            if (launcher is null) { NotifyLauncherMissing(); return false; } // never launch a non-existent exe
+            return await LaunchTargetExplicit(launcher);
         }
         // Use the state-aware effective target (e.g. Seamless when fully installed) so the primary
         // Launch matches what the button label promised. Fall back to the legacy LauncherService.Launch
         // path for games with no registered targets at all (steam:// / LaunchExe).
         var target = EffectiveLaunchTarget;
-        if (target is not null) { await LaunchTargetExplicit(target); return; }
-        LaunchWithNoTarget();
+        if (target is not null) return await LaunchTargetExplicit(target);
+        return LaunchWithNoTarget();
     }
 
     /// <summary>The legacy no-target launch path (steam:// / LaunchExe) — for games with no registered
     /// LaunchTargets at all, including a <c>LaunchUrl</c>-only entry. Shared by the primary Launch
     /// button and the vanilla/modded launch methods, so a target-less game is never silently left
     /// un-launched by any of the three (F1): each falls back here exactly the way Launch() always did.</summary>
-    private void LaunchWithNoTarget(bool sayLaunched = true)
+    private bool LaunchWithNoTarget(bool sayLaunched = true)
     {
-        if (_ctx is null) return;
+        if (_ctx is null) return false;
         // Vanilla with no target means the picker found no way to start the game except a mod launcher. The
         // legacy path below would run the default target, which is exactly that launcher. Don't.
         if (CurrentLaunchMode == LaunchMode.Vanilla)
         {
             SetStatus(() => Loc.Get("MainVm_NoWayToStart"));
-            return;
+            return false;
         }
         AutoBackupBeforeLaunch();
         try
         {
-            if (!_svc.Launch(_ctx.Game)) SetStatus(() => Loc.Get("MainVm_NoLaunchTarget"));
-            else
-            {
-                if (sayLaunched) { var gameName = _ctx.Game.GameName; var mode = CurrentLaunchMode; SetStatus(() => LaunchStatus.Launched(gameName, null, mode)); }
-                StampLaunch();
-            }
+            if (!_svc.Launch(_ctx.Game)) { SetStatus(() => Loc.Get("MainVm_NoLaunchTarget")); return false; }
+            if (sayLaunched) { var gameName = _ctx.Game.GameName; var mode = CurrentLaunchMode; SetStatus(() => LaunchStatus.Launched(gameName, null, mode)); }
+            StampLaunch();
+            return true;
         }
-        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
+        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
     }
 
     /// <summary>Run a specific launch target (primary Launch button + dropdown both route here).
@@ -2888,12 +2913,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// Steam client up). A steam:// target self-starts Steam, so it's not gated.</summary>
     /// <param name="sayLaunched">False for a caller that already wrote its own launching line (the vanilla step-aside,
     /// restore-and-play); otherwise a launch says what it started, rather than leave the last line up while the game runs.</param>
-    public async Task LaunchTargetExplicit(LaunchTarget target, bool offerSaves = true, bool sayLaunched = true)
+    public async Task<bool> LaunchTargetExplicit(LaunchTarget target, bool offerSaves = true, bool sayLaunched = true)
     {
-        if (_ctx is null) return;
+        if (_ctx is null) return false;
         // The save-type offer: an empty save for this launch beside another mode's characters. Closed, or a copy
         // that failed, means nothing launches. A caller that already asked (the vanilla step-aside) passes false.
-        if (offerSaves && !await OfferSaveCopyAsync(target, CurrentLaunchMode)) return;
+        if (offerSaves && !await OfferSaveCopyAsync(target, CurrentLaunchMode)) return false;
         // Steam awareness: an exe launcher (Seamless's ersc_launcher.exe) on a Steam-DRM game
         // silently no-ops if Steam is closed. Auto-start Steam and wait (off the UI thread), or
         // surface a clear message instead of a dead click.
@@ -2902,7 +2927,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             var steamRunning = _steam.IsRunning();
             SetStatus(() => steamRunning ? Loc.Get("MainVm_SteamWaiting") : Loc.Get("MainVm_SteamStarting"));
             var up = await Task.Run(() => _steam.EnsureRunning(TimeSpan.FromSeconds(60)));
-            if (!up) { var runningNow = _steam.IsRunning(); SetStatus(() => runningNow ? Loc.Get("MainVm_SteamNotSignedIn") : Loc.Get("MainVm_SteamNotStarted")); return; }
+            if (!up) { var runningNow = _steam.IsRunning(); SetStatus(() => runningNow ? Loc.Get("MainVm_SteamNotSignedIn") : Loc.Get("MainVm_SteamNotStarted")); return false; }
         }
         AutoBackupBeforeLaunch();
         try
@@ -2911,9 +2936,17 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             if (sayLaunched) { var gameName = _ctx.Game.GameName; var label = target.Label; var mode = CurrentLaunchMode; SetStatus(() => LaunchStatus.Launched(gameName, label, mode)); }
             StampLaunch();
             WatchLaunch();
+            return true;
         }
-        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
+        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
     }
+
+    // The launch check of the last launch this view watched, so a hidden start can wait for it before it exits.
+    private TaskCompletionSource? _launchCheck;
+
+    /// <summary>Completes when the last watched launch's check has finished, on every path. Already complete when no
+    /// launch was watched.</summary>
+    public Task LaunchCheckDone => _launchCheck?.Task ?? Task.CompletedTask;
 
     /// <summary>Watch the launch we just made and say whether the loaders actually ran (B5).
     ///
@@ -2929,7 +2962,17 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         if (ctx is null) return;
         var launchedUtc = DateTime.UtcNow;
         var mode = CurrentLaunchMode;   // the mode this launch ran in, read before anything can change it
+        // Before the verifier starts, so a hidden start never reads a finished check for this launch. Completed on
+        // every path below, the catch included.
+        var check = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        _launchCheck = check;
         _ = Task.Run(async () =>
+        {
+            try { await WatchAndFinishAsync(); }
+            catch (Exception e) { Services.AppDiagnostics.Log("launch-check", e); check.TrySetResult(); } // not-prose: log category
+        });
+
+        async Task WatchAndFinishAsync()
         {
             var (line, outcomes) = await new Services.LaunchVerifier().WatchWithOutcomesAsync(ctx, launchedUtc);
             KnownGoodOffer? offer = null;
@@ -2955,34 +2998,39 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             catch { /* the plain verifier line still shows */ }
             void Finish()
             {
-                // Only the game this launch was for: the user may have switched while it was watched.
-                if (ReferenceEquals(_ctx, ctx)) LastGoodOffer = offer;
-                if (!string.IsNullOrEmpty(line)) ShowFixedStatus(line); // fixed: the verifier and the known-good explanation compose this line off the UI thread from facts not kept
+                try
+                {
+                    // Only the game this launch was for: the user may have switched while it was watched.
+                    if (ReferenceEquals(_ctx, ctx)) LastGoodOffer = offer;
+                    if (!string.IsNullOrEmpty(line)) ShowFixedStatus(line); // fixed: the verifier and the known-good explanation compose this line off the UI thread from facts not kept
+                }
+                finally { check.TrySetResult(); }
             }
-            // Back to the UI thread the same way every other background finisher here does.
-            if (_dispatcherQueue is { } dq) dq.TryEnqueue(Finish);
+            // Back to the UI thread the same way every other background finisher here does. A queue that refuses the
+            // work still ends the check.
+            if (_dispatcherQueue is { } dq) { if (!dq.TryEnqueue(Finish)) check.TrySetResult(); }
             else Finish();
-        });
+        }
     }
 
     /// <summary>Play vanilla: step every active loader aside (reversible), refresh rows, then launch clean.
     /// Refuses before any stash write when the game has no mod lane (F1) — there is nothing to step
     /// aside, and the menu item that reaches this is itself omitted for such a game; this is the
     /// defence-in-depth copy of that guard.</summary>
-    public async Task StepAsideAndLaunchAsync(Action? afterStepAside = null)
+    public async Task<bool> StepAsideAndLaunchAsync(Action? afterStepAside = null)
     {
-        if (_ctx is null) return;
+        if (_ctx is null) return false;
         if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
         {
             var name = _ctx.Game.GameName;
             SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
-            return;
+            return false;
         }
-        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
+        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
         // The save-type offer goes BEFORE the step-aside: closing it must leave everything as it was, mods
         // included, not a stashed game with nothing running.
         var vanillaTarget = LaunchTargetPicker.Pick(_ctx.Game, LaunchMode.Vanilla, _direct.SeamlessFullyInstalled(_ctx.Game));
-        if (vanillaTarget is not null && !await OfferSaveCopyAsync(vanillaTarget, LaunchMode.Vanilla)) return;
+        if (vanillaTarget is not null && !await OfferSaveCopyAsync(vanillaTarget, LaunchMode.Vanilla)) return false;
         IsBusy = true;
         try
         {
@@ -2990,17 +3038,18 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             if (!r.Success)
             {
                 ShowFixedStatus(CoreText.Sentences(Loc.Format("MainVm_VanillaFailed", r.Error), CopiedNoteFor(_lastSaveOfferSnapshot))); // fixed: r.Error is a sentence the step-aside composed
-                return;
+                return false;
             }
             afterStepAside?.Invoke();   // Patch Day records its choice before the reload draws the strip
             await ReloadModsAsync();
             var snap = _lastSaveOfferSnapshot;
             SetStatus(() => CoreText.Sentences(Loc.Get("MainVm_VanillaLaunching"), CopiedDoneNoteFor(snap)));
             var target = EffectiveLaunchTarget;
-            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
-            else LaunchWithNoTarget(sayLaunched: false);
+            return target is not null
+                ? await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false)
+                : LaunchWithNoTarget(sayLaunched: false);
         }
-        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
+        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
         finally { IsBusy = false; }
     }
 
@@ -3034,37 +3083,38 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     /// <summary>Play modded: restore exactly the stashed set, refresh rows, then launch with mods.
     /// Refuses before any restore when the game has no mod lane (F1) — see <see cref="StepAsideAndLaunchAsync"/>.</summary>
-    public async Task RestoreAndLaunchAsync(Action? afterRestore = null)
+    public async Task<bool> RestoreAndLaunchAsync(Action? afterRestore = null)
     {
-        if (_ctx is null) return;
+        if (_ctx is null) return false;
         if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
         {
             var name = _ctx.Game.GameName;
             SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
-            return;
+            return false;
         }
-        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
+        if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return false; }
         // Restoring re-enables the stashed set, so it is an enable like any other: on a ban-risk game the
         // player acknowledges first. Every caller (the Launch menu's "Play modded (restore mods)", Patch Day's
         // Play modded anyway) comes through here, so the gate lives here once rather than at each call site.
-        if (!await GateBanRiskEnableAsync()) return;
+        if (!await GateBanRiskEnableAsync()) return false;
         // The save-type offer before anything is restored, like the step-aside: closing it leaves mods where they are.
         var moddedTarget = LaunchTargetPicker.Pick(_ctx.Game, LaunchMode.Modded, _direct.SeamlessFullyInstalled(_ctx.Game));
-        if (moddedTarget is not null && !await OfferSaveCopyAsync(moddedTarget, LaunchMode.Modded)) return;
+        if (moddedTarget is not null && !await OfferSaveCopyAsync(moddedTarget, LaunchMode.Modded)) return false;
         IsBusy = true;
         try
         {
             var r = await VanillaLaunch.RestoreAsync(_ctx.DataDir, BuildVanillaOps());
-            if (!r.Success) { ShowFixedStatus(CoreText.Sentences(Loc.Format("MainVm_RestoreFailed", r.Error), CopiedNoteFor(_lastSaveOfferSnapshot))); return; } // fixed: r.Error is a sentence the restore composed
+            if (!r.Success) { ShowFixedStatus(CoreText.Sentences(Loc.Format("MainVm_RestoreFailed", r.Error), CopiedNoteFor(_lastSaveOfferSnapshot))); return false; } // fixed: r.Error is a sentence the restore composed
             afterRestore?.Invoke();
             await ReloadModsAsync();
             var snap = _lastSaveOfferSnapshot;
             SetStatus(() => CoreText.Sentences(Loc.Get("MainVm_ModdedLaunching"), CopiedDoneNoteFor(snap)));
             var target = EffectiveLaunchTarget;
-            if (target is not null) await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false);
-            else LaunchWithNoTarget(sayLaunched: false);
+            return target is not null
+                ? await LaunchTargetExplicit(target, offerSaves: false, sayLaunched: false)
+                : LaunchWithNoTarget(sayLaunched: false);
         }
-        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
+        catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
         finally { IsBusy = false; }
     }
 
