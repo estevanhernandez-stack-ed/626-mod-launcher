@@ -88,12 +88,12 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
         }
 
         // 626 is working (a step-aside, a restore, an install): opening or switching a game would change the game under
-        // that operation. Show the window with the busy sentence, and move nothing.
+        // that operation. Show the busy sentence as a notice, and move nothing.
         if (Window.ViewModel.IsBusy)
         {
             NeedsPerson = true;
-            Window.ShowForRequest();
-            Window.ViewModel.RefuseIfBusy();
+            // A notice, not only the status line: on the library home the footer is covered.
+            await Window.ShowNoticeAsync(() => Text.Loc.Get("MainVm_BusyWait"));
             return;
         }
 
