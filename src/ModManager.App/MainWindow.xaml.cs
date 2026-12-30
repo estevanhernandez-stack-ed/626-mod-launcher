@@ -146,22 +146,24 @@ public sealed partial class MainWindow : Window
             // be started in one click; uninstalled loaders open the Get-it-here URL.
             ViewModel.ConfirmBanRiskEnable = ConfirmBanRiskEnableAsync;
             // Patch Day at Play: the VM decides whether to ask (PatchDay.ShouldAskAtPlay); the window owns the dialog.
+            // Each ask the Play path reaches shows the window first (ShownRootAsync): a hidden start whose prediction
+            // missed shows itself instead of opening a dialog on a window nobody can see (spec 2026-12-29, section 1).
             ViewModel.AskPatchDayAtPlay = async chip =>
             {
-                var dialog = new PatchDayDialog(chip) { XamlRoot = Content.XamlRoot };
+                var dialog = new PatchDayDialog(chip) { XamlRoot = await ShownRootAsync() };
                 await dialog.ShowAsync();
                 return dialog.Choice;
             };
             // Save-type offer at Play: the VM probes and decides (SaveOfferProbe); the window owns the dialog.
             ViewModel.AskSaveOffer = async (plan, gameName) =>
             {
-                var dialog = new SaveOfferDialog(plan, gameName) { XamlRoot = Content.XamlRoot };
+                var dialog = new SaveOfferDialog(plan, gameName) { XamlRoot = await ShownRootAsync() };
                 await dialog.ShowAsync();
                 return dialog.Answer;
             };
             // Save-write prompt for high-risk games. The VM decides whether to ask
             // (BanRiskRules.ShouldGateSaveWrite); the shared helper owns the copy.
-            ViewModel.ConfirmSaveWrite = name => ModManager.App.Services.SaveWriteRiskPrompt.ShowAsync(Content.XamlRoot, name);
+            ViewModel.ConfirmSaveWrite = async name => await ModManager.App.Services.SaveWriteRiskPrompt.ShowAsync(await ShownRootAsync(), name);
             // Loose-root loader-disable warning is a view concern too. The VM owns the policy trigger
             // (disabling a loader-kind loose-root row); the window owns the dialog. Warn-and-proceed,
             // never a hard block — Cancel leaves the mod exactly as it was.
@@ -540,16 +542,19 @@ public sealed partial class MainWindow : Window
         HookRegistryChanged();
     }
 
-    /// <summary>Show a sentence to the person: shows the window first, and never opens a dialog on a hidden one.</summary>
-    internal async Task ShowNoticeAsync(string message)
+    /// <summary>Show a sentence to the person: shows the window first, and never opens a dialog on a hidden one. When
+    /// the dialog cannot show (no XamlRoot, or another dialog is open), the sentence goes to the status line instead.
+    /// <paramref name="compose"/> builds the sentence, so the status line can say it again after a language switch.</summary>
+    internal async Task ShowNoticeAsync(Func<string> compose)
     {
         ShowForRequest();
         if (!await WaitForXamlRootAsync())
         {
             Services.AppDiagnostics.Log("activation", "notice not shown: the window has no XamlRoot"); // not-prose: developer diagnostics
+            ViewModel.SetStatus(compose);
             return;
         }
-        var text = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        var text = new TextBlock { Text = compose(), TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
         Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(text, "ActivationNotice"); // not-prose: automation id
         var d = new ContentDialog
         {
@@ -559,9 +564,26 @@ public sealed partial class MainWindow : Window
             XamlRoot = Content.XamlRoot,
         };
         ModManager.App.Services.DialogTheming.Apply(d);
-        // Another dialog may be open on this window (a warm request); only one can show, so this one is logged instead.
+        // Another dialog may be open on this window (a warm request): only one can show, so the sentence goes to the
+        // status line.
         try { await d.ShowAsync(); }
-        catch (Exception e) { Services.AppDiagnostics.Log("activation", e); } // not-prose: log category
+        catch (Exception e)
+        {
+            Services.AppDiagnostics.Log("activation", e); // not-prose: log category
+            ViewModel.SetStatus(compose);
+        }
+    }
+
+    /// <summary>The XamlRoot a dialog on the Play path opens on. A hidden start shows the window first and waits for its
+    /// root, so a missed prediction shows 626 instead of opening a dialog on a window nobody can see.</summary>
+    private async Task<XamlRoot> ShownRootAsync()
+    {
+        if (!_shown)
+        {
+            ShowForRequest();
+            await WaitForXamlRootAsync();
+        }
+        return Content.XamlRoot;
     }
 
     /// <summary>Open a game's view, as the library's Play does when it hands a game off.</summary>
@@ -1233,6 +1255,7 @@ public sealed partial class MainWindow : Window
         string gameName,
         IReadOnlyList<ViewModels.BanSafeLoaderOption> safeLoaders)
     {
+        var root = await ShownRootAsync();
         var dontWarn = new CheckBox { Content = Loc.Get("Main_DontWarnGame"), Margin = new Thickness(0, 12, 0, 0) };
         var body = new StackPanel { Spacing = 8 };
         body.Children.Add(new TextBlock
@@ -1300,7 +1323,7 @@ public sealed partial class MainWindow : Window
             PrimaryButtonText = Loc.Get("Main_EnableAnyway"),
             CloseButtonText = Loc.Get("Main_Cancel"),
             DefaultButton = ContentDialogButton.Close, // cancel is the safe default
-            XamlRoot = Content.XamlRoot,
+            XamlRoot = root,
         };
         ModManager.App.Services.DialogTheming.Apply(dialog); // vibe-glow wave 1: popup-scope theme brushes
         var proceed = await dialog.ShowAsync() == ContentDialogResult.Primary;
