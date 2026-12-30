@@ -374,3 +374,10 @@ picker), and the items built in code, `SettingsLanguageItem.follow-windows` and 
 `zh-Hans`). Main window: `AppStatusText`, the status line. Walked live by the Task 11 smoke (`scripts/smoke-language-switch.ps1`):
 `SettingsLanguage`, every `SettingsLanguageItem.*` it picks (`de-DE`, `en-US`; `ru-RU`, `zh-Hans` and `follow-windows` with
 `-Extended`), and `AppStatusText`. Not walked: `SettingsLanguageBusy`, which needs a real long operation.
+
+## Added with outside activation (desktop icons)
+
+`ActivationNotice`, the message `TextBlock` of the notice 626 shows when a `mod626:` link cannot run: an icon for a game
+626 no longer manages, a link it cannot read, or a game that is running. Built in code (`MainWindow.ShowNoticeAsync`), so
+the id is set in code. Its button is the dialog's own close button (`Main_Ok`), which this repo gives no id. Not walked on
+a live tree yet.

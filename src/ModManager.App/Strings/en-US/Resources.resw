@@ -3557,6 +3557,12 @@
   <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
     <value>{0} is running. Nothing changed. Close the game, then try again.</value>
   </data>
+  <data name="Activation_UnknownGame" xml:space="preserve">
+    <value>This icon points at a game 626 no longer manages. Make a new icon from the game's Launch menu.</value>
+  </data>
+  <data name="Activation_UnreadableLink" xml:space="preserve">
+    <value>626 couldn't read that link, so nothing changed.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>Saved {0} in {1}.</value>
   </data>

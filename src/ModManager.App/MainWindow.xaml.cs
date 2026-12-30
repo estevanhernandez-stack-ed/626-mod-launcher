@@ -45,11 +45,23 @@ public sealed partial class MainWindow : Window
 
     public MainWindow() : this(null) { }
 
+    /// <summary>A hidden start (spec 2026-12-29, section 1): a link started 626, so the window is built but not shown
+    /// until a request needs the person. No tray icon goes up while hidden.</summary>
+    internal bool StartHidden { get; }
+
+    // False only while a hidden start has not shown the window yet.
+    private bool _shown;
+
+    // Completes when the first load of a shown start has finished, on every path.
+    private readonly TaskCompletionSource _firstLoadDone = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
     /// <summary>Build the main window. <paramref name="carried"/> is the state a language switch carries from the window
-    /// this one replaces (L8a); null at startup.</summary>
-    internal MainWindow(WindowState? carried)
+    /// this one replaces (L8a); null at startup. <paramref name="startHidden"/> builds it for a hidden start.</summary>
+    internal MainWindow(WindowState? carried, bool startHidden = false)
     {
         _carried = carried;
+        StartHidden = startHidden;
+        _shown = !startHidden;
         // Read before anything attaches, so a constructor that fails can drop its own blooms.
         var bloomMark = Services.Bloom.Mark;
         try
@@ -405,6 +417,8 @@ public sealed partial class MainWindow : Window
 
     private void ApplyCloseToTray(bool on)
     {
+        // A hidden start puts up no tray icon; ShowForRequest applies the setting when the window shows.
+        if (!_shown) return;
         if (!on)
         {
             // The key stays registered: a process that unregisters it can never register it again where another launch
@@ -467,17 +481,149 @@ public sealed partial class MainWindow : Window
     [System.Runtime.InteropServices.DllImport("user32.dll")] // not-prose: library name
     private static extern bool SetForegroundWindow(IntPtr hwnd);
 
-    private void QuitFromTray()
+    /// <summary>The real exit: the tray's Quit, and a hidden start whose request is done.</summary>
+    internal void QuitFromTray()
     {
         _quitting = true;
         ReleaseInstanceKey();   // first, so a launch racing this quit starts fresh instead of landing here
         Close();
     }
 
+    /// <summary>True while the window shows or has shown; false only during a hidden start that has not shown it.</summary>
+    internal bool IsShown => _shown;
+
+    /// <summary>Completes when the first load of a shown start has finished.</summary>
+    internal Task FirstLoadDone => _firstLoadDone.Task;
+
+    /// <summary>Show the window for a request that needs the person. A hidden start shows for the first time and puts up
+    /// its tray icon; a window already shown (or hidden in the tray) is brought forward.</summary>
+    internal void ShowForRequest()
+    {
+        if (!_shown)
+        {
+            _shown = true;
+            ApplyCloseToTray(App.AppHost.Services.GetRequiredService<Services.AppSettingsService>().CloseToTray);
+        }
+        // The first activation of a hidden start runs OnFirstActivated, which returns at once when LoadHiddenAsync ran.
+        ShowFromTray();
+    }
+
+    /// <summary>True when the startup has a question only the person can answer: an interrupted Safe Clear or restore.
+    /// Those show dialogs, so the start runs shown. A check that throws counts as a question.</summary>
+    internal bool StartupNeedsPerson()
+    {
+        try
+        {
+            var rp = App.AppHost.Services.GetRequiredService<Services.RestorePointService>();
+            return rp.DetectInterruptedClear() is not null || rp.DetectInterruptedRestore() is not null;
+        }
+        catch (Exception e)
+        {
+            Services.AppDiagnostics.Log("activation", e); // not-prose: log category
+            return true;
+        }
+    }
+
+    /// <summary>The first load of a hidden start: what <see cref="FirstLoadAsync"/> does that needs no person. A move
+    /// note shows the window and the same dialog a normal start shows.</summary>
+    internal async Task LoadHiddenAsync()
+    {
+        _loaded = true;
+        var moveNote = await RecoverInterruptedMovesAsync();
+        if (moveNote is not null)
+        {
+            ShowForRequest();
+            if (await WaitForXamlRootAsync()) await ShowInterruptedMoveNoteAsync(moveNote);
+        }
+        await ViewModel.LoadAsync();
+        ShowLibrary();
+        HookRegistryChanged();
+    }
+
+    /// <summary>Show a sentence to the person: shows the window first, and never opens a dialog on a hidden one.</summary>
+    internal async Task ShowNoticeAsync(string message)
+    {
+        ShowForRequest();
+        if (!await WaitForXamlRootAsync())
+        {
+            Services.AppDiagnostics.Log("activation", "notice not shown: the window has no XamlRoot"); // not-prose: developer diagnostics
+            return;
+        }
+        var text = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true };
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(text, "ActivationNotice"); // not-prose: automation id
+        var d = new ContentDialog
+        {
+            Content = text,
+            CloseButtonText = Loc.Get("Main_Ok"),
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = Content.XamlRoot,
+        };
+        ModManager.App.Services.DialogTheming.Apply(d);
+        // Another dialog may be open on this window (a warm request); only one can show, so this one is logged instead.
+        try { await d.ShowAsync(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("activation", e); } // not-prose: log category
+    }
+
+    /// <summary>Open a game's view, as the library's Play does when it hands a game off.</summary>
+    internal void OpenGame(string gameId)
+    {
+        App.AppHost.Services.GetRequiredService<Services.LauncherService>().SetActiveGame(gameId);
+        HideLibraryForGame();
+    }
+
+    // True once this window's content has a XamlRoot. Waits for the content to load, then gives the dispatcher a bounded
+    // number of turns, the same as ReopenSettings. A ContentDialog with no XamlRoot throws.
+    private async Task<bool> WaitForXamlRootAsync()
+    {
+        for (var attempt = 0; attempt < RootRetries; attempt++)
+        {
+            if (_retired) return false;
+            if (Content is not FrameworkElement root) return false;
+            if (root.XamlRoot is not null) return true;
+            await Task.Delay(100);
+        }
+        return Content is FrameworkElement { XamlRoot: not null };
+    }
+
+    private async Task<string?> RecoverInterruptedMovesAsync()
+    {
+        // A data-folder move a previous launcher left mid-save is finished or reported before the
+        // first load reads the registry (A6).
+        // Off the UI thread: it reads folders (one may be on a slow drive) and takes the registry lock.
+        try
+        {
+            var repair = App.AppHost.Services.GetRequiredService<Services.RegistrationRepairService>();
+            return await Task.Run(repair.RecoverInterruptedMoves);
+        }
+        catch (Exception ex) { return ModManager.Core.ErrorRemedy.Describe(ex, Loc.Get("Main_InterruptedMoveCheckFailed")); }
+    }
+
+    // A dialog, not the status line: the library home covers the footer, and the first game load
+    // overwrites it, so a note there would never be read.
+    private async Task ShowInterruptedMoveNoteAsync(string moveNote)
+    {
+        var d = new ContentDialog
+        {
+            Title = Loc.Get("Main_InterruptedMoveTitle"),
+            Content = new TextBlock { Text = moveNote, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
+            CloseButtonText = Loc.Get("Main_Ok"),
+            DefaultButton = ContentDialogButton.Close,
+            XamlRoot = Content.XamlRoot,
+        };
+        ModManager.App.Services.DialogTheming.Apply(d);
+        await d.ShowAsync();
+    }
+
     private async void OnFirstActivated(object sender, WindowActivatedEventArgs args)
     {
         if (_loaded) return;
         _loaded = true;
+        try { await FirstLoadAsync(); }
+        finally { _firstLoadDone.TrySetResult(); }
+    }
+
+    private async Task FirstLoadAsync()
+    {
 #if DEBUG
         // L7: the layout harness's probe. Does nothing unless MMB_LAYOUT_PROBE names a folder. After a language
         // switch it answers from this window.
@@ -510,34 +656,11 @@ public sealed partial class MainWindow : Window
             catch (Exception) { /* a dialog that can't show must not stop the library loading */ }
         }
 
-        // A data-folder move a previous launcher left mid-save is finished or reported before the
-        // first load reads the registry (A6).
-        // Off the UI thread: it reads folders (one may be on a slow drive) and takes the registry lock.
-        string? moveNote = null;
-        try
-        {
-            var repair = App.AppHost.Services.GetRequiredService<Services.RegistrationRepairService>();
-            moveNote = await Task.Run(repair.RecoverInterruptedMoves);
-        }
-        catch (Exception ex) { moveNote = ModManager.Core.ErrorRemedy.Describe(ex, Loc.Get("Main_InterruptedMoveCheckFailed")); }
+        var moveNote = await RecoverInterruptedMovesAsync();
 
         await ViewModel.LoadAsync();
 
-        // A dialog, not the status line: the library home covers the footer, and the first game load
-        // overwrites it, so a note there would never be read.
-        if (moveNote is not null)
-        {
-            var d = new ContentDialog
-            {
-                Title = Loc.Get("Main_InterruptedMoveTitle"),
-                Content = new TextBlock { Text = moveNote, TextWrapping = TextWrapping.Wrap, IsTextSelectionEnabled = true },
-                CloseButtonText = Loc.Get("Main_Ok"),
-                DefaultButton = ContentDialogButton.Close,
-                XamlRoot = Content.XamlRoot,
-            };
-            ModManager.App.Services.DialogTheming.Apply(d);
-            await d.ShowAsync();
-        }
+        if (moveNote is not null) await ShowInterruptedMoveNoteAsync(moveNote);
 
         // Land on the Library home. LoadAsync above already resolved the active game + mods behind the
         // overlay, so tapping into a game is instant. Load() reads the registry + builds the rows.

@@ -118,7 +118,7 @@ public class WindowCarryTests
             Assert.Contains("try {", retire[line..at]);
         }
         // A constructor that fails takes back what it hooked.
-        var ctor = Body(text, "internal MainWindow(WindowState? carried)");
+        var ctor = Body(text, "internal MainWindow(WindowState? carried, bool startHidden = false)");
         Assert.Contains("_hooks.Dispose(); _scope.Dispose();", ctor);
         // ...then closes itself without the key and rethrows (final review M2, pinned in LanguageSwitchOrderTests).
         Assert.True(ctor.IndexOf("_scope.Dispose();", StringComparison.Ordinal) < ctor.LastIndexOf("throw;", StringComparison.Ordinal));

@@ -52,6 +52,10 @@ public static class Program
         if (RedirectedToRunningInstance(force: activationUrl is not null, out var keyUnknown)) return;
         // When the key could not be read, this 626 cannot tell whether another one runs, so it starts without the link.
         App.PendingActivationUrl = keyUnknown ? null : activationUrl;
+        // The one subscription for links and relaunches other launches hand this one, made before the app starts so a
+        // link that arrives while 626 is still starting is queued, not lost (ruling 2).
+        try { App.HookActivations(); }
+        catch (Exception e) { ModManager.App.Services.AppDiagnostics.Log("activation", e); } // not-prose: log category
 
         // Velopack build only: write the mod626: link scheme when missing or pointing elsewhere, so a moved install repairs itself.
         if (ProtocolRegistrar.Applies) ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme);
