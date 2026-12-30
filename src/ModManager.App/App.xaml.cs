@@ -198,9 +198,12 @@ public partial class App : Application
                     (e.Data as Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs)?.Uri?.OriginalString,
                 _ => null,
             };
-            if (MainWindow is not global::ModManager.App.MainWindow current) return;
-            current.DispatcherQueue.TryEnqueue(() =>
+            if (MainWindow is not global::ModManager.App.MainWindow reach) return;
+            // The window read here only supplies the queue. A language switch queued ahead replaces it, so the
+            // lambda resolves the current window again.
+            reach.DispatcherQueue.TryEnqueue(() =>
             {
+                if (MainWindow is not global::ModManager.App.MainWindow current) return;
                 if (url is null) current.ShowFromTray();
                 else ActivationReceived?.Invoke(url);
             });

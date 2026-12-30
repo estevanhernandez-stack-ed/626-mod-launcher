@@ -49,8 +49,9 @@ public static class Program
         // games.json. A plain start with the setting off still opens a second window, as before.
         // Before any other startup work: a process about to hand off and exit has no use for it.
         var activationUrl = ActivationRequest.UrlIn(args);
-        if (RedirectedToRunningInstance(force: activationUrl is not null)) return;
-        App.PendingActivationUrl = activationUrl;
+        if (RedirectedToRunningInstance(force: activationUrl is not null, out var keyUnknown)) return;
+        // When the key could not be read, this 626 cannot tell whether another one runs, so it starts without the link.
+        App.PendingActivationUrl = keyUnknown ? null : activationUrl;
 
         // Velopack build only: write the mod626: link scheme when missing or pointing elsewhere, so a moved install repairs itself.
         if (ProtocolRegistrar.Applies) ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme);
@@ -101,23 +102,38 @@ public static class Program
     /// <summary>True when another 626 holds the "main" key and was handed this activation, so this process exits. The
     /// first 626 to start claims the key whatever the tray setting, so an icon or a link can always find it (spec section
     /// 1). A plain second start with close-to-tray off still opens a second window, as before; an activation never does.</summary>
-    private static bool RedirectedToRunningInstance(bool force)
+    /// <remarks>With <paramref name="force"/> and another 626 holding the key, no failure falls through: the link is
+    /// dropped and this process exits, so a link never starts a keyless second 626. <paramref name="keyUnknown"/> is true
+    /// when the key lookup itself threw; the caller then starts normally without the link.</remarks>
+    private static bool RedirectedToRunningInstance(bool force, out bool keyUnknown)
     {
+        keyUnknown = false;
         AppInstance main;
+        try
+        {
+            main = AppInstance.FindOrRegisterForKey(App.InstanceKey);
+        }
+        catch
+        {
+            keyUnknown = true;
+            return false;
+        }
+
         AppActivationArguments activation;
         try
         {
             // The key belongs to the first 626, held until it quits, across a language switch and a tray turned
             // off, since WinAppSDK never lets a process register it again once it let go (L8a). Free means no 626
             // runs: this call claims it for this launch, which then starts normally.
-            main = AppInstance.FindOrRegisterForKey(App.InstanceKey);
             if (main.IsCurrent) return false;
             if (!force && !new ModManager.App.Services.AppSettingsService().CloseToTray) return false;
             activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         }
-        catch
+        catch (Exception e)
         {
-            return false;
+            if (!force) return false;
+            ModManager.App.Services.AppDiagnostics.Log("activation", e); // not-prose: log category
+            return true;
         }
 
         // This process was started by the user, so it may bring a window forward; pass that right on,
@@ -132,9 +148,11 @@ public static class Program
             Task.Run(() => main.RedirectActivationToAsync(activation).AsTask()).Wait(TimeSpan.FromSeconds(10));
             return true;
         }
-        catch
+        catch (Exception e)
         {
-            return false;
+            if (!force) return false;
+            ModManager.App.Services.AppDiagnostics.Log("activation", e); // not-prose: log category
+            return true;
         }
     }
 

@@ -217,6 +217,15 @@ public sealed partial class MainWindow : Window
             WireLibraryCheck();
             if (carried is not null) ApplyBounds(carried);
             Activated += OnFirstActivated;
+            // A 626 that started second holds no key. If the first one quit, the key is free, so claim it the next time
+            // this window is used, and a link finds a 626 instead of starting another. Another holder: returns it, claims
+            // nothing. The holder: a no-op. Never unregisters, so the L8a rule stands.
+            Activated += (_, a) =>
+            {
+                if (a.WindowActivationState == WindowActivationState.Deactivated) return;
+                try { Microsoft.Windows.AppLifecycle.AppInstance.FindOrRegisterForKey(App.InstanceKey); }
+                catch { /* the next activation tries again */ }
+            };
         }
         // A constructor that fails takes back what it hooked, the tray icon it may have put up, and its blooms.
         catch
