@@ -161,7 +161,20 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        var shell = new MainWindow();
+        // A saved language whose first window cannot build would otherwise stop 626 at every launch. Fall back to English
+        // once, save it so the next launch starts in English too, and build again. The failed window's constructor has
+        // already disposed what it held (see LanguageSwitch). A failure in English is thrown as before.
+        var shell = ModManager.Core.Text.StartupLanguageGuard.Build(
+            System.Globalization.CultureInfo.CurrentUICulture.Name,
+            () => new MainWindow(),
+            e =>
+            {
+                AppDiagnostics.Log("language", e); // not-prose: log category
+                LanguageApply.Apply(ModManager.Core.Text.UiLanguage.Fallback);
+                ModManager.App.Text.Loc.Reset();
+                try { AppHost.Services.GetRequiredService<AppSettingsService>().SetLanguage(ModManager.Core.Text.UiLanguage.Fallback); }
+                catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
+            });
         MainWindow = shell;
         shell.Activate();
 
