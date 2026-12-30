@@ -382,6 +382,10 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         IsBusy = false;
     }
 
+    /// <summary>The sentence that names the long operation running now, or null when none runs. For a request from
+    /// outside, which must not switch the game under it.</summary>
+    public string? LongOpRefusal => _longOp.IsHeld ? _longOp.RefusalMessage : null;
+
     /// <summary>
     /// Refuse a second long operation, naming the one already running.
     ///
@@ -390,10 +394,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// once that answer comes back — so without this the user answers a modal and is then told it
     /// was never going to run. <see cref="TryBeginLongOp"/> remains the authority and re-checks.</para>
     /// </summary>
-    /// <summary>The sentence that names the long operation running now, or null when none runs. For a request from
-    /// outside, which must not switch the game under it.</summary>
-    public string? LongOpRefusal => _longOp.IsHeld ? _longOp.RefusalMessage : null;
-
     public bool RefuseIfLongOpRunning()
     {
         if (!_longOp.IsHeld) return false;
