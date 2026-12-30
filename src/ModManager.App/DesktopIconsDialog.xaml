@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ContentDialog
+    x:Class="ModManager.App.DesktopIconsDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    DefaultButton="None">
+
+    <ContentDialog.Title>
+        <TextBlock x:Uid="DesktopIconsTitle" TextWrapping="Wrap" FontSize="{StaticResource ViewTitleFontSize}" FontWeight="SemiBold" />
+    </ContentDialog.Title>
+
+    <!-- No built-in buttons: Make and Cancel are real Buttons with their own AutomationIds. No fixed widths: the text wraps. -->
+    <StackPanel Spacing="12" MinWidth="360" MaxWidth="460">
+        <TextBlock x:Uid="DesktopIconsIntro" AutomationProperties.AutomationId="DesktopIconsDialog"
+                   TextWrapping="Wrap" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource BodyFontSize}" />
+
+        <TextBlock AutomationProperties.AutomationId="DesktopIconsModdedName" x:Name="ModdedNameText"
+                   TextWrapping="Wrap" FontSize="{StaticResource BodyFontSize}" />
+
+        <CheckBox x:Uid="DesktopIconsVanilla" AutomationProperties.AutomationId="DesktopIconsVanilla" x:Name="VanillaBox"
+                  Checked="OnVanillaChanged" Unchecked="OnVanillaChanged" />
+
+        <TextBlock AutomationProperties.AutomationId="DesktopIconsVanillaName" x:Name="VanillaNameText" Visibility="Collapsed"
+                   TextWrapping="Wrap" FontSize="{StaticResource BodyFontSize}" />
+
+        <TextBlock AutomationProperties.AutomationId="DesktopIconsReplaceWarning" x:Name="ReplaceWarningText" Visibility="Collapsed"
+                   TextWrapping="Wrap" Foreground="{StaticResource ThemeWarning}" FontSize="{StaticResource BodyFontSize}" />
+
+        <StackPanel Spacing="8">
+            <Button x:Uid="DesktopIconsMake" AutomationProperties.AutomationId="DesktopIconsMake"
+                    Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnMake" />
+            <Button x:Uid="DesktopIconsCancel" AutomationProperties.AutomationId="DesktopIconsCancel"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Click="OnCancel" />
+        </StackPanel>
+    </StackPanel>
+</ContentDialog>

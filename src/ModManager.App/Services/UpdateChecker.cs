@@ -15,7 +15,7 @@ namespace ModManager.App.Services;
 /// </summary>
 public sealed class UpdateChecker
 {
-    private const string GitHubRepoUrl = "https://github.com/estevanhernandez-stack-ed/626-mod-launcher";
+    internal const string GitHubRepoUrl = "https://github.com/estevanhernandez-stack-ed/626-mod-launcher";
     private static readonly TimeSpan DebounceWindow = TimeSpan.FromHours(24);
 
     private static readonly string DebounceStampPath = Path.Combine(

@@ -361,3 +361,13 @@ Pass 1 (Opus fix): 16 items changed. Check: every `_one` text read at 21 as well
 - Shape_AllDisabled_one: fixed: "он выключен … включить его, его файлы" pointed at the counted mod (modCount can be 21); now "выключен и отложен … при включении файлы мода вернутся" (rule 4).
 - Sheet_Moved_Body_one: fixed: "он вернется" pointed at the counted file (RemainderMoved can be 21); now "Восстановление вернет перемещенное на место" (rule 4).
 - Sheet_TurnedOff_CopiedAll_one: fixed: singular "Копия" for inData mods (can be 21); now "Это также скопировано в вашу точку возврата" (rule 4).
+
+### outside activation, 2026-12-29
+
+Pass 1 (Opus fix): 2 items changed.
+
+- DesktopIconsIntro.Text: «626 показывается, только когда нужен вам» reversed the English ("when it needs you", not "when you need it"); now «626 появляется, только когда вы ему нужны.» (rules 1, 4)
+- MainVm_GameRunningNothingMoved: «{0} запущена» guessed the gender of {0}, the game name; now «Игра «{0}» запущена. Ничего не изменилось. Закройте игру и повторите попытку.», as LibraryCheck_GameRunning has it (rules 5, 6)
+Confirmed: DesktopIcons_Made forms agree at 1/21 (Создан … ярлык), 2-4/22 (Создано … ярлыка), 5-20/0 (Создано … ярлыков); both file-name labels keep {0} first, are short and hold no illegal character; «с модами» and «ванилла» follow the glossary; «меню запуска» kept: no control is labelled "Launch" in either table (the split button reads «Играть …»), so the English names it by description and the Russian does the same. Minor, not changed: DesktopIconsVanilla.Content is 1.8 times the English on a checkbox, for L7 (rule 2).
+Pass 2 (English revised, Activation_UnknownGame re-translated and Opus-reviewed): Этот ярлык указывает на игру, которой 626 больше не управляет. Откройте игру в 626 и создайте новый ярлык в меню кнопки «Играть».
+Pass 3 (final review fix, 2 keys added, translated and Opus-reviewed): 0 items changed. MainVm_GameChangedNothingMoved names {0} as «игра «{0}»», as MainVm_GameRunningNothingMoved does, so no gender is guessed; 626 stays masculine («задал»), as in Activation_UnreadableLink («не смог»). Activation_FinishWhatIsOpen keeps «ярлык» and «ничего не изменил».

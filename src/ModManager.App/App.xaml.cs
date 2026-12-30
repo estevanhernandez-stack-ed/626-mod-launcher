@@ -25,8 +25,66 @@ public partial class App : Application
     /// <summary>Point at the window a language switch built (L8a).</summary>
     internal static void SetMainWindow(Window window) => MainWindow = window;
 
-    /// <summary>The AppInstance key the tray window holds, so a relaunch can find it (close to tray, B1).</summary>
+    /// <summary>The AppInstance key the first 626 holds, so a relaunch or an outside link can find it.</summary>
     public const string InstanceKey = "main";
+
+    /// <summary>The link this process was started with (mod626: or nxm:), set by Program before the app starts.</summary>
+    public static string? PendingActivationUrl { get; set; }
+
+    /// <summary>Raised on the UI thread with a link redirected from another launch.</summary>
+    public static event Action<string>? ActivationReceived;
+
+    // What other launches handed this one, in arrival order: a link, or null for a plain relaunch. Filled from the first
+    // moment Program hooks activations, so a link that arrives while 626 is still starting is kept, and drained on the UI
+    // thread once the window exists.
+    private static readonly System.Collections.Concurrent.ConcurrentQueue<string?> Arrivals = new();
+
+    /// <summary>Hook redirected activations: the one subscription for this process (ruling 2). Called by Program right
+    /// after the instance key is claimed, before the app starts.</summary>
+    internal static void HookActivations()
+    {
+        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, e) =>
+        {
+            var url = UrlOf(e);
+            // Queued first, then the window read: if the window is not there yet, OnLaunched drains the queue after it
+            // sets the window, so nothing is lost between the two.
+            Arrivals.Enqueue(url);
+            DrainSoon();
+        };
+    }
+
+    /// <summary>The link an activation carries: on the command line of a launch, or the URI of a protocol activation (the
+    /// Store build, whose manifest owns the schemes). Null when it carries none.</summary>
+    internal static string? UrlOf(Microsoft.Windows.AppLifecycle.AppActivationArguments e) => e.Kind switch
+    {
+        Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Launch =>
+            ModManager.Core.Activation.ActivationRequest.UrlInCommandLine(
+                (e.Data as Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs)?.Arguments),
+        Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Protocol =>
+            (e.Data as Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs)?.Uri?.OriginalString,
+        _ => null,
+    };
+
+    // Raised on a background thread. The window read here only supplies the queue; a language switch queued ahead
+    // replaces it, so the drain resolves the current window again.
+    private static void DrainSoon()
+    {
+        if (Volatile.Read(ref _mainWindowReady) && MainWindow is global::ModManager.App.MainWindow reach)
+            reach.DispatcherQueue.TryEnqueue(DrainArrivals);
+    }
+
+    private static bool _mainWindowReady;
+
+    // On the UI thread. A plain relaunch brings the window forward (it shows a hidden start too); a link goes to the router.
+    private static void DrainArrivals()
+    {
+        if (MainWindow is not global::ModManager.App.MainWindow current) return;
+        while (Arrivals.TryDequeue(out var url))
+        {
+            if (url is null) current.ShowForRequest();
+            else ActivationReceived?.Invoke(url);
+        }
+    }
 
     public App()
     {
@@ -164,9 +222,13 @@ public partial class App : Application
         // A saved language whose first window cannot build would otherwise stop 626 at every launch. Fall back to English
         // once, save it so the next launch starts in English too, and build again. The failed window's constructor has
         // already disposed what it held (see LanguageSwitch). A failure in English is thrown as before.
+        // A link started this 626 (spec 2026-12-29, section 1): the window is built hidden and shown only when a request
+        // needs the person.
+        var url = PendingActivationUrl;
+        PendingActivationUrl = null;
         var shell = ModManager.Core.Text.StartupLanguageGuard.Build(
             System.Globalization.CultureInfo.CurrentUICulture.Name,
-            () => new MainWindow(),
+            () => new MainWindow(null, startHidden: url is not null),
             e =>
             {
                 AppDiagnostics.Log("language", e); // not-prose: log category
@@ -176,16 +238,15 @@ public partial class App : Application
                 catch (Exception again) { AppDiagnostics.Log("language", again); } // not-prose: log category
             });
         MainWindow = shell;
-        shell.Activate();
+        if (url is null) shell.Activate();
+        else _ = RunHiddenStartAsync(shell, url);
 
-        // Another launch of the launcher was redirected here (Program.RedirectedToRunningInstance,
-        // close to tray): bring the current window back, which after a language switch is not the first one.
-        // Raised on a background thread.
-        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) =>
-        {
-            if (MainWindow is global::ModManager.App.MainWindow current)
-                current.DispatcherQueue.TryEnqueue(current.ShowFromTray);
-        };
+        // A link redirected here from another launch (Program.HookActivations queues it). A warm request never exits
+        // the process; the router shows the window only when a gate needs the person.
+        ActivationReceived += u => _ = RunWarmAsync(u);
+        // Anything that arrived while 626 was starting, now that the window exists.
+        Volatile.Write(ref _mainWindowReady, true);
+        DrainArrivals();
 
         // Fire-and-forget update check (debounced 24h, fails silently). Comfort, not load-bearing.
         // Only meaningful when the app was installed via the Velopack Setup.exe — UpdateChecker
@@ -210,6 +271,104 @@ public partial class App : Application
         // check applies reach the library through LibraryCheckService.Changed. Fire-and-forget; a failure is
         // logged and never blocks anything.
         _ = RunLibraryCheckAsync(shell);
+    }
+
+    private static ActivationRouter NewRouter() => new(
+        AppHost.Services.GetRequiredService<LauncherService>(),
+        AppHost.Services.GetRequiredService<PatchDayDetector>(),
+        AppHost.Services.GetRequiredService<DirectInjectService>(),
+        AppHost.Services.GetRequiredService<SteamService>());
+
+    // Held so the timer lives as long as the hidden start it watches.
+    private static Microsoft.UI.Dispatching.DispatcherQueueTimer? _hiddenStartTimer;
+
+    /// <summary>A link started this 626 (spec 2026-12-29, section 1). Startup questions run shown, as a normal start.
+    /// Otherwise the window loads hidden, the router runs, and <see cref="HiddenStartPolicy"/> ends the start shown or
+    /// exited.</summary>
+    private static async Task RunHiddenStartAsync(MainWindow shell, string url)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        try
+        {
+            if (shell.StartupNeedsPerson())
+            {
+                // An interrupted Safe Clear or restore asks first. The process stays open like a normal start.
+                shell.ShowForRequest();
+                await shell.FirstLoadDone;
+                await NewRouter().RunAsync(url);
+                return;
+            }
+        }
+        catch (Exception e)
+        {
+            AppDiagnostics.Log("activation", e); // not-prose: log category
+            try { (MainWindow as MainWindow ?? shell).ShowForRequest(); }
+            catch (Exception again) { AppDiagnostics.Log("activation", again); } // not-prose: log category
+            return;
+        }
+
+        // The watchdog arms before the first load: a load or a request that never returns still ends the start, shown at
+        // the deadline (the request is not done), so a hidden 626 never stays for good.
+        var router = NewRouter();
+        ArmHiddenStartWatchdog(shell, router, clock);
+        try
+        {
+            await shell.LoadHiddenAsync();
+            await router.RunAsync(url);
+        }
+        catch (Exception e)
+        {
+            AppDiagnostics.Log("activation", e); // not-prose: log category
+            try { (MainWindow as MainWindow ?? shell).ShowForRequest(); }
+            catch (Exception again) { AppDiagnostics.Log("activation", again); } // not-prose: log category
+        }
+    }
+
+    private static void ArmHiddenStartWatchdog(MainWindow shell, ActivationRouter router, System.Diagnostics.Stopwatch clock)
+    {
+        var timer = shell.DispatcherQueue.CreateTimer();
+        timer.Interval = TimeSpan.FromSeconds(1);
+        timer.IsRepeating = true;
+        timer.Tick += (t, _) =>
+        {
+            // The current window, never the one captured: a language switch replaces it.
+            if (MainWindow is not MainWindow current) { t.Stop(); return; }
+            var step = ModManager.Core.Activation.HiddenStartPolicy.Next(
+                current.IsShown, router.NeedsPerson, router.Done && ActivationRouter.InFlight == 0,
+                current.ViewModel.LaunchCheckDone.IsCompleted, current.ViewModel.IsBusy, clock.Elapsed);
+            switch (step)
+            {
+                case ModManager.Core.Activation.HiddenStartStep.Show:
+                    t.Stop();
+                    current.ShowForRequest();
+                    break;
+                case ModManager.Core.Activation.HiddenStartStep.Exit:
+                    // A link handed over during this tick is queued with its drain posted: wait one more tick, and the
+                    // router it starts keeps the process open.
+                    if (!Arrivals.IsEmpty) break;
+                    t.Stop();
+                    AppDiagnostics.Log("activation", string.Create(System.Globalization.CultureInfo.InvariantCulture, $"hidden start done after {clock.Elapsed.TotalSeconds:F1} s")); // not-prose: log text
+                    current.QuitFromTray();
+                    // A window that was never shown may not count as the last window closing; end the app outright.
+                    Current.Exit();
+                    break;
+                default:
+                    if (current.IsShown) t.Stop();   // a shown window is the person's to close
+                    break;
+            }
+        };
+        _hiddenStartTimer = timer;
+        timer.Start();
+    }
+
+    /// <summary>A link reached the running 626. It never exits the process.</summary>
+    private static async Task RunWarmAsync(string url)
+    {
+        try
+        {
+            await NewRouter().RunAsync(url);
+        }
+        catch (Exception e) { AppDiagnostics.Log("activation", e); } // not-prose: log category
     }
 
     private static async Task RunLibraryCheckAsync(MainWindow shell)

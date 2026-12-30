@@ -36,6 +36,12 @@ Two things are worth knowing before you play online:
 tips again**, brings them all back. **Help and guide** in the game's **⋯** menu (Game options, at the top) opens this
 page.
 
+## Play from your desktop
+
+Want a game to start in one click, modded or vanilla? Open the arrow on the game's Play button and choose **Make desktop icons…**. Pick Modded, Vanilla or both, and 626 puts them on your desktop.
+
+Click one and 626 puts the game in that state and starts it, with its window hidden. If it needs you (a ban-risk acknowledgment, a Patch Day question, the game already running), the window opens and asks. To remove an icon, delete the file from your desktop. Nothing else to undo.
+
 ## When something goes wrong
 
 Turn off the mod you added last. If that doesn't do it, **Play vanilla (no mods)**, restore points and a reset that

@@ -3554,6 +3554,21 @@
   <data name="MainVm_RemapFailed" xml:space="preserve">
     <value>{0} konnte nicht neu zugewiesen werden: {1}</value>
   </data>
+  <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
+    <value>{0} läuft. Nichts wurde geändert. Schließe das Spiel und versuche es dann erneut.</value>
+  </data>
+  <data name="Activation_UnknownGame" xml:space="preserve">
+    <value>Dieses Symbol verweist auf ein Spiel, das 626 nicht mehr verwaltet. Öffne das Spiel in 626 und erstelle über das Menü der Schaltfläche „Spielen“ ein neues Symbol.</value>
+  </data>
+  <data name="Activation_UnreadableLink" xml:space="preserve">
+    <value>626 konnte diesen Link nicht lesen, deshalb wurde nichts geändert.</value>
+  </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 wartet auf eine Antwort, deshalb hat das Symbol nichts geändert. Schließe ab, was offen ist, und versuche es dann erneut mit dem Symbol.</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 hat eine Frage zu {0} gestellt, aber jetzt ist ein anderes Spiel geöffnet, deshalb wurde nichts geändert. Öffne {0} und versuche es dann erneut.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>{0} in {1} gespeichert.</value>
   </data>
@@ -3724,5 +3739,47 @@
   </data>
   <data name="TrayIcon_Quit" xml:space="preserve">
     <value>Beenden</value>
+  </data>
+  <data name="DesktopIconsCancel.Content" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="DesktopIconsIntro.Text" xml:space="preserve">
+    <value>Jedes Symbol versetzt das Spiel in diesen Zustand und startet es, ohne 626 zu öffnen. 626 zeigt sich nur, wenn es dich braucht.</value>
+  </data>
+  <data name="DesktopIconsMake.Content" xml:space="preserve">
+    <value>Symbole erstellen</value>
+  </data>
+  <data name="DesktopIconsTitle.Text" xml:space="preserve">
+    <value>Desktopsymbole erstellen</value>
+  </data>
+  <data name="DesktopIconsVanilla.Content" xml:space="preserve">
+    <value>Auch ein Vanilla-Symbol erstellen</value>
+  </data>
+  <data name="DesktopIcons_Failed" xml:space="preserve">
+    <value>Das Desktopsymbol konnte nicht erstellt werden: {0}</value>
+  </data>
+  <data name="DesktopIcons_Made_one" xml:space="preserve">
+    <value>{0} Desktopsymbol erstellt.</value>
+  </data>
+  <data name="DesktopIcons_Made_other" xml:space="preserve">
+    <value>{0} Desktopsymbole erstellt.</value>
+  </data>
+  <data name="DesktopIcons_ModdedLabel" xml:space="preserve">
+    <value>{0} (gemoddet)</value>
+  </data>
+  <data name="DesktopIcons_Replaces" xml:space="preserve">
+    <value>Auf deinem Desktop liegt bereits eine Datei mit diesem Namen. Das Erstellen des Symbols ersetzt sie.</value>
+  </data>
+  <data name="DesktopIcons_VanillaLabel" xml:space="preserve">
+    <value>{0} (Vanilla)</value>
+  </data>
+  <data name="DesktopIcons_WillWrite" xml:space="preserve">
+    <value>Auf deinem Desktop: {0}</value>
+  </data>
+  <data name="Main_MakeDesktopIcons" xml:space="preserve">
+    <value>Desktopsymbole erstellen…</value>
+  </data>
+  <data name="DesktopIcons_PartlyMade" xml:space="preserve">
+    <value>Das gemoddete Symbol wurde erstellt, das Vanilla-Symbol aber nicht: {0}</value>
   </data>
 </root>

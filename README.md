@@ -57,6 +57,13 @@ The slightly longer version:
 
   From then on Claude can list your games and mods, read what changed since your last good setup, and make changes through the same checks the app uses: a ban-risk game still needs your acknowledgment, removing a mod still needs an explicit confirm, and every call lands in an audit log. It runs on your PC only, and only when Claude starts it. **Remove the agent tool** in the same place takes it back out. Do that before you uninstall 626: the agent tool lives in `%USERPROFILE%\.626modlauncher\`, outside the app, so uninstalling leaves it behind and Claude keeps starting it.
 
+## Desktop icons
+
+A desktop icon starts a game in the state you pick, without opening 626. Make one from the game's Play button menu:
+**Make desktop icons…**. You can make a Modded icon, a Vanilla icon, or both.
+
+Click an icon and 626 puts the game in that state, then starts it, all with its window hidden. It shows itself only when it needs you: a ban-risk acknowledgment, a Patch Day question, a game that is already running, a busy 626, or a game 626 no longer manages. To remove an icon, delete the file. There is nothing else to undo. 626 never puts an icon on your desktop by itself.
+
 ## What it doesn't do
 
 - **Pirate, crack, or modify game code.** It moves mod files around. Your game is your game.

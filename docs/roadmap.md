@@ -50,13 +50,12 @@ Four languages ship now, so two old carries became live bugs.
 ## Now
 
 1. **Desktop icons that start a game modded or vanilla.** `M` (task)
-   Este's idea. A Modded icon, plus an optional Vanilla one. Each puts the game in its own state, whatever state
-   it was left in, without the user opening 626. The icon always calls 626 with no window
-   (`--play <gameId> --modded|--vanilla`). 626 checks whether the game is running before it touches a file,
-   brings mods back or sets them aside through the existing Play paths, launches the game, and exits. It opens a
-   window only when it needs the user: a ban-risk acknowledgment, Patch Day, or a broken state. The ban-risk gate
-   is never skipped. The Store build needs a `626mod://` link or an execution alias, because its exe path isn't
-   stable. Needs a spec.
+   Slices 1 and 2 are built on `feat/outside-activation`, pending release. A Modded icon, plus an optional Vanilla
+   one, made by the user from the Play button menu (**Make desktop icons...**). Each icon opens
+   `mod626://play/<gameId>?mode=modded|vanilla`. 626 puts the game in that state and starts it with no window. It
+   shows itself only when it needs the user: a ban-risk acknowledgment, a Patch Day question, a game already
+   running, a busy 626 or an unknown game. The ban-risk gate is never skipped. Both builds register `mod626`: the
+   installer in HKCU, the Store through the manifest's first protocol. Not in this release: `nxm:` (item 2).
 2. **`nxm://` "Mod Manager Download" handler.** `M-L` (task)
    The main path non-premium Nexus users install by, and the first thing Vortex and MO2 switchers look for. It is a
    front door onto the intake we already have. Check Nexus's app-registration terms first. Register it on both the

@@ -2,6 +2,18 @@
   "schemaVersion": 1,
   "culture": "de-DE",
   "entries": {
+    "Activation_FinishWhatIsOpen": {
+      "text": "626 wartet auf eine Antwort, deshalb hat das Symbol nichts geändert. Schließe ab, was offen ist, und versuche es dann erneut mit dem Symbol.",
+      "en": "sha256:5ade7a2076abb95f087940214a2a68e4995191efbb9cf69071dab480de5980cf"
+    },
+    "Activation_UnknownGame": {
+      "text": "Dieses Symbol verweist auf ein Spiel, das 626 nicht mehr verwaltet. Öffne das Spiel in 626 und erstelle über das Menü der Schaltfläche „Spielen“ ein neues Symbol.",
+      "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
+    },
+    "Activation_UnreadableLink": {
+      "text": "626 konnte diesen Link nicht lesen, deshalb wurde nichts geändert.",
+      "en": "sha256:ce3ece42a25b4893b52d58f840925dadc4b9e6778c1a8699acbea68e763581f2"
+    },
     "AddGameAddAGame.Text": {
       "text": "Spiel hinzufügen",
       "en": "sha256:37b1384fb7575ef928b4d05413c88d6c418daf27bf6e1f78bf8a5b4daa479886"
@@ -369,6 +381,58 @@
     "DeriveThemeCheck.Content": {
       "text": "Ein aus diesen Farben abgeleitetes Design speichern",
       "en": "sha256:6fed3ecf033dc4b434d9e06c3435fac28e96050b1c494b54bc96d26b4c2a86df"
+    },
+    "DesktopIconsCancel.Content": {
+      "text": "Abbrechen",
+      "en": "sha256:19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+    },
+    "DesktopIconsIntro.Text": {
+      "text": "Jedes Symbol versetzt das Spiel in diesen Zustand und startet es, ohne 626 zu öffnen. 626 zeigt sich nur, wenn es dich braucht.",
+      "en": "sha256:56a868e642191a171871c8ce3608c850ceb6ccf6c2c10b76f30eac43bbbb7aaf"
+    },
+    "DesktopIconsMake.Content": {
+      "text": "Symbole erstellen",
+      "en": "sha256:125b699b98572e151034243aaf0691393c99c4afb70a1352774ac024d3e37b79"
+    },
+    "DesktopIconsTitle.Text": {
+      "text": "Desktopsymbole erstellen",
+      "en": "sha256:e99ccac7f7c6bc203da5476e368ac45f9a1596fd7d9a9ff7af91a7f5bb505dd1"
+    },
+    "DesktopIconsVanilla.Content": {
+      "text": "Auch ein Vanilla-Symbol erstellen",
+      "en": "sha256:73edb04d8e6549e6de5552137815295dcfd3cc7f1e0d54f7a8aa95a8cf160ee8"
+    },
+    "DesktopIcons_Failed": {
+      "text": "Das Desktopsymbol konnte nicht erstellt werden: {0}",
+      "en": "sha256:139b6b6f0b60eaea7daee2f6491195a0df99d3c462b7b662da5ff029e58392c3"
+    },
+    "DesktopIcons_Made_one": {
+      "text": "{0} Desktopsymbol erstellt.",
+      "en": "sha256:9c40ece7ab9dff11acf92c2648b728e94696747d07d5f071e522682d2d8feefe"
+    },
+    "DesktopIcons_Made_other": {
+      "text": "{0} Desktopsymbole erstellt.",
+      "en": "sha256:29ba6375a365efe816032089016c23cd89c0b68d357edbc45ebf7e8578c4ccce"
+    },
+    "DesktopIcons_ModdedLabel": {
+      "text": "{0} (gemoddet)",
+      "en": "sha256:e4a53d9aa7177a709279d9a9aaefec20a5fc6f3a938f1fe33c77134d281b1277"
+    },
+    "DesktopIcons_PartlyMade": {
+      "text": "Das gemoddete Symbol wurde erstellt, das Vanilla-Symbol aber nicht: {0}",
+      "en": "sha256:cd53b9f3333e1ab0d51d2949d91572d0a4a4c0af23ffe1cfd39b931f2570165a"
+    },
+    "DesktopIcons_Replaces": {
+      "text": "Auf deinem Desktop liegt bereits eine Datei mit diesem Namen. Das Erstellen des Symbols ersetzt sie.",
+      "en": "sha256:047cffec13737fe1e6d5e64e2b018806e5cf18e4337bb24cb526f3edc278ac99"
+    },
+    "DesktopIcons_VanillaLabel": {
+      "text": "{0} (Vanilla)",
+      "en": "sha256:f79e7546c3e2706dbe1a170464eef2bd545de3e1412724ce3e9ec361ad341d7e"
+    },
+    "DesktopIcons_WillWrite": {
+      "text": "Auf deinem Desktop: {0}",
+      "en": "sha256:5e455257995dc9f79b7a5f112e1326b9293f97c8966ad883f20d4917b9dfff4b"
     },
     "DexBox.Header": {
       "text": "DEX",
@@ -1818,9 +1882,17 @@
       "text": "{0} hinzugefügt.",
       "en": "sha256:827c65ce430c60da329da452947e4f0f71b70dbbafdc420fdee2bbfbc5c9d92c"
     },
+    "MainVm_GameChangedNothingMoved": {
+      "text": "626 hat eine Frage zu {0} gestellt, aber jetzt ist ein anderes Spiel geöffnet, deshalb wurde nichts geändert. Öffne {0} und versuche es dann erneut.",
+      "en": "sha256:120f6dd20431c5edada95f3d02bf76abfa9bb8eaf07d276ddd0ccdf8503796e9"
+    },
     "MainVm_GameRemoved": {
       "text": "Spiel aus dem Launcher entfernt.",
       "en": "sha256:abcb1f47e9ef4a9ecca344144eaf16bff784a72f607c3c5f9a36764e8945e29b"
+    },
+    "MainVm_GameRunningNothingMoved": {
+      "text": "{0} läuft. Nichts wurde geändert. Schließe das Spiel und versuche es dann erneut.",
+      "en": "sha256:e991643767759238e0e83fc8053a738d2b2380bd7ddaca5af181af3697800739"
     },
     "MainVm_GettingDetailsProgress": {
       "text": "Details werden von Nexus geholt — {0} von {1}…",
@@ -2881,6 +2953,10 @@
     "Main_LooseLoaderTitle": {
       "text": "Dieser Mod ist ein Loader",
       "en": "sha256:ae02a5c22365a7cacbab1f33f86cac527ec5e389b441918e0bcd7f51ad814b65"
+    },
+    "Main_MakeDesktopIcons": {
+      "text": "Desktopsymbole erstellen…",
+      "en": "sha256:a2ef8236ca3d85879b258b12ba4b844ecbd94bf3b867daae872869fbeb280f5d"
     },
     "Main_ManagedByOwner": {
       "text": "Verwaltet von {0}",

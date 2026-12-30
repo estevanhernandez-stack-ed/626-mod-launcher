@@ -325,3 +325,8 @@ Pass 1 (Opus fix): 5 items changed.
 - RestorePoint_Restore_Recovered: "had stopped" rendered as present perfect; now pluperfect "war ... stehen geblieben" (rule 4)
 - SafeClear_RemainderUnreadable: "den Rest leeren" empties the remainder, not the folder; now "den Rest daraus zu räumen" (rule 5)
 
+### outside activation, 2026-12-29
+Pass 1 (Opus fix): 1 item changed.
+- Activation_UnknownGame: "Starten-Menü" is no UI label and reads as the Windows Startmenü; the English "Launch menu" is the split button's menu, and Core already calls that button "Start-Schaltfläche" (RegistrationChange_GameRootNote); now "Erstelle über das Menü der Start-Schaltfläche des Spiels ein neues Symbol." (rules 3, 6)
+Pass 2 (English revised, Activation_UnknownGame re-translated and Opus-reviewed): Dieses Symbol verweist auf ein Spiel, das 626 nicht mehr verwaltet. Öffne das Spiel in 626 und erstelle über das Menü der Schaltfläche „Spielen“ ein neues Symbol.
+Pass 3 (final review fix, 2 keys added, translated and Opus-reviewed): 0 items changed. Activation_FinishWhatIsOpen keeps "nichts geändert" as Activation_UnreadableLink has it and "Symbol" for the icon; MainVm_GameChangedNothingMoved keeps both {0} and the du form, and claims only what the English does (nothing changed, open the game and try again).

@@ -3554,6 +3554,21 @@
   <data name="MainVm_RemapFailed" xml:space="preserve">
     <value>Couldn't remap {0}: {1}</value>
   </data>
+  <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
+    <value>{0} is running. Nothing changed. Close the game, then try again.</value>
+  </data>
+  <data name="Activation_UnknownGame" xml:space="preserve">
+    <value>This icon points at a game 626 no longer manages. Open the game in 626 and make a new icon from the menu on its Play button.</value>
+  </data>
+  <data name="Activation_UnreadableLink" xml:space="preserve">
+    <value>626 couldn't read that link, so nothing changed.</value>
+  </data>
+  <data name="Activation_FinishWhatIsOpen" xml:space="preserve">
+    <value>626 is waiting for an answer, so the icon changed nothing. Finish what's open, then try the icon again.</value>
+  </data>
+  <data name="MainVm_GameChangedNothingMoved" xml:space="preserve">
+    <value>626 asked about {0}, but another game is open now, so nothing changed. Open {0} and try again.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>Saved {0} in {1}.</value>
   </data>
@@ -3724,5 +3739,47 @@
   </data>
   <data name="TrayIcon_Quit" xml:space="preserve">
     <value>Quit</value>
+  </data>
+  <data name="DesktopIconsCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesktopIconsIntro.Text" xml:space="preserve">
+    <value>Each icon puts the game in that state and starts it, without opening 626. 626 shows itself only when it needs you.</value>
+  </data>
+  <data name="DesktopIconsMake.Content" xml:space="preserve">
+    <value>Make icons</value>
+  </data>
+  <data name="DesktopIconsTitle.Text" xml:space="preserve">
+    <value>Make desktop icons</value>
+  </data>
+  <data name="DesktopIconsVanilla.Content" xml:space="preserve">
+    <value>Also make a Vanilla icon</value>
+  </data>
+  <data name="DesktopIcons_Failed" xml:space="preserve">
+    <value>Couldn't make the desktop icon: {0}</value>
+  </data>
+  <data name="DesktopIcons_Made_one" xml:space="preserve">
+    <value>Made {0} desktop icon.</value>
+  </data>
+  <data name="DesktopIcons_Made_other" xml:space="preserve">
+    <value>Made {0} desktop icons.</value>
+  </data>
+  <data name="DesktopIcons_ModdedLabel" xml:space="preserve">
+    <value>{0} (modded)</value>
+  </data>
+  <data name="DesktopIcons_Replaces" xml:space="preserve">
+    <value>A file with this name is already on your desktop. Making the icon replaces it.</value>
+  </data>
+  <data name="DesktopIcons_VanillaLabel" xml:space="preserve">
+    <value>{0} (vanilla)</value>
+  </data>
+  <data name="DesktopIcons_WillWrite" xml:space="preserve">
+    <value>On your desktop: {0}</value>
+  </data>
+  <data name="Main_MakeDesktopIcons" xml:space="preserve">
+    <value>Make desktop icons…</value>
+  </data>
+  <data name="DesktopIcons_PartlyMade" xml:space="preserve">
+    <value>Made the modded icon, but couldn't make the vanilla one: {0}</value>
   </data>
 </root>

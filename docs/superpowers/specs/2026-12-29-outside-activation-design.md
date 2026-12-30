@@ -1,5 +1,7 @@
 # Outside activation: desktop icons and `nxm://`
 
+> **2026-12-29 correction:** the scheme is `mod626`, not `626mod`. A URL scheme cannot start with a digit (`Uri.CheckSchemeName("626mod")` is false on .NET 10), so every `626mod` below reads `mod626`.
+
 Date: 2026-12-29. Status: design approved by Este in chat, section by section; this file is awaiting his review.
 Roadmap: Now 1 (desktop icons, task `task-1797097463613-07mg8o9vn`) and Now 2 (`nxm://`, task
 `task-1798596258200-skpbklmte`).
@@ -23,7 +25,7 @@ share one spec.
    dragged onto the window. No silent install.
 2. **Handling `nxm:` links is opt-in.** A Settings row, off by default. 626 never takes the links from Vortex, MO2
    or the Nexus app on its own.
-3. **Approach A:** one `626mod:` scheme of our own for the icons, and `nxm:` on the same plumbing, registered the
+3. **Approach A:** one `mod626:` scheme of our own for the icons, and `nxm:` on the same plumbing, registered the
    same way on both builds.
 4. Sections 1 to 4 below were approved as presented.
 
@@ -44,7 +46,7 @@ share one spec.
 
 ```mermaid
 flowchart TD
-  A[626mod:// or nxm:// URL] --> B[Program.Main]
+  A[mod626:// or nxm:// URL] --> B[Program.Main]
   B --> C{626 already running?}
   C -- yes --> D[Hand the URL to it, exit]
   C -- no --> E[Start 626, window hidden]
@@ -57,12 +59,12 @@ flowchart TD
 
 ### Two protocols, both builds
 
-- **`626mod:`** carries the icons: `626mod://play/<gameId>?mode=modded|vanilla`. It is always registered.
+- **`mod626:`** carries the icons: `mod626://play/<gameId>?mode=modded|vanilla`. It is always registered.
 - **`nxm:`** carries Nexus downloads. It is registered only when the person turns it on (section 3).
 - **Store build:** two `uap10:Protocol` entries in `Package.appxmanifest`, each with `Parameters="%1"`, so the URL
   arrives as the same argument the Velopack build gets. `nxm` is declared always; Windows owns whether 626 is the
   default for it.
-- **Velopack build:** `HKCU\Software\Classes\626mod` (and `nxm` when on), command
+- **Velopack build:** `HKCU\Software\Classes\mod626` (and `nxm` when on), command
   `"<exe>" "%1"`, where `<exe>` is Velopack's stable `current` path. The Velopack uninstall hook removes both keys.
   RoRoRo found that an uninstall leaves a registration behind otherwise.
 
@@ -76,7 +78,7 @@ flowchart TD
 
 Rules:
 
-- The scheme is matched ordinal, ignoring case. Anything but `626mod` and `nxm` is `Unknown`.
+- The scheme is matched ordinal, ignoring case. Anything but `mod626` and `nxm` is `Unknown`.
 - `gameId` matches the registry's id shape (lower-case letters, digits, dashes) and a length cap. It is a lookup key,
   never a path.
 - `mode` is exactly `modded` or `vanilla`. Missing or anything else is `Unknown`.
@@ -120,7 +122,7 @@ Rules:
 
   ```ini
   [InternetShortcut]
-  URL=626mod://play/<gameId>?mode=modded
+  URL=mod626://play/<gameId>?mode=modded
   IconFile=<the game's executable>
   IconIndex=0
   ```
@@ -228,7 +230,7 @@ If Nexus says no, slices 3 and 4 stop and the icons ship alone.
 
 ### Slices, one PR each
 
-1. **Activation layer.** `ActivationRequest`, the always-on handoff for activations, the hidden start, `626mod:` on
+1. **Activation layer.** `ActivationRequest`, the always-on handoff for activations, the hidden start, `mod626:` on
    both builds with uninstall cleanup, and the running-game check in the shared Play path.
 2. **Desktop icons.** The dialog, the `.url` writer and `IconPlay.Decide` with its App wiring. Usable on its own.
 3. **Nexus download, plugin repo.** The Abstractions interface and the plugin's `download_link` and download, with
@@ -251,7 +253,7 @@ If Nexus says no, slices 3 and 4 stop and the icons ship alone.
   - A warm handoff with close-to-tray on, and again with it off.
   - A ban-risk game: first time (the window shows the gate), then after acknowledgment (no window).
   - An `nxm:` click from a browser on the Velopack build and on the Store build.
-  - A Velopack uninstall that leaves no `626mod` or `nxm` key behind.
+  - A Velopack uninstall that leaves no `mod626` or `nxm` key behind.
 - **Rules that apply:** every new control ships with its `AutomationId` (`automation-ids.md`). Every new sentence goes
   through `Resources.resw` or `CoreStrings.resx`, with de-DE, ru-RU and zh-Hans in the same PR (fence 8). The
   download writes through temp and rename (`validate-then-extract.md` still governs the install).
