@@ -9,12 +9,16 @@
   the ONLY declared capability: a full-trust desktop MSIX writes to user-writable game folders via
   ordinary Win32 I/O under NTFS, so broadFileSystemAccess (a UWP/sandbox concept) is NOT declared -
   declaring it would invite restricted-capability review friction the app does not need.
+
+  The Store build declares one protocol, mod626:, so Windows routes a mod626: link to the installed app.
+  nxm: is not declared here yet.
 -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
-  IgnorableNamespaces="uap rescap">
+  IgnorableNamespaces="uap uap10 rescap">
 
   <Identity
     Name="626LabsLLC.626ModLauncher"
@@ -53,6 +57,11 @@
           Square310x310Logo="Assets\Square310x310Logo.png" />
         <uap:SplashScreen Image="Assets\SplashScreen.png" />
       </uap:VisualElements>
+      <Extensions>
+        <uap10:Extension Category="windows.protocol">
+          <uap10:Protocol Name="mod626" Parameters="%1" />
+        </uap10:Extension>
+      </Extensions>
     </Application>
   </Applications>
 
