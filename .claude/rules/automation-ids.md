@@ -379,8 +379,21 @@ picker), and the items built in code, `SettingsLanguageItem.follow-windows` and 
 
 `ActivationNotice`, the message `TextBlock` of the notice 626 shows when a `mod626:` link cannot run: an icon for a game
 626 no longer manages, a link it cannot read, or a game that is running. Built in code (`MainWindow.ShowNoticeAsync`), so
-the id is set in code. Its button is the dialog's own close button (`Main_Ok`), which this repo gives no id. Not walked on
-a live tree yet.
+the id is set in code. Its button is the dialog's own close button (`Main_Ok`), which this repo gives no id.
+
+Walked live 2026-12-29 by `scripts/smoke-desktop-icons.ps1` on a Debug 0.32.0 build: `ActivationNotice` read as the game-running
+sentence (naming the game), `Activation_UnknownGame`, `Activation_UnreadableLink` and, before the fix below, the busy sentence. Its
+`Text` surfaces with the sentence as its UIA `Name`. The notice's own OK button surfaces as `CloseButton`, the ContentDialog
+template's id, not one this repo set. Also walked in the same run, all existing ids: `HomeButton` (the proof that a ban-risk
+request opened the game view), `SettingsButton` and `CloseToTrayCheck` (the run turns close to tray off through them so a tray
+626 can quit). The ban-risk gate dialog has no ids; the run finds it by its title ("Enable mods on <game>?") and its `Cancel`
+button by name.
+
+A notice holds the activation queue while it is open: the router awaits the dialog inside its one-at-a-time lock, so a harness
+must dismiss or close the window to let a request behind it run.
+
+Not walked live: the desktop-icons dialog ids (walked by hand on 2026-12-29, see above), and a `mod626:` link from the Velopack or
+Store build (manual, `docs/smoke-tests/pending.md`, "Desktop icons").
 
 Added with the desktop icons dialog: the Launch menu item `LaunchMenuMakeDesktopIcons` (built in `MainWindow.OnLaunchMenuOpening`,
 shown only for a game with a mod lane and a registry-shaped id), then `DesktopIconsDialog` on the intro `TextBlock`,

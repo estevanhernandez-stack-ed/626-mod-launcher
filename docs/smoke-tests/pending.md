@@ -3413,3 +3413,50 @@ The switch builds a new window and retires the old one. The scripts drive the re
   language. The picker greys out while a long operation runs (Busy). A game with two equal-severity chips keeps the expanded chip.
   The failure arms (a constructor throw, an `Activate` throw) have no fault hook.
 
+
+## Desktop icons and the mod626: link (outside activation, slices 1 and 2)
+
+Run on 2026-12-29 against a Debug 0.32.0 build on Neb. Script: `pwsh scripts/smoke-desktop-icons.ps1` (close 626 first;
+it refuses to run while `ModManager.App` runs). Build the Debug App with `-p:Version=0.32.0` and the Debug Mcp before it. It
+compiles a stub exe, registers a throwaway "Icon Smoke Fixture" game with three inert paks through the agent tool, points
+`HKCU\Software\Classes\mod626` at the Debug exe, and starts real links the way the shell does. It backs up and restores
+`games.json`, `app-settings.json`, `launch-log.json` and the registry key byte for byte. Results: **10 verified, 4 require a
+human.**
+
+| Case | Result |
+|---|---|
+| Cold, modded to vanilla | Pass. No window, 626 exited in 9 s, stash names all 3 mods, 3 held, one stub started. |
+| Cold, vanilla to modded | Pass. No window, stash gone, 3 mods back, one stub started. |
+| Cold, game already running | Pass. Window with `ActivationNotice` "Icon Smoke Fixture is running. Nothing changed..." Nothing moved. |
+| Cold, unknown game id | Pass. Window with `Activation_UnknownGame`. Nothing moved. |
+| Cold, hostile link `mod626://play/..%2F..?mode=modded` | Pass. Window with `Activation_UnreadableLink`, "unreadable activation" logged. Nothing moved. |
+| Cold, double click (two links 200 ms apart) | Pass after a fix, see below. One step-aside, stash names 3, one stub, the second click finds the game running. |
+| Icon files (`Start-Process x.url`, vanilla then modded) | Pass. Same result as the link, no window, mods away then back. |
+| Ban-risk fixture, not acknowledged | Pass. Window opens to the game view, "Enable mods on Icon Smoke Fixture?" shows, Cancel leaves the stash and mods as they were, no game starts. The fixture names a game the compiled floor marks high risk (`manifestId` `madden-nfl-27`, in its own games.json entry), so no real game, the shipped catalog or the feed cache is touched. |
+| Warm, close to tray off | Pass. The open 626 ran it, no second process stays, a minimized window stayed minimized, no notice. |
+| Warm, close to tray on, hidden in the tray | Pass. The same 626 ran it, window stayed hidden, no second process stays. |
+
+**Bug found and fixed by this run.** On a double click the second link reached the first 626 while its first load was still
+running. The router read the busy view-model and refused it with "Something else is still running.", and that notice's open
+dialog then held the one-at-a-time lock, so the first link did nothing until someone clicked OK. Evidence from the failing
+run: window titled `WinUI Desktop` up after 75 s, 3 mods live, no stash, no stub, UIA tree holding `ActivationNotice` with the
+busy sentence; after clicking OK the step-aside ran. Fix: `LoadHiddenAsync` completes `FirstLoadDone` in a `finally`, and
+`App.RunWarmAsync` awaits `FirstLoadDone` before it routes. Now the second link waits, then finds the game running. The fix
+has no unit test (App layer); this case is its test.
+
+**Human steps.** These need an install this machine should not make.
+
+1. Not run here: the Make desktop icons dialog writing real files. Open a game, Launch menu, "Make desktop icons", tick the
+   vanilla box, Make. Expected: two `.url` files on the Desktop with the game's icon. Double click each. Expected: the game
+   starts in that mode with no 626 window.
+2. Velopack round trip. Pack: `pwsh scripts/build-velopack-release.ps1 -Version 0.32.1-test`. Install the Setup.exe into
+   Windows Sandbox or a test account, never into Este's account (the Velopack pack id is frozen and the install tree holds the
+   vault). Run `reg query HKCU\Software\Classes\mod626\shell\open\command`. Expected: the default value is
+   `"<install>\current\ModManager.App.exe" "%1"`. Start 626 once so the key is written. Move the install and start it again.
+   Expected: the key follows. Uninstall. Expected: `reg query HKCU\Software\Classes\mod626` says the key is not found, and a
+   `mod626` key that points at another exe would have been left alone.
+3. Store build. Sideload the Store package. Run `start mod626://play/<game id>?mode=modded` from Win+R. Expected: 626 starts
+   hidden or shows a notice, and the activation arrives through the package manifest as `argv`. Run
+   `reg query HKCU\Software\Classes\mod626`. Expected: key not found, because a packaged app's HKCU writes land in a virtual hive.
+4. Not scriptable: the tray icon's Quit. The run closes a tray 626 by relaunching it, turning close to tray off in Settings and
+   closing the window instead.
