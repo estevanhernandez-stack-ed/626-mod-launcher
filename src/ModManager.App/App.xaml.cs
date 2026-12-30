@@ -45,21 +45,25 @@ public partial class App : Application
     {
         Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, e) =>
         {
-            var url = e.Kind switch
-            {
-                Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Launch =>
-                    ModManager.Core.Activation.ActivationRequest.UrlInCommandLine(
-                        (e.Data as Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs)?.Arguments),
-                Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Protocol =>
-                    (e.Data as Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs)?.Uri?.OriginalString,
-                _ => null,
-            };
+            var url = UrlOf(e);
             // Queued first, then the window read: if the window is not there yet, OnLaunched drains the queue after it
             // sets the window, so nothing is lost between the two.
             Arrivals.Enqueue(url);
             DrainSoon();
         };
     }
+
+    /// <summary>The link an activation carries: on the command line of a launch, or the URI of a protocol activation (the
+    /// Store build, whose manifest owns the schemes). Null when it carries none.</summary>
+    internal static string? UrlOf(Microsoft.Windows.AppLifecycle.AppActivationArguments e) => e.Kind switch
+    {
+        Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Launch =>
+            ModManager.Core.Activation.ActivationRequest.UrlInCommandLine(
+                (e.Data as Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs)?.Arguments),
+        Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Protocol =>
+            (e.Data as Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs)?.Uri?.OriginalString,
+        _ => null,
+    };
 
     // Raised on a background thread. The window read here only supplies the queue; a language switch queued ahead
     // replaces it, so the drain resolves the current window again.

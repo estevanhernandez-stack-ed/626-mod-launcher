@@ -6,7 +6,8 @@ using ModManager.Core.Activation;
 namespace ModManager.App.Services;
 
 /// <summary>Writes and removes a protocol under HKCU on the Velopack build. Never on the Store build (its manifest owns
-/// the protocols) and never from a dev build (it would point the scheme at bin\Debug).</summary>
+/// the protocols), never from a dev build (it would point the scheme at bin\Debug), and never from the portable zip (its
+/// folder can move or go, and a portable copy leaves no trace on the machine).</summary>
 internal static class ProtocolRegistrar
 {
     public static bool Applies => AgentToolService.PackageFamilyName() is null && VelopackInstalled();
@@ -16,7 +17,8 @@ internal static class ProtocolRegistrar
         try
         {
             var source = new GithubSource(UpdateChecker.GitHubRepoUrl, accessToken: null, prerelease: false);
-            return new UpdateManager(source).IsInstalled;
+            var mgr = new UpdateManager(source);
+            return mgr.IsInstalled && !mgr.IsPortable;
         }
         catch { return false; }
     }

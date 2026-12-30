@@ -48,7 +48,8 @@ public static class Program
         // from the Start menu must bring that window back, not open a second one over the same
         // games.json. A plain start with the setting off still opens a second window, as before.
         // Before any other startup work: a process about to hand off and exit has no use for it.
-        var activationUrl = ActivationRequest.UrlIn(args);
+        // A packaged (Store) start by protocol carries its link in the activation, not on the command line.
+        var activationUrl = ActivationRequest.UrlIn(args) ?? ActivatedUrl();
         if (RedirectedToRunningInstance(force: activationUrl is not null, out var keyUnknown)) return;
         // When the key could not be read, this 626 cannot tell whether another one runs, so it starts without the link.
         App.PendingActivationUrl = keyUnknown ? null : activationUrl;
@@ -157,6 +158,18 @@ public static class Program
             if (!force) return false;
             ModManager.App.Services.AppDiagnostics.Log("activation", e); // not-prose: log category
             return true;
+        }
+    }
+
+    /// <summary>The link of this process's own activation, for a cold start whose command line held none: a packaged
+    /// protocol activation. Null when it carries none or cannot be read; the start then runs without a link.</summary>
+    private static string? ActivatedUrl()
+    {
+        try { return App.UrlOf(AppInstance.GetCurrent().GetActivatedEventArgs()); }
+        catch (Exception e)
+        {
+            ModManager.App.Services.AppDiagnostics.Log("activation", e); // not-prose: log category
+            return null;
         }
     }
 
