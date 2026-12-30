@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 
 namespace ModManager.Core.Activation;
 
-/// <summary>A desktop icon is a .url Internet Shortcut that opens a 626mod: play link (spec section 2). It carries no
+/// <summary>A desktop icon is a .url Internet Shortcut that opens a mod626: play link (spec section 2). It carries no
 /// exe path of 626's, so it survives Store updates; its icon is the game's own executable.</summary>
 public static class DesktopIcon
 {

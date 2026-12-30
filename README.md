@@ -60,7 +60,7 @@ The slightly longer version:
 ## Desktop icons
 
 A desktop icon starts a game in the state you pick, without opening 626. Make one from the game's Play button menu:
-**Make desktop icons...**. You can make a Modded icon, a Vanilla icon, or both.
+**Make desktop icons…**. You can make a Modded icon, a Vanilla icon, or both.
 
 Click an icon and 626 puts the game in that state, then starts it, all with its window hidden. It shows itself only when it needs you: a ban-risk acknowledgment, a Patch Day question, a game that is already running, a busy 626, or a game 626 no longer manages. To remove an icon, delete the file. There is nothing else to undo. 626 never puts an icon on your desktop by itself.
 
