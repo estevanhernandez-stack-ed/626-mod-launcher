@@ -56,6 +56,8 @@ public sealed record BanSafeLoaderOption(string DisplayName, string? LauncherPat
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private readonly LauncherService _svc;
+    // Play paths ask this before they move a file. Built here because GameProcessProbe is not in DI.
+    private readonly IGameRunningProbe _running = new GameProcessProbe();
     private readonly ModEngineService _me2;
     private readonly DirectInjectService _direct;
     private readonly ThemeService _themes;
@@ -2276,6 +2278,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         var ctx = _ctx;
         if (CurrentLaunchMode == LaunchMode.Vanilla)
         {
+            if (!PlayGuard.MayMoveFiles(ctx.Game, _running))
+            {
+                var name = ctx.Game.GameName;
+                SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
+                return;
+            }
             // Restoring re-enables the stashed set, so it passes the ban-risk gate like any enable.
             if (!await GateBanRiskEnableAsync()) return;
             IsBusy = true;
@@ -3059,9 +3067,6 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
         finally { IsBusy = false; }
     }
-
-    // Play paths ask this before they move a file. Built here because GameProcessProbe is not in DI.
-    private readonly IGameRunningProbe _running = new GameProcessProbe();
 
     // The snapshot the last save-type copy took, so a launch that then fails can still point at the undo.
     private string? _lastSaveOfferSnapshot;
