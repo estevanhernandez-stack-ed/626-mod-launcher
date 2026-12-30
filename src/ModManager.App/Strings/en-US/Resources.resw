@@ -3554,6 +3554,9 @@
   <data name="MainVm_RemapFailed" xml:space="preserve">
     <value>Couldn't remap {0}: {1}</value>
   </data>
+  <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
+    <value>{0} is running. Nothing changed. Close the game, then try again.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>Saved {0} in {1}.</value>
   </data>

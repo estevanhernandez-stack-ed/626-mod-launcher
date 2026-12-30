@@ -13,12 +13,14 @@ using ModManager.App.Services;
 using ModManager.App.Text;
 using ModManager.App.Tools;
 using ModManager.Core;
+using ModManager.Core.Activation;
 using ModManager.Core.Discovery;
 using ModManager.Core.Frameworks;
 using ModManager.Core.Loaders;
 using ModManager.Core.LooseMods;
 using ModManager.Core.Nexus;
 using ModManager.Core.Plugins;
+using ModManager.Core.RestorePoints;
 using ModManager.Core.Tools;
 using ModManager.Plugins.Abstractions;
 
@@ -2962,6 +2964,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task StepAsideAndLaunchAsync(Action? afterStepAside = null)
     {
         if (_ctx is null) return;
+        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
+        {
+            var name = _ctx.Game.GameName;
+            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
+            return;
+        }
         if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
         // The save-type offer goes BEFORE the step-aside: closing it must leave everything as it was, mods
         // included, not a stashed game with nothing running.
@@ -2995,6 +3003,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task BringModsBackAsync()
     {
         if (_ctx is null || CurrentLaunchMode != LaunchMode.Vanilla) return;
+        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
+        {
+            var name = _ctx.Game.GameName;
+            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
+            return;
+        }
         if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
         if (_ctx.Game.PatchDay is not null) { await PatchDayBringBackAsync(); return; }
         if (!await GateBanRiskEnableAsync()) return;
@@ -3015,6 +3029,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public async Task RestoreAndLaunchAsync(Action? afterRestore = null)
     {
         if (_ctx is null) return;
+        if (!PlayGuard.MayMoveFiles(_ctx.Game, _running))
+        {
+            var name = _ctx.Game.GameName;
+            SetStatus(() => Loc.Format("MainVm_GameRunningNothingMoved", name));
+            return;
+        }
         if (ModListing.HasNoModLane(_ctx)) { SetStatus(() => ModListEmptyState.NoModLane); return; }
         // Restoring re-enables the stashed set, so it is an enable like any other: on a ban-risk game the
         // player acknowledges first. Every caller (the Launch menu's "Play modded (restore mods)", Patch Day's
@@ -3039,6 +3059,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); }
         finally { IsBusy = false; }
     }
+
+    // Play paths ask this before they move a file. Built here because GameProcessProbe is not in DI.
+    private readonly IGameRunningProbe _running = new GameProcessProbe();
 
     // The snapshot the last save-type copy took, so a launch that then fails can still point at the undo.
     private string? _lastSaveOfferSnapshot;
