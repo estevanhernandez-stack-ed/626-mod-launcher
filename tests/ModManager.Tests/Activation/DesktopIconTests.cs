@@ -79,6 +79,36 @@ public class DesktopIconTests : IDisposable
     }
 
     [Fact]
+    public void A_long_game_name_keeps_the_label_suffix_so_the_two_files_differ()
+    {
+        var name = new string('a', 200);
+        var modded = DesktopIcon.FileNameFor(name, n => n + " (modded)");
+        var vanilla = DesktopIcon.FileNameFor(name, n => n + " (vanilla)");
+        Assert.EndsWith(" (modded).url", modded);
+        Assert.EndsWith(" (vanilla).url", vanilla);
+        Assert.NotEqual(modded, vanilla);
+        Assert.True(modded.Length <= 120 && vanilla.Length <= 120);
+    }
+
+    [Fact]
+    public void A_name_that_already_fits_is_left_alone_by_FileNameFor()
+        => Assert.Equal("ELDEN RING (modded).url", DesktopIcon.FileNameFor("ELDEN RING", n => n + " (modded)"));
+
+    [Fact]
+    public void FileNameFor_does_not_cut_a_surrogate_pair_in_the_game_name()
+    {
+        var name = new string('a', 105) + "\U0001F600\U0001F600\U0001F600\U0001F600";
+        var file = DesktopIcon.FileNameFor(name, n => n + " (modded)");
+        Assert.EndsWith(" (modded).url", file);
+        for (var i = 0; i < file.Length; i++)
+            if (char.IsSurrogate(file[i]))
+            {
+                Assert.True(char.IsHighSurrogate(file[i]) && i + 1 < file.Length && char.IsLowSurrogate(file[i + 1]), "lone surrogate");
+                i++;
+            }
+    }
+
+    [Fact]
     public void A_long_name_does_not_leave_a_lone_surrogate()
     {
         var name = DesktopIcon.FileName(new string('a', 115) + "\U0001F600");

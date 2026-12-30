@@ -1634,8 +1634,18 @@ public sealed partial class MainWindow : Window
     {
         if (ViewModel.DesktopIconSource() is not { } source) return;
         var dialog = new DesktopIconsDialog(source.Ctx, source.HasVanillaTarget) { XamlRoot = await ShownRootAsync() };
-        await dialog.ShowAsync();
-        if (dialog.Error is { } error) ViewModel.ShowFixedStatus(Loc.Format("DesktopIcons_Failed", error)); // fixed: the reason is a sentence ErrorRemedy composed
+        // Another dialog may be open on this window: only one can show, so the reason goes to the status line.
+        try { await dialog.ShowAsync(); }
+        catch (Exception ex)
+        {
+            Services.AppDiagnostics.Log("desktop-icons", ex); // not-prose: log category
+            ViewModel.ShowFixedStatus(Loc.Format("DesktopIcons_Failed", ModManager.Core.ErrorRemedy.Describe(ex))); // fixed: the reason is a sentence ErrorRemedy composed
+            return;
+        }
+        if (dialog.Error is { } error)
+        {
+            ViewModel.ShowFixedStatus(dialog.Made > 0 ? Loc.Format("DesktopIcons_PartlyMade", error) : Loc.Format("DesktopIcons_Failed", error)); // fixed: the reason is a sentence ErrorRemedy composed
+        }
         else if (dialog.Made > 0)
         {
             var made = dialog.Made;

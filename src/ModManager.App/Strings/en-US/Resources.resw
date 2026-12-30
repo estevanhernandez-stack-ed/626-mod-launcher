@@ -3773,4 +3773,7 @@
   <data name="Main_MakeDesktopIcons" xml:space="preserve">
     <value>Make desktop icons…</value>
   </data>
+  <data name="DesktopIcons_PartlyMade" xml:space="preserve">
+    <value>Made the modded icon, but couldn't make the vanilla one: {0}</value>
+  </data>
 </root>

@@ -31,9 +31,9 @@ public sealed partial class DesktopIconsDialog : ContentDialog
         ModManager.App.Services.DialogTheming.Apply(this);
         _game = ctx.Game;
         _folder = DesktopFolder();
-        _iconFile = StaleLoaders.GameExecutable(ctx)?.Path ?? Environment.ProcessPath;
-        _moddedFile = DesktopIcon.FileName(Loc.Format("DesktopIcons_ModdedLabel", _game.GameName));
-        _vanillaFile = DesktopIcon.FileName(Loc.Format("DesktopIcons_VanillaLabel", _game.GameName));
+        _iconFile = StaleLoaders.GameExecutable(ctx)?.Path ?? StableProcessPath();
+        _moddedFile = DesktopIcon.FileNameFor(_game.GameName, n => Loc.Format("DesktopIcons_ModdedLabel", n));
+        _vanillaFile = DesktopIcon.FileNameFor(_game.GameName, n => Loc.Format("DesktopIcons_VanillaLabel", n));
         ModdedNameText.Text = Loc.Format("DesktopIcons_WillWrite", _moddedFile);
         VanillaNameText.Text = Loc.Format("DesktopIcons_WillWrite", _vanillaFile);
         ReplaceWarningText.Text = Loc.Get("DesktopIcons_Replaces");
@@ -41,11 +41,16 @@ public sealed partial class DesktopIconsDialog : ContentDialog
         Refresh();
     }
 
+    // 626's own exe as the fallback icon, unless it sits under WindowsApps: an MSIX path is versioned and a Store update
+    // would leave the icon blank. No icon lines then.
+    private static string? StableProcessPath()
+        => Environment.ProcessPath is { } p && p.IndexOf(@"\WindowsApps\", StringComparison.OrdinalIgnoreCase) < 0 ? p : null; // not-prose: a path fragment
+
     private static string DesktopFolder()
     {
 #if DEBUG
         // A Debug-only override so a live check never touches the real Desktop.
-        if (Environment.GetEnvironmentVariable("MMB_DESKTOP_DIR") is { Length: > 0 } scratch) return scratch; // not-prose: a Debug environment variable name
+        if (Environment.GetEnvironmentVariable("MMB_DESKTOP_DIR") is { Length: > 0 } scratch) { Directory.CreateDirectory(scratch); return scratch; } // not-prose: a Debug environment variable name
 #endif
         return Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
     }
@@ -61,8 +66,13 @@ public sealed partial class DesktopIconsDialog : ContentDialog
 
     private void OnVanillaChanged(object sender, RoutedEventArgs e) => Refresh();
 
+    private bool _making;
+
     private void OnMake(object sender, RoutedEventArgs e)
     {
+        if (_making) return;
+        _making = true;
+        if (sender is Button b) b.IsEnabled = false;
         try
         {
             Write(_moddedFile, LaunchMode.Modded);

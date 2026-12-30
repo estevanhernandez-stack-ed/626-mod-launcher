@@ -35,13 +35,7 @@ public static class DesktopIcon
 
     public static string FileName(string label)
     {
-        var bad = Path.GetInvalidFileNameChars().Concat([':']).ToHashSet();
-        var kept = new string(label.Where(c => !bad.Contains(c)).ToArray());
-        kept = string.Join(' ', kept.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Trim().TrimEnd('.', ' ');
-        if (kept.Length == 0) kept = "626"; // not-prose: a fallback file name
-        // Windows reserves the part before the first dot too, so "NUL.beta" is as unsafe as "NUL".
-        var stem = kept.Split('.')[0];
-        if (Reserved.Contains(stem, StringComparer.OrdinalIgnoreCase)) kept += " game"; // not-prose: a file-name suffix
+        var kept = Clean(label);
         if (kept.Length > MaxNameLength)
         {
             kept = kept[..MaxNameLength];
@@ -49,6 +43,31 @@ public static class DesktopIcon
             kept = kept.TrimEnd('.', ' ');
         }
         return kept + ".url"; // not-prose: a file extension
+    }
+
+    /// <summary>The file name for a label built around a game name. A long game name is shortened first, so the label's own
+    /// words (the "(modded)" or "(vanilla)" tail, in any language) survive and the two icons never share a name.</summary>
+    public static string FileNameFor(string gameName, Func<string, string> label)
+    {
+        var name = gameName;
+        while (name.Length > 0 && Clean(label(name)).Length > MaxNameLength)
+        {
+            name = name[..^1];
+            if (name.Length > 0 && char.IsHighSurrogate(name[^1])) name = name[..^1];
+        }
+        return FileName(label(name));
+    }
+
+    private static string Clean(string label)
+    {
+        var bad = Path.GetInvalidFileNameChars().Concat([':']).ToHashSet();
+        var kept = new string(label.Where(c => !bad.Contains(c)).ToArray());
+        kept = string.Join(' ', kept.Split(' ', StringSplitOptions.RemoveEmptyEntries)).Trim().TrimEnd('.', ' ');
+        if (kept.Length == 0) kept = "626"; // not-prose: a fallback file name
+        // Windows reserves the part before the first dot too, so "NUL.beta" is as unsafe as "NUL".
+        var stem = kept.Split('.')[0];
+        if (Reserved.Contains(stem, StringComparer.OrdinalIgnoreCase)) kept += " game"; // not-prose: a file-name suffix
+        return kept;
     }
 
     /// <summary>Temp file, then rename over the target, so a desktop never holds half an icon. UTF-16 with a BOM: the
