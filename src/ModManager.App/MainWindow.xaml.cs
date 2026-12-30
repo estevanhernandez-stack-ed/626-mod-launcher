@@ -426,14 +426,14 @@ public sealed partial class MainWindow : Window
             return;
         }
 
-        // The window with the tray is the one a relaunch must find (Program.RedirectedToRunningInstance),
-        // so it claims the key here, not only at startup: a window that turned the setting on after
-        // launching is still the one that hides. A key another tray window already holds stays theirs.
+        // The key belongs to the first 626 (Program.RedirectedToRunningInstance claims it at startup), not to the
+        // tray. This call is a no-op for that process, and claims the key for a window whose process started
+        // second. A key another 626 already holds stays theirs.
         try { Microsoft.Windows.AppLifecycle.AppInstance.FindOrRegisterForKey(App.InstanceKey); }
         catch (Exception ex) { ModManager.App.Services.AppDiagnostics.Log("tray", ex); } // not-prose: log category
     }
 
-    // Let go of the relaunch key on the way out only (a launch redirected to a closing process would land
+    // The key belongs to the first 626. Let go of it on the way out only (a launch redirected to a closing process would land
     // nowhere). Never while the process lives on: it could not register the key again (see ReleaseTray).
     private static void ReleaseInstanceKey()
     {

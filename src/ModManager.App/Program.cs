@@ -43,12 +43,14 @@ public static class Program
         // A status line whose composer fails on a language switch is dropped or kept as it was; the log says why (L8a).
         ModManager.App.Text.HeldText.FailureLog = e => ModManager.App.Services.AppDiagnostics.Log("heldtext", e); // not-prose: log tag
 
+        // An outside activation (a mod626: or nxm: link) always goes to the running 626, whatever its tray setting.
         // Close to tray (B1): a launcher hidden in the tray is still running, so starting it again
         // from the Start menu must bring that window back, not open a second one over the same
-        // games.json. Only with the setting on; with it off nothing ever hides, and two windows
-        // stay possible exactly as before. Before any other startup work: a process about to hand
-        // off and exit has no use for it.
-        if (RedirectedToRunningInstance()) return;
+        // games.json. A plain start with the setting off still opens a second window, as before.
+        // Before any other startup work: a process about to hand off and exit has no use for it.
+        var activationUrl = ActivationRequest.UrlIn(args);
+        if (RedirectedToRunningInstance(force: activationUrl is not null)) return;
+        App.PendingActivationUrl = activationUrl;
 
         // Velopack build only: write the mod626: link scheme when missing or pointing elsewhere, so a moved install repairs itself.
         if (ProtocolRegistrar.Applies) ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme);
@@ -96,22 +98,21 @@ public static class Program
         }
     }
 
-    /// <summary>True when the launcher holding the tray (the "main" key) was handed this activation
-    /// (which shows its window), so this process should exit.</summary>
-    private static bool RedirectedToRunningInstance()
+    /// <summary>True when another 626 holds the "main" key and was handed this activation, so this process exits. The
+    /// first 626 to start claims the key whatever the tray setting, so an icon or a link can always find it (spec section
+    /// 1). A plain second start with close-to-tray off still opens a second window, as before; an activation never does.</summary>
+    private static bool RedirectedToRunningInstance(bool force)
     {
         AppInstance main;
         AppActivationArguments activation;
         try
         {
-            if (!new ModManager.App.Services.AppSettingsService().CloseToTray) return false;
-            // The key is claimed by the first window that puts up a tray (MainWindow.ApplyCloseToTray) and
-            // held by that process until it quits, across a language switch and a tray turned off, since
-            // WinAppSDK never lets a process register it again once it let go (L8a). Free means no 626
-            // with a tray is running: this
-            // call claims it for this launch, which is about to put up its own tray, and starts normally.
+            // The key belongs to the first 626, held until it quits, across a language switch and a tray turned
+            // off, since WinAppSDK never lets a process register it again once it let go (L8a). Free means no 626
+            // runs: this call claims it for this launch, which then starts normally.
             main = AppInstance.FindOrRegisterForKey(App.InstanceKey);
             if (main.IsCurrent) return false;
+            if (!force && !new ModManager.App.Services.AppSettingsService().CloseToTray) return false;
             activation = AppInstance.GetCurrent().GetActivatedEventArgs();
         }
         catch

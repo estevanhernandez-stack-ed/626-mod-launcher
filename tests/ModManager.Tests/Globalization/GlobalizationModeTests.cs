@@ -43,7 +43,7 @@ public class GlobalizationModeTests
         var program = File.ReadAllText(Path.Combine(RepoRoot(), "src", "ModManager.App", "Program.cs"));
         var velopack = program.IndexOf("VelopackApp.Build()", StringComparison.Ordinal);
         var pin = program.IndexOf("ApplyLanguage();", StringComparison.Ordinal);
-        var redirect = program.IndexOf("if (RedirectedToRunningInstance())", StringComparison.Ordinal);
+        var redirect = program.IndexOf("if (RedirectedToRunningInstance(force:", StringComparison.Ordinal);
         var manifest = program.IndexOf("ApplyCachedAtStartup();", StringComparison.Ordinal);
 
         Assert.True(velopack >= 0 && redirect >= 0 && manifest >= 0, "Program.Main's startup calls moved; update this test");

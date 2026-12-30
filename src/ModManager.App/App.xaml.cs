@@ -25,8 +25,14 @@ public partial class App : Application
     /// <summary>Point at the window a language switch built (L8a).</summary>
     internal static void SetMainWindow(Window window) => MainWindow = window;
 
-    /// <summary>The AppInstance key the tray window holds, so a relaunch can find it (close to tray, B1).</summary>
+    /// <summary>The AppInstance key the first 626 holds, so a relaunch or an outside link can find it.</summary>
     public const string InstanceKey = "main";
+
+    /// <summary>The link this process was started with (mod626: or nxm:), set by Program before the app starts.</summary>
+    public static string? PendingActivationUrl { get; set; }
+
+    /// <summary>Raised on the UI thread with a link redirected from another launch.</summary>
+    public static event Action<string>? ActivationReceived;
 
     public App()
     {
@@ -178,13 +184,26 @@ public partial class App : Application
         MainWindow = shell;
         shell.Activate();
 
-        // Another launch of the launcher was redirected here (Program.RedirectedToRunningInstance,
-        // close to tray): bring the current window back, which after a language switch is not the first one.
-        // Raised on a background thread.
-        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, _) =>
+        // Another launch of the launcher was redirected here (Program.RedirectedToRunningInstance): a link or a
+        // plain relaunch. The window is resolved when the event fires, never captured, since a language switch
+        // replaces it. Raised on a background thread.
+        Microsoft.Windows.AppLifecycle.AppInstance.GetCurrent().Activated += (_, e) =>
         {
-            if (MainWindow is global::ModManager.App.MainWindow current)
-                current.DispatcherQueue.TryEnqueue(current.ShowFromTray);
+            var url = e.Kind switch
+            {
+                Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Launch =>
+                    ModManager.Core.Activation.ActivationRequest.UrlInCommandLine(
+                        (e.Data as Windows.ApplicationModel.Activation.ILaunchActivatedEventArgs)?.Arguments),
+                Microsoft.Windows.AppLifecycle.ExtendedActivationKind.Protocol =>
+                    (e.Data as Windows.ApplicationModel.Activation.IProtocolActivatedEventArgs)?.Uri?.OriginalString,
+                _ => null,
+            };
+            if (MainWindow is not global::ModManager.App.MainWindow current) return;
+            current.DispatcherQueue.TryEnqueue(() =>
+            {
+                if (url is null) current.ShowFromTray();
+                else ActivationReceived?.Invoke(url);
+            });
         };
 
         // Fire-and-forget update check (debounced 24h, fails silently). Comfort, not load-bearing.
