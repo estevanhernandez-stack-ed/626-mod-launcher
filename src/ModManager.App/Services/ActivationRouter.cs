@@ -35,6 +35,11 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
         await OneAtATime.WaitAsync();
         try
         {
+            // A request that arrives while this 626 is still on its first load (a second click on an icon, a few hundred
+            // milliseconds after the first) waits for it: the load holds the view-model busy, and the request would be
+            // refused with a notice whose open dialog then holds up the first request too. Counted in InFlight, so a
+            // hidden start never exits under a request that is waiting.
+            if (App.MainWindow is MainWindow starting) await starting.FirstLoadDone;
             switch (ActivationRequest.Parse(url))
             {
                 case PlayRequest play:

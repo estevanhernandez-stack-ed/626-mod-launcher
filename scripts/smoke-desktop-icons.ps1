@@ -7,10 +7,12 @@
     reads the result off the disk (the vanilla stash, the mod folder), the process list and the UIA tree.
 
     Safety, all of it enforced here:
-      - Refuses to run while ModManager.App is running. Never touches ModManager.Mcp.
+      - Refuses to run while ModManager.App is running, and afterwards touches only a ModManager.App whose path is the
+        Debug exe it was given. It starts and stops its own ModManager.Mcp child (the fixture registers through it) and
+        never touches another Mcp.
       - Only the fixture's fake exe (a sleeping stub this script compiles) is ever started by a launch. No real game.
-      - Backs up games.json, app-settings.json, launch-log.json and HKCU\Software\Classes\mod626, and puts each
-        back in a finally, byte for byte. The key is deleted if it was absent before.
+      - Backs up games.json, app-settings.json, launch-log.json, library-check.json and HKCU\Software\Classes\mod626, and puts each
+        back in a finally, byte for byte (library-check.json too: the App's daily check can write it). The key is deleted if it was absent before.
       - Closes a 626 it started through UIA WindowPattern.Close(). It stops a process id only after that has failed
         for a timeout, and says so in the report.
       - Never writes to the real Desktop: icon files go to a scratch folder under OutDir.
@@ -23,8 +25,8 @@
     The Debug Mcp is also needed (the fixture registers through it): dotnet build src/ModManager.Mcp/ModManager.Mcp.csproj -c Debug
 
 .PARAMETER OutDir
-    Scratch folder: the fixture, the icon files, backups and results.json. Refused when it holds a previous fixture
-    that is still registered.
+    Scratch folder: the fixture, the icon files, backups and results.json. Refused when it already holds a fixture
+    folder (a previous run did not finish; remove it first).
 
 .PARAMETER Only
     Run just these case ids.
@@ -48,9 +50,22 @@ $Exe = (Resolve-Path -LiteralPath $Exe).Path
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $OutDir = (Resolve-Path -LiteralPath $OutDir).Path
 
+# Only the Debug exe this script was given counts as a 626: another build of the App is never read, closed or stopped.
+function Get-DebugApps { @(Get-Process ModManager.App -EA SilentlyContinue | Where-Object { try { $_.Path -eq $Exe } catch { $false } }) }
+function Get-AppRoot {
+    $p = Get-DebugApps | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+    if (-not $p) { return $null }
+    return [System.Windows.Automation.AutomationElement]::FromHandle($p.MainWindowHandle)
+}
+
 # Refuse before anything is touched. Never kill an app this script did not start.
 if (Get-Process ModManager.App -EA SilentlyContinue) {
     Write-Host '  ModManager.App is running. Close it first; this script never closes a 626 it did not start.' -ForegroundColor Red
+    exit 2
+}
+
+if (Test-Path -LiteralPath (Join-Path $OutDir 'fixture')) {
+    Write-Host "  $OutDir already holds a fixture folder from an earlier run. Check games.json for 'icon-smoke-fixture', then remove the folder." -ForegroundColor Red
     exit 2
 }
 
@@ -70,6 +85,7 @@ $localRoot    = Join-Path $env:LOCALAPPDATA 'ModManagerBuilder'
 $gamesJson    = Join-Path $dataRoot 'games.json'
 $settingsJson = Join-Path $dataRoot 'app-settings.json'
 $launchLog    = Join-Path $localRoot 'launch-log.json'
+$libraryCheck = Join-Path $dataRoot 'library-check.json'
 $errorLog     = Join-Path $localRoot 'app-errors.log'
 $regKeyPath   = 'Software\Classes\mod626'
 $regExport    = Join-Path $OutDir 'mod626.reg.before'
@@ -80,7 +96,7 @@ function Get-Sha([string]$Path) {
 }
 
 $script:Backups = @{}
-foreach ($f in @($gamesJson, $settingsJson, $launchLog)) {
+foreach ($f in @($gamesJson, $settingsJson, $launchLog, $libraryCheck)) {
     $script:Backups[$f] = @{
         Existed = (Test-Path -LiteralPath $f)
         Bytes   = $(if (Test-Path -LiteralPath $f) { [System.IO.File]::ReadAllBytes($f) } else { $null })
@@ -281,7 +297,7 @@ function Assert-Vanilla($S, [string]$Why) {
 }
 
 # ---------------------------------------------------------------- the link, the apps, the windows
-function Get-Apps { $a = @(Get-Process ModManager.App -EA SilentlyContinue); foreach ($p in $a) { [void]$script:MyAppPids.Add($p.Id) }; return $a }
+function Get-Apps { $a = @(Get-DebugApps); foreach ($p in $a) { [void]$script:MyAppPids.Add($p.Id) }; return $a }
 
 function Test-HasWindow($Proc) { try { $Proc.Refresh(); return ($Proc.MainWindowHandle -ne 0) } catch { return $false } }
 
@@ -361,6 +377,8 @@ function Assert-Exited($Proc, [int]$Sec, [string]$Why) {
 }
 
 function Start-Warm626([bool]$Tray) {
+    # A warm Debug 626 loads the active game at start: make that the fixture, never a real game. games.json is restored at the end.
+    Edit-Json $gamesJson { param($d) $d['activeGameId'] = [System.Text.Json.Nodes.JsonValue]::Create($script:FxId) }
     Set-CloseToTray $Tray
     $p = Start-Process -FilePath $Exe -PassThru
     [void]$script:MyAppPids.Add($p.Id)
@@ -397,6 +415,7 @@ try {
     $k.CreateSubKey('shell\open\command').SetValue('', '"' + $Exe + '" "%1"')
     $k.Dispose()
 
+    Set-CloseToTray $false   # inside the backed-up window, so a cold window never hides to the tray
     Register-Fixture
     Write-Host "  fixture '$script:FxId' registered; games.json and app-settings.json restored at the end" -ForegroundColor DarkGray
     Write-Host ''
@@ -453,6 +472,7 @@ try {
         Assert-True $r.WindowSeen "no window for a request on a running game (waited $($r.Seconds) s)"
         $n = Wait-Notice
         $text = Get-Text $n
+        Assert-True ($null -ne (Test-ModalOpen (Get-AppRoot))) 'the notice is not a modal on screen'
         $want = (Get-AppString 'MainVm_GameRunningNothingMoved') -f $fxName
         Assert-True ($text -eq $want) "notice reads '$text', expected '$want'"
         Assert-True ($text -like "*$fxName*") 'the notice does not name the game'
@@ -469,6 +489,7 @@ try {
         $r = Invoke-Link 'mod626://play/no-such-game-for-smoke?mode=modded'
         Assert-True $r.WindowSeen "no window for an unknown game (waited $($r.Seconds) s)"
         $text = Get-Text (Wait-Notice)
+        Assert-True ($null -ne (Test-ModalOpen (Get-AppRoot))) 'the notice is not a modal on screen'
         $want = Get-AppString 'Activation_UnknownGame'
         Assert-True ($text -eq $want) "notice reads '$text', expected '$want'"
         $after = Get-FixtureState
@@ -484,6 +505,7 @@ try {
         $r = Invoke-Link 'mod626://play/..%2F..?mode=modded'
         Assert-True $r.WindowSeen "no window for a hostile link (waited $($r.Seconds) s)"
         $text = Get-Text (Wait-Notice)
+        Assert-True ($null -ne (Test-ModalOpen (Get-AppRoot))) 'the notice is not a modal on screen'
         $want = Get-AppString 'Activation_UnreadableLink'
         Assert-True ($text -eq $want) "notice reads '$text', expected '$want'"
         $after = Get-FixtureState
@@ -504,27 +526,25 @@ try {
         $clock = [System.Diagnostics.Stopwatch]::StartNew()
         $seen = New-Object System.Collections.Generic.HashSet[int]
         $notice = $null
-        while ($clock.Elapsed.TotalSeconds -lt 75) {
-            $apps = @(Get-Apps)
-            foreach ($a in $apps) { [void]$seen.Add($a.Id) }
-            if ($seen.Count -gt 0 -and $apps.Count -eq 0) { break }
+        # Until the second click's notice shows, or 75 s. A run where every 626 exits has lost the second link.
+        while ($clock.Elapsed.TotalSeconds -lt 75 -and -not $notice) {
+            foreach ($a in @(Get-Apps)) { [void]$seen.Add($a.Id) }
             $root = Get-AppRoot
-            if ($root) { $n = Find-ById (Get-Tree $root) 'ActivationNotice'; if ($n) { $notice = Get-Text $n; break } }
-            Start-Sleep -Milliseconds 400
+            if ($root) { $n = Find-ById (Get-Tree $root) 'ActivationNotice'; if ($n) { $notice = Get-Text $n } }
+            if (-not $notice) { Start-Sleep -Milliseconds 400 }
         }
         $s = Get-FixtureState
-        if ($notice) {
-            $busy = Get-AppString 'MainVm_BusyWait'
-            $running = (Get-AppString 'MainVm_GameRunningNothingMoved') -f $fxName
-            Assert-True ($notice -ne $busy) "the second click was refused as busy ('$notice'); state $($s.Text)"
-            Assert-True ($notice -eq $running) "unexpected notice '$notice'; expected '$running'"
-        }
+        Assert-True ($null -ne $notice) "no notice from the second click after 75 s (a lost link, or both ran silently); apps left: $(@(Get-Apps).Count); state $($s.Text)"
+        $busy = Get-AppString 'MainVm_BusyWait'
+        $running = (Get-AppString 'MainVm_GameRunningNothingMoved') -f $fxName
+        Assert-True ($notice -ne $busy) "the second click was refused as busy ('$notice'); state $($s.Text)"
+        Assert-True ($notice -eq $running) "unexpected notice '$notice'; expected '$running'"
+        Assert-True ($null -ne (Test-ModalOpen (Get-AppRoot))) 'the notice is not a modal on screen'
         Assert-Vanilla $s 'double click'
         Assert-True ($s.StashNames.Count -eq 3) "the stash names $($s.StashNames.Count) mods, expected 3 (a second step-aside would have emptied it)"
         Assert-OneFixtureStart 'double click'
         Assert-LogClean $mark
-        $end = if ($notice) { "the second click found the game running ('$notice')" } else { '626 exited, no window' }
-        "two links 200 ms apart, $($seen.Count) 626 process(es) seen, one step-aside (stash names 3, 3 held), one fixture exe, $end"
+        "two links 200 ms apart, $($seen.Count) 626 process(es) seen, one step-aside (stash names 3, 3 held), one fixture exe, the second click found the game running ('$notice')"
     }
 
     Write-Host ''
@@ -681,7 +701,7 @@ finally {
 Write-Host ''
 Write-Host '  -- not executable here --' -ForegroundColor White
 HumanOnly 'velopack-round-trip' 'Install' 'Needs a Velopack install in a Sandbox or test account: the mod626 key points at current\ModManager.App.exe after install and is gone after uninstall. pending.md, "Desktop icons", step 2.'
-HumanOnly 'store-build-argv' 'Install' 'Needs the sideloaded Store package: a mod626 link arrives as argv and the HKCU hive is untouched. pending.md, "Desktop icons", step 3.'
+HumanOnly 'store-build-argv' 'Install' 'Needs the sideloaded Store package: a mod626 link from Win+R starts the game or logs an activation line, and the HKCU hive is untouched. pending.md, "Desktop icons", step 3.'
 HumanOnly 'dialog-icons-on-desktop' 'Dialog' 'The Make desktop icons dialog writes real .url files and the shell draws the game icon. This run wrote the same bytes by hand into a scratch folder; the dialog itself is not walked.'
 HumanOnly 'tray-quit-menu' 'Warm' 'The tray icon menu has no UIA surface; the run closes a tray 626 by relaunching it, turning close to tray off and closing the window.'
 

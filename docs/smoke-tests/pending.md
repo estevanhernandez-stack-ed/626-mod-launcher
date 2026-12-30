@@ -3441,7 +3441,7 @@ running. The router read the busy view-model and refused it with "Something else
 dialog then held the one-at-a-time lock, so the first link did nothing until someone clicked OK. Evidence from the failing
 run: window titled `WinUI Desktop` up after 75 s, 3 mods live, no stash, no stub, UIA tree holding `ActivationNotice` with the
 busy sentence; after clicking OK the step-aside ran. Fix: `LoadHiddenAsync` completes `FirstLoadDone` in a `finally`, and
-`App.RunWarmAsync` awaits `FirstLoadDone` before it routes. Now the second link waits, then finds the game running. The fix
+`ActivationRouter.RunAsync` awaits `FirstLoadDone` before it routes (counted in `InFlight`). Now the second link waits, then finds the game running. The fix
 has no unit test (App layer); this case is its test.
 
 **Human steps.** These need an install this machine should not make.
@@ -3449,14 +3449,22 @@ has no unit test (App layer); this case is its test.
 1. Not run here: the Make desktop icons dialog writing real files. Open a game, Launch menu, "Make desktop icons", tick the
    vanilla box, Make. Expected: two `.url` files on the Desktop with the game's icon. Double click each. Expected: the game
    starts in that mode with no 626 window.
-2. Velopack round trip. Pack: `pwsh scripts/build-velopack-release.ps1 -Version 0.32.1-test`. Install the Setup.exe into
-   Windows Sandbox or a test account, never into Este's account (the Velopack pack id is frozen and the install tree holds the
-   vault). Run `reg query HKCU\Software\Classes\mod626\shell\open\command`. Expected: the default value is
-   `"<install>\current\ModManager.App.exe" "%1"`. Start 626 once so the key is written. Move the install and start it again.
-   Expected: the key follows. Uninstall. Expected: `reg query HKCU\Software\Classes\mod626` says the key is not found, and a
-   `mod626` key that points at another exe would have been left alone.
-3. Store build. Sideload the Store package. Run `start mod626://play/<game id>?mode=modded` from Win+R. Expected: 626 starts
-   hidden or shows a notice, and the activation arrives through the package manifest as `argv`. Run
-   `reg query HKCU\Software\Classes\mod626`. Expected: key not found, because a packaged app's HKCU writes land in a virtual hive.
+2. Velopack round trip. Pack: `pwsh scripts/build-velopack-release.ps1 -Version 0.32.1-test`. `Setup.exe` lands in
+   `dist/release/`. Install it into Windows Sandbox or a test account, never into Este's account (the Velopack pack id is
+   frozen and the install tree holds the vault). The install hook writes the key. Run
+   `reg query HKCU\Software\Classes\mod626\shell\open\command`. Expected: the default value is
+   `"<install>\current\ModManager.App.exe" "%1"`. Then uninstall. Expected: `reg query HKCU\Software\Classes\mod626` says the
+   key was not found. Repeat with a foreign key: before the uninstall, run
+   `reg add HKCU\Software\Classes\mod626\shell\open\command /ve /d "\"C:\Other\other.exe\" \"%1\"" /f`, then uninstall.
+   Expected: the key stays, because it does not start 626. Remove it afterwards with
+   `reg delete HKCU\Software\Classes\mod626 /f`.
+3. Store build. Build the sealed package: `dotnet build src/ModManager.App/ModManager.App.csproj -c Store -p:Platform=x64 -p:Version=0.32.0.0`.
+   It writes `src/ModManager.App/AppPackages/.../ModManager.App_<v>_x64_Store.msixbundle`; see `docs/release-msstore.md` (line 35 and
+   the sideload note near line 181). Sideload it: trust a self-signed cert, or run the `Add-AppDevPackage.ps1` in the `..._Test`
+   folder beside the bundle. Press Win+R and paste `mod626://play/<game id>?mode=modded` (Win+R takes the URL itself; `start`
+   is a cmd command). Expected: the game's launch target starts, or the log shows the request:
+   `%LOCALAPPDATA%\Packages\<package family>\LocalCache\Local\ModManagerBuilder\app-errors.log` gains an `activation` line.
+   Then run `reg query HKCU\Software\Classes\mod626`. Expected: key not found, because a packaged app's HKCU writes land in a
+   virtual hive.
 4. Not scriptable: the tray icon's Quit. The run closes a tray 626 by relaunching it, turning close to tray off in Settings and
    closing the window instead.

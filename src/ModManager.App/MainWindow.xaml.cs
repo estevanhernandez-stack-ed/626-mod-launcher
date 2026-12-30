@@ -52,7 +52,7 @@ public sealed partial class MainWindow : Window
     // False only while a hidden start has not shown the window yet.
     private bool _shown;
 
-    // Completes when the first load of a shown start has finished, on every path.
+    // Completes when the first load has finished, on every path: a shown start's FirstLoadAsync and a hidden start's LoadHiddenAsync.
     private readonly TaskCompletionSource _firstLoadDone = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
     /// <summary>Build the main window. <paramref name="carried"/> is the state a language switch carries from the window
@@ -494,7 +494,7 @@ public sealed partial class MainWindow : Window
     /// <summary>True while the window shows or has shown; false only during a hidden start that has not shown it.</summary>
     internal bool IsShown => _shown;
 
-    /// <summary>Completes when the first load of a shown start has finished.</summary>
+    /// <summary>Completes when the first load has finished, shown start or hidden start, on every path.</summary>
     internal Task FirstLoadDone => _firstLoadDone.Task;
 
     /// <summary>Show the window for a request that needs the person. A hidden start shows for the first time and puts up
