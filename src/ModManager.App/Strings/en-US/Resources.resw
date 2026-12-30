@@ -3558,7 +3558,7 @@
     <value>{0} is running. Nothing changed. Close the game, then try again.</value>
   </data>
   <data name="Activation_UnknownGame" xml:space="preserve">
-    <value>This icon points at a game 626 no longer manages. Make a new icon from the game's Launch menu.</value>
+    <value>This icon points at a game 626 no longer manages. Open the game in 626 and make a new icon from the menu on its Play button.</value>
   </data>
   <data name="Activation_UnreadableLink" xml:space="preserve">
     <value>626 couldn't read that link, so nothing changed.</value>

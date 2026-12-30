@@ -3563,6 +3563,15 @@
   <data name="MainVm_RemapFailed" xml:space="preserve">
     <value>Не удалось переназначить {0}: {1}</value>
   </data>
+  <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
+    <value>Игра «{0}» запущена. Ничего не изменилось. Закройте игру и повторите попытку.</value>
+  </data>
+  <data name="Activation_UnknownGame" xml:space="preserve">
+    <value>Этот ярлык указывает на игру, которой 626 больше не управляет. Откройте игру в 626 и создайте новый ярлык в меню кнопки «Играть».</value>
+  </data>
+  <data name="Activation_UnreadableLink" xml:space="preserve">
+    <value>626 не смог прочитать эту ссылку, поэтому ничего не изменилось.</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>{0} сохранено в {1}.</value>
   </data>
@@ -3733,5 +3742,46 @@
   </data>
   <data name="TrayIcon_Quit" xml:space="preserve">
     <value>Выход</value>
+  </data>
+  <data name="DesktopIconsCancel.Content" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="DesktopIconsIntro.Text" xml:space="preserve">
+    <value>Каждый ярлык переводит игру в нужное состояние и запускает её, не открывая 626. 626 появляется, только когда вы ему нужны.</value>
+  </data>
+  <data name="DesktopIconsMake.Content" xml:space="preserve">
+    <value>Создать ярлыки</value>
+  </data>
+  <data name="DesktopIconsTitle.Text" xml:space="preserve">
+    <value>Создать ярлыки на рабочем столе</value>
+  </data>
+  <data name="DesktopIconsVanilla.Content" xml:space="preserve">
+    <value>Создать также ярлык для запуска в ванилле</value>
+  </data>
+  <data name="DesktopIcons_Failed" xml:space="preserve">
+    <value>Не удалось создать ярлык на рабочем столе: {0}</value>
+  </data>
+  <data name="DesktopIcons_Made_one" xml:space="preserve">
+    <value>Создан {0} ярлык на рабочем столе.</value>
+  </data>
+  <data name="DesktopIcons_Made_few" xml:space="preserve"><value>Создано {0} ярлыка на рабочем столе.</value></data>
+  <data name="DesktopIcons_Made_many" xml:space="preserve"><value>Создано {0} ярлыков на рабочем столе.</value></data>
+  <data name="DesktopIcons_ModdedLabel" xml:space="preserve">
+    <value>{0} (с модами)</value>
+  </data>
+  <data name="DesktopIcons_Replaces" xml:space="preserve">
+    <value>Файл с таким именем уже есть на вашем рабочем столе. Новый ярлык заменит его.</value>
+  </data>
+  <data name="DesktopIcons_VanillaLabel" xml:space="preserve">
+    <value>{0} (ванилла)</value>
+  </data>
+  <data name="DesktopIcons_WillWrite" xml:space="preserve">
+    <value>На рабочем столе: {0}</value>
+  </data>
+  <data name="Main_MakeDesktopIcons" xml:space="preserve">
+    <value>Создать ярлыки на рабочем столе…</value>
+  </data>
+  <data name="DesktopIcons_PartlyMade" xml:space="preserve">
+    <value>Ярлык с модами создан, но ярлык для запуска в ванилле создать не удалось: {0}</value>
   </data>
 </root>

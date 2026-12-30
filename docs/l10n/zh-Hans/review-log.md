@@ -296,3 +296,7 @@ Pass 1 (Opus fix): 4 items changed.
 - RestorePoint_ArchiveDirPopulated: 存档文件夹 is the decided word for a game save folder; the restore point's archive folder is now 归档文件夹 (rule 6, wrong meaning).
 - RestorePoint_Prune_Removed_other: pruning deletes the undo snapshots (TryDeleteUnsealedFirst); 已移除 -> 已删除 (rule 1).
 - RestorePoint_Prune_Stuck_other: same deletion; 无法完全移除 -> 无法完全删除 (rule 1).
+
+### outside activation, 2026-12-29
+Pass 1 (Opus fix): 0 items changed.
+Pass 2 (English revised, Activation_UnknownGame re-translated and Opus-reviewed): 这个图标指向的游戏已不在 626 的管理之下。请在 626 中打开该游戏，然后从它的“开始游戏”按钮上的菜单制作新图标。

@@ -3401,6 +3401,15 @@
   <data name="MainVm_RemapFailed" xml:space="preserve">
     <value>无法重新映射 {0}：{1}</value>
   </data>
+  <data name="MainVm_GameRunningNothingMoved" xml:space="preserve">
+    <value>{0} 正在运行，未做任何更改。请先关闭游戏，然后重试。</value>
+  </data>
+  <data name="Activation_UnknownGame" xml:space="preserve">
+    <value>这个图标指向的游戏已不在 626 的管理之下。请在 626 中打开该游戏，然后从它的“开始游戏”按钮上的菜单制作新图标。</value>
+  </data>
+  <data name="Activation_UnreadableLink" xml:space="preserve">
+    <value>626 无法读取该链接，未做任何更改。</value>
+  </data>
   <data name="MainVm_ConfigSaved" xml:space="preserve">
     <value>已将 {0} 保存到 {1}。</value>
   </data>
@@ -3571,5 +3580,44 @@
   </data>
   <data name="TrayIcon_Quit" xml:space="preserve">
     <value>退出</value>
+  </data>
+  <data name="DesktopIconsCancel.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="DesktopIconsIntro.Text" xml:space="preserve">
+    <value>每个图标都会把游戏切换到对应状态并启动它，无需打开 626。只有需要你操作时，626 才会出现。</value>
+  </data>
+  <data name="DesktopIconsMake.Content" xml:space="preserve">
+    <value>制作图标</value>
+  </data>
+  <data name="DesktopIconsTitle.Text" xml:space="preserve">
+    <value>制作桌面图标</value>
+  </data>
+  <data name="DesktopIconsVanilla.Content" xml:space="preserve">
+    <value>同时制作原版图标</value>
+  </data>
+  <data name="DesktopIcons_Failed" xml:space="preserve">
+    <value>无法制作桌面图标：{0}</value>
+  </data>
+  <data name="DesktopIcons_Made_other" xml:space="preserve">
+    <value>已制作 {0} 个桌面图标。</value>
+  </data>
+  <data name="DesktopIcons_ModdedLabel" xml:space="preserve">
+    <value>{0}（带模组）</value>
+  </data>
+  <data name="DesktopIcons_Replaces" xml:space="preserve">
+    <value>桌面上已有同名文件。制作图标会替换它。</value>
+  </data>
+  <data name="DesktopIcons_VanillaLabel" xml:space="preserve">
+    <value>{0}（原版）</value>
+  </data>
+  <data name="DesktopIcons_WillWrite" xml:space="preserve">
+    <value>将放到桌面：{0}</value>
+  </data>
+  <data name="Main_MakeDesktopIcons" xml:space="preserve">
+    <value>制作桌面图标…</value>
+  </data>
+  <data name="DesktopIcons_PartlyMade" xml:space="preserve">
+    <value>已制作带模组的图标，但无法制作原版图标：{0}</value>
   </data>
 </root>

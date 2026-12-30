@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "culture": "zh-Hans",
   "entries": {
+    "Activation_UnknownGame": {
+      "text": "这个图标指向的游戏已不在 626 的管理之下。请在 626 中打开该游戏，然后从它的“开始游戏”按钮上的菜单制作新图标。",
+      "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
+    },
+    "Activation_UnreadableLink": {
+      "text": "626 无法读取该链接，未做任何更改。",
+      "en": "sha256:ce3ece42a25b4893b52d58f840925dadc4b9e6778c1a8699acbea68e763581f2"
+    },
     "AddGameAddAGame.Text": {
       "text": "添加游戏",
       "en": "sha256:37b1384fb7575ef928b4d05413c88d6c418daf27bf6e1f78bf8a5b4daa479886"
@@ -361,6 +369,54 @@
     "DeriveThemeCheck.Content": {
       "text": "根据这些颜色另存一个主题",
       "en": "sha256:6fed3ecf033dc4b434d9e06c3435fac28e96050b1c494b54bc96d26b4c2a86df"
+    },
+    "DesktopIconsCancel.Content": {
+      "text": "取消",
+      "en": "sha256:19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+    },
+    "DesktopIconsIntro.Text": {
+      "text": "每个图标都会把游戏切换到对应状态并启动它，无需打开 626。只有需要你操作时，626 才会出现。",
+      "en": "sha256:56a868e642191a171871c8ce3608c850ceb6ccf6c2c10b76f30eac43bbbb7aaf"
+    },
+    "DesktopIconsMake.Content": {
+      "text": "制作图标",
+      "en": "sha256:125b699b98572e151034243aaf0691393c99c4afb70a1352774ac024d3e37b79"
+    },
+    "DesktopIconsTitle.Text": {
+      "text": "制作桌面图标",
+      "en": "sha256:e99ccac7f7c6bc203da5476e368ac45f9a1596fd7d9a9ff7af91a7f5bb505dd1"
+    },
+    "DesktopIconsVanilla.Content": {
+      "text": "同时制作原版图标",
+      "en": "sha256:73edb04d8e6549e6de5552137815295dcfd3cc7f1e0d54f7a8aa95a8cf160ee8"
+    },
+    "DesktopIcons_Failed": {
+      "text": "无法制作桌面图标：{0}",
+      "en": "sha256:139b6b6f0b60eaea7daee2f6491195a0df99d3c462b7b662da5ff029e58392c3"
+    },
+    "DesktopIcons_Made_other": {
+      "text": "已制作 {0} 个桌面图标。",
+      "en": "sha256:29ba6375a365efe816032089016c23cd89c0b68d357edbc45ebf7e8578c4ccce"
+    },
+    "DesktopIcons_ModdedLabel": {
+      "text": "{0}（带模组）",
+      "en": "sha256:e4a53d9aa7177a709279d9a9aaefec20a5fc6f3a938f1fe33c77134d281b1277"
+    },
+    "DesktopIcons_PartlyMade": {
+      "text": "已制作带模组的图标，但无法制作原版图标：{0}",
+      "en": "sha256:cd53b9f3333e1ab0d51d2949d91572d0a4a4c0af23ffe1cfd39b931f2570165a"
+    },
+    "DesktopIcons_Replaces": {
+      "text": "桌面上已有同名文件。制作图标会替换它。",
+      "en": "sha256:047cffec13737fe1e6d5e64e2b018806e5cf18e4337bb24cb526f3edc278ac99"
+    },
+    "DesktopIcons_VanillaLabel": {
+      "text": "{0}（原版）",
+      "en": "sha256:f79e7546c3e2706dbe1a170464eef2bd545de3e1412724ce3e9ec361ad341d7e"
+    },
+    "DesktopIcons_WillWrite": {
+      "text": "将放到桌面：{0}",
+      "en": "sha256:5e455257995dc9f79b7a5f112e1326b9293f97c8966ad883f20d4917b9dfff4b"
     },
     "DexBox.Header": {
       "text": "DEX",
@@ -1702,6 +1758,10 @@
       "text": "已从启动器中移除该游戏。",
       "en": "sha256:abcb1f47e9ef4a9ecca344144eaf16bff784a72f607c3c5f9a36764e8945e29b"
     },
+    "MainVm_GameRunningNothingMoved": {
+      "text": "{0} 正在运行，未做任何更改。请先关闭游戏，然后重试。",
+      "en": "sha256:e991643767759238e0e83fc8053a738d2b2380bd7ddaca5af181af3697800739"
+    },
     "MainVm_GettingDetailsProgress": {
       "text": "正在从 Nexus 获取详细信息——第 {0} 个，共 {1} 个…",
       "en": "sha256:d6b7b0b72d5b344152515919258f002bee88bea41755dab6c4de9765171e67dd"
@@ -2697,6 +2757,10 @@
     "Main_LooseLoaderTitle": {
       "text": "这个模组是加载器",
       "en": "sha256:ae02a5c22365a7cacbab1f33f86cac527ec5e389b441918e0bcd7f51ad814b65"
+    },
+    "Main_MakeDesktopIcons": {
+      "text": "制作桌面图标…",
+      "en": "sha256:a2ef8236ca3d85879b258b12ba4b844ecbd94bf3b867daae872869fbeb280f5d"
     },
     "Main_ManagedByOwner": {
       "text": "由 {0} 管理",

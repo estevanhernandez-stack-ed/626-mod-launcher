@@ -2,6 +2,14 @@
   "schemaVersion": 1,
   "culture": "ru-RU",
   "entries": {
+    "Activation_UnknownGame": {
+      "text": "Этот ярлык указывает на игру, которой 626 больше не управляет. Откройте игру в 626 и создайте новый ярлык в меню кнопки «Играть».",
+      "en": "sha256:a8e33d088e189251baf92ddbfff1d56edd98b4b1858c28c57d1818cd34bd445f"
+    },
+    "Activation_UnreadableLink": {
+      "text": "626 не смог прочитать эту ссылку, поэтому ничего не изменилось.",
+      "en": "sha256:ce3ece42a25b4893b52d58f840925dadc4b9e6778c1a8699acbea68e763581f2"
+    },
     "AddGameAddAGame.Text": {
       "text": "Добавить игру",
       "en": "sha256:37b1384fb7575ef928b4d05413c88d6c418daf27bf6e1f78bf8a5b4daa479886"
@@ -377,6 +385,62 @@
     "DeriveThemeCheck.Content": {
       "text": "Сохранить тему на основе этих цветов",
       "en": "sha256:6fed3ecf033dc4b434d9e06c3435fac28e96050b1c494b54bc96d26b4c2a86df"
+    },
+    "DesktopIconsCancel.Content": {
+      "text": "Отмена",
+      "en": "sha256:19766ed6ccb2f4a32778eed80d1928d2c87a18d7c275ccb163ec6709d3eb2e27"
+    },
+    "DesktopIconsIntro.Text": {
+      "text": "Каждый ярлык переводит игру в нужное состояние и запускает её, не открывая 626. 626 появляется, только когда вы ему нужны.",
+      "en": "sha256:56a868e642191a171871c8ce3608c850ceb6ccf6c2c10b76f30eac43bbbb7aaf"
+    },
+    "DesktopIconsMake.Content": {
+      "text": "Создать ярлыки",
+      "en": "sha256:125b699b98572e151034243aaf0691393c99c4afb70a1352774ac024d3e37b79"
+    },
+    "DesktopIconsTitle.Text": {
+      "text": "Создать ярлыки на рабочем столе",
+      "en": "sha256:e99ccac7f7c6bc203da5476e368ac45f9a1596fd7d9a9ff7af91a7f5bb505dd1"
+    },
+    "DesktopIconsVanilla.Content": {
+      "text": "Создать также ярлык для запуска в ванилле",
+      "en": "sha256:73edb04d8e6549e6de5552137815295dcfd3cc7f1e0d54f7a8aa95a8cf160ee8"
+    },
+    "DesktopIcons_Failed": {
+      "text": "Не удалось создать ярлык на рабочем столе: {0}",
+      "en": "sha256:139b6b6f0b60eaea7daee2f6491195a0df99d3c462b7b662da5ff029e58392c3"
+    },
+    "DesktopIcons_Made_few": {
+      "text": "Создано {0} ярлыка на рабочем столе.",
+      "en": "sha256:29ba6375a365efe816032089016c23cd89c0b68d357edbc45ebf7e8578c4ccce"
+    },
+    "DesktopIcons_Made_many": {
+      "text": "Создано {0} ярлыков на рабочем столе.",
+      "en": "sha256:29ba6375a365efe816032089016c23cd89c0b68d357edbc45ebf7e8578c4ccce"
+    },
+    "DesktopIcons_Made_one": {
+      "text": "Создан {0} ярлык на рабочем столе.",
+      "en": "sha256:9c40ece7ab9dff11acf92c2648b728e94696747d07d5f071e522682d2d8feefe"
+    },
+    "DesktopIcons_ModdedLabel": {
+      "text": "{0} (с модами)",
+      "en": "sha256:e4a53d9aa7177a709279d9a9aaefec20a5fc6f3a938f1fe33c77134d281b1277"
+    },
+    "DesktopIcons_PartlyMade": {
+      "text": "Ярлык с модами создан, но ярлык для запуска в ванилле создать не удалось: {0}",
+      "en": "sha256:cd53b9f3333e1ab0d51d2949d91572d0a4a4c0af23ffe1cfd39b931f2570165a"
+    },
+    "DesktopIcons_Replaces": {
+      "text": "Файл с таким именем уже есть на вашем рабочем столе. Новый ярлык заменит его.",
+      "en": "sha256:047cffec13737fe1e6d5e64e2b018806e5cf18e4337bb24cb526f3edc278ac99"
+    },
+    "DesktopIcons_VanillaLabel": {
+      "text": "{0} (ванилла)",
+      "en": "sha256:f79e7546c3e2706dbe1a170464eef2bd545de3e1412724ce3e9ec361ad341d7e"
+    },
+    "DesktopIcons_WillWrite": {
+      "text": "На рабочем столе: {0}",
+      "en": "sha256:5e455257995dc9f79b7a5f112e1326b9293f97c8966ad883f20d4917b9dfff4b"
     },
     "DexBox.Header": {
       "text": "DEX",
@@ -1942,6 +2006,10 @@
       "text": "Игра убрана из лаунчера.",
       "en": "sha256:abcb1f47e9ef4a9ecca344144eaf16bff784a72f607c3c5f9a36764e8945e29b"
     },
+    "MainVm_GameRunningNothingMoved": {
+      "text": "Игра «{0}» запущена. Ничего не изменилось. Закройте игру и повторите попытку.",
+      "en": "sha256:e991643767759238e0e83fc8053a738d2b2380bd7ddaca5af181af3697800739"
+    },
     "MainVm_GettingDetailsProgress": {
       "text": "Получение подробностей из Nexus — {0} из {1}…",
       "en": "sha256:d6b7b0b72d5b344152515919258f002bee88bea41755dab6c4de9765171e67dd"
@@ -3065,6 +3133,10 @@
     "Main_LooseLoaderTitle": {
       "text": "Этот мод — загрузчик",
       "en": "sha256:ae02a5c22365a7cacbab1f33f86cac527ec5e389b441918e0bcd7f51ad814b65"
+    },
+    "Main_MakeDesktopIcons": {
+      "text": "Создать ярлыки на рабочем столе…",
+      "en": "sha256:a2ef8236ca3d85879b258b12ba4b844ecbd94bf3b867daae872869fbeb280f5d"
     },
     "Main_ManagedByOwner": {
       "text": "Управляется: {0}",
