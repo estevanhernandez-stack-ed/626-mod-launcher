@@ -13,6 +13,10 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
 {
     private static int _inFlight;
 
+    // One request decides and acts at a time: a second click on an icon decides only after the first has moved its
+    // files, so it sees the game running (or the new mode) and never runs a second step-aside on the same folder.
+    private static readonly SemaphoreSlim OneAtATime = new(1, 1);
+
     /// <summary>How many requests are running in this process, so a hidden start never exits under a later one.</summary>
     public static int InFlight => Volatile.Read(ref _inFlight);
 
@@ -28,6 +32,7 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
     public async Task RunAsync(string url)
     {
         Interlocked.Increment(ref _inFlight);
+        await OneAtATime.WaitAsync();
         try
         {
             switch (ActivationRequest.Parse(url))
@@ -39,7 +44,7 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
                 default:
                     NeedsPerson = true;
                     AppDiagnostics.Log("activation", "unreadable activation"); // not-prose: log text
-                    await Window.ShowNoticeAsync(Text.Loc.Get("Activation_UnreadableLink"));
+                    await Window.ShowNoticeAsync(() => Text.Loc.Get("Activation_UnreadableLink"));
                     break;
             }
         }
@@ -53,6 +58,7 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
         finally
         {
             Done = true;
+            OneAtATime.Release();
             Interlocked.Decrement(ref _inFlight);
         }
     }
@@ -70,15 +76,29 @@ internal sealed class ActivationRouter(LauncherService svc, PatchDayDetector pat
         {
             case IconPlayKind.UnknownGame:
                 NeedsPerson = true;
-                await Window.ShowNoticeAsync(Text.Loc.Get("Activation_UnknownGame"));
+                await Window.ShowNoticeAsync(() => Text.Loc.Get("Activation_UnknownGame"));
                 return;
             case IconPlayKind.GameRunning:
             {
                 NeedsPerson = true;
                 var name = game!.GameName;
-                await Window.ShowNoticeAsync(Text.Loc.Format("MainVm_GameRunningNothingMoved", name));
+                await Window.ShowNoticeAsync(() => Text.Loc.Format("MainVm_GameRunningNothingMoved", name));
                 return;
             }
+        }
+
+        // 626 is working (a step-aside, a restore, an install): opening or switching a game would change the game under
+        // that operation. Show the window with the busy sentence, and move nothing.
+        if (Window.ViewModel.IsBusy)
+        {
+            NeedsPerson = true;
+            Window.ShowForRequest();
+            Window.ViewModel.RefuseIfBusy();
+            return;
+        }
+
+        switch (kind)
+        {
             case IconPlayKind.AskPatchDay:
                 NeedsPerson = true;
                 Window.ShowForRequest();

@@ -324,6 +324,9 @@ public partial class App : Application
                     current.ShowForRequest();
                     break;
                 case ModManager.Core.Activation.HiddenStartStep.Exit:
+                    // A link handed over during this tick is queued with its drain posted: wait one more tick, and the
+                    // router it starts keeps the process open.
+                    if (!Arrivals.IsEmpty) break;
                     t.Stop();
                     AppDiagnostics.Log("activation", string.Create(System.Globalization.CultureInfo.InvariantCulture, $"hidden start done after {clock.Elapsed.TotalSeconds:F1} s")); // not-prose: log text
                     current.QuitFromTray();

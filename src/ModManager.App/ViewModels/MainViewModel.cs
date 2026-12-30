@@ -2181,7 +2181,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     /// <summary>The library's Play handed this game off (<see cref="HomePlay"/>): run this view's Play once the next
     /// load has the game on screen, with every question and guard it carries.</summary>
-    public void LaunchOnNextLoad(string gameId) => _pendingLaunchGameId = gameId;
+    public void LaunchOnNextLoad(string gameId)
+    {
+        // One pending Play per load: the latest hand-off wins.
+        _pendingLaunchGameId = gameId;
+        _pendingPlayInMode = null;
+    }
 
     private async Task LaunchIfPendingAsync()
     {
@@ -2201,7 +2206,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// desktop icon (spec 2026-12-29, section 2). True when the game was started.</summary>
     public async Task<bool> PlayInModeAsync(LaunchMode mode)
     {
-        if (_ctx is null) return false;
+        // Never under another operation: a step-aside or restore in flight has not written its stash yet, so the mode
+        // read below would be stale and a second step-aside would run on the same folder.
+        if (_ctx is null || IsBusy) return false;
         if (HasNoModLane || mode == CurrentLaunchMode) return await Launch();
         return mode == LaunchMode.Vanilla ? await StepAsideAndLaunchAsync() : await RestoreAndLaunchAsync();
     }
@@ -2210,7 +2217,12 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
 
     /// <summary>A desktop icon opened this game because its Play would ask: run <see cref="PlayInModeAsync"/> once the
     /// next load has the game on screen.</summary>
-    public void PlayInModeOnNextLoad(string gameId, LaunchMode mode) => _pendingPlayInMode = (gameId, mode);
+    public void PlayInModeOnNextLoad(string gameId, LaunchMode mode)
+    {
+        // One pending Play per load: the latest hand-off wins.
+        _pendingPlayInMode = (gameId, mode);
+        _pendingLaunchGameId = null;
+    }
 
     /// <summary>True when the game on screen is <paramref name="gameId"/> and no load or reload is in flight, so a Play
     /// now acts on that game and no other.</summary>
@@ -2933,12 +2945,20 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         try
         {
             _svc.Launch(target, _ctx.Game.GameRoot);
-            if (sayLaunched) { var gameName = _ctx.Game.GameName; var label = target.Label; var mode = CurrentLaunchMode; SetStatus(() => LaunchStatus.Launched(gameName, label, mode)); }
-            StampLaunch();
-            WatchLaunch();
-            return true;
         }
         catch (Exception e) { SetStatus(() => ErrorRemedy.Describe(e)); return false; }
+        // The game started. What follows is bookkeeping: a failure there is logged and never turns the launch into a
+        // failed one.
+        try
+        {
+            if (sayLaunched) { var gameName = _ctx.Game.GameName; var label = target.Label; var mode = CurrentLaunchMode; SetStatus(() => LaunchStatus.Launched(gameName, label, mode)); }
+        }
+        catch (Exception e) { Services.AppDiagnostics.Log("launch", e); } // not-prose: log category
+        try { StampLaunch(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("launch", e); } // not-prose: log category
+        try { WatchLaunch(); }
+        catch (Exception e) { Services.AppDiagnostics.Log("launch-check", e); } // not-prose: log category
+        return true;
     }
 
     // The launch check of the last launch this view watched, so a hidden start can wait for it before it exits.
