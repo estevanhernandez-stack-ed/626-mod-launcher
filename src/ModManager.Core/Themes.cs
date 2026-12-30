@@ -30,6 +30,20 @@ public sealed class Theme
 /// </summary>
 public static class Themes
 {
+    /// <summary>The file id a user theme saves under (<c>&lt;id&gt;.json</c> in the themes folder). An all-ASCII name keeps
+    /// the id <see cref="EnginePresets.Slugify"/> always gave it. Any other name adds 8 hex characters of a SHA-256 of the
+    /// trimmed name to its Latin part, or to <c>theme</c> when it has none: Slugify drops every non-Latin letter, so two
+    /// themes named in Russian or Chinese both became <c>game</c> and the second replaced the first. The same name still
+    /// gets the same id, so importing it again replaces it, as a Latin name always did.</summary>
+    public static string UserThemeId(string name)
+    {
+        if (name.All(char.IsAscii)) return EnginePresets.Slugify(name);
+        var trimmed = name.Trim().Normalize();
+        var latin = System.Text.RegularExpressions.Regex.Replace(trimmed.ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-');
+        var hash = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(trimmed)))[..8];
+        return (latin.Length > 0 ? latin : "theme") + "-" + hash; // not-prose: a file id, persisted as the theme's id
+    }
+
     public static IReadOnlyList<string> RequiredFields { get; } = new[]
     {
         "name", "bg", "glass", "glass_on_mica", "title_bg", "border",
