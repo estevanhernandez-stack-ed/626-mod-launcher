@@ -26,6 +26,10 @@ public class ActivationRequestTests
     [InlineData("mod626://play/Elden Ring?mode=modded")]
     [InlineData("mod626://play/C:\\x?mode=modded")]
     [InlineData("mod626://play/elden-ring/extra?mode=modded")]
+    [InlineData("mod626://play/elden-ring\n?mode=modded")]
+    [InlineData("mod626://play/elden\nring?mode=modded")]
+    [InlineData("mod626://play/elden-ring\r?mode=modded")]
+    [InlineData("mod626://play/elden-ring\t?mode=modded")]
     public void Anything_else_is_not_understood(string? url) => Assert.Null(ActivationRequest.Parse(url));
 
     [Fact]
@@ -51,6 +55,10 @@ public class ActivationRequestTests
     [InlineData("nxm://elden ring/mods/1/files/2?key=k&expires=3")]
     [InlineData("nxm://../mods/1/files/2?key=k&expires=3")]
     [InlineData("nxm://eldenring/collections/abc/revisions/3")]
+    [InlineData("nxm://eldenring\n/mods/1/files/2?key=k&expires=3")]
+    [InlineData("nxm://elden\nring/mods/1/files/2?key=k&expires=3")]
+    [InlineData("nxm://eldenring\r/mods/1/files/2?key=k&expires=3")]
+    [InlineData("nxm://eldenring\t/mods/1/files/2?key=k&expires=3")]
     public void A_broken_Nexus_link_is_not_understood(string url) => Assert.Null(ActivationRequest.Parse(url));
 
     [Fact]

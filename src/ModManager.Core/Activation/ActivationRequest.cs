@@ -12,8 +12,8 @@ public abstract record ActivationRequest
     public const string NexusScheme = "nxm"; // not-prose: a URL scheme
 
     // A registry id: what Slugify and UniqueId produce, plus '.' and '_' for older entries. Never a path separator.
-    private static readonly Regex GameId = new("^[a-z0-9][a-z0-9._-]{0,99}$", RegexOptions.CultureInvariant);
-    private static readonly Regex Domain = new("^[a-z0-9][a-z0-9-]{0,79}$", RegexOptions.CultureInvariant);
+    private static readonly Regex GameId = new("^[a-z0-9][a-z0-9._-]{0,99}\\z", RegexOptions.CultureInvariant);
+    private static readonly Regex Domain = new("^[a-z0-9][a-z0-9-]{0,79}\\z", RegexOptions.CultureInvariant);
 
     public static ActivationRequest? Parse(string? url)
     {
