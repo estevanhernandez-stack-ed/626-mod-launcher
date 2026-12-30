@@ -3,13 +3,15 @@
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or
 > superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+> **2026-12-29 correction:** the scheme is `mod626`, not `626mod`. A URL scheme cannot start with a digit (`Uri.CheckSchemeName("626mod")` is false on .NET 10), so every `626mod` below reads `mod626`.
+
 **Goal:** A desktop icon puts a game in its Modded or Vanilla state and starts it, with no 626 window unless 626
 needs the person. Under it sits an activation layer that `nxm://` (slices 3 and 4, a later plan) will reuse.
 
 **Architecture:**
-- Core gets three pure units: `ActivationRequest` (parse a `626mod:` or `nxm:` URL), `IconPlay` (decide what a Play
+- Core gets three pure units: `ActivationRequest` (parse a `mod626:` or `nxm:` URL), `IconPlay` (decide what a Play
   request does, before anything moves), and `DesktopIcon` (the `.url` file's name and text).
-- The App gets the `626mod:` registration (manifest on the Store build, HKCU on Velopack), an always-on handoff of
+- The App gets the `mod626:` registration (manifest on the Store build, HKCU on Velopack), an always-on handoff of
   activations to the running 626, a hidden start, and `ActivationRouter`, which runs a request.
 - **The decision comes first.** `IconPlay.Decide` predicts every gate (Patch Day, ban-risk, the save offer, Steam,
   a required launcher) from facts the App reads. If any gate would ask, 626 shows its window and runs the game
@@ -56,7 +58,7 @@ and `globalization.md`.
    request to the open 626. Task 4 owns it; the smoke in Task 11 runs both tray settings.
 3. **Moving files under a running game.** Row 2 of `IconPlay` and the shared-path guard (Task 5). The guard's test
    runs through the decider, and the smoke clicks an icon with the fixture exe running.
-4. **A hostile or broken URL.** A link from a web page can reach `626mod:` too. Task 1's parser tests take traversal,
+4. **A hostile or broken URL.** A link from a web page can reach `mod626:` too. Task 1's parser tests take traversal,
    huge input, bad modes and other schemes; nothing from a URL is ever a path.
 5. **An icon for a game that changed.** The game was removed, renamed, or lost its vanilla target. Rows 1 and 4 of
    `IconPlay` (Task 6) and the dialog's replace warning (Task 9).
@@ -69,7 +71,7 @@ and `globalization.md`.
 | `src/ModManager.Core/Activation/ProtocolRegistration.cs` | 2 | The HKCU key layout and command text (pure). |
 | `src/ModManager.App/Services/ProtocolRegistrar.cs` | 2 | Writes and removes HKCU keys (unpackaged only). |
 | `src/ModManager.App/Program.cs` | 2, 4 | Velopack hooks; activation handoff. |
-| `src/ModManager.App/Package.appxmanifest` | 3 | `uap10:Protocol` for `626mod`. |
+| `src/ModManager.App/Package.appxmanifest` | 3 | `uap10:Protocol` for `mod626`. |
 | `src/ModManager.App/App.xaml.cs` | 4, 8 | Hidden start; the `Activated` handler routes URLs. |
 | `src/ModManager.App/MainWindow.xaml.cs` | 4, 8, 9 | Hidden window, `ShowForRequest`, the menu item. |
 | `src/ModManager.App/ViewModels/MainViewModel.cs` | 5, 8 | Running-game guard; `PlayInModeAsync`; launch-check completion. |
@@ -113,10 +115,10 @@ namespace ModManager.Tests.Activation;
 public class ActivationRequestTests
 {
     [Theory]
-    [InlineData("626mod://play/elden-ring?mode=modded", "elden-ring", LaunchMode.Modded)]
-    [InlineData("626mod://play/elden-ring?mode=vanilla", "elden-ring", LaunchMode.Vanilla)]
+    [InlineData("mod626://play/elden-ring?mode=modded", "elden-ring", LaunchMode.Modded)]
+    [InlineData("mod626://play/elden-ring?mode=vanilla", "elden-ring", LaunchMode.Vanilla)]
     [InlineData("626MOD://play/ace-combat-8-wings-of-theve?mode=MODDED", "ace-combat-8-wings-of-theve", LaunchMode.Modded)]
-    [InlineData("626mod://play/game-2/?mode=vanilla", "game-2", LaunchMode.Vanilla)]
+    [InlineData("mod626://play/game-2/?mode=vanilla", "game-2", LaunchMode.Vanilla)]
     public void A_play_link_names_the_game_and_the_mode(string url, string id, LaunchMode mode)
         => Assert.Equal(new PlayRequest(id, mode), ActivationRequest.Parse(url));
 
@@ -124,20 +126,20 @@ public class ActivationRequestTests
     [InlineData(null)]
     [InlineData("")]
     [InlineData("https://play/elden-ring?mode=modded")]
-    [InlineData("626mod://play/elden-ring")]
-    [InlineData("626mod://play/elden-ring?mode=both")]
-    [InlineData("626mod://play/?mode=modded")]
-    [InlineData("626mod://launch/elden-ring?mode=modded")]
-    [InlineData("626mod://play/..%2F..%2Fwindows?mode=modded")]
-    [InlineData("626mod://play/../x?mode=modded")]
-    [InlineData("626mod://play/Elden Ring?mode=modded")]
-    [InlineData("626mod://play/C:\\x?mode=modded")]
-    [InlineData("626mod://play/elden-ring/extra?mode=modded")]
+    [InlineData("mod626://play/elden-ring")]
+    [InlineData("mod626://play/elden-ring?mode=both")]
+    [InlineData("mod626://play/?mode=modded")]
+    [InlineData("mod626://launch/elden-ring?mode=modded")]
+    [InlineData("mod626://play/..%2F..%2Fwindows?mode=modded")]
+    [InlineData("mod626://play/../x?mode=modded")]
+    [InlineData("mod626://play/Elden Ring?mode=modded")]
+    [InlineData("mod626://play/C:\\x?mode=modded")]
+    [InlineData("mod626://play/elden-ring/extra?mode=modded")]
     public void Anything_else_is_not_understood(string? url) => Assert.Null(ActivationRequest.Parse(url));
 
     [Fact]
     public void A_link_past_the_length_cap_is_not_understood()
-        => Assert.Null(ActivationRequest.Parse("626mod://play/" + new string('a', ActivationRequest.MaxLength) + "?mode=modded"));
+        => Assert.Null(ActivationRequest.Parse("mod626://play/" + new string('a', ActivationRequest.MaxLength) + "?mode=modded"));
 
     [Fact]
     public void A_Nexus_link_carries_its_ids_key_and_expiry()
@@ -163,14 +165,14 @@ public class ActivationRequestTests
     [Fact]
     public void The_url_is_found_in_an_argument_list_and_Velopack_arguments_are_ignored()
     {
-        Assert.Equal("626mod://play/a?mode=modded", ActivationRequest.UrlIn(["--veloapp-firstrun", "626mod://play/a?mode=modded"]));
+        Assert.Equal("mod626://play/a?mode=modded", ActivationRequest.UrlIn(["--veloapp-firstrun", "mod626://play/a?mode=modded"]));
         Assert.Null(ActivationRequest.UrlIn(["--veloapp-install", "1.0.0"]));
         Assert.Null(ActivationRequest.UrlIn([]));
     }
 
     [Theory]
-    [InlineData("\"C:\\626\\ModManager.App.exe\" \"626mod://play/a?mode=vanilla\"", "626mod://play/a?mode=vanilla")]
-    [InlineData("626mod://play/a?mode=vanilla", "626mod://play/a?mode=vanilla")]
+    [InlineData("\"C:\\626\\ModManager.App.exe\" \"mod626://play/a?mode=vanilla\"", "mod626://play/a?mode=vanilla")]
+    [InlineData("mod626://play/a?mode=vanilla", "mod626://play/a?mode=vanilla")]
     [InlineData("\"nxm://eldenring/mods/1/files/2?key=k&expires=3\"", "nxm://eldenring/mods/1/files/2?key=k&expires=3")]
     [InlineData("", null)]
     [InlineData(null, null)]
@@ -191,13 +193,13 @@ using System.Text.RegularExpressions;
 
 namespace ModManager.Core.Activation;
 
-/// <summary>A request that arrived from outside 626 as a URL: a desktop icon's <c>626mod:</c> link or a Nexus
+/// <summary>A request that arrived from outside 626 as a URL: a desktop icon's <c>mod626:</c> link or a Nexus
 /// <c>nxm:</c> link (spec 2026-12-29-outside-activation-design, section 1). Pure. Nothing in a URL is ever used as a
 /// path: a game id is a registry lookup key, and a Nexus domain is matched against the registered games.</summary>
 public abstract record ActivationRequest
 {
     public const int MaxLength = 2048;
-    public const string AppScheme = "626mod"; // not-prose: a URL scheme
+    public const string AppScheme = "mod626"; // not-prose: a URL scheme
     public const string NexusScheme = "nxm"; // not-prose: a URL scheme
 
     // A registry id: what Slugify and UniqueId produce, plus '.' and '_' for older entries. Never a path separator.
@@ -269,7 +271,7 @@ public abstract record ActivationRequest
     private static bool PositiveLong(string? s, out long value)
         => long.TryParse(s, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out value) && value > 0;
 
-    /// <summary>The first argument that is a 626mod: or nxm: URL. Velopack's own arguments never are.</summary>
+    /// <summary>The first argument that is a mod626: or nxm: URL. Velopack's own arguments never are.</summary>
     public static string? UrlIn(IEnumerable<string> args)
         => args.FirstOrDefault(a => IsOurScheme(a.Trim('"')))?.Trim('"');
 
@@ -308,16 +310,16 @@ public sealed record NexusDownloadRequest(string Domain, long ModId, long FileId
 - [ ] **Step 4: Run and watch it pass**
 
 Run: same filter. Expected: PASS, every case. If `Uri.TryCreate` rejects a case the tests expect to read (a host with
-digits first, `626mod` as a scheme), fix `Parse` without loosening the id rules, and say so in the report.
+digits first, `mod626` as a scheme), fix `Parse` without loosening the id rules, and say so in the report.
 
 - [ ] **Step 5: Run the Core fences**
 
 Run: `dotnet test tests/ModManager.Tests/ModManager.Tests.csproj --filter "FullyQualifiedName~CoreProseFence|FullyQualifiedName~CorePurity"`
 Expected: PASS. Every literal above is marked `// not-prose` or is a regex.
 
-- [ ] **Step 6: Commit** — `feat(activation): parse 626mod: and nxm: links`
+- [ ] **Step 6: Commit** — `feat(activation): parse mod626: and nxm: links`
 
-### Task 2: `626mod:` registration on the Velopack build
+### Task 2: `mod626:` registration on the Velopack build
 
 **Files:**
 - Create: `src/ModManager.Core/Activation/ProtocolRegistration.cs`
@@ -341,7 +343,7 @@ public class ProtocolRegistrationTests
 {
     [Fact]
     public void The_key_lives_under_the_current_users_classes()
-        => Assert.Equal(@"Software\Classes\626mod", ProtocolRegistration.KeyPath("626mod"));
+        => Assert.Equal(@"Software\Classes\mod626", ProtocolRegistration.KeyPath("mod626"));
 
     [Fact]
     public void The_command_quotes_the_exe_and_passes_the_url_as_one_argument()
@@ -467,9 +469,9 @@ These are the Velopack 0.0.x builder names. If 0.0.1298 names them differently, 
 `if (ProtocolRegistrar.Applies) ProtocolRegistrar.EnsureRegistered(ActivationRequest.AppScheme);`. It writes only
 when the command is missing or different, so a moved install repairs itself.
 
-- [ ] **Step 7: Build the App, run the suite, commit** — `feat(activation): register 626mod: on the Velopack build`
+- [ ] **Step 7: Build the App, run the suite, commit** — `feat(activation): register mod626: on the Velopack build`
 
-### Task 3: `626mod:` in the Store manifest
+### Task 3: `mod626:` in the Store manifest
 
 **Files:**
 - Modify: `src/ModManager.App/Package.appxmanifest`
@@ -492,11 +494,11 @@ public class StoreManifestProtocolTests
     }
 
     [Fact]
-    public void The_Store_build_declares_626mod_and_passes_the_url_as_the_argument()
+    public void The_Store_build_declares_mod626_and_passes_the_url_as_the_argument()
     {
         var doc = XDocument.Load(Path.Combine(RepoRoot(), "src", "ModManager.App", "Package.appxmanifest"));
         var protocols = doc.Descendants().Where(e => e.Name.LocalName == "Protocol").ToList();
-        var ours = Assert.Single(protocols, p => (string?)p.Attribute("Name") == "626mod");
+        var ours = Assert.Single(protocols, p => (string?)p.Attribute("Name") == "mod626");
         Assert.Equal("%1", (string?)ours.Attribute("Parameters"));
         Assert.Equal("http://schemas.microsoft.com/appx/manifest/uap/windows10/10", ours.Name.NamespaceName);
     }
@@ -513,7 +515,7 @@ Use the repo-root finder `ShippedLanguagesAgreeTests` already uses, if it is sha
 ```xml
       <Extensions>
         <uap10:Extension Category="windows.protocol">
-          <uap10:Protocol Name="626mod" Parameters="%1" />
+          <uap10:Protocol Name="mod626" Parameters="%1" />
         </uap10:Extension>
       </Extensions>
 ```
@@ -525,7 +527,7 @@ one protocol, and why. `nxm` is not declared here; slice 4 adds it.
 `dotnet build src/ModManager.App/ModManager.App.csproj -c Store -p:Platform=x64 -p:Version=0.32.0` (the
 configuration `docs/RELEASE.md` names for the Store package; use the exact command there). Expected: success.
 
-- [ ] **Step 5: Commit** — `feat(activation): the Store build declares 626mod:`
+- [ ] **Step 5: Commit** — `feat(activation): the Store build declares mod626:`
 
 ### Task 4: hand every activation to the running 626
 
@@ -602,8 +604,8 @@ Add to `App`: `public static string? PendingActivationUrl { get; set; }` and
 visible; that is expected for this task.
 
 - [ ] **Step 4: Live check, both tray settings.** Close 626. Build Debug x64. Back up `app-settings.json`.
-1. Close-to-tray off: start the Debug exe. Start it again with `"626mod://play/x?mode=modded"` as its argument
-   (`Start-Process <exe> -ArgumentList '"626mod://play/x?mode=modded"'`). Expected: the second process exits within 10
+1. Close-to-tray off: start the Debug exe. Start it again with `"mod626://play/x?mode=modded"` as its argument
+   (`Start-Process <exe> -ArgumentList '"mod626://play/x?mode=modded"'`). Expected: the second process exits within 10
    s (`Get-Process ModManager.App` shows one), and the first window stays as it was.
 2. Start it a third time with no argument. Expected: a second window opens, as today.
 3. Close-to-tray on: close both, start once, hide to tray, start again with no argument. Expected: the tray window
@@ -847,19 +849,19 @@ public class DesktopIconTests : IDisposable
     public void The_url_is_the_play_link_the_parser_reads_back()
     {
         var url = DesktopIcon.Url("elden-ring", LaunchMode.Vanilla);
-        Assert.Equal("626mod://play/elden-ring?mode=vanilla", url);
+        Assert.Equal("mod626://play/elden-ring?mode=vanilla", url);
         Assert.Equal(new PlayRequest("elden-ring", LaunchMode.Vanilla), ActivationRequest.Parse(url));
     }
 
     [Fact]
     public void The_file_text_is_an_internet_shortcut_with_the_games_icon()
         => Assert.Equal(
-            "[InternetShortcut]\r\nURL=626mod://play/elden-ring?mode=modded\r\nIconFile=C:\\Games\\ELDEN RING\\eldenring.exe\r\nIconIndex=0\r\n",
+            "[InternetShortcut]\r\nURL=mod626://play/elden-ring?mode=modded\r\nIconFile=C:\\Games\\ELDEN RING\\eldenring.exe\r\nIconIndex=0\r\n",
             DesktopIcon.FileText("elden-ring", LaunchMode.Modded, @"C:\Games\ELDEN RING\eldenring.exe"));
 
     [Fact]
     public void With_no_icon_file_the_lines_are_left_out()
-        => Assert.Equal("[InternetShortcut]\r\nURL=626mod://play/g?mode=modded\r\n", DesktopIcon.FileText("g", LaunchMode.Modded, null));
+        => Assert.Equal("[InternetShortcut]\r\nURL=mod626://play/g?mode=modded\r\n", DesktopIcon.FileText("g", LaunchMode.Modded, null));
 
     [Theory]
     [InlineData("ELDEN RING (modded)", "ELDEN RING (modded).url")]
@@ -903,7 +905,7 @@ using System.Text;
 
 namespace ModManager.Core.Activation;
 
-/// <summary>A desktop icon is a .url Internet Shortcut that opens a 626mod: play link (spec section 2). It carries no
+/// <summary>A desktop icon is a .url Internet Shortcut that opens a mod626: play link (spec section 2). It carries no
 /// exe path of 626's, so it survives Store updates; its icon is the game's own executable.</summary>
 public static class DesktopIcon
 {
@@ -1183,7 +1185,7 @@ process. The router's `ShowForRequest()` brings a hidden or tray window forward 
 3 and fence 8 red for the new keys (Task 10).
 
 - [ ] **Step 7: Live check** (the full matrix is Task 11). With the fixture game from Task 11 registered, run
-`Start-Process "<Debug exe>" -ArgumentList '"626mod://play/<fixture>?mode=vanilla"'` with 626 closed. Expected: no
+`Start-Process "<Debug exe>" -ArgumentList '"mod626://play/<fixture>?mode=vanilla"'` with 626 closed. Expected: no
 window, the fixture exe starts, the stash file appears, and `ModManager.App` exits within the verifier's watch (about
 51 s). Record it.
 
@@ -1247,7 +1249,7 @@ through `SetStatus`, `language-switch.md`).
 - [ ] **Step 6: Live check.** Clean `obj`/`bin`, build, open the fixture game, Launch menu, Make desktop icons. Walk
 the ids with UIA. Make both icons into a **scratch folder**: for this check, give the dialog a Debug-only override
 (`MMB_DESKTOP_DIR`) read in `#if DEBUG`, so the real Desktop is not touched. Double-click the written `.url` from
-Explorer with `626mod:` registered to the Debug exe (Task 11's helper). Expected: the fixture starts in that mode.
+Explorer with `mod626:` registered to the Debug exe (Task 11's helper). Expected: the fixture starts in that mode.
 
 - [ ] **Step 7: Commit** — `feat(icons): make desktop icons from the Launch menu`
 
@@ -1273,12 +1275,12 @@ all green, fences 3 to 9 included.
 **Files:** create `scripts/smoke-desktop-icons.ps1`; modify `docs/smoke-tests/pending.md`.
 
 - [ ] **Step 1: The script.** It refuses to run while `ModManager.App` runs. It backs up `games.json`,
-`app-settings.json` and `HKCU\Software\Classes\626mod` (if present), and restores all three in a `finally`. It:
+`app-settings.json` and `HKCU\Software\Classes\mod626` (if present), and restores all three in a `finally`. It:
 1. Builds a fixture game with the loader fixture in `scripts/smoke-run.ps1` (a fake exe that sleeps 60 s, one mod),
    registers it through the agent tool or a `games.json` edit the way `smoke-run.ps1` does, and records the previous
    `activeGameId`.
-2. Points `626mod` at the Debug exe under HKCU (`ProtocolRegistration.Command`).
-3. Runs the matrix below with `Start-Process "626mod://play/<fixture>?mode=<m>"`, asserting through the stash file,
+2. Points `mod626` at the Debug exe under HKCU (`ProtocolRegistration.Command`).
+3. Runs the matrix below with `Start-Process "mod626://play/<fixture>?mode=<m>"`, asserting through the stash file,
    `Get-Process`, the UIA tree (`ActivationNotice`, `Test-ModalOpen`) and `app-errors.log`.
 4. Stops the fixture exe it started (only that process id), and restores everything.
 
@@ -1291,12 +1293,12 @@ all green, fences 3 to 9 included.
 | Warm, close-to-tray off | The open 626 runs it; no second process; no window comes forward. |
 | Warm, close-to-tray on, hidden in tray | Same, from the tray. |
 | Ban-risk fixture, not acknowledged (set its risk through a test feed or a fixture known to the catalog) | Window opens to the game view with the gate showing. Cancel. Nothing moved. |
-| A hostile link (`626mod://play/..%2F..?mode=modded`) | Window with `Activation_UnreadableLink`. Nothing moved. |
+| A hostile link (`mod626://play/..%2F..?mode=modded`) | Window with `Activation_UnreadableLink`. Nothing moved. |
 
 - [ ] **Step 2: Velopack round trip** (manual, written in `pending.md`): install a locally packed Velopack build
 (`scripts/build-velopack-release.ps1 -Version 0.32.1-test`) into a Windows Sandbox or a test account, check
-`HKCU\Software\Classes\626mod` points at `current\ModManager.App.exe`, uninstall, and check the key is gone.
-- [ ] **Step 3: Store build** (manual, in `pending.md`): sideload the Store package, run `start 626mod://play/<id>?mode=modded`,
+`HKCU\Software\Classes\mod626` points at `current\ModManager.App.exe`, uninstall, and check the key is gone.
+- [ ] **Step 3: Store build** (manual, in `pending.md`): sideload the Store package, run `start mod626://play/<id>?mode=modded`,
 and confirm the activation arrives (argv shape) and the HKCU hive is untouched.
 - [ ] **Step 4:** Run the script. Record results in `pending.md` with the date. Record which ids were walked live in
 `automation-ids.md`.
@@ -1306,7 +1308,7 @@ and confirm the activation arrives (argv shape) and the HKCU hive is untouched.
 
 - [ ] Update `docs/roadmap.md` (Now 1: slices 1 and 2 shipped, pending release), `README.md` / `GETTING-STARTED.md`
 (one short section: desktop icons), and the release's Store certification note (`docs/store-listing-<version>.md`):
-the manifest's first protocol, what `626mod:` carries (a game id and a mode), what it does not (no paths, no files,
+the manifest's first protocol, what `mod626:` carries (a game id and a mode), what it does not (no paths, no files,
 nothing from the web), and that it is user-created only. RoRoRo's 1.24 note is the model.
 - [ ] Commit — `docs: desktop icons`
 
