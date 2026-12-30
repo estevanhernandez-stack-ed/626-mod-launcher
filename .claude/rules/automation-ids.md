@@ -381,3 +381,11 @@ picker), and the items built in code, `SettingsLanguageItem.follow-windows` and 
 626 no longer manages, a link it cannot read, or a game that is running. Built in code (`MainWindow.ShowNoticeAsync`), so
 the id is set in code. Its button is the dialog's own close button (`Main_Ok`), which this repo gives no id. Not walked on
 a live tree yet.
+
+Added with the desktop icons dialog: the Launch menu item `LaunchMenuMakeDesktopIcons` (built in `MainWindow.OnLaunchMenuOpening`,
+shown only for a game with a mod lane and a registry-shaped id), then `DesktopIconsDialog` on the intro `TextBlock`,
+`DesktopIconsModdedName` and `DesktopIconsVanillaName` (the file each icon gets, the second shown only while the box is
+ticked), `DesktopIconsVanilla` (the checkbox, collapsed when the game has no vanilla target), `DesktopIconsReplaceWarning`
+(shown only when a target file exists), and the in-content buttons `DesktopIconsMake` and `DesktopIconsCancel`. Walked live
+2026-12-29 on the active game (ACE COMBAT 8): every id above except `DesktopIconsReplaceWarning`, which needs a file already
+on the desktop. A Debug build reads `MMB_DESKTOP_DIR` as the folder to write into, so a check never touches the real Desktop.

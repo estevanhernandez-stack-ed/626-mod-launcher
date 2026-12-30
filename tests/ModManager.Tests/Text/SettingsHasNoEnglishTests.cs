@@ -23,6 +23,7 @@ public class SettingsHasNoEnglishTests
     [
         ["SettingsDialog", 0],
         ["CharacterEditDialog", 0],
+        ["DesktopIconsDialog", 0],
         ["DiscoveryReviewDialog", 0],
         ["Frameworks/FrameworkInstallDialog", 0],
         ["Frameworks/FrameworkUnrecognizedNudgeDialog", 0],

@@ -12,9 +12,12 @@ public static class DesktopIcon
     // The same shape ActivationRequest accepts for a game id. A value outside it would break the URL, so it is refused.
     private static readonly Regex GameId = new("^[a-z0-9][a-z0-9._-]{0,99}\\z", RegexOptions.CultureInvariant); // not-prose: a regex
 
+    /// <summary>Whether <see cref="Url"/> accepts this id. The menu asks it first, so it never offers an icon that throws.</summary>
+    public static bool IsGameId(string gameId) => GameId.IsMatch(gameId);
+
     public static string Url(string gameId, LaunchMode mode)
     {
-        if (!GameId.IsMatch(gameId)) throw new ArgumentException("Not a registry game id.", nameof(gameId)); // not-prose: a programmer-error guard
+        if (!IsGameId(gameId)) throw new ArgumentException("Not a registry game id.", nameof(gameId)); // not-prose: a programmer-error guard
         return ActivationRequest.AppScheme + "://play/" + gameId + "?mode=" + (mode == LaunchMode.Vanilla ? "vanilla" : "modded"); // not-prose: a URL
     }
 

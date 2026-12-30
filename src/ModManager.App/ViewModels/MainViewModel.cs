@@ -767,6 +767,14 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     /// themselves.</summary>
     public bool HasNoModLane => _ctx is not null && ModListing.HasNoModLane(_ctx);
 
+    /// <summary>What the desktop-icons dialog needs for the active game: its context, and whether a Vanilla icon makes
+    /// sense (a vanilla Play target exists). Null when there is no active game or its id is outside the registry shape,
+    /// so the menu never offers an icon that cannot be made.</summary>
+    public (GameContext Ctx, bool HasVanillaTarget)? DesktopIconSource()
+        => _ctx is { } c && DesktopIcon.IsGameId(c.Game.Id)
+            ? (c, LaunchTargetPicker.Pick(c.Game, LaunchMode.Vanilla, _direct.SeamlessFullyInstalled(c.Game)) is not null)
+            : null;
+
     public Visibility GameVisibility => HasGame ? Visibility.Visible : Visibility.Collapsed;
     // EmptyVisibility (HasGame ? Collapsed : Visible) lived here and drove a TextBlock hard-coded to
     // "No game registered yet". A registered game with zero mods fell straight through it and rendered

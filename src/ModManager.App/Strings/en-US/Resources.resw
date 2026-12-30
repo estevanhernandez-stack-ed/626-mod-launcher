@@ -3734,4 +3734,43 @@
   <data name="TrayIcon_Quit" xml:space="preserve">
     <value>Quit</value>
   </data>
+  <data name="DesktopIconsCancel.Content" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="DesktopIconsIntro.Text" xml:space="preserve">
+    <value>Each icon puts the game in that state and starts it, without opening 626. 626 shows itself only when it needs you.</value>
+  </data>
+  <data name="DesktopIconsMake.Content" xml:space="preserve">
+    <value>Make icons</value>
+  </data>
+  <data name="DesktopIconsTitle.Text" xml:space="preserve">
+    <value>Make desktop icons</value>
+  </data>
+  <data name="DesktopIconsVanilla.Content" xml:space="preserve">
+    <value>Also make a Vanilla icon</value>
+  </data>
+  <data name="DesktopIcons_Failed" xml:space="preserve">
+    <value>Couldn't make the desktop icon: {0}</value>
+  </data>
+  <data name="DesktopIcons_Made_one" xml:space="preserve">
+    <value>Made {0} desktop icon.</value>
+  </data>
+  <data name="DesktopIcons_Made_other" xml:space="preserve">
+    <value>Made {0} desktop icons.</value>
+  </data>
+  <data name="DesktopIcons_ModdedLabel" xml:space="preserve">
+    <value>{0} (modded)</value>
+  </data>
+  <data name="DesktopIcons_Replaces" xml:space="preserve">
+    <value>A file with this name is already on your desktop. Making the icon replaces it.</value>
+  </data>
+  <data name="DesktopIcons_VanillaLabel" xml:space="preserve">
+    <value>{0} (vanilla)</value>
+  </data>
+  <data name="DesktopIcons_WillWrite" xml:space="preserve">
+    <value>On your desktop: {0}</value>
+  </data>
+  <data name="Main_MakeDesktopIcons" xml:space="preserve">
+    <value>Make desktop icons…</value>
+  </data>
 </root>

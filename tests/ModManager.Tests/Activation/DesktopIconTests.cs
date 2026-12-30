@@ -63,6 +63,21 @@ public class DesktopIconTests : IDisposable
     public void A_game_id_outside_the_registry_shape_is_refused(string gameId)
         => Assert.Throws<ArgumentException>(() => DesktopIcon.Url(gameId, LaunchMode.Modded));
 
+    [Theory]
+    [InlineData("elden-ring", true)]
+    [InlineData("a.b_c-1", true)]
+    [InlineData("Elden", false)]
+    [InlineData("a b", false)]
+    [InlineData("../evil", false)]
+    [InlineData("", false)]
+    [InlineData("a\n", false)]
+    public void IsGameId_agrees_with_what_Url_accepts(string gameId, bool expected)
+    {
+        Assert.Equal(expected, DesktopIcon.IsGameId(gameId));
+        if (expected) Assert.NotNull(DesktopIcon.Url(gameId, LaunchMode.Modded));
+        else Assert.Throws<ArgumentException>(() => DesktopIcon.Url(gameId, LaunchMode.Modded));
+    }
+
     [Fact]
     public void A_long_name_does_not_leave_a_lone_surrogate()
     {

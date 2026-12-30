@@ -1602,6 +1602,15 @@ public sealed partial class MainWindow : Window
                 menu.Items.Add(back);
             }
         }
+        // Desktop icons start the game in a mode from outside 626. Only for a game with a mod lane and a registry-shaped id,
+        // so the menu never offers an icon that cannot be made.
+        if (!ViewModel.HasNoModLane && ViewModel.DesktopIconSource() is not null)
+        {
+            var icons = new MenuFlyoutItem { Text = Loc.Get("Main_MakeDesktopIcons") };
+            Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(icons, "LaunchMenuMakeDesktopIcons"); // not-prose: automation id
+            icons.Click += OnMakeDesktopIcons;
+            menu.Items.Add(icons);
+        }
         // Only a separator when there's something above it to separate from — a no-mod-lane game
         // that omitted the vanilla/modded item above starts the menu with its per-target list instead.
         if (menu.Items.Count > 0 && ViewModel.LaunchTargets.Count > 0)
@@ -1619,6 +1628,19 @@ public sealed partial class MainWindow : Window
         }
         if (ViewModel.LaunchTargets.Count == 0 && menu.Items.Count == 0)
             menu.Items.Add(new MenuFlyoutItem { Text = Loc.Get("Main_NoLaunchOptions"), IsEnabled = false });
+    }
+
+    private async void OnMakeDesktopIcons(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.DesktopIconSource() is not { } source) return;
+        var dialog = new DesktopIconsDialog(source.Ctx, source.HasVanillaTarget) { XamlRoot = await ShownRootAsync() };
+        await dialog.ShowAsync();
+        if (dialog.Error is { } error) ViewModel.ShowFixedStatus(Loc.Format("DesktopIcons_Failed", error)); // fixed: the reason is a sentence ErrorRemedy composed
+        else if (dialog.Made > 0)
+        {
+            var made = dialog.Made;
+            ViewModel.SetStatus(() => Loc.Plural("DesktopIcons_Made", made));
+        }
     }
 
     private async void OnPlayVanilla(object sender, RoutedEventArgs e)
