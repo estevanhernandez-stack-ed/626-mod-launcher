@@ -531,15 +531,21 @@ public sealed partial class MainWindow : Window
     internal async Task LoadHiddenAsync()
     {
         _loaded = true;
-        var moveNote = await RecoverInterruptedMovesAsync();
-        if (moveNote is not null)
+        // Whatever happens here, a request that is waiting on the first load (a second click on an icon while this start
+        // was loading) goes on: it would otherwise read a view-model that is busy with this load and be refused.
+        try
         {
-            ShowForRequest();
-            if (await WaitForXamlRootAsync()) await ShowInterruptedMoveNoteAsync(moveNote);
+            var moveNote = await RecoverInterruptedMovesAsync();
+            if (moveNote is not null)
+            {
+                ShowForRequest();
+                if (await WaitForXamlRootAsync()) await ShowInterruptedMoveNoteAsync(moveNote);
+            }
+            await ViewModel.LoadAsync();
+            ShowLibrary();
+            HookRegistryChanged();
         }
-        await ViewModel.LoadAsync();
-        ShowLibrary();
-        HookRegistryChanged();
+        finally { _firstLoadDone.TrySetResult(); }
     }
 
     /// <summary>Show a sentence to the person: shows the window first, and never opens a dialog on a hidden one. When

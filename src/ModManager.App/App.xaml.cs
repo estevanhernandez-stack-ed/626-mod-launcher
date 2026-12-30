@@ -345,7 +345,14 @@ public partial class App : Application
     /// <summary>A link reached the running 626. It never exits the process.</summary>
     private static async Task RunWarmAsync(string url)
     {
-        try { await NewRouter().RunAsync(url); }
+        try
+        {
+            // A link that arrives while this 626 is still on its first load (a second click on an icon, a few hundred
+            // milliseconds after the first) waits for it: the load holds the view-model busy, and the router would
+            // refuse the request with a notice whose open dialog then holds up the first request too.
+            if (MainWindow is global::ModManager.App.MainWindow starting) await starting.FirstLoadDone;
+            await NewRouter().RunAsync(url);
+        }
         catch (Exception e) { AppDiagnostics.Log("activation", e); } // not-prose: log category
     }
 
