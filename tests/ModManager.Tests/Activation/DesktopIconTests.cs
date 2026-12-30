@@ -34,12 +34,56 @@ public class DesktopIconTests : IDisposable
     [InlineData("Ночь (с модами)", "Ночь (с модами).url")]
     [InlineData("  trailing dots... ", "trailing dots.url")]
     [InlineData("CON", "CON game.url")]
+    [InlineData("NUL.beta", "NUL.beta game.url")]
     public void The_file_name_keeps_only_what_Windows_allows(string label, string expected)
         => Assert.Equal(expected, DesktopIcon.FileName(label));
 
     [Fact]
     public void A_very_long_name_is_cut_to_a_safe_length()
         => Assert.True(DesktopIcon.FileName(new string('a', 400)).Length <= 120);
+
+    [Fact]
+    public void A_line_break_in_the_icon_path_leaves_the_icon_lines_out()
+    {
+        var text = DesktopIcon.FileText("g", LaunchMode.Modded, "C:\\a.exe\r\nURL=evil://x");
+        Assert.Equal("[InternetShortcut]\r\nURL=mod626://play/g?mode=modded\r\n", text);
+    }
+
+    [Fact]
+    public void A_NUL_in_the_icon_path_leaves_the_icon_lines_out()
+        => Assert.Equal(
+            "[InternetShortcut]\r\nURL=mod626://play/g?mode=modded\r\n",
+            DesktopIcon.FileText("g", LaunchMode.Modded, "C:\\a\0.exe"));
+
+    [Theory]
+    [InlineData("../evil")]
+    [InlineData("Elden")]
+    [InlineData("a b")]
+    [InlineData("")]
+    public void A_game_id_outside_the_registry_shape_is_refused(string gameId)
+        => Assert.Throws<ArgumentException>(() => DesktopIcon.Url(gameId, LaunchMode.Modded));
+
+    [Fact]
+    public void A_long_name_does_not_leave_a_lone_surrogate()
+    {
+        var name = DesktopIcon.FileName(new string('a', 115) + "\U0001F600");
+        Assert.DoesNotContain(name, c => char.IsSurrogate(c));
+        Assert.True(name.Length <= 120);
+    }
+
+    [Fact]
+    public void A_failed_write_leaves_no_temp_file_behind()
+    {
+        var target = Path.Combine(_dir, "g.url");
+        File.WriteAllText(target, "old");
+        using (new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.None))
+        {
+            // Windows reports a locked target as UnauthorizedAccessException from Move, and IOException elsewhere.
+            var ex = Record.Exception(() => DesktopIcon.Write(_dir, "g.url", "new text"));
+            Assert.True(ex is IOException or UnauthorizedAccessException, ex?.GetType().FullName);
+        }
+        Assert.DoesNotContain(Directory.GetFiles(_dir), f => f.Contains(".tmp-", StringComparison.Ordinal));
+    }
 
     [Fact]
     public void Write_replaces_an_existing_file_whole()
