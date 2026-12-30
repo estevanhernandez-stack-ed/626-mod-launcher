@@ -1,0 +1,60 @@
+using ModManager.Core;
+using ModManager.Core.Activation;
+
+namespace ModManager.Tests.Activation;
+
+public class DesktopIconTests : IDisposable
+{
+    private readonly string _dir = Path.Combine(Path.GetTempPath(), "626-icon-" + Guid.NewGuid().ToString("N"));
+    public DesktopIconTests() => Directory.CreateDirectory(_dir);
+    public void Dispose() { try { Directory.Delete(_dir, true); } catch { } }
+
+    [Fact]
+    public void The_url_is_the_play_link_the_parser_reads_back()
+    {
+        var url = DesktopIcon.Url("elden-ring", LaunchMode.Vanilla);
+        Assert.Equal("mod626://play/elden-ring?mode=vanilla", url);
+        Assert.Equal(new PlayRequest("elden-ring", LaunchMode.Vanilla), ActivationRequest.Parse(url));
+    }
+
+    [Fact]
+    public void The_file_text_is_an_internet_shortcut_with_the_games_icon()
+        => Assert.Equal(
+            "[InternetShortcut]\r\nURL=mod626://play/elden-ring?mode=modded\r\nIconFile=C:\\Games\\ELDEN RING\\eldenring.exe\r\nIconIndex=0\r\n",
+            DesktopIcon.FileText("elden-ring", LaunchMode.Modded, @"C:\Games\ELDEN RING\eldenring.exe"));
+
+    [Fact]
+    public void With_no_icon_file_the_lines_are_left_out()
+        => Assert.Equal("[InternetShortcut]\r\nURL=mod626://play/g?mode=modded\r\n", DesktopIcon.FileText("g", LaunchMode.Modded, null));
+
+    [Theory]
+    [InlineData("ELDEN RING (modded)", "ELDEN RING (modded).url")]
+    [InlineData("Baldur's Gate 3: Mods (vanilla)", "Baldur's Gate 3 Mods (vanilla).url")]
+    [InlineData("A/B\\C*D?\"E<F>G| (modded)", "ABCDEFG (modded).url")]
+    [InlineData("Ночь (с модами)", "Ночь (с модами).url")]
+    [InlineData("  trailing dots... ", "trailing dots.url")]
+    [InlineData("CON", "CON game.url")]
+    public void The_file_name_keeps_only_what_Windows_allows(string label, string expected)
+        => Assert.Equal(expected, DesktopIcon.FileName(label));
+
+    [Fact]
+    public void A_very_long_name_is_cut_to_a_safe_length()
+        => Assert.True(DesktopIcon.FileName(new string('a', 400)).Length <= 120);
+
+    [Fact]
+    public void Write_replaces_an_existing_file_whole()
+    {
+        File.WriteAllText(Path.Combine(_dir, "g.url"), "old");
+        DesktopIcon.Write(_dir, "g.url", "new text");
+        Assert.Equal("new text", File.ReadAllText(Path.Combine(_dir, "g.url")));
+        Assert.Single(Directory.GetFiles(_dir));
+    }
+
+    [Fact]
+    public void A_non_Latin_path_survives_the_round_trip()
+    {
+        var text = DesktopIcon.FileText("g", LaunchMode.Modded, @"C:\Игры\Ночь.exe");
+        DesktopIcon.Write(_dir, "g.url", text);
+        Assert.Equal(text, File.ReadAllText(Path.Combine(_dir, "g.url")));
+    }
+}
