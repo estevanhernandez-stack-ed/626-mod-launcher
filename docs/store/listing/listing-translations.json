@@ -7,8 +7,8 @@
     "ru",
     "zh-hans"
   ],
-  "sourceCommit": "cb49b4d9",
-  "generatedUtc": "2026-12-16T05:11:12+00:00",
+  "sourceCommit": "d1d5e1ed",
+  "generatedUtc": "2026-12-31T00:31:58+00:00",
   "sourceOfTruth": "docs/store/listing/listing-copy*.md - corrections are edits there, then re-run this script",
   "untranslatedTokens": [
     "626 Mod Launcher",
@@ -63,14 +63,14 @@
     },
     {
       "field": "whatsNew",
-      "en": "Version 0.32.0\n\n• 626 now speaks German, Russian and Simplified Chinese, as well as English. It starts in your Windows language. To pick another, open Settings and choose one: 626 switches straight away, no restart.\n\n• Dates and numbers follow your Windows region.\n\n• Every screen was measured in all four languages, so longer German words and Chinese text fit their buttons and rows.",
+      "en": "Version 0.33.0\n\n• Desktop icons. Open the arrow on a game's Play button and choose Make desktop icons. When you click an icon, 626 sets the game to modded or vanilla and starts it, with no window. 626 opens only when it needs you, for example for a ban-risk question or when the game is already running.\n\n• \"Play this\" in Launch options now starts ACE COMBAT 8 the same way the Play button does.\n\n• A theme named in Russian or Chinese no longer replaces the theme you saved before it.\n\n• If 626 cannot open in the language you picked, it now starts in your Windows language instead of stopping.",
       "translations": {
-        "de": "Version 0.32.0\n\n• 626 spricht jetzt neben Englisch auch Deutsch, Russisch und vereinfachtes Chinesisch. Die App startet in deiner Windows-Sprache. Für eine andere öffne die Einstellungen und wähle sie aus: 626 wechselt sofort, ohne Neustart.\n\n• Datum und Zahlen folgen deiner Windows-Region.\n\n• Jeder Bildschirm wurde in allen vier Sprachen vermessen, damit längere deutsche Wörter und chinesischer Text in ihre Schaltflächen und Zeilen passen.",
-        "ru": "Version 0.32.0\n\n• 626 теперь говорит не только на английском, но и на немецком, русском и упрощённом китайском. Приложение запускается на языке Windows. Чтобы выбрать другой, откройте «Настройки» и выберите язык: 626 переключится сразу, без перезапуска.\n\n• Даты и числа следуют региональным настройкам Windows.\n\n• Каждый экран проверен на всех четырёх языках, чтобы длинные немецкие слова и китайский текст помещались в кнопки и строки.",
-        "zh-hans": "Version 0.32.0\n\n• 626 现在除了英文，还支持德文、俄文和简体中文。它会以你的 Windows 语言启动。想换一种语言，打开“设置”选择即可：626 会立刻切换，无需重启。\n\n• 日期和数字会跟随你的 Windows 区域设置。\n\n• 每个界面都在四种语言下做过测量，让较长的德文单词和中文文字都能放进各自的按钮和行里。"
+        "de": "Version 0.33.0\n\n• Desktopsymbole. Öffne den Pfeil an der Schaltfläche „Spielen“ eines Spiels und wähle „Desktopsymbole erstellen“. Wenn du ein Symbol anklickst, stellt 626 das Spiel auf gemoddet oder Vanilla und startet es, ohne Fenster. 626 öffnet sich nur, wenn es dich braucht, zum Beispiel für eine Frage zum Bannrisiko oder wenn das Spiel schon läuft.\n\n• „Damit spielen“ in den Startoptionen startet ACE COMBAT 8 jetzt genauso wie die Schaltfläche „Spielen“.\n\n• Ein Design mit russischem oder chinesischem Namen ersetzt nicht mehr das Design, das du davor gespeichert hast.\n\n• Wenn sich 626 nicht in der gewählten Sprache öffnen lässt, startet es jetzt in deiner Windows-Sprache, statt anzuhalten.",
+        "ru": "Version 0.33.0\n\n• Ярлыки на рабочем столе. Откройте стрелку на кнопке «Играть» у игры и выберите «Создать ярлыки на рабочем столе». Когда вы щёлкаете ярлык, 626 переводит игру в режим с модами или в ваниллу и запускает её без окна. 626 открывается, только когда нужно ваше участие: например, чтобы спросить о риске бана или если игра уже запущена.\n\n• «Играть» в «Вариантах запуска» теперь запускает ACE COMBAT 8 так же, как кнопка «Играть».\n\n• Тема с русским или китайским названием больше не заменяет тему, сохранённую перед ней.\n\n• Если 626 не может открыться на выбранном языке, теперь он запускается на языке Windows, а не останавливается.",
+        "zh-hans": "Version 0.33.0\n\n• 桌面图标。打开游戏“开始游戏”按钮上的箭头，选择“制作桌面图标”。点击图标后，626 会把游戏切换为带模组或原版并直接启动，不显示窗口。只有需要你操作时 626 才会打开，例如询问封号风险，或游戏已经在运行时。\n\n• 启动选项中的“启动此项”现在会像“开始游戏”按钮一样启动 ACE COMBAT 8。\n\n• 用俄文或中文命名的主题不会再覆盖你之前保存的主题。\n\n• 如果 626 无法以你选择的语言打开，现在会改用你的 Windows 语言启动，而不会停止。"
       },
       "charCap": 1500,
-      "version": "0.32.0.0"
+      "version": "0.33.0.0"
     },
     {
       "field": "copyright",

@@ -86,16 +86,18 @@ Backs up every game's mods, saves and settings into one file, so a new PC or a W
 Reads a backup and says how much of it this machine can use, then puts back what you choose, per game and per part. Saves are snapshotted first.
 ```
 
-## What's new in this version (v0.32.0.0, ≤1500 chars)
+## What's new in this version (v0.33.0.0, ≤1500 chars)
 
 ```
-Version 0.32.0
+Version 0.33.0
 
-• 626 now speaks German, Russian and Simplified Chinese, as well as English. It starts in your Windows language. To pick another, open Settings and choose one: 626 switches straight away, no restart.
+• Desktop icons. Open the arrow on a game's Play button and choose Make desktop icons. When you click an icon, 626 sets the game to modded or vanilla and starts it, with no window. 626 opens only when it needs you, for example for a ban-risk question or when the game is already running.
 
-• Dates and numbers follow your Windows region.
+• "Play this" in Launch options now starts ACE COMBAT 8 the same way the Play button does.
 
-• Every screen was measured in all four languages, so longer German words and Chinese text fit their buttons and rows.
+• A theme named in Russian or Chinese no longer replaces the theme you saved before it.
+
+• If 626 cannot open in the language you picked, it now starts in your Windows language instead of stopping.
 ```
 
 ## Copyright (single line)

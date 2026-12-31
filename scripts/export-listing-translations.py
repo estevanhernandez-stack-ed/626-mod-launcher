@@ -27,7 +27,7 @@ LISTING = ROOT / "docs" / "store" / "listing"
 LANGUAGES = ["de", "ru", "zh-hans"]
 # The what's-new version the sheets carry. Step it with the sheets, every release: a stale
 # value here silently pairs one release's English with another's translations.
-WHATS_NEW_VERSION = "0.32.0.0"
+WHATS_NEW_VERSION = "0.33.0.0"
 
 # Product nouns that stay exactly as written in every language. Since 0.32.0 the app speaks each
 # listing's language, so a label the reader must click is written as that language's app shows it.
