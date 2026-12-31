@@ -167,15 +167,30 @@
                  a vertical StackPanel with the label on top and the button row below - the section
                  auto-sizes to MAX(label-width, button-row-width), so labels cannot drift out of
                  alignment with their cluster. Dividers sit between sections, bottom-anchored to
-                 align with the button row (not stretching up through the label area). -->
-            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="0"
+                 align with the button row (not stretching up through the label area).
+
+                 A WrapPanel, not a horizontal StackPanel: a StackPanel measures its children at infinite
+                 width, so in a narrower window (1440x753 measured, 2026-12-31) MANAGE ran past the edge and
+                 Refresh, Reorder, Profiles and Saves sat off screen with no way to reach them. Here a section
+                 that no longer fits starts a second line and the bar grows (row 1 is Auto). Each child gets
+                 its line's full height, so the bottom-anchored dividers and the spinner stay aligned. -->
+            <controls:WrapPanel Grid.Column="0" HorizontalSpacing="0" VerticalSpacing="6"
                         Visibility="{x:Bind ViewModel.NormalBarVisibility, Mode=OneWay}">
                 <!-- MODS: bulk toggle + intake. Find mods opens Nexus/CurseForge search in the browser
                      (discovery action — the user goes OUT to find mods, then comes back to drop or
-                     + Add them locally). -->
-                <StackPanel Orientation="Vertical" Spacing="2">
+                     + Add them locally).
+                     Each divider rides with the section to its left, so a wrapped line never starts with
+                     one. The buttons wrap too: at 1024 wide this row alone is wider than its share. MODS
+                     sits in a Grid, not a horizontal StackPanel, because a StackPanel would measure the
+                     button row at infinite width and it would never wrap. -->
+                <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Vertical" Spacing="2">
                     <TextBlock x:Uid="MainMODS" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
-                    <StackPanel Orientation="Horizontal" Spacing="6">
+                    <controls:WrapPanel HorizontalSpacing="6" VerticalSpacing="6">
                         <Button x:Uid="EnableAllButton" AutomationProperties.AutomationId="EnableAllButton" Command="{x:Bind ViewModel.AllOnCommand}" />
                         <Button x:Uid="DisableAllButton" AutomationProperties.AutomationId="DisableAllButton" Command="{x:Bind ViewModel.AllOffCommand}" />
                         <!-- The in-app storefront is a first-class action, not a menu entry: it is the primary
@@ -236,10 +251,12 @@
                         <TextBox x:Uid="ModFilterBox" AutomationProperties.AutomationId="ModFilterBox" x:Name="ModFilterBox" Width="170"
                                  Text="{x:Bind ViewModel.ModFilterText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                  VerticalAlignment="Center" />
-                    </StackPanel>
+                    </controls:WrapPanel>
                 </StackPanel>
-                <shapes:Rectangle Width="1" Height="32" Fill="{StaticResource ThemeBorder}"
+                <shapes:Rectangle Grid.Column="1" Width="1" Height="32" Fill="{StaticResource ThemeBorder}"
                                   VerticalAlignment="Bottom" Margin="10,0,10,0" />
+                </Grid>
+                <StackPanel Orientation="Horizontal">
                 <!-- SHOW: All / MP / SP (segmented). Was headed LOADOUT, which stopped being true in wave 6
                      when these became a filter - they change what is listed and move no files. A heading
                      reading LOADOUT over a view control tells the same lie the control used to. -->
@@ -279,7 +296,9 @@
                 </StackPanel>
                 <shapes:Rectangle Width="1" Height="32" Fill="{StaticResource ThemeBorder}"
                                   VerticalAlignment="Bottom" Margin="10,0,10,0" />
-                <!-- LIBRARY: rescan + reorder + saved-state surfaces -->
+                </StackPanel>
+                <!-- LIBRARY: rescan + reorder + saved-state surfaces. The spinner and Stop ride with it. -->
+                <StackPanel Orientation="Horizontal">
                 <StackPanel Orientation="Vertical" Spacing="2">
                     <TextBlock x:Uid="MainMANAGE" Foreground="{StaticResource ThemeInkSoft}" FontSize="{StaticResource TagFontSize}" FontFamily="{StaticResource StencilFontFamily}" FontStretch="Condensed" FontWeight="SemiBold" CharacterSpacing="80" />
                     <StackPanel Orientation="Horizontal" Spacing="6">
@@ -296,7 +315,8 @@
                 <Button x:Uid="StopButton" AutomationProperties.AutomationId="StopButton" Click="OnCancelLongOperation"
                         Visibility="{x:Bind ViewModel.CancelVisibility, Mode=OneWay}"
                         VerticalAlignment="Bottom" Margin="8,0,0,2" Padding="10,2" />
-            </StackPanel>
+                </StackPanel>
+            </controls:WrapPanel>
 
             <!-- Load-order mode: reorder controls replace the normal bar -->
             <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
