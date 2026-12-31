@@ -1,0 +1,9 @@
+Version 0.33.0
+
+• Desktop icons. Open the arrow on a game's Play button and choose Make desktop icons. When you click an icon, 626 sets the game to modded or vanilla and starts it, with no window. 626 opens only when it needs you, for example for a ban-risk question or when the game is already running.
+
+• "Play this" in Launch options now starts ACE COMBAT 8 the same way the Play button does.
+
+• A theme named in Russian or Chinese no longer replaces the theme you saved before it.
+
+• If 626 cannot open in the language you picked, it now starts in your Windows language instead of stopping.

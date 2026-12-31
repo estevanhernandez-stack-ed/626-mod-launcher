@@ -1,26 +1,33 @@
-# Microsoft Store submission: 0.33.0.0 (desktop icons). DRAFT
+# Microsoft Store submission: 0.33.0.0 (desktop icons)
 
-> **Draft.** Este commits and submits the Store release himself. Nothing here is verified against a built package yet.
-> Fill the package block after `-c Store -p:Version=0.33.0.0`, and read identity, version, capability and the manifest
-> extension out of the bundle.
+> **Este commits and submits the Store release himself.**
 >
-> **A one-feature release.** The Store is on 0.32.0.0. This submission carries 0.33.0: desktop icons that start a game
-> modded or vanilla, with no 626 window unless 626 needs the person.
+> **A desktop-icons release.** The Store is on 0.32.0.0. This submission carries 0.33.0: desktop icons that start a
+> game modded or vanilla, with no 626 window unless 626 needs the person (PR #519). It also carries three fixes: "Play
+> this" starts ACE COMBAT 8 correctly (PR #514), a theme named in Russian or Chinese no longer overwrites another, and
+> a saved language that cannot open no longer stops 626 at start (PR #516). YamlDotNet is 18.1.2 for
+> GHSA-r5w3-c3gf-w53h.
+>
 > - **One new manifest extension:** `uap10:Protocol Name="mod626"`. It is the manifest's first protocol.
 > - No new capability, no new endpoint and no new data. Nothing new about anti-cheat.
 >
-> **Package to upload:** to be built from `feat/outside-activation` once merged.
+> **Package to upload:** built 2026-12-30 from `chore/release-0.33.0` (master `d1d5e1ed` plus the version bump), with
+> `-c Store -p:Platform=x64 -p:Version=0.33.0.0`. Identity, version, capability and the protocol were read out of the
+> bundle's inner `AppxManifest.xml`.
 >
 > ```text
 > File      : src/ModManager.App/AppPackages/ModManager.App_0.33.0.0_Store_Test/
 >             ModManager.App_0.33.0.0_x64_Store.msixbundle
-> Size      : TBD
-> SHA-256   : TBD
-> Version   : 0.33.0.0            (application x64)
-> Languages : en-US, de-DE, ru-RU, zh-Hans (scripts/check-store-languages.ps1, against the bundle)
-> Seal      : TBD (plugin loader + EAC-disable absent; Nexus compiled in)
-> Tests     : TBD
+> Size      : 120.2 MB (126,026,378 bytes)
+> SHA-256   : 8F8AB2F6825D23522C7B8ACF25411B0575F8B56E120A256B0F480CAC8ABE49C4
+> Identity  : 626LabsLLC.626ModLauncher, Version 0.33.0.0, x64
+> Manifest  : one uap10:Protocol, mod626 (Parameters "%1"); rescap runFullTrust only
+> Languages : en-US, de-DE, ru-RU, zh-Hans (scripts/check-store-languages.ps1 OK against the bundle)
+> Seal      : OK - plugin loader + EAC-disable absent (app and agent tool); Nexus compiled in
+> Tests     : 7764 passing, 2 skipped (Core, Release)
 > ```
+>
+> **Size:** 120.2 MB, the same as 0.32.0.0. Re-read the identity and hash after any rebuild.
 
 ## What to check in the manifest
 
@@ -38,13 +45,10 @@
 
 ## What's new in this version
 
-Draft (add `store/whats-new-0.33.0.txt` and the translations when the text is approved):
-
-```text
-Version 0.33.0
-
-• Desktop icons. Open the arrow on a game's Play button and choose Make desktop icons. Click an icon and 626 puts the game in Modded or Vanilla and starts it, with no window. 626 opens only when it needs you, such as a ban-risk question or a game that is already running.
-```
+Paste [`store/whats-new-0.33.0.txt`](store/whats-new-0.33.0.txt) (594 characters). The translated What's new for de,
+ru and zh-hans is in `store/listing/`. Run the translation gate on the three new `whatsNew` pairs before the listing
+apply: `listing-translations.json` is regenerated for 0.33.0.0, and the other 18 pairs are unchanged and already
+approved.
 
 ## Short description, description, product features
 
@@ -52,8 +56,8 @@ Unchanged from 0.32.0.
 
 ## Certification notes
 
-Paste the block between the fences. Save it as `store/reviewer-letter-0.33.0.0.md` with the package block above when
-the build is verified.
+Paste the letter block of [`store/reviewer-letter-0.33.0.0.md`](store/reviewer-letter-0.33.0.0.md). The same letter
+is below.
 
 ```text
 Hello reviewer,
@@ -108,6 +112,21 @@ manifest, so this letter starts there.
    10.0.17763.0. On a Windows build older than the one uap10 needs,
    the scheme does not register and desktop icons do nothing. The
    rest of the app works as before.
+
+5. OTHER CHANGES IN THIS UPDATE.
+
+   Three bug fixes and one library update. None of them changes
+   what the app can reach or do.
+   - A launch option the user picks from the Launch options list
+     now carries the same environment settings as the default
+     launch, so one game that needed them starts correctly.
+   - A theme named in Russian or Chinese no longer overwrites
+     another saved theme.
+   - If the language the user chose cannot open its window, the
+     app falls back to the Windows language instead of failing
+     to start.
+   - The YAML parsing library is updated to 18.1.2 for a published
+     security advisory (GHSA-r5w3-c3gf-w53h).
 
 ANTI-CHEAT
 

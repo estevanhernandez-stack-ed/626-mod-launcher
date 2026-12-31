@@ -81,16 +81,18 @@ Sichert die Mods, Spielstände und Einstellungen jedes Spiels in einer Datei, da
 Liest eine Sicherung und sagt, wie viel davon dieser Rechner nutzen kann, und spielt dann zurück, was du wählst, pro Spiel und pro Teil. Spielstände werden vorher als Snapshot gesichert.
 ```
 
-## What's new in this version (v0.32.0.0, ≤1500 chars)
+## What's new in this version (v0.33.0.0, ≤1500 chars)
 
 ```
-Version 0.32.0
+Version 0.33.0
 
-• 626 spricht jetzt neben Englisch auch Deutsch, Russisch und vereinfachtes Chinesisch. Die App startet in deiner Windows-Sprache. Für eine andere öffne die Einstellungen und wähle sie aus: 626 wechselt sofort, ohne Neustart.
+• Desktopsymbole. Öffne den Pfeil an der Schaltfläche „Spielen“ eines Spiels und wähle „Desktopsymbole erstellen“. Wenn du ein Symbol anklickst, stellt 626 das Spiel auf gemoddet oder Vanilla und startet es, ohne Fenster. 626 öffnet sich nur, wenn es dich braucht, zum Beispiel für eine Frage zum Bannrisiko oder wenn das Spiel schon läuft.
 
-• Datum und Zahlen folgen deiner Windows-Region.
+• „Damit spielen“ in den Startoptionen startet ACE COMBAT 8 jetzt genauso wie die Schaltfläche „Spielen“.
 
-• Jeder Bildschirm wurde in allen vier Sprachen vermessen, damit längere deutsche Wörter und chinesischer Text in ihre Schaltflächen und Zeilen passen.
+• Ein Design mit russischem oder chinesischem Namen ersetzt nicht mehr das Design, das du davor gespeichert hast.
+
+• Wenn sich 626 nicht in der gewählten Sprache öffnen lässt, startet es jetzt in deiner Windows-Sprache, statt anzuhalten.
 ```
 
 ## Copyright (single line)

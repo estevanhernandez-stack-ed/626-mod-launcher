@@ -1,7 +1,7 @@
 # Roadmap
 
 Drafted 2026-12-12 for #457. It replaces `docs/2026-08-05-backlog.md`, which is retired: 46 of its 50 items
-shipped. **Status: ratified by Este 2026-12-12; refreshed 2026-12-29 after localization shipped in 0.32.0.** Every
+shipped. **Status: ratified by Este 2026-12-12; refreshed 2026-12-30 for the 0.33.0 release prep.** Every
 Now item has a GitHub issue or a dashboard task. Edit this file in place as items ship or the order changes. Don't
 write a second, dated roadmap beside it.
 
@@ -35,32 +35,28 @@ release v0.32.0. The specs and plans are under `docs/superpowers/`, dated 2026-1
 every tool, no build flavor removes the write tools, and no prompt asks for consent. The agent tool ships in both
 installers. The ban-risk acknowledgment stays user-only. The 2026-10-16 spec's read-only Store cut was never built.
 
-**On master, not yet released.** "Play this" in Launch options carries the option's environment, so ACE COMBAT 8
-starts through `EOSBootstrapper` (PR #514), and YamlDotNet is 18.1.2 for GHSA-r5w3-c3gf-w53h.
+**0.33.0, prepared 2026-12-30.** Desktop icons that start a game modded or vanilla (old Now 1, PR #519): the user
+makes a Modded icon, and optionally a Vanilla one, from the Play button menu. Each icon opens
+`mod626://play/<gameId>?mode=modded|vanilla`, and 626 starts the game with no window unless it needs the person.
+Both builds register `mod626`. Also in 0.33.0:
 
-## Fix before the next release
+- "Play this" in Launch options carries the option's environment, so ACE COMBAT 8 starts through `EOSBootstrapper`
+  (PR #514).
+- YamlDotNet is 18.1.2 for GHSA-r5w3-c3gf-w53h.
+- The two bugs that went live when 0.32.0 shipped four languages are fixed (PR #516): a theme named in Russian or
+  Chinese overwrote the one before it, and a saved language whose window failed to build stopped 626 at every start.
 
-Four languages ship now, so two old carries became live bugs.
-
-- **Theme names in Russian or Chinese overwrite each other.** `XS` (task) `EnginePresets.Slugify` drops
-  non-Latin letters and falls back to `game`, so every such theme saves as `game.json`.
-- **A saved language whose window fails to build stops 626 at every start.** `S` (task) `App.OnLaunched` has no
-  catch around `new MainWindow()`. Fall back to Follow Windows, log, and build again.
+The four desktop-icon checks that need a person are in `docs/smoke-tests/pending.md` ("Desktop icons").
 
 ## Now
 
-1. **Desktop icons that start a game modded or vanilla.** `M` (task)
-   Slices 1 and 2 are built on `feat/outside-activation`, pending release. A Modded icon, plus an optional Vanilla
-   one, made by the user from the Play button menu (**Make desktop icons...**). Each icon opens
-   `mod626://play/<gameId>?mode=modded|vanilla`. 626 puts the game in that state and starts it with no window. It
-   shows itself only when it needs the user: a ban-risk acknowledgment, a Patch Day question, a game already
-   running, a busy 626 or an unknown game. The ban-risk gate is never skipped. Both builds register `mod626`: the
-   installer in HKCU, the Store through the manifest's first protocol. Not in this release: `nxm:` (item 2).
+1. **Desktop icons.** Shipped in 0.33.0, see above. The number stays so later references hold.
 2. **`nxm://` "Mod Manager Download" handler.** `M-L` (task)
    The main path non-premium Nexus users install by, and the first thing Vortex and MO2 switchers look for. It is a
-   front door onto the intake we already have. Check Nexus's app-registration terms first. Register it on both the
-   Store and Velopack builds; gotcha from RoRoRo: a Velopack uninstall leaves the registration behind. Items 1 and 2
-   both start 626 from outside with arguments, so specify them together.
+   front door onto the intake we already have. Specified with the desktop icons in
+   `docs/superpowers/specs/2026-12-29-outside-activation-design.md`, Sections 3 and 4 (slices 3 and 4). **Waiting on
+   Nexus:** the question went to Nexus support on 2026-12-30 (`docs/nexus-download-link-question.md`). Write the plan
+   for slices 3 and 4 after the answer. If Nexus says no, this stops and Next 10 moves up.
 3. **Shareable loadouts.** `M` (task)
    Export and import a game's mod set, so the least technical friend in a co-op group can match everyone else
    without DM-ing for help (Easy Game Mods' north star, same builder, same friend group).
